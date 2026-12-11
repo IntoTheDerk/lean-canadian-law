@@ -168,7 +168,7 @@
       "scope": "s. 122.7, including the disability supplement and advance payments, closed over the definitions it uses",
       "status": "done",
       "title": "Canada Workers Benefit",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "artifact": "verifications/ita-cwb/google-gemini-4-neon-2026-12-09.md and verifications/ita-cwb/google-gemini-4-neon-2026-12-09.json",
@@ -196,6 +196,20 @@
           "notChecked": [
             "The other 39 rules: unchanged by the fix and not re-read in this run",
             "French text of the new rule's provision"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (Income Tax Act, I-3.3, EN and FR; lims:pit-date 2026-06-18)",
+          "scope": "42 of 42 rules, 336 of 336 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "42/42 rules (32 right on all 8 fields), 336 fields: 324 ok, 3 wrong, 0 missing, 9 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 32 agree, 9 diverge-shared-meaning, 1 diverge-escalate. Key defects: CWB-D-ANI statement/conditions merge three separate exclusions (s. 56(1)(q.1)/56(6), s. 79 gains, s. 40(3.21) gains) into one; CWB-122.72-3b marked saving instead of deeming/definition; bilingual escalation on CWB-D-IIND para. (b) (EN 'a total of more than 13 weeks' vs FR 'une période de plus de treize semaines').",
+          "artifact": "verifications/ita-cwb/claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "External Income Tax Act sections outside the six-section packet (ss. 118.6, 122.6, 122.7, 122.71, 122.72, 252) and Income Tax Regulations.",
+            "Lean 4 property proofs in CaLaw/Rules/CanadaWorkersBenefitProperties.lean and boundary theorems in tests/boundary/BoundaryCWB.lean (already verified separately by the Lean kernel).",
+            "Rules were not modified by this verification run."
           ]
         }
       ]
@@ -307,7 +321,11 @@
           ]
         }
       ],
-      "dependsOn": []
+      "dependsOn": [],
+      "boundary": "suite-passing",
+      "comparators": "run-with-findings",
+      "properties": "proved",
+      "propertiesNote": "CaLaw/Rules/GstHstCreditProperties.lean proves 26 full-range constructive properties (floors, phase-in and dependant monotonicity, phase-out antitonicity, printed quarterly caps $81.25 and $169.75, 1.25% quarterly / 5% annual M1 clawback bounds, and s. 122.5(3.01) shared-custody midpoint bounds) over s. 122.5(3), (3.005), (3.01), and (1); ss. 122.5(3.001)-(3.004) omitted pending Finding #342 / PR #343. Boundary suite: tests/boundary/BoundaryGstHstCredit.lean (410 theorems over 25 formula rules)."
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -1431,8 +1449,8 @@
       "dependsOn": [],
       "comparators": "run-with-findings",
       "boundary": "suite-passing",
-      "properties": "limits-recorded",
-      "propertiesNote": "Combination theorems and boundary/golden points only; no full-range statutory payroll function is claimed."
+      "properties": "proved",
+      "propertiesNote": "74 constructive full-range Lean 4 kernel proofs in CaLaw/Rules/EiPremiumsEarningsProperties.lean covering all 35 typed formulas (guided by Machinery M2 tools/candidate_invariants.py): core premium and reduction floors, monotonicity, 1.4x employer dominance (s. 68), and 5/12 employee-share cap (s. 69(1)); remittance penalty ladder non-negativity, monotonicity, and strict tier ordering 3% <= 5% <= 7% <= 10% <= 20% (s. 82(9)); deemed non-deduction (s. 82.01(2)) and representative liability (s. 86(4)) upper bounds and monotonicity; employee/combined low-earnings refunds (ss. 96(4)-(5.1)); historical employer refunds (ss. 96(6)-(8.98)) including the exact 1/4 ClawbackBound on EI-96-7, $50,000 cap abutment (ss. 96(8)(a)-(b)), and $1,000 refund caps; summary fine (s. 106(3), saturating at $1,000 for >=40 days) and regulatory noncompliance penalty (s. 108(1)(c), unconditional [$100, $2,500] band, saturating at <=4 and >=100 days); plus UsesOnly variable isolation."
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
@@ -1493,12 +1511,43 @@
             "Case law and CRA/ESDC administrative guidance on pensionable employment and CPP contributions",
             "No Lean files or rule encodings were modified by this verification run"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer-agent (Google Gemini — Gemini 4 Hydrogen High, with isolated Pro adjudication on 25 hard statutory/bilingual calls)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (Canada Pension Plan, C-8, EN/FR, pit-date 2024-12-17, consolidation 2026-10-20)",
+          "scope": "231 of 231 rules, 1,848 of 1,848 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), plus R. v. Daoust bilingual pass on all 231 rules; each wrong/missing/contestable verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "231/231 rules (19 ok on all 8 fields), 1,848 fields: 1504 ok, 50 wrong, 285 missing (83 non-defLinks, 202 defLinks), 9 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 204 agree, 22 diverge-shared-meaning, 5 diverge-escalate (CPP-25-4, CPP-26.1-4, CPP-30-5, CPP-34-3, CPP-38-4.1); 25 escalated/borderline rules reviewed by isolated Pro subagent (15 resolved, 10 remains-contestable); 258 field disagreements vs prior cross-family run (google-gemini-2026-12-11.json). Highlighted wrong findings include CPP-35-1 reversed exception edge, CPP-39-2 saving-from-marginal-note, CPP-34-3 unconditional noticeAmt/unscaled formula, CPP-25-12 merged power+definition, CPP-4-2 gate-as-exemption + statement, CPP-13-1B hallucinated 'or dying', CPP-15-1/15.1-1 zero-floor 'excess' rewrite, CPP-17B/17.1B/19B/19D 'despite' as exception + CPP-19D missing 19(b), CPP-21.01-2 bogus 0/1 amount + contradicting statement, CPP-25-4 inverted 'not so satisfied', CPP-26-1/22-2/23-5.1/24-1/24-2.2/24-3/29-3/33-2/38-5 wrong actors, CPP-26.1-1/26.1-2/38-5 wrong kinds.",
+          "artifact": "verifications/cpp-contributions/google-gemini-4-hydrogen-2026-12-11.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, four independent blind bilingual (EN/FR) sittings (rules 1-58, 59-116, 117-174, and 175-231), Google Gemini (contributed run, djennings016); cross-family against Muse drafter",
+          "date": "2026-12-11",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (lims:pit-date 2024-12-17, current-date 2026-10-19), English and French",
+          "scope": "231 of 231 rules, 1,848 of 1,848 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 tools re-run",
+          "found": "174 of 231 rules ok on all 8 fields (1,784 ok, 12 wrong, 41 missing, 11 contestable of 1,848 fields; 0 anchor failures). Key wrong findings: CPP-4.1E ('under this Part' vs 'under this Act'), CPP-13-1B (hallucinated 'or dying' and 'despite' as exception), CPP-17B/17.1B ('despite' as exception), CPP-21.01-2 (fabricated 0/1 literal in amounts), CPP-24-2.2 (wrong actor), CPP-25-4 (overbroad judicial access-order trigger), CPP-27.3 (edge note cites 26.1(3) instead of 26.1(2) and statement says 'power' while kind is 'saving'), CPP-4-1/CPP-18-5 (surplus defLinks). Also flagged silently dropped live s. 23(4.1) and unencoded ss. 25(8)-(10). Bilingual pass (231/231): 228 agree, 3 diverge-escalate (CPP-27.2-1, CPP-30-5, CPP-38-4.1). No rule was changed by this run.",
+          "artifact": "verifications/cpp-contributions/google-gemini-4-neon-2026-12-11.md and verifications/cpp-contributions/google-gemini-4-neon-2026-12-11.json",
+          "notChecked": [
+            "case law: outside the packet by design",
+            "guidance divergence: CRA / ESDC administrative guidance was not consulted",
+            "provisions outside the closure: CPP Parts II-III (cpp-retirement, cpp-disability, cpp-survivor-death, cpp-adjustments-admin), CPP Regulations, Québec Pension Plan, and external statutes (Income Tax Act, BIA, CCAA, Statistics Act)",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
         }
       ],
       "dependsOn": [],
       "comparators": "run-with-findings",
       "boundary": "suite-passing",
-      "properties": "limits-recorded"
+      "properties": "proved",
+      "propertiesNote": "77 constructive full-range Lean 4 kernel proofs in CaLaw/Rules/CppContributionsProperties.lean covering all 26 typed formulas (guided by Machinery M2 tools/candidate_invariants.py, preserving all 5 original theorems and closing the recorded self-employed monotonicity gap): maximum contributory earnings (s. 16); employee and employer base, first additional, and second additional contributions (ss. 8-9: caps, monotonicity, antitonicity, employer/employee parity, zero below YMPE, and YAMPE-YMPE tier ceiling); self-employed base, first additional, and second additional contributions (s. 10: full-range monotonicity in cse and aggExDed, antitonicity in salary/provincial offsets, caps, and zero below YMPE); overpayment (s. 8(3)) and excess-payment deemed non-deduction (s. 21.01(2)); prorated provincial remainders (ss. 8(6)-(11)); monthly prorations (ss. 13(1)(a), 17(a), 17.1(a), 19(a)); YAMPE 2024/2025 ordering and dominance (s. 18.1(1)) and fixed $3,500 YBE (s. 20(2)); instalments and farmer/fisher limitation (ss. 33(2)-(3), 34(3)); plus UsesOnly variable isolation. Variable-division ratio provisions (ss. 8(2), 8(4), 8(5), 8(8), 8(9), 15, 15.1, 15.2) remain prose in CppContributions."
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -2212,6 +2261,21 @@
             "Case law and OSB directives on Part IV property, stays, preferences, and transfers at undervalue",
             "No Lean files or rule encodings were modified by this verification run"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, four independent blind bilingual (EN/FR) sittings (rules 1-60, 61-120, 121-179, 180-238), Google Gemini (google/gemini-4-neon; contributed run, djennings016)",
+          "date": "2026-12-11",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-20, lims:current-date 2026-06-21), English and French",
+          "scope": "238 of 238 rules, 1,904 of 1,904 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust), each non-ok verdict mechanically verified as a contiguous verbatim substring of the official EN/FR XML packet (0 anchor failures)",
+          "found": "210 of 238 rules right on all 8 fields (1,875 ok, 1 wrong, 19 missing, 9 contestable of 1,904 fields; 0 anchor failures; 0 actor/amount/formula findings). Wrong (1): BIA-67-1-c-i statement misstates the antecedent of the carve-out (applies only to the Income Tax Act refund, confirmed explicitly by FR 'à l’exclusion de la partie de ces remboursements qui', not all property in para. (c)). Missing (19): 12 missing local defLinks (Pattern 17: BIA-69.31-2, BIA-81.2-5, BIA-81.4-5/6/7/8/9-PSR, BIA-81.6-3/4-PSR, BIA-81.7-3/4, BIA-95-3-CH), 4 missing overrides (BIA-81-5 internal exception, BIA-81.1-4 30-day deeming/override, BIA-81.5-2 & BIA-81.6-2 omitting 81.3(3)/81.4(3)), 2 missing conditions (BIA-84.2-8 omitting 'individual' bankrupt restriction, BIA-85-1 omitting vesting trigger), 1 missing statement element (BIA-72.1-2 omitting right to enforce an exclusive use). Contestable (9): kind x2 (BIA-69.2-2/3 exemption vs applicationGate), statement x3 (BIA-67-1-c-ii refund-portion framing, BIA-81.4-7 EN 'receiver' vs FR 'le syndic', BIA-84.2-2 omitting 'forfeiture of the term'), overrides x4 (BIA-69.4 & BIA-69.41-1 unsplit 'sections 69 to 69.31' marked unencoded, BIA-70-1 secured-creditor saving omitted from overrides, BIA-97-3 deeming/fraud-provisions targets). Bilingual pass (238/238): 230 agree, 8 diverge-escalate (BIA-69-3, BIA-69.1-3, BIA-81.2-2-FISH, BIA-81.4-7, BIA-85-1, BIA-96-1, BIA-96-3, BIA-98-2). No Lean files or rule encodings were modified by this run.",
+          "artifact": "verifications/bia-property-exemptions/google-gemini-4-neon-2026-12-11.md and verifications/bia-property-exemptions/google-gemini-4-neon-2026-12-11.json",
+          "notChecked": [
+            "Case law and OSB directives on Part IV property of the estate, stays, preferences, and transfers at undervalue",
+            "Bankruptcy and Insolvency General Rules (C.R.C., c. 368) and provincial exemption, trust, and personal property security statutes",
+            "Provisions outside the closure: unencoded BIA sections (e.g. ss. 2, 4, 34, 37, 68, 121, 243-244) and external federal Acts (Income Tax Act, CPP, EI Act, PBSA, WURA, Patent Act)",
+            "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-06-20, lims:current-date 2026-06-21)"
+          ]
         }
       ],
       "dependsOn": [],
@@ -2262,6 +2326,22 @@
             "guidance divergence (Superintendent directives under s. 68(1))",
             "provisions outside the closure",
             "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, one independent blind bilingual (EN/FR) sitting (all 28 rules), Google Gemini (google/gemini-4-neon; contributed run, djennings016)",
+          "date": "2026-12-11",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-20, lims:current-date 2026-06-21), English and French",
+          "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust), each non-ok verdict mechanically verified as a contiguous verbatim substring of the official EN/FR XML packet (0 anchor failures)",
+          "found": "18 of 28 rules right on all 8 fields (213 ok, 2 wrong, 2 missing, 7 contestable of 224 fields; 0 anchor failures; 0 amounts/formula/defLinks findings). Wrong (2): BIA-68-11 statement and conditions claim the text does not settle whether the related-person condition governs both the employment (a) and payment (b) branches, whereas enacted FR ('si ces personnes sont liées au failli', plural) unambiguously governs both employer and third party under R. v. Daoust. Missing (2): BIA-68-2-SI and BIA-68-2-TI conditions omit the s. 68(2) section-only scope ('The following definitions apply in this section.'). Contestable (7): conditions x4 on inverted EN/FR Superintendent-standards bindingness (BIA-68-3, BIA-68-4-a-i, BIA-68-5.1 EN 'having regard to' vs FR 'conformément aux normes applicables', flipped in BIA-68-10 to EN 'in accordance with' vs FR 'compte tenu des normes fixées par le surintendant'), actor x1 (BIA-68-8 narrows impersonal mediation norm to parties only), kind x1 (BIA-68-15 enforceability carried as definition), overrides x1 (BIA-68-16 omits s. 68(11) payment orders). Bilingual pass (28/28): 16 agree, 7 diverge-shared-meaning, 5 diverge-escalate (BIA-68-3, BIA-68-4-a-i, BIA-68-5.1, BIA-68-10, BIA-68-10-D). No Lean files or rule encodings were modified by this run.",
+          "artifact": "verifications/bia-surplus-income/google-gemini-4-neon-2026-12-11.md and verifications/bia-surplus-income/google-gemini-4-neon-2026-12-11.json",
+          "notChecked": [
+            "Superintendent of Bankruptcy Directive No. 11R2 (Surplus Income) and annual Superintendent standards tables",
+            "Bankruptcy and Insolvency General Rules (C.R.C., c. 368) governing s. 68(8) mediation procedures",
+            "Case law on s. 68 surplus income discretion, s. 68(10) court applications, and s. 68(11) related-person orders",
+            "Provisions outside the closure: unencoded BIA sections (e.g. ss. 4, 11.1(2), 43, 49, 50.4, 57, 61, 66.11-66.4, 67, 168.1)",
+            "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-06-20, lims:current-date 2026-06-21)"
           ]
         }
       ],
