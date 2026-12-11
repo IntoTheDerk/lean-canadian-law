@@ -416,7 +416,7 @@ def rule_EIA_23_1_8 : Rule := {
   sectionLabel := "23.1"
   kind := .permission
   actor := "claimants sharing compassionate care benefits for the same family member"
-  statement := "Division of compassionate care weeks: where two or more claimants claim under s. 23.1 (or s. 152.06, named gap) for the same family member, remaining weeks up to a combined maximum of 26 weeks may be divided as agreed (or per prescribed rules if unable to agree, s. 23.1(8.1), named gap). Typed formula computes lesser(claimant1Weeks + claimant2Weeks, 26) (2-claimant formula projection; 3+ claimant sharing is a named modeling limit; prose conditions marked debt)."
+  statement := "Division of compassionate care weeks: where two or more claimants claim under s. 23.1 (or s. 152.06, named gap) for the same family member, remaining weeks up to a combined maximum of 26 weeks may be divided as agreed (or per prescribed rules if unable to agree, s. 23.1(9), named gap). Typed formula computes lesser(claimant1Weeks + claimant2Weeks, 26) (2-claimant formula projection; 3+ claimant sharing is a named modeling limit; prose conditions marked debt)."
   conditions := [
     "Multiple claimants claim compassionate care benefits under s. 23.1 or s. 152.06 for the same family member",
   ]
