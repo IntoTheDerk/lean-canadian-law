@@ -1057,8 +1057,10 @@ def deemedPaid (ritc desig : Amount) : Amount :=
 
 theorem golden_pool : amountEq (poolAmount (d 1000000) (d 50000) (d 20000)) (d 1030000) = true := by decide
 theorem golden_a1 : amountEq (itcA1 (d 1030000) (d 30000)) (d 150000) = true := by decide
+theorem golden_a1_floored : amountEq (itcA1 (d 1000) (d 100000)) (d 0) = true := by decide
 theorem golden_101_claim_binds : amountEq (addition101 (d 250000) (d 1030000) (d 30000) (d 300000)) (d 50000) = true := by decide
 theorem golden_101_limit_binds : amountEq (addition101 (d 400000) (d 1030000) (d 30000) (d 300000)) (d 60000) = true := by decide
+theorem golden_101_floored : amountEq (addition101 (d 1) (d 10) (d 1000) (d 1000)) (d 0) = true := by decide
 theorem golden_limit_10m : amountEq (limitCCPC (d 10000000)) (d 6000000) = true := by decide
 theorem golden_limit_15m : amountEq (limitCCPC (d 15000000)) (d 6000000) = true := by decide
 theorem golden_limit_30m : amountEq (limitCCPC (d 30000000)) (d 4500000) = true := by decide

@@ -16,9 +16,11 @@ The claims, and their status:
 1. Floors. The s. 127(9) investment tax credit itself, its
    paragraph (a.1) SR&ED component, and the s. 127.1(2)
    refundable credit are never negative (floor_itcTotal,
-   floor_itcA1, floor_ritcAmount), and the s. 37(6.1) loss
-   restriction event amount is floored by its excess shape
-   (floor_lreAmount). No floor is claimed here for the
+   floor_itcA1, floor_ritcAmount), the s. 127(10.1) addition
+   is never negative when the claim and expenditure limit
+   are nonnegative (floor_addition101), and the s. 37(6.1)
+   loss restriction event amount is floored by its excess
+   shape (floor_lreAmount). No floor is claimed here for the
    s. 127(9) pool or for the s. 127.1(2.01) amount (note
    that ITA s. 257 nil-floor omissions on those algebraic
    formulas are tracked separately in #237).
@@ -234,6 +236,18 @@ theorem floor_itcA1 (pool super : Amount) :
     ale (Amount.ofInt 0) (itcA1 pool super) := by
   rw [itcA1_eq]
   exact mul_nonneg (sred_ale_zero_lit (by omega)) excess_nonneg
+
+/-- The s. 127(10.1) addition is 20% of the least of the
+    amount claimed, the zero-floored pool excess, and the
+    expenditure limit, so it is never negative when the
+    claim and expenditure limit are nonnegative. -/
+theorem floor_addition101 (claim pool super limit : Amount)
+    (hc : ale (Amount.ofInt 0) claim)
+    (hl : ale (Amount.ofInt 0) limit) :
+    ale (Amount.ofInt 0) (addition101 claim pool super limit) := by
+  rw [addition101_eq]
+  exact mul_nonneg (sred_ale_zero_lit (by omega))
+    (min_nonneg (min_nonneg hc excess_nonneg) hl)
 
 /-- The s. 127(6) cooperative-corporation cap is an
     excess, so it is never negative. -/
