@@ -487,7 +487,7 @@ def rule_ITA_127_9_SAB : Rule :=
     overrides := [],
     quote := "super-allowance benefit amount for a particular taxation year in respect of a corporation in respect of a province means the amount determined by the formula (A - B) × C where A is the total of all amounts each of which is an amount that is or may become deductible by the corporation",
     formula := some (Expr.mul (Expr.sub (Expr.var "a") (Expr.var "b")) (Expr.var "c")),
-    amounts := [("$200,000 (the taxable income assumption in the subsection 127(11.1) rate computation for variable C)", ⟨200000, 1⟩)],
+    amounts := [("$200,000 (the taxable income assumption in subparagraph (b)(ii) of variable C)", ⟨200000, 1⟩)],
     defLinks := ["ITA-127-10-2", "ITA-127-10-6", "ITA-127-9-QE", "ITA-127-9-GA", "ITA-127-9-NGA"] }
 
 def rule_ITA_127_9_ITC : Rule :=
