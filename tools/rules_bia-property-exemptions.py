@@ -365,17 +365,31 @@ DATA += [
       "Her Majesty in right of Canada may not exercise Her rights under"),
     R("BIA-69-1-d", "69(1)(d)", "69", "prohibition", "Her Majesty in right of a province",
       "Her Majesty in right of a province may not exercise her rights under "
-      "a provincial provision similar in purpose to ITA 224(1.2), or "
-      "referring to it, to collect a sum withheld or deducted in respect of "
-      "a tax similar to the federal income tax on individuals, or a sum of "
-      "the same nature as a CPP contribution in a province providing a "
-      "comprehensive pension plan. " + NOI + CROWN,
+      "any provision of provincial legislation in respect of an insolvent "
+      "person who is a debtor under the provincial legislation, where the "
+      "provision has a similar purpose to ITA 224(1.2) or refers to it, to "
+      "the extent that it provides for the collection of a sum, and of any "
+      "related interest, penalties or other amounts, where the sum (i) was "
+      "withheld or deducted by a person from a payment to another person in "
+      "respect of a tax similar in nature to the federal income tax on "
+      "individuals, or (ii) is of the same nature as a CPP contribution in "
+      "a province providing a comprehensive pension plan as defined in CPP "
+      "3(1) where the provincial legislation establishes a provincial "
+      "pension plan as defined in CPP 3(1). " + NOI +
+      " ITA 224(1.2), CPP 3(1), and the referenced provincial legislation "
+      "are outside the Act and not encoded.",
       ["The insolvent person is a debtor under the provincial legislation",
        "The provincial provision has a similar purpose to ITA 224(1.2) or "
        "refers to it",
-       "The sum is a withheld or deducted income-tax-like amount, or is of "
-       "the same nature as a CPP contribution under a provincial pension "
-       "plan (either)"],
+       "Applies only to the extent that the provision provides for the "
+       "collection of a sum, and of any related interest, penalties or other "
+       "amounts",
+       "The sum either (i) was withheld or deducted by a person from a "
+       "payment to another person and is in respect of a tax similar in "
+       "nature to the federal income tax on individuals, or (ii) is of the "
+       "same nature as a CPP contribution where the province provides a "
+       "comprehensive pension plan under CPP 3(1) and the provincial "
+       "legislation establishes a provincial pension plan under CPP 3(1)"],
       "Her Majesty in right of a province may not exercise her rights under "
       "any provision of provincial legislation in respect of the insolvent "
       "person"),
