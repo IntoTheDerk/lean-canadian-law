@@ -133,9 +133,9 @@ theorem issued_le_greater (principal issued : Amount) :
   · rw [amountMax, if_pos h1]
     exact ale_refl issued
   · rw [amountMax, if_neg h1]
-    have h : ¬ ale principal issued := fun hh => h1 ((le_iff _ _).mpr hh)
-    have hlt := lt_of_not_ale h
-    exact hlt.le
+    have hna : ¬ ale principal issued := fun hh => h1 ((le_iff _ _).mpr hh)
+    unfold ale at hna ⊢
+    omega
 
 /-- The s. 39(3) deemed gain and deemed loss are never both
     positive: at every input, one of them is nil. -/
@@ -145,7 +145,9 @@ theorem obligation_gain_loss_exclusive (issued purchase principal : Amount)
       ale (obligationLoss purchase principal issued) (Amount.ofInt 0) := by
   by_cases h : ale issued purchase
   · exact Or.inl (ale_of_amountEq (excess_eq_zero h)).1
-  · have hpi : ale purchase issued := (lt_of_not_ale h).le
+  · have hpi : ale purchase issued := by
+      unfold ale at h ⊢
+      omega
     have hle : ale (obligationLoss purchase principal issued)
         (amountExcess purchase issued) :=
       excess_anti_right hpur hi (issued_le_greater principal issued)
