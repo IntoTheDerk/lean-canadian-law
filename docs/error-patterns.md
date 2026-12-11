@@ -397,6 +397,11 @@ check `C3` uses symmetric bilingual floor patterns (`EN_FLOOR`,
 `FR_FLOOR`), `<Definition>` isolation in `packet_element_fr` via
 `<DefinedTermEn>`, XML-backed general nil-floor section detection
 (`general_floor_sections`) gated against express signed-amount opt-outs
-(`EN_SIGNED`, `FR_SIGNED`), and structural subtrahend-cap preservation
+(`EN_SIGNED`, `FR_SIGNED`) evaluated on provision text outside
+`<FormulaGroup>` subtrees (`outer_formula_text`, so inner-component
+floor or signed phrases cannot mask the outer formula, flagging both
+unfloored `sub` on floored provisions and floored `excess` on expressly
+signed provisions such as `DIV-89-1-GRIP` while preserving controls such
+as `DIV-89-8`), and structural subtrahend-cap preservation
 (`is_bounded_sub`, preserving controls such as `ITA-41-2`), verified by
 `tests/test_comparators_c3.py`.

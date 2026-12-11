@@ -21,7 +21,9 @@ the formula's comparator facts:
   - a `greater` node with a literal F: F is a floor value; the
     text must attach a "greater of" phrase;
   - a formula whose top operation is `excess` or bare `sub` is
-    checked against statutory nil-floor evidence (check C3):
+    checked against statutory nil-floor evidence (check C3) on the
+    provision text outside `<FormulaGroup>` subtrees (so inner
+    component definitions cannot mask the outer formula):
     local bilingual floor phrases ("the amount, if any,
     determined by the formula", "the amount, if any, by which",
     "the amount by which ... exceeds", "the amount, if any,
@@ -32,9 +34,10 @@ the formula's comparator facts:
     general nil-floor rules for algebraic formulas discovered in
     the XML (e.g., ITA s. 257 and ETA Part IX s. 125) when no
     express "positive or negative" ("positif ou négatif")
-    opt-out is present. Structurally bounded subtractions whose
-    subtrahend is capped at the minuend (e.g., `a - lesser(x, a)`)
-    are preserved.
+    opt-out is present. Expressly signed provisions flag `excess`
+    just as floored provisions flag bare `sub`. Structurally
+    bounded subtractions whose subtrahend is capped at the minuend
+    (e.g., `a - lesser(x, a)`) are preserved.
 
 Checks, run per language (English always, French when the
 French source XML is given):
@@ -233,12 +236,12 @@ FR_FLOOR = re.compile(
 
 EN_SIGNED = re.compile(
     r"\bpositive or negative\b"
-    r"|\bpositive amount\b[^.;]{0,40}\bnegative amount\b"
+    r"|\bpositive amounts?\b[^.;]{0,40}\bnegative amounts?\b"
 )
 FR_SIGNED = re.compile(
-    r"\bpositif ou négatif\b"
-    r"|\bpositive ou négative\b"
-    r"|\bmontant positif\b[^.;]{0,80}\bmontant négatif\b"
+    r"\bpositifs? ou négatifs?\b"
+    r"|\bpositives? ou négatives?\b"
+    r"|\bmontants? positifs?\b[^.;]{0,80}\bmontants? négatifs?\b"
 )
 
 EN_FORMULA = re.compile(
@@ -280,6 +283,28 @@ def text_amounts(text, amount_re):
 
 
 # ---------------------------------------------------------------- packets
+
+def outer_formula_text(el):
+    """Normalized text of `el` outside <FormulaGroup> subtrees.
+    Prevents inner-component floor or signed phrases inside a
+    FormulaGroup from masking the outer formula's floor posture."""
+    if el is None:
+        return ""
+    parts = []
+
+    def walk(node):
+        if node.tag == "FormulaGroup":
+            return
+        if node.text:
+            parts.append(node.text)
+        for ch in node:
+            walk(ch)
+            if ch.tail:
+                parts.append(ch.tail)
+
+    walk(el)
+    return acc.norm(" ".join(parts))
+
 
 def _fr_definition_element(scope, rule):
     """Match the specific French <Definition> element inside `scope`
@@ -460,13 +485,15 @@ def run(rules, xml_path, lang):
                          f"comparator phrase attaches to that amount in "
                          f"the {lang} provision text",
                          value=v, kind=kind)
-        # C3: the formula floor.
+        # C3: the formula floor (evaluated outside <FormulaGroup> subtrees
+        # so inner component definitions cannot mask the outer formula).
         top = formula_top(r["formula"])
-        local_floor = bool(floor_re.search(text))
-        signed_opt_out = bool(signed_re.search(text))
+        c3_text = outer_formula_text(packets[rid])
+        local_floor = bool(floor_re.search(c3_text))
+        signed_opt_out = bool(signed_re.search(c3_text))
         general_floor = (
             r["section"] in general_floor_secs
-            and bool(alg_re.search(text))
+            and bool(alg_re.search(c3_text))
             and not signed_opt_out
         )
         text_floor = local_floor or general_floor
@@ -481,11 +508,17 @@ def run(rules, xml_path, lang):
                 flag(rid, "C3",
                      f"{why}, but the formula's top operation is a bare "
                      "subtraction (sub)")
-        elif top == "excess" and not text_floor:
-            flag(rid, "C3",
-                 "the formula's top operation is excess (floored "
-                 "at zero) but no floor words were found in the "
-                 f"{lang} provision text")
+        elif top == "excess":
+            if signed_opt_out:
+                flag(rid, "C3",
+                     f"the {lang} provision text expressly permits a positive "
+                     "or negative result, but the formula's top operation "
+                     "is excess (floored at zero)")
+            elif not text_floor:
+                flag(rid, "C3",
+                     "the formula's top operation is excess (floored "
+                     "at zero) but no floor words were found in the "
+                     f"{lang} provision text")
 
     # ---- C2 reverse, grouped by shared packet element
     groups = {}

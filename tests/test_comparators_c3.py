@@ -202,6 +202,73 @@ class TestComparatorsC3Synthetic(unittest.TestCase):
             c3 = _c3_ids(self._run_xml(xml_text, rules, lang))
             self.assertEqual(c3, {"IN-PART"}, f"lang={lang}")
 
+    def test_outer_signed_and_inner_signed_formula_group_isolation(self):
+        en_xml = """<Statute><Body>
+        <Section><Label>89</Label>
+          <Subsection><Label>(1)</Label>
+            <Definition>
+              <Text><DefinedTermEn>grip</DefinedTermEn> means the positive or negative amount determined by the formula</Text>
+              <FormulaGroup><Formula>A - B</Formula><FormulaConnector>where</FormulaConnector>
+                <FormulaDefinition><Text>B is the amount, if any, by which X exceeds Y.</Text></FormulaDefinition>
+              </FormulaGroup>
+            </Definition>
+          </Subsection>
+          <Subsection><Label>(8)</Label>
+            <Text>there shall be included the amount determined by the formula</Text>
+            <FormulaGroup><Formula>A + C - H</Formula><FormulaConnector>where</FormulaConnector>
+              <FormulaDefinition><Text>C is the amount, if any, by which X exceeds Y; and H is the positive or negative amount determined by K - L.</Text></FormulaDefinition>
+            </FormulaGroup>
+          </Subsection>
+          <Subsection><Label>(9)</Label>
+            <Text>the taxpayer shall add all positive amounts, and may deduct all negative amounts, determined by the formula</Text>
+            <FormulaGroup><Formula>A - B</Formula></FormulaGroup>
+          </Subsection>
+        </Section>
+        <Section><Label>257</Label>
+          <Text>except as specifically otherwise provided, where an amount or a number is required under this act to be determined or calculated by or in accordance with an algebraic formula, if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil.</Text>
+        </Section>
+        </Body></Statute>"""
+
+        fr_xml = """<Statute><Body>
+        <Section><Label>89</Label>
+          <Subsection><Label>(1)</Label>
+            <Definition>
+              <Text><DefinedTermFr>crtg</DefinedTermFr> correspond à la somme positive ou négative obtenue par la formule suivante : (<DefinedTermEn>grip</DefinedTermEn>)</Text>
+              <FormulaGroup><Formula>A - B</Formula><FormulaConnector>où :</FormulaConnector>
+                <FormulaDefinition><Text>B représente l'excédent éventuel de X sur Y.</Text></FormulaDefinition>
+              </FormulaGroup>
+            </Definition>
+          </Subsection>
+          <Subsection><Label>(8)</Label>
+            <Text>est tenue d'inclure la somme obtenue par la formule suivante :</Text>
+            <FormulaGroup><Formula>A + C - H</Formula><FormulaConnector>où :</FormulaConnector>
+              <FormulaDefinition><Text>C représente l'excédent éventuel de X sur Y; H la somme positive ou négative obtenue par K - L.</Text></FormulaDefinition>
+            </FormulaGroup>
+          </Subsection>
+          <Subsection><Label>(9)</Label>
+            <Text>doit ajouter les montants positifs, et peut déduire les montants négatifs, déterminés selon la formule suivante :</Text>
+            <FormulaGroup><Formula>A - B</Formula></FormulaGroup>
+          </Subsection>
+        </Section>
+        <Section><Label>257</Label>
+          <Text>sauf disposition contraire, tout montant ou nombre dont la présente loi prévoit le calcul selon une formule algébrique et qui est négatif doit être considéré comme égal à zéro.</Text>
+        </Section>
+        </Body></Statute>"""
+
+        sub_ast = {"sub": [{"var": "a"}, {"var": "b"}]}
+        exc_ast = {"excess": [{"var": "a"}, {"var": "b"}]}
+        rules = [
+            {"id": "GRIP-SUB", "kind": "definition", "section": "89", "provision": "89(1)", "quote": "grip means", "statement": "grip", "formula": sub_ast},
+            {"id": "GRIP-EXC", "kind": "definition", "section": "89", "provision": "89(1)", "quote": "grip means", "statement": "grip", "formula": exc_ast},
+            {"id": "LRIP-EXC", "section": "89", "provision": "89(8)", "quote": "formula", "formula": exc_ast},
+            {"id": "LRIP-SUB", "section": "89", "provision": "89(8)", "quote": "formula", "formula": sub_ast},
+            {"id": "PLURAL-SUB", "section": "89", "provision": "89(9)", "quote": "formula", "formula": sub_ast},
+            {"id": "PLURAL-EXC", "section": "89", "provision": "89(9)", "quote": "formula", "formula": exc_ast},
+        ]
+        for lang, xml_text in (("en", en_xml), ("fr", fr_xml)):
+            c3 = _c3_ids(self._run_xml(xml_text, rules, lang))
+            self.assertEqual(c3, {"GRIP-EXC", "LRIP-SUB", "PLURAL-EXC"}, f"lang={lang}")
+
 
 @unittest.skipUnless(
     XML_EN_ITA.exists() and XML_FR_ITA.exists() and XML_EN_ETA.exists() and XML_FR_ETA.exists(),
@@ -316,6 +383,46 @@ class TestComparatorsC3OfficialCorpus(unittest.TestCase):
             flags, err = cmp.run(si + cp, str(xml_path), lang)
             self.assertIsNone(err)
             self.assertEqual(_c3_ids(flags), set(), f"lang={lang}")
+
+    def test_signed_outer_vs_inner_signed_controls_bidirectional(self):
+        div = _load_rules("ita-dividends-integration-rules.json")
+        rp = _load_rules("ita-registered-plans-rules.json")
+
+        signed_controls = [
+            r for r in div if r["id"] in ("DIV-89-1-GRIP", "DIV-89-5A", "DIV-89-6A")
+        ] + [r for r in rp if r["id"] == "ITA-207.01-1-UTCR-B"]
+        self.assertEqual(len(signed_controls), 4)
+
+        floored_controls = [
+            r for r in div if r["id"] in ("DIV-89-8", "DIV-89-9B", "DIV-89-10B")
+        ]
+        self.assertEqual(len(floored_controls), 3)
+
+        # Unmutated controls pass cleanly in EN and FR
+        for lang, xml_path in (("en", XML_EN_ITA), ("fr", XML_FR_ITA)):
+            flags, err = cmp.run(signed_controls + floored_controls, str(xml_path), lang)
+            self.assertIsNone(err)
+            self.assertEqual(_c3_ids(flags), set(), f"lang={lang}")
+
+        # Flipping signed controls from sub -> excess must trigger C3 in EN and FR
+        mutated_signed = []
+        for r in copy.deepcopy(signed_controls):
+            self.assertEqual(cmp.formula_top(r["formula"]), "sub")
+            r["formula"] = {"excess": r["formula"]["sub"]}
+            mutated_signed.append(r)
+
+        # Flipping floored controls from excess -> sub must trigger C3 in EN and FR
+        mutated_floored = []
+        for r in copy.deepcopy(floored_controls):
+            self.assertEqual(cmp.formula_top(r["formula"]), "excess")
+            r["formula"] = {"sub": r["formula"]["excess"]}
+            mutated_floored.append(r)
+
+        expected = {r["id"] for r in mutated_signed + mutated_floored}
+        for lang, xml_path in (("en", XML_EN_ITA), ("fr", XML_FR_ITA)):
+            flags, err = cmp.run(mutated_signed + mutated_floored, str(xml_path), lang)
+            self.assertIsNone(err)
+            self.assertEqual(_c3_ids(flags), expected, f"lang={lang}")
 
 
 if __name__ == "__main__":
