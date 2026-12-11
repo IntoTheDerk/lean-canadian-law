@@ -178,8 +178,8 @@ def payment_rules(p):
         if p["form"] == "quarter":
             return rate("1/4", excess(a, b_expr))
         if p["form"] == "minusC":
-            return sub(sub(a, b_expr), var("prior3"))
-        return sub(rate("1/4", sub(a, b_expr)), var("prior3"))
+            return excess(sub(a, b_expr), var("prior3"))
+        return excess(rate("1/4", sub(a, b_expr)), var("prior3"))
 
     pct_f = {"2/100": "2%", "6/100": "6%"}[p["frate"]]
     pct_b = {"5/100": "5%", "15/100": "15%"}[p["brate"]]
@@ -191,12 +191,12 @@ def payment_rules(p):
         floor_note = "If A does not exceed B, no amount is deemed paid."
     elif p["form"] == "minusC":
         form_desc = "A minus B minus C"
-        floor_note = ("The text states no floor at zero for A − B − C; the formula is "
-                      "encoded as printed, and a negative result is not given a meaning here.")
+        floor_note = ("Under ITA s. 257 (negative formula amounts deemed nil), any negative "
+                      "result of A − B − C is floored at zero.")
     else:
         form_desc = "0.25 times (A minus B), minus C"
-        floor_note = ("The text states no floor at zero for 0.25 × (A − B) − C; the formula is "
-                      "encoded as printed, and a negative result is not given a meaning here.")
+        floor_note = ("Under ITA s. 257 (negative formula amounts deemed nil), any negative "
+                      "result of 0.25 × (A − B) − C is floored at zero.")
     c_note = f" {C_TEXT[s]}." if s in C_TEXT else ""
     if s == "3.005":
         fw = FORM_WORDS_3005
@@ -863,6 +863,8 @@ GOLDEN = [
 INTERACTIONS = [
     ("combo_single_fully_phased_out",
      "amountEq (pay3Single (d 40000) (d 34249)) (d 0) = true"),
+    ("combo_3004_single_floored_at_zero_by_s257",
+     "amountEq (pay3004Single (d 40000) (d 60000) (d 0)) (d 0) = true"),
     ("combo_couple_above_single_at_same_income",
      "amountLe (pay3Single (d 20000) (d 20000)) (pay3Couple (d 0) (d 20000)) = true"),
     ("combo_small_payment_below_3_1_threshold",
