@@ -144,20 +144,28 @@ def en_amount(v):
     return f"{int(v):,}" if v.denominator == 1 else None
 
 
+EN_MULTIPLIERS = {
+    "million": 1_000_000,
+    "billion": 1_000_000_000,
+}
+
+
 def en_amount_re(v):
-    """Regex fragment matching `v` in English text, including '$N million' forms."""
+    """Regex fragment matching `v` in English text, including '$N million/billion' forms."""
     a = en_amount(v)
     if a is None:
         return None
-    forms = [re.escape(a)]
-    if v >= 1_000_000 and v % 1_000 == 0:
-        m = Fraction(v, 1_000_000)
-        if m.denominator == 1:
-            forms.append(re.escape(f"{int(m):,} million"))
-        else:
-            s = f"{float(m):g}"
-            forms.append(re.escape(f"{s} million"))
-    return "(?:" + "|".join(forms) + ")" if len(forms) > 1 else forms[0]
+    forms = [re.escape(a) + r"(?:\.0+)?"]
+    for unit, mult in EN_MULTIPLIERS.items():
+        if v >= mult // 10 and v % (mult // 1_000) == 0:
+            q, r = divmod(int(v), mult)
+            if r == 0:
+                forms.append(re.escape(f"{q:,}") + r"(?:\.0+)?\s+" + unit)
+            else:
+                dec = str(r).zfill(len(str(mult)) - 1).rstrip("0")
+                forms.append(re.escape(f"{q:,}.{dec}") + r"0*\s+" + unit)
+    units = "|".join(EN_MULTIPLIERS)
+    return "(?:" + "|".join(forms) + rf")(?![.,]?\d)(?!\s+(?:{units})\b)"
 
 
 def fr_amount(v):
@@ -208,7 +216,9 @@ FR_PATTERNS = [
 EN_FLOOR = re.compile(r"amount, if any, determined by the formula")
 FR_FLOOR = re.compile(r"somme positive obtenue par la formule")
 
-EN_AMOUNTS = re.compile(r"\$([\d,]+(?:\.\d+)?)(?:\s+(million|billion))?\b")
+EN_AMOUNTS = re.compile(
+    rf"\$([\d,]+(?:\.\d+)?)(?:\s+({'|'.join(EN_MULTIPLIERS)}))?\b"
+)
 FR_AMOUNTS = re.compile(r"(\d{1,3}(?: \d{3})+|\d+)\s*\$")
 
 
@@ -232,7 +242,7 @@ def text_amounts(text, amount_re):
         try:
             val = Fraction(m.group(1).replace(",", "").replace(" ", ""))
             if m.lastindex and m.lastindex >= 2 and m.group(2):
-                val *= {"million": 1_000_000, "billion": 1_000_000_000}[m.group(2).lower()]
+                val *= EN_MULTIPLIERS[m.group(2).lower()]
             vals.add(val)
         except Exception:
             pass
