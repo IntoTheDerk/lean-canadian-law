@@ -586,30 +586,27 @@ DATA = [
         amounts=[["6 months after year-end s. 217(2) election deadline", 6, 1]],
     ),
     R(
-        "ITA-218.3-2",
-        "218.3(2)",
+        "ITA-218.3-2A",
+        "218.3(2)(a)",
         "218.3",
-        "duty",
-        "a non-resident investor holding a Canadian property mutual fund "
-        "investment (and its payer)",
-        "Part XIII.2 tax: where a payer pays or credits an assessable "
-        "distribution to a non-resident investor holding a Canadian property "
-        "mutual fund investment (defined in s. 218.3(1), named gap), (a) the "
-        "investor is deemed (other than for s. 150) to dispose of an identical "
-        "TCP with nil ACB for proceeds equal to the distribution, (b) the "
-        "investor is liable for 15% tax on the resulting gain (for greater "
-        "certainty under s. 40), and (c) the payer shall, notwithstanding any "
-        "agreement or law to the contrary, withhold 15%, remit immediately, "
-        "and submit a prescribed statement. Typed formula computes 15% x "
-        "assessableDistribution (prose conditions marked debt).",
+        "definition",
+        "the Act",
+        "Part XIII.2 deemed disposition: if a payer pays or credits an "
+        "assessable distribution to a non-resident investor holding a Canadian "
+        "property mutual fund investment (defined in s. 218.3(1), named gap), "
+        "the investor is deemed (for the Act other than s. 150) to have "
+        "disposed at that time, for proceeds equal to the assessable "
+        "distribution, of a property that is taxable Canadian property with "
+        "nil ACB and otherwise identical to the investment (prose conditions "
+        "marked debt).",
         [
             "Payer pays or credits an assessable distribution to a "
             "non-resident investor holding a Canadian property mutual fund "
             "investment"
         ],
-        "the non-resident investor is liable to pay an income tax of 15% on "
-        "the amount of any gain (for greater certainty as determined under "
-        "section 40) from the disposition; and",
+        "the non-resident investor is deemed for the purposes of this Act, "
+        "other than section 150, to have disposed at that time, for proceeds "
+        "equal to the amount of the assessable distribution, of a property",
         overrides=[
             E(
                 "deeming",
@@ -617,14 +614,70 @@ DATA = [
                 "TCP (other than for s. 150)",
                 "is deemed for the purposes of this Act, other than section "
                 "150, to have disposed at that time",
-                "Deems a capital gain equal to the assessable distribution.",
+                "Deems a disposition of nil-ACB taxable Canadian property for "
+                "proceeds equal to the assessable distribution.",
             ),
+        ],
+    ),
+    R(
+        "ITA-218.3-2B",
+        "218.3(2)(b)",
+        "218.3",
+        "duty",
+        "a non-resident investor holding a Canadian property mutual fund "
+        "investment",
+        "Part XIII.2 investor tax liability: where a payer pays or credits an "
+        "assessable distribution to a non-resident investor holding a Canadian "
+        "property mutual fund investment (defined in s. 218.3(1), named gap), "
+        "the investor is liable to pay an income tax of 15% on the amount of "
+        "any gain (for greater certainty as determined under section 40) from "
+        "the paragraph 218.3(2)(a) deemed disposition. Typed formula computes "
+        "15% x gain (prose conditions marked debt).",
+        [
+            "Payer pays or credits an assessable distribution to a "
+            "non-resident investor holding a Canadian property mutual fund "
+            "investment",
+            "Gain from the paragraph 218.3(2)(a) deemed disposition is "
+            "determined under section 40",
+        ],
+        "the non-resident investor is liable to pay an income tax of 15% on "
+        "the amount of any gain (for greater certainty as determined under "
+        "section 40) from the disposition; and",
+        overrides=[
             E(
                 "forGreaterCertainty",
                 "section 40 gain determination",
                 "for greater certainty as determined under section 40",
                 "Confirms gain is computed under section 40.",
             ),
+        ],
+        formula={"rate": ["15/100", {"var": "gain"}]},
+        amounts=[["15% Part XIII.2 tax rate on s. 40 gain", 15, 100]],
+        defLinks=["ITA-218.3-2A"],
+    ),
+    R(
+        "ITA-218.3-2C",
+        "218.3(2)(c)",
+        "218.3",
+        "duty",
+        "a payer paying or crediting an assessable distribution to a "
+        "non-resident investor",
+        "Part XIII.2 withholding duty: where a payer pays or credits an "
+        "assessable distribution to a non-resident investor holding a Canadian "
+        "property mutual fund investment (defined in s. 218.3(1), named gap), "
+        "the payer shall, notwithstanding any agreement or law to the "
+        "contrary, (i) deduct or withhold 15% from the amount paid or "
+        "credited, (ii) immediately remit that amount to the Receiver General "
+        "on behalf of the investor on account of the tax, and (iii) submit "
+        "with the remittance a statement in prescribed form. Typed formula "
+        "computes 15% x assessableDistribution (prose conditions marked debt).",
+        [
+            "Payer pays or credits an assessable distribution to a "
+            "non-resident investor holding a Canadian property mutual fund "
+            "investment"
+        ],
+        "the payer shall, notwithstanding any agreement or law to the contrary,",
+        overrides=[
             E(
                 "notwithstanding",
                 "any agreement or law to the contrary",
@@ -634,7 +687,7 @@ DATA = [
             ),
         ],
         formula={"rate": ["15/100", {"var": "assessableDistribution"}]},
-        amounts=[["15% Part XIII.2 tax and withholding rate", 15, 100]],
+        amounts=[["15% Part XIII.2 withholding rate", 15, 100]],
     ),
     # =========================================================================
     # FOREIGN AFFILIATES (ss. 90-95, 113)
@@ -1405,9 +1458,9 @@ theorem golden_212_1_1_1_boot_within_puc :
     isEq (evalRule rule_ITA_212_1_1_1 [("nonShareFmv", ⟨80000, 1⟩), ("subjectPuc", ⟨100000, 1⟩)]) ⟨0, 1⟩ = true := by
   decide
 
--- 7. s. 218.3(2): Part XIII.2 15% tax on $20,000 mutual fund assessable distribution = $3,000
+-- 7. s. 218.3(2)(c): Part XIII.2 15% withholding on $20,000 mutual fund assessable distribution = $3,000
 theorem golden_218_3_2_pmfi :
-    isEq (evalRule rule_ITA_218_3_2 [("assessableDistribution", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
+    isEq (evalRule rule_ITA_218_3_2C [("assessableDistribution", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
   decide
 
 -- 8. s. 91(4): corporate RTF=4, FAT=$15,000 -> grossed-up $60,000 vs $100,000 FAPI -> $60,000 deduction

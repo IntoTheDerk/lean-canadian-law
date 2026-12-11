@@ -166,9 +166,9 @@ theorem actingServices_23pct_le_25pct {a : Amount} (ha : Nonneg a) :
   exact rate_le_rate ha (by unfold ale; decide)
 
 theorem partXIII2_15pct_le_25pct {a : Amount} (ha : Nonneg a) :
-    ale (ruleFormula rule_ITA_218_3_2 [("assessableDistribution", a)])
+    ale (ruleFormula rule_ITA_218_3_2C [("assessableDistribution", a)])
         (ruleFormula rule_ITA_212_1 [("amount", a)]) := by
-  unfold ruleFormula rule_ITA_218_3_2 rule_ITA_212_1
+  unfold ruleFormula rule_ITA_218_3_2C rule_ITA_212_1
   simp only [Option.map, Option.getD, evalExpr, lookupAmount, beq_self_eq_true, reduceIte]
   exact rate_le_rate ha (by unfold ale; decide)
 

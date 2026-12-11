@@ -431,12 +431,12 @@
     "defLinks": []
   },
   {
-    "id": "ITA-218.3-2",
-    "provision": "218.3(2)",
+    "id": "ITA-218.3-2A",
+    "provision": "218.3(2)(a)",
     "section": "218.3",
-    "kind": "duty",
-    "actor": "a non-resident investor holding a Canadian property mutual fund investment (and its payer)",
-    "statement": "Part XIII.2 tax: where a payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (defined in s. 218.3(1), named gap), (a) the investor is deemed (other than for s. 150) to dispose of an identical TCP with nil ACB for proceeds equal to the distribution, (b) the investor is liable for 15% tax on the resulting gain (for greater certainty under s. 40), and (c) the payer shall, notwithstanding any agreement or law to the contrary, withhold 15%, remit immediately, and submit a prescribed statement. Typed formula computes 15% x assessableDistribution (prose conditions marked debt).",
+    "kind": "definition",
+    "actor": "the Act",
+    "statement": "Part XIII.2 deemed disposition: if a payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (defined in s. 218.3(1), named gap), the investor is deemed (for the Act other than s. 150) to have disposed at that time, for proceeds equal to the assessable distribution, of a property that is taxable Canadian property with nil ACB and otherwise identical to the investment (prose conditions marked debt).",
     "conditions": [
       "Payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment"
     ],
@@ -446,15 +446,65 @@
         "target": "assessable distribution, as proceeds of disposition of nil-ACB TCP (other than for s. 150)",
         "targetEncoded": false,
         "words": "is deemed for the purposes of this Act, other than section 150, to have disposed at that time",
-        "note": "Deems a capital gain equal to the assessable distribution."
-      },
+        "note": "Deems a disposition of nil-ACB taxable Canadian property for proceeds equal to the assessable distribution."
+      }
+    ],
+    "quote": "the non-resident investor is deemed for the purposes of this Act, other than section 150, to have disposed at that time, for proceeds equal to the amount of the assessable distribution, of a property",
+    "formula": null,
+    "amounts": [],
+    "defLinks": []
+  },
+  {
+    "id": "ITA-218.3-2B",
+    "provision": "218.3(2)(b)",
+    "section": "218.3",
+    "kind": "duty",
+    "actor": "a non-resident investor holding a Canadian property mutual fund investment",
+    "statement": "Part XIII.2 investor tax liability: where a payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (defined in s. 218.3(1), named gap), the investor is liable to pay an income tax of 15% on the amount of any gain (for greater certainty as determined under section 40) from the paragraph 218.3(2)(a) deemed disposition. Typed formula computes 15% x gain (prose conditions marked debt).",
+    "conditions": [
+      "Payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment",
+      "Gain from the paragraph 218.3(2)(a) deemed disposition is determined under section 40"
+    ],
+    "overrides": [
       {
         "kind": "forGreaterCertainty",
         "target": "section 40 gain determination",
         "targetEncoded": false,
         "words": "for greater certainty as determined under section 40",
         "note": "Confirms gain is computed under section 40."
-      },
+      }
+    ],
+    "quote": "the non-resident investor is liable to pay an income tax of 15% on the amount of any gain (for greater certainty as determined under section 40) from the disposition; and",
+    "formula": {
+      "rate": [
+        "15/100",
+        {
+          "var": "gain"
+        }
+      ]
+    },
+    "amounts": [
+      [
+        "15% Part XIII.2 tax rate on s. 40 gain",
+        15,
+        100
+      ]
+    ],
+    "defLinks": [
+      "ITA-218.3-2A"
+    ]
+  },
+  {
+    "id": "ITA-218.3-2C",
+    "provision": "218.3(2)(c)",
+    "section": "218.3",
+    "kind": "duty",
+    "actor": "a payer paying or crediting an assessable distribution to a non-resident investor",
+    "statement": "Part XIII.2 withholding duty: where a payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (defined in s. 218.3(1), named gap), the payer shall, notwithstanding any agreement or law to the contrary, (i) deduct or withhold 15% from the amount paid or credited, (ii) immediately remit that amount to the Receiver General on behalf of the investor on account of the tax, and (iii) submit with the remittance a statement in prescribed form. Typed formula computes 15% x assessableDistribution (prose conditions marked debt).",
+    "conditions": [
+      "Payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment"
+    ],
+    "overrides": [
       {
         "kind": "notwithstanding",
         "target": "any agreement or law to the contrary",
@@ -463,7 +513,7 @@
         "note": "Part XIII.2 15% withholding duty overrides private contracts and contrary laws."
       }
     ],
-    "quote": "the non-resident investor is liable to pay an income tax of 15% on the amount of any gain (for greater certainty as determined under section 40) from the disposition; and",
+    "quote": "the payer shall, notwithstanding any agreement or law to the contrary,",
     "formula": {
       "rate": [
         "15/100",
@@ -474,7 +524,7 @@
     },
     "amounts": [
       [
-        "15% Part XIII.2 tax and withholding rate",
+        "15% Part XIII.2 withholding rate",
         15,
         100
       ]
