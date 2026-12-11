@@ -67,6 +67,7 @@ VARS = {
     "electedAmount", "priorGains31", "priorLosses312", "acbInterest",
     "gainA", "gainB", "excessC", "gainLossBase", "monthRatio",
     "signedA", "lossesB", "gainsC", "qAmount", "exemptBalance", "totalD",
+    "lossOtherwise", "assistance", "priorAmounts", "totalActualGains", "exemptionThreshold",
     # s. 43
     "landAcb",
     # s. 44
@@ -154,7 +155,7 @@ DATA = [
     # =====================================================================
     rule(
         "ITA-38.1-A", "38.1", "38.1", "definition", ACT,
-        "Where a taxpayer acquires a property (the “acquired property”) included in a flow-through share class of property in a transaction or series to which any of s. 51, ss. 73(1), 85(1) and (2) and 85.1(1), ss. 86 and 87 and ss. 88(1) and 98(3) apply, and the transfer is part of a gifting arrangement (s. 237.1, a named gap), or of a transaction or series to which s. 98(3) applies, or the transferor is a person with whom the taxpayer was not dealing at arm's length (s. 251, a named gap) at the time of the acquisition, there is added at the time of the transfer to the taxpayer's exemption threshold in respect of the flow-through share class of property, and deducted from the transferor's, the amount A x B, where A is the amount by which the transferor's exemption threshold immediately before that time exceeds the transferor's capital gain, if any, from the transfer (excessThreshold), and B is the proportion (fmvRatio) that the fair market value of the acquired property immediately before the transfer is of the fair market value of all the transferor's property then included in the flow-through share class of property. Formula: excessThreshold x fmvRatio; the expression type has no division by a variable, so B is supplied as one exact amount, as the core block supplies prFraction. “Flow-through share class of property” and “exemption threshold” (s. 54) are named gaps, registered in the unclaimed block ita-capital-gains-definitions.",
+        "Where a taxpayer acquires a property (the “acquired property”) included in a flow-through share class of property in a transaction or series to which any of s. 51, ss. 73(1), 85(1) and (2) and 85.1(1), ss. 86 and 87 and ss. 88(1) and 98(3) apply, and the transfer is part of a gifting arrangement (s. 237.1, a named gap), or of a transaction or series to which s. 98(3) applies, or the transferor is a person with whom the taxpayer was not dealing at arm's length (s. 251, a named gap) at the time of the acquisition, there is added at the time of the transfer to the taxpayer's exemption threshold in respect of the flow-through share class of property, and deducted from the transferor's, the amount A x B, where A is the amount by which the transferor's exemption threshold immediately before that time exceeds the transferor's capital gain, if any, from the transfer (excessThreshold), and B is the proportion (fmvRatio) that the fair market value of the acquired property immediately before the transfer is of the fair market value of all the transferor's property then included in the flow-through share class of property. Formula: excessThreshold x fmvRatio; the expression type has no division by a variable, so B is supplied as one exact amount, as the core block supplies prFraction. A is an excess amount — the amount by which the threshold exceeds the gain — so A is nil where the gain equals or exceeds the threshold, and excessThreshold is supplied as that nonnegative excess; the “if any” in the text attaches to the transferor's capital gain, not to A. “Flow-through share class of property” and “exemption threshold” (s. 54) are named gaps, registered in the unclaimed block ita-capital-gains-definitions.",
         conditions=[
             "the acquired property is included in a flow-through share class of property",
             "the transaction or series is one to which a listed rollover provision applies",
@@ -251,7 +252,7 @@ DATA = [
     ),
     rule(
         "ITA-39-2.2", "39(2.2)", "39", "definition", ACT,
-        "For the purposes of ss. 39(2.1) and (2.3), “qualifying entity” means (a) where the borrowing party is a corporation: the borrowing party; a corporation resident in Canada of which the borrowing party is a subsidiary wholly-owned corporation (s. 87(1.4), a named gap), or which is a subsidiary wholly-owned corporation of such a corporation; a corporation resident in Canada each share of which is owned by the borrowing party or by such a corporation, or all or substantially all of whose capital stock is owned by corporations resident in Canada that are borrowing parties in respect of the creditor affiliate because of s. 90(7); or a partnership each member of which is such a corporation or such a partnership; and (b) where the borrowing party is a partnership: the borrowing party; the parent corporation or its subsidiary wholly-owned corporation, where each member of the borrowing party (looking through partnership members) is the parent or its subsidiary wholly-owned corporation; or a partnership each member of which is the borrowing party, such a corporation, or such a partnership.",
+        "For the purposes of ss. 39(2.1) and (2.3), “qualifying entity” means (a) where the borrowing party is a corporation: the borrowing party; a corporation resident in Canada of which the borrowing party is a subsidiary wholly-owned corporation (s. 87(1.4), a named gap), or of which a corporation described in para. (a)(ii) itself is a subsidiary wholly-owned corporation (the description in para. (a)(ii) is recursive: a corporation described in it grounds the next one); a corporation resident in Canada each share of which is owned by the borrowing party or by such a corporation, or all or substantially all of whose capital stock is owned by corporations resident in Canada that are borrowing parties in respect of the creditor affiliate because of s. 90(7); or a partnership each member of which is such a corporation or such a partnership; and (b) where the borrowing party is a partnership: the borrowing party; the parent corporation or its subsidiary wholly-owned corporation, where each member of the borrowing party (looking through partnership members) is the parent or its subsidiary wholly-owned corporation; or a partnership each member of which is the borrowing party, such a corporation, or such a partnership.",
         quote="For purposes of subsections (2.1) and (2.3), qualifying entity means (a) in the case of a borrowing party that is a corporation, (i) the borrowing party,",
     ),
     rule(
@@ -277,6 +278,7 @@ DATA = [
         conditions=[
             "the taxpayer issued the bond, debenture or similar obligation",
             "the taxpayer later purchased it in the open market, in the normal manner, in a taxation year and after 1971",
+            "the amount counts only to the extent that it would not, if s. 3 were read in the manner described in para. 39(1)(a) and this Act were read without reference to ss. 80(12) and (13), be included in computing the taxpayer's income for the year or any other taxation year (the closing words of s. 39(3), which limit paras. (a) and (b) alike)",
         ],
         overrides=[
             edge("deeming", "a capital gain of the taxpayer from the disposition of a capital property",
@@ -325,6 +327,14 @@ DATA = [
     rule(
         "ITA-39-4.1", "39(4.1)", "39", "definition", ACT,
         "For the purpose of determining the income of a taxpayer who is a member of a partnership, ss. 39(4) and (5) apply as if (a) every Canadian security (ITA-39-6) owned by the partnership were owned by the taxpayer, and (b) every Canadian security disposed of by the partnership in a fiscal period of the partnership were disposed of by the taxpayer at the end of that fiscal period. A read-as application rule carried as a definition by the pilot convention.",
+        overrides=[
+            edge("deeming", "a Canadian security owned by a partnership",
+                 "apply as if (a) every Canadian security owned by the partnership were owned by the taxpayer",
+                 "para. (a): partnership securities are read as the member's own; the target is a subject matter."),
+            edge("deeming", "a Canadian security disposed of by a partnership",
+                 "every Canadian security disposed of by the partnership in a fiscal period of the partnership were disposed of by the taxpayer at the end of that fiscal period",
+                 "para. (b): partnership dispositions are read as the member's, at the end of the fiscal period."),
+        ],
         quote="For the purpose of determining the income of a taxpayer who is a member of a partnership, subsections 39(4) and 39(5) apply as if (a) every Canadian security owned by the partnership were owned by the taxpayer; and (b) every Canadian security disposed of by the partnership in a fiscal period of the partnership were disposed of by the taxpayer at the end of that fiscal period.",
         def_links=["ITA-39-6"],
     ),
@@ -387,6 +397,7 @@ DATA = [
         quote="In computing the business investment loss of a taxpayer who is an individual (other than a trust) for a taxation year from the disposition of a particular property, there shall be deducted an amount equal to the lesser of (a) the amount that would be the taxpayer’s business investment loss for the year from the disposition of that particular property if paragraph 39(1)(c) were read without reference to subparagraph 39(1)(c)(viii), and (b) the amount, if any, by which the total of",
         formula=lesser(var("bilBeforeDeduction"),
                        excess(var("creditsGross"), var("priorDeductions"))),
+        amounts=[("lifetime_deduction_multiple", 2, 1), ("transition_multiple_3_2", 3, 2), ("transition_multiple_4_3", 4, 3)],
     ),
     rule(
         "ITA-39-10", "39(10)", "39", "definition", ACT,
@@ -398,6 +409,7 @@ DATA = [
         quote="In computing the business investment loss of a trust for a taxation year from the disposition of a particular property, there shall be deducted an amount equal to the lesser of (a) the amount that would be the trust’s business investment loss for the year from the disposition of that particular property if paragraph 39(1)(c) were read without reference to subparagraph 39(1)(c)(viii), and (b) the amount, if any, by which the total of",
         formula=lesser(var("bilBeforeDeduction"),
                        excess(var("creditsGross"), var("priorDeductions"))),
+        amounts=[("lifetime_deduction_multiple", 2, 1), ("transition_multiple_3_2", 3, 2), ("transition_multiple_4_3", 4, 3)],
     ),
     rule(
         "ITA-39-11", "39(11)", "39", "definition", ACT,
@@ -471,7 +483,7 @@ DATA += [
     ),
     rule(
         "ITA-39.1-2", "39.1(2)", "39.1", "definition", ACT,
-        "Where at any time after February 22, 1994 an individual disposes of an interest in or a share of the capital stock of a flow-through entity (ITA-39.1-1FTE), the individual's capital gain, if any, otherwise determined for a taxation year from the disposition is reduced by such amount as the individual claims, not exceeding A - B - C, where A is the exempt capital gains balance (ITA-39.1-1ECGB) of the individual for the year in respect of the entity (ecgb), B is twice the amount claimed under s. 39.1(3) for the year in respect of the entity if the entity made a s. 104(21) designation in respect of the individual, twice the amount claimed under s. 39.1(4) if the entity is a partnership, and in any other case the amount claimed under s. 39.1(6) (bAmt, supplied as the B amount so determined), and C is the total of all reductions under this subsection in the individual's capital gains otherwise determined for the year from dispositions of other interests in or shares of the entity (cReductions). Formula (the cap): excess(excess(ecgb, bAmt), cReductions).",
+        "Where at any time after February 22, 1994 an individual disposes of an interest in or a share of the capital stock of a flow-through entity (ITA-39.1-1FTE), the individual's capital gain, if any, otherwise determined for a taxation year from the disposition is reduced by such amount as the individual claims, not exceeding A - B - C, where A is the exempt capital gains balance (ITA-39.1-1ECGB) of the individual for the year in respect of the entity (ecgb), B is twice the amount claimed under s. 39.1(3) for the year in respect of the entity if the entity made a s. 104(21) designation in respect of the individual, twice the amount claimed under s. 39.1(4) if the entity is a partnership, and in any other case the amount claimed under s. 39.1(6) (bAmt, supplied as the B amount so determined), and C is the total of all reductions under this subsection in the individual's capital gains otherwise determined for the year from dispositions of other interests in or shares of the entity (cReductions). Formula (the cap): excess(excess(ecgb, bAmt), cReductions). The text states the bare formula A - B - C with no floor words; the floor at nil rests on s. 257 (encoded at ITA-257 in ita-capital-gains-core): the cap is an amount determined by an algebraic formula, and a reduction claim cannot exceed a nil cap. This is the same s. 257 convention the core block applies to ss. 39(1.1)(b), (c) and 40(2)(b).",
         conditions=[
             "the disposition is at a time after February 22, 1994",
             "the reduction is the amount the individual claims, not exceeding the formula amount",
@@ -690,7 +702,7 @@ DATA += [
     ),
     rule(
         "ITA-40-2I", "40(2)(i)", "40", "definition", ACT,
-        "Notwithstanding s. 40(1), where at a particular time a taxpayer has disposed of a share of the capital stock of a corporation that was at any time a prescribed venture capital corporation or a prescribed labour-sponsored venture capital corporation, or a share of a taxable Canadian corporation (taxable Canadian property, s. 248(1), is a named gap for the related term) that was held in a prescribed stock savings plan, or of a property substituted for such a share, the taxpayer's loss from the disposition is deemed to be the amount, if any, by which (i) the loss otherwise determined exceeds (ii) the amount, if any, by which (A) the amount of prescribed assistance that the taxpayer (or a person with whom the taxpayer was not dealing at arm's length, s. 251, a named gap) received or is entitled to receive in respect of the share exceeds (B) the total of all amounts determined under subpara. 40(2)(i)(i) in respect of any disposition of the share or of the substituted property before the particular time by the taxpayer or by a person not dealing at arm's length with the taxpayer.",
+        "Notwithstanding s. 40(1), where at a particular time a taxpayer has disposed of a share of the capital stock of a corporation that was at any time a prescribed venture capital corporation or a prescribed labour-sponsored venture capital corporation, or a share of a taxable Canadian corporation (“taxable Canadian corporation”, s. 248(1), a named gap) that was held in a prescribed stock savings plan, or of a property substituted for such a share, the taxpayer's loss from the disposition is deemed to be the amount, if any, by which (i) the loss otherwise determined (lossOtherwise) exceeds (ii) the amount, if any, by which (A) the amount of prescribed assistance that the taxpayer (or a person with whom the taxpayer was not dealing at arm's length, s. 251, a named gap) received or is entitled to receive in respect of the share (assistance) exceeds (B) the total of all amounts determined under subpara. 40(2)(i)(i) (priorAmounts) in respect of any disposition of the share or of the substituted property before the particular time by the taxpayer or by a person not dealing at arm's length with the taxpayer. Formula: excess(lossOtherwise, excess(assistance, priorAmounts)).",
         conditions=[
             "the share is one of the prescribed-corporation or prescribed-plan shares described, or a property substituted for one",
         ],
@@ -702,6 +714,7 @@ DATA += [
                  "the taxpayer’s loss from the disposition thereof shall be deemed to be the amount, if any, by which",
                  "the deeming target is a subject matter."),
         ],
+        formula=excess(var("lossOtherwise"), excess(var("assistance"), var("priorAmounts"))),
         quote="the taxpayer’s loss from the disposition thereof shall be deemed to be the amount, if any, by which (i) the loss otherwise determined exceeds (ii) the amount, if any, by which (A) the amount of prescribed assistance that the taxpayer (or a person with whom the taxpayer was not dealing at arm’s length) received or is entitled to receive in respect of the share exceeds (B) the total of all amounts determined under subparagraph 40(2)(i)(i) in respect of any disposition of the share or of the property substituted for the share before the particular time by the taxpayer or by a person with whom the taxpayer was not dealing at arm’s length.",
     ),
     # =====================================================================
@@ -752,7 +765,7 @@ DATA += [
     ),
     rule(
         "ITA-40-3.11", "40(3.11)", "40", "definition", ACT,
-        "For the purpose of s. 40(3.1), the amount determined at any time in respect of a member's interest in a partnership is A - B, where A is the total of (a) all amounts required by s. 53(2) to be deducted in computing the adjusted cost base to the member of the interest at that time (deductions532) and (b) if the member is a member of a professional partnership (ITA-40-3.111) and that time is the end of the fiscal period, the amount referred to in subpara. 53(2)(c)(i) in respect of the member for that fiscal period (profAmt532); and B is the total of (a) the cost to the member of the interest determined for the purpose of computing its adjusted cost base at that time (cost), (b) all amounts required by s. 53(1) to be added to that cost (additions531), and (c) in the professional partnership case, the amount referred to in subpara. 53(1)(e)(i) for that fiscal period (profAmt531). Formula: excess(deductions532 + profAmt532, (cost + additions531) + profAmt531); the professional-partnership amounts are nil outside that case, and the text's A - B is floored here by the excess operation because the amount feeds the deemed gain of s. 40(3.1).",
+        "For the purpose of s. 40(3.1), the amount determined at any time in respect of a member's interest in a partnership is A - B, where A is the total of (a) all amounts required by s. 53(2) to be deducted in computing the adjusted cost base to the member of the interest at that time (deductions532) and (b) if the member is a member of a professional partnership (ITA-40-3.111) and that time is the end of the fiscal period, the amount referred to in subpara. 53(2)(c)(i) in respect of the member for that fiscal period (profAmt532); and B is the total of (a) the cost to the member of the interest determined for the purpose of computing its adjusted cost base at that time (cost), (b) all amounts required by s. 53(1) to be added to that cost (additions531), and (c) in the professional partnership case, the amount referred to in subpara. 53(1)(e)(i) for that fiscal period (profAmt531). Formula: excess(deductions532 + profAmt532, (cost + additions531) + profAmt531); the professional-partnership amounts are nil outside that case, and the text's bare A - B is floored here by the excess operation under s. 257 (encoded at ITA-257 in ita-capital-gains-core): the amount is determined by an algebraic formula, so where B exceeds A the amount that feeds the deemed gain of s. 40(3.1) is nil, not a negative amount.",
         conditions=[
             "the para. A(b) and B(c) professional-partnership amounts enter only for a member of a professional partnership at the end of the fiscal period",
         ],
@@ -831,7 +844,7 @@ DATA += [
     ),
     rule(
         "ITA-40-3.16", "40(3.16)", "40", "definition", ACT,
-        "For the purpose of s. 40(3.15), an amount is considered not to be substantial where (a) it was raised under a written agreement entered into by the partnership before February 22, 1994 and expended on the expenditures contemplated by the agreement before 1995 (or before March 2, 1995 for the prescribed film productions described), or was used before 1995 (or March 2, 1995 for such a production) to make an expenditure required by such an agreement, or to repay a loan, debt or contribution of capital received or incurred for such an expenditure; (b) it was raised before 1995 under a prospectus, preliminary prospectus, offering memorandum or registration statement filed before February 22, 1994 with a public authority in Canada under Canadian or provincial securities legislation and, where required, accepted for filing, and expended before 1995 (or March 2, 1995 for such a film production) on the expenditures contemplated by the filed document; (c) it was raised before 1995 under an offering memorandum distributed as part of an offering where the memorandum completely or substantially completely described the securities and the terms, was distributed and solicitations made before February 22, 1994, the sale was substantially in accordance with it, and the funds are expended in accordance with it before 1995 (or March 2, 1995 for such a film production); or (d) it was used for an activity carried on by the partnership on February 22, 1994, but not for a significant expansion of the activity nor for the acquisition or production of a film production.",
+        "For the purpose of s. 40(3.15), an amount is considered not to be substantial where (a) one of four branches: (i) it was raised under a written agreement entered into by the partnership before February 22, 1994 to issue an interest in the partnership and was expended on the expenditures contemplated by the agreement before 1995 (or before March 2, 1995 for the prescribed film productions described); (ii) it was raised under another written agreement entered into before February 22, 1994 and was expended on the expenditures contemplated by it on the same timing; (iii) it was used before 1995 (or March 2, 1995 for such a production) to make an expenditure required to be made under such an agreement; or (iv) it was used to repay a loan, debt or contribution of capital that had been received or incurred in respect of such an expenditure; (b) it was raised before 1995 under a prospectus, preliminary prospectus, offering memorandum or registration statement filed before February 22, 1994 with a public authority in Canada under Canadian or provincial securities legislation and, where required, accepted for filing, and expended before 1995 (or March 2, 1995 for such a film production) on the expenditures contemplated by the filed document; (c) it was raised before 1995 under an offering memorandum distributed as part of an offering where the memorandum completely or substantially completely described the securities and the terms, was distributed and solicitations made before February 22, 1994, the sale was substantially in accordance with it, and the funds are expended in accordance with it before 1995 (or March 2, 1995 for such a film production); or (d) it was used for an activity carried on by the partnership on February 22, 1994, but not for a significant expansion of the activity nor for the acquisition or production of a film production.",
         conditions=[
             "one of paras. (a) to (d) is met, with the dates the paragraph states",
         ],
@@ -901,7 +914,7 @@ DATA += [
     ),
     rule(
         "ITA-40-3.3", "40(3.3)", "40", "definition", ACT,
-        "Application gate, carried as a definition of the reach of s. 40(3.4) (the pilot convention for gates; the strain is recorded here): s. 40(3.4) applies when (a) a corporation, trust or partnership (the transferor) disposes of a particular capital property — other than depreciable property (s. 13(21), a named gap) of a prescribed class and other than, for the foreign affiliate surplus computations described, property that is or would be excluded property (s. 95(1), a named gap) of the transferor — otherwise than in a disposition described in any of paras. (c) to (g) of the definition superficial loss in s. 54 (encoded in ita-capital-gains-core); (b) during the period that begins 30 days before and ends 30 days after the disposition, the transferor or a person affiliated with the transferor (affiliated persons, s. 251.1, a named gap) acquires a property (the substituted property) that is, or is identical to, the particular property; and (c) at the end of the period, the transferor or an affiliated person owns the substituted property.",
+        "Application gate, carried as a definition of the reach of s. 40(3.4) (the pilot convention for gates; the strain is recorded here): s. 40(3.4) applies when (a) a corporation, trust or partnership (the transferor) disposes of a particular capital property — other than depreciable property (s. 13(21), a named gap) of a prescribed class and other than, for the purposes of computing the exempt surplus or exempt deficit, hybrid surplus or hybrid deficit, and taxable surplus or taxable deficit of a foreign affiliate of a taxpayer, in respect of the taxpayer, where the transferor is the affiliate or is a partnership of which the affiliate is a member, property that is, or would be, if the transferor were a foreign affiliate of the taxpayer, excluded property (s. 95(1), a named gap) of the transferor — otherwise than in a disposition described in any of paras. (c) to (g) of the definition superficial loss in s. 54 (encoded in ita-capital-gains-core); (b) during the period that begins 30 days before and ends 30 days after the disposition, the transferor or a person affiliated with the transferor (affiliated persons, s. 251.1, a named gap) acquires a property (the substituted property) that is, or is identical to, the particular property; and (c) at the end of the period, the transferor or an affiliated person owns the substituted property.",
         conditions=[
             "the disposition is not one described in paras. (c) to (g) of the superficial loss definition",
             "the substituted property is acquired in the 61-day window from 30 days before to 30 days after the disposition",
@@ -1038,7 +1051,7 @@ DATA += [
     ),
     rule(
         "ITA-40-6.1", "40(6.1)", "40", "definition", ACT,
-        "If a trust owns property at the end of 2016, the trust is not in its first taxation year that begins after 2016 a trust described in subpara. (c.1)(iii.1) of the principal residence definition in s. 54, the trust disposes of the property after 2016, the disposition is the trust's first disposition of the property after 2016 and the trust owns the property, jointly or otherwise, continuously from the beginning of 2017 until the disposition, (a) s. 40(6) does not apply to the disposition, and (b) the trust's gain determined under para. 40(2)(b) in respect of the disposition is A + B - C, where A is the para. (2)(b) gain on the assumptions that the trust disposed of the property on December 31, 2016 for proceeds equal to its fair market value on that date and that para. (a) did not apply to that disposition (gainA), B is the para. (2)(b) gain on the assumptions that B in that paragraph is read without “one plus” and the trust acquired the property on January 1, 2017 at a cost equal to its December 31, 2016 fair market value (gainB), and C is the amount, if any, by which that fair market value exceeds the proceeds of disposition determined without reference to this subsection (excessC). Formula: (gainA + gainB) - excessC, a bare subtraction as the text states it.",
+        "If a trust owns property at the end of 2016, the trust is not in its first taxation year that begins after 2016 a trust described in subpara. (c.1)(iii.1) of the principal residence definition in s. 54, the trust disposes of the property after 2016, the disposition is the trust's first disposition of the property after 2016 and the trust owns the property, jointly or otherwise, continuously from the beginning of 2017 until the disposition, (a) s. 40(6) does not apply to the disposition, and (b) the trust's gain determined under para. 40(2)(b) in respect of the disposition is A + B - C, where A is the para. (2)(b) gain on the assumptions that the trust disposed of the property on December 31, 2016 for proceeds equal to its fair market value on that date and that para. (a) did not apply to that disposition (gainA), B is the para. (2)(b) gain on the assumptions that B in that paragraph is read without “one plus” and the trust acquired the property on January 1, 2017 at a cost equal to its December 31, 2016 fair market value (gainB), and C is the amount, if any, by which that fair market value exceeds the proceeds of disposition determined without reference to this subsection (excessC). Formula: excess(gainA + gainB, excessC): the prefatory words “the amount, if any, determined by the formula” floor the result at nil.",
         conditions=[
             "the trust owns the property at the end of 2016 and continuously from the beginning of 2017 until the disposition",
             "the trust is not a trust described in subpara. (c.1)(iii.1) of the principal residence definition in its first year beginning after 2016",
@@ -1050,7 +1063,7 @@ DATA += [
                  "para. (a) takes the disposition out of the s. 40(6) cap."),
         ],
         quote="the trust’s gain determined under paragraph (2)(b) in respect of the disposition is the amount, if any, determined by the formula A + B − C where A is the trust’s gain calculated in accordance with paragraph (2)(b) on the assumption that",
-        formula=sub(add(var("gainA"), var("gainB")), var("excessC")),
+        formula=excess(add(var("gainA"), var("gainB")), var("excessC")),
     ),
     rule(
         "ITA-40-7", "40(7)", "40", "definition", ACT,
@@ -1103,9 +1116,6 @@ DATA += [
             edge("subjectTo", "40(11)",
                  "Subsection (11) applies in computing at any particular time a taxpayer’s gain or loss",
                  "the gate edge sits on the gating provision, where the gating words appear (the pilot convention for application gates)."),
-            edge("forGreaterCertainty", "the relevant part of the foreign currency debt",
-                 "which may for greater certainty be the whole",
-                 "the relevant part may be the whole debt; the target is a subject matter, not a provision."),
         ],
         quote="Subsection (11) applies in computing at any particular time a taxpayer’s gain or loss (in this subsection and subsection (11) referred to as the “new gain” or “new loss”, as the case may be), in respect of any part (which in this subsection and subsection (11) is referred to as the “relevant part” and which may for greater certainty be the whole) of a foreign currency debt of the taxpayer, arising from a fluctuation in the value of the currency of the foreign currency debt (other than, for greater certainty, a gain or a capital loss that arises because of the application of subsection 111(12)), if at any time before the particular time the taxpayer realized a capital loss or gain in respect of the foreign currency debt because of subsection 111(12).",
     ),
@@ -1120,7 +1130,7 @@ DATA += [
     ),
     rule(
         "ITA-40-12", "40(12)", "40", "definition", ACT,
-        "If at any time a taxpayer disposes of one or more capital properties included in a flow-through share class of property (s. 54, a named gap) and subpara. 38(a.1)(i) or (iii) applies to the disposition (the actual disposition), the taxpayer is deemed to have a capital gain from a disposition at that time of another capital property equal to the lesser of (a) the taxpayer's exemption threshold at that time in respect of the flow-through share class of property, and (b) the total of the capital gains from the actual disposition (calculated without reference to this subsection).",
+        "If at any time a taxpayer disposes of one or more capital properties included in a flow-through share class of property (s. 54, a named gap) and subpara. 38(a.1)(i) or (iii) applies to the disposition (the actual disposition), the taxpayer is deemed to have a capital gain from a disposition at that time of another capital property equal to the lesser of (a) the taxpayer's exemption threshold at that time in respect of the flow-through share class of property, and (b) the total of the capital gains from the actual disposition (calculated without reference to this subsection) (totalActualGains). Formula: lesser(exemptionThreshold, totalActualGains).",
         conditions=[
             "the disposition is of capital property included in a flow-through share class of property",
             "subpara. 38(a.1)(i) or (iii) applies to the disposition",
@@ -1130,6 +1140,7 @@ DATA += [
                  "the taxpayer is deemed to have a capital gain from a disposition at that time of another capital property equal to the lesser of",
                  "the deeming target is a subject matter."),
         ],
+        formula=lesser(var("exemptionThreshold"), var("totalActualGains")),
         quote="If at any time a taxpayer disposes of one or more capital properties that are included in a flow-through share class of property and subparagraph 38(a.1)(i) or (iii) applies to the disposition (in this subsection referred to as the “actual disposition”), then the taxpayer is deemed to have a capital gain from a disposition at that time of another capital property equal to the lesser of (a) the taxpayer’s exemption threshold at that time in respect of the flow-through share class of property, and (b) the total of all amounts each of which is a capital gain from the actual disposition (for greater certainty, calculated without reference to this subsection).",
     ),
     rule(
@@ -1250,9 +1261,6 @@ DATA += [
             edge("deeming", "the portion of the adjusted cost base of the land attributable to the covenant, easement or servitude",
                  "is deemed to be equal to the amount determined by the formula A × B/C where A is the adjusted cost base to the taxpayer of the land immediately before the disposition, B is the amount determined under subsection 110.1(5) or 118.1(12) in respect of the disposition, and C is the fair market value of the land immediately before the disposition",
                  "para. (a) deeming; the target is a subject matter."),
-            edge("forGreaterCertainty", "the cost to the taxpayer of the land",
-                 "for greater certainty, the cost to the taxpayer of the land shall be reduced at the time of the disposition by the amount determined under paragraph (a)",
-                 "para. (b) states the cost reduction for greater certainty; the target is a subject matter."),
         ],
         quote="the portion of the adjusted cost base to the taxpayer of the land immediately before the disposition that can reasonably be regarded as attributable to the covenant, easement or servitude, as the case may be, is deemed to be equal to the amount determined by the formula A × B/C where A is the adjusted cost base to the taxpayer of the land immediately before the disposition, B is the amount determined under subsection 110.1(5) or 118.1(12) in respect of the disposition, and C is the fair market value of the land immediately before the disposition; and (b) for greater certainty, the cost to the taxpayer of the land shall be reduced at the time of the disposition by the amount determined under paragraph (a).",
         formula=mul(var("landAcb"), var("bcRatio")),
@@ -1317,7 +1325,7 @@ DATA += [
     ),
     rule(
         "ITA-44-1F", "44(1)", "44", "definition", ACT,
-        "Under an election in s. 44(1) (ITA-44-1), (f) the cost to the taxpayer (or, for depreciable property (s. 13(21), a named gap), the capital cost) of the replacement property at any time after the taxpayer disposed of the former property is deemed to be (i) its cost (or capital cost) otherwise determined (replacementCost), minus (ii) the amount, if any, by which the clause 44(1)(e)(i)(A) amount (clauseA) exceeds the clause 44(1)(e)(i)(B) amount (clauseB) (see ITA-44-1E). Formula: excess(replacementCost, excess(clauseA, clauseB)); the excess operation states the “amount, if any” floor of clause (ii) and the deemed cost cannot go below nil on these inputs.",
+        "Under an election in s. 44(1) (ITA-44-1), (f) the cost to the taxpayer (or, for depreciable property (s. 13(21), a named gap), the capital cost) of the replacement property at any time after the taxpayer disposed of the former property is deemed to be (i) its cost (or capital cost) otherwise determined (replacementCost), minus (ii) the amount, if any, by which the clause 44(1)(e)(i)(A) amount (clauseA) exceeds the clause 44(1)(e)(i)(B) amount (clauseB) (see ITA-44-1E). Formula: sub(replacementCost, excess(clauseA, clauseB)). The inner excess states the “amount, if any” floor of clause (ii); the outer operation is the text's bare “minus”, which carries no floor words, so it is a bare subtraction, and on inputs where clause (ii) exceeds the cost otherwise determined the encoded deemed cost goes negative. That is a finding about the text as encoded, recorded here and in the block's property file, and not changed.",
         conditions=[
             "an election under s. 44(1) is in effect (ITA-44-1)",
             "the time is after the disposition of the former property",
@@ -1328,7 +1336,7 @@ DATA += [
                  "para. (f) deeming; the target is a subject matter."),
         ],
         quote="the cost to the taxpayer or, in the case of depreciable property, the capital cost to the taxpayer, of the taxpayer’s replacement property at any time after the time the taxpayer disposed of the taxpayer’s former property, shall be deemed to be (i) the cost to the taxpayer or, in the case of depreciable property, the capital cost to the taxpayer of the taxpayer’s replacement property otherwise determined, minus (ii) the amount, if any, by which the amount determined under clause 44(1)(e)(i)(A) exceeds the amount determined under clause 44(1)(e)(i)(B).",
-        formula=excess(var("replacementCost"), excess(var("clauseA"), var("clauseB"))),
+        formula=sub(var("replacementCost"), excess(var("clauseA"), var("clauseB"))),
         def_links=["ITA-44-1", "ITA-44-1E"],
     ),
     rule(
@@ -1344,7 +1352,7 @@ DATA += [
             "because of s. 73(3), the s. 73(3.1) rules applied to the taxpayer and a child of the taxpayer on the disposition",
         ],
         overrides=[
-            edge("exception", "44(1)",
+            edge("exception", "44(1)(e)(iii)",
                  "that subparagraph shall be read as if the references in that subparagraph to “1/5” and “4” were references to “1/10” and “9” respectively",
                  "the read-as substitution in the subpara. (e)(iii) reserve ceiling of s. 44(1)."),
         ],
@@ -1416,7 +1424,7 @@ DATA += [
             "one of the cases in paras. (a) to (c) is met",
         ],
         overrides=[
-            edge("exception", "44(1)",
+            edge("exception", "44(1)(e)(iii)",
                  "Subparagraph 44(1)(e)(iii) does not apply to permit a taxpayer to claim any amount under that subparagraph in computing a gain for a taxation year where",
                  "the reserve permission in subpara. (e)(iii) of s. 44(1) does not apply in the listed cases."),
         ],
@@ -1439,7 +1447,7 @@ DATA += [
     ),
     rule(
         "ITA-44.1-ABC", "44.1(1)", "44.1", "definition", ACT,
-        "In s. 44.1, an “active business corporation” at any time means, subject to s. 44.1(10), a corporation that is, at that time, a taxable Canadian corporation (taxable Canadian property, s. 248(1), is a named gap for the related term) all or substantially all of the fair market value of the assets of which at that time is attributable to assets of the corporation that are (a) assets used principally in an active business (s. 248(1), a named gap) carried on by the corporation or by an active business corporation related (s. 251(2)-(6), a named gap) to the corporation, (b) shares issued by or debt owing by other active business corporations related to the corporation, or (c) a combination of the assets described in paras. (a) and (b).",
+        "In s. 44.1, an “active business corporation” at any time means, subject to s. 44.1(10), a corporation that is, at that time, a taxable Canadian corporation (“taxable Canadian corporation”, s. 248(1), a named gap) all or substantially all of the fair market value of the assets of which at that time is attributable to assets of the corporation that are (a) assets used principally in an active business (s. 248(1), a named gap) carried on by the corporation or by an active business corporation related (s. 251(2)-(6), a named gap) to the corporation, (b) shares issued by or debt owing by other active business corporations related to the corporation, or (c) a combination of the assets described in paras. (a) and (b).",
         conditions=[
             "subject to s. 44.1(10) (ITA-44.1-10)",
         ],
@@ -1473,7 +1481,7 @@ DATA += [
     ),
     rule(
         "ITA-44.1-ESBCS", "44.1(1)", "44.1", "definition", ACT,
-        "In s. 44.1, an “eligible small business corporation share” of an individual means a common share issued by a corporation to the individual if (a) at the time the share was issued, the corporation was an eligible small business corporation (s. 248(1), a named gap), and (b) immediately before and after the share was issued, the total carrying value (ITA-44.1-CV) of the assets of the corporation and corporations related (s. 251(2)-(6), a named gap) to it did not exceed $100,000,000. (The section text as consolidated also carries an earlier rendering of this definition left by the 2026 amendment; this rule encodes the complete definition.)",
+        "In s. 44.1, an “eligible small business corporation share” of an individual means a common share issued by a corporation to the individual if (a) at the time the share was issued, the corporation was an eligible small business corporation (s. 248(1), a named gap), and (b) immediately before and after the share was issued, the total carrying value (ITA-44.1-CV) of the assets of the corporation and corporations related (s. 251(2)-(6), a named gap) to it did not exceed $100,000,000. (The consolidated section text carries two renderings of this definition: a first, fragmentary rendering (asset-test paragraphs only) and a second, complete rendering. This rule encodes the complete rendering; the text alone does not establish why the fragment stands there. The complete rendering turns on “common share”, whose own s. 44.1(1) definition is marked “[Repealed, 2026, c. 3, s. 8]” in the consolidated text: “common share” (s. 44.1(1), repealed 2026) is a named gap.)",
         conditions=[
             "the share is a common share issued by the corporation to the individual",
             "the $100,000,000 carrying value test is met immediately before and after the issue",
@@ -1517,7 +1525,7 @@ DATA += [
     ),
     rule(
         "ITA-44.1-2", "44.1(2)", "44.1", "definition", ACT,
-        "Where an individual has made a qualifying disposition (ITA-44.1-QD) in a taxation year, (a) the individual's capital gain for the year from the qualifying disposition is deemed to be the amount by which the individual's capital gain for the year from the qualifying disposition, determined without reference to s. 44.1 (capitalGain), exceeds the individual's permitted deferral (ITA-44.1-PD) in respect of the qualifying disposition (permittedDeferral); (b) in computing the adjusted cost base to the individual of a replacement share (ITA-44.1-RS) at any time after its acquisition, there is deducted the ACB reduction (ITA-44.1-ACBR) in respect of the replacement share; and (c) where the qualifying disposition was a disposition of a share that was taxable Canadian property (s. 248(1), a named gap) of the individual, the replacement share is deemed to be, at any time within 60 months after the disposition, taxable Canadian property of the individual. Formula (para. (a)): excess(capitalGain, permittedDeferral).",
+        "Where an individual has made a qualifying disposition (ITA-44.1-QD) in a taxation year, (a) the individual's capital gain for the year from the qualifying disposition is deemed to be the amount by which the individual's capital gain for the year from the qualifying disposition, determined without reference to s. 44.1 (capitalGain), exceeds the individual's permitted deferral (ITA-44.1-PD) in respect of the qualifying disposition (permittedDeferral); (b) in computing the adjusted cost base to the individual of a replacement share (ITA-44.1-RS) at any time after its acquisition, there is deducted the ACB reduction (ITA-44.1-ACBR) in respect of the replacement share; and (c) where the qualifying disposition was a disposition of a share that was taxable Canadian property (s. 248(1), a named gap) of the individual, the replacement share is deemed to be, at any time within 60 months after the disposition, taxable Canadian property of the individual. Formula (para. (a)): excess(capitalGain, permittedDeferral). The floor is in the text's own words: para. (a) deems the gain to be “the amount by which” the gain exceeds the deferral, which is nil where the deferral equals or exceeds the gain; s. 257 (encoded at ITA-257 in ita-capital-gains-core) gives the same floor for a formula amount.",
         conditions=[
             "the individual made a qualifying disposition in the year",
         ],
