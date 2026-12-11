@@ -220,7 +220,8 @@ def text_amounts(text, amount_re):
 
 # ---------------------------------------------------------------- packets
 
-def packet_element_fr(section_el, parent, rule, en_term=None):
+def packet_element_fr(section_el, parent, rule, en_term=None,
+                      allow_quote_fallback=True):
     """French packet selection: directed navigation by provision
     path, then `<Definition>` matching via `<DefinedTermEn>` when
     the path stops at a definitions subsection/section."""
@@ -237,26 +238,33 @@ def packet_element_fr(section_el, parent, rule, en_term=None):
         cur = nxt
 
     # Narrow to the specific <Definition> element using <DefinedTermEn>.
+    # When the English pass already ran (allow_quote_fallback=False),
+    # ordinary provisions carry no en_term and must stay at `cur`
+    # instead of risking a quote-prefix match to a sibling <Definition>.
     defs = cur.findall(".//Definition")
     if defs:
-        if en_term:
-            for d in defs:
-                te = d.find(".//DefinedTermEn")
-                if te is not None and acc.elem_text(te).lower() == en_term:
-                    return d
-        quote_norm = acc.norm(rule.get("quote") or "").lower()
-        if quote_norm:
-            best = None
-            best_len = 0
-            for d in defs:
-                te = d.find(".//DefinedTermEn")
-                if te is not None:
-                    t = acc.elem_text(te).lower()
-                    if t and quote_norm.startswith(t) and len(t) > best_len:
-                        best = d
-                        best_len = len(t)
-            if best is not None:
-                return best
+        if en_term is not None:
+            target = acc.norm(en_term)
+            if target:
+                for d in defs:
+                    te = d.find(".//DefinedTermEn")
+                    if te is not None and acc.elem_text(te) == target:
+                        return d
+            return cur
+        if allow_quote_fallback and rule.get("kind") in (None, "definition"):
+            quote_norm = acc.norm(rule.get("quote") or "").lower()
+            if quote_norm:
+                best = None
+                best_len = 0
+                for d in defs:
+                    te = d.find(".//DefinedTermEn")
+                    if te is not None:
+                        t = acc.elem_text(te)
+                        if t and quote_norm.startswith(t) and len(t) > best_len:
+                            best = d
+                            best_len = len(t)
+                if best is not None:
+                    return best
     return cur
 
 
@@ -283,10 +291,12 @@ def run(rules, xml_path, lang, en_terms=None):
             if en_terms is not None and el is not None and el.tag == "Definition":
                 te = el.find(".//DefinedTermEn")
                 if te is not None:
-                    en_terms[r["id"]] = acc.elem_text(te).lower()
+                    en_terms[r["id"]] = acc.elem_text(te)
         else:
-            term = en_terms.get(r["id"]) if en_terms else None
-            el = packet_element_fr(sections[r["section"]], parent, r, en_term=term)
+            term = en_terms.get(r["id"]) if en_terms is not None else None
+            el = packet_element_fr(
+                sections[r["section"]], parent, r,
+                en_term=term, allow_quote_fallback=(en_terms is None))
         packets[r["id"]] = el
         texts[r["id"]] = acc.elem_text(el) if el is not None else None
 
