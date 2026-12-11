@@ -223,7 +223,10 @@ DATA = [
         "split: subject to section 46, where a division under s. 55 or 55.1 "
         "(cpp-adjustments-admin, named gap) reduces the base retirement "
         "pension of a former disability recipient, the para. 46(1)(a) base "
-        "portion is blended over pre- and post-division contributory months "
+        "portion is a weighted average of the pre-division amount (weighted by "
+        "months excluded from the contributory period by reason of disability) "
+        "and the post-division amount (weighted by months in the s. 49 "
+        "contributory period), divided by the sum of those two month counts "
         "(prose formula debt; partial coverage; prose conditions marked debt).",
         [
             "Contributor is a former disability pension recipient with an "
@@ -849,7 +852,8 @@ DATA = [
         "Non-assignability of CPP benefits: a benefit shall not be assigned, "
         "charged, attached, anticipated, or given as security, and any "
         "purported transaction is void (exceptions for pension sharing under "
-        "s. 65.1 and tax/overpayment recovery under s. 65(2)-(3) belong to "
+        "s. 65.1 and provincial/municipal assistance or approved disability "
+        "income program repayments under s. 65(2)-(3) belong to "
         "cpp-adjustments-admin, named gaps).",
         [],
         "A benefit shall not be assigned, charged, attached, anticipated or "
