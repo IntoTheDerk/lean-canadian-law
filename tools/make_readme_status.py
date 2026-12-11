@@ -44,10 +44,10 @@ jur = json.load(open(os.path.join(ROOT, "docs/jurisdictions-status.json")))["jur
 rows = ["| Jurisdiction | Repo | Status |", "|---|---|---|"]
 for j in jur:
     repo = j["repo"]
-    if j["status"] == "Not started":
-        cell = repo
-    else:
+    if j.get("repo_exists", j["status"] != "Not started"):
         cell = f"[{repo}](https://github.com/richardsondx/{repo})"
+    else:
+        cell = repo
     rows.append(f"| {j['name']} | {cell} | {j['status']} |")
 text = replace_section(text, "provinces", "\n".join(rows))
 
