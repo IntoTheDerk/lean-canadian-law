@@ -353,17 +353,18 @@ def rule_ITA_91_4 : Rule := {
   provision := "91(4)"
   sectionLabel := "91"
   kind := .permission
-  actor := "a taxpayer with a subsection 91(1) FAPI inclusion in the current or 5 preceding years"
-  statement := "Foreign accrual tax (FAT) deduction: where an income amount was included under s. 91(1) for the year or any of the 5 immediately preceding taxation years, the taxpayer may deduct the lesser of (a) the portion of foreign accrual tax (s. 95(1), named gap) applicable to the income amount that was not deductible under s. 91(4) in any previous year multiplied by the taxpayer's relevant tax factor for the year, and (b) the amount, if any, by which the income amount exceeds the total amounts in respect of that share deductible under s. 91(4) in any of the 5 immediately preceding taxation years. Typed formula computes lesser(unclaimedFat x rtf, excess(incomeAmount, priorDeducted)) where unclaimedFat is FAT not deductible in a prior year and priorDeducted is prior deductible s. 91(4) amounts (prose conditions marked debt)."
+  actor := "a taxpayer with a subsection 91(1) income inclusion in respect of a share in the current or 5 immediately preceding taxation years"
+  statement := "Foreign accrual tax (FAT) deduction: where an amount in respect of a share (the 'income amount') was included under s. 91(1) in computing the taxpayer's income for the taxation year or any of the 5 immediately preceding taxation years, the taxpayer may deduct the lesser of (a) the portion of foreign accrual tax (s. 95(1), named gap) applicable to the income amount that was not deductible under s. 91(4) in any previous year multiplied by the taxpayer's relevant tax factor for the year, and (b) the amount, if any, by which the income amount exceeds the total of the amounts in respect of that share deductible under s. 91(4) in any of the 5 immediately preceding taxation years in respect of the income amount. Typed formula computes lesser(fatNotPreviouslyDeductible x rtf, excess(incomeAmount, priorDeductibleAmounts)) (prose conditions marked debt)."
   conditions := [
-    "An income amount was included under subsection 91(1) for the current year or any of the 5 immediately preceding taxation years",
-    "Foreign accrual tax applicable to that income amount was not deductible under subsection 91(4) in a previous year",
+    "By virtue of subsection 91(1), an amount in respect of a share (the 'income amount') was included in computing the taxpayer's income for the taxation year or any of the 5 immediately preceding taxation years",
+    "Only the portion of foreign accrual tax applicable to the income amount that was not deductible under subsection 91(4) in any previous year enters paragraph (a)",
   ]
   overrides := []
-  quote := "there may be deducted in computing the taxpayer’s income for the year the lesser of (a) the product obtained when (i) the portion of the foreign accrual tax applicable to the income amount that was not deductible under this subsection in any previous year is multiplied by (ii) the taxpayer’s relevant tax factor for the year, and (b) the amount, if any, by which the income amount exceeds the total of the amounts in respect of that share deductible under this subsection in any of the 5 immediately preceding taxation years"
-  formula := some (.lesser (.mul (.var "unclaimedFat") (.var "rtf")) (.excess (.var "incomeAmount") (.var "priorDeducted")))
+  quote := "Where, by virtue of subsection 91(1), an amount in respect of a share has been included in computing the income of a taxpayer for a taxation year or for any of the 5 immediately preceding taxation years (in this subsection referred to as the \"income amount\"), there may be deducted in computing the taxpayer's income for the year the lesser of (a) the product obtained when (i) the portion of the foreign accrual tax applicable to the income amount that was not deductible under this subsection in any previous year is multiplied by (ii) the taxpayer's relevant tax factor for the year, and (b) the amount, if any, by which the income amount exceeds the total of the amounts in respect of that share deductible under this subsection in any of the 5 immediately preceding taxation years in respect of the income amount."
+  formula := some (.lesser (.mul (.var "fatNotPreviouslyDeductible") (.var "rtf")) (.excess (.var "incomeAmount") (.var "priorDeductibleAmounts")))
   amounts := [
-    ("5 immediately preceding taxation years FAT carryback/forward window", ⟨5, 1⟩),
+    ("5 immediately preceding taxation years s. 91(1) inclusion lookback window", ⟨5, 1⟩),
+    ("5 immediately preceding taxation years prior s. 91(4) deductible-amounts lookback window", ⟨5, 1⟩),
   ]
   defLinks := ["ITA-95-1-RTF"]
 }
@@ -649,16 +650,16 @@ theorem golden_218_3_2_pmfi :
 -- 8. s. 91(4): corporate RTF=4, FAT=$15,000 -> grossed-up $60,000 vs $100,000 FAPI -> $60,000 deduction
 theorem golden_91_4_fat_below_cap :
     isEq (evalRule rule_ITA_91_4 [
-      ("unclaimedFat", ⟨15000, 1⟩), ("rtf", ⟨4, 1⟩),
-      ("incomeAmount", ⟨100000, 1⟩), ("priorDeducted", ⟨0, 1⟩)
+      ("fatNotPreviouslyDeductible", ⟨15000, 1⟩), ("rtf", ⟨4, 1⟩),
+      ("incomeAmount", ⟨100000, 1⟩), ("priorDeductibleAmounts", ⟨0, 1⟩)
     ]) ⟨60000, 1⟩ = true := by
   decide
 
 -- 9. s. 91(4): corporate RTF=4, FAT=$30,000 -> grossed-up $120,000 capped at $100,000 FAPI -> $100,000
 theorem golden_91_4_fat_capped_at_fapi :
     isEq (evalRule rule_ITA_91_4 [
-      ("unclaimedFat", ⟨30000, 1⟩), ("rtf", ⟨4, 1⟩),
-      ("incomeAmount", ⟨100000, 1⟩), ("priorDeducted", ⟨0, 1⟩)
+      ("fatNotPreviouslyDeductible", ⟨30000, 1⟩), ("rtf", ⟨4, 1⟩),
+      ("incomeAmount", ⟨100000, 1⟩), ("priorDeductibleAmounts", ⟨0, 1⟩)
     ]) ⟨100000, 1⟩ = true := by
   decide
 
@@ -725,8 +726,8 @@ theorem fact_pattern_actor_rate_advantage :
 -- Worked Fact Pattern 4: Individual CFA shareholder (RTF = 1.9) with $50k FAPI and $10k FAT -> $19k deduction
 theorem fact_pattern_individual_fapi_fat :
     isEq (evalRule rule_ITA_91_4 [
-      ("unclaimedFat", ⟨10000, 1⟩), ("rtf", ⟨19, 10⟩),
-      ("incomeAmount", ⟨50000, 1⟩), ("priorDeducted", ⟨0, 1⟩)
+      ("fatNotPreviouslyDeductible", ⟨10000, 1⟩), ("rtf", ⟨19, 10⟩),
+      ("incomeAmount", ⟨50000, 1⟩), ("priorDeductibleAmounts", ⟨0, 1⟩)
     ]) ⟨19000, 1⟩ = true := by
   decide
 
