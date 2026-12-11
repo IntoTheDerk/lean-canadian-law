@@ -228,18 +228,32 @@ def rule_ITA_163_1_1 : Rule :=
     amounts := [("10% of unreported amount in para (a)", ⟨10, 100⟩), ("0.5 (50%) factor in para (b) formula", ⟨5, 10⟩)],
     defLinks := [] }
 
-def rule_ITA_164_1 : Rule :=
-  { id := "ITA-164-1",
-    provision := "164(1)",
+def rule_ITA_164_1A : Rule :=
+  { id := "ITA-164-1A",
+    provision := "164(1)(a)",
+    sectionLabel := "164",
+    kind := .power,
+    actor := "the Minister",
+    statement := "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister may (i)–(ii) before sending the notice of assessment refund qualifying pre-assessment refundable credits claimed as an overpayment (ss. 127.1, 125.4–125.6) and (iii) on or after sending the notice of assessment refund any remaining overpayment. Unencoded overpayment/credit definitions (ss. 164(7), 127.1, 125.4–125.6) are named gaps.",
+    conditions := ["Return of income for the taxation year is filed within 3 years from the end of the year"],
+    overrides := [],
+    quote := "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister (a) may,",
+    formula := none,
+    amounts := [("3 years from year-end filing deadline for refunds", ⟨3, 1⟩)],
+    defLinks := [] }
+
+def rule_ITA_164_1B : Rule :=
+  { id := "ITA-164-1B",
+    provision := "164(1)(b)",
     sectionLabel := "164",
     kind := .duty,
     actor := "the Minister",
-    statement := "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister (a) may (discretionary power) refund qualifying pre-assessment refundable credits (ss. 127.1, 125.4–125.6) and on or after assessment refund any remaining overpayment, and (b) shall (mandatory duty) with all due dispatch make the post-assessment overpayment refund if the taxpayer applies in writing within the Minister's subsection 152(4) assessment period (reading s. 152(4) without paragraph 152(4)(a)). 'With all due dispatch' and unencoded overpayment/credit definitions (ss. 164(7), 127.1, 125.4-125.6) are named gaps.",
-    conditions := ["Return of income for the taxation year is filed within 3 years from the end of the year", "Mandatory refund under para (b) requires written application within the s. 152(4) period (excluding para (4)(a))"],
+    statement := "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister shall, with all due dispatch, make the post-assessment overpayment refund referred to in subparagraph 164(1)(a)(iii) after sending the notice of assessment if application for it is made in writing by the taxpayer within the Minister's subsection 152(4) assessment period (reading subsection 152(4) without reference to paragraph 152(4)(a)). 'With all due dispatch' and unencoded overpayment definitions (s. 164(7)) are named gaps.",
+    conditions := ["Return of income for the taxation year is filed within 3 years from the end of the year", "Application for the refund is made in writing by the taxpayer within the s. 152(4) assessment period (read without paragraph 152(4)(a))"],
     overrides := [
       { kind := .exception, target := "152(4)", targetEncoded := true, words := "if that subsection were read without reference to paragraph 152(4)(a)", note := "Modifies the s. 152(4) assessment period for refund applications by excluding paragraph 152(4)(a) (misrepresentation, fraud, or waiver)." },
     ],
-    quote := "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister",
+    quote := "and (b) shall, with all due dispatch, make the refund referred to in subparagraph (a)(iii) after sending the notice of assessment if application for it is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess tax payable under this Part by the taxpayer for the year if that subsection were read without reference to paragraph 152(4)(a).",
     formula := none,
     amounts := [("3 years from year-end filing deadline for refunds", ⟨3, 1⟩)],
     defLinks := [] }
@@ -366,7 +380,7 @@ def rule_ITA_231_2_1 : Rule :=
     amounts := [],
     defLinks := [] }
 
-def rules : List Rule := [rule_ITA_150_1, rule_ITA_150_1_1, rule_ITA_150_2, rule_ITA_152_2, rule_ITA_152_3_1, rule_ITA_152_4, rule_ITA_152_7, rule_ITA_152_8, rule_ITA_158, rule_ITA_161_1, rule_ITA_162_1, rule_ITA_162_2, rule_ITA_162_7, rule_ITA_163_1_1, rule_ITA_164_1, rule_ITA_165_1, rule_ITA_165_3, rule_ITA_166_1_1, rule_ITA_166_1_7, rule_ITA_169_1, rule_ITA_220_3_1, rule_ITA_230_4, rule_ITA_231_2_1]
+def rules : List Rule := [rule_ITA_150_1, rule_ITA_150_1_1, rule_ITA_150_2, rule_ITA_152_2, rule_ITA_152_3_1, rule_ITA_152_4, rule_ITA_152_7, rule_ITA_152_8, rule_ITA_158, rule_ITA_161_1, rule_ITA_162_1, rule_ITA_162_2, rule_ITA_162_7, rule_ITA_163_1_1, rule_ITA_164_1A, rule_ITA_164_1B, rule_ITA_165_1, rule_ITA_165_3, rule_ITA_166_1_1, rule_ITA_166_1_7, rule_ITA_169_1, rule_ITA_220_3_1, rule_ITA_230_4, rule_ITA_231_2_1]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -431,5 +445,5 @@ theorem fp2_repeated_omission_10pct_binds : amountEq (repeatedOmissionPenalty (d
 end CaLaw.Rules.Administration
 
 namespace CaLaw.Rules
-export CaLaw.Rules.Administration (rule_ITA_150_1 rule_ITA_150_1_1 rule_ITA_150_2 rule_ITA_152_2 rule_ITA_152_3_1 rule_ITA_152_4 rule_ITA_152_7 rule_ITA_152_8 rule_ITA_158 rule_ITA_161_1 rule_ITA_162_1 rule_ITA_162_2 rule_ITA_162_7 rule_ITA_163_1_1 rule_ITA_164_1 rule_ITA_165_1 rule_ITA_165_3 rule_ITA_166_1_1 rule_ITA_166_1_7 rule_ITA_169_1 rule_ITA_220_3_1 rule_ITA_230_4 rule_ITA_231_2_1)
+export CaLaw.Rules.Administration (rule_ITA_150_1 rule_ITA_150_1_1 rule_ITA_150_2 rule_ITA_152_2 rule_ITA_152_3_1 rule_ITA_152_4 rule_ITA_152_7 rule_ITA_152_8 rule_ITA_158 rule_ITA_161_1 rule_ITA_162_1 rule_ITA_162_2 rule_ITA_162_7 rule_ITA_163_1_1 rule_ITA_164_1A rule_ITA_164_1B rule_ITA_165_1 rule_ITA_165_3 rule_ITA_166_1_1 rule_ITA_166_1_7 rule_ITA_169_1 rule_ITA_220_3_1 rule_ITA_230_4 rule_ITA_231_2_1)
 end CaLaw.Rules
