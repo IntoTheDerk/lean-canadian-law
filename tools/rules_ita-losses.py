@@ -287,11 +287,17 @@ DATA = [
         "(b) paragraph 111(1.1)(b) is read to allow deducting the excess of "
         "claimed net capital losses over the amount used against taxable "
         "capital gains and prior capital gains exemptions (ss. 110.6, "
-        "110.61, 110.62, named gaps) against any other income.",
+        "110.61, 110.62, named gaps — except to the extent that, in the year "
+        "of death, the immediately preceding year's subparagraph (i) amount "
+        "exceeded its subparagraph (ii) amount) against any other income.",
         [
             "The taxpayer dies in the taxation year",
             "Applies for the year of death and the immediately preceding "
             "taxation year",
+            "In the year of death, read-as subparagraph 111(1.1)(b)(iii) "
+            "carves out from prior ss. 110.6, 110.61, or 110.62 deductions "
+            "the immediately preceding taxation year's excess of subparagraph "
+            "(i) over subparagraph (ii)",
         ],
         "Where a taxpayer dies in a taxation year, for the purpose of "
         "computing the taxpayer’s taxable income for that year and the "
