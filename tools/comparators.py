@@ -144,6 +144,22 @@ def en_amount(v):
     return f"{int(v):,}" if v.denominator == 1 else None
 
 
+def en_amount_re(v):
+    """Regex fragment matching `v` in English text, including '$N million' forms."""
+    a = en_amount(v)
+    if a is None:
+        return None
+    forms = [re.escape(a)]
+    if v >= 1_000_000 and v % 1_000 == 0:
+        m = Fraction(v, 1_000_000)
+        if m.denominator == 1:
+            forms.append(re.escape(f"{int(m):,} million"))
+        else:
+            s = f"{float(m):g}"
+            forms.append(re.escape(f"{s} million"))
+    return "(?:" + "|".join(forms) + ")" if len(forms) > 1 else forms[0]
+
+
 def fr_amount(v):
     """How an integer dollar value appears in French text
     (space thousands separator, dollar sign after)."""
@@ -192,18 +208,20 @@ FR_PATTERNS = [
 EN_FLOOR = re.compile(r"amount, if any, determined by the formula")
 FR_FLOOR = re.compile(r"somme positive obtenue par la formule")
 
-EN_AMOUNTS = re.compile(r"\$([\d,]+(?:\.\d+)?)")
+EN_AMOUNTS = re.compile(r"\$([\d,]+(?:\.\d+)?)(?:\s+(million|billion))?\b")
 FR_AMOUNTS = re.compile(r"(\d{1,3}(?: \d{3})+|\d+)\s*\$")
 
 
 def attachments(text, patterns, render, value):
     """The set of comparator kinds the text attaches to `value`."""
-    a = render(value)
-    if a is None:
+    a_re = en_amount_re(value) if render is en_amount else (
+        re.escape(render(value)) if render(value) is not None else None
+    )
+    if a_re is None:
         return set()
     kinds = set()
     for kind, pat in patterns:
-        if re.search(pat.replace("{A}", re.escape(a)), text):
+        if re.search(pat.replace("{A}", a_re), text):
             kinds.add(kind)
     return kinds
 
@@ -212,7 +230,10 @@ def text_amounts(text, amount_re):
     vals = set()
     for m in amount_re.finditer(text):
         try:
-            vals.add(Fraction(m.group(1).replace(",", "").replace(" ", "")))
+            val = Fraction(m.group(1).replace(",", "").replace(" ", ""))
+            if m.lastindex and m.lastindex >= 2 and m.group(2):
+                val *= {"million": 1_000_000, "billion": 1_000_000_000}[m.group(2).lower()]
+            vals.add(val)
         except Exception:
             pass
     return vals
