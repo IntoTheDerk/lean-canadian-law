@@ -550,20 +550,20 @@
     "provision": "91(4)",
     "section": "91",
     "kind": "permission",
-    "actor": "a taxpayer with a subsection 91(1) FAPI inclusion in the current or 5 preceding years",
-    "statement": "Foreign accrual tax (FAT) deduction: where an income amount was included under s. 91(1) for the year or any of the 5 immediately preceding taxation years, the taxpayer may deduct the lesser of (a) unclaimed foreign accrual tax (s. 95(1), named gap) applicable to the income amount multiplied by the taxpayer's relevant tax factor for the year, and (b) the amount, if any, by which the income amount exceeds prior s. 91(4) deductions in the 5 preceding years. Typed formula computes lesser(unclaimedFat x rtf, excess(incomeAmount, priorDeducted)) (prose conditions marked debt).",
+    "actor": "a taxpayer with a subsection 91(1) income inclusion in respect of a share in the current or 5 immediately preceding taxation years",
+    "statement": "Foreign accrual tax (FAT) deduction: where an amount in respect of a share (the 'income amount') was included under s. 91(1) in computing the taxpayer's income for the taxation year or any of the 5 immediately preceding taxation years, the taxpayer may deduct the lesser of (a) the portion of foreign accrual tax (s. 95(1), named gap) applicable to the income amount that was not deductible under s. 91(4) in any previous year multiplied by the taxpayer's relevant tax factor for the year, and (b) the amount, if any, by which the income amount exceeds the total of the amounts in respect of that share deductible under s. 91(4) in any of the 5 immediately preceding taxation years in respect of the income amount. Typed formula computes lesser(fatNotPreviouslyDeductible x rtf, excess(incomeAmount, priorDeductibleAmounts)) (prose conditions marked debt).",
     "conditions": [
-      "An income amount was included under subsection 91(1) for the current year or any of the 5 immediately preceding taxation years",
-      "Foreign accrual tax applicable to that income amount was not deductible under subsection 91(4) in a previous year"
+      "By virtue of subsection 91(1), an amount in respect of a share (the 'income amount') was included in computing the taxpayer's income for the taxation year or any of the 5 immediately preceding taxation years",
+      "Only the portion of foreign accrual tax applicable to the income amount that was not deductible under subsection 91(4) in any previous year enters paragraph (a)"
     ],
     "overrides": [],
-    "quote": "there may be deducted in computing the taxpayer’s income for the year the lesser of (a) the product obtained when (i) the portion of the foreign accrual tax applicable to the income amount that was not deductible under this subsection in any previous year is multiplied by (ii) the taxpayer’s relevant tax factor for the year, and (b) the amount, if any, by which the income amount exceeds the total of the amounts in respect of that share deductible under this subsection in any of the 5 immediately preceding taxation years",
+    "quote": "Where, by virtue of subsection 91(1), an amount in respect of a share has been included in computing the income of a taxpayer for a taxation year or for any of the 5 immediately preceding taxation years (in this subsection referred to as the \"income amount\"), there may be deducted in computing the taxpayer's income for the year the lesser of (a) the product obtained when (i) the portion of the foreign accrual tax applicable to the income amount that was not deductible under this subsection in any previous year is multiplied by (ii) the taxpayer's relevant tax factor for the year, and (b) the amount, if any, by which the income amount exceeds the total of the amounts in respect of that share deductible under this subsection in any of the 5 immediately preceding taxation years in respect of the income amount.",
     "formula": {
       "lesser": [
         {
           "mul": [
             {
-              "var": "unclaimedFat"
+              "var": "fatNotPreviouslyDeductible"
             },
             {
               "var": "rtf"
@@ -576,7 +576,7 @@
               "var": "incomeAmount"
             },
             {
-              "var": "priorDeducted"
+              "var": "priorDeductibleAmounts"
             }
           ]
         }
@@ -584,7 +584,12 @@
     },
     "amounts": [
       [
-        "5 immediately preceding taxation years FAT carryback/forward window",
+        "5 immediately preceding taxation years s. 91(1) inclusion lookback window",
+        5,
+        1
+      ],
+      [
+        "5 immediately preceding taxation years prior s. 91(4) deductible-amounts lookback window",
         5,
         1
       ]
