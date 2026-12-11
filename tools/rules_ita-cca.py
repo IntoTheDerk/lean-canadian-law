@@ -729,16 +729,28 @@ DATA = [
         "13",
         "permission",
         "a taxpayer electing on long-term project depreciable property",
-        "Where depreciable property is acquired as part of a long-term "
-        "project and has not otherwise become available for use at the end of "
-        "an inclusion year, the taxpayer may elect in prescribed form to "
-        "treat a portion of the property's capital cost (up to the excess of "
-        "eligible pre-357-day project costs over prior elected amounts, "
-        "excluding rental buildings) as available for use in the inclusion "
-        "year.",
+        "For subsection 13(26), where depreciable property (other than a "
+        "rental building) is acquired in the 'particular year' (the "
+        "taxpayer's first taxation year beginning more than 357 days after "
+        "the end of the taxation year in which the taxpayer first acquired "
+        "project property after 1989) or a subsequent year, and at the end "
+        "of an inclusion year is part of the project and has not otherwise "
+        "become available for use, the taxpayer may elect in prescribed "
+        "form with the return for the particular year to treat a portion of "
+        "the property's capital cost (up to the excess of eligible post-1989 "
+        "pre-357-day project costs over prior elected amounts, excluding "
+        "rental buildings) as having become available for use immediately "
+        "before the end of the inclusion year.",
         [
-            "The property can reasonably be considered part of the project "
-            "and has not otherwise become available for use",
+            "Property (other than a building used or to be used principally "
+            "for gaining or producing gross revenue that is rent) is acquired "
+            "in the 'particular year' (first taxation year beginning more "
+            "than 357 days after the end of the taxation year in which the "
+            "taxpayer first acquired project property after 1989) or a "
+            "subsequent taxation year",
+            "At the end of the inclusion year, the property can reasonably be "
+            "considered part of the project and has not otherwise become "
+            "available for use",
             "Taxpayer files an election in prescribed form with the return "
             "for the particular year",
         ],
@@ -747,7 +759,13 @@ DATA = [
         "that particular portion of the property the capital cost of which "
         "does not exceed the amount, if any, by which",
         amounts=[
-            ["357 days before beginning of inclusion year", 357, 1]
+            [
+                "357 days after end of first post-1989 project-acquisition "
+                "year for particular year",
+                357,
+                1,
+            ],
+            ["357 days before beginning of inclusion year", 357, 1],
         ],
         defLinks=["ITA-13-21-DP"],
     ),
