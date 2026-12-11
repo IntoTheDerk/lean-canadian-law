@@ -541,8 +541,9 @@ DATA = [
         "the Act",
         "Disability contributory period (for s. 56(4)): starts the later of "
         "Jan 1, 1966 and age 18, ends with the month determined disabled "
-        "under s. 44(1)(b), excluding prior disability months (para. (c)) and "
-        "post-1977 child-rearing months (para. (d), partial coverage).",
+        "under s. 44(1)(b), excluding prior disability months (para. (c)) and, "
+        "for benefits payable for any month after December 1977, family-allowance "
+        "child-rearing months in low-earnings years (para. (d), partial coverage).",
         [],
         "For the purposes of subsection (4), the contributory period of a "
         "contributor is the period (a) commencing January 1, 1966 or when he "

@@ -48,6 +48,16 @@ depends on. Amounts are exact rationals carried as a
 numerator/denominator pair: Lean core provides no arithmetic
 instances for its own rational type, and the statute states
 no rounding rule, so none is invented.
+
+Stage 4a extension (design plan v2, Dec 11, 2026): the core
+now also carries `Cond`, a typed condition over typed domain
+structures (`Taxpayer`, `TaxYear`, `ResidencyStatus`), and a
+further field on every rule, `cond`, optional and defaulting
+to none like the stage 1 fields. A condition is a real Lean
+predicate carried as data, in the pattern of `Expr`; there
+is no string atom. Prose conditions stay in a rule's
+`conditions` field until the rule is lifted, and a lifted
+rule carries its `Cond` beside the prose.
 -/
 
 namespace CaLaw.Rules
@@ -166,6 +176,103 @@ def evalExpr (env : List (String × Amount)) : Expr → Amount
   | .greater a b => amountMax (evalExpr env a) (evalExpr env b)
   | .excess a b => amountExcess (evalExpr env a) (evalExpr env b)
 
+/-- A taxation year, identified by its calendar year. One
+    of the typed domain structures of design plan rule 2:
+    conditions are predicates over structures like this one,
+    never over strings. -/
+structure TaxYear where
+  year : Nat
+  deriving DecidableEq, Repr
+
+/-- An individual's residency in Canada for a taxation
+    year, at the grain the benefit provisions state it:
+    resident throughout the year, or not. Finer statuses
+    (deemed residence, part-year residence) arrive with the
+    blocks that state them. -/
+inductive ResidencyStatus where
+  | residentThroughout
+  | notResidentThroughout
+  deriving DecidableEq, Repr
+
+/-- A named yes-or-no fact about a taxpayer, of the kind a
+    provision's conditions turn on. The vocabulary starts
+    with the facts the Canada Workers Benefit eligibility
+    conditions use; a block that needs a new fact adds a
+    constructor here rather than encoding the fact as a
+    string. Where a fact names a status another rule
+    defines (an eligible spouse), the defining rule's own
+    condition states the criteria. -/
+inductive TaxpayerFact where
+  | ineligibleIndividual
+  | filesReturn
+  | hasCohabitingSpouseOrPartner
+  | isParentOfResidentChild
+  | hasEligibleSpouse
+  | hasEligibleDependant
+  | mayDeductDisabilityAmount
+  | spouseMayDeductDisabilityAmount
+  deriving DecidableEq, Repr
+
+/-- A taxpayer in a taxation year: the typed domain
+    structure the tax conditions are predicates over. The
+    fields are the facts and measures the encoded
+    provisions' conditions turn on; the amounts a
+    computation needs stay in the `Expr` environments,
+    not here. -/
+structure Taxpayer where
+  taxYear : TaxYear
+  ageAtYearEnd : Nat
+  residency : ResidencyStatus
+  ineligibleIndividual : Bool
+  filesReturn : Bool
+  hasCohabitingSpouseOrPartner : Bool
+  isParentOfResidentChild : Bool
+  hasEligibleSpouse : Bool
+  hasEligibleDependant : Bool
+  mayDeductDisabilityAmount : Bool
+  spouseMayDeductDisabilityAmount : Bool
+  deriving DecidableEq, Repr
+
+/-- Whether a named fact holds of a taxpayer. -/
+def factHolds (t : Taxpayer) : TaxpayerFact → Bool
+  | .ineligibleIndividual => t.ineligibleIndividual
+  | .filesReturn => t.filesReturn
+  | .hasCohabitingSpouseOrPartner => t.hasCohabitingSpouseOrPartner
+  | .isParentOfResidentChild => t.isParentOfResidentChild
+  | .hasEligibleSpouse => t.hasEligibleSpouse
+  | .hasEligibleDependant => t.hasEligibleDependant
+  | .mayDeductDisabilityAmount => t.mayDeductDisabilityAmount
+  | .spouseMayDeductDisabilityAmount => t.spouseMayDeductDisabilityAmount
+
+/-- A typed condition: a provision's conditions carried as
+    data over the typed domain structures, in the pattern
+    of `Expr`. Stage 4a of the design plan. There is no
+    string atom: a leaf is a named taxpayer fact, the
+    residency status, or an age comparison, and conditions
+    combine with `and`, `or` and `not`. A rule that has
+    not been lifted carries no `Cond`; its conditions stay
+    in its `conditions` field as prose, recorded as marked
+    debt. -/
+inductive Cond where
+  | fact : TaxpayerFact → Cond
+  | residentThroughout : Cond
+  | ageAtLeast : Nat → Cond
+  | ageBelow : Nat → Cond
+  | and : Cond → Cond → Cond
+  | or : Cond → Cond → Cond
+  | not : Cond → Cond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed condition against a taxpayer. -/
+def evalCond (t : Taxpayer) : Cond → Bool
+  | .fact f => factHolds t f
+  | .residentThroughout => t.residency == .residentThroughout
+  | .ageAtLeast n => n ≤ t.ageAtYearEnd
+  | .ageBelow n => t.ageAtYearEnd < n
+  | .and a b => evalCond t a && evalCond t b
+  | .or a b => evalCond t a || evalCond t b
+  | .not a => !evalCond t a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -179,7 +286,11 @@ def evalExpr (env : List (String × Amount)) : Expr → Amount
     `amounts` is the rule's quantity constants as exact
     values (dates and deadlines are not quantities and live
     in `conditions`); `defLinks` is the ids of the encoded
-    definition rules this rule depends on. -/
+    definition rules this rule depends on. The stage 4a
+    field `cond` defaults to none the same way: it is the
+    provision's conditions lifted into a typed `Cond`,
+    where the rule has been lifted; the prose stays in
+    `conditions` either way. -/
 structure Rule where
   id : String
   provision : String
@@ -193,6 +304,7 @@ structure Rule where
   formula : Option Expr := none
   amounts : List (String × Amount) := []
   defLinks : List String := []
+  cond : Option Cond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
