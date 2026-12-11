@@ -789,8 +789,9 @@ DATA = [
             "Taxpayer has served a notice of objection under section 165",
             "Either Minister confirmed/reassessed or 90 days elapsed without "
             "notice",
-            "Must be instituted within 90 days after confirmation or "
-            "reassessment notice is sent",
+            "If notice of confirmation or reassessment has been sent to the "
+            "taxpayer under section 165, no appeal may be instituted after "
+            "90 days from the day that notice was sent",
         ],
         "Where a taxpayer has served notice of objection to an assessment "
         "under section 165, the taxpayer may appeal to the Tax Court of "
