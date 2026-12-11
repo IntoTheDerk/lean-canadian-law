@@ -260,7 +260,7 @@ DATA = [
     ),
     rule(
         'CPP-2-PENSIONABLEEMP', '2', '2', 'definition', 'the Act',
-        '“pensionable employment” has the meaning assigned by section 6, which is encoded in this block.',
+        '“pensionable employment” means employment specified in subsection 6(1), which is encoded in this block.',
         quote='pensionable employment means employment specified in subsection 6(1);',
         def_links=['CPP-6-1'],
     ),
@@ -417,7 +417,7 @@ DATA = [
     ),
     rule(
         'CPP-4.1E', '4.1', '4.1', 'power', 'the Minister of National Revenue',
-        'The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Part, as section 4.1 provides in full.',
+        'The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act, as section 4.1 provides in full.',
         quote='The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act. 2007, c. 11, s. 1; 2012, c. 19, s. 226',
     ),
     rule(
@@ -438,7 +438,7 @@ DATA = [
     ),
     rule(
         'CPP-6-2', '6(2)', '6', 'definition', 'the Act',
-        '“Excepted employment” is the employments listed in paragraphs (a) to (k): agriculture and similar work under the $250 cash remuneration or 25 working day limits in paragraph (a), casual employment not for the employer’s trade or business, exchange teachers, employment by a spouse or common-law partner (unless the remuneration is deductible under the Income Tax Act), members of a religious order who have taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order, unpaid employment of a child of or a person maintained by the employer, Canadian Forces and RCMP employment except as provided by another Act, employment under a reciprocal agreement exemption, employment by Her Majesty in right of a province or a provincial agent, employment by a foreign government or an international organization, employment of an Indian whose earnings are not included in computing income under the Income Tax Act, and employment excepted by regulation under section 7. The paragraph (a) thresholds carry the amounts.',
+        '“Excepted employment” is the employments listed in paragraphs (a) to (k): agriculture and similar work under the $250 cash remuneration or 25 working day limits in paragraph (a), casual employment not for the employer’s trade or business, exchange teachers, employment by a spouse or common-law partner (unless the remuneration is deductible under the Income Tax Act), members of a religious order who have taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order, employment for which no cash remuneration is paid where the person employed is the child of or maintained by the employer, Canadian Forces and RCMP employment except as provided by another Act, employment under a reciprocal agreement exemption, employment by Her Majesty in right of a province or a provincial agent, employment by a foreign government or an international organization, employment of an Indian whose earnings are not included in computing income under the Income Tax Act, and employment excepted by regulation under section 7. The paragraph (a) thresholds carry the amounts.',
         conditions=['paragraph (a): the employer pays the employee less than $250 in cash remuneration in a year, or employs the employee for less than 25 working days in a year on terms providing for payment of cash remuneration'],
         quote='Excepted employment is (a) employment in agriculture or an agricultural enterprise, horticulture, fishing, hunting, trapping, forestry, logging or lumbering by an employer who either pays the employee less than two hundred and fifty dollars in cash remuneration in a year or employs the employee, on terms providing for payment of cash remuneration, for a period of less than twenty-five working days in a year;',
         amounts=[('250 dollars', 250, 1), ('25 working days', 25, 1)],
@@ -723,7 +723,7 @@ DATA = [
     ),
     rule(
         'CPP-13-1B', '13(1)(b) to (e)', '13', 'definition', 'the Act',
-        'Despite paragraph (a): for a year in which a retirement pension is payable and the person makes an election to exclude self-employed earnings (paragraph (b)), or revokes such an election (paragraph (c)), or makes or revokes an election referred to in subparagraph 12(1)(c)(ii) (paragraphs (d) and (e)), the contributory self-employed earnings are the proportion of the self-employed earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The four branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.',
+        'Despite paragraph (a): for a year in which a retirement pension is payable and the person makes an election to exclude self-employed earnings (paragraph (b)), or revokes such an election (paragraph (c)), or makes or revokes an election referred to in subparagraph 12(1)(c)(ii) (paragraphs (d) and (e)), the contributory self-employed earnings are the proportion of the self-employed earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraphs (b) and (d)) or the months after reaching seventy years of age (paragraphs (c) and (e)), is of 12. The four branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.',
         overrides=[
             edge('exception', '13(1)(a)', 'despite paragraph (a)', 'The full note sits on the first of the four despite-paragraph-(a) branches, paragraphs (b) to (e); each branch carries the same words.'),
         ],
@@ -888,7 +888,7 @@ DATA = [
     ),
     rule(
         'CPP-17B', '17(b)', '17', 'definition', 'the Act',
-        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the maximum pensionable earnings are the proportion of the Year’s Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The two branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.',
+        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the maximum pensionable earnings are the proportion of the Year’s Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching seventy years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.',
         overrides=[
             edge('exception', '17(a)', 'despite paragraph (a)', 'The full note sits on the first despite-paragraph-(a) branch; paragraph (c) carries the same words.'),
         ],
@@ -910,7 +910,7 @@ DATA = [
     ),
     rule(
         'CPP-17.1B', '17.1(b)', '17.1', 'definition', 'the Act',
-        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the additional maximum pensionable earnings are the proportion of the Year’s Additional Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching 70 or dying as the paragraph provides, is of 12. The two branches are carried together in prose, in parallel with paragraph (a).',
+        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the additional maximum pensionable earnings are the proportion of the Year’s Additional Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching 70 years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose, in parallel with paragraph (a).',
         overrides=[
             edge('exception', '17.1(a)', 'despite paragraph (a)', 'The full note sits on the first despite-paragraph-(a) branch; paragraph (c) carries the same words.'),
         ],
@@ -1011,7 +1011,7 @@ DATA = [
     ),
     rule(
         'CPP-19B', '19(b)', '19', 'definition', 'the Act',
-        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the basic exemption is the proportion of the Year’s Basic Exemption that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The two branches are carried together in prose, in parallel with paragraph (a).',
+        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the basic exemption is the proportion of the Year’s Basic Exemption that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching seventy years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose, in parallel with paragraph (a).',
         overrides=[
             edge('exception', '19(a)', 'despite paragraph (a)', 'The full note sits on the first despite-paragraph-(a) branch; paragraph (c) carries the same words.'),
         ],
