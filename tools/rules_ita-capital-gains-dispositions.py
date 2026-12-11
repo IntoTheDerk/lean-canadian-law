@@ -1130,7 +1130,7 @@ DATA += [
     ),
     rule(
         "ITA-40-12", "40(12)", "40", "definition", ACT,
-        "If at any time a taxpayer disposes of one or more capital properties included in a flow-through share class of property (s. 54, a named gap) and subpara. 38(a.1)(i) or (iii) applies to the disposition (the actual disposition), the taxpayer is deemed to have a capital gain from a disposition at that time of another capital property equal to the lesser of (a) the taxpayer's exemption threshold at that time in respect of the flow-through share class of property, and (b) the total of the capital gains from the actual disposition (calculated without reference to this subsection) (totalActualGains). Formula: lesser(exemptionThreshold, totalActualGains).",
+        "If at any time a taxpayer disposes of one or more capital properties included in a flow-through share class of property (s. 54, a named gap) and subpara. 38(a.1)(i) or (iii) applies to the disposition (the actual disposition), the taxpayer is deemed to have a capital gain from a disposition at that time of another capital property equal to the lesser of (a) the taxpayer's exemption threshold at that time in respect of the flow-through share class of property, and (b) the total of the capital gains from the actual disposition (calculated without reference to this subsection) (totalActualGains). Formula: lesser(exemptionThreshold, totalActualGains). Reading recorded: the text works by substitution (the s. 110.6 computation is run with “the lesser of (a) and (b)” read in place of the exempt-amount phrase), and the amount it yields cannot exceed either the para. (a) total of the thresholds or the para. (b) total of the actual gains; the cap is therefore recorded as the lesser of the two totals.",
         conditions=[
             "the disposition is of capital property included in a flow-through share class of property",
             "subpara. 38(a.1)(i) or (iii) applies to the disposition",
@@ -1792,7 +1792,7 @@ def partnerLossCap312 (elected gains losses acb : Amount) : Amount :=
             ("priorLosses312", losses), ("acbInterest", acb)]
     (ruleFormula rule_ITA_40_3_12)
 
-/-- s. 40(6.1): (gainA + gainB) - excessC. -/
+/-- s. 40(6.1): excess(gainA + gainB, excessC): "the amount, if any, of the total". -/
 def trustPrGain61 (a b c : Amount) : Amount :=
   evalExpr [("gainA", a), ("gainB", b), ("excessC", c)] (ruleFormula rule_ITA_40_6_1)
 
@@ -1824,7 +1824,9 @@ def replacementGain (proceeds acbOutlays replacementTotal reserve : Amount) : Am
             ("replacementTotal", replacementTotal), ("reserveClaimed", reserve)]
     (ruleFormula rule_ITA_44_1E)
 
-/-- s. 44(1)(f): excess(replacementCost, excess(clauseA, clauseB)). -/
+/-- s. 44(1)(f): replacementCost - excess(clauseA, clauseB): the outer
+    operation is the text's bare "minus" (no floor words); the floor
+    attaches to clause (ii) only. -/
 def replacementCostDeemed (cost a b : Amount) : Amount :=
   evalExpr [("replacementCost", cost), ("clauseA", a), ("clauseB", b)]
     (ruleFormula rule_ITA_44_1F)
