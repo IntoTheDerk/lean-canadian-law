@@ -267,9 +267,7 @@ theorem basicTaxContentA_nonneg (a b r : Amount) :
   change ale (Amount.ofInt 0) (amountMax (Amount.ofInt 0) (amountMul (amountSub a b) (amountMin (Amount.ofInt 1) r)))
   unfold amountMax
   split
-  · next h =>
-    unfold amountLe at h
-    exact of_decide_eq_true h
+  · next h => exact (le_iff _ _).mp h
   · exact ale_refl (Amount.ofInt 0)
 
 theorem basicTaxContentA_le_net_tax (a b r : Amount)
