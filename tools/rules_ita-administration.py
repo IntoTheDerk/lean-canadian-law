@@ -685,8 +685,7 @@ DATA = [
             "Subparagraph (a)(iii) branch only (on or after sending the "
             "notice of assessment for the year): refund of any overpayment "
             "for the year is limited to the extent that the overpayment was "
-            "not refunded pursuant to subparagraph (i) or (ii) (no written "
-            "application required)",
+            "not refunded pursuant to subparagraph (i) or (ii)",
         ],
         "If the return of a taxpayer’s income for a taxation year has been "
         "made within 3 years from the end of the year, the Minister (a) may, "
