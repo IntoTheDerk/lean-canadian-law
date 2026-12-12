@@ -52,6 +52,8 @@ import CaLaw.Rules.SeniorsFamiliesProperties
 import CaLaw.Rules.EiPremiumsEarnings
 import CaLaw.Rules.EiPremiumsEarningsProperties
 import CaLaw.Rules.CapitalGains
+import CaLaw.Rules.CapitalGainsDispositions
+import CaLaw.Rules.CapitalGainsDispositionsProperties
 import CaLaw.Rules.CapitalGainsProperties
 import CaLaw.Rules.CapitalGainsAcb
 import CaLaw.Rules.CapitalGainsAcbProperties
