@@ -147,6 +147,78 @@ const liftClaims = (issues || []).filter(i => !i.pull_request && /^Lift:/i.test(
 }).filter(c => c.block && knownBlocks.has(c.block));
 const liftClaimByBlock = new Map();
 for (const lc of liftClaims) if (!liftClaimByBlock.has(lc.block)) liftClaimByBlock.set(lc.block, lc);
+// Closed lift claims, for the lifter record below: merging a lift
+// closes its claim, so the person who lifted a block is found on the
+// closed claim, not the open one. Fetched with getAll like the open
+// issues list; a single page would silently drop older claims.
+const closedIssuesForLifts = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=closed&per_page=100`);
+const closedLiftClaims = (closedIssuesForLifts || []).filter(i => !i.pull_request && /^Lift:/i.test(i.title)).map(i => {
+  const m = i.title.match(/Lift:\s*`?([a-z0-9-]+)`?\s*$/i);
+  return { number: i.number, block: m ? m[1] : null, closedAt: i.closed_at };
+}).filter(c => c.block && knownBlocks.has(c.block));
+// Merged pull requests, for resolving which PR closed a lift claim.
+// The contributors section below fetches its own capped list; this
+// derivation needs every merged PR, so it paginates with getAll.
+const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`)).filter(p => p.merged_at);
+// The PR that closed a lift claim: a merged PR whose body closes,
+// fixes, or resolves the issue, or whose claim reference names it
+// (the same claimFromBody match the open PR list uses).
+const closingPrFor = issueNumber => mergedPrsForLifts.find(p =>
+  new RegExp(`(?:Closes?|Fixes|Resolves?)\\s+#${issueNumber}\\b`, "i").test(p.body || "") ||
+  claimFromBody(p.body) === issueNumber) || null;
+// The stage overlay's note text, for the fallback below: a block
+// lifted before the lift claim track opened (ita-cwb, PR #652) has
+// no lift claim at all, closed or open, but its paragraph in the
+// overlay note names the pull request that lifted it.
+let overlayNote = "";
+try { overlayNote = readJson("tools/federal-picture.json").note || ""; } catch { /* no overlay file: no fallback text */ }
+// A block's paragraph in the overlay note: paragraphs begin with the
+// block ID at a sentence start, so a block's paragraph runs from its
+// own sentence-start mention to the next block's, or to the end.
+const noteParagraphOf = blockId => {
+  const starts = [];
+  for (const id of knownBlocks) {
+    let idx = overlayNote.indexOf(id);
+    while (idx !== -1) {
+      const atStart = idx === 0 || overlayNote.slice(idx - 2, idx) === ". ";
+      const after = overlayNote[idx + id.length] || "";
+      if (atStart && !/[a-z0-9-]/.test(after)) starts.push({ id, idx });
+      idx = overlayNote.indexOf(id, idx + 1);
+    }
+  }
+  starts.sort((a, b) => a.idx - b.idx);
+  const mine = starts.find(s => s.id === blockId);
+  if (!mine) return "";
+  const next = starts.find(s => s.idx > mine.idx);
+  return overlayNote.slice(mine.idx, next ? next.idx : undefined);
+};
+// Lifter per block: the author of the merged PR that closed the
+// block's lift claim. When a block carries several closed lift
+// claims, the one whose closing PR merged holds the record; failing
+// that, the latest closed claim, with no person attached. A block
+// with no closed lift claim falls back to the PR its overlay note
+// paragraph names. No resolvable PR, no person: the fields stay null
+// rather than guess.
+const lifterByBlock = new Map();
+{
+  const byBlock = new Map();
+  for (const c of closedLiftClaims) {
+    if (!byBlock.has(c.block)) byBlock.set(c.block, []);
+    byBlock.get(c.block).push(c);
+  }
+  for (const b of blocks) {
+    const claimsForBlock = byBlock.get(b.id);
+    let rec = null;
+    if (claimsForBlock && claimsForBlock.length) {
+      const sorted = claimsForBlock.slice().sort((a, b) => (a.closedAt < b.closedAt ? 1 : -1));
+      for (const c of sorted) { const pr = closingPrFor(c.number); if (pr) { rec = { lifter: pr.user.login, liftPr: pr.number }; break; } }
+    } else {
+      const m = noteParagraphOf(b.id).match(/PR #(\d+)/);
+      if (m) { const pr = mergedPrsForLifts.find(p => p.number === parseInt(m[1], 10)); if (pr) rec = { lifter: pr.user.login, liftPr: pr.number }; }
+    }
+    lifterByBlock.set(b.id, rec || { lifter: null, liftPr: null });
+  }
+}
 // The summary counts a block as taken the way the site shows it: a
 // block with an open claim issue or an open pull request against it
 // is taken, even while the registry still calls it unclaimed.
@@ -173,15 +245,20 @@ for (const b of blocks) blockStages[b.id] = stageOf(b);
 // Lift state per block, for the Layer 3 cards: a block at a lifted
 // stage reports lifted even if a lift claim still stands open against
 // it; a block with an open lift claim reports claimed, with the
-// claimant and the issue; every other block is unclaimed.
+// claimant and the issue; every other block is unclaimed. A lifted
+// entry also carries lifter and liftPr, the author and number of the
+// merged PR that closed the block's lift claim, both null when no
+// closing PR can be resolved.
 const liftedStage = s => s === "logic-lifted" || s === "bilingual-m3-verified";
 const blockLiftClaims = {};
 for (const b of blocks) {
   const lc = liftClaimByBlock.get(b.id) || null;
+  const lifted = liftedStage(stageOf(b));
   blockLiftClaims[b.id] = {
-    state: liftedStage(stageOf(b)) ? "lifted" : lc ? "claimed" : "unclaimed",
+    state: lifted ? "lifted" : lc ? "claimed" : "unclaimed",
     claimant: lc ? lc.author : null,
     issue: lc ? lc.number : null,
+    ...(lifted ? (lifterByBlock.get(b.id) || { lifter: null, liftPr: null }) : {}),
   };
 }
 const blocksLiftClaimed = blocks.filter(b => b.status === "done" && !liftedStage(stageOf(b)) && liftClaimByBlock.has(b.id)).length;
