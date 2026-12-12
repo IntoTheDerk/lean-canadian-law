@@ -136,6 +136,17 @@ const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.t
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
   return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
 }).filter(c => c.block);
+// Lift claims, recognized the same way as block claims: the lift
+// claim template (.github/ISSUE_TEMPLATE/lift-claim.md) files an
+// issue titled "Lift: <block-id>" with the lift-claim label, so the
+// title carries the block and the author is the claimant. The first
+// open lift claim naming a block holds it, as with block claims.
+const liftClaims = (issues || []).filter(i => !i.pull_request && /^Lift:/i.test(i.title)).map(i => {
+  const m = i.title.match(/Lift:\s*`?([a-z0-9-]+)`?\s*$/i);
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
+}).filter(c => c.block && knownBlocks.has(c.block));
+const liftClaimByBlock = new Map();
+for (const lc of liftClaims) if (!liftClaimByBlock.has(lc.block)) liftClaimByBlock.set(lc.block, lc);
 // The summary counts a block as taken the way the site shows it: a
 // block with an open claim issue or an open pull request against it
 // is taken, even while the registry still calls it unclaimed.
@@ -147,16 +158,33 @@ blocksSummary.unclaimed = blocksSummary.total - blocksSummary.done - blocksSumma
 
 // --- federal picture (Design Plan Stage 1): the four layers the site
 // shows for the federal jurisdiction, computed from results/counts.json
-// and docs/rules-blocks.json only, per docs/federal-picture.schema.json.
+// and docs/rules-blocks.json, per docs/federal-picture.schema.json.
 // A block's stage comes from the overlay in tools/federal-picture.json,
 // never from the registry: the registry does not gain a stage field, so
 // block pull requests cannot conflict with it. A block with no overlay
-// entry is prose-encoded, the starting stage of every block.
+// entry is prose-encoded, the starting stage of every block. A block's
+// lift claim state comes from the open lift claim issues above, the
+// same source the block claims come from.
 let stageOverlay = {};
 try { stageOverlay = readJson("tools/federal-picture.json").blockStages || {}; } catch { /* no overlay file: every block is prose-encoded */ }
 const stageOf = b => stageOverlay[b.id] || "prose-encoded";
 const blockStages = {};
 for (const b of blocks) blockStages[b.id] = stageOf(b);
+// Lift state per block, for the Layer 3 cards: a block at a lifted
+// stage reports lifted even if a lift claim still stands open against
+// it; a block with an open lift claim reports claimed, with the
+// claimant and the issue; every other block is unclaimed.
+const liftedStage = s => s === "logic-lifted" || s === "bilingual-m3-verified";
+const blockLiftClaims = {};
+for (const b of blocks) {
+  const lc = liftClaimByBlock.get(b.id) || null;
+  blockLiftClaims[b.id] = {
+    state: liftedStage(stageOf(b)) ? "lifted" : lc ? "claimed" : "unclaimed",
+    claimant: lc ? lc.author : null,
+    issue: lc ? lc.number : null,
+  };
+}
+const blocksLiftClaimed = blocks.filter(b => b.status === "done" && !liftedStage(stageOf(b)) && liftClaimByBlock.has(b.id)).length;
 const stageCount = s => blocks.filter(b => stageOf(b) === s).length;
 const proofCount = layer => blocks.reduce((n, b) => n + (b.verifications || []).filter(v => v.layer === layer).length, 0);
 const federalPicture = {
@@ -178,6 +206,7 @@ const federalPicture = {
     coverage: { blocksDone: blocksSummary.done, blocksTotal: blocksSummary.total },
     lifting: {
       blocksLifted: stageCount("logic-lifted") + stageCount("bilingual-m3-verified"),
+      blocksLiftClaimed,
       bilingualVerified: stageCount("bilingual-m3-verified"),
     },
     coherence: {
@@ -192,6 +221,7 @@ const federalPicture = {
     },
   },
   blockStages,
+  blockLiftClaims,
 };
 const submissions = { counts: { open: open.length, unreviewed: open.filter(p => !p.stewardReviewed).length, reviewed: open.filter(p => p.stewardReviewed).length, mergedRecent: mergedRecent.length, openClaims: claims.length }, open, mergedRecent, claims };
 
@@ -248,8 +278,21 @@ const statusFileOf = (j) => {
   };
 };
 
+// Licence-gated jurisdictions: a licence or copyright gate stops the
+// build before it starts, so these never read as Not started or
+// Claimed, whatever repos or claim issues exist. The site shows the
+// "Permission needed" label with the reason below, on the grid and on
+// the jurisdiction page. One entry per gated jurisdiction, with the
+// reason in both languages.
+const LICENCE_GATED = {
+  "quebec": { reasonEn: "Permission needed. LegisQuebec says authorization from Publications du Quebec, plus royalties, is needed to reproduce Quebec law, and downloading it to process with AI needs authorization too. Quebec law will not be built until that changes.", reasonFr: "Autorisation requise. LégisQuébec dit qu'il faut une autorisation de Publications du Québec, plus des redevances, pour reproduire le droit du Québec, et que son téléchargement pour un traitement par IA exige aussi une autorisation. Le droit du Québec ne sera pas construit tant que cela ne change pas." },
+  "prince-edward-island": { reasonEn: "Permission needed. The province's open government licence does not say the legislation PDFs are covered, and its copyright policy allows covered material to be reproduced only unmodified, so a derived corpus cannot be shown to be permitted. A claim was opened, recorded, and closed at this gate.", reasonFr: "Autorisation requise. La licence de gouvernement ouvert de la province ne dit pas que les PDF des lois sont couverts, et sa politique de droit d'auteur permet de reproduire le matériel couvert seulement sans modification, alors on ne peut pas montrer qu'un corpus dérivé est permis. Une réservation a été ouverte, consignée et fermée à cette étape." },
+  "newfoundland-and-labrador": { reasonEn: "Permission needed. The House of Assembly copyright statement allows excerpts and citations for research, and requires express written approval for commercial use. It does not permit publishing a public corpus of derived statutory structure. A claim stands open, with the finding posted.", reasonFr: "Autorisation requise. L'énoncé de droit d'auteur de la Chambre d'assemblée permet les extraits et les citations pour la recherche et exige une approbation écrite expresse pour un usage commercial. Il ne permet pas de publier un corpus public de structure législative dérivée. Une réservation reste ouverte, et le constat est publié." },
+};
+
 for (const [slug, repo] of JUR) {
-  if (slug === "quebec") { jurisdictions.push({ slug, status: "Skipped", repoUrl: null, counts: null, createdAt: null, pushedAt: null, reasonEn: "Skipped. LegisQuebec says authorization from Publications du Quebec, plus royalties, is needed to download Quebec law and process it with AI. Quebec law will not be built until that changes.", reasonFr: "Écarté. LégisQuébec dit qu'il faut une autorisation de Publications du Québec, plus des redevances, pour télécharger le droit du Québec et le traiter avec l'IA. Le droit du Québec ne sera pas construit tant que cela ne change pas." }); continue; }
+  const gated = LICENCE_GATED[slug];
+  if (gated) { jurisdictions.push({ slug, status: "Permission needed", repoUrl: null, counts: null, createdAt: null, pushedAt: null, reasonEn: gated.reasonEn, reasonFr: gated.reasonFr, people: [] }); continue; }
   const meta = await get(`https://api.github.com/repos/${OWNER}/${repo}`);
   const claimIssue = (issues || []).find(i => new RegExp(`^Claim:\\s*${repo}\\b`, "i").test(i.title || ""));
   const claimant = claimIssue ? { login: claimIssue.user.login, avatar: claimIssue.user.avatar_url } : null;
@@ -368,7 +411,77 @@ for (const i of [...(issues || []), ...closedIssues]) {
 }
 findings.sort((a, b) => a.filedOn < b.filedOn ? -1 : 1);
 
-const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings, federalPicture };
+// --- challenges: the sponsor-named work lists, derived from the
+// registry, the picture stages, and the claims list on every run.
+// Nothing here is copied by hand. The only hand-kept input is
+// docs/sponsor-challenges.json, the sponsor entries; an entry closes
+// itself when its work completes (a write block reaches done, or a
+// lift block leaves the prose-encoded stage).
+let sponsorEntries = [];
+try { const f = readJson("docs/sponsor-challenges.json"); if (Array.isArray(f)) sponsorEntries = f; } catch { /* no sponsor file yet: no named challenges */ }
+const claimByBlock = new Map();
+for (const cl of claims) if (cl.block && !claimByBlock.has(cl.block)) claimByBlock.set(cl.block, cl);
+const chHolderLogin = h => { const m = (h || "").match(/\(([A-Za-z0-9-]+)\)/); return m ? m[1] : holderLogin(h); };
+const chBlockUrl = id => `https://law.nshipyard.com/b/${id}/`;
+const chAgentUrl = id => `https://law.nshipyard.com/b/${id}/agent.txt`;
+const sponsorNamed = sponsorEntries.map(e => {
+  const b = blocks.find(x => x.id === e.blockId);
+  let status = e.status || "active";
+  if (b && e.kind === "write" && b.status === "done") status = "done";
+  if (b && e.kind === "lift" && (blockStages[e.blockId] || "prose-encoded") !== "prose-encoded") status = "done";
+  return { ...e, status, title: b ? b.title : e.blockId, act: b ? b.act : "", percentComplete: status === "done" ? 100 : 0, blockUrl: chBlockUrl(e.blockId), agentUrl: chAgentUrl(e.blockId) };
+});
+const activeNamed = sponsorNamed.filter(e => e.status === "active");
+const currentChallenge = activeNamed.length ? activeNamed.slice().sort((a, b) => (a.namedOn < b.namedOn ? -1 : 1))[0] : null;
+const activeSponsorFor = (blockId, kind) => sponsorNamed.find(e => e.blockId === blockId && e.kind === kind && e.status === "active") || null;
+const byActTitle = (a, b) => a.act < b.act ? -1 : a.act > b.act ? 1 : (a.title < b.title ? -1 : a.title > b.title ? 1 : 0);
+const writeChallenges = blocks.filter(b => b.status !== "done").map(b => {
+  const cl = claimByBlock.get(b.id);
+  const claimed = b.status === "claimed" || b.status === "in-review" || !!cl;
+  return {
+    blockId: b.id, title: b.title, act: b.act,
+    status: claimed ? "claimed" : "unclaimed",
+    holder: chHolderLogin(b.holder) ? "@" + chHolderLogin(b.holder) : cl ? "@" + cl.author : null,
+    rules: b.rules ?? 0, percentComplete: 0,
+    agentUrl: chAgentUrl(b.id), blockUrl: chBlockUrl(b.id),
+  };
+}).filter(w => !activeSponsorFor(w.blockId, "write")).sort((a, b) => (a.status === "unclaimed" ? 0 : 1) - (b.status === "unclaimed" ? 0 : 1) || byActTitle(a, b));
+const LIFT_FIRST = ["pilot-ita", "pilot-cc", "ita-cwb"];
+const liftChallenges = blocks.filter(b => b.status === "done" && (blockStages[b.id] || "prose-encoded") === "prose-encoded" && !activeSponsorFor(b.id, "lift")).map(b => ({
+  blockId: b.id, title: b.title, act: b.act, status: "ready", rules: b.rules ?? 0,
+  liftingStage: blockStages[b.id] || "prose-encoded", rulesWritten: true, percentComplete: 0,
+  agentUrl: chAgentUrl(b.id), blockUrl: chBlockUrl(b.id),
+})).sort((a, b) => {
+  const ia = LIFT_FIRST.indexOf(a.blockId), ib = LIFT_FIRST.indexOf(b.blockId);
+  if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  return byActTitle(a, b);
+}).map((e, i) => ({ ...e, order: i + 1 }));
+const completedChallenges = [
+  ...blocks.filter(b => b.status === "done").map(b => {
+    const sp = sponsorNamed.find(e => e.blockId === b.id && e.kind === "write");
+    return { blockId: b.id, title: b.title, act: b.act, kind: "write", finishedOn: b.landedOn || null, sponsor: sp ? sp.sponsor : null, percentComplete: 100, blockUrl: chBlockUrl(b.id) };
+  }),
+  ...blocks.filter(b => (blockStages[b.id] || "prose-encoded") !== "prose-encoded").map(b => {
+    const sp = sponsorNamed.find(e => e.blockId === b.id && e.kind === "lift");
+    return { blockId: b.id, title: b.title, act: b.act, kind: "lift", finishedOn: null, sponsor: sp ? sp.sponsor : null, percentComplete: 100, blockUrl: chBlockUrl(b.id) };
+  }),
+].sort((a, b) => (b.finishedOn || "") < (a.finishedOn || "") ? -1 : (b.finishedOn || "") > (a.finishedOn || "") ? 1 : byActTitle(a, b));
+const challenges = {
+  schemaVersion: 1,
+  sponsorNamed,
+  current: currentChallenge,
+  write: writeChallenges,
+  lift: liftChallenges,
+  completed: completedChallenges,
+  counts: {
+    writeAvailable: writeChallenges.length,
+    writeUnclaimed: writeChallenges.filter(w => w.status === "unclaimed").length,
+    liftReady: liftChallenges.length,
+    sponsorNamed: sponsorNamed.length,
+    completed: completedChallenges.length,
+  },
+};
+const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings, federalPicture, challenges };
 const outPath = process.argv[2] || join(root, "site-data.json");
 writeFileSync(outPath, JSON.stringify(data, null, 2) + "\n");
 console.log(`Wrote ${outPath}: ${open.length} open PRs, ${claims.length} claims, blocks ${blocksSummary.done}/${blocksSummary.total} done, ${activity.total} commits`);

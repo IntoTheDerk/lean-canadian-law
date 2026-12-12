@@ -48,6 +48,16 @@ depends on. Amounts are exact rationals carried as a
 numerator/denominator pair: Lean core provides no arithmetic
 instances for its own rational type, and the statute states
 no rounding rule, so none is invented.
+
+Stage 4a extension (design plan v2, Dec 11, 2026): the core
+now also carries `Cond`, a typed condition over typed domain
+structures (`Taxpayer`, `TaxYear`, `ResidencyStatus`), and a
+further field on every rule, `cond`, optional and defaulting
+to none like the stage 1 fields. A condition is a real Lean
+predicate carried as data, in the pattern of `Expr`; there
+is no string atom. Prose conditions stay in a rule's
+`conditions` field until the rule is lifted, and a lifted
+rule carries its `Cond` beside the prose.
 -/
 
 namespace CaLaw.Rules
@@ -166,6 +176,244 @@ def evalExpr (env : List (String × Amount)) : Expr → Amount
   | .greater a b => amountMax (evalExpr env a) (evalExpr env b)
   | .excess a b => amountExcess (evalExpr env a) (evalExpr env b)
 
+/-- A taxation year, identified by its calendar year. One
+    of the typed domain structures of design plan rule 2:
+    conditions are predicates over structures like this one,
+    never over strings. -/
+structure TaxYear where
+  year : Nat
+  deriving DecidableEq, Repr
+
+/-- An individual's residency in Canada for a taxation
+    year, at the grain the benefit provisions state it:
+    resident throughout the year, or not. Finer statuses
+    (deemed residence, part-year residence) arrive with the
+    blocks that state them. -/
+inductive ResidencyStatus where
+  | residentThroughout
+  | notResidentThroughout
+  deriving DecidableEq, Repr
+
+/-- A named yes-or-no fact about a taxpayer, of the kind a
+    provision's conditions turn on. The vocabulary starts
+    with the facts the Canada Workers Benefit eligibility
+    conditions use; a block that needs a new fact adds a
+    constructor here rather than encoding the fact as a
+    string. Where a fact names a status another rule
+    defines (an eligible spouse), the defining rule's own
+    condition states the criteria. -/
+inductive TaxpayerFact where
+  | ineligibleIndividual
+  | filesReturn
+  | hasCohabitingSpouseOrPartner
+  | isParentOfResidentChild
+  | hasEligibleSpouse
+  | hasEligibleDependant
+  | mayDeductDisabilityAmount
+  | spouseMayDeductDisabilityAmount
+  deriving DecidableEq, Repr
+
+/-- A taxpayer in a taxation year: the typed domain
+    structure the tax conditions are predicates over. The
+    fields are the facts and measures the encoded
+    provisions' conditions turn on; the amounts a
+    computation needs stay in the `Expr` environments,
+    not here. -/
+structure Taxpayer where
+  taxYear : TaxYear
+  ageAtYearEnd : Nat
+  residency : ResidencyStatus
+  ineligibleIndividual : Bool
+  filesReturn : Bool
+  hasCohabitingSpouseOrPartner : Bool
+  isParentOfResidentChild : Bool
+  hasEligibleSpouse : Bool
+  hasEligibleDependant : Bool
+  mayDeductDisabilityAmount : Bool
+  spouseMayDeductDisabilityAmount : Bool
+  deriving DecidableEq, Repr
+
+/-- Whether a named fact holds of a taxpayer. -/
+def factHolds (t : Taxpayer) : TaxpayerFact → Bool
+  | .ineligibleIndividual => t.ineligibleIndividual
+  | .filesReturn => t.filesReturn
+  | .hasCohabitingSpouseOrPartner => t.hasCohabitingSpouseOrPartner
+  | .isParentOfResidentChild => t.isParentOfResidentChild
+  | .hasEligibleSpouse => t.hasEligibleSpouse
+  | .hasEligibleDependant => t.hasEligibleDependant
+  | .mayDeductDisabilityAmount => t.mayDeductDisabilityAmount
+  | .spouseMayDeductDisabilityAmount => t.spouseMayDeductDisabilityAmount
+
+/-- A typed condition: a provision's conditions carried as
+    data over the typed domain structures, in the pattern
+    of `Expr`. Stage 4a of the design plan. There is no
+    string atom: a leaf is a named taxpayer fact, the
+    residency status, or an age comparison, and conditions
+    combine with `and`, `or` and `not`. A rule that has
+    not been lifted carries no `Cond`; its conditions stay
+    in its `conditions` field as prose, recorded as marked
+    debt. -/
+inductive Cond where
+  | fact : TaxpayerFact → Cond
+  | residentThroughout : Cond
+  | ageAtLeast : Nat → Cond
+  | ageBelow : Nat → Cond
+  | and : Cond → Cond → Cond
+  | or : Cond → Cond → Cond
+  | not : Cond → Cond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed condition against a taxpayer. -/
+def evalCond (t : Taxpayer) : Cond → Bool
+  | .fact f => factHolds t f
+  | .residentThroughout => t.residency == .residentThroughout
+  | .ageAtLeast n => n ≤ t.ageAtYearEnd
+  | .ageBelow n => t.ageAtYearEnd < n
+  | .and a b => evalCond t a && evalCond t b
+  | .or a b => evalCond t a || evalCond t b
+  | .not a => !evalCond t a
+
+/-- Taxpayer or person entity kind for Income Tax Act Part I administration
+    rules (ss. 150(1), 150(1.1), 162(7), 165(1)): distinguishes individuals,
+    graduated rate estates, other estates/trusts, corporations, corporate
+    registered charities (s. 150(1.1)(a)), charitable trusts that are
+    registered charities (filing under s. 150(1)(c) as trusts, exempt under
+    s. 162(7), not covered by s. 150(1.1)(a)), and partnerships. -/
+inductive AdminEntityKind where
+  | individual
+  | graduatedRateEstate
+  | otherEstateOrTrust
+  | corporation
+  | registeredCharityCorp
+  | registeredCharityTrust
+  | partnership
+  deriving DecidableEq, Repr
+
+/-- Typed statutory facts for Income Tax Act Part I administration, filing,
+    assessment, interest, penalties, refunds, objections, Tax Court appeals,
+    taxpayer relief, record retention, and information requirements
+    (I-3.3, ss. 150, 152, 158, 161-166.1, 169, 220, 230, 231.2).
+    No string atoms: every fact is an explicit constructor grounded in
+    both the English and French statutory text. -/
+inductive AdminFact where
+  -- Filing duties and exceptions (ss. 150(1), 150(1.1), 150(2))
+  | exemptUnderS150_1_1
+  | corpMeetsS150_1_aTrigger
+  | designatedPersonUnderS150_1_e
+  | s150_1_2OverrideApplies
+  | registeredCharityThroughoutYear
+  | partITaxPayableForYear
+  | residentWithGainOrCapitalDisposition
+  | nonResidentWithNonExcludedGainOrTcpDisposition
+  | positiveHbpOrLlpBalanceAtYearEnd
+  | ministerSentDemandForReturn
+  -- Assessments and reassessments (ss. 152(2), 152(4), 158)
+  | ministerExaminedReturn
+  | withinNormalReassessmentPeriod
+  | ministerNotifyingNoTaxPayable
+  | s152_4_a_MisrepFraudOrWaiver
+  | s152_4_b_to_b95_ExtendedException
+  | s152_4_c_or_c1_AdditionalWaiver
+  | s152_4_d_ProvincialReassessment
+  | ministerMailedNoticeOfAssessmentPayable
+  -- Interest and penalties (ss. 161(1), 162(1), 162(2), 162(7), 163(1.1))
+  | afterBalanceDueDay
+  | totalTaxesPayableExceedAmountsPaidAndApplied
+  | failedToFileAsRequiredByS150_1
+  | priorS162_1Or2PenaltyIn3PrecedingYears
+  | failedToFileRequiredInfoReturn
+  | failedToComplyWithStatutoryDuty
+  | otherPenaltyProvisionAppliesOutsideCarveout
+  | liableToPenaltyUnderS163_1
+  -- Refunds (s. 164(1)(a) discretionary power and s. 164(1)(b) mandatory duty)
+  | returnFiledWithin3YearsOfYearEnd
+  | onSendingNoticeOfAssessment
+  | noticeOfAssessmentSent
+  | writtenRefundApplicationWithinS152_4Excl4a
+  | s127_1_2QualifyingCorp
+  | claimedS127_1_1RefundableItcInReturn
+  | claimedOverpaymentInReturn
+  | refundWithinS127_1_2ItcCeiling
+  | s125_4_1QualifiedCorp
+  | s125_5_1EligibleProductionCorp
+  | s125_6_1QualifyingJournalismOrg
+  | amountDeemedPaidUnderS125_4_5_6
+  | refundWithinS125_4_5_6DeemedTotal
+  | overpaymentNotRefundedUnderParaA_i_or_ii
+  -- Objections, extensions, and Tax Court appeals (ss. 165(1), 165(3), 166.1(1), 166.1(7), 169(1))
+  | noticeOfObjectionInWritingWithReasonsAndFacts
+  | assessmentIsForTaxationYear
+  | withinOneYearAfterFilingDueDate
+  | ministerReceivedNoticeOfObjectionUnderS165
+  | timeExpiredWithoutS165ObjectionOrS245_6Request
+  | extensionAppWithinOneYearOfExpiry
+  | unableToActOrInstructWithinLimit
+  | hadBonaFideIntentionWithinLimit
+  | justAndEquitableToGrantExtension
+  | extensionAppMadeAsSoonAsPermitted
+  | servedNoticeOfObjectionUnderS165
+  | ministerConfirmedOrReassessed
+  | ministerNotifiedDispositionOfObjection
+  -- Taxpayer relief, records, and information requirements (ss. 220(3.1), 230(4), 231.2(1))
+  | ministerActsOnOwnInitiative
+  | taxpayerOrPartnershipAppliedForRelief
+  | requiredByS230ToKeepRecords
+  | relatesToUnnamedPersons
+  | hasS231_2_3JudicialAuthorization
+  | purposeIsActAdminOrEnforcement
+  | purposeIsListedInternationalAgreement
+  | purposeIsTaxTreaty
+  deriving DecidableEq, Repr
+
+/-- Typed case fixture for evaluating Income Tax Act Part I administration
+    conditions. `ministerActionYearsAfterYearEnd` counts calendar years after
+    tax year / fiscal period end when the Minister acts on own initiative under
+    s. 220(3.1); `reliefApplicationYearsAfterYearEnd` counts calendar years
+    after year end when the taxpayer or partnership makes the s. 220(3.1)
+    application (which the Minister may decide after year 10). -/
+structure AdminCase where
+  entityKind : AdminEntityKind := .individual
+  daysSinceAssessmentNotice : Nat := 999
+  daysSinceConfirmationNotice : Nat := 999
+  completeDaysElapsedSinceObjection : Nat := 0
+  ministerActionYearsAfterYearEnd : Nat := 99
+  reliefApplicationYearsAfterYearEnd : Nat := 99
+  facts : List AdminFact := []
+  deriving DecidableEq, Repr
+
+/-- Test whether a typed ITA administration fact holds. -/
+def adminFactHolds (c : AdminCase) (f : AdminFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition AST for Income Tax Act Part I administration rules
+    (I-3.3, ss. 150, 152, 158, 161-166.1, 169, 220, 230, 231.2).
+    Additive to `Cond`; existing ITA blocks are unchanged. -/
+inductive AdminCond where
+  | entityKindIs : AdminEntityKind → AdminCond
+  | hasFact : AdminFact → AdminCond
+  | daysSinceAssessmentNoticeAtMost : Nat → AdminCond
+  | daysSinceConfirmationNoticeAtMost : Nat → AdminCond
+  | completeDaysElapsedSinceObjectionAtLeast : Nat → AdminCond
+  | ministerActionYearsAtMost : Nat → AdminCond
+  | reliefApplicationYearsAtMost : Nat → AdminCond
+  | and : AdminCond → AdminCond → AdminCond
+  | or : AdminCond → AdminCond → AdminCond
+  | not : AdminCond → AdminCond
+  deriving DecidableEq, Repr
+
+/-- Kernel-reducible evaluator for `AdminCond`. -/
+def evalAdminCond (c : AdminCase) : AdminCond → Bool
+  | .entityKindIs k => c.entityKind == k
+  | .hasFact f => adminFactHolds c f
+  | .daysSinceAssessmentNoticeAtMost d => c.daysSinceAssessmentNotice ≤ d
+  | .daysSinceConfirmationNoticeAtMost d => c.daysSinceConfirmationNotice ≤ d
+  | .completeDaysElapsedSinceObjectionAtLeast d => d ≤ c.completeDaysElapsedSinceObjection
+  | .ministerActionYearsAtMost y => c.ministerActionYearsAfterYearEnd ≤ y
+  | .reliefApplicationYearsAtMost y => c.reliefApplicationYearsAfterYearEnd ≤ y
+  | .and a b => evalAdminCond c a && evalAdminCond c b
+  | .or a b => evalAdminCond c a || evalAdminCond c b
+  | .not a => !(evalAdminCond c a)
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -179,7 +427,12 @@ def evalExpr (env : List (String × Amount)) : Expr → Amount
     `amounts` is the rule's quantity constants as exact
     values (dates and deadlines are not quantities and live
     in `conditions`); `defLinks` is the ids of the encoded
-    definition rules this rule depends on. -/
+    definition rules this rule depends on. The stage 4a
+    field `cond` defaults to none the same way: it is the
+    provision's conditions lifted into a typed `Cond`,
+    where the rule has been lifted; the prose stays in
+    `conditions` either way. `adminCond` is the additive
+    typed condition field for ITA administration rules. -/
 structure Rule where
   id : String
   provision : String
@@ -193,6 +446,8 @@ structure Rule where
   formula : Option Expr := none
   amounts : List (String × Amount) := []
   defLinks : List String := []
+  cond : Option Cond := none
+  adminCond : Option AdminCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
