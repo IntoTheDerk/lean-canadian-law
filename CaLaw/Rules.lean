@@ -273,6 +273,215 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Payment quarter selector for `oas-gis` (`O-9` Part II, s. 2 adjustment quarters). -/
+inductive OasGisQuarter where
+  | april
+  | july
+  | october
+  | january
+  | unspecified
+  deriving DecidableEq, Repr
+
+/-- Atomic legal facts for the Old Age Security Act (`O-9`) Part II
+    Guaranteed Income Supplement block (`oas-gis`, ss. 2, 2.1, 10–18.2). -/
+inductive OasGisFact where
+  | cohabitingInConjugalRelationship
+  | singleCombinedAmountAcrossAllEmployments
+  | itaS121AndS126_7InputsSupplied
+  | computedUnderItaWithS2Adjustments
+  | isSpeciallyQualifiedIndividual
+  | pensionOrAllowancePayableByMarch1996
+  | pensionOrAllowancePayableByJan2001
+  | residedInCanadaAsCitizenOrPrBefore19960307
+  | calculatedUnderS7
+  | increasedUnderS7_1Deferral
+  | recipientIsPensioner
+  | monthInPaymentPeriod
+  | pensionerAppliedForSupplement
+  | supplementApprovedUnderPartII
+  | allowanceCeasedDueToAge65
+  | ministerSatisfiedQualifiedUnderS11AtAge65
+  | ministerIntendsToWaiveUnderS11_3_1
+  | inaccuraciesInS11_3_2Info
+  | notifiedMinisterInWritingOfDecline
+  | ministerNotifiesInWritingOfAppRequirement
+  | supplementAppMadeForEarlierPaymentPeriod
+  | requirementWaivedUnderS11_4
+  | appRequiredForSubsequentMonthsInPeriod
+  | pensionPayableForMonth
+  | absentFromCanadaThroughoutMonth
+  | notResidentInCanadaThroughoutMonth
+  | irpaSponsorUndertakingInEffect
+  | qualifiedBeforeS11_8_aInForce
+  | prescribedEventUnderRegsOccurred
+  | describedInS12_1_aOrS12_1_b_i
+  | hadPensionerSpouseDayBeforeQuarter
+  | monthOnOrAfterSpouseFirstPensionMonth
+  | describedInS12_1_b_ii
+  | cpiFirstAdjustmentQuarterLowerThanSecond
+  | mbiRoundedToMultipleOf2
+  | bothIndividualsArePensionerSpousesOrPartners
+  | aggregateCouplePensionsAndSuppLessThanSingleCounterfactual
+  | describedInS12_6_bOrC
+  | hadNonPensionerSpouseDayBeforePeriod
+  | hadPensionerSpouseDayBeforePeriod
+  | monthBeforeSpouseFirstPensionMonth
+  | bRoundedToMultipleOf4
+  | describedInS12_1_aNoSpouse
+  | describedInS12_1_aSpouseNoBenefit
+  | describedInS12_1_b_i
+  | cRoundedDownToMultipleOf4
+  | appliesToS12_1_1OrS12_1_2_a
+  | incomeInfoMadeAvailableUnderAct
+  | appWaivedUnderS11_3_1OrS11_4
+  | incomeEstimatedUnderS14_1_1
+  | ceasedEmploymentOrBusinessInCurrentPeriod
+  | filedWithinTwoPaymentPeriodsAfterCurrent
+  | filedInAdditionToS14_1OrS15_2_aStatement
+  | ceasedEmploymentOrBusinessInLastMonthOfYearEndingInPeriod
+  | sufferedPensionIncomeLossInCurrentPeriod
+  | ceasedInPriorYearOrBetweenYearAndPeriod
+  | filedWithinOnePaymentPeriodAfterCurrent
+  | sufferedPensionLossInPriorYearOrBetweenYearAndPeriod
+  | estimatedIncomeStatementFiledUnderS14_2To4
+  | monthBeforeMonthFollowingCessationMonth
+  | monthBeforePensionLossMonth
+  | noSpouseBeforeLastPaidOrAppliedPeriod
+  | hasSpouseBeforeCurrentPeriod
+  | hasOrHadSpouseInPeriodOrPriorMonth
+  | spouseFiledIncomeStatement
+  | spouseAppliedForSupplement
+  | spouseIncomeEstimatedUnderS14_1_1
+  | s15_1InfoSubmittedInJointS19_4App
+  | spousalIncomeInfoMadeAvailableUnderAct
+  | hasSpouseOrCommonLawPartner
+  | inaccuraciesInS15_2_3Info
+  | supplementAppMadeForPeriod
+  | ministerSatisfiedInvoluntarilyLivingApartAtAppTime
+  | afterMinisterInvestigation
+  | spouseIncarceratedS5_3DuringPrecedingMonth
+  | monthOfSpouseRelease
+  | ceasedCommonLawPartnerNotByDeath
+  | priorS15_3DirectionMade
+  | subsequentS15_2SpousalStatementOrApp
+  | priorS15_3_aDirectionMade
+  | otherS15_3DirectionReasonExists
+  | acquiredSpouseDuringMonth
+  | ceasedToMeetS15_3_bConditions
+  | ceasedToBeSeparatedUnderS15_4_1
+  | monthAfterTriggerMonth
+  | ceasedToHaveSpouseInPeriod
+  | monthAfterCessationMonth
+  | ceasedCommonLawPartnerByDeathInPeriod
+  | monthAfterDeathMonth
+  | separatedFromSpouseOrPartner
+  | ceasedToHaveSpouseOrPartner
+  | hadSpouseAtMonthStartWithoutPriorMonthSpouse
+  | applicantRequestsBasisParticulars
+  | ministerDeterminesNoSupplementPayable
+  | approvedAfterFirstPayableMonthEnd
+  | pensionerRequestedSupplementCessationInWriting
+  | ministerApprovedCessationRequest
+  | cancellationInPrescribedManner
+  | cancellationWithinPrescribedTimeAfterCommencement
+  | cancellationRequestGranted
+  | supplementAndAllowanceRepaidWithinPrescribedTime
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Old Age Security Act (`O-9`) Part II
+    Guaranteed Income Supplement conditions (`oas-gis`, ss. 2, 2.1, 10–18.2).
+    - `cohabitationMonths`: continuous conjugal cohabitation in months (s. 2: `≥ 12`).
+    - `paymentQuarter`: quarter selector for s. 2 first/second adjustment quarters.
+    - `yyyymm`: benefit month as `YYYYMM` (zero-guarded `≥ 190001` on `<` / range checks).
+    - `paymentQuarterStartYyyymm`: payment quarter start month as `YYYYMM`.
+    - `paymentPeriodStartYyyymm` / `paymentPeriodEndYyyymm`: payment period boundaries as `YYYYMM`.
+    - `canadaResYearsAfter18`: aggregate residence years in Canada after age 18 (s. 2 SQI: `< 10`).
+    - `ageYears`: person's age in whole years (zero-guarded `1 ≤ age < 65` vs `≥ 65`).
+    - `daysNoticeBeforeMonth`: written notice lead time in days (ss. 11(5)/(6): `≥ 15`).
+    - `monthsBeforeAppOrWaiver`: months prior to app/deemed/waiver month (s. 11(7)(a): `> 11`).
+    - `consecutiveAbsenceMonthsPrior`: consecutive months outside Canada prior to month (s. 11(7)(c): `≥ 6`).
+    - `monthsSinceCeasedResidence`: months since ceasing Canadian residence (s. 11(7)(d): `≥ 6`).
+    - `separationMonths`: continuous spousal separation months exclusive of separation month (s. 15(4.1): `≥ 3`)
+      or months after common-law cessation (s. 15(4.2): `> 3`).
+    - `actualIncomeCents` / `shownIncomeCents`: actual vs shown base calendar year income in cents (s. 18). -/
+structure OasGisCase where
+  cohabitationMonths : Nat := 0
+  paymentQuarter : OasGisQuarter := .unspecified
+  yyyymm : Nat := 0
+  paymentQuarterStartYyyymm : Nat := 0
+  paymentPeriodStartYyyymm : Nat := 0
+  paymentPeriodEndYyyymm : Nat := 0
+  canadaResYearsAfter18 : Nat := 0
+  ageYears : Nat := 0
+  daysNoticeBeforeMonth : Nat := 0
+  monthsBeforeAppOrWaiver : Nat := 0
+  consecutiveAbsenceMonthsPrior : Nat := 0
+  monthsSinceCeasedResidence : Nat := 0
+  separationMonths : Nat := 0
+  actualIncomeCents : Nat := 0
+  shownIncomeCents : Nat := 0
+  facts : List OasGisFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic OAS Part II GIS fact holds for a case. -/
+def oasGisFactHolds (c : OasGisCase) (f : OasGisFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Old Age Security Act (`O-9`) Part II
+    (`oas-gis`, ss. 2, 2.1, 10–18.2). Each rule's `oasGisCond` evaluates to
+    `true` when that rule's operative legal effect is triggered. -/
+inductive OasGisCond where
+  | hasFact : OasGisFact → OasGisCond
+  | cohabitationMonthsAtLeast : Nat → OasGisCond
+  | paymentQuarterIsSpecified : OasGisCond
+  | yyyymmBefore : Nat → OasGisCond
+  | yyyymmInRange : Nat → Nat → OasGisCond
+  | yyyymmAfter : Nat → OasGisCond
+  | paymentQuarterStartEq : Nat → OasGisCond
+  | paymentQuarterStartAfter : Nat → OasGisCond
+  | paymentPeriodStartAfter : Nat → OasGisCond
+  | paymentPeriodEndBefore : Nat → OasGisCond
+  | canadaResYearsBelow : Nat → OasGisCond
+  | ageYearsAtLeast : Nat → OasGisCond
+  | ageYearsBelow : Nat → OasGisCond
+  | daysNoticeBeforeMonthAtLeast : Nat → OasGisCond
+  | monthsBeforeAppOrWaiverAbove : Nat → OasGisCond
+  | consecutiveAbsenceMonthsAtLeast : Nat → OasGisCond
+  | monthsSinceCeasedResidenceAtLeast : Nat → OasGisCond
+  | separationMonthsAtLeast : Nat → OasGisCond
+  | separationMonthsAbove : Nat → OasGisCond
+  | actualIncomeDiffersFromShown : OasGisCond
+  | and : OasGisCond → OasGisCond → OasGisCond
+  | or : OasGisCond → OasGisCond → OasGisCond
+  | not : OasGisCond → OasGisCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed OAS Part II GIS condition against a case. -/
+def evalOasGisCond (c : OasGisCase) : OasGisCond → Bool
+  | .hasFact f => oasGisFactHolds c f
+  | .cohabitationMonthsAtLeast n => n ≤ c.cohabitationMonths
+  | .paymentQuarterIsSpecified => c.paymentQuarter != .unspecified
+  | .yyyymmBefore ym => 190001 ≤ c.yyyymm && c.yyyymm < ym
+  | .yyyymmInRange lo hi => lo ≤ c.yyyymm && c.yyyymm < hi
+  | .yyyymmAfter ym => ym < c.yyyymm
+  | .paymentQuarterStartEq ym => c.paymentQuarterStartYyyymm == ym
+  | .paymentQuarterStartAfter ym => ym < c.paymentQuarterStartYyyymm
+  | .paymentPeriodStartAfter ym => ym < c.paymentPeriodStartYyyymm
+  | .paymentPeriodEndBefore ym => 190001 ≤ c.paymentPeriodEndYyyymm && c.paymentPeriodEndYyyymm < ym
+  | .canadaResYearsBelow n => c.canadaResYearsAfter18 < n
+  | .ageYearsAtLeast n => n ≤ c.ageYears
+  | .ageYearsBelow n => 1 ≤ c.ageYears && c.ageYears < n
+  | .daysNoticeBeforeMonthAtLeast n => n ≤ c.daysNoticeBeforeMonth
+  | .monthsBeforeAppOrWaiverAbove n => n < c.monthsBeforeAppOrWaiver
+  | .consecutiveAbsenceMonthsAtLeast n => n ≤ c.consecutiveAbsenceMonthsPrior
+  | .monthsSinceCeasedResidenceAtLeast n => n ≤ c.monthsSinceCeasedResidence
+  | .separationMonthsAtLeast n => n ≤ c.separationMonths
+  | .separationMonthsAbove n => n < c.separationMonths
+  | .actualIncomeDiffersFromShown => c.actualIncomeCents != c.shownIncomeCents
+  | .and a b => evalOasGisCond c a && evalOasGisCond c b
+  | .or a b => evalOasGisCond c a || evalOasGisCond c b
+  | .not a => !evalOasGisCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,7 +514,15 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  oasGisCond : Option OasGisCond := none
   deriving DecidableEq, Repr
+
+/-- Evaluate a rule's typed `oasGisCond` against an `OasGisCase`; returns `false`
+    when the rule has no lifted `oasGisCond`. -/
+def evalRuleOasGisCond (r : Rule) (c : OasGisCase) : Bool :=
+  match r.oasGisCond with
+  | some k => evalOasGisCond c k
+  | none => false
 
 /-- All rule ids in the list are distinct. -/
 def idsUnique (rules : List Rule) : Bool :=
