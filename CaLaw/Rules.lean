@@ -3458,6 +3458,214 @@ def evalEiPremCond (c : EiPremCase) : EiPremCond → Bool
   | .and a b => evalEiPremCond c a && evalEiPremCond c b
   | .or a b => evalEiPremCond c a || evalEiPremCond c b
   | .not a => !evalEiPremCond c a
+/-- Payment quarter start month (`YYYYMM` or quarter selector) for `oas-allowance`. -/
+inductive OasPaymentQuarter where
+  | april
+  | july
+  | october
+  | january
+  | unspecified
+  deriving DecidableEq, Repr
+
+/-- Atomic legal facts for the Old Age Security Act (`O-9`) Part III
+    Allowance and Allowance for the Survivor block (`oas-allowance`, ss. 2, 19–26). -/
+inductive OasAllowFact where
+  | cohabitingInConjugalRelationship
+  | computedUnderIta
+  | adjustedByS2IncomeParagraphs
+  | paraCDeductionsLimitedToIncludedAmounts
+  | isSpeciallyQualifiedIndividual
+  | pensionOrAllowancePayableByMarch1996
+  | pensionOrAllowancePayableByJan2001
+  | residedInCanadaAsCitizenOrPrBefore19960307
+  | isSpouseOfPensioner
+  | isCommonLawPartnerOfPensioner
+  | isFormerCommonLawPartnerOfPensioner
+  | separatedFromPensioner
+  | residentInCanadaDayBeforeApproval
+  | soleReasonForSeparationIsIncarcerationS5_3Or19_6_f
+  | soleReasonForSeparationIsPensionerIncarceratedS5_3
+  | citizenOrLegallyResidentDayBeforeApproval
+  | citizenOrLegallyResidentDayBeforeCeasingResidence
+  | jointAppOrS30AppMadeForPaymentPeriod
+  | paymentApprovedUnderPartIII
+  | pensionerIsIncarceratedS5_3
+  | appMadeForEarlierPaymentPeriod
+  | requirementWaivedUnderS19_4_1
+  | appRequiredForSubsequentMonthsInPeriod
+  | ministerRequiredAppUnderS19_4_3
+  | personDied
+  | becameSpouseOrPartnerOfAnother
+  | meetsS19_1Conditions
+  | supplementPayableToPensionerForMonth
+  | absentFromCanadaThroughoutMonth
+  | irpaSponsorUndertakingInEffect
+  | commonLawPartnerNotFormerSpouseBeforeS19_6_e
+  | monthBeforeS19_6_eInForce
+  | firstMonthOfIncarceration
+  | incarceratedInPenitentiary
+  | incarceratedInProvincialPrisonWithDesdS41Agreement
+  | supplementPayableIfSqfWereOne
+  | supplementPayableAbsentS5_3Preclusion
+  | qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce
+  | prescribedEventUnderRegsOccurred
+  | allowanceSuspendedUnderS19_6_f
+  | notifiedMinisterInWritingBeforeOrAfterRelease
+  | continuesEligibleForAllowance
+  | s19_4AppMadeForPaymentPeriod
+  | ministerSatisfiedLivingApartNoFaultAtAppTime
+  | allowancePayableUnderS19OrS21
+  | beneficiaryFailedToComplyWithActOrRegs
+  | paymentSuspendedUnderS20
+  | beneficiaryCompliedWithProvisions
+  | survivorAppliedForPaymentPeriod
+  | jointS19AppMadeBeforeDeathForDeathOrNextPeriod
+  | monthInJointAppPaymentPeriod
+  | requirementWaivedUnderS21_5_1
+  | ministerRequiredAppUnderS21_5_3
+  | monthAfterLaterOfSurvivorAndAge60Month
+  | wasFormerWidowBeforeS21_7_1
+  | monthBeforeS21_7_1InForce
+  | ceasedToBeSurvivor
+  | allowanceSuspendedUnderS21_9_d
+  | s21_5Applies
+  | monthInJointAppPeriodAfterPensionerDeath
+  | otherwiseEntitledToS21OnSpouseOrPartnerDeath
+  | ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner
+  | convictionReversedOrWithdrawnOrStayedUnrecommenced
+  | allAppealRightsExhausted
+  | ministerSatisfiedOfReversalAndExhaustion
+  | s21_1_2ConditionsMet
+  | convictedByForeignCourtOfEquivalentHomicideOffence
+  | receivedS21_1Allowance
+  | deemedNotEntitledUnderS21_1_4
+  | convictedOfManslaughter
+  | releasedOnCriminalCodeS731_1_aProbation
+  | s22_1SpouseOnlyPeriodApplies
+  | forS22_3AllowanceCalculation
+  | pensionerIncarceratedS5_3ExcludingFirstAndReleaseMonth
+  | s19_8DirectionUncancelledLivingApartAfterFirstMonth
+  | hasMonthlySurvivorIncomeAndRoundedThreshold
+  | hasMonthlyJointIncomeAndRoundedThreshold
+  | partIIIAppApprovedOrWaivedForMonth
+  | hasRoundedResidualJointIncome
+  | noPensionPayableForMonth
+  | hasRoundedMonthlyIncome
+  | hasRoundedResidualSurvivorIncome
+  | cpiFirstAdjustmentQuarterLowerThanSecond
+  | s19AllowanceSuspendedOrTerminatedForMonth
+  | partIIIAllowancePlusSuppLessThanPartIISuppDueToMji
+  | forS22_5OrS22_6Purposes
+  | pensionerReferredToInS22_2
+  | spouseOrPartnerReferredToInS22_3
+  | survivorReferredToInS22_4
+  | hasRoundedExcessC
+  | cpiRatioSuppliedForQuarter
+  | appApprovedAfterReceiptMonthEnd
+  | requirementWaivedUnderPartIII
+  | attainedAge60BeforeReceiptDay
+  | effectiveDateNotBeforeLaterOf1YrPriorAndAge60
+  | personDescribedInS19_6_fOrS21_9_d
+  | appApprovedWhileIncarcerated
+  | appReceivedOrWaivedUnderPartIII
+  | applicantRequestsBasisParticulars
+  | ministerDeterminesNoAllowancePayable
+  | approvedAfterFirstPayableMonthEnd
+  | s14AndS15InfoAlreadySubmittedForPartIISupp
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Old Age Security Act (`O-9`) Part III
+    conditions (`oas-allowance`, ss. 2, 19–26).
+    - `cohabitationMonths`: continuous conjugal cohabitation in months (s. 2: `≥ 12`).
+    - `paymentQuarter`: quarter selector for s. 2 first/second adjustment quarters.
+    - `yyyymm`: benefit month encoded as `YYYYMM` (zero-guarded `≥ 190001` on `<` checks).
+    - `paymentQuarterStartYyyymm`: payment quarter start month as `YYYYMM`.
+    - `separationYyyymmdd`: separation start date as `YYYYMMDD` (s. 19(1): `> 19990630`).
+    - `monthsSinceSeparation`: months before payment month (s. 19(1): `≤ 3`).
+    - `ageYears`: applicant age in whole years (ss. 19(1)(b), 21(1)(a): `60 ≤ age < 65`; s. 21(8): `≥ 65`).
+    - `canadaResYearsAfter18`: aggregate residence years in Canada after age 18 (`< 10`, `≥ 10`, `≥ 20`).
+    - `monthsBeforeAppOrWaiver`: months before application receipt/deemed/waiver month (`> 11`).
+    - `consecutiveAbsenceMonthsPrior`: consecutive months outside Canada before benefit month (`≥ 6`).
+    - `prisonSentenceDays`: provincial prison sentence length in days (`> 90`).
+    - `becameSurvivorYyyymmdd`: date person became survivor as `YYYYMMDD` (zero-guarded `< 19980101`).
+    - `monthlyIncomeCents` / `incomeThresholdCents`: monthly (joint or survivor) income and
+      rounded 4/3 pension-equivalent threshold in cents (ss. 22(3)/(4)). -/
+structure OasAllowCase where
+  cohabitationMonths : Nat := 0
+  paymentQuarter : OasPaymentQuarter := .unspecified
+  yyyymm : Nat := 0
+  paymentQuarterStartYyyymm : Nat := 0
+  separationYyyymmdd : Nat := 0
+  monthsSinceSeparation : Nat := 0
+  ageYears : Nat := 0
+  canadaResYearsAfter18 : Nat := 0
+  monthsBeforeAppOrWaiver : Nat := 0
+  consecutiveAbsenceMonthsPrior : Nat := 0
+  prisonSentenceDays : Nat := 0
+  becameSurvivorYyyymmdd : Nat := 0
+  monthlyIncomeCents : Nat := 0
+  incomeThresholdCents : Nat := 0
+  facts : List OasAllowFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic OAS Part III fact holds for a case. -/
+def oasAllowFactHolds (c : OasAllowCase) (f : OasAllowFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Old Age Security Act (`O-9`) Part III
+    (`oas-allowance`, ss. 2, 19–26). Each rule's `oasAllowCond` evaluates to
+    `true` when that rule's operative legal effect is triggered. -/
+inductive OasAllowCond where
+  | hasFact : OasAllowFact → OasAllowCond
+  | cohabitationMonthsAtLeast : Nat → OasAllowCond
+  | paymentQuarterIsSpecified : OasAllowCond
+  | yyyymmAfter : Nat → OasAllowCond
+  | yyyymmBefore : Nat → OasAllowCond
+  | paymentQuarterStartEq : Nat → OasAllowCond
+  | paymentQuarterStartAfter : Nat → OasAllowCond
+  | separationDateAfter : Nat → OasAllowCond
+  | monthsSinceSeparationAtMost : Nat → OasAllowCond
+  | ageInRange : Nat → Nat → OasAllowCond
+  | ageAtLeast : Nat → OasAllowCond
+  | canadaResYearsBelow : Nat → OasAllowCond
+  | canadaResYearsAtLeast : Nat → OasAllowCond
+  | monthsBeforeAppOrWaiverAbove : Nat → OasAllowCond
+  | consecutiveAbsenceMonthsAtLeast : Nat → OasAllowCond
+  | prisonSentenceDaysAbove : Nat → OasAllowCond
+  | becameSurvivorDateBefore : Nat → OasAllowCond
+  | monthlyIncomeIsZero : OasAllowCond
+  | monthlyIncomePositiveAtMostThreshold : OasAllowCond
+  | monthlyIncomeAboveThreshold : OasAllowCond
+  | and : OasAllowCond → OasAllowCond → OasAllowCond
+  | or : OasAllowCond → OasAllowCond → OasAllowCond
+  | not : OasAllowCond → OasAllowCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed OAS Part III condition against a case. -/
+def evalOasAllowCond (c : OasAllowCase) : OasAllowCond → Bool
+  | .hasFact f => oasAllowFactHolds c f
+  | .cohabitationMonthsAtLeast n => n ≤ c.cohabitationMonths
+  | .paymentQuarterIsSpecified => c.paymentQuarter != .unspecified
+  | .yyyymmAfter ym => ym < c.yyyymm
+  | .yyyymmBefore ym => 190001 ≤ c.yyyymm && c.yyyymm < ym
+  | .paymentQuarterStartEq ym => c.paymentQuarterStartYyyymm == ym
+  | .paymentQuarterStartAfter ym => ym < c.paymentQuarterStartYyyymm
+  | .separationDateAfter ymd => ymd < c.separationYyyymmdd
+  | .monthsSinceSeparationAtMost n => c.monthsSinceSeparation ≤ n
+  | .ageInRange lo hi => lo ≤ c.ageYears && c.ageYears < hi
+  | .ageAtLeast n => n ≤ c.ageYears
+  | .canadaResYearsBelow n => c.canadaResYearsAfter18 < n
+  | .canadaResYearsAtLeast n => n ≤ c.canadaResYearsAfter18
+  | .monthsBeforeAppOrWaiverAbove n => n < c.monthsBeforeAppOrWaiver
+  | .consecutiveAbsenceMonthsAtLeast n => n ≤ c.consecutiveAbsenceMonthsPrior
+  | .prisonSentenceDaysAbove n => n < c.prisonSentenceDays
+  | .becameSurvivorDateBefore ymd => 19000101 ≤ c.becameSurvivorYyyymmdd && c.becameSurvivorYyyymmdd < ymd
+  | .monthlyIncomeIsZero => c.monthlyIncomeCents == 0
+  | .monthlyIncomePositiveAtMostThreshold => 0 < c.monthlyIncomeCents && c.monthlyIncomeCents ≤ c.incomeThresholdCents
+  | .monthlyIncomeAboveThreshold => c.incomeThresholdCents < c.monthlyIncomeCents
+  | .and a b => evalOasAllowCond c a && evalOasAllowCond c b
+  | .or a b => evalOasAllowCond c a || evalOasAllowCond c b
+  | .not a => !evalOasAllowCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -3546,6 +3754,14 @@ def evalRuleOgrCond (r : Rule) (c : OgrCase) : Bool :=
 def evalRuleEiPremCond (r : Rule) (c : EiPremCase) : Bool :=
   match r.eiPremCond with
   | some k => evalEiPremCond c k
+  oasAllowCond : Option OasAllowCond := none
+  deriving DecidableEq, Repr
+
+/-- Evaluate a rule's typed `oasAllowCond` against an `OasAllowCase`; returns `false`
+    when the rule has no lifted `oasAllowCond`. -/
+def evalRuleOasAllowCond (r : Rule) (c : OasAllowCase) : Bool :=
+  match r.oasAllowCond with
+  | some k => evalOasAllowCond c k
   | none => false
 
 /-- All rule ids in the list are distinct. -/
