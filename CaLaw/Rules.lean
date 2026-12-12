@@ -3029,6 +3029,230 @@ def evalSredCond (c : SredCase) : SredCond → Bool
   | .and a b => evalSredCond c a && evalSredCond c b
   | .or a b => evalSredCond c a || evalSredCond c b
   | .not a => !evalSredCond c a
+/-- Atomic legal facts for the Old Age Security Act (`O-9`) Part IV
+    general, reconsideration, appeal, payment, recovery, penalty, and
+    inspection block (`oas-general-recovery`, ss. 2, 26.1–47). -/
+inductive OgrFact where
+  | cohabitingInConjugalRelationship
+  | spouseOrCommonLawPartnerDied
+  | becameSpouseOrPartnerOfAnotherAfterDeath
+  | applicationRequirementWaivedByMinister
+  | cpiAdjustedToNewTimeOrContentBasis
+  | dissatisfiedWithBenefitDecisionOrAmount
+  | requestInPrescribedFormAndManner
+  | withinMinisterAllowedLongerPeriod
+  | penaltyAssessedUnderS44_1
+  | dissatisfiedWithPenaltyDecisionOrAmount
+  | reconsiderationRequestReceivedUnderS27_1
+  | dissatisfiedWithMinisterS27_1Decision
+  | sstAppealGroundChallengesIncomeDecision
+  | referralProceedsPerRegulations
+  | incomeGroundReferredAndDecidedByTaxCourt
+  | sstMadeDecisionRespectingBenefit
+  | withinFederalCourtsJrPeriod
+  | crownJrProceedingsPending
+  | applicationMadeOnBehalfOfPerson
+  | ministerSatisfiedIncapableOnActualAppDay
+  | applicationMadeByOrOnBehalfOfPerson
+  | ministerSatisfiedOnEvidenceOfPriorIncapacity
+  | incapableBeforeActualAppDay
+  | ceasedToBeIncapableBeforeActualAppDay
+  | appliedWithinCappedIncapacityPeriod
+  | appliedWithinOneMonthAfterCessationMonth
+  | deceasedWouldHaveBeenEntitledToPensionBeforeDeath
+  | appliedWithinOneYearAfterDeath
+  | applicationMadeUnderS29_1
+  | personDiedAndSurvivorEntitledToAllowanceOnJointApp
+  | disappearedRaisingPresumptionOfDeathBeyondReasonableDoubt
+  | presumptionOfDeathCertIssuedUnderS31_1
+  | ministerSatisfiedNewEvidenceShowsDifferentDeathDate
+  | presumptionOfDeathCertIssuedUnderS31
+  | ministerSatisfiedNewEvidenceShowsPersonAlive
+  | ministerSatisfiedDeniedBenefitDueToErroneousAdviceOrAdminError
+  | informationNecessaryForActAdministration
+  | provincialOrMunicipalAuthorityPaidAdvanceOrWelfare
+  | wouldNotHaveBeenPaidIfOasPaid
+  | oasBenefitSubsequentlyPayableForPeriod
+  | deductionPerPrescribedTerms
+  | dvaBenefitReceivedAfterS36_3InForce
+  | consentedInWritingOnOrBeforeDvaReceipt
+  | receivedUnentitledBenefitPayment
+  | receivedExcessBenefitPayment
+  | amountPayableToDebtorOrEstateUnderMinisterActOrProgram
+  | deductedAndRetainedInPrescribedManner
+  | debtUnrecovered
+  | ministerOpinesDebtorAvoidingPayment
+  | debtCertificateProducedToFederalCourt
+  | debtCertificateRegisteredInFederalCourt
+  | courtDocumentEvidencesRegisteredDebtCertificate
+  | recordedPerProvincialLawAsJudgment
+  | ministerKnowsOrSuspectsThirdPartyIndebtedToDebtor
+  | noticeServedPersonallyOrByConfirmedDelivery
+  | actOrRegsProvideForPersonalService
+  | serverAffidavitStatesChargeOfRecordsAndKnowledge
+  | serverAffidavitStatesPersonalServiceOnNamedDay
+  | serverAffidavitIdentifiesTrueCopyExhibit
+  | remissionUncollectibleForeseeableFuture
+  | remissionCollectionCostsEqualOrExceed
+  | remissionUndueHardship
+  | remissionErroneousAdviceOrAdminError
+  | convictedOfOasOrCriminalCodeOffenceForBenefit
+  | officerAuthorizedByMinisterForOaths
+  | actingInCourseOfEmployment
+  | provinceProvidesSimilarOrSupplementalBenefits
+  | approvedByGovernorInCouncil
+  | foreignCountryLawProvidesOldAgeOrOtherBenefits
+  | orderLaidBeforeParliamentUnderS42_1
+  | revocationMotionFiledWithSpeaker
+  | motionForHouseOfCommons
+  | motionForSenate
+  | revocationMotionFiledUnderS42_2
+  | consideredPerHouseRules
+  | likeMotionEarlierTakenUpInOtherHouse
+  | motionTakenUpUnderS42_3
+  | debateConcluded
+  | debateReachedFifthHour
+  | motionUnderS42_3Adopted
+  | concurrenceRequestReceivedUnderS42_5
+  | revocationMotionAdoptedByIntroducingHouse
+  | revocationMotionConcurredInByOtherHouse
+  | revocationMotionRejectedByIntroducingHouse
+  | concurrenceRefusedByOtherHouse
+  | eachHouseEnactedNegativeResolutionRules
+  | knowinglyMadeFalseOrMisleadingStatement
+  | madeStatementFalseByNonDisclosure
+  | obtainedBenefitByFalsePretences
+  | isChequePayee
+  | negotiatesOrAttemptsToNegotiateCheque
+  | entitledToCheque
+  | penaltyImposedUnderS44_1ForActOrOmission
+  | ministerAwareOfFactsEstablishingViolation
+  | penaltyAct_a_falseStatement
+  | penaltyAct_a1_failCorrectInaccuracy
+  | penaltyAct_b_nonDisclosure
+  | penaltyAct_c_failDeclareIncome
+  | penaltyAct_d_unreturnedUnentitledOrExcess
+  | penaltyAct_e_participatedOrAcquiesced
+  | prosecutionInitiatedForActOrOmission
+  | penaltyRescindNewFacts
+  | penaltyRescindMaterialMistakeOrUnknownFact
+  | penaltyRescindUncollectibleForeseeableFuture
+  | penaltyRescindUndueHardship
+  | atReasonableTime
+  | forActAdministrationOrEnforcementPurpose
+  | premisesIsDwellingHouse
+  | occupantConsentedToEntry
+  | hasDwellingHouseWarrantUnderS44_2_4
+  | ministerExParteApplicationOnOath
+  | reasonableGroundsDwellingIsS44_2_2Place
+  | dwellingEntryNecessaryForAct
+  | entryRefusedOrReasonableGroundsWillBeRefused
+  | documentAccessRefusedOrExpectedRefused
+  | noticeStipulatesReasonableTime
+  | s44_2_6RequirementOnThirdPartyForUnnamedPersons
+  | hasJudicialAuthorizationUnderS44_2_8
+  | unnamedPersonOrGroupAscertainable
+  | requirementToVerifyActCompliance
+  | noticeServedUnderS44_2_6
+  | hearingReviewApplicationUnderS44_2_10
+  | documentInspectedExaminedOrProvidedUnderS44_2
+  | certifiedCopyMadeUnderS44_2_12
+  | parliamentInSession
+  | afterFiscalYearTermination
+  | afterNextSessionCommencement
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Old Age Security Act (`O-9`) Part IV
+    conditions (`oas-general-recovery`, ss. 2, 26.1–47).
+    - `cohabitationMonths`: continuous conjugal cohabitation in complete months
+      (s. 2 common-law partner: `≥ 12`).
+    - `monthsBeforeDeemedApp`: months before deemed application month (s. 26.1: `> 11`).
+    - `daysAfterWrittenNotice`: days elapsed after written notice (s. 27.1(1)/(1.1): `≤ 90`).
+    - `incapacityPeriodDays`: length of prior incapacity period in days (zero-guarded:
+      `1 ≤ d < 30` engages s. 28.1(2)(c)(ii)).
+    - `yyyymmdd`: Gregorian date as `YYYYMMDD` (s. 28.1(4): `≥ 19950101`).
+    - `deductionCents` / `offsetBaseCents`: OAS deduction and underlying provincial/DVA
+      payment in cents (ss. 36(2)/(3): `offsetBaseCents > 0 ∧ deductionCents ≤ offsetBaseCents`).
+    - `daysAfterDefault`: days elapsed after debt default (s. 37(2.2)(b): `≥ 30`).
+    - `sittingDaysAfterTabling`: sitting days since s. 41 order laid before Parliament
+      (s. 42(2): `≥ 30`).
+    - `revocationMotionSittingDay`: sitting day on which revocation motion was filed
+      (zero-guarded: `1 ≤ d < 20` is before the 20th sitting day under s. 42(2)).
+    - `commonsMotionSignatories` / `senateMotionSignatories`: signatories on a s. 42(2)
+      revocation motion (`≥ 50` MPs in Commons; `≥ 20` Senators in Senate).
+    - `yearsSinceMinisterAware`: integer years elapsed since Minister became aware
+      (s. 44(3): `≤ 5` vs `> 5`; s. 44.1(3)(b): `> 5` matching FR *plus de cinq ans*).
+    - `penaltyCents`: administrative monetary penalty in cents (s. 44.1(2): `≤ 1000000` = $10,000).
+    - `daysAfterNoticeService`: days elapsed after s. 44.2(6) notice service (s. 44.2(10): `≤ 15`). -/
+structure OgrCase where
+  cohabitationMonths : Nat := 0
+  monthsBeforeDeemedApp : Nat := 0
+  daysAfterWrittenNotice : Nat := 0
+  incapacityPeriodDays : Nat := 0
+  yyyymmdd : Nat := 0
+  deductionCents : Nat := 0
+  offsetBaseCents : Nat := 0
+  daysAfterDefault : Nat := 0
+  sittingDaysAfterTabling : Nat := 0
+  revocationMotionSittingDay : Nat := 0
+  commonsMotionSignatories : Nat := 0
+  senateMotionSignatories : Nat := 0
+  yearsSinceMinisterAware : Nat := 0
+  penaltyCents : Nat := 0
+  daysAfterNoticeService : Nat := 0
+  facts : List OgrFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic OAS Part IV fact holds for a case. -/
+def ogrFactHolds (c : OgrCase) (f : OgrFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Old Age Security Act (`O-9`) Part IV
+    (`oas-general-recovery`, ss. 2, 26.1–47). Each rule's `ogrCond` evaluates to
+    `true` when that rule's operative legal effect is triggered. -/
+inductive OgrCond where
+  | hasFact : OgrFact → OgrCond
+  | cohabitationMonthsAtLeast : Nat → OgrCond
+  | monthsBeforeDeemedAppAbove : Nat → OgrCond
+  | daysAfterWrittenNoticeAtMost : Nat → OgrCond
+  | incapacityPeriodDaysBelow : Nat → OgrCond
+  | dateOnOrAfter : Nat → OgrCond
+  | deductionWithinOffsetCap : OgrCond
+  | daysAfterDefaultAtLeast : Nat → OgrCond
+  | sittingDaysAfterTablingAtLeast : Nat → OgrCond
+  | revocationMotionFiledBeforeSittingDay : Nat → OgrCond
+  | commonsSignatoriesAtLeast : Nat → OgrCond
+  | senateSignatoriesAtLeast : Nat → OgrCond
+  | yearsSinceMinisterAwareAtMost : Nat → OgrCond
+  | yearsSinceMinisterAwareAbove : Nat → OgrCond
+  | penaltyCentsAtMost : Nat → OgrCond
+  | daysAfterNoticeServiceAtMost : Nat → OgrCond
+  | and : OgrCond → OgrCond → OgrCond
+  | or : OgrCond → OgrCond → OgrCond
+  | not : OgrCond → OgrCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed OAS Part IV condition against a case. -/
+def evalOgrCond (c : OgrCase) : OgrCond → Bool
+  | .hasFact f => ogrFactHolds c f
+  | .cohabitationMonthsAtLeast n => n ≤ c.cohabitationMonths
+  | .monthsBeforeDeemedAppAbove n => n < c.monthsBeforeDeemedApp
+  | .daysAfterWrittenNoticeAtMost n => c.daysAfterWrittenNotice ≤ n
+  | .incapacityPeriodDaysBelow n => 1 ≤ c.incapacityPeriodDays && c.incapacityPeriodDays < n
+  | .dateOnOrAfter ymd => ymd ≤ c.yyyymmdd
+  | .deductionWithinOffsetCap => 0 < c.offsetBaseCents && c.deductionCents ≤ c.offsetBaseCents
+  | .daysAfterDefaultAtLeast n => n ≤ c.daysAfterDefault
+  | .sittingDaysAfterTablingAtLeast n => n ≤ c.sittingDaysAfterTabling
+  | .revocationMotionFiledBeforeSittingDay n => 1 ≤ c.revocationMotionSittingDay && c.revocationMotionSittingDay < n
+  | .commonsSignatoriesAtLeast n => n ≤ c.commonsMotionSignatories
+  | .senateSignatoriesAtLeast n => n ≤ c.senateMotionSignatories
+  | .yearsSinceMinisterAwareAtMost n => c.yearsSinceMinisterAware ≤ n
+  | .yearsSinceMinisterAwareAbove n => n < c.yearsSinceMinisterAware
+  | .penaltyCentsAtMost n => c.penaltyCents ≤ n
+  | .daysAfterNoticeServiceAtMost n => c.daysAfterNoticeService ≤ n
+  | .and a b => evalOgrCond c a && evalOgrCond c b
+  | .or a b => evalOgrCond c a || evalOgrCond c b
+  | .not a => !evalOgrCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -3101,7 +3325,15 @@ structure Rule where
   capGainCond : Option CapGainCond := none
   csfaRepayCond : Option CsfaRepayCond := none
   sredCond : Option SredCond := none
+  ogrCond : Option OgrCond := none
   deriving DecidableEq, Repr
+
+/-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
+    when the rule has no lifted `ogrCond`. -/
+def evalRuleOgrCond (r : Rule) (c : OgrCase) : Bool :=
+  match r.ogrCond with
+  | some k => evalOgrCond c k
+  | none => false
 
 /-- All rule ids in the list are distinct. -/
 def idsUnique (rules : List Rule) : Bool :=
