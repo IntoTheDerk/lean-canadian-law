@@ -736,35 +736,35 @@ DATA = [
         "13(29)",
         "13",
         "permission",
-        "a taxpayer electing on long-term project depreciable property",
+        "a taxpayer electing on project property",
         "For the purposes of subsection 13(26), where a taxpayer acquires "
         "property (other than a building used or to be used by the taxpayer "
-        "principally for gaining or producing gross revenue that is rent) in "
-        "the 'particular year' (the taxpayer's first taxation year beginning "
-        "more than 357 days after the end of the taxation year in which the "
-        "taxpayer first acquired project property after 1989) or a subsequent "
-        "taxation year, and at the end of any taxation year (the 'inclusion "
-        "year') of the taxpayer the property can reasonably be considered "
-        "part of the project and has not otherwise become available for use, "
-        "the taxpayer may elect in prescribed form filed with the taxpayer's "
-        "Part I return of income for the particular year so that that "
-        "particular portion of the property whose capital cost does not "
+        "principally for the purpose of gaining or producing gross revenue that "
+        "is rent) in the 'particular year' (the taxpayer's first taxation year "
+        "beginning more than 357 days after the end of the taxation year in "
+        "which the taxpayer first acquired project property after 1989) or a "
+        "subsequent taxation year, and at the end of any taxation year (the "
+        "'inclusion year') of the taxpayer the property can reasonably be "
+        "considered part of the project and has not otherwise become available "
+        "for use, the taxpayer may elect in prescribed form filed with the "
+        "taxpayer's Part I return of income for the particular year so that "
+        "that particular portion of the property whose capital cost does not "
         "exceed the excess (if any, computed in prose because Expr cannot "
         "express filtered summations or taxation-year day-count cutoffs, and "
         "not checked in ccaCond) of (c) [(a) FR] the total of the capital "
-        "costs to the taxpayer of post-1989 project depreciable property "
-        "(excluding principal-rent buildings used or to be used by the "
-        "taxpayer) acquired by the taxpayer before the end of the last "
-        "taxation year ending more than 357 days before the beginning of the "
-        "inclusion year and not available for use at or before the end of "
-        "the inclusion year (except where it first became available for use "
-        "before the end of the inclusion year because of s. 13(29), "
-        "13(27)(b), or 13(28)(c)) over (d) [(b) FR] the total of the capital "
-        "costs to the taxpayer of project depreciable property (other than "
-        "that particular portion) to the extent considered under s. 13(29) "
-        "to have become available for use before the end of the inclusion "
-        "year is deemed to have become available for use immediately before "
-        "the end of the inclusion year.",
+        "costs to the taxpayer of project depreciable property (other than a "
+        "building used or to be used by the taxpayer principally for the "
+        "purpose of gaining or producing gross revenue that is rent) acquired "
+        "by the taxpayer after 1989 and before the end of the last taxation "
+        "year ending more than 357 days before the beginning of the inclusion "
+        "year and not available for use at or before the end of the inclusion "
+        "year (except where it first became available for use before the end "
+        "of the inclusion year because of s. 13(29), 13(27)(b), or 13(28)(c)) "
+        "over (d) [(b) FR] the total of the capital costs to the taxpayer of "
+        "project depreciable property (other than that particular portion) to "
+        "the extent considered under s. 13(29) to have become available for use "
+        "before the end of the inclusion year is deemed to have become "
+        "available for use immediately before the end of the inclusion year.",
         [
             "Property (other than a building used or to be used by the "
             "taxpayer principally for the purpose of gaining or producing "
@@ -779,24 +779,36 @@ DATA = [
             "return of income under Part I for the particular year",
             "Limited to that particular portion of the property whose capital "
             "cost does not exceed the excess (if any) of (c) [(a) FR] the "
-            "total of the capital costs to the taxpayer of post-1989 project "
-            "depreciable property (other than a building used or to be used "
-            "by the taxpayer principally for gaining or producing gross "
-            "revenue that is rent) acquired by the taxpayer before the end of "
-            "the last taxation year ending more than 357 days before the "
-            "beginning of the inclusion year and not available for use at or "
-            "before the end of the inclusion year (except where it first "
-            "became available for use before the end of the inclusion year "
-            "because of s. 13(29), 13(27)(b), or 13(28)(c)) over (d) [(b) FR] "
-            "the total of the capital costs to the taxpayer of project "
-            "depreciable property (other than that particular portion) to the "
-            "extent considered under s. 13(29) to have become available for "
-            "use before the end of the inclusion year",
+            "total of the capital costs to the taxpayer of project depreciable "
+            "property (other than a building used or to be used by the "
+            "taxpayer principally for the purpose of gaining or producing "
+            "gross revenue that is rent) acquired by the taxpayer after 1989 "
+            "and before the end of the last taxation year ending more than 357 "
+            "days before the beginning of the inclusion year and not available "
+            "for use at or before the end of the inclusion year (except where "
+            "it first became available for use before the end of the inclusion "
+            "year because of s. 13(29), 13(27)(b), or 13(28)(c)) over (d) "
+            "[(b) FR] the total of the capital costs to the taxpayer of "
+            "project depreciable property (other than that particular portion) "
+            "to the extent considered under s. 13(29) to have become available "
+            "for use before the end of the inclusion year",
         ],
         "if the taxpayer so elects in prescribed form filed with the "
         "taxpayer’s return of income under this Part for the particular year, "
         "that particular portion of the property the capital cost of which "
         "does not exceed the amount, if any, by which",
+        overrides=[
+            E(
+                "deeming",
+                "particular portion of project property, as available for use "
+                "immediately before end of inclusion year",
+                "shall be considered to have become available for use "
+                "immediately before the end of the inclusion year",
+                "Subsection 13(29) deems the elected particular portion "
+                "available for use immediately before the end of the inclusion "
+                "year for subsection 13(26).",
+            )
+        ],
         amounts=[
             [
                 "More than 357 days after end of first post-1989 "
