@@ -9,7 +9,9 @@ labels: ["lift-claim"]
      block whose registry status is "done", for example
      "Lift: pilot-ita". The claim flow is the block claim flow:
      48 hours, renewed by recorded progress, 14 day ceiling.
-     The rules are docs/design-plan.md, stage 7. -->
+     The rules are docs/design-plan.md, stage 7.
+     One person may hold at most two live lift claims at a
+     time. A third claim filed while two are live is declined. -->
 
 ## Block
 
