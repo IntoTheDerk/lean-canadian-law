@@ -58,6 +58,13 @@ predicate carried as data, in the pattern of `Expr`; there
 is no string atom. Prose conditions stay in a rule's
 `conditions` field until the rule is lifted, and a lifted
 rule carries its `Cond` beside the prose.
+
+Surplus-income extension (Bankruptcy and Insolvency Act, s. 68,
+first slice): the core also carries `InsolvencyMatter`,
+`InsolvencyFact` and `InsolvencyCond`, and a further optional
+field `insolvencyCond` defaulting to none. It does not change
+`Cond`, `Taxpayer` or `cond`. Day-count leaves measure whole
+days after a reference day and do not count that day.
 -/
 
 namespace CaLaw.Rules
@@ -273,6 +280,142 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- One insolvency matter the surplus-income conditions are
+    predicates over: the event that fixes the date of the
+    bankruptcy, the amount asked about, and the acts and
+    day counts s. 68 names. Day counts are whole days after
+    the reference day. Day 0 is that day itself, and a
+    count of zero means the act is not after that day.
+    `daysAfterTrusteeInformedCreditor` is counted from the
+    day the trustee informed the creditor of the amount
+    fixed under subsection 68(4) or (5.1).
+    `daysAfterThirtyDayPeriodEnds` is counted from the day
+    the thirty-day period in subsection 68(7) ends. -/
+structure InsolvencyMatter where
+  daysAfterTrusteeInformedCreditor : Nat
+  daysAfterThirtyDayPeriodEnds : Nat
+  bankruptcyOrderGranted : Bool
+  assignmentFiled : Bool
+  assignmentDeemed : Bool
+  earnedOrReceivedBetweenBankruptcyAndDischarge : Bool
+  revenueOfWhateverNature : Bool
+  wrongfulDismissalDamages : Bool
+  payEquitySettlement : Bool
+  workersCompensationAmount : Bool
+  giftLegacyInheritanceOrOtherWindfall : Bool
+  trusteeFixedAnotherAmountUnder68_5_1 : Bool
+  trusteeAndBankruptNotInAgreement : Bool
+  sentWithoutDelay : Bool
+  inPrescribedForm : Bool
+  trusteeInformedCreditorOfFixedAmount : Bool
+  creditorRequestedMediation : Bool
+  trusteeSentMediationRequest : Bool
+  officialReceiverRequestedApplication : Bool
+  trusteeHasNotImplementedRecommendationUnder68_5 : Bool
+  bankruptEntitledToReceiveMoneyFromPerson : Bool
+  orderServedUnder68_13 : Bool
+  bankruptIndividualRequiredToPayEstate : Bool
+  oppositionToAutomaticDischargeFiled : Bool
+  onDayWouldHaveBeenAutomaticallyDischarged : Bool
+  deriving DecidableEq, Repr
+
+/-- A named yes-or-no fact about an insolvency matter.
+    The vocabulary is the facts the first surplus-income
+    slice turns on. A leaf is one of these constructors,
+    never a string. -/
+inductive InsolvencyFact where
+  | bankruptcyOrderGranted
+  | assignmentFiled
+  | assignmentDeemed
+  | earnedOrReceivedBetweenBankruptcyAndDischarge
+  | revenueOfWhateverNature
+  | wrongfulDismissalDamages
+  | payEquitySettlement
+  | workersCompensationAmount
+  | giftLegacyInheritanceOrOtherWindfall
+  | trusteeFixedAnotherAmountUnder68_5_1
+  | trusteeAndBankruptNotInAgreement
+  | sentWithoutDelay
+  | inPrescribedForm
+  | trusteeInformedCreditorOfFixedAmount
+  | creditorRequestedMediation
+  | trusteeSentMediationRequest
+  | officialReceiverRequestedApplication
+  | trusteeHasNotImplementedRecommendationUnder68_5
+  | bankruptEntitledToReceiveMoneyFromPerson
+  | orderServedUnder68_13
+  | bankruptIndividualRequiredToPayEstate
+  | oppositionToAutomaticDischargeFiled
+  | onDayWouldHaveBeenAutomaticallyDischarged
+  deriving DecidableEq, Repr
+
+/-- Whether a named insolvency fact holds of a matter. -/
+def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
+  | .bankruptcyOrderGranted => m.bankruptcyOrderGranted
+  | .assignmentFiled => m.assignmentFiled
+  | .assignmentDeemed => m.assignmentDeemed
+  | .earnedOrReceivedBetweenBankruptcyAndDischarge =>
+      m.earnedOrReceivedBetweenBankruptcyAndDischarge
+  | .revenueOfWhateverNature => m.revenueOfWhateverNature
+  | .wrongfulDismissalDamages => m.wrongfulDismissalDamages
+  | .payEquitySettlement => m.payEquitySettlement
+  | .workersCompensationAmount => m.workersCompensationAmount
+  | .giftLegacyInheritanceOrOtherWindfall =>
+      m.giftLegacyInheritanceOrOtherWindfall
+  | .trusteeFixedAnotherAmountUnder68_5_1 =>
+      m.trusteeFixedAnotherAmountUnder68_5_1
+  | .trusteeAndBankruptNotInAgreement =>
+      m.trusteeAndBankruptNotInAgreement
+  | .sentWithoutDelay => m.sentWithoutDelay
+  | .inPrescribedForm => m.inPrescribedForm
+  | .trusteeInformedCreditorOfFixedAmount =>
+      m.trusteeInformedCreditorOfFixedAmount
+  | .creditorRequestedMediation => m.creditorRequestedMediation
+  | .trusteeSentMediationRequest => m.trusteeSentMediationRequest
+  | .officialReceiverRequestedApplication =>
+      m.officialReceiverRequestedApplication
+  | .trusteeHasNotImplementedRecommendationUnder68_5 =>
+      m.trusteeHasNotImplementedRecommendationUnder68_5
+  | .bankruptEntitledToReceiveMoneyFromPerson =>
+      m.bankruptEntitledToReceiveMoneyFromPerson
+  | .orderServedUnder68_13 => m.orderServedUnder68_13
+  | .bankruptIndividualRequiredToPayEstate =>
+      m.bankruptIndividualRequiredToPayEstate
+  | .oppositionToAutomaticDischargeFiled =>
+      m.oppositionToAutomaticDischargeFiled
+  | .onDayWouldHaveBeenAutomaticallyDischarged =>
+      m.onDayWouldHaveBeenAutomaticallyDischarged
+
+/-- A typed insolvency condition. `withinDaysAfterTrusteeInformed n`
+    holds when the act is on a day that is after the day the
+    trustee informed the creditor and at most `n` days after
+    it (`0 < days ≤ n`). The reference day itself does not
+    count: a time expressed to begin after a specified day
+    does not include that day. `withinDaysAfterThirtyDayPeriodEnds`
+    is the same comparison counted from the day the thirty-day
+    period ends. There is no string atom. -/
+inductive InsolvencyCond where
+  | fact : InsolvencyFact → InsolvencyCond
+  | withinDaysAfterTrusteeInformed : Nat → InsolvencyCond
+  | withinDaysAfterThirtyDayPeriodEnds : Nat → InsolvencyCond
+  | and : InsolvencyCond → InsolvencyCond → InsolvencyCond
+  | or : InsolvencyCond → InsolvencyCond → InsolvencyCond
+  | not : InsolvencyCond → InsolvencyCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed insolvency condition against a matter. -/
+def evalInsolvencyCond (m : InsolvencyMatter) : InsolvencyCond → Bool
+  | .fact f => insolvencyFactHolds m f
+  | .withinDaysAfterTrusteeInformed n =>
+      (0 < m.daysAfterTrusteeInformedCreditor)
+        && (m.daysAfterTrusteeInformedCreditor ≤ n)
+  | .withinDaysAfterThirtyDayPeriodEnds n =>
+      (0 < m.daysAfterThirtyDayPeriodEnds)
+        && (m.daysAfterThirtyDayPeriodEnds ≤ n)
+  | .and a b => evalInsolvencyCond m a && evalInsolvencyCond m b
+  | .or a b => evalInsolvencyCond m a || evalInsolvencyCond m b
+  | .not a => !evalInsolvencyCond m a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -290,7 +433,10 @@ def evalCond (t : Taxpayer) : Cond → Bool
     field `cond` defaults to none the same way: it is the
     provision's conditions lifted into a typed `Cond`,
     where the rule has been lifted; the prose stays in
-    `conditions` either way. -/
+    `conditions` either way. The field `insolvencyCond`
+    defaults to none the same way, for a condition lifted
+    over an `InsolvencyMatter` rather than a `Taxpayer`.
+    It does not replace `cond`. -/
 structure Rule where
   id : String
   provision : String
@@ -305,6 +451,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  insolvencyCond : Option InsolvencyCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
