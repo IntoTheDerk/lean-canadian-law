@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Design Plan v2 checks, warn-only phase.
+"""Design Plan v2 checks.
 
 Rules are in docs/design-plan.md. In the warn-first phase this
-script prints warnings and always exits 0. A warning becomes a
-failure only in the pull request that lands the core feature the
-rule describes, per the plan. Checks must pass clean of errors on
-main as it stands: a crash here is a bug in this script.
+script prints warnings and exits 0. A warning becomes a failure
+only in the pull request that lands the core feature the rule
+describes, per the plan. Check 5 (the closing section) is past
+that point: the shape is settled, every slice on main passes,
+and the maintainer promoted it to a hard failure on Dec 11, 2026,
+so check 5 reports errors and this script exits 1 when it finds
+one. The other checks still warn only. Checks must pass clean of
+errors on main as it stands: a crash here is a bug in this script.
 
 Checks:
 1. No `sorry`, `admit`, or `native_decide` in CaLaw/ or Rules/.
@@ -24,7 +28,8 @@ Checks:
    aggregated `rules` list, or both); Properties files prove
    extra theorems over a slice and are not slices. A slice that splits
    its rules into rulesPart lists may prove a closing theorem
-   part by part (<name>_part_N, one per part).
+   part by part (<name>_part_N, one per part). This check is
+   enforced: a missing closing section is an error, not a warning.
 6. Every block with status "done" carries its statement hash in
    its registry notes ("Statement hash: stmt-..."). The hash is
    what the claim, the pull request, and the registry note are
@@ -36,10 +41,15 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 warnings = []
+errors = []
 
 def warn(msg):
     warnings.append(msg)
     print(f"::warning::design-rules: {msg}")
+
+def error(msg):
+    errors.append(msg)
+    print(f"::error::design-rules: {msg}")
 
 # 1. sorry scan
 pat = re.compile(r"\b(sorry|admit|native_decide)\b")
@@ -122,7 +132,7 @@ for base in ("CaLaw/Rules", "Rules"):
             continue
         rel = os.path.relpath(path, ROOT)
         if not re.search(r"^def sectionLabels\s*:", text, re.M):
-            warn(f"{rel}: slice is missing its closing section: no sectionLabels list")
+            error(f"{rel}: slice is missing its closing section: no sectionLabels list")
         # A slice that splits its rules into rulesPart lists may prove
         # a closing theorem part by part (theorem <name>_part_N, one
         # per part, as RegisteredPlans does for ids_unique). That
@@ -134,7 +144,7 @@ for base in ("CaLaw/Rules", "Rules"):
             parts = set(re.findall(r"^theorem (" + name + r"_part_\d+)\s*:", text, re.M))
             if n_parts and len(parts) >= n_parts:
                 continue
-            warn(f"{rel}: slice is missing its closing theorem {name}")
+            error(f"{rel}: slice is missing its closing theorem {name}")
 
-print(f"design-rules: {len(warnings)} warning(s), warn-only phase, exiting 0")
-sys.exit(0)
+print(f"design-rules: {len(warnings)} warning(s), {len(errors)} error(s)")
+sys.exit(1 if errors else 0)
