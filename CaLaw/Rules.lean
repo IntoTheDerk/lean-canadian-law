@@ -48,6 +48,16 @@ depends on. Amounts are exact rationals carried as a
 numerator/denominator pair: Lean core provides no arithmetic
 instances for its own rational type, and the statute states
 no rounding rule, so none is invented.
+
+Stage 4a extension (design plan v2, Dec 11, 2026): the core
+now also carries `Cond`, a typed condition over typed domain
+structures (`Taxpayer`, `TaxYear`, `ResidencyStatus`), and a
+further field on every rule, `cond`, optional and defaulting
+to none like the stage 1 fields. A condition is a real Lean
+predicate carried as data, in the pattern of `Expr`; there
+is no string atom. Prose conditions stay in a rule's
+`conditions` field until the rule is lifted, and a lifted
+rule carries its `Cond` beside the prose.
 -/
 
 namespace CaLaw.Rules
@@ -166,6 +176,207 @@ def evalExpr (env : List (String × Amount)) : Expr → Amount
   | .greater a b => amountMax (evalExpr env a) (evalExpr env b)
   | .excess a b => amountExcess (evalExpr env a) (evalExpr env b)
 
+/-- A taxation year, identified by its calendar year. One
+    of the typed domain structures of design plan rule 2:
+    conditions are predicates over structures like this one,
+    never over strings. -/
+structure TaxYear where
+  year : Nat
+  deriving DecidableEq, Repr
+
+/-- An individual's residency in Canada for a taxation
+    year, at the grain the benefit provisions state it:
+    resident throughout the year, or not. Finer statuses
+    (deemed residence, part-year residence) arrive with the
+    blocks that state them. -/
+inductive ResidencyStatus where
+  | residentThroughout
+  | notResidentThroughout
+  deriving DecidableEq, Repr
+
+/-- A named yes-or-no fact about a taxpayer, of the kind a
+    provision's conditions turn on. The vocabulary starts
+    with the facts the Canada Workers Benefit eligibility
+    conditions use; a block that needs a new fact adds a
+    constructor here rather than encoding the fact as a
+    string. Where a fact names a status another rule
+    defines (an eligible spouse), the defining rule's own
+    condition states the criteria. -/
+inductive TaxpayerFact where
+  | ineligibleIndividual
+  | filesReturn
+  | hasCohabitingSpouseOrPartner
+  | isParentOfResidentChild
+  | hasEligibleSpouse
+  | hasEligibleDependant
+  | mayDeductDisabilityAmount
+  | spouseMayDeductDisabilityAmount
+  deriving DecidableEq, Repr
+
+/-- A taxpayer in a taxation year: the typed domain
+    structure the tax conditions are predicates over. The
+    fields are the facts and measures the encoded
+    provisions' conditions turn on; the amounts a
+    computation needs stay in the `Expr` environments,
+    not here. -/
+structure Taxpayer where
+  taxYear : TaxYear
+  ageAtYearEnd : Nat
+  residency : ResidencyStatus
+  ineligibleIndividual : Bool
+  filesReturn : Bool
+  hasCohabitingSpouseOrPartner : Bool
+  isParentOfResidentChild : Bool
+  hasEligibleSpouse : Bool
+  hasEligibleDependant : Bool
+  mayDeductDisabilityAmount : Bool
+  spouseMayDeductDisabilityAmount : Bool
+  deriving DecidableEq, Repr
+
+/-- Whether a named fact holds of a taxpayer. -/
+def factHolds (t : Taxpayer) : TaxpayerFact → Bool
+  | .ineligibleIndividual => t.ineligibleIndividual
+  | .filesReturn => t.filesReturn
+  | .hasCohabitingSpouseOrPartner => t.hasCohabitingSpouseOrPartner
+  | .isParentOfResidentChild => t.isParentOfResidentChild
+  | .hasEligibleSpouse => t.hasEligibleSpouse
+  | .hasEligibleDependant => t.hasEligibleDependant
+  | .mayDeductDisabilityAmount => t.mayDeductDisabilityAmount
+  | .spouseMayDeductDisabilityAmount => t.spouseMayDeductDisabilityAmount
+
+/-- A typed condition: a provision's conditions carried as
+    data over the typed domain structures, in the pattern
+    of `Expr`. Stage 4a of the design plan. There is no
+    string atom: a leaf is a named taxpayer fact, the
+    residency status, or an age comparison, and conditions
+    combine with `and`, `or` and `not`. A rule that has
+    not been lifted carries no `Cond`; its conditions stay
+    in its `conditions` field as prose, recorded as marked
+    debt. -/
+inductive Cond where
+  | fact : TaxpayerFact → Cond
+  | residentThroughout : Cond
+  | ageAtLeast : Nat → Cond
+  | ageBelow : Nat → Cond
+  | and : Cond → Cond → Cond
+  | or : Cond → Cond → Cond
+  | not : Cond → Cond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed condition against a taxpayer. -/
+def evalCond (t : Taxpayer) : Cond → Bool
+  | .fact f => factHolds t f
+  | .residentThroughout => t.residency == .residentThroughout
+  | .ageAtLeast n => n ≤ t.ageAtYearEnd
+  | .ageBelow n => t.ageAtYearEnd < n
+  | .and a b => evalCond t a && evalCond t b
+  | .or a b => evalCond t a || evalCond t b
+  | .not a => !evalCond t a
+
+/-- Schedule II prescribed CCA classes encoded in `ita-cca` (ITR s. 1100(1)(a)
+    subparagraphs (i), (viii), (x), (xii), (xii.1), (xxxvi), (xxxix), (xl))
+    plus `otherClass` for remaining Schedule II classes. -/
+inductive CcaScheduleIIClass where
+  | class1
+  | class8
+  | class10
+  | class12
+  | class14_1
+  | class50
+  | class53
+  | class54
+  | otherClass
+  deriving DecidableEq, Repr
+
+/-- Typed statutory facts for Capital Cost Allowance across the Income Tax Act
+    (I-3.3, ss. 13, 20) and Income Tax Regulations (C.R.C., c. 945, ss. 1100-1101).
+    No string atoms: every fact is an explicit constructor grounded in both
+    English and French statutory and regulatory text. -/
+inductive CcaFact where
+  -- s. 20(1)(a) CCA permission
+  | allowedByPartXIRegulation
+  | applicableToBusinessOrPropertySource
+  -- ss. 20(16), 20(16.1), 13(1), 13(2) terminal loss and recapture
+  | uccAtoD1ExceedsEtoKAtYearEnd
+  | noLongerOwnsAnyPropertyOfClass
+  | uccEtoKExceedsAtoD1AtYearEnd
+  | isPassengerVehicleCostExceedingThreshold
+  | designatedImmediateExpensingPropertyUnder1104_3_1
+  | formerPropertyDeemedOwnedUnderS13_4_3
+  | similarPropertyAcquiredWithin24m
+  | similarPropertyOwnedAtYearEnd
+  | ceasedCarryingOnClass14_1Business
+  -- s. 13(4) replacement property deferral
+  | formerPropertyDispositionProducesFOrG
+  | electsS13_4InAcquisitionYearReturn
+  | involuntaryDispositionUnder13_21_b_to_d
+  | acquiredReplacementWithin24mWindow
+  | isFormerBusinessProperty
+  | acquiredReplacementWithin12mWindow
+  -- ss. 13(7), 13(7.1), 13(7.2) change of use and government assistance
+  | changeOfUseOrMixedUseUnderS13_7_a_to_d
+  | s80ReducedCapitalCost
+  | deductedItcListedInS13_7_1
+  | receivedOrEntitledToPublicAssistance
+  | assistanceExcludedUnderS13_7_1_a_to_b2
+  | isTrustBeneficiary
+  | isPartnershipMember
+  | receivedOrEntitledToPublicAssistanceForEntityDepreciableProperty
+  -- ss. 13(26)-(29), 13(34) available for use and goodwill
+  | isCertifiedProduction
+  | propertyAvailableForUse
+  | isBuildingOrPartOfBuilding
+  | isPrincipalRentBuilding
+  | acquiredInParticularYearOrLaterS13_29
+  | propertyPartOfProject
+  | electsS13_29InPrescribedForm
+  | carriesOnParticularBusiness
+  -- ITR ss. 1100, 1101
+  | propertyInScheduleIIClassEnumeratedIn1100_1_a
+  | deductionUnderExcludedShortYearProvision
+  | classIncludesRentalPropertyOwnedByTaxpayer
+  | classIsLeasingPropertyOwnedByTaxpayer
+  | multiplePropertiesInSameScheduleIIClass
+  | oneAcquiredForABusiness
+  | anotherAcquiredForDifferentBusinessOrProperty
+  deriving DecidableEq, Repr
+
+/-- Typed case fixture for evaluating Capital Cost Allowance conditions across
+    the Income Tax Act and Income Tax Regulations. `taxationYearMonths` counts
+    months in the taxation year for ITR s. 1100(3) short-year proration with
+    partial months rounded up so any valid stub year (including one shorter
+    than one month) satisfies `1 ≤ m < 12`, while `0` is guarded as invalid. -/
+structure CcaCase where
+  scheduleIIClass : CcaScheduleIIClass := .otherClass
+  taxationYearMonths : Nat := 12
+  facts : List CcaFact := []
+  deriving DecidableEq, Repr
+
+/-- Test whether a typed CCA statutory or regulatory fact holds. -/
+def ccaFactHolds (c : CcaCase) (f : CcaFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition AST for Capital Cost Allowance (`ita-cca`, I-3.3 ss. 13, 20
+    and C.R.C., c. 945 ss. 1100-1101). Additive to `Cond`; existing blocks are
+    unchanged. -/
+inductive CcaCond where
+  | scheduleIIClassIs : CcaScheduleIIClass → CcaCond
+  | taxationYearMonthsBelow : Nat → CcaCond
+  | hasFact : CcaFact → CcaCond
+  | and : CcaCond → CcaCond → CcaCond
+  | or : CcaCond → CcaCond → CcaCond
+  | not : CcaCond → CcaCond
+  deriving DecidableEq, Repr
+
+/-- Kernel-reducible evaluator for `CcaCond`. -/
+def evalCcaCond (c : CcaCase) : CcaCond → Bool
+  | .scheduleIIClassIs cls => c.scheduleIIClass == cls
+  | .taxationYearMonthsBelow m => 1 ≤ c.taxationYearMonths && c.taxationYearMonths < m
+  | .hasFact f => ccaFactHolds c f
+  | .and a b => evalCcaCond c a && evalCcaCond c b
+  | .or a b => evalCcaCond c a || evalCcaCond c b
+  | .not a => !(evalCcaCond c a)
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -179,7 +390,12 @@ def evalExpr (env : List (String × Amount)) : Expr → Amount
     `amounts` is the rule's quantity constants as exact
     values (dates and deadlines are not quantities and live
     in `conditions`); `defLinks` is the ids of the encoded
-    definition rules this rule depends on. -/
+    definition rules this rule depends on. The stage 4a
+    field `cond` defaults to none the same way: it is the
+    provision's conditions lifted into a typed `Cond`,
+    where the rule has been lifted; the prose stays in
+    `conditions` either way. `ccaCond` is the additive
+    typed condition field for Capital Cost Allowance rules. -/
 structure Rule where
   id : String
   provision : String
@@ -193,6 +409,8 @@ structure Rule where
   formula : Option Expr := none
   amounts : List (String × Amount) := []
   defLinks : List String := []
+  cond : Option Cond := none
+  ccaCond : Option CcaCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/

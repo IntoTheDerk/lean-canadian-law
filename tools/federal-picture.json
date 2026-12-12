@@ -1,0 +1,8 @@
+{
+  "blockStages": {
+    "ita-cwb": "logic-lifted",
+    "ita-cca": "logic-lifted"
+  },
+  "note": "Stage overlay for the federal picture, read by tools/make-site-data.mjs. Keyed by block ID. A block with no entry here is prose-encoded, the starting stage of every block. The registry (docs/rules-blocks.json) does not carry this field, so block pull requests cannot conflict with it. A block moves to logic-lifted when its prose conditions are lifted into typed Lean predicates, and to bilingual-m3-verified when an M3 cross-regime run verifies it in both languages. ita-cwb is the first lifted block: PR #652 lifted 6 of its 42 rules into typed Cond logic on Dec 11, 2026, with 19 kernel-checked cases; its other 36 rules stay prose and are marked as prose debt in the block's generator. ita-cca is lifted under Lift claim #822: all 27 conditional rules across both the Income Tax Act (I-3.3, ss. 13, 20) and Income Tax Regulations (C.R.C., c. 945, ss. 1100-1101) of the 33-rule Capital Cost Allowance block carry typed CcaCond predicates over CcaCase (covering all 8 encoded Schedule II classes, short-year <12-month proration with zero-guard, Class 14.1 terminal-loss cessation exception, luxury passenger vehicle recapture and immediate-expensing carve-out, s. 13(4) 24m/12m replacement-property windows, and s. 13(29) project timing) with 83 kernel-checked cond_cca_* decide theorems plus all_conditional_rules_lifted (84 total lift theorems; 0 conditional rules remaining as prose debt; the remaining 6 rules carry empty conditions).",
+  "schemaVersion": 1
+}
