@@ -273,6 +273,132 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Foreign affiliate surplus bucket prescribed under Income Tax Regulations
+    Part LIX (ss. 5900–5907) for dividends received from a foreign affiliate
+    (ITA ss. 91(5) and 113(1)(a), (a.1), (b), (c), (d)). `noSurplus` represents
+    a dividend portion not prescribed to be paid out of any of the four
+    surplus accounts (or a non-foreign-affiliate case). -/
+inductive ForeignSurplusBucket where
+  | noSurplus
+  | exemptSurplus
+  | hybridSurplus
+  | taxableSurplus
+  | preAcquisitionSurplus
+  deriving DecidableEq, Repr
+
+/-- Atomic statutory facts for the Income Tax Act (`I-3.3`) international
+    regime: Part XIII non-resident withholding tax (ss. 212–218.3) and
+    foreign affiliate rules (ss. 90–95, 113). Each constructor corresponds
+    to a statutory element in the verbatim English and French Act texts. -/
+inductive IntlFact where
+  | payeeIsNonResident
+  | payerIsCanadianResidentOrDeemed
+  | payerIsCanadianResidentCorp
+  | payerIsNonResident
+  | payerIsPartnership
+  | payeeIsPartnership
+  | payeeIsCanadianPartnership
+  | isForPartXIII
+  | isForSection216
+  | paymentInS212_1Paragraph
+  | isTaxableDividend
+  | isCapitalGainsDividend
+  | isCapitalDividend
+  | isMotionPictureFilmRight
+  | isTelevisionReproductionRight
+  | isSolelyCanadianNewsProgram
+  | relatesToCanadianUseOrReproduction
+  | isNonResidentIndividualActor
+  | isCorpRelatedToNonResidentActor
+  | paidForCanadianFilmVideoActingServices
+  | deductibleUnderS96_1_fg
+  | s212_13Applies
+  | deductibleFromNonTreatyProtectedCanadianSource
+  | deductibleUnderS216PartI
+  | nonResidentDisposesSubjectCorpSharesToCanadianPurchaser
+  | nonArmsLengthWithPurchaser
+  | nonArmsLengthSolelyDueToS251_5_bRight
+  | subjectConnectedWithPurchaserAfterDisposition
+  | s212_1_sub1GateMet
+  | taxPayableUnderS212
+  | partIWouldRequireInclusionUnderS214_3
+  | payerPaysCreditsOrProvidesAmount
+  | taxPayableUnderPartXIII
+  | taxWouldBePayableIgnoringS94_3_a_viiiAndS216_1_1
+  | payerFailedToWithholdUnderS215
+  | receivedCanadianRealPropertyRent
+  | receivedCanadianTimberRoyalty
+  | filedPartIReturnInPrescribedForm
+  | filedS216_4Undertaking
+  | hasS217CanadianBenefits
+  | filedPartIReturn
+  | electedS217InReturn
+  | payeeIsNonResidentInvestor
+  | holdsCanadianPropertyMutualFundInvestment
+  | paidAssessableDistribution
+  | taxpayerIsCanadianResident
+  | taxpayerIsCanadianResidentCorp
+  | receivedDividendOnOwnedNonResidentCorpShare
+  | s15_2Applies
+  | specifiedDebtorReceivedLoanOrIndebted
+  | creditorIsForeignAffiliate
+  | creditorIsPartnershipWithForeignAffiliateMember
+  | ownsShareOfCfa
+  | cfaYearEndsInTaxpayerYear
+  | hasS91_1IncomeInclusion
+  | receivedDividendOnCurrentOrFormerCfaShare
+  | ownsShareOfForeignAffiliate
+  | foreignAffiliateShareDisposedByCanadianCorp
+  | foreignAffiliateShareDisposedByAnotherForeignAffiliate
+  | electedS93_1InPrescribedManner
+  | electedAmountNotExceedingGain
+  | receivedDividendOnOwnedForeignAffiliateShare
+  | paidNonBusinessIncomeTaxOnTaxableSurplusDividend
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating ITA international (`I-3.3`, Part XIII
+    and foreign affiliate) conditions.
+    - `monthsAfterYearEnd`: smallest `n` such that the return is filed on or
+      before the day `n` months after taxation year-end (`0` = filed on
+      year-end; `6` = on or before the 6-month limit for ss. 216(1) with a
+      s. 216(4) undertaking and 217(2); `24` = on or before the 2-year limit
+      for s. 216(1) without a s. 216(4) undertaking).
+    - `fapiInclusionYearsAgo`: years elapsed since the s. 91(1) FAPI inclusion
+      (`0` = current taxation year; `1..5` = the 5 immediately preceding
+      taxation years under s. 91(4); `≥ 6` = outside the lookback window). -/
+structure IntlCase where
+  surplusBucket : ForeignSurplusBucket := .noSurplus
+  monthsAfterYearEnd : Nat := 0
+  fapiInclusionYearsAgo : Nat := 0
+  facts : List IntlFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic international-tax fact holds for a case. -/
+def intlFactHolds (c : IntlCase) (f : IntlFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for ITA international provisions (`ita-international`,
+    `I-3.3` Part XIII ss. 212–218.3 and foreign affiliates ss. 90–95, 113). -/
+inductive IntlCond where
+  | hasFact : IntlFact → IntlCond
+  | hasSurplusBucket : ForeignSurplusBucket → IntlCond
+  | monthsAfterYearEndAtMost : Nat → IntlCond
+  | fapiInclusionYearsAgoAtMost : Nat → IntlCond
+  | and : IntlCond → IntlCond → IntlCond
+  | or : IntlCond → IntlCond → IntlCond
+  | not : IntlCond → IntlCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed ITA international condition against an `IntlCase`. -/
+def evalIntlCond (c : IntlCase) : IntlCond → Bool
+  | .hasFact f => intlFactHolds c f
+  | .hasSurplusBucket b => c.surplusBucket == b
+  | .monthsAfterYearEndAtMost n => c.monthsAfterYearEnd ≤ n
+  | .fapiInclusionYearsAgoAtMost n => c.fapiInclusionYearsAgo ≤ n
+  | .and a b => evalIntlCond c a && evalIntlCond c b
+  | .or a b => evalIntlCond c a || evalIntlCond c b
+  | .not a => !evalIntlCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -289,8 +415,9 @@ def evalCond (t : Taxpayer) : Cond → Bool
     definition rules this rule depends on. The stage 4a
     field `cond` defaults to none the same way: it is the
     provision's conditions lifted into a typed `Cond`,
-    where the rule has been lifted; the prose stays in
-    `conditions` either way. -/
+    where the rule has been lifted; `intlCond` carries the
+    typed `IntlCond` for ITA international rules; the prose
+    stays in `conditions` either way. -/
 structure Rule where
   id : String
   provision : String
@@ -305,6 +432,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  intlCond : Option IntlCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
