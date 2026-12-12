@@ -273,6 +273,106 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Atomic statutory facts for `ita-dividends-integration` (Income Tax Act,
+    `I-3.3`, ss. 82, 83, 89, 112, 121, 129, 184, 185.1, 186-187, 248). -/
+inductive ItaDivFact where
+  | computingAdjustedTaxableIncome
+  | corporationIsPrivateCorpPost1971Period
+  | paraCAntiAvoidanceApplies
+  | isCcpcOrDepositInsuranceCorp
+  | isTaxableCanadianCorp
+  | isResidentInCanada
+  | wasNonCcpcNonDicResidentInPrecedingYear
+  | formedByS87_1Amalgamation
+  | predecessorWasCcpcOrDicInLastYear
+  | s88_1WindingUpIntoCcpcOrDicParent
+  | subsidiaryWasCcpcOrDicInLastYear
+  | wasCcpcOrDicInPrecedingYear
+  | formedByAmalgamationWithTaxableCanadianCorp
+  | predecessorWasCcpcOrDicThroughoutLastYear
+  | substantiallyAllSubsidiaryAssetsDistributedOnWindingUp
+  | receivedNonEligibleTaxableDividendFromCanadianCorp
+  | excludedUnderS82_1cDOrE
+  | receivedEligibleDividendFromCanadianCorp
+  | taxpayerIsIndividual
+  | isRegisteredCharityTrust
+  | spousalCreditReducedBySpouseDividends
+  | taxpayerElectsS82_3InReturn
+  | hasS82_1bINonEligibleGrossUp
+  | hasS82_1bIiEligibleGrossUp
+  | s83_2DividendPaidToIndividual
+  | allOrSubstAllCdaFreeOfS83_2_2TaintedAmounts
+  | s83_2DividendPaidToRelatedCorpNotViaS251_5b
+  | allOrSubstAllCdaFreeOfS83_2_4TaintedAmounts
+  | lateS83_3aCapitalDividendElection
+  | penaltyAssessedUnderS83_5
+  | electedOnFullDividendUnderS83_2Or130_1_4Or131_1
+  | originalDividendExceedsDeemedCapitalDividend
+  | s184_3ElectionWithAllShareholderConcurrence
+  | madeExcessiveEligibleDividendDesignation
+  | s185_1_2ElectionWithAllShareholderConcurrence
+  | corpReceivesDividendFromNonResidentNonFaS2_3
+  | payerCarriedOnCanadianPeBusinessSince19710618
+  | shareIssuedAfter8pmEdt19870618
+  | guarantorSfiObligatedUnderGuaranteeAgreement
+  | guaranteeGivenInShareIssuanceSeries
+  | isNonExemptSubjectShare
+  | securedLossReductionUndertakingApplies
+  | issuerAcquiredInvestorObligationOrRevertibleRightInSeries
+  | taxpayerIsNonTrustIndividual
+  | shareIsCapitalPropertyNotPartnershipProperty
+  | taxpayerIsCorporation
+  | taxpayerIsTrust
+  | taxpayerIsMutualFundTrust
+  | shareIsCapitalPropertyOfTrust
+  | trustAcquiredShareUnderS104_4
+  | shareIsNonCapitalProperty
+  | s112_5Or5_1Applies
+  | paidTaxableDividendsWhilePrivateOrS186_5
+  | interestPaidOrAppliedUnderS129_2_1
+  | dividendRefundSubsequentlyDeterminedLower
+  | lastBecamePrivateOnOrBefore19811112
+  | privateNonCcpcThroughoutYear
+  | includesQualifyingPre19811113PropertyIncome
+  | computingErdtohAtYearEnd
+  | computingForeignInvestmentIncome
+  | computingNerdtohAtYearEnd
+  | allThreeS129_4_1ConditionsMet
+  | isPrivateOrSubjectCorpInYear
+  | partIV1TaxPayableOnAssessableDividend
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for `ita-dividends-integration` predicates. -/
+structure ItaDivCase where
+  facts : List ItaDivFact := []
+  year : Nat := 0
+  dateYmd : Nat := 0
+  yearsAfterYearEnd : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition predicates for `ita-dividends-integration`. -/
+inductive ItaDivCond where
+  | fact : ItaDivFact → ItaDivCond
+  | yearGe : Nat → ItaDivCond
+  | yearGt : Nat → ItaDivCond
+  | dateGt : Nat → ItaDivCond
+  | yearsAfterYearEndLe : Nat → ItaDivCond
+  | and : ItaDivCond → ItaDivCond → ItaDivCond
+  | or : ItaDivCond → ItaDivCond → ItaDivCond
+  | not : ItaDivCond → ItaDivCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate an `ItaDivCond` predicate against an `ItaDivCase`. -/
+def evalItaDivCond (c : ItaDivCase) : ItaDivCond → Bool
+  | .fact f => c.facts.contains f
+  | .yearGe n => n ≤ c.year
+  | .yearGt n => n < c.year
+  | .dateGt n => n < c.dateYmd
+  | .yearsAfterYearEndLe n => c.yearsAfterYearEnd ≤ n
+  | .and a b => evalItaDivCond c a && evalItaDivCond c b
+  | .or a b => evalItaDivCond c a || evalItaDivCond c b
+  | .not a => !evalItaDivCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,7 +405,15 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  itaDivCond : Option ItaDivCond := none
   deriving DecidableEq, Repr
+
+/-- Evaluate a rule's typed `itaDivCond` against an `ItaDivCase`; returns `false`
+    when the rule has no lifted `itaDivCond`. -/
+def evalRuleItaDivCond (r : Rule) (c : ItaDivCase) : Bool :=
+  match r.itaDivCond with
+  | some k => evalItaDivCond c k
+  | none => false
 
 /-- All rule ids in the list are distinct. -/
 def idsUnique (rules : List Rule) : Bool :=
