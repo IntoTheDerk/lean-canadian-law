@@ -663,6 +663,123 @@ def evalCriminalCond (c : CriminalCase) : CriminalCond → Bool
   | .and a b => evalCriminalCond c a && evalCriminalCond c b
   | .or a b => evalCriminalCond c a || evalCriminalCond c b
   | .not a => !evalCriminalCond c a
+/-- Parental benefit election under s. 23(1.1) or s. 152.05(1.1) of the
+    Employment Insurance Act (E-5.6): standard weeks under subpara.
+    12(3)(b)(i) / 152.14(1)(b)(i) (35 individual, 40 shared) or extended
+    weeks under subpara. 12(3)(b)(ii) / 152.14(1)(b)(ii) (61 individual,
+    69 shared). -/
+inductive ParentalElection where
+  | noElection
+  | standard
+  | extended
+  deriving DecidableEq, Repr
+
+/-- Issuer of a medical certificate for Employment Insurance caregiver
+    special benefits (ss. 23.1(2)-(3), 23.2(1)-(2), 23.3(1)-(2)). -/
+inductive MedicalCertIssuer where
+  | noCertificate
+  | medicalDoctor
+  | nursePractitioner
+  | prescribedPractitioner
+  deriving DecidableEq, Repr
+
+/-- Typed statutory facts for Employment Insurance special benefits
+    (Employment Insurance Act, E-5.6, ss. 12(3)-(4.1), 21-24, 153.1).
+    No string atoms: every fact is an explicit constructor grounded in
+    both the English and French statutory text. -/
+inductive EiSpecialFact where
+  | qualifiesToReceiveBenefits
+  | isInsuredPerson
+  | qualifiesUnderS7
+  | partIParentalClaimForSameChild
+  | partVII1ParentalClaimForSameChild
+  | ceasedWorkForIllnessInjuryOrQuarantine
+  | unableToWorkForThatReason
+  | sicknessBenefitsPayableUnderAct
+  | provincialSicknessBenefitsPayable
+  | sicknessBenefitsPayableForWeek
+  | employerReducedPremiumPlanPayableForWeek
+  | provesPregnancy
+  | maternityBenefitsPayableUnderAct
+  | provincialPregnancyBenefitsPayable
+  | maternityBenefitsPayableForWeek
+  | childBornOfPregnancyHospitalized
+  | caringForNewbornChild
+  | caringForChildPlacedForAdoption
+  | makesParentalClaimUnderS23
+  | parentalBenefitsPaidUnderS23ForSameChild
+  | parentalBenefitsPaidUnderS152_05ForSameChild
+  | twoMajorAttachmentClaimantsUnderS23ForSameChild
+  | majorAttachmentClaimantUnderS23ForSameChild
+  | individualClaimUnderS152_05ForSameChild
+  | certifiesSignificantRiskOfDeathWithin26Weeks
+  | certifiesFamilyCareOrSupportRequired
+  | shorterCompassionateCarePeriodPrescribed
+  | claimsCompassionateCareUnderS23_1
+  | otherClaimsCompassionateCareUnderS23_1ForSameMember
+  | otherClaimsCompassionateCareUnderS152_06ForSameMember
+  | isFamilyMemberOfCriticallyIllChild
+  | toCareOrSupportCriticallyIllChild
+  | certifiesChildCriticallyIllAndNeedsCare
+  | certSetsOutRequiredCarePeriod
+  | prescribedCircumstancesForChildCert
+  | claimsCriticallyIllChildUnderS23_2
+  | otherChildClaimantServedOrServingWaitingPeriod
+  | concurrentChildClaimantElectsWaitingPeriod
+  | childClaimantMeetsPrescribedWaitingDeferral
+  | otherClaimsCriticallyIllChildUnderS23_2ForSameChild
+  | otherClaimsCriticallyIllChildUnderS152_061ForSameChild
+  | isFamilyMemberOfCriticallyIllAdult
+  | toCareOrSupportCriticallyIllAdult
+  | certifiesAdultCriticallyIllAndNeedsCare
+  | prescribedCircumstancesForAdultCert
+  | claimsCriticallyIllAdultUnderS23_3
+  | otherClaimsCriticallyIllAdultUnderS23_3ForSameAdult
+  | otherClaimsCriticallyIllAdultUnderS152_062ForSameAdult
+  | withinCriticallyIllAdultPeriodUnderS23_3_3
+  | withinCriticallyIllAdultPeriodUnderS152_062_3
+  | governorInCouncilApprovesRegulations
+  | employedUnderApprovedWorkSharingAgreement
+  deriving DecidableEq, Repr
+
+/-- Typed claimant / case fixture for evaluating Employment Insurance
+    special-benefit conditions. -/
+structure EiSpecialClaimant where
+  insurableHours : Nat := 0
+  parentalElection : ParentalElection := .noElection
+  certIssuer : MedicalCertIssuer := .noCertificate
+  facts : List EiSpecialFact := []
+  deriving DecidableEq, Repr
+
+/-- Test whether a typed Employment Insurance special-benefit fact holds. -/
+def eiSpecialFactHolds (c : EiSpecialClaimant) (f : EiSpecialFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition AST for Employment Insurance special benefits
+    (Employment Insurance Act, E-5.6, ss. 12(3)-(4.1), 21-24, 153.1).
+    Additive to `Cond`; existing ITA rules and blocks are unchanged. -/
+inductive EiSpecialCond where
+  | hasFact : EiSpecialFact → EiSpecialCond
+  | insurableHoursAtLeast : Nat → EiSpecialCond
+  | insurableHoursBelow : Nat → EiSpecialCond
+  | parentalElectionIs : ParentalElection → EiSpecialCond
+  | certIssuedByDoctorOrNP : EiSpecialCond
+  | and : EiSpecialCond → EiSpecialCond → EiSpecialCond
+  | or : EiSpecialCond → EiSpecialCond → EiSpecialCond
+  | not : EiSpecialCond → EiSpecialCond
+  deriving DecidableEq, Repr
+
+/-- Kernel-reducible evaluator for `EiSpecialCond`. -/
+def evalEiSpecialCond (c : EiSpecialClaimant) : EiSpecialCond → Bool
+  | .hasFact f => eiSpecialFactHolds c f
+  | .insurableHoursAtLeast h => h ≤ c.insurableHours
+  | .insurableHoursBelow h => c.insurableHours < h
+  | .parentalElectionIs e => c.parentalElection == e
+  | .certIssuedByDoctorOrNP =>
+      c.certIssuer == .medicalDoctor || c.certIssuer == .nursePractitioner
+  | .and a b => evalEiSpecialCond c a && evalEiSpecialCond c b
+  | .or a b => evalEiSpecialCond c a || evalEiSpecialCond c b
+  | .not a => !(evalEiSpecialCond c a)
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -697,6 +814,7 @@ structure Rule where
   defLinks : List String := []
   cond : Option Cond := none
   criminalCond : Option CriminalCond := none
+  eiSpecialCond : Option EiSpecialCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
