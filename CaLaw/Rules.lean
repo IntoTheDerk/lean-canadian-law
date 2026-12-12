@@ -273,6 +273,174 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Atomic statutory facts for the Income Tax Act (`I-3.3`) Scientific Research
+    and Experimental Development (SR&ED) and Investment Tax Credit block
+    (`ita-sred`: ss. 37, 127, 127.1). Each constructor corresponds to an
+    enacted statutory element in the verbatim English and French Act texts. -/
+inductive SredFact where
+  | carriedOnBusinessInCanadaInYear
+  | taxpayerIsCorporation
+  | relatedToOtherCorpIgnoringS251_5_b
+  | otherCorpActivelyEngagedInBusinessAtExpenditureTime
+  | forPara37_1_bPurposes
+  | expenditureInRespectOfProperty
+  | expenditureInCourseOfCanadianBusiness
+  | forSredInExclusiveEconomicZoneAirspaceOrSeabed
+  | hasS37_1_5DeterminedAmount
+  | employeeResidentInCanadaWhenExpenseIncurred
+  | outsideCanadaSredDirectlyUndertakenRelatedToBusiness
+  | solelyInSupportOfCanadianSred
+  | currentNatureExpenditureInYear
+  | outsideCanadaSredRelatedToBusiness
+  | directlyUndertakenByOrOnBehalfOfTaxpayer
+  | deemedMadeInCanadaByS37_1_4
+  | paidToApprovedOutsideCanadaInstitution
+  | entitledToExploitSredResults
+  | expenditureToAcquireRightsInOrArisingOutOfSred
+  | otherwiseDeductibleUnderS37
+  | otherwiseDeductibleUnderS110_1Or118_1
+  | amountClaimedUnderS37_1
+  | reasonablyAttributableToPara37_1_bProperty
+  | subjectToLossRestrictionEventBeforeYearEnd
+  | determinedInRespectOfBusiness
+  | excludedBuildingExpenditureUnderS37_8_e
+  | forS37_2OutsideCanada
+  | usesTraditionalMethodUnderS37_8_a_ii_A
+  | electedProxyMethodInPrescribedFormUnderS37_10
+  | forClauses37_8_a_ii_AOrB
+  | profitBasedRemunerationOrBonusForSpecifiedEmployee
+  | forPara37_1_5_a
+  | reasonablyBelievesNotSubjectToForeignIncomeOrProfitsTax
+  | specifiedEmployeeSalaryExceeds5xYmpeProRata
+  | employsSpecifiedEmployeeInCalendarYear
+  | associatedWithAnotherCorpInSameCalendarYear
+  | individualAlsoSpecifiedEmployeeOfAssociatedCorp
+  | allAssociatedCorpsFiledS37_9_3Agreement
+  | allAssociatedGroupMembersFiledS37_9_3Agreement
+  | satisfiesS37_9_4FilingRules
+  | allocatedTotalWithin5xYmpeProRataCap
+  | agreementInPrescribedForm
+  | accompaniedByCertifiedAuthorizingResolutionOrDocument
+  | forS37_9_2_Or_9_3_Or_9_5Purposes
+  | individualRelatedToParticularCorp
+  | partnershipWithRelatedOrAssociatedMajorityPartner
+  | limitedPartnershipWithRelatedOrAssociatedGeneralPartner
+  | electedProxyMethodUnderS37_8_a_ii_B
+  | filedOnFirstS37_11FormFilingDay
+  | expenditureClaimedUnderS37InPost1995Year
+  | formContainsPrescribedExpenditureInfo
+  | formContainsClaimPreparerInfo
+  | filedPrescribedFormInAccordanceWithS37_11
+  | workPerformedForNonArmsLengthPersonOrPartnership
+  | workWouldBeSredIfPerformedByRecipient
+  | isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount
+  | isS37_1_a_i01ToIiiContractExpenditure
+  | isPrescribedExpenditure
+  | isNonArmsLengthPerformedNonSalaryExpenditure
+  | isPaidToNonTaxableSupplierNonDirect
+  | hasQualifiedExpenditureOrS127_13_d_Adjustment
+  | hasS127_13_eTransferIn
+  | filedPrescribedFormForS127_13_e
+  | hasProvincialSredDeduction
+  | incomeIsExemptUnderPartI
+  | filedPrescribedItcFormWithin12Months
+  | hasTaxOtherwisePayableUnderPartI
+  | hasEligibleItcForYearOrCarryover
+  | isCooperativeCorpUnderS136_2
+  | withheldPatronageAmountUnderS135_3
+  | trustIsGraduatedRateEstate
+  | trustDeemedByS143
+  | portionReasonablyAttributableToBeneficiary
+  | portionDesignatedToOtherBeneficiary
+  | ccpcOrEcpcThroughoutYear
+  | isCcpcInParticularYear
+  | associatedWithOtherCcpcInYear
+  | otherwiseProvidedInS127
+  | associatedOnlyDueToPara256_1_2_a
+  | hasCommonShareholder
+  | hasNonCommonShareholderOnEitherSide
+  | ministerSatisfiedS127_10_23
+  | allAssociatedCcpcsFiledPrescribedAgreement
+  | allocatedExpenditureLimitWithinCap
+  | isEligibleCanadianPublicCorpInYear
+  | transferorAndTransfereeFiledS127_13Agreement
+  | sredPerformedWhileNonArmsLength
+  | transferredAmountAddedUnderS127_13
+  | costWasQualifiedExpenditureInItc
+  | convertedOrDisposedWithoutPriorCommercialUse
+  | qualifiedExpenditureSubjectToS127_13Agreement
+  | memberOfPartnershipAtFiscalPeriodEnd
+  | purchaserIsPartnership
+  | acquiredInS127_33Circumstances
+  | purchaserNonArmsLengthWithOriginalUser
+  | exemptUnderS149
+  | filedS127_1PrescribedFormWithQualifyingOrAmendedReturn
+  | priorYearCombinedTaxableIncomeWithinQil
+  | isQualifyingCorporation
+  | isIndividualOtherThanTrust
+  | isTrustAllBeneficiariesQualifyingOrIndividual
+  | isExcludedCorporation
+  | ministerSatisfiedNotOtherwiseAssociated
+  | ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating ITA SR&ED (`I-3.3`, ss. 37, 127, 127.1)
+    conditions.
+    - `yyyymmdd`: Gregorian date encoded as `YYYYMMDD` (`> 20080225` for
+      s. 37(1.5) outside-Canada SR&ED salary; `> 19980223` for ss. 127(27),
+      127(29), and 127(34) ITC recapture).
+    - `monthsAfterFilingDueDate`: smallest `n` such that the prescribed form
+      is filed on or before the day `n` months after the filing-due date
+      (`≤ 12` satisfies s. 37(11) and s. 127(9) SR&ED pool `B`).
+    - `daysAfterYearEnd`: calendar days elapsed after the transferor's
+      taxation year-end when contract payment / expenditure is paid (`≤ 180`
+      satisfies s. 127(13)(c)).
+    - `acquisitionYearsAgo`: years elapsed since acquisition of the property
+      (`0` = current year, `1..10` = 10 preceding taxation years under
+      ss. 127(27), 127(29), and 127(34); `≥ 11` = outside lookback window).
+    - `taxationYearWeeks`: length of the CCPC's taxation year in whole weeks
+      (zero-guarded: `1 ≤ taxationYearWeeks < 51` triggers s. 127.1(4) short-year
+      annualization). -/
+structure SredCase where
+  yyyymmdd : Nat := 0
+  monthsAfterFilingDueDate : Nat := 0
+  daysAfterYearEnd : Nat := 0
+  acquisitionYearsAgo : Nat := 0
+  taxationYearWeeks : Nat := 52
+  facts : List SredFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic SR&ED fact holds for a case. -/
+def sredFactHolds (c : SredCase) (f : SredFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for ITA SR&ED (`ita-sred`, `I-3.3` ss. 37, 127, 127.1).
+    Each rule's `sredCond` evaluates to `true` when that rule's operative legal effect
+    (inclusion, exclusion, sanction, deeming, or eligibility gate) is triggered. -/
+inductive SredCond where
+  | hasFact : SredFact → SredCond
+  | dateAfter : Nat → SredCond
+  | monthsAfterFilingDueDateAtMost : Nat → SredCond
+  | daysAfterYearEndAtMost : Nat → SredCond
+  | acquisitionYearsAgoAtMost : Nat → SredCond
+  | taxationYearWeeksBelow : Nat → SredCond
+  | and : SredCond → SredCond → SredCond
+  | or : SredCond → SredCond → SredCond
+  | not : SredCond → SredCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed ITA SR&ED condition against a `SredCase`. -/
+def evalSredCond (c : SredCase) : SredCond → Bool
+  | .hasFact f => sredFactHolds c f
+  | .dateAfter d => d < c.yyyymmdd
+  | .monthsAfterFilingDueDateAtMost n => c.monthsAfterFilingDueDate ≤ n
+  | .daysAfterYearEndAtMost n => c.daysAfterYearEnd ≤ n
+  | .acquisitionYearsAgoAtMost n => c.acquisitionYearsAgo ≤ n
+  | .taxationYearWeeksBelow n => 1 ≤ c.taxationYearWeeks && c.taxationYearWeeks < n
+  | .and a b => evalSredCond c a && evalSredCond c b
+  | .or a b => evalSredCond c a || evalSredCond c b
+  | .not a => !evalSredCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -289,7 +457,8 @@ def evalCond (t : Taxpayer) : Cond → Bool
     definition rules this rule depends on. The stage 4a
     field `cond` defaults to none the same way: it is the
     provision's conditions lifted into a typed `Cond`,
-    where the rule has been lifted; the prose stays in
+    where the rule has been lifted; `sredCond` carries the
+    typed `SredCond` for ITA SR&ED rules; the prose stays in
     `conditions` either way. -/
 structure Rule where
   id : String
@@ -305,6 +474,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  sredCond : Option SredCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
