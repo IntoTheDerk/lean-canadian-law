@@ -273,6 +273,212 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Atomic legal facts for the Employment Insurance Act (`E-5.6`) Part IV
+    insurable earnings, premiums, refunds, assessments, and appeals block
+    (`ei-premiums-earnings`). -/
+inductive EiPremFact where
+  | subjectToS70TimingRule
+  | applicableRateSetUnderS66Or66_32
+  | subjectToS69AndS70
+  | earningsPaidAfterEmploymentYear
+  | forDeterminingInsurableEarningsAndPremiumsOnly
+  | employerPaysRemunerationForInsurableEmployment
+  | insurableEarningsReachedYearlyMaxForEmployer
+  | planCoversEmployerInsuredPersons
+  | planEstablishedUnderProvincialLaw
+  | qualifyingWageLossBenefitPayments
+  | paymentsReduceSpecialBenefits
+  | paymentsUnderProvincialLawReduceCorrespondingBenefits
+  | partOfS69_1Or2SchemeWithGicApproval
+  | goodCauseThroughoutDelay
+  | subjectToPrescribedConditions
+  | employerIsPrescribedPersonAtPrescribedTime
+  | appliesForS82_3Only
+  | writtenS90RulingNoDeductionRequired
+  | rulingBasedOnMateriallyIncorrectEmployerInfo
+  | laterS91Or103DecisionDeductionRequired
+  | reversalCommunicatedToEmployer
+  | subsequentPaymentToSameInsuredPerson
+  | amountNotRemittedAtRequiredTime
+  | receivedByDueDay
+  | paidInRequiredManner
+  | priorS82_9PenaltyPayableInYear
+  | knowingOrGrosslyNegligentFailure
+  | excessRemunerationFromClericalAdminOrSystemError
+  | employerElectsAndEmployeeRepaysWithin3Years
+  | correctingInfoReturnFiledBeforeElection
+  | additionalMinisterConditionsMet
+  | immediateEmployerSuccessionUnderS82_1
+  | corporateEmployerFailedS82_1
+  | employerMisrepresentationOrFraudInPartIV
+  | includesAllRecordsBooksAccountsVouchers
+  | writtenMinisterEarlyDisposalPermission
+  | keepsS87RecordsElectronically
+  | subjectToS90RulingOrS91Appeal
+  | requesterIsCommission
+  | rulingRequestMadeAboutInsuredPerson
+  | deductedEmployeePremiumNotRemitted
+  | s86_2Applies
+  | propertyEqualInValueToDeemedTrust
+  | biaSs81_1And81_2ExceptedFromPriorityOverride
+  | deemedTrustAmountNotRemittedWhenAndAsRequired
+  | s86_2_1DeemedTrustApplies
+  | coversS86_3ParasAAndBCertifiedAmounts
+  | representativeDistributesControlledPropertyWithoutCert
+  | assessedAmountWithinDistributedValueCap
+  | ministerExParteApplicationOnOath
+  | dwellingWarrantThreeStatutoryConditionsMet
+  | unnamedTargetAscertainable
+  | verifiesPartIVCompliance
+  | reasonableGroundsTargetMayHaveFailedCompliance
+  | infoNotOtherwiseMoreReadilyAvailable
+  | subjectToAppropriateJudgeConditions
+  | documentInspectedAuditedExaminedOrProvidedUnderS88
+  | jointRecommendationOfMinisters
+  | gicConsidersInPublicInterest
+  | commissionSetS66Rate
+  | commissionSetS66RateBySept14
+  | combinesS61AndS63_1_aPaymentsChargedUnderPartIII
+  | baseIsEstimatedQualifyingInsurableEarningsInMainEstimates
+  | designatedByMinisterForOaths
+  | employmentInSpecifiedEiStatutoryProvisions
+  | actingInCourseOfSpecifiedEmployment
+  | mnrCertificateUnderS98_1
+  | historicalS79Uia1971CertificateAfterJan1_1972
+  | courtActionPendingOnFeb10_1988
+  | courtDecisionGivenOnOrBeforeFeb10_1988
+  | employeePremiumOverpaymentOrNoInsurableEmployment
+  | writtenApplicationToMinister
+  | appealDecisionUnderS91_92Or103
+  | applicantSatisfiesMinisterOfExcessOrUnnecessaryAmount
+  | amountDeemedNotDeductedUnderS82_01
+  | selfEmployedUnderPartVII_1
+  | hasInsurableEarnings
+  | subjectToS96_8Cap
+  | deductiblePremiumEarningsPaidInYear
+  | s96_13_1Excluded
+  | craOfficerHasChargeOfRecords
+  | craOfficerKnowsFactsOfCase
+  | affidavitStatesRegisteredMailingOnNamedDayWithAddress
+  | affidavitExhibitsRegCertAndNoticeCopy
+  | affidavitStatesPersonalServiceOnNamedDay
+  | affidavitExhibitsTrueCopyOfNotice
+  | partIVOrRegsRequireDocument
+  | carefulSearchFoundNoFiling
+  | carefulExamShowsParticularFilingDay
+  | annexedDocOrCopyMadeByEmployerOrMinister
+  | craOfficerKnowsAgencyPractice
+  | examShowsAssessmentNoticeCommunicatedOnDay
+  | carefulSearchFoundNoTimelyAppeal
+  | examShowsReceiverGeneralDidNotReceivePremium
+  | contraryEvidenceProduced
+  | contravenedS108_1_aOrBReg
+  | summaryConviction
+  | convictedForS82_1OrS108RegContravention
+  | sameContravention
+  | penaltyAssessedOrDemandedBeforeInformation
+  | underOtherPersonControlSupervisionOrPaidByThem
+  | worksOnOtherPersonLicensedPremisesWithConcurrence
+  | deemingForPremiumPaymentInAdditionToActualEmployer
+  | ministerConsidersRegImpossibleToApply
+  | ministerOwnInitiativeOrEmployerRequest
+  | associatedEmployersUnderS96_9
+  | gicApproval
+  | amountOwingUnderActOutsidePartsIVAndVII
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Employment Insurance Act (`E-5.6`) Part IV
+    conditions (`ei-premiums-earnings`).
+    - `monthsElapsed`: months elapsed after prescribed time / decision / missed payment.
+    - `daysBeforeDueDate`: days remitted before due date (s. 82(3.1): `≥ 1`).
+    - `daysLate`: days remitted after due date (s. 82(9): `1..3`, `4..5`, `6..7`, `> 7`).
+    - `calendarYear`: relevant calendar year (s. 82.01: `> 2015`; s. 82.1: `> 2003`).
+    - `yearsElapsed`: years elapsed after relevant year / subject-matter.
+    - `mmdd`: calendar month-day as `MMDD` (zero-guarded `101 ≤ mmdd`; s. 90(2): `< 630`; s. 66.32: `≤ 930`).
+    - `daysAfterNotice`: days after notice, service, or communication.
+    - `earningsCents` / `netEarningsCents` / `computedRefundCents` / `baseEmployerPremiumCents` / `interestCents`:
+      CAD amounts in integer cents.
+    - `employeeAge`: employee age in whole years (s. 96(8.2)/(8.3): `18 ≤ age < 25`).
+    - `insuredShareTwelfths`: insured persons' share of reduction in twelfths (s. 69(1): `≥ 5`). -/
+structure EiPremCase where
+  monthsElapsed : Nat := 0
+  daysBeforeDueDate : Nat := 0
+  daysLate : Nat := 0
+  calendarYear : Nat := 0
+  yearsElapsed : Nat := 0
+  mmdd : Nat := 0
+  daysAfterNotice : Nat := 0
+  earningsCents : Nat := 0
+  netEarningsCents : Nat := 0
+  computedRefundCents : Nat := 0
+  baseEmployerPremiumCents : Nat := 0
+  employeeAge : Nat := 0
+  interestCents : Nat := 0
+  insuredShareTwelfths : Nat := 0
+  facts : List EiPremFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic EI premiums fact holds for a case. -/
+def eiPremFactHolds (c : EiPremCase) (f : EiPremFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Employment Insurance Act (`E-5.6`) Part IV
+    (`ei-premiums-earnings`). Each rule's `eiPremCond` evaluates to `true` when
+    that rule's operative legal effect is triggered. -/
+inductive EiPremCond where
+  | hasFact : EiPremFact → EiPremCond
+  | insuredShareTwelfthsAtLeast : Nat → EiPremCond
+  | monthsElapsedAtMost : Nat → EiPremCond
+  | daysBeforeDueDateAtLeast : Nat → EiPremCond
+  | daysLateInRange : Nat → Nat → EiPremCond
+  | daysLateAbove : Nat → EiPremCond
+  | calendarYearAbove : Nat → EiPremCond
+  | yearsElapsedAbove : Nat → EiPremCond
+  | yearsElapsedAtMost : Nat → EiPremCond
+  | mmddBefore : Nat → EiPremCond
+  | mmddAtMost : Nat → EiPremCond
+  | daysAfterNoticeAtMost : Nat → EiPremCond
+  | earningsCentsAtMost : Nat → EiPremCond
+  | earningsCentsAbove : Nat → EiPremCond
+  | netEarningsCentsBelow : Nat → EiPremCond
+  | computedRefundCentsAbove : Nat → EiPremCond
+  | baseEmployerPremiumCentsBelow : Nat → EiPremCond
+  | baseEmployerPremiumCentsInRange : Nat → Nat → EiPremCond
+  | baseEmployerPremiumCentsAtMost : Nat → EiPremCond
+  | employeeAgeInRange : Nat → Nat → EiPremCond
+  | interestCentsAtLeast : Nat → EiPremCond
+  | and : EiPremCond → EiPremCond → EiPremCond
+  | or : EiPremCond → EiPremCond → EiPremCond
+  | not : EiPremCond → EiPremCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed EI Part IV condition against a case. -/
+def evalEiPremCond (c : EiPremCase) : EiPremCond → Bool
+  | .hasFact f => eiPremFactHolds c f
+  | .insuredShareTwelfthsAtLeast n => n ≤ c.insuredShareTwelfths
+  | .monthsElapsedAtMost n => c.monthsElapsed ≤ n
+  | .daysBeforeDueDateAtLeast n => n ≤ c.daysBeforeDueDate
+  | .daysLateInRange lo hi => lo ≤ c.daysLate && c.daysLate ≤ hi
+  | .daysLateAbove n => n < c.daysLate
+  | .calendarYearAbove y => y < c.calendarYear
+  | .yearsElapsedAbove n => n < c.yearsElapsed
+  | .yearsElapsedAtMost n => c.yearsElapsed ≤ n
+  | .mmddBefore n => 101 ≤ c.mmdd && c.mmdd < n
+  | .mmddAtMost n => 101 ≤ c.mmdd && c.mmdd ≤ n
+  | .daysAfterNoticeAtMost n => c.daysAfterNotice ≤ n
+  | .earningsCentsAtMost n => c.earningsCents ≤ n
+  | .earningsCentsAbove n => n < c.earningsCents
+  | .netEarningsCentsBelow n => c.netEarningsCents < n
+  | .computedRefundCentsAbove n => n < c.computedRefundCents
+  | .baseEmployerPremiumCentsBelow n => c.baseEmployerPremiumCents < n
+  | .baseEmployerPremiumCentsInRange lo hi => lo ≤ c.baseEmployerPremiumCents && c.baseEmployerPremiumCents < hi
+  | .baseEmployerPremiumCentsAtMost n => c.baseEmployerPremiumCents ≤ n
+  | .employeeAgeInRange lo hi => lo ≤ c.employeeAge && c.employeeAge < hi
+  | .interestCentsAtLeast n => n ≤ c.interestCents
+  | .and a b => evalEiPremCond c a && evalEiPremCond c b
+  | .or a b => evalEiPremCond c a || evalEiPremCond c b
+  | .not a => !evalEiPremCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,7 +511,15 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  eiPremCond : Option EiPremCond := none
   deriving DecidableEq, Repr
+
+/-- Evaluate a rule's typed `eiPremCond` against an `EiPremCase`; returns `false`
+    when the rule has no lifted `eiPremCond`. -/
+def evalRuleEiPremCond (r : Rule) (c : EiPremCase) : Bool :=
+  match r.eiPremCond with
+  | some k => evalEiPremCond c k
+  | none => false
 
 /-- All rule ids in the list are distinct. -/
 def idsUnique (rules : List Rule) : Bool :=
