@@ -965,20 +965,38 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 93,
+      "claimedOn": "2026-12-10",
+      "holder": "muzammilrahimi",
       "id": "ita-partnerships-trusts",
       "landedOn": null,
-      "notes": "Roadmap: Businesses 6.",
+      "notes": "196 rules (128 definition, 23 permission, 20 duty, 18 applicationGate, 4 prohibition, 2 penalty, 1 power) over Income Tax Act ss. 96 to 103 (partnerships) and ss. 104 to 108 (trusts, including the 21-year deemed disposition at s. 104(4); extending pilot-ita s. 104(2) without duplicating it). Statement hash: stmt-06a3479a, from claim issue 93. Drafted by Google Gemini (Antigravity); independently audited blind across both English and French I-3.3.xml by Anthropic Claude Fable 5.2 (claude-fable-5-2). 313 override edges (75 resolved inside the block, 238 marked unencoded), 221 definition links, 50 typed formulas, 49 theorems in CaLaw/Rules/PartnershipsTrusts.lean (13 closing/partition, 16 combination-edge, 16 golden, 4 interaction), 21 public theorems in CaLaw/Rules/PartnershipsTrustsProperties.lean, and 106 passing boundary theorems in tests/boundary/BoundaryPartnershipsTrusts.lean (4 disclosed discrimination notes on s. 96(6)(a)-(b) $8,000 cap, directly covered by golden/interaction theorems and late97_2Penalty_le_8000). Tools/accounting.py: 'accounting: 196 rules, 251 unaccounted items' (227 defLinks/D1 false positives from descriptive quotes, 18 overrides/T1 sibling-split/descriptive false positives, 1 formula/T4 sibling-split on ITA-107-2, 5 amounts/N1 fraction-matcher items carried in amounts/formulas). Tools/comparators.py (EN+FR): 'comparator accounting: 50 formula rules, 9 unaccounted items' (all 9 adjudicated phrasing false positives: nil/zéro for 0, FR cap/floor phrases, and EN conditional excess). Named gaps: terms defined outside ss. 96-108 (s. 248(1) general definitions such as personal trust, disposition, cost amount, SIFT partnership/trust, mutual fund trust, graduated rate estate, specified member; s. 110.6(1) gains limits; s. 126(7) foreign taxes; prescribed rules in the Regulations) are referenced rather than re-encoded; Design Plan v2 prose conditions remain in `conditions` as marked debt.",
       "scope": "Partnerships (ss. 96-103) and trusts (ss. 104-108, including the 21-year deemed disposition at s. 104(4)); s. 104(2) was encoded in pilot-ita and is extended, not redone",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Partnerships and trusts",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-12",
+      "verifications": [
+        {
+          "date": "2026-12-12",
+          "found": "Pass 1 (5 untruncated EN+FR sittings across all 196 rules, 1568 fields): 1392 ok, 11 wrong, 63 missing, 102 contestable, 0 anchor failures; surfaced reversed tier direction in ITA-96-9, deductible-vs-deducted variable names in ITA-96-1.3 & ITA-106-1, wrong subjectTo target in ITA-108-6, surplus ITA-108-1-CA link in ITA-107.4-QD-3-INT, spurious counterfactual subjectTo edges in ITA-96-1.1/98.1-2/99-2, missing per-target/deeming edges & defLinks, and bilingual divergences (ss. 98(3)(c)(i.1), 103(1.1), 104(7.02), 104(27)(d)(ii), 106(1), 108(1.1) FR typo). All sustained fixes applied surgically against official EN/FR XML. Pass 2 (2 untruncated EN+FR sittings across all 72 modified rules): p2a (36 rules) clean with 0 wrong, 0 missing; p2b (36 rules) 34/36 clean, catching 2 final defLinks items (ITA-107-3.1 surplus ITA-108-1-CA link; ITA-104-14 missing ITA-108-1-TRUST link) and minor wording polish — all fixed and verified green. Record in verifications/ita-partnerships-trusts/2026-12-12-fable-5-2-cross-family-audit.md.",
+          "layer": "cross-family-judge",
+          "notChecked": [
+            "Case law, CRA Income Tax Folios, and administrative guidance",
+            "Provisions outside ss. 96-108 (including pilot-ita s. 104(2) and general s. 248(1) definitions) and Income Tax Regulations",
+            "Amendments enacted after the pinned 2026-06-18 pit-date / 2026-10-29 current-date consolidation"
+          ],
+          "scope": "All 196 rules of ita-partnerships-trusts across both English and French I-3.3.xml (Pass 1: 5 blind sittings over all 196 rules; Pass 2: 2 blind re-judgment sittings over all 72 modified rules)",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-06-18 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
+          "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
-      ]
+      ],
+      "boundary": "suite-passing",
+      "comparators": "run-with-findings",
+      "properties": "limits-recorded",
+      "propertiesNote": "12 constructive full-range Lean 4 properties (21 public theorems, 28 total) in CaLaw/Rules/PartnershipsTrustsProperties.lean: at-risk amount floor (atRiskAmt_floor), limited partnership loss floor and zero-inside-room (limitedPartnershipLoss_floor, limitedPartnershipLoss_zero_within_room), s. 96(6)(a) late-election penalty nonnegativity and $8,000 ceiling (late97_2Penalty_nonneg, late97_2Penalty_le_8000), s. 100(1) tax-exempt/non-resident partnership disposition nonnegativity and >= 1/2 total capital gain anti-avoidance floor (s100TaxableCapitalGain_nonneg, s100TaxableCapitalGain_ge_half_total), s. 104(6)(b) trust deduction claimed/cap bounds (trustDeduction104_6b_le_claimed, trustDeduction104_6b_le_cap), s. 104(21.3) net taxable capital gains floor (trustNetTaxableCapitalGains_floor), s. 107(2)(b)/(b.1) 50%-vs-100% personal trust rollout bump ordering (trustRolloutCostOther_le_cap), and bounded nonnegativity witnesses for the two unfloored prose subtractions (s100_4_nonneg_bounded, s107_6_nonneg_bounded). Scope limits recorded: formulas requiring variable-denominator division (ss. 96(1.7), 104(13.1), 104(13.2), 104(16), 104(21.2) outer ratios, 104(21.21), 104(21.23), 104(22.1), 107.4(3)(k)-(l), 107.4(4), 108(1) cost amount para. (b)) remain in prose because CaLaw.Rules.Expr has no variable-denominator division constructor; ss. 100(4) and 107(6) encode prose subtractions as unfloored Expr.sub with explicit domain bounds."
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -2190,18 +2208,39 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 120,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-proposals",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 1. New Act added Dec 9, 2026, open for claims.",
+      "notes": "271 rules (Part III, ss. 50 to 66.4, Division I proposals and Division II consumer proposals, at subsection grain, paragraphs where they carry their own rule): duty 70, definition 54, prohibition 43, power 43, permission 33, saving 14, applicationGate 8, exemption 6. 161 override edges (80 resolved inside the block, 81 marked unencoded), 166 definition links (the s. 66.11 terms, s. 50(1.7), s. 65.12(7), s. 65.13(6)), 13 typed formulas (ss. 50.1(2), 50.1(3), 54(2)(d), 59(3), 60(1.3), 60(1.5), 62(2), 65.2(4)(b), 65.22, 66.11, 66.15(2), 66.31(1)(a), 66.32(2)), 17 golden and 4 interaction theorems and 17 edge facts in the slice, all by decide. Data in tools/rules_bia-proposals.py, rendered to CaLaw/Rules/BiaProposals.lean; the tool also checks that generated Lean names do not collide (labels such as 50(1.1) and 50.1(1)). Repealed s. 66.33, s. 61(3), s. 65.1(4)(c) and (8) and s. 66.14(a)(iii) carry no rule. Named gaps: the s. 2 terms used, s. 4 related persons, ss. 5(4)(b), 14, 14.06(8), 47.1, 49, 161(1), 187(11), 198 to 200 and 243(2) outside the block, ITA s. 224(1.2) and the matching CPP and EI provisions, CPP s. 3(1), the Pension Benefits Standards Act, 1985 and its Regulations, the Pooled Registered Pension Plans Act, the Companies' Creditors Arrangement Act, the Canadian Payments Act, the prescribed amount that may replace $250,000 in s. 66.11, and the prescribed forms, fees and periods. Linked to other blocks by name: ss. 69 to 69.2, 81.5, 81.6, 84.1, 95 to 101 (bia-property-exemptions), ss. 102, 112, 122, 124 to 134, 136, 146, 147 and 151 (bia-claims-priorities), ss. 173 and 178 (bia-discharge). Not typed, stated in the rules: the majority in number in ss. 54(2)(d) and 62(2)(b) (a count), the percentage the court may direct in s. 59(3), the s. 60(1.1) Crown amounts (a list of statutes), day and month periods (in amounts). Design Plan v2: prose conditions kept as marked debt: 328 conditions on 214 rules. Comparator accounting over the 13 formula rules, English and French: 5 unaccounted items, adjudicated: C3 on ss. 65.22 and 66.32(2) (an excess with no floor words; a claim reduced by compensation or revived less dividends cannot be negative, and both second readers found the floor supported), and C2 on s. 66.11 (the $250,000 is an eligibility limit compared against the counted debts, carried in amounts and tested at, below and above the limit by the consumerEligible golden theorems, not a cap inside a formula). Accounting scan (tools/accounting.py): 271 rules, 20 unaccounted items, adjudicated: 8 'subject to' where property is made subject to a security or charge or a debtor is subject to proceedings (ss. 50.6(1), (2), (5), 60(1.1), 64.1(1), 64.2(1), (3), 65.13(7)) and 3 where a power is subject to terms the proposal or the court sets (ss. 56, 65.12(5), 66.21), none naming a provision; 5 'deemed' that refer back to a deeming carried on its own rule (the deemed assignment, ss. 50.4(8), 57, 61(2), and the deemed annulment, s. 66.31(1)) in ss. 66(1.2), 66.31(3), (6) twice and (9); 2 'notwithstanding section 14' in ss. 50.4(8) and 61(2), whose edges sit on the paragraph (c) rules where the words are (BIA-50.4-8-c, BIA-61-2-c); 1 'in the absence of' in s. 50(1.4)(c), which describes the creditors' remedies, not an override; 1 defined term 'administrator' in s. 60(1.5), which there means a pension plan's administrator, not the Division II term. Boundary suite: 26 theorems, passing; the generator recognizes no literal threshold in these shapes and produces the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 1. Statement hash: stmt-25b352e1, from claim issue 120. Size decision: Steward, as maintainer, approved this block whole on Dec 11, 2026, because the work is complete and checked in three reading rounds. The split line the author named on claim #120 (Division I, ss. 50 to 66; Division II, ss. 66.11 to 66.4) stays on record if a later stage needs smaller blocks.",
       "scope": "Part III (ss. 50-66.4): Division I proposals by commercial debtors and Division II consumer proposals (ss. 66.11-66.4), the stay of proceedings, approval by creditors and the court, and annulment",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Proposals, including consumer proposals",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as two fresh sub-agents in parallel (ss. 50 to 64.2 and ss. 65 to 66.4), same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), English",
+          "scope": "all rules, round 1 on 259 rules (2,331 fields), against the full English text of Part III ss. 50 to 66.4 (marginal notes marked), with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 68 wrong fields (overrides 51, defLinks 12, conditions 3, statement 1, amounts 1; kind 0, actor 0, quote 0, formula 0), 58 missing edges and 4 missing rules (the trustee and official receiver duties folded into the deemed assignments of ss. 50.4(8), 57 and 61(2), and s. 66.4(2)(c)); all fixed. Round 2, same readers: 6 wrong, all from the paragraph splits (edges from ss. 50(12.1) and 50.4(11) to the split paragraphs; the kind, actor and defLinks of the new s. 66.4(2) rules); fixed. Round 3: 0 wrong. 21 defensible points left as recorded in the pull request.",
+          "artifact": "second-reading verdict files (three rounds, two readers), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/BiaProposalsProperties.lean: the s. 50.1(2) secured vote never exceeds the claim nor the proposed assessed value; the s. 65.2(4)(b) lessor claim never exceeds three years' rent nor the first-year measure, and never falls as the three-year cap rises; the s. 65.22 reduced claim and the s. 66.32(2) revived claim are never negative, never exceed the claim on nonnegative inputs, and never rise as compensation or dividends rise; ss. 54(2)(d) and 62(2)(b) carry the same two-thirds formula; the two-thirds threshold, the s. 59(3) security floor, the s. 66.15(2)(b) meeting threshold and the s. 66.31(1)(a) default are never negative on a nonnegative input, and the threshold and the default grow with it.\nLimits recorded: the s. 50.1(3) unsecured vote and the s. 66.11 counted debts are bare differences (the text has no floor words); their sign rests on facts the rule conditions carry (the assessed value is below the claim; residence-secured debts are part of the aggregate). The s. 60(1.3) and (1.5) payments are plain sums. No property is claimed for them beyond the sampled theorems in the slice."
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
