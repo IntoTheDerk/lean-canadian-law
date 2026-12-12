@@ -2190,18 +2190,39 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 120,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-proposals",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 1. New Act added Dec 9, 2026, open for claims.",
+      "notes": "271 rules (Part III, ss. 50 to 66.4, Division I proposals and Division II consumer proposals, at subsection grain, paragraphs where they carry their own rule): duty 70, definition 54, prohibition 43, power 43, permission 33, saving 14, applicationGate 8, exemption 6. 161 override edges (80 resolved inside the block, 81 marked unencoded), 166 definition links (the s. 66.11 terms, s. 50(1.7), s. 65.12(7), s. 65.13(6)), 13 typed formulas (ss. 50.1(2), 50.1(3), 54(2)(d), 59(3), 60(1.3), 60(1.5), 62(2), 65.2(4)(b), 65.22, 66.11, 66.15(2), 66.31(1)(a), 66.32(2)), 17 golden and 4 interaction theorems and 17 edge facts in the slice, all by decide. Data in tools/rules_bia-proposals.py, rendered to CaLaw/Rules/BiaProposals.lean; the tool also checks that generated Lean names do not collide (labels such as 50(1.1) and 50.1(1)). Repealed s. 66.33, s. 61(3), s. 65.1(4)(c) and (8) and s. 66.14(a)(iii) carry no rule. Named gaps: the s. 2 terms used, s. 4 related persons, ss. 5(4)(b), 14, 14.06(8), 47.1, 49, 161(1), 187(11), 198 to 200 and 243(2) outside the block, ITA s. 224(1.2) and the matching CPP and EI provisions, CPP s. 3(1), the Pension Benefits Standards Act, 1985 and its Regulations, the Pooled Registered Pension Plans Act, the Companies' Creditors Arrangement Act, the Canadian Payments Act, the prescribed amount that may replace $250,000 in s. 66.11, and the prescribed forms, fees and periods. Linked to other blocks by name: ss. 69 to 69.2, 81.5, 81.6, 84.1, 95 to 101 (bia-property-exemptions), ss. 102, 112, 122, 124 to 134, 136, 146, 147 and 151 (bia-claims-priorities), ss. 173 and 178 (bia-discharge). Not typed, stated in the rules: the majority in number in ss. 54(2)(d) and 62(2)(b) (a count), the percentage the court may direct in s. 59(3), the s. 60(1.1) Crown amounts (a list of statutes), day and month periods (in amounts). Design Plan v2: prose conditions kept as marked debt: 328 conditions on 214 rules. Comparator accounting over the 13 formula rules, English and French: 5 unaccounted items, adjudicated: C3 on ss. 65.22 and 66.32(2) (an excess with no floor words; a claim reduced by compensation or revived less dividends cannot be negative, and both second readers found the floor supported), and C2 on s. 66.11 (the $250,000 is an eligibility limit compared against the counted debts, carried in amounts and tested at, below and above the limit by the consumerEligible golden theorems, not a cap inside a formula). Accounting scan (tools/accounting.py): 271 rules, 20 unaccounted items, adjudicated: 8 'subject to' where property is made subject to a security or charge or a debtor is subject to proceedings (ss. 50.6(1), (2), (5), 60(1.1), 64.1(1), 64.2(1), (3), 65.13(7)) and 3 where a power is subject to terms the proposal or the court sets (ss. 56, 65.12(5), 66.21), none naming a provision; 5 'deemed' that refer back to a deeming carried on its own rule (the deemed assignment, ss. 50.4(8), 57, 61(2), and the deemed annulment, s. 66.31(1)) in ss. 66(1.2), 66.31(3), (6) twice and (9); 2 'notwithstanding section 14' in ss. 50.4(8) and 61(2), whose edges sit on the paragraph (c) rules where the words are (BIA-50.4-8-c, BIA-61-2-c); 1 'in the absence of' in s. 50(1.4)(c), which describes the creditors' remedies, not an override; 1 defined term 'administrator' in s. 60(1.5), which there means a pension plan's administrator, not the Division II term. Boundary suite: 26 theorems, passing; the generator recognizes no literal threshold in these shapes and produces the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 1. Statement hash: stmt-25b352e1, from claim issue 120. Size decision: Steward, as maintainer, approved this block whole on Dec 11, 2026, because the work is complete and checked in three reading rounds. The split line the author named on claim #120 (Division I, ss. 50 to 66; Division II, ss. 66.11 to 66.4) stays on record if a later stage needs smaller blocks.",
       "scope": "Part III (ss. 50-66.4): Division I proposals by commercial debtors and Division II consumer proposals (ss. 66.11-66.4), the stay of proceedings, approval by creditors and the court, and annulment",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Proposals, including consumer proposals",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as two fresh sub-agents in parallel (ss. 50 to 64.2 and ss. 65 to 66.4), same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), English",
+          "scope": "all rules, round 1 on 259 rules (2,331 fields), against the full English text of Part III ss. 50 to 66.4 (marginal notes marked), with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 68 wrong fields (overrides 51, defLinks 12, conditions 3, statement 1, amounts 1; kind 0, actor 0, quote 0, formula 0), 58 missing edges and 4 missing rules (the trustee and official receiver duties folded into the deemed assignments of ss. 50.4(8), 57 and 61(2), and s. 66.4(2)(c)); all fixed. Round 2, same readers: 6 wrong, all from the paragraph splits (edges from ss. 50(12.1) and 50.4(11) to the split paragraphs; the kind, actor and defLinks of the new s. 66.4(2) rules); fixed. Round 3: 0 wrong. 21 defensible points left as recorded in the pull request.",
+          "artifact": "second-reading verdict files (three rounds, two readers), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/BiaProposalsProperties.lean: the s. 50.1(2) secured vote never exceeds the claim nor the proposed assessed value; the s. 65.2(4)(b) lessor claim never exceeds three years' rent nor the first-year measure, and never falls as the three-year cap rises; the s. 65.22 reduced claim and the s. 66.32(2) revived claim are never negative, never exceed the claim on nonnegative inputs, and never rise as compensation or dividends rise; ss. 54(2)(d) and 62(2)(b) carry the same two-thirds formula; the two-thirds threshold, the s. 59(3) security floor, the s. 66.15(2)(b) meeting threshold and the s. 66.31(1)(a) default are never negative on a nonnegative input, and the threshold and the default grow with it.\nLimits recorded: the s. 50.1(3) unsecured vote and the s. 66.11 counted debts are bare differences (the text has no floor words); their sign rests on facts the rule conditions carry (the assessed value is below the claim; residence-secured debts are part of the aggregate). The s. 60(1.3) and (1.5) payments are plain sums. No property is claimed for them beyond the sampled theorems in the slice."
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
