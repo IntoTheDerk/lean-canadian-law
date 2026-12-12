@@ -273,6 +273,188 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Immigration / citizenship status of a student under Canada Student
+    Financial Assistance Act (S-22.7) s. 2(1) "qualifying student" para. (a). -/
+inductive StudentStatus where
+  | canadianCitizen
+  | registeredIndian
+  | permanentResident
+  | protectedPerson
+  | otherStatus
+  deriving DecidableEq, Repr
+
+/-- Designated rural or remote community professions eligible for student
+    loan forgiveness under S-22.7 s. 9.2(1) paragraphs (a) through (m). -/
+inductive RuralProfession where
+  | familyPhysician
+  | nurse
+  | nursePractitioner
+  | earlyChildhoodEducator
+  | dentist
+  | dentalHygienist
+  | pharmacist
+  | midwife
+  | teacher
+  | socialWorker
+  | psychologist
+  | personalSupportWorker
+  | physiotherapist
+  | otherProfession
+  deriving DecidableEq, Repr
+
+/-- Statutory category of a student loan under S-22.7: guaranteed/prescribed
+    loans under para. 15(1)(j) (ss. 10, 11) vs. direct federal loans made
+    under a s. 6.1 agreement (ss. 10.1, 11.1, 16.01). -/
+inductive StudentLoanType where
+  | prescribedUnder15_1_j
+  | directAgreementUnder6_1
+  | otherLoan
+  deriving DecidableEq, Repr
+
+/-- A Canada Student Financial Assistance Act (S-22.7) case scenario
+    (Design Plan v2 rule 2). All fields carry safe defaults so fixtures
+    state only the facts relevant to the provision under test. -/
+structure StudentLoanCase where
+  status : StudentStatus := .otherStatus
+  profession : RuralProfession := .otherProfession
+  loanType : StudentLoanType := .otherLoan
+  isPrivyCouncilMember : Bool := false
+  designatedAsMinisterByGIC : Bool := false
+  isBankActFinancialInstitution : Bool := false
+  isOtherCorporation : Bool := false
+  partyToSection5Agreement : Bool := false
+  isFormOrFormInformation : Bool := false
+  prescribedByMinister : Bool := false
+  prescribedByRegulations : Bool := false
+  qualifiedOrEnrolledAtDEI : Bool := false
+  intendsToAttendIfFinanciallyPossible : Bool := false
+  designatedUnder3_1 : Bool := false
+  specifiedUnderCSLA : Bool := false
+  meetsPrescribedForgivenessConditions : Bool := false
+  beginsWorkInUnderservedRuralOrRemoteCommunity : Bool := false
+  forgivenessGrantedUnder9_2_1 : Bool := false
+  effectiveDayIsPrescribedDay : Bool := false
+  agreementForPurposesOf9_2_1 : Bool := false
+  counterpartyIsLender : Bool := false
+  agreementToPurchaseLenderLoan : Bool := false
+  borrowerDied : Bool := false
+  borrowerDiedBefore10_2InForce : Bool := false
+  borrowerDiedBefore10_1InForce : Bool := false
+  obligationsTerminatedUnder10_1 : Bool := false
+  lenderRightsTerminatedUnder11 : Bool := false
+  ministerSatisfiedSeverePermanentDisability : Bool := false
+  borrowerMinorWhenLoanMade : Bool := false
+  applicantIsQualifyingStudent : Bool := false
+  applicantIsBorrower : Bool := false
+  waiverToAvoidUndueHardship : Bool := false
+  waiverOfSubmissionTimeRequirement : Bool := false
+  waiverOfFormOrMannerRequirement : Bool := false
+  ministerSatisfiedDeniedDueToAdminError : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Named typed yes-or-no facts over `StudentLoanCase` (no string atoms). -/
+inductive CsfaFact where
+  | isPrivyCouncilMember
+  | designatedAsMinisterByGIC
+  | isBankActFinancialInstitution
+  | isOtherCorporation
+  | partyToSection5Agreement
+  | isFormOrFormInformation
+  | prescribedByMinister
+  | prescribedByRegulations
+  | qualifiedOrEnrolledAtDEI
+  | intendsToAttendIfFinanciallyPossible
+  | designatedUnder3_1
+  | specifiedUnderCSLA
+  | meetsPrescribedForgivenessConditions
+  | beginsWorkInUnderservedRuralOrRemoteCommunity
+  | forgivenessGrantedUnder9_2_1
+  | effectiveDayIsPrescribedDay
+  | agreementForPurposesOf9_2_1
+  | counterpartyIsLender
+  | agreementToPurchaseLenderLoan
+  | borrowerDied
+  | borrowerDiedBefore10_2InForce
+  | borrowerDiedBefore10_1InForce
+  | obligationsTerminatedUnder10_1
+  | lenderRightsTerminatedUnder11
+  | ministerSatisfiedSeverePermanentDisability
+  | borrowerMinorWhenLoanMade
+  | applicantIsQualifyingStudent
+  | applicantIsBorrower
+  | waiverToAvoidUndueHardship
+  | waiverOfSubmissionTimeRequirement
+  | waiverOfFormOrMannerRequirement
+  | ministerSatisfiedDeniedDueToAdminError
+  deriving DecidableEq, Repr
+
+/-- Whether a named CSFA fact holds of a `StudentLoanCase`. -/
+def csfaFactHolds (c : StudentLoanCase) : CsfaFact → Bool
+  | .isPrivyCouncilMember => c.isPrivyCouncilMember
+  | .designatedAsMinisterByGIC => c.designatedAsMinisterByGIC
+  | .isBankActFinancialInstitution => c.isBankActFinancialInstitution
+  | .isOtherCorporation => c.isOtherCorporation
+  | .partyToSection5Agreement => c.partyToSection5Agreement
+  | .isFormOrFormInformation => c.isFormOrFormInformation
+  | .prescribedByMinister => c.prescribedByMinister
+  | .prescribedByRegulations => c.prescribedByRegulations
+  | .qualifiedOrEnrolledAtDEI => c.qualifiedOrEnrolledAtDEI
+  | .intendsToAttendIfFinanciallyPossible => c.intendsToAttendIfFinanciallyPossible
+  | .designatedUnder3_1 => c.designatedUnder3_1
+  | .specifiedUnderCSLA => c.specifiedUnderCSLA
+  | .meetsPrescribedForgivenessConditions => c.meetsPrescribedForgivenessConditions
+  | .beginsWorkInUnderservedRuralOrRemoteCommunity => c.beginsWorkInUnderservedRuralOrRemoteCommunity
+  | .forgivenessGrantedUnder9_2_1 => c.forgivenessGrantedUnder9_2_1
+  | .effectiveDayIsPrescribedDay => c.effectiveDayIsPrescribedDay
+  | .agreementForPurposesOf9_2_1 => c.agreementForPurposesOf9_2_1
+  | .counterpartyIsLender => c.counterpartyIsLender
+  | .agreementToPurchaseLenderLoan => c.agreementToPurchaseLenderLoan
+  | .borrowerDied => c.borrowerDied
+  | .borrowerDiedBefore10_2InForce => c.borrowerDiedBefore10_2InForce
+  | .borrowerDiedBefore10_1InForce => c.borrowerDiedBefore10_1InForce
+  | .obligationsTerminatedUnder10_1 => c.obligationsTerminatedUnder10_1
+  | .lenderRightsTerminatedUnder11 => c.lenderRightsTerminatedUnder11
+  | .ministerSatisfiedSeverePermanentDisability => c.ministerSatisfiedSeverePermanentDisability
+  | .borrowerMinorWhenLoanMade => c.borrowerMinorWhenLoanMade
+  | .applicantIsQualifyingStudent => c.applicantIsQualifyingStudent
+  | .applicantIsBorrower => c.applicantIsBorrower
+  | .waiverToAvoidUndueHardship => c.waiverToAvoidUndueHardship
+  | .waiverOfSubmissionTimeRequirement => c.waiverOfSubmissionTimeRequirement
+  | .waiverOfFormOrMannerRequirement => c.waiverOfFormOrMannerRequirement
+  | .ministerSatisfiedDeniedDueToAdminError => c.ministerSatisfiedDeniedDueToAdminError
+
+/-- Whether a `StudentStatus` satisfies S-22.7 s. 2(1) "qualifying student" para. (a). -/
+def isQualifyingStudentStatus : StudentStatus → Bool
+  | .otherStatus => false
+  | _ => true
+
+/-- Whether a `RuralProfession` is one of the 13 enumerated professions
+    in S-22.7 s. 9.2(1)(a)-(m). -/
+def isEligibleRuralProfession : RuralProfession → Bool
+  | .otherProfession => false
+  | _ => true
+
+/-- A typed condition over a `StudentLoanCase` (no string atoms). -/
+inductive CsfaCond where
+  | fact : CsfaFact → CsfaCond
+  | hasQualifyingStudentStatus : CsfaCond
+  | hasEligibleRuralProfession : CsfaCond
+  | hasLoanType : StudentLoanType → CsfaCond
+  | and : CsfaCond → CsfaCond → CsfaCond
+  | or : CsfaCond → CsfaCond → CsfaCond
+  | not : CsfaCond → CsfaCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed CSFA condition against a `StudentLoanCase`. -/
+def evalCsfaCond (c : StudentLoanCase) : CsfaCond → Bool
+  | .fact f => csfaFactHolds c f
+  | .hasQualifyingStudentStatus => isQualifyingStudentStatus c.status
+  | .hasEligibleRuralProfession => isEligibleRuralProfession c.profession
+  | .hasLoanType lt => c.loanType == lt
+  | .and a b => evalCsfaCond c a && evalCsfaCond c b
+  | .or a b => evalCsfaCond c a || evalCsfaCond c b
+  | .not a => !evalCsfaCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,6 +487,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  csfaCond : Option CsfaCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
