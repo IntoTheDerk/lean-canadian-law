@@ -5022,6 +5022,308 @@ def evalItaDivCond (c : ItaDivCase) : ItaDivCond → Bool
   | .and a b => evalItaDivCond c a && evalItaDivCond c b
   | .or a b => evalItaDivCond c a || evalItaDivCond c b
   | .not a => !evalItaDivCond c a
+/-- Atomic factual predicates for Excise Tax Act (E-15) block `eta-registration-filing`. -/
+inductive EtaRfFact where
+  | acquiredForUseOrSupplyPrimarilyInCommercialActivities
+  | agreedToSupplyCanadianPerformedServices
+  | agreedToSupplyIppForCanadianUseOrCanadianPropertyOrService
+  | allKnownRequiredReturnsUnderSevenListedActsFiled
+  | allPreAppointmentReturnsFiledAndAmountsRemittedOnOrBeforeFiling
+  | amountPreviouslyClaimedOrIncludedInPrecedingPeriod
+  | amountPreviouslyIncludedInPrecedingFiscalYear
+  | applicationMadeUnderS240_1_4bToAddSlfiToGroup
+  | appliedForRegistrationUnderSubdivD
+  | appliesForPartIXRegistration
+  | appliesToRegisterPrescribedS240_1_3SlfiGroup
+  | baseYearDaysPositive
+  | becomesMemberOfExistingGroupRegisteredUnderSubdivD
+  | becomesMemberOfExistingGroupRequiredToBeRegistered
+  | becomesRegistrantOnParticularDay
+  | becomesSlfiDuringPeriodEndingInFiscalYear
+  | biaTrusteeAppointedForBankruptRegistrant
+  | carriedOnBusinessInYearForItaPurposes
+  | carriesOnBusinessInCanada
+  | carriesOnBusinessOutsideCanadaOrdinaryCourse
+  | carriesOnTaxiBusiness
+  | ceasesAnnualReportingAtStartOfFiscalMonth
+  | ceasesToBeRegistrantOnParticularDay
+  | claimedOnOrBefore2YrAfterFyReturnDueDate
+  | claimedOnOrBefore4YrReturnDueDate
+  | claimedOnOrBeforeDueDateOfPaymentPeriodReturn
+  | claimedOnOrBeforeEarlierOf2YrAfterChargeFyAnd4YrAfterPeriod
+  | claimedS228_2_4InterimNetTaxRefund
+  | claimingInReturnWithoutMinisterialDisallowance
+  | claimsPartIXNonDivIIIRefundOrRebatePayableAtThatTime
+  | computingAnnualThresholdForS245S247S248OrS225_4_1
+  | computingNetTaxForReportingPeriod
+  | computingQuarterlyThresholdForS245S247OrS248
+  | considerationOrValueIncludedInItaCostOrAcb
+  | considerationPayableOtherwise
+  | considerationPayableUnderAgreement
+  | divIITaxPayableOnRealPropertyOrEmissionAllowance
+  | endsDayBeforeSameCalendarDayNextMonth
+  | endsLastDayOfNextCalendarMonth
+  | engagedInCommercialActivityInCanada
+  | entersCanadaToMakeTaxableSuppliesOfAdmissions
+  | failsToGiveOrMaintainSatisfactorySecurity
+  | filesPrescribedCancellationRequest
+  | filesPrescribedRequestToExtendRegistrationToAllCanadianActivities
+  | filesPrescribedVariationRequestToTaxiOnly
+  | filesReturnReportingRequiredRemittanceOrPayment
+  | filesS167_11_2ElectionBeforeS167_11_7aDay
+  | fiscalMonthIsFirstInFiscalYear
+  | groupRegisteredUnderSubdivD
+  | hasPermanentEstablishmentInCanada
+  | hasSalesTaxHarmonizationAgreement
+  | hypotheticalS248ElectionAtYearStartWouldBeEffective
+  | interimNetTaxIsNegative
+  | interimNetTaxIsPositive
+  | interimRefundExceedsCounterfactualS228_3Refund
+  | interimReturnFiledBeforeFinalReturnDueDate
+  | involvesMakingExemptSupplies
+  | isAdventureOrConcernInNatureOfTrade
+  | isAllowanceCreditOrSimilarInstrument
+  | isBuildingPartWithResidentialUnits
+  | isBusinessCarriedOnByPerson
+  | isCharityInFiscalYear
+  | isCharityInPeriod
+  | isCharityOnFirstDayOfFiscalYear
+  | isCorpAcquiringSubstantiallyAllVotingSharesOfCommercialPropCorp
+  | isCorpPartnershipOrTrustHoldingS186OperatingCorpUnitsOrDebt
+  | isCorpThatWouldBeS156_1TempMemberAbsentParaA
+  | isCurrencyFmvExceedsFaceValueOrNumismatic
+  | isCurrencyOrNegotiablePaymentInstrument
+  | isEmployeeSupplyToEmployerInOfficeOrEmployment
+  | isExcludedFinancialActivityParasNToT
+  | isExcludedTaxDutyOrFeeRefundRebateOrCredit
+  | isExemptSupply
+  | isFirstFiscalYear
+  | isFixedPlaceOfBusinessOfAnotherPerson
+  | isFixedPlaceOfBusinessOfPerson
+  | isFloatingHome
+  | isHotelMotelInnBoardingOrLodgingPremises
+  | isIndividualOwnedPrimaryResidenceBuilding
+  | isIndividualWithCalendarFiscalYear
+  | isItaRegSchIIClass12_14_14_1Or44
+  | isItaRegisteredCaaa
+  | isItaRegisteredCharity
+  | isItaS249_1_1biiPartnership
+  | isItaTaxpayer
+  | isItaTaxpayerOrS249PartnershipBranch
+  | isLfiS149_1aItoX
+  | isListedFinancialActivityParasAToM
+  | isListedFinancialInstitution
+  | isMobileHome
+  | isMoney
+  | isNoReopByIndividualPersonalTrustOrAllIndivPartnership
+  | isNonResident
+  | isNonTaxableSupplyPartOfPlatformBusiness
+  | isNsOrNlOffshoreArea
+  | isOfficeOrEmployment
+  | isOrWouldBeItaCapitalProperty
+  | isPersonPrescribedForPrescribedSlfiGroup
+  | isPlatformArrangedAutomobilePassengerTransportInCanada
+  | isPrescribedAllowanceCreditOrInstrument
+  | isPrescribedEmissionAllowanceProperty
+  | isPrescribedExcludedTaxiBusinessOrActivity
+  | isPrescribedHarmonizedProvince
+  | isPrescribedSlfiForS240_1_2
+  | isPrescribedSlfiGroup
+  | isProfessionCallingTradeManufactureOrUndertaking
+  | isProperty
+  | isPropertyOrServiceSuppliedOrGoodsImportedToImproveProperty
+  | isProvinceOrAreaInScheduleVIII
+  | isPublicInstitution
+  | isPublicInstitutionInFiscalYear
+  | isPublicServiceBody
+  | isRealPersonalTangibleIntangibleRightShareOrChoseInAction
+  | isRecipientOfS167_11QualifyingOrHypotheticalSupply
+  | isRegisteredUnderSubdivD
+  | isRegisteredUnderSubdivEDivII
+  | isRegistrant
+  | isRegularOrContinuousLeaseLicenceActivity
+  | isRegulatedTaxiPassengerTransportBusinessInCanada
+  | isResidentInCanada
+  | isS178_1IndependentSalesContractor
+  | isS178_1SalesRepresentative
+  | isS238_1aiiJune15Individual
+  | isS240_6SecurityRequiredPerson
+  | isSecondFiscalYear
+  | isSeparateParcelResidentialUnit
+  | isSightseeingOrSchoolTransportOperation
+  | isSlfi
+  | isSlfiRequiredToFileS238_2_1FinalReturn
+  | isSlfiRequiredToFileS238_2_1InterimReturn
+  | isSmallSupplier
+  | isSpecifiedPersonInPeriod
+  | isSupplyOfPersonsRealProperty
+  | isUnincPersonExemptUnderItaS149_1
+  | issuedOrCreatedByRegulatorOrBodyOrAgency
+  | itaFilingDueDateIsJune15FollowingYear
+  | itcPreviouslyClaimedWithin2YrByUnentitledOtherPerson
+  | lastReportingPeriodWasFiscalMonth
+  | lastReportingPeriodWasFiscalYear
+  | madeS248Election
+  | makesSupplyInCanadaOfAdmissions
+  | makesTaxableSupplyInCanadaInCanadianCommercialActivity
+  | makesTaxableSupplyInCanadaOfAdmissionInPeriod
+  | memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate
+  | ministerAddsSlfiToGroupUnderS241_1_2
+  | ministerGaveReasonableWrittenNotice
+  | ministerGaveReasonableWrittenNoticeToGroupAndPrescribedPerson
+  | ministerGaveReasonableWrittenNoticeToMemberAndPrescribedPerson
+  | ministerHasReasonToBelieveRegistrationRequiredAndApplicationMissed
+  | ministerRegistersSlfiGroupUnderS241_1_1
+  | ministerSatisfiedGroupRegistrationNotRequired
+  | ministerSatisfiedMemberInclusionNotRequired
+  | ministerSatisfiedRegistrationNotRequired
+  | ministerSatisfiedS240RegistrationInfoProvidedAndAccurate
+  | neitherAnnualNorMonthlyPeriodApplies
+  | netTaxIsNegative
+  | netTaxIsPositive
+  | netTaxIsRemittableForPeriod
+  | netTaxRefundPaidUnderS229_1
+  | netTaxRefundPayableClaimedInDivVReturn
+  | nextCalendarMonthHasSameCalendarDay
+  | offshoreActivitiesCarriedOnInArea
+  | onEffectiveDateOfS241_1RegOrS242_2_1Variation
+  | onlyBusinessInCanadaIsAdmissionsSupplies
+  | onlyCommercialActivityIsNonBusinessRealPropertySale
+  | otherPersonActsInCanadaOnBehalfOfPerson
+  | otherPersonEntitledToPartIXRefundOrRebateAtThatTime
+  | otherPersonIsIndependentBrokerOrAgentInOrdinaryCourse
+  | overriddenBySpecializedSubdivBNetTaxRegime
+  | paidAmountAndInterestAtOrBeforeFiling
+  | peInCanadaOnlyBecauseOfParaB
+  | periodBeginsOnDayInCalendarMonth
+  | periodDeemedSeparateUnderS251_1OrS265To267
+  | periodDeterminedUnderS244_1
+  | periodIsFiscalMonth
+  | periodIsFiscalQuarter
+  | periodIsFiscalYear
+  | periodIsHypotheticalNonProfCorpTaxYear
+  | periodIsItaTaxationYear
+  | periodIsPartnershipFiscalPeriod
+  | periodIsS244ElectedPeriod
+  | periodIsTaxationYear
+  | personLiableOtherwiseToPay
+  | personLiableUnderAgreementToPay
+  | personMakesSuppliesThroughOtherInOrdinaryCourse
+  | personMakesSuppliesThroughPlace
+  | personPaidTaxAfter4YrWindowAndBeforeClaim
+  | personPaidTaxAfterPeriodEndAndBeforeClaim
+  | personPaidTaxPayableOnAcquisitionOrImportation
+  | personReceivingDeliveryPossessionOrService
+  | preAppointmentItcOrDeductionClaimedInPostAppointmentPeriodReturn
+  | prescribedCircumstancesAndConditionsForThirdPartyOffsetMet
+  | prescribedMandatoryGroupCancellationCircumstancesApply
+  | prescribedMandatoryGroupRemovalCircumstancesApply
+  | priorDisentitlementSolelyForS169_4BeforeFiling
+  | receivedS241_1_3NoticeOfIntent
+  | regularlySolicitsOrdersForTppExportOrDeliveryToCanada
+  | remitDeadlineIsApril30FollowingYear
+  | remitDeadlineIsReturnDueDate
+  | reportedAtLeast3MonthsBeforeS298_1Expiry
+  | reportedPriorErrorInWritingAtOrBeforeFiling
+  | reportingPeriodIsFiscalMonth
+  | reportingPeriodIsFiscalQuarter
+  | reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1
+  | representsSpecificCo2eQuantity
+  | requiredToBeRegisteredForPartIX
+  | requiredToBeRegisteredOrIncludedInGroupUnderS240
+  | requiredToBeRegisteredUnderS240_1To1_2Or1_5
+  | requiredUnderS211_22ToBeRegisteredUnderSubdivD
+  | residentOnlyBecauseOfS132_2
+  | returnFiledAfterAppointmentForPreAppointmentPeriod
+  | revenueRecognizedUnderAccountingMethodOrItaForYear
+  | s178_2_3DirectSellerApprovalInEffect
+  | s178_5NetworkSellerApprovalInEffect
+  | s225_4aiOr4aiiApplies
+  | s225_4cApplies
+  | s228_2_1Applies
+  | s228_2_2FirstFyModificationApplies
+  | s228_2_3Applies
+  | s240_3_1ApprovalEffectiveOnThatDay
+  | s244ElectionInEffect
+  | s244_1Applies
+  | s246ElectionEffective
+  | s247ElectionEffective
+  | s248ElectionCeasesAtStartOfQuarterUnderS248_2b
+  | s248ElectionEffective
+  | s248_3OrS251OrS265To267OrS322_1Applies
+  | solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty
+  | substantiallyAllLeasesProvideShortTermPossession
+  | substantiallyAllNonFinServSuppliesTaxableInEitherPrev2Fy
+  | supplierDidNotChargeTaxBeforeEndOf4YrWindow
+  | supplierDidNotChargeTaxBeforeEndOfPeriod
+  | supplierDisclosedInWritingMinisterAssessedSupplier
+  | supplierRequiredOrDeemedToCollectTax
+  | testingFourPrecedingCalendarQuarters
+  | testingSingleCalendarQuarter
+  | thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV
+  | usableUnderPrescribedGhgScheme
+  | usableUnderRegulatorGhgScheme
+  | wouldBeSmallSupplierIfApprovalAlwaysInEffect
+  deriving Repr, DecidableEq, BEq
+
+/-- Decidable condition DSL for Excise Tax Act (E-15) block `eta-registration-filing`. -/
+inductive EtaRfCond where
+  | fact (f : EtaRfFact)
+  | not (c : EtaRfCond)
+  | and (a b : EtaRfCond)
+  | or (a b : EtaRfCond)
+  | consLePlusPrizes (limit : Int)
+  | consGtPlusPrizes (limit : Int)
+  | prevYr1GrossRevLe (limit : Int)
+  | prevYr2GrossRevLe (limit : Int)
+  | currThresholdGt (limit : Int)
+  | prevThresholdGt (limit : Int)
+  | qtrThresholdGt (limit : Int)
+  | currThresholdLe (limit : Int)
+  | daysLt (n : Nat)
+  | daysGt (n : Nat)
+  | yyyymmGe (n : Nat)
+  | completedYearsGe (n : Nat)
+  deriving Repr, DecidableEq, BEq
+
+/-- Evaluation environment for `EtaRfCond`.
+    - `days`: lease possession/use duration in days (`RF-123-RES-COMPLEX`, `< 60`) or
+      days elapsed after notice of intent (`RF-241-1.5`, `> 60`).
+    - `yyyymm`: year-month `YYYYMM` of fiscal year start (`RF-228-2.2`, `>= 199704` = April 1, 1997).
+    - `completedYears`: completed years registered (`RF-242-2`, `>= 1`) or since registration
+      last became applicable to all Canadian commercial activities (`RF-242-2.1`, `>= 1`). -/
+structure EtaRfEnv where
+  facts : List EtaRfFact := []
+  consideration : Int := 0
+  prizes : Int := 0
+  prevYr1GrossRev : Int := 0
+  prevYr2GrossRev : Int := 0
+  currThreshold : Int := 0
+  prevThreshold : Int := 0
+  qtrThreshold : Int := 0
+  days : Nat := 0
+  yyyymm : Nat := 0
+  completedYears : Nat := 0
+  deriving Repr, DecidableEq
+
+/-- Decidable evaluator for `EtaRfCond`. -/
+def evalEtaRfCond (env : EtaRfEnv) : EtaRfCond → Bool
+  | .fact f => env.facts.contains f
+  | .not c => !(evalEtaRfCond env c)
+  | .and a b => evalEtaRfCond env a && evalEtaRfCond env b
+  | .or a b => evalEtaRfCond env a || evalEtaRfCond env b
+  | .consLePlusPrizes limit => decide (env.consideration ≤ limit + env.prizes)
+  | .consGtPlusPrizes limit => decide (env.consideration > limit + env.prizes)
+  | .prevYr1GrossRevLe limit => decide (env.prevYr1GrossRev ≤ limit)
+  | .prevYr2GrossRevLe limit => decide (env.prevYr2GrossRev ≤ limit)
+  | .currThresholdGt limit => decide (env.currThreshold > limit)
+  | .prevThresholdGt limit => decide (env.prevThreshold > limit)
+  | .qtrThresholdGt limit => decide (env.qtrThreshold > limit)
+  | .currThresholdLe limit => decide (env.currThreshold ≤ limit)
+  | .daysLt n => decide (env.days < n)
+  | .daysGt n => decide (env.days > n)
+  | .yyyymmGe n => decide (env.yyyymm ≥ n)
+  | .completedYearsGe n => decide (env.completedYears ≥ n)
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -5095,6 +5397,7 @@ structure Rule where
   csfaRepayCond : Option CsfaRepayCond := none
   sredCond : Option SredCond := none
   ogrCond : Option OgrCond := none
+  etaRfCond : Option EtaRfCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
