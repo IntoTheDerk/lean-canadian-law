@@ -165,8 +165,15 @@ theorem actingServices_23pct_le_25pct {a : Amount} (ha : Nonneg a) :
   simp only [Option.map, Option.getD, evalExpr, lookupAmount, beq_self_eq_true, reduceIte]
   exact rate_le_rate ha (by unfold ale; decide)
 
+theorem partXIII2_investorTax_15pct_le_25pct {g : Amount} (hg : Nonneg g) :
+    ale (ruleFormula rule_ITA_218_3_2B [("gain", g)])
+        (ruleFormula rule_ITA_212_1 [("amount", g)]) := by
+  unfold ruleFormula rule_ITA_218_3_2B rule_ITA_212_1
+  simp only [Option.map, Option.getD, evalExpr, lookupAmount, beq_self_eq_true, reduceIte]
+  exact rate_le_rate hg (by unfold ale; decide)
+
 theorem partXIII2_15pct_le_25pct {a : Amount} (ha : Nonneg a) :
-    ale (ruleFormula rule_ITA_218_3_2C [("assessableDistribution", a)])
+    ale (ruleFormula rule_ITA_218_3_2C [("amountPaidOrCredited", a)])
         (ruleFormula rule_ITA_212_1 [("amount", a)]) := by
   unfold ruleFormula rule_ITA_218_3_2C rule_ITA_212_1
   simp only [Option.map, Option.getD, evalExpr, lookupAmount, beq_self_eq_true, reduceIte]
@@ -184,8 +191,8 @@ theorem surplusStrip_deemedDividend_nonneg (fmv puc : Amount) :
 
 theorem fatDeduction_le_grossedUpFat (fat rtf inc prior : Amount) :
     ale (ruleFormula rule_ITA_91_4 [
-          ("unclaimedFat", fat), ("rtf", rtf),
-          ("incomeAmount", inc), ("priorDeducted", prior)
+          ("fatNotPreviouslyDeductible", fat), ("rtf", rtf),
+          ("incomeAmount", inc), ("priorDeductibleAmounts", prior)
         ])
         (amountMul fat rtf) := by
   unfold ruleFormula rule_ITA_91_4
@@ -194,8 +201,8 @@ theorem fatDeduction_le_grossedUpFat (fat rtf inc prior : Amount) :
 
 theorem fatDeduction_le_remainingFapi (fat rtf inc prior : Amount) :
     ale (ruleFormula rule_ITA_91_4 [
-          ("unclaimedFat", fat), ("rtf", rtf),
-          ("incomeAmount", inc), ("priorDeducted", prior)
+          ("fatNotPreviouslyDeductible", fat), ("rtf", rtf),
+          ("incomeAmount", inc), ("priorDeductibleAmounts", prior)
         ])
         (amountMax ⟨0, 1⟩ (amountSub inc prior)) := by
   unfold ruleFormula rule_ITA_91_4
