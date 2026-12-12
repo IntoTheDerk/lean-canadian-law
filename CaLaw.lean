@@ -53,6 +53,8 @@ import CaLaw.Rules.EiPremiumsEarnings
 import CaLaw.Rules.EiPremiumsEarningsProperties
 import CaLaw.Rules.CapitalGains
 import CaLaw.Rules.CapitalGainsProperties
+import CaLaw.Rules.CapitalGainsAcb
+import CaLaw.Rules.CapitalGainsAcbProperties
 import CaLaw.Rules.Administration
 import CaLaw.Rules.AdministrationProperties
 import CaLaw.Rules.CapitalCostAllowance

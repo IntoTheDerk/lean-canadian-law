@@ -537,20 +537,41 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 151,
+      "claimedOn": "2026-12-11",
+      "holder": "muzammilrahimi",
       "id": "ita-capital-gains-acb",
-      "landedOn": null,
-      "notes": "Roadmap: Individuals 5. Sub-block 2 of the remainder of the former block ita-capital-gains, split at landing of ita-capital-gains-core (PR #78, docs/block-sizing.md). Sized for one landing PR or a further split at claim.",
+      "landedOn": "2026-12-11",
+      "notes": "59 rules (47 definition, 7 permission, 3 duty, 1 prohibition, 1 penalty) in CaLaw/Rules/CapitalGainsAcb.lean (data file tools/rules_ita-capital-gains-acb.py), covering the whole registry scope: s. 45 (change in use, 45(2)/(3) elections, 45(4) bar), s. 46(2)-(4) (PUP part dispositions, sets, corporate/partnership/trust PUP decreases; s. 46(1) and (5) are in dependency block ita-capital-gains-core), s. 47 (identical properties), s. 47.1(26.1)-(28) (1986 ISIP transition), s. 48.1 (SBC going public & late-filing penalty), s. 49 (options), s. 50 (bad debts, bankrupt/insolvent shares, PUP bad debts, 1985 RHOSP), s. 51 (convertible property & PUC adjustments), s. 51.1 (debt conversion), s. 52 (cost of certain property; 52(1.1) and 52(6) repealed), and s. 53 (ACB adjustments & g.1 carryovers; 53(3) repealed); s. 48 is repealed. 109 override edges (20 resolved inside the block, 89 marked unencoded), 12 in-block definition links, 17 typed Expr formulas, 20 combination-edge theorems, 25 golden theorems, and 2 interaction theorems, all proved by kernel decide; 34 kernel-proved boundary theorems (tests/boundary/BoundaryCapitalGainsAcb.lean) and 32 full-range constructive proofs (CaLaw/Rules/CapitalGainsAcbProperties.lean, limits L1-L5 recorded). Drafter: Google Gemini (Antigravity). Independent pre-PR cross-family blind bilingual (EN + FR) verification by Anthropic Claude Fable 5.2 (claude-fable-5-2): Pass 1 across all 59 rules (472 fields): 444 ok, 0 wrong, 6 missing, 22 contestable, 0 anchor failures, 1 bilingual escalation (ITA-47.1-26.1: EN July 1, 1986 vs FR January 1, 1986); all 6 missing and 18 contestable items fixed across 17 rules; Pass 2 re-judgment of all 17 changed rules: PASS (0 blocking defects, 0 wrong, 0 missing, 0 anchor failures), followed by 5 final micro-polishes. Comparator accounting (tools/comparators.py, EN + FR): 17 formula rules, 0 unaccounted items. Layer 1 accounting (tools/accounting.py): 59 rules, 71 unaccounted items (all adjudicated scanner artifacts: 43 D1 false positives on cited external definitions + 28 passive cross-section/sibling mentions inside s. 53(1)/(2)). Named gaps: core s. 54, s. 248(1) and s. 257 definitions relied on from ita-capital-gains-core; remaining s. 54 definitions (specified property) in ita-capital-gains-definitions; external ITA sections (ss. 7, 13, 18, 20, 31, 39.1, 40, 43, 44.1, 55, 66-66.4, 70, 73, 80, 84-88, 91-98, 104, 107-108, 110-112, 120.4, 127, 128.1, 138.1, 219, 251) and Income Tax Regulations. Roadmap: Individuals 5. Statement hash: stmt-83bcd4ee, from claim issue 151.",
       "scope": "s. 45 (change in use, including the 45(2) and (3) elections the principal residence definition refers to); s. 46(2) to (4); ss. 47 to 53, including the s. 53 adjustments to cost base",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Capital gains: change in use and adjusted cost base",
-      "updated": "2026-12-10",
-      "verifications": [],
+      "updated": "2026-12-11",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI (judging Google Gemini drafter)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (I-3.3 EN/FR pit-date 2026-06-18)",
+          "scope": "Pass 1: 59 of 59 rules (472 fields), EN + FR; Pass 2: targeted re-judgment of all 17 rules changed in the fix cycle (136 fields), EN + FR",
+          "found": "Pass 1: 444 ok, 0 wrong, 6 missing, 22 contestable, 0 anchor failures, 1 bilingual escalation (ITA-47.1-26.1: EN July 1, 1986 vs FR January 1, 1986); all 6 missing and 18 contestable items fixed across 17 rules; Pass 2: PASS (0 blocking defects, 0 wrong, 0 missing, 0 anchor failures, 126 ok, 10 minor), followed by 5 final micro-polishes.",
+          "artifact": "verifications/ita-capital-gains-acb/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "Income Tax Regulations (prescribed forms, stock exchanges, venture-capital assistance, CCA regulations)",
+            "External ITA provisions outside ss. 45-53",
+            "Case law and CRA administrative guidance"
+          ]
+        }
+      ],
       "dependsOn": [
         "ita-capital-gains-core"
-      ]
+      ],
+      "comparators": "run-clean",
+      "comparatorsNote": "tools/comparators.py over all 17 formula rules, English and French, 2026-12-11 (verifications/ita-capital-gains-acb/comparators-2026-12-11.json): 0 unaccounted items.",
+      "boundary": "suite-passing",
+      "boundaryNote": "tests/boundary/BoundaryCapitalGainsAcb.lean, generated by tools/boundary.py (verifications/ita-capital-gains-acb/boundary-2026-12-11.json): 34 theorems over 17 formula rules, all passing.",
+      "properties": "limits-recorded",
+      "propertiesNote": "32 full-range constructive proofs in CaLaw/Rules/CapitalGainsAcbProperties.lean covering all 17 typed formulas (ss. 46(2)(a)-(b), 48.1(1)/(4)/(5), 50(2), 51(2)(d)/(f), 51(3)(a)-(b), 52(3)(a)(i)/(ii), 52(7), 53(1.1), 53(2.1), 53(4), 53(5)), with limits L1-L5 recorded in writing."
     },
     {
       "act": "Income Tax Act (I-3.3)",
