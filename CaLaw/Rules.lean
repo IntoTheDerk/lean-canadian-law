@@ -1385,6 +1385,109 @@ def evalAdminCond (c : AdminCase) : AdminCond → Bool
   | .and a b => evalAdminCond c a && evalAdminCond c b
   | .or a b => evalAdminCond c a || evalAdminCond c b
   | .not a => !(evalAdminCond c a)
+/-- Schedule II prescribed CCA classes encoded in `ita-cca` (ITR s. 1100(1)(a)
+    subparagraphs (i), (viii), (x), (xii), (xii.1), (xxxvi), (xxxix), (xl))
+    plus `otherClass` for remaining Schedule II classes. -/
+inductive CcaScheduleIIClass where
+  | class1
+  | class8
+  | class10
+  | class12
+  | class14_1
+  | class50
+  | class53
+  | class54
+  | otherClass
+  deriving DecidableEq, Repr
+
+/-- Typed statutory facts for Capital Cost Allowance across the Income Tax Act
+    (I-3.3, ss. 13, 20) and Income Tax Regulations (C.R.C., c. 945, ss. 1100-1101).
+    No string atoms: every fact is an explicit constructor grounded in both
+    English and French statutory and regulatory text. -/
+inductive CcaFact where
+  -- s. 20(1)(a) CCA permission
+  | allowedByPartXIRegulation
+  | applicableToBusinessOrPropertySource
+  -- ss. 20(16), 20(16.1), 13(1), 13(2) terminal loss and recapture
+  | uccAtoD1ExceedsEtoKAtYearEnd
+  | noLongerOwnsAnyPropertyOfClass
+  | uccEtoKExceedsAtoD1AtYearEnd
+  | isPassengerVehicleCostExceedingThreshold
+  | designatedImmediateExpensingPropertyUnder1104_3_1
+  | formerPropertyDeemedOwnedUnderS13_4_3
+  | similarPropertyAcquiredWithin24m
+  | similarPropertyOwnedAtYearEnd
+  | ceasedCarryingOnClass14_1Business
+  -- s. 13(4) replacement property deferral
+  | formerPropertyDispositionProducesFOrG
+  | electsS13_4InAcquisitionYearReturn
+  | involuntaryDispositionUnder13_21_b_to_d
+  | acquiredReplacementWithin24mWindow
+  | isFormerBusinessProperty
+  | acquiredReplacementWithin12mWindow
+  -- ss. 13(7), 13(7.1), 13(7.2) change of use and government assistance
+  | changeOfUseOrMixedUseUnderS13_7_a_to_d
+  | s80ReducedCapitalCost
+  | deductedItcListedInS13_7_1
+  | receivedOrEntitledToPublicAssistance
+  | assistanceExcludedUnderS13_7_1_a_to_b2
+  | isTrustBeneficiary
+  | isPartnershipMember
+  | receivedOrEntitledToPublicAssistanceForEntityDepreciableProperty
+  -- ss. 13(26)-(29), 13(34) available for use and goodwill
+  | isCertifiedProduction
+  | propertyAvailableForUse
+  | isBuildingOrPartOfBuilding
+  | isPrincipalRentBuilding
+  | acquiredInParticularYearOrLaterS13_29
+  | propertyPartOfProject
+  | electsS13_29InPrescribedForm
+  | carriesOnParticularBusiness
+  -- ITR ss. 1100, 1101
+  | propertyInScheduleIIClassEnumeratedIn1100_1_a
+  | deductionUnderExcludedShortYearProvision
+  | classIncludesRentalPropertyOwnedByTaxpayer
+  | classIsLeasingPropertyOwnedByTaxpayer
+  | multiplePropertiesInSameScheduleIIClass
+  | oneAcquiredForABusiness
+  | anotherAcquiredForDifferentBusinessOrProperty
+  deriving DecidableEq, Repr
+
+/-- Typed case fixture for evaluating Capital Cost Allowance conditions across
+    the Income Tax Act and Income Tax Regulations. `taxationYearMonths` counts
+    months in the taxation year for ITR s. 1100(3) short-year proration with
+    partial months rounded up so any valid stub year (including one shorter
+    than one month) satisfies `1 ≤ m < 12`, while `0` is guarded as invalid. -/
+structure CcaCase where
+  scheduleIIClass : CcaScheduleIIClass := .otherClass
+  taxationYearMonths : Nat := 12
+  facts : List CcaFact := []
+  deriving DecidableEq, Repr
+
+/-- Test whether a typed CCA statutory or regulatory fact holds. -/
+def ccaFactHolds (c : CcaCase) (f : CcaFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition AST for Capital Cost Allowance (`ita-cca`, I-3.3 ss. 13, 20
+    and C.R.C., c. 945 ss. 1100-1101). Additive to `Cond`; existing blocks are
+    unchanged. -/
+inductive CcaCond where
+  | scheduleIIClassIs : CcaScheduleIIClass → CcaCond
+  | taxationYearMonthsBelow : Nat → CcaCond
+  | hasFact : CcaFact → CcaCond
+  | and : CcaCond → CcaCond → CcaCond
+  | or : CcaCond → CcaCond → CcaCond
+  | not : CcaCond → CcaCond
+  deriving DecidableEq, Repr
+
+/-- Kernel-reducible evaluator for `CcaCond`. -/
+def evalCcaCond (c : CcaCase) : CcaCond → Bool
+  | .scheduleIIClassIs cls => c.scheduleIIClass == cls
+  | .taxationYearMonthsBelow m => 1 ≤ c.taxationYearMonths && c.taxationYearMonths < m
+  | .hasFact f => ccaFactHolds c f
+  | .and a b => evalCcaCond c a && evalCcaCond c b
+  | .or a b => evalCcaCond c a || evalCcaCond c b
+  | .not a => !(evalCcaCond c a)
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -1409,7 +1512,9 @@ def evalAdminCond (c : AdminCase) : AdminCond → Bool
     defaults to none the same way, for a condition lifted
     over an `InsolvencyMatter` rather than a `Taxpayer`.
     It does not replace `cond`. `adminCond` is the additive
-    typed condition field for ITA administration rules. -/
+    typed condition field for ITA administration rules. `ccaCond` is the additive
+    typed condition field for Capital Cost Allowance rules. -/
+    
 structure Rule where
   id : String
   provision : String
@@ -1430,6 +1535,7 @@ structure Rule where
   insolvencyCond : Option InsolvencyCond := none
   lossCond : Option LossCond := none
   adminCond : Option AdminCond := none
+  ccaCond : Option CcaCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
