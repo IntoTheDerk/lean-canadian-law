@@ -965,20 +965,38 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 93,
+      "claimedOn": "2026-12-10",
+      "holder": "muzammilrahimi",
       "id": "ita-partnerships-trusts",
       "landedOn": null,
-      "notes": "Roadmap: Businesses 6.",
+      "notes": "196 rules (128 definition, 23 permission, 20 duty, 18 applicationGate, 4 prohibition, 2 penalty, 1 power) over Income Tax Act ss. 96 to 103 (partnerships) and ss. 104 to 108 (trusts, including the 21-year deemed disposition at s. 104(4); extending pilot-ita s. 104(2) without duplicating it). Statement hash: stmt-06a3479a, from claim issue 93. Drafted by Google Gemini (Antigravity); independently audited blind across both English and French I-3.3.xml by Anthropic Claude Fable 5.2 (claude-fable-5-2). 313 override edges (75 resolved inside the block, 238 marked unencoded), 221 definition links, 50 typed formulas, 49 theorems in CaLaw/Rules/PartnershipsTrusts.lean (13 closing/partition, 16 combination-edge, 16 golden, 4 interaction), 21 public theorems in CaLaw/Rules/PartnershipsTrustsProperties.lean, and 106 passing boundary theorems in tests/boundary/BoundaryPartnershipsTrusts.lean (4 disclosed discrimination notes on s. 96(6)(a)-(b) $8,000 cap, directly covered by golden/interaction theorems and late97_2Penalty_le_8000). Tools/accounting.py: 'accounting: 196 rules, 251 unaccounted items' (227 defLinks/D1 false positives from descriptive quotes, 18 overrides/T1 sibling-split/descriptive false positives, 1 formula/T4 sibling-split on ITA-107-2, 5 amounts/N1 fraction-matcher items carried in amounts/formulas). Tools/comparators.py (EN+FR): 'comparator accounting: 50 formula rules, 9 unaccounted items' (all 9 adjudicated phrasing false positives: nil/zéro for 0, FR cap/floor phrases, and EN conditional excess). Named gaps: terms defined outside ss. 96-108 (s. 248(1) general definitions such as personal trust, disposition, cost amount, SIFT partnership/trust, mutual fund trust, graduated rate estate, specified member; s. 110.6(1) gains limits; s. 126(7) foreign taxes; prescribed rules in the Regulations) are referenced rather than re-encoded; Design Plan v2 prose conditions remain in `conditions` as marked debt.",
       "scope": "Partnerships (ss. 96-103) and trusts (ss. 104-108, including the 21-year deemed disposition at s. 104(4)); s. 104(2) was encoded in pilot-ita and is extended, not redone",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Partnerships and trusts",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-12",
+      "verifications": [
+        {
+          "date": "2026-12-12",
+          "found": "Pass 1 (5 untruncated EN+FR sittings across all 196 rules, 1568 fields): 1392 ok, 11 wrong, 63 missing, 102 contestable, 0 anchor failures; surfaced reversed tier direction in ITA-96-9, deductible-vs-deducted variable names in ITA-96-1.3 & ITA-106-1, wrong subjectTo target in ITA-108-6, surplus ITA-108-1-CA link in ITA-107.4-QD-3-INT, spurious counterfactual subjectTo edges in ITA-96-1.1/98.1-2/99-2, missing per-target/deeming edges & defLinks, and bilingual divergences (ss. 98(3)(c)(i.1), 103(1.1), 104(7.02), 104(27)(d)(ii), 106(1), 108(1.1) FR typo). All sustained fixes applied surgically against official EN/FR XML. Pass 2 (2 untruncated EN+FR sittings across all 72 modified rules): p2a (36 rules) clean with 0 wrong, 0 missing; p2b (36 rules) 34/36 clean, catching 2 final defLinks items (ITA-107-3.1 surplus ITA-108-1-CA link; ITA-104-14 missing ITA-108-1-TRUST link) and minor wording polish — all fixed and verified green. Record in verifications/ita-partnerships-trusts/2026-12-12-fable-5-2-cross-family-audit.md.",
+          "layer": "cross-family-judge",
+          "notChecked": [
+            "Case law, CRA Income Tax Folios, and administrative guidance",
+            "Provisions outside ss. 96-108 (including pilot-ita s. 104(2) and general s. 248(1) definitions) and Income Tax Regulations",
+            "Amendments enacted after the pinned 2026-06-18 pit-date / 2026-10-29 current-date consolidation"
+          ],
+          "scope": "All 196 rules of ita-partnerships-trusts across both English and French I-3.3.xml (Pass 1: 5 blind sittings over all 196 rules; Pass 2: 2 blind re-judgment sittings over all 72 modified rules)",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-06-18 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
+          "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
-      ]
+      ],
+      "boundary": "suite-passing",
+      "comparators": "run-with-findings",
+      "properties": "limits-recorded",
+      "propertiesNote": "12 constructive full-range Lean 4 properties (21 public theorems, 28 total) in CaLaw/Rules/PartnershipsTrustsProperties.lean: at-risk amount floor (atRiskAmt_floor), limited partnership loss floor and zero-inside-room (limitedPartnershipLoss_floor, limitedPartnershipLoss_zero_within_room), s. 96(6)(a) late-election penalty nonnegativity and $8,000 ceiling (late97_2Penalty_nonneg, late97_2Penalty_le_8000), s. 100(1) tax-exempt/non-resident partnership disposition nonnegativity and >= 1/2 total capital gain anti-avoidance floor (s100TaxableCapitalGain_nonneg, s100TaxableCapitalGain_ge_half_total), s. 104(6)(b) trust deduction claimed/cap bounds (trustDeduction104_6b_le_claimed, trustDeduction104_6b_le_cap), s. 104(21.3) net taxable capital gains floor (trustNetTaxableCapitalGains_floor), s. 107(2)(b)/(b.1) 50%-vs-100% personal trust rollout bump ordering (trustRolloutCostOther_le_cap), and bounded nonnegativity witnesses for the two unfloored prose subtractions (s100_4_nonneg_bounded, s107_6_nonneg_bounded). Scope limits recorded: formulas requiring variable-denominator division (ss. 96(1.7), 104(13.1), 104(13.2), 104(16), 104(21.2) outer ratios, 104(21.21), 104(21.23), 104(22.1), 107.4(3)(k)-(l), 107.4(4), 108(1) cost amount para. (b)) remain in prose because CaLaw.Rules.Expr has no variable-denominator division constructor; ss. 100(4) and 107(6) encode prose subtractions as unfloored Expr.sub with explicit domain bounds."
     },
     {
       "act": "Income Tax Act (I-3.3)",
