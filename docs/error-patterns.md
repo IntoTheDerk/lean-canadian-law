@@ -368,3 +368,17 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Statutory qualifiers dropped from rule statements and conditions
+
+A rule retained the broad calculation but omitted limitations on when
+an expenditure was incurred or to whom salary or wages were paid.
+Instance: Income Tax Act s. 37(1.5)(a) requires an expense incurred
+in the taxation year and salary or wages paid to the taxpayer's
+employee; paragraph (b) requires an expense incurred in the year and
+salary or wages paid to an employee. `ITA-37-1-5` initially omitted
+these distinctions from both its statement and conditions. Check:
+compare every operative qualifier in the provision with both the
+statement and conditions, including separately worded paragraphs;
+the generator's quote checks alone do not establish that all
+qualifiers are represented.
