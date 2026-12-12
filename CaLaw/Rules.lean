@@ -4732,6 +4732,197 @@ def evalItaPtCond (c : ItaPtCase) : ItaPtCond → Bool
   | .and a b => evalItaPtCond c a && evalItaPtCond c b
   | .or a b => evalItaPtCond c a || evalItaPtCond c b
   | .not a => !evalItaPtCond c a
+/-- Atomic statutory facts for `ita-income-basics` (Income Tax Act, `I-3.3`,
+    ss. 3, 5-9, 56, 60, 62, 63, 248). -/
+inductive ItaIbFact where
+  | relocationForBusinessEmploymentOrFullTimePostSecondary
+  | ordinarilyResidedAtOldBeforeAndNewAfter
+  | absentFromButResidentInCanada
+  | bothOldAndNewResidencesInCanada
+  | isQualifyingMovingExpenseAToH
+  | isMealsAndLodgingNearResidenceParaC
+  | isOldResidenceCarryingCostsParaG
+  | oldResidenceVacantUnrentedAndListedForSale
+  | isEligibleChild
+  | isDtcEligibleS118_3
+  | tierIs11000
+  | tierIs8000
+  | tierIs5000
+  | servicesProvidedInCanadaForEligibleChild
+  | purposeIsWorkBusinessOrResearch
+  | purposeIsQualifyingSchoolProgram
+  | providerIsResidentOfCanada
+  | providerIsParentOrSupportingPerson
+  | providerIsRelatedPersonUnder18
+  | providerIsS118DependantOfTaxpayerOrSupporting
+  | isExcludedMedicalClothingTransportEducationOrBoardExpense
+  | isChildOfTaxpayerOrSpouseClp
+  | isDependentChildForSupport
+  | childIncomeLeS118_1_1F
+  | isDependentWithMentalOrPhysicalInfirmity
+  | personOtherThanTaxpayer
+  | isParentOfChild
+  | isSpouseOrClpOfTaxpayer
+  | deductedS118ForChild
+  | residedWithTaxpayerDuringYear
+  | residedWithTaxpayerAfterYearEnd
+  | computingPartIIncomeUnderS3
+  | benefitReceivedOrEnjoyedInYear
+  | inCourseOfOrByVirtueOfEmployment
+  | derivedFromExceptedEmployerPlanOrCarveOut
+  | receivedAsAllowanceInYear
+  | isExceptedAllowanceS6_1bItoIx
+  | autoMadeAvailableByEmployerForEmployment
+  | employerContributedToGroupSicknessOrAccidentPlan
+  | attributableToPara6_1fTaxableBenefits
+  | periodicLossOfEmploymentIncomePaymentReceived
+  | fromListedEmployerContributedInsurancePlan
+  | receivedOutOfOrOnDispositionOfEbp
+  | isExcludedEbpPortionS6_1gItoIv
+  | receivedBenefitUnderSalaryDeferralArrangement
+  | receivedByOrFromSdaTrust
+  | receivedAwardOrReimbursementForS8_1Amount
+  | otherwiseIncludedOrCountedInS8_1Claim
+  | s6_1eStandbyChargeDetermined
+  | employerPaysNonEmploymentAutoOperatingCosts
+  | autoOperatingCostsRepaidToPayor
+  | isAutoOperatingBenefitInCourseOfEmployment
+  | s6_1kAppliesOrWouldApplyButForRepayment
+  | lifeInsuredUnderGroupTermLifePolicyInYear
+  | receivedBoardLodgingOrTransportAtSpecialOrRemoteSite
+  | meetsS6_6SpecialOrRemoteSiteConditions
+  | qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee
+  | employeeAcquiredSecuritiesUnderAgreement
+  | agreementMadeByCcpc
+  | shareOfCcpcOrNonArmsLengthCcpc
+  | employeeAtArmsLengthImmediatelyAfterAgreement
+  | benefitNotReceivedByVirtueOfEmployment
+  | holdsQualifyingClergyOrderOrMinisterRole
+  | employedSellingPropertyOrNegotiatingContracts
+  | requiredByContractToPayOwnExpenses
+  | ordinarilyRequiredDutiesAwayFromEmployerPlace
+  | remuneratedByCommissionsOrSalesVolume
+  | receivedNonTaxableTravelAllowanceS6_1bV
+  | requiredByContractToPayTravelExpenses
+  | isMotorVehicleExpense
+  | receivedNonTaxableTravelAllowanceS6_1bVToVii
+  | claimsDeductionUnderS8_1eFOrG
+  | requiredByContractToPayMotorVehicleExpenses
+  | receivedNonTaxableMotorVehicleAllowanceS6_1b
+  | claimsDeductionUnderS8_1f
+  | paidOrIncludedQualifyingS8_1iDuesOrExpenses
+  | reimbursedOrEntitledToReimbursement
+  | deductionAllowedUnderS8_1fHOrH1
+  | interestOnVehicleOrAircraftUsedInDuties
+  | employedAsTradespersonInYear
+  | isEligibleTradespersonS8_14
+  | isDeductionUnderS8_1cFHh1OrIiiIii
+  | employerConfirmedInPrescribedForm
+  | confirmationFiledWithReturn
+  | expenseForHomeWorkSpace
+  | workSpaceIsPrincipalPlaceOfDuties
+  | workSpaceUsedExclusivelyForEmployment
+  | workSpaceUsedRegularlyForMeetingCustomers
+  | receivedListedPensionOrRetiringAllowanceS56_1a
+  | supportAmountReceivedWhileLivingSeparateAndApart
+  | receivedAnnuityPaymentInYear
+  | isExcludedAnnuityS56_1d
+  | receivedScholarshipFellowshipBursaryOrQualifyingPrize
+  | isExcludedS56_1qBusinessEmploymentOrPrescribedPrize
+  | receivedResearchGrantInYear
+  | isMeansNeedsOrIncomeTestedSocialAssistance
+  | receivedByTaxpayerInYear
+  | residedWithSpouseOrClpWhenReceived
+  | taxpayerIncomeLtSpouseIncome
+  | receivedBySpouseOrClpInYear
+  | spouseIncomeLtTaxpayerIncome
+  | otherwiseRequiredIncludedInIncome
+  | receivedRcaAmountInRespectOfEmployment
+  | requiredIncludedInOtherPersonIncomeS12_1n3
+  | transferredRightToNonArmsLengthBeforeYearEnd
+  | amountWouldOtherwiseBeIncludedInIncome
+  | isCppOrProvincialPensionAssignment
+  | relatesToCanadianResidencePeriod
+  | incomeIsFromProperty
+  | alsoTransferredOrAssignedProperty
+  | isUccbBenefitPaidUnderS4
+  | hasCohabitingSpouseOrClpAtYearEnd
+  | madeS56_6_1Designation
+  | spouseIncomeGeTaxpayerIncome
+  | spouseIncomeGtTaxpayerIncome
+  | designatedToTaxpayerUnderS56_6_1
+  | annuityPaymentIncludedUnderS56_1d
+  | supportAmountPaidWhileLivingSeparateAndApart
+  | isNonRppForeignServicePensionIncludedS56_1aI
+  | isEligibleAmountUnderS60_01Or104_27Or147_10_2d
+  | designatedInReturnForYear
+  | paidToRppRrspOrRrif
+  | withinLongerMinisterAcceptedPeriod
+  | paidQualifyingRrspOrListedS60lAmount
+  | paidListedBenefitRepaymentS60nInYear
+  | includedInIncomeAndNotDeductedInTaxableIncome
+  | repaymentUnderEiPartVIIOrCrbaS8
+  | eiPartVIIRepaymentPayableByApril30FollowingYear
+  | deductibleForPrecedingTaxationYear
+  | paidMovingExpensesForEligibleRelocation
+  | paidOnTaxpayersBehalfForEmployment
+  | reimbursementsAndAllowancesIncludedInIncome
+  | prescribedFormFiledWithReturn
+  | isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4
+  | isChildCareExpenseForEligibleChildInYear
+  | includedInOtherIndividualS63_1Deduction
+  | entitledToNonTaxableReimbursementOrAssistance
+  | provenByPayeeReceiptsWithIndividualSin
+  | taxpayerIncomeGtSupportingPersonIncome
+  | hasSupportingPersonForYear
+  | residesInCanadaNearUsBoundary
+  | servicesCloserByAccessibleRouteThanInCanada
+  | isBoardingSchoolOrCampOutsideCanada
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for `ita-income-basics` predicates. -/
+structure ItaIbCase where
+  facts : List ItaIbFact := []
+  distanceReductionKm : Nat := 0
+  days : Nat := 0
+  ageYears : Nat := 0
+  programWeeks : Nat := 0
+  programHoursPerWeek : Nat := 0
+  programHoursPerMonth : Nat := 0
+  yyyymm : Nat := 0
+  year : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition predicates for `ita-income-basics`. -/
+inductive ItaIbCond where
+  | fact : ItaIbFact → ItaIbCond
+  | distanceReductionKmGe : Nat → ItaIbCond
+  | daysLe : Nat → ItaIbCond
+  | ageLt : Nat → ItaIbCond
+  | programWeeksGe : Nat → ItaIbCond
+  | programHoursPerWeekGe : Nat → ItaIbCond
+  | programHoursPerMonthGe : Nat → ItaIbCond
+  | yyyymmGe : Nat → ItaIbCond
+  | yearGt : Nat → ItaIbCond
+  | and : ItaIbCond → ItaIbCond → ItaIbCond
+  | or : ItaIbCond → ItaIbCond → ItaIbCond
+  | not : ItaIbCond → ItaIbCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate an `ItaIbCond` predicate against an `ItaIbCase`. -/
+def evalItaIbCond (c : ItaIbCase) : ItaIbCond → Bool
+  | .fact f => c.facts.contains f
+  | .distanceReductionKmGe n => n ≤ c.distanceReductionKm
+  | .daysLe n => c.days ≤ n
+  | .ageLt n => c.ageYears < n
+  | .programWeeksGe n => n ≤ c.programWeeks
+  | .programHoursPerWeekGe n => n ≤ c.programHoursPerWeek
+  | .programHoursPerMonthGe n => n ≤ c.programHoursPerMonth
+  | .yyyymmGe n => n ≤ c.yyyymm
+  | .yearGt n => n < c.year
+  | .and a b => evalItaIbCond c a && evalItaIbCond c b
+  | .or a b => evalItaIbCond c a || evalItaIbCond c b
+  | .not a => !evalItaIbCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -4860,6 +5051,14 @@ def evalRuleItaAaCond (r : Rule) (c : ItaAaCase) : Bool :=
 def evalRuleItaPtCond (r : Rule) (c : ItaPtCase) : Bool :=
   match r.itaPtCond with
   | some k => evalItaPtCond c k
+  itaIbCond : Option ItaIbCond := none
+  deriving DecidableEq, Repr
+
+/-- Evaluate a rule's typed `itaIbCond` against an `ItaIbCase`; returns `false`
+    when the rule has no lifted `itaIbCond`. -/
+def evalRuleItaIbCond (r : Rule) (c : ItaIbCase) : Bool :=
+  match r.itaIbCond with
+  | some k => evalItaIbCond c k
   | none => false
 
 /-- All rule ids in the list are distinct. -/
