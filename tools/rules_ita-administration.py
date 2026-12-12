@@ -12,7 +12,7 @@ Statement hash: stmt-0da2d4c1.
 
 Design Plan v2 (docs/design-plan.md) notice:
 - Stage: logic-lifted (Lift claim issue #815).
-- Typed predicates: all 20 conditional rules carry typed `AdminCond`
+- Typed predicates: all 21 conditional rules carry typed `AdminCond`
   predicates over `AdminCase` (0 conditional rules remaining as prose
   debt; the 3 unconditional rules `ITA-152-3-1`, `ITA-152-7`, `ITA-152-8`
   carry `conditions: []` and `adminCond: none`).
