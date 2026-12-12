@@ -273,6 +273,195 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Required hours of insurable employment in the qualifying period under
+    Employment Insurance Act (E-5.6) s. 7(2) TABLE, indexed by the applicable
+    regional rate of unemployment expressed in tenths of a percent
+    (e.g., `60` = 6.0%, `61` = 6.1%, `130` = 13.0%, `131` = 13.1%). -/
+def eiRequiredHours (regionalRateTenths : Nat) : Nat :=
+  if regionalRateTenths ≤ 60 then 700
+  else if regionalRateTenths ≤ 70 then 665
+  else if regionalRateTenths ≤ 80 then 630
+  else if regionalRateTenths ≤ 90 then 595
+  else if regionalRateTenths ≤ 100 then 560
+  else if regionalRateTenths ≤ 110 then 525
+  else if regionalRateTenths ≤ 120 then 490
+  else if regionalRateTenths ≤ 130 then 455
+  else 420
+
+/-- An Employment Insurance claimant scenario (Design Plan v2 rule 2:
+    typed domain structure for Employment Insurance Act E-5.6).
+    All fields carry zero/false defaults so fixtures state only the facts
+    relevant to the provision under test. -/
+structure EiClaimant where
+  regionalRateTenths : Nat := 0
+  insurableHoursInQualifyingPeriod : Nat := 0
+  violationCount : Nat := 0
+  violationWeeksBeforeClaim : Nat := 0
+  waitingPeriodWeeksServed : Nat := 0
+  dependentChildrenCount : Nat := 0
+  weeksBeforeExpiryOrLayoff : Nat := 0
+  isInsuredPerson : Bool := false
+  qualifiesUnderSection7Or7_1 : Bool := false
+  hadInterruptionOfEarnings : Bool := false
+  canadaUsArticleVIDeterminationRequiresOtherRights : Bool := false
+  qualifyingPeriodUnder8_1_a : Bool := false
+  provedNonEmploymentWeekUnder8_2_a_to_d : Bool := false
+  madeInitialClaim : Bool := false
+  provedNonEntitlementUnder10_10_a_to_d : Bool := false
+  benefitPeriodEstablished : Bool := false
+  isSpecialBenefitReasonUnder12_3 : Bool := false
+  lowIncomeFamilyCriteriaEstablished : Bool := false
+  provedCapableAvailableUnableToObtain : Bool := false
+  provedIllnessInjuryQuarantineOtherwiseAvailable : Bool := false
+  provedJuryService : Bool := false
+  hasEarningsInWaitingPeriod : Bool := false
+  hasEarningsInNonWaitingUnemploymentWeek : Bool := false
+  notEntitledForWorkingDaysInWaitingPeriod : Bool := false
+  attendingReferredCourseOrActivity : Bool := false
+  actedWithoutGoodCauseSinceInterruption : Bool := false
+  conductWithin27_1_a_to_d : Bool := false
+  disqualifiedUnderSection27 : Bool := false
+  lostEmploymentForMisconduct : Bool := false
+  voluntarilyLeftWithoutJustCause : Bool := false
+  requalifiedHoursSinceLoss : Bool := false
+  disentitledUnderSections31To33 : Bool := false
+  suspendedForMisconduct : Bool := false
+  requalifiedHoursWithAnotherEmployerSinceSuspension : Bool := false
+  voluntarilyTookLeaveWithoutJustCause : Bool := false
+  employerAuthorizedLeaveAndAgreedResumptionDay : Bool := false
+  hasSetTermOrLayoffNotice : Bool := false
+  lostOrCannotResumeDueToLabourDispute : Bool := false
+  workStoppageEnded : Bool := false
+  regularlyEngagedElsewhereInInsurableEmployment : Bool := false
+  prescribedExceptionApplies : Bool := false
+  isPrisonInmate : Bool := false
+  isOutsideCanada : Bool := false
+  initialClaimMadePerSection50AndRegs : Bool := false
+  provedQualificationToReceiveBenefits : Bool := false
+  weeklyClaimMadePerSection50AndRegs : Bool := false
+  provedWeeklyEligibilityAndNoDisentitlement : Bool := false
+  failedSection50ConditionOrRequirement : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Named typed yes-or-no facts over `EiClaimant` (no string atoms). -/
+inductive EiFact where
+  | isInsuredPerson
+  | qualifiesUnderSection7Or7_1
+  | hadInterruptionOfEarnings
+  | canadaUsArticleVIDeterminationRequiresOtherRights
+  | qualifyingPeriodUnder8_1_a
+  | provedNonEmploymentWeekUnder8_2_a_to_d
+  | madeInitialClaim
+  | provedNonEntitlementUnder10_10_a_to_d
+  | benefitPeriodEstablished
+  | isSpecialBenefitReasonUnder12_3
+  | lowIncomeFamilyCriteriaEstablished
+  | provedCapableAvailableUnableToObtain
+  | provedIllnessInjuryQuarantineOtherwiseAvailable
+  | provedJuryService
+  | hasEarningsInWaitingPeriod
+  | hasEarningsInNonWaitingUnemploymentWeek
+  | notEntitledForWorkingDaysInWaitingPeriod
+  | attendingReferredCourseOrActivity
+  | actedWithoutGoodCauseSinceInterruption
+  | conductWithin27_1_a_to_d
+  | disqualifiedUnderSection27
+  | lostEmploymentForMisconduct
+  | voluntarilyLeftWithoutJustCause
+  | requalifiedHoursSinceLoss
+  | disentitledUnderSections31To33
+  | suspendedForMisconduct
+  | requalifiedHoursWithAnotherEmployerSinceSuspension
+  | voluntarilyTookLeaveWithoutJustCause
+  | employerAuthorizedLeaveAndAgreedResumptionDay
+  | hasSetTermOrLayoffNotice
+  | lostOrCannotResumeDueToLabourDispute
+  | workStoppageEnded
+  | regularlyEngagedElsewhereInInsurableEmployment
+  | prescribedExceptionApplies
+  | isPrisonInmate
+  | isOutsideCanada
+  | initialClaimMadePerSection50AndRegs
+  | provedQualificationToReceiveBenefits
+  | weeklyClaimMadePerSection50AndRegs
+  | provedWeeklyEligibilityAndNoDisentitlement
+  | failedSection50ConditionOrRequirement
+  deriving DecidableEq, Repr
+
+/-- Whether a named Employment Insurance fact holds of an `EiClaimant`. -/
+def eiFactHolds (c : EiClaimant) : EiFact → Bool
+  | .isInsuredPerson => c.isInsuredPerson
+  | .qualifiesUnderSection7Or7_1 => c.qualifiesUnderSection7Or7_1
+  | .hadInterruptionOfEarnings => c.hadInterruptionOfEarnings
+  | .canadaUsArticleVIDeterminationRequiresOtherRights => c.canadaUsArticleVIDeterminationRequiresOtherRights
+  | .qualifyingPeriodUnder8_1_a => c.qualifyingPeriodUnder8_1_a
+  | .provedNonEmploymentWeekUnder8_2_a_to_d => c.provedNonEmploymentWeekUnder8_2_a_to_d
+  | .madeInitialClaim => c.madeInitialClaim
+  | .provedNonEntitlementUnder10_10_a_to_d => c.provedNonEntitlementUnder10_10_a_to_d
+  | .benefitPeriodEstablished => c.benefitPeriodEstablished
+  | .isSpecialBenefitReasonUnder12_3 => c.isSpecialBenefitReasonUnder12_3
+  | .lowIncomeFamilyCriteriaEstablished => c.lowIncomeFamilyCriteriaEstablished
+  | .provedCapableAvailableUnableToObtain => c.provedCapableAvailableUnableToObtain
+  | .provedIllnessInjuryQuarantineOtherwiseAvailable => c.provedIllnessInjuryQuarantineOtherwiseAvailable
+  | .provedJuryService => c.provedJuryService
+  | .hasEarningsInWaitingPeriod => c.hasEarningsInWaitingPeriod
+  | .hasEarningsInNonWaitingUnemploymentWeek => c.hasEarningsInNonWaitingUnemploymentWeek
+  | .notEntitledForWorkingDaysInWaitingPeriod => c.notEntitledForWorkingDaysInWaitingPeriod
+  | .attendingReferredCourseOrActivity => c.attendingReferredCourseOrActivity
+  | .actedWithoutGoodCauseSinceInterruption => c.actedWithoutGoodCauseSinceInterruption
+  | .conductWithin27_1_a_to_d => c.conductWithin27_1_a_to_d
+  | .disqualifiedUnderSection27 => c.disqualifiedUnderSection27
+  | .lostEmploymentForMisconduct => c.lostEmploymentForMisconduct
+  | .voluntarilyLeftWithoutJustCause => c.voluntarilyLeftWithoutJustCause
+  | .requalifiedHoursSinceLoss => c.requalifiedHoursSinceLoss
+  | .disentitledUnderSections31To33 => c.disentitledUnderSections31To33
+  | .suspendedForMisconduct => c.suspendedForMisconduct
+  | .requalifiedHoursWithAnotherEmployerSinceSuspension => c.requalifiedHoursWithAnotherEmployerSinceSuspension
+  | .voluntarilyTookLeaveWithoutJustCause => c.voluntarilyTookLeaveWithoutJustCause
+  | .employerAuthorizedLeaveAndAgreedResumptionDay => c.employerAuthorizedLeaveAndAgreedResumptionDay
+  | .hasSetTermOrLayoffNotice => c.hasSetTermOrLayoffNotice
+  | .lostOrCannotResumeDueToLabourDispute => c.lostOrCannotResumeDueToLabourDispute
+  | .workStoppageEnded => c.workStoppageEnded
+  | .regularlyEngagedElsewhereInInsurableEmployment => c.regularlyEngagedElsewhereInInsurableEmployment
+  | .prescribedExceptionApplies => c.prescribedExceptionApplies
+  | .isPrisonInmate => c.isPrisonInmate
+  | .isOutsideCanada => c.isOutsideCanada
+  | .initialClaimMadePerSection50AndRegs => c.initialClaimMadePerSection50AndRegs
+  | .provedQualificationToReceiveBenefits => c.provedQualificationToReceiveBenefits
+  | .weeklyClaimMadePerSection50AndRegs => c.weeklyClaimMadePerSection50AndRegs
+  | .provedWeeklyEligibilityAndNoDisentitlement => c.provedWeeklyEligibilityAndNoDisentitlement
+  | .failedSection50ConditionOrRequirement => c.failedSection50ConditionOrRequirement
+
+/-- A typed condition over an `EiClaimant`, mirroring `Cond` for `Taxpayer`.
+    No string atoms: leaves are typed `EiFact` values or exact `Nat`
+    comparisons including the s. 7(2) regional unemployment rate entrance
+    table (`meetsRegionalHoursTable`), `260`-week violation lookback,
+    `1`-week waiting period, dependent children threshold, and `3`-week
+    term-expiry/layoff window. -/
+inductive EiCond where
+  | fact : EiFact → EiCond
+  | meetsRegionalHoursTable : EiCond
+  | violationWithinWeeks : Nat → EiCond
+  | waitingPeriodWeeksAtLeast : Nat → EiCond
+  | dependentChildrenAtLeast : Nat → EiCond
+  | weeksBeforeExpiryAtMost : Nat → EiCond
+  | and : EiCond → EiCond → EiCond
+  | or : EiCond → EiCond → EiCond
+  | not : EiCond → EiCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed Employment Insurance condition against an `EiClaimant`. -/
+def evalEiCond (c : EiClaimant) : EiCond → Bool
+  | .fact f => eiFactHolds c f
+  | .meetsRegionalHoursTable => eiRequiredHours c.regionalRateTenths ≤ c.insurableHoursInQualifyingPeriod
+  | .violationWithinWeeks n => 0 < c.violationCount && c.violationWeeksBeforeClaim ≤ n
+  | .waitingPeriodWeeksAtLeast n => n ≤ c.waitingPeriodWeeksServed
+  | .dependentChildrenAtLeast n => n ≤ c.dependentChildrenCount
+  | .weeksBeforeExpiryAtMost n => c.hasSetTermOrLayoffNotice && c.weeksBeforeExpiryOrLayoff ≤ n
+  | .and a b => evalEiCond c a && evalEiCond c b
+  | .or a b => evalEiCond c a || evalEiCond c b
+  | .not a => !evalEiCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,6 +494,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  eiCond : Option EiCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
