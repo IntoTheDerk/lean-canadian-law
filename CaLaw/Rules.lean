@@ -273,6 +273,198 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Attributes of the accused or actor in a Criminal Code (C-46)
+    scenario: one of the three Criminal Code typed domain structures
+    named in Design Plan v2 rule 2 (`Accused`, `ActusReus`, `MensRea`).
+    All fields default to `false` so case fixtures state only the
+    facts relevant to the provision under test. -/
+structure Accused where
+  isCanadianCitizen : Bool := false
+  owesAllegianceToCrown : Bool := false
+  requiredOrAuthorizedByLaw : Bool := false
+  isPeaceOfficer : Bool := false
+  isLawfullyAssistingPeaceOfficer : Bool := false
+  hasLawfulAuthority : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Conduct, circumstance, value, and procedural elements of a
+    Criminal Code (C-46) scenario (Design Plan v2 rule 2). Dollar
+    values are carried as exact `Nat` amounts so statutory thresholds
+    such as s. 380(1)(a)/(b) ($5,000) and s. 380(1.1) ($1,000,000)
+    are decided by numeric comparison rather than opaque booleans. -/
+structure ActusReus where
+  drawnByNonMuscularPower : Bool := false
+  isRailwayEquipment : Bool := false
+  doneInCanada : Bool := false
+  highTreasonAct : Bool := false
+  treasonAct : Bool := false
+  offenceCommittedInCommonPurpose : Bool := false
+  counselledOtherToBeParty : Bool := false
+  personCounselledIsParty : Bool := false
+  forceNoMoreThanNecessary : Bool := false
+  forceIntendedOrLikelyDeathOrGBH : Bool := false
+  proceedingLawfullyToArrest : Bool := false
+  offenceArrestableWithoutWarrant : Bool := false
+  personTakesFlightToAvoidArrest : Bool := false
+  lessViolentMeansUnavailable : Bool := false
+  inmateEscapingPenitentiary : Bool := false
+  actReasonableInCircumstances : Bool := false
+  otherPersonLawEnforcementAct : Bool := false
+  singleWitnessOnly : Bool := false
+  corroboratedInMaterialParticular : Bool := false
+  prohibitedHarassmentConduct : Bool := false
+  conductReasonablyExpectedToCauseSafetyBelief : Bool := false
+  byFraudulentMeans : Bool := false
+  defraudsOfCoveredSubjectMatter : Bool := false
+  isTestamentaryInstrument : Bool := false
+  subjectMatterValueDollars : Nat := 0
+  totalSubjectMatterValueDollars : Nat := 0
+  prosecutedOnIndictment : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Fault, purpose, knowledge, and reasonable-belief elements of a
+    Criminal Code (C-46) scenario (Design Plan v2 rule 2). -/
+structure MensRea where
+  commonUnlawfulIntention : Bool := false
+  knewOrOughtToKnowProbableConsequence : Bool := false
+  actsOnReasonableGrounds : Bool := false
+  believesForceNecessaryForPreservation : Bool := false
+  believesForceNecessaryFromImminentOrFutureGBH : Bool := false
+  believesInmatePosesDeathOrGBHThreat : Bool := false
+  believesForceUsedOrThreatened : Bool := false
+  purposeToDefendOrProtect : Bool := false
+  believesOtherActingUnlawfully : Bool := false
+  intentToHarass : Bool := false
+  knowsWouldHarass : Bool := false
+  recklessAsToHarassment : Bool := false
+  deriving DecidableEq, Repr
+
+/-- A Criminal Code case bundling the three typed domain structures
+    (`Accused`, `ActusReus`, `MensRea`) against which lifted Criminal
+    Code conditions evaluate. -/
+structure CriminalCase where
+  accused : Accused := {}
+  actusReus : ActusReus := {}
+  mensRea : MensRea := {}
+  deriving DecidableEq, Repr
+
+/-- Named typed yes-or-no facts over `CriminalCase` (no string atoms). -/
+inductive CriminalFact where
+  | isCanadianCitizen
+  | owesAllegianceToCrown
+  | requiredOrAuthorizedByLaw
+  | isPeaceOfficer
+  | isLawfullyAssistingPeaceOfficer
+  | hasLawfulAuthority
+  | drawnByNonMuscularPower
+  | isRailwayEquipment
+  | doneInCanada
+  | highTreasonAct
+  | treasonAct
+  | offenceCommittedInCommonPurpose
+  | counselledOtherToBeParty
+  | personCounselledIsParty
+  | forceNoMoreThanNecessary
+  | forceIntendedOrLikelyDeathOrGBH
+  | proceedingLawfullyToArrest
+  | offenceArrestableWithoutWarrant
+  | personTakesFlightToAvoidArrest
+  | lessViolentMeansUnavailable
+  | inmateEscapingPenitentiary
+  | actReasonableInCircumstances
+  | otherPersonLawEnforcementAct
+  | singleWitnessOnly
+  | corroboratedInMaterialParticular
+  | prohibitedHarassmentConduct
+  | conductReasonablyExpectedToCauseSafetyBelief
+  | byFraudulentMeans
+  | defraudsOfCoveredSubjectMatter
+  | isTestamentaryInstrument
+  | prosecutedOnIndictment
+  | commonUnlawfulIntention
+  | knewOrOughtToKnowProbableConsequence
+  | actsOnReasonableGrounds
+  | believesForceNecessaryForPreservation
+  | believesForceNecessaryFromImminentOrFutureGBH
+  | believesInmatePosesDeathOrGBHThreat
+  | believesForceUsedOrThreatened
+  | purposeToDefendOrProtect
+  | believesOtherActingUnlawfully
+  | intentToHarass
+  | knowsWouldHarass
+  | recklessAsToHarassment
+  deriving DecidableEq, Repr
+
+/-- Whether a named Criminal Code fact holds in a `CriminalCase`. -/
+def criminalFactHolds (c : CriminalCase) : CriminalFact → Bool
+  | .isCanadianCitizen => c.accused.isCanadianCitizen
+  | .owesAllegianceToCrown => c.accused.owesAllegianceToCrown
+  | .requiredOrAuthorizedByLaw => c.accused.requiredOrAuthorizedByLaw
+  | .isPeaceOfficer => c.accused.isPeaceOfficer
+  | .isLawfullyAssistingPeaceOfficer => c.accused.isLawfullyAssistingPeaceOfficer
+  | .hasLawfulAuthority => c.accused.hasLawfulAuthority
+  | .drawnByNonMuscularPower => c.actusReus.drawnByNonMuscularPower
+  | .isRailwayEquipment => c.actusReus.isRailwayEquipment
+  | .doneInCanada => c.actusReus.doneInCanada
+  | .highTreasonAct => c.actusReus.highTreasonAct
+  | .treasonAct => c.actusReus.treasonAct
+  | .offenceCommittedInCommonPurpose => c.actusReus.offenceCommittedInCommonPurpose
+  | .counselledOtherToBeParty => c.actusReus.counselledOtherToBeParty
+  | .personCounselledIsParty => c.actusReus.personCounselledIsParty
+  | .forceNoMoreThanNecessary => c.actusReus.forceNoMoreThanNecessary
+  | .forceIntendedOrLikelyDeathOrGBH => c.actusReus.forceIntendedOrLikelyDeathOrGBH
+  | .proceedingLawfullyToArrest => c.actusReus.proceedingLawfullyToArrest
+  | .offenceArrestableWithoutWarrant => c.actusReus.offenceArrestableWithoutWarrant
+  | .personTakesFlightToAvoidArrest => c.actusReus.personTakesFlightToAvoidArrest
+  | .lessViolentMeansUnavailable => c.actusReus.lessViolentMeansUnavailable
+  | .inmateEscapingPenitentiary => c.actusReus.inmateEscapingPenitentiary
+  | .actReasonableInCircumstances => c.actusReus.actReasonableInCircumstances
+  | .otherPersonLawEnforcementAct => c.actusReus.otherPersonLawEnforcementAct
+  | .singleWitnessOnly => c.actusReus.singleWitnessOnly
+  | .corroboratedInMaterialParticular => c.actusReus.corroboratedInMaterialParticular
+  | .prohibitedHarassmentConduct => c.actusReus.prohibitedHarassmentConduct
+  | .conductReasonablyExpectedToCauseSafetyBelief => c.actusReus.conductReasonablyExpectedToCauseSafetyBelief
+  | .byFraudulentMeans => c.actusReus.byFraudulentMeans
+  | .defraudsOfCoveredSubjectMatter => c.actusReus.defraudsOfCoveredSubjectMatter
+  | .isTestamentaryInstrument => c.actusReus.isTestamentaryInstrument
+  | .prosecutedOnIndictment => c.actusReus.prosecutedOnIndictment
+  | .commonUnlawfulIntention => c.mensRea.commonUnlawfulIntention
+  | .knewOrOughtToKnowProbableConsequence => c.mensRea.knewOrOughtToKnowProbableConsequence
+  | .actsOnReasonableGrounds => c.mensRea.actsOnReasonableGrounds
+  | .believesForceNecessaryForPreservation => c.mensRea.believesForceNecessaryForPreservation
+  | .believesForceNecessaryFromImminentOrFutureGBH => c.mensRea.believesForceNecessaryFromImminentOrFutureGBH
+  | .believesInmatePosesDeathOrGBHThreat => c.mensRea.believesInmatePosesDeathOrGBHThreat
+  | .believesForceUsedOrThreatened => c.mensRea.believesForceUsedOrThreatened
+  | .purposeToDefendOrProtect => c.mensRea.purposeToDefendOrProtect
+  | .believesOtherActingUnlawfully => c.mensRea.believesOtherActingUnlawfully
+  | .intentToHarass => c.mensRea.intentToHarass
+  | .knowsWouldHarass => c.mensRea.knowsWouldHarass
+  | .recklessAsToHarassment => c.mensRea.recklessAsToHarassment
+
+/-- A typed condition over a Criminal Code `CriminalCase`, mirroring
+    `Cond` for `Taxpayer`. No string atoms: leaves are typed
+    `CriminalFact` values or exact `Nat` subject-matter value
+    comparisons (`valueExceeds`, `valueAtMost`). -/
+inductive CriminalCond where
+  | fact : CriminalFact → CriminalCond
+  | valueExceeds : Nat → CriminalCond
+  | valueAtMost : Nat → CriminalCond
+  | totalValueExceeds : Nat → CriminalCond
+  | and : CriminalCond → CriminalCond → CriminalCond
+  | or : CriminalCond → CriminalCond → CriminalCond
+  | not : CriminalCond → CriminalCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed Criminal Code condition against a `CriminalCase`. -/
+def evalCriminalCond (c : CriminalCase) : CriminalCond → Bool
+  | .fact f => criminalFactHolds c f
+  | .valueExceeds n => n < c.actusReus.subjectMatterValueDollars
+  | .valueAtMost n => c.actusReus.subjectMatterValueDollars ≤ n
+  | .totalValueExceeds n => n < c.actusReus.totalSubjectMatterValueDollars
+  | .and a b => evalCriminalCond c a && evalCriminalCond c b
+  | .or a b => evalCriminalCond c a || evalCriminalCond c b
+  | .not a => !evalCriminalCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,6 +497,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  criminalCond : Option CriminalCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
