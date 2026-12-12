@@ -273,6 +273,180 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-! Canada Pension Plan contributions (Part I). `Cond` tests a
+taxpayer's age and whether the taxpayer was resident throughout
+the year. It has no calendar-year test, and a contribution
+condition is about a year, a dollar amount, a count of working
+days, or a fact about an employer, a province, a sect, or an
+appeal. Those facts are not benefit-claimant facts, so they are
+not added to `Taxpayer` or to a benefits scenario. This block
+adds its own scenario, in the same additive pattern: one
+structure, named facts, comparisons, and `and` / `or` / `not`.
+No constructor carries a string. -/
+
+/-- One contributions scenario: the year a provision speaks of,
+the cash remuneration and working days in that year, and the
+yes-or-no facts the Part I conditions turn on. A field that a
+scenario does not use stays at its default. `year = 0` is not a
+calendar year under this Act; every year test fails on it. -/
+structure ContributionCase where
+  year : Nat := 0
+  cashRemuneration : Nat := 0
+  workingDays : Nat := 0
+  noticeGivenAsInParagraph3_1_b : Bool := false
+  legislatureProvidedForPlanAndAssumptionInTime : Bool := false
+  agreementUnderSubsection4_3InForce : Bool := false
+  employmentInParagraph6_2_aIndustries : Bool := false
+  termsProvideForCashRemuneration : Bool := false
+  residentInCanadaForItaDuringYear : Bool := false
+  hasContributorySelfEmployedEarnings : Bool := false
+  sectExistedInCanadaOn1966Jan1 : Bool := false
+  sectMaintainedTenetsSince1966Jan1 : Bool := false
+  electionMadeUnderSubsection13_3 : Bool := false
+  isIndianAsDefinedInIndianAct : Bool := false
+  withinExtentProvidedByRegulations : Bool := false
+  prescribedRegulatoryConditionsMet : Bool := false
+  excessPaymentFromClericalAdministrativeOrSystemError : Bool := false
+  employerElectedBeforeEndOfThirdYear : Bool := false
+  employeeRepaidOrArrangedBeforeEndOfThirdYear : Bool := false
+  noCorrectingReturnFiledBeforeElection : Bool := false
+  ministerSpecifiedConditionsMet : Bool := false
+  appealAddressedToAssistantDirectorAndDeliveredOrMailed : Bool := false
+  deriving DecidableEq, Repr
+
+/-- A named yes-or-no fact about a contributions scenario.
+    Each constructor is one statutory fact. A status another
+    rule defines keeps its criteria on that rule. -/
+inductive ContributionFact where
+  /-- s. 3(2): notice in writing as described in paragraph (b)
+      of the definition in subsection 3(1) was given. -/
+  | noticeGivenAsInParagraph3_1_b
+  /-- s. 3(2): the legislature provided by law for the plan
+      described in that paragraph and for the assumption of the
+      obligations, not later than twelve months before the first
+      day of the third year following the notice year. -/
+  | legislatureProvidedForPlanAndAssumptionInTime
+  /-- s. 4(3): an agreement under that subsection is in force
+      for the employment. s. 4(2) applies subject to it. -/
+  | agreementUnderSubsection4_3InForce
+  /-- s. 6(2)(a): employment in agriculture or an agricultural
+      enterprise, horticulture, fishing, hunting, trapping,
+      forestry, logging or lumbering. -/
+  | employmentInParagraph6_2_aIndustries
+  /-- s. 6(2)(a), the working-day limb: the employment is on
+      terms providing for payment of cash remuneration. -/
+  | termsProvideForCashRemuneration
+  /-- s. 10(1): the individual is resident in Canada for the
+      purposes of the Income Tax Act during the year. This is
+      not `Cond.residentThroughout`. -/
+  | residentInCanadaForItaDuringYear
+  /-- s. 10(1): the individual has contributory self-employed
+      earnings for the year. What that amount is is s. 13. -/
+  | hasContributorySelfEmployedEarnings
+  /-- s. 11(6)(a)(iii), first limb: the sect was in existence
+      in Canada on January 1, 1966. -/
+  | sectExistedInCanadaOn1966Jan1
+  /-- s. 11(6)(a)(iii), second limb: the sect has maintained
+      the tenets, teachings and practices of subparagraphs (i)
+      and (ii) since that date. -/
+  | sectMaintainedTenetsSince1966Jan1
+  /-- s. 13(3.1) and (3.2): the person or their representative
+      has made an election under subsection 13(3). -/
+  | electionMadeUnderSubsection13_3
+  /-- s. 14(c): the person is an Indian as defined in the
+      Indian Act. -/
+  | isIndianAsDefinedInIndianAct
+  /-- s. 14(c): the income is included to the extent the
+      regulations provide. The dollar quantum of that extent
+      is fixed by the regulations, not by this fact. -/
+  | withinExtentProvidedByRegulations
+  /-- s. 14(c): the conditions prescribed by those regulations
+      are met. -/
+  | prescribedRegulatoryConditionsMet
+  /-- s. 21.01(1): the excess payment was paid as a result of
+      a clerical, administrative or system error. -/
+  | excessPaymentFromClericalAdministrativeOrSystemError
+  /-- s. 21.01(1)(a)(i): before the end of the third year after
+      the calendar year of the deduction, the employer elects
+      to have the section apply. -/
+  | employerElectedBeforeEndOfThirdYear
+  /-- s. 21.01(1)(a)(ii): before that same time, the employee
+      has repaid, or arranged to repay, the employer. -/
+  | employeeRepaidOrArrangedBeforeEndOfThirdYear
+  /-- s. 21.01(1)(b): the employer has not filed an information
+      return correcting for the excess payment before the
+      election. -/
+  | noCorrectingReturnFiledBeforeElection
+  /-- s. 21.01(1)(c): any additional conditions specified by
+      the Minister are met. -/
+  | ministerSpecifiedConditionsMet
+  /-- s. 27.2(2): the appeal is addressed to the Assistant
+      Director of Appeals in a Tax Services Office of the
+      Canada Revenue Agency and delivered or mailed to that
+      office. -/
+  | appealAddressedToAssistantDirectorAndDeliveredOrMailed
+  deriving DecidableEq, Repr
+
+/-- Whether a named contributions fact holds of a scenario. -/
+def contributionFactHolds (c : ContributionCase) : ContributionFact → Bool
+  | .noticeGivenAsInParagraph3_1_b => c.noticeGivenAsInParagraph3_1_b
+  | .legislatureProvidedForPlanAndAssumptionInTime =>
+      c.legislatureProvidedForPlanAndAssumptionInTime
+  | .agreementUnderSubsection4_3InForce => c.agreementUnderSubsection4_3InForce
+  | .employmentInParagraph6_2_aIndustries => c.employmentInParagraph6_2_aIndustries
+  | .termsProvideForCashRemuneration => c.termsProvideForCashRemuneration
+  | .residentInCanadaForItaDuringYear => c.residentInCanadaForItaDuringYear
+  | .hasContributorySelfEmployedEarnings => c.hasContributorySelfEmployedEarnings
+  | .sectExistedInCanadaOn1966Jan1 => c.sectExistedInCanadaOn1966Jan1
+  | .sectMaintainedTenetsSince1966Jan1 => c.sectMaintainedTenetsSince1966Jan1
+  | .electionMadeUnderSubsection13_3 => c.electionMadeUnderSubsection13_3
+  | .isIndianAsDefinedInIndianAct => c.isIndianAsDefinedInIndianAct
+  | .withinExtentProvidedByRegulations => c.withinExtentProvidedByRegulations
+  | .prescribedRegulatoryConditionsMet => c.prescribedRegulatoryConditionsMet
+  | .excessPaymentFromClericalAdministrativeOrSystemError =>
+      c.excessPaymentFromClericalAdministrativeOrSystemError
+  | .employerElectedBeforeEndOfThirdYear => c.employerElectedBeforeEndOfThirdYear
+  | .employeeRepaidOrArrangedBeforeEndOfThirdYear =>
+      c.employeeRepaidOrArrangedBeforeEndOfThirdYear
+  | .noCorrectingReturnFiledBeforeElection =>
+      c.noCorrectingReturnFiledBeforeElection
+  | .ministerSpecifiedConditionsMet => c.ministerSpecifiedConditionsMet
+  | .appealAddressedToAssistantDirectorAndDeliveredOrMailed =>
+      c.appealAddressedToAssistantDirectorAndDeliveredOrMailed
+
+/-- A typed contributions condition. Year tests are calendar
+    years (`yearAtLeast` is "that year and each subsequent
+    year", `yearAfter` is "each year after", `yearEq` is "for
+    the year"). Dollar and day tests are strict "less than",
+    in whole dollars and whole working days. Year 0 fails
+    every year test. There is no string atom. -/
+inductive ContributionCond where
+  | fact : ContributionFact → ContributionCond
+  | yearAtLeast : Nat → ContributionCond
+  | yearAfter : Nat → ContributionCond
+  | yearEq : Nat → ContributionCond
+  | cashBelow : Nat → ContributionCond
+  | workingDaysBelow : Nat → ContributionCond
+  | and : ContributionCond → ContributionCond → ContributionCond
+  | or : ContributionCond → ContributionCond → ContributionCond
+  | not : ContributionCond → ContributionCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a contributions condition against a scenario.
+    Year 0 is unset and fails `yearAtLeast`, `yearAfter` and
+    `yearEq`. Cash of 0 and working days of 0 are real
+    amounts: both are less than the s. 6(2)(a) thresholds. -/
+def evalContributionCond (c : ContributionCase) : ContributionCond → Bool
+  | .fact f => contributionFactHolds c f
+  | .yearAtLeast n => 0 < c.year && n ≤ c.year
+  | .yearAfter n => 0 < c.year && n < c.year
+  | .yearEq n => 0 < c.year && c.year == n
+  | .cashBelow n => c.cashRemuneration < n
+  | .workingDaysBelow n => c.workingDays < n
+  | .and a b => evalContributionCond c a && evalContributionCond c b
+  | .or a b => evalContributionCond c a || evalContributionCond c b
+  | .not a => !evalContributionCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -290,7 +464,9 @@ def evalCond (t : Taxpayer) : Cond → Bool
     field `cond` defaults to none the same way: it is the
     provision's conditions lifted into a typed `Cond`,
     where the rule has been lifted; the prose stays in
-    `conditions` either way. -/
+    `conditions` either way. `contributionCond` is the same
+    kind of optional field for a contributions condition.
+    It defaults to none, and no earlier field changes. -/
 structure Rule where
   id : String
   provision : String
@@ -305,6 +481,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  contributionCond : Option ContributionCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
