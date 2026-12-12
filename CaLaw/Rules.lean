@@ -273,6 +273,190 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Relative taxation-year offset of a listed-personal-property (LPP) loss
+    carried under ITA s. 41(2)(b) (`7` taxation years immediately preceding
+    and `3` taxation years immediately following the taxation year).
+    Zero-guarded: `priorYears 0` and `subsequentYears 0` are outside the
+    carried-loss window (current-year LPP losses are netted in para. 41(2)(a)). -/
+inductive LppLossYearOffset where
+  | currentYear
+  | priorYears : Nat → LppLossYearOffset
+  | subsequentYears : Nat → LppLossYearOffset
+  deriving DecidableEq, Repr
+
+/-- Atomic statutory facts for the Income Tax Act (`I-3.3`) capital gains
+    core block (`ita-capital-gains-core`: ss. 38, 39(1)/(1.1), 40(1)-(2),
+    41(2), 46(1), 54, 54.1, 248(1), 257). Each constructor corresponds to
+    an enacted statutory element in the verbatim English and French Act texts. -/
+inductive CapGainFact where
+  | expresslyOtherwiseProvided
+  | isNonMoneyProperty
+  | isMoney
+  | contraryIntentionEvident
+  | specificallyOtherwiseProvided
+  | determinedByAlgebraicFormula
+  | formulaResultWouldBeNegative
+  | otherwiseProvided
+  | ownedByTaxpayer
+  | usedPrimarilyForPersonalUseOfListedPersons
+  | isDebtFromPersonalUsePropertyDisposition
+  | isOptionToAcquirePersonalUseProperty
+  | isPartnershipPropertyUsedPrimarilyForPersonalUse
+  | qualifyingHousingPropertyOwnedInYear
+  | isIndividualOtherThanPersonalTrust
+  | designatedByIndividualWithoutFamilyConflict
+  | isPersonalTrust
+  | meetsTrustDesignationRulesS54_c1
+  | ordinarilyInhabitedUnderParaAOrA1
+  | hasActiveS45_2OrS45_3Election
+  | isEnumeratedProceedsOfDispositionItem
+  | isDamageCompensationOrInsurance
+  | expendedOnRepairWithinReasonableTime
+  | excludedAsDeemedDividendUnderParaJOrK
+  | hasLossFromDisposition
+  | substitutedPropertyHeldAtEndOfPeriod
+  | superficialLossExceptionApplies
+  | notOrdinarilyInhabitedDueToEmploymentRelocation
+  | employerUnrelatedToTaxpayerAndSpouse
+  | subsequentlyOrdinarilyInhabitedBeforeYearAfterTermination
+  | taxpayerDiesDuringEmployment
+  | giftOfListedSecurityToQualifiedDonee
+  | estateS70GiftOfListedSecurityToQualifiedDonee
+  | exchangeOfConvertibleShareForListedSecurity
+  | receivedNoOtherConsiderationOnExchange
+  | giftsExchangedSecurityToQualifiedDonee
+  | isQualifiedDonee
+  | isPrivateFoundation
+  | isEcologicalGiftProperty
+  | isDirectGiftDisposition
+  | isEstateS70GiftUnderS118_1_5_1
+  | isPartnershipInterest
+  | isPrescribedPartnershipInterest
+  | wouldBeS38_a1_iiiExchangeIfShare
+  | gainDeterminedUnderSubdivisionC
+  | notIncludedInIncomeUnderS3WithoutCapitalGainExclusion
+  | isExcludedPropertyUnderS39_1_a
+  | lossDeterminedUnderSubdivisionC
+  | notDeductibleInIncomeUnderS3WithoutAbilExclusion
+  | isDepreciableProperty
+  | isExcludedPropertyUnderS39_1_b
+  | hasCapitalLossFromPost1977Disposition
+  | s50_1Applies
+  | disposedAtArmsLength
+  | isSmallBusinessCorpShare
+  | isQualifyingCcpcDebt
+  | taxpayerIsCorporation
+  | debtorCorpNonArmsLength
+  | isIndividualOtherThanTrust
+  | fromPost1971ForeignCurrencyFluctuation
+  | wouldOtherwiseBeS39_1CapitalGainOrLoss
+  | expresslyOtherwiseProvidedInPartI
+  | disposedInTaxationYear
+  | disposedBeforeTaxationYear
+  | claimedPriorYearS40_1_a_iiiReserve
+  | proceedsPayableAfterYearEnd
+  | claimedInPrescribedFormWithReturn
+  | claimedInReturn
+  | disposedToTaxpayersChild
+  | childResidentInCanadaBeforeDisposition
+  | isCanadianFarmOrFishingLandOrDepreciableProperty
+  | isFamilyFarmOrFishingCorpShareOrPartnershipInterest
+  | isQualifiedSmallBusinessCorpShare
+  | nonResidentOrTaxExemptAtYearEndOrNextYear
+  | purchaserCorpControlledByTaxpayer
+  | purchaserCorpUnderCommonControl
+  | purchaserCorpControlsTaxpayer
+  | purchaserPartnershipWhereTaxpayerMajorityInterestPartner
+  | taxpayerIsIndividual
+  | wasPrincipalResidenceAfterAcquisitionDate
+  | isFarmLandIncludingPrincipalResidence
+  | electedS40_2_c_iiInPrescribedManner
+  | isForeignAffiliateExcludedPropertyForSurplus
+  | isSuperficialLoss
+  | isLossOnDebtOrRightToReceiveAmount
+  | debtAcquiredForNonExemptIncomeOrArmsLengthCapitalSale
+  | isPersonalUseProperty
+  | isListedPersonalProperty
+  | isS50_2Debt
+  | disposedToRegisteredPlanTrustWhereTaxpayerBeneficiary
+  | disposedToRrspTrust
+  | taxpayerOrSpouseIsRrspAnnuitant
+  | becomesRrspAnnuitantAfterYearEnd
+  | lppLossNotPreviouslyDeducted
+  | earlierLppLossesDeductedFirst
+  | lppClaimWithinParaANetGain
+  | disposedOfPersonalUseProperty
+  | isExcludedPropertyDisposedInGiftCircumstances
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating ITA capital gains core (`I-3.3`)
+    conditions.
+    - `prElectionPrecedingYears`: number of preceding taxation years for which
+      the property would already have been a principal residence solely under
+      para. (b) (`s. 45(2)/(3)` election, excluding years deemed out by s. 54.1); para. (d) requires `< 4` (fails at `≥ 4`).
+    - `absDaysToSubstitutedAcquisition`: absolute calendar days between the
+      disposition and acquisition of the substituted property (`0..30` falls
+      within the 61-day `[-30, +30]` superficial-loss window of s. 54).
+    - `relocationDistanceKm`: extra distance in kilometres by which the former
+      housing unit is farther from the new place of employment than the
+      subsequent residence (`≥ 40` satisfies s. 54.1(2)).
+    - `giftDaysAfterExchange`: calendar days elapsed between the share exchange
+      and the gift to a qualified donee (`≤ 30` satisfies s. 38(a.1)(iii)(B)).
+    - `rrspAnnuitantDaysAfterYearEnd`: calendar days elapsed after taxation
+      year-end when the taxpayer or spouse/partner becomes an RRSP annuitant
+      (`≤ 60` satisfies s. 40(2)(g)(iv)(B)).
+    - `lppLossOffset`: year offset of the claimed LPP loss (`priorYears 1..7`
+      or `subsequentYears 1..3` under s. 41(2)(b)). -/
+structure CapGainCase where
+  prElectionPrecedingYears : Nat := 0
+  absDaysToSubstitutedAcquisition : Nat := 0
+  relocationDistanceKm : Nat := 0
+  giftDaysAfterExchange : Nat := 0
+  rrspAnnuitantDaysAfterYearEnd : Nat := 0
+  lppLossOffset : LppLossYearOffset := .currentYear
+  facts : List CapGainFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic capital-gains fact holds for a case. -/
+def capGainFactHolds (c : CapGainCase) (f : CapGainFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for ITA capital gains core (`ita-capital-gains-core`,
+    `I-3.3` ss. 38–41, 46, 54, 54.1, 248, 257). -/
+inductive CapGainCond where
+  | hasFact : CapGainFact → CapGainCond
+  | prElectionPrecedingYearsBelow : Nat → CapGainCond
+  | absDaysToSubstitutedAcquisitionAtMost : Nat → CapGainCond
+  | relocationDistanceKmAtLeast : Nat → CapGainCond
+  | giftDaysAfterExchangeAtMost : Nat → CapGainCond
+  | rrspAnnuitantDaysAfterYearEndAtMost : Nat → CapGainCond
+  | lppLossPriorYearsAtMost : Nat → CapGainCond
+  | lppLossSubsequentYearsAtMost : Nat → CapGainCond
+  | and : CapGainCond → CapGainCond → CapGainCond
+  | or : CapGainCond → CapGainCond → CapGainCond
+  | not : CapGainCond → CapGainCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed ITA capital gains core condition against a `CapGainCase`. -/
+def evalCapGainCond (c : CapGainCase) : CapGainCond → Bool
+  | .hasFact f => capGainFactHolds c f
+  | .prElectionPrecedingYearsBelow n => c.prElectionPrecedingYears < n
+  | .absDaysToSubstitutedAcquisitionAtMost n => c.absDaysToSubstitutedAcquisition ≤ n
+  | .relocationDistanceKmAtLeast n => n ≤ c.relocationDistanceKm
+  | .giftDaysAfterExchangeAtMost n => c.giftDaysAfterExchange ≤ n
+  | .rrspAnnuitantDaysAfterYearEndAtMost n => c.rrspAnnuitantDaysAfterYearEnd ≤ n
+  | .lppLossPriorYearsAtMost n =>
+      match c.lppLossOffset with
+      | .priorYears k => 1 ≤ k && k ≤ n
+      | _ => false
+  | .lppLossSubsequentYearsAtMost n =>
+      match c.lppLossOffset with
+      | .subsequentYears k => 1 ≤ k && k ≤ n
+      | _ => false
+  | .and a b => evalCapGainCond c a && evalCapGainCond c b
+  | .or a b => evalCapGainCond c a || evalCapGainCond c b
+  | .not a => !evalCapGainCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -289,8 +473,9 @@ def evalCond (t : Taxpayer) : Cond → Bool
     definition rules this rule depends on. The stage 4a
     field `cond` defaults to none the same way: it is the
     provision's conditions lifted into a typed `Cond`,
-    where the rule has been lifted; the prose stays in
-    `conditions` either way. -/
+    where the rule has been lifted; `capGainCond` carries the
+    typed `CapGainCond` for ITA capital gains core rules; the
+    prose stays in `conditions` either way. -/
 structure Rule where
   id : String
   provision : String
@@ -305,6 +490,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  capGainCond : Option CapGainCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
