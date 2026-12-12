@@ -273,6 +273,423 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Atomic statutory facts for `ita-partnerships-trusts` (Income Tax Act,
+    `I-3.3`, Subdivision J Partnerships & Subdivision K Trusts, ss. 96-108). -/
+inductive ItaPtFact where
+  | taxpayerIsPartner
+  | taxpayerCeasedToBePartnerInFiscalPeriod
+  | principalActivityBusinessInCanada
+  | membersAgreedToAllocateShare
+  | retiringPartnerOfThisPartnership
+  | retiringPartnerOfPredecessorWithAllocationAgreement
+  | recipientIsRetiringPartnerSpouseEstateHeirsOrS96_1_3Person
+  | isSiftPartnershipLiableUnderPartIX1
+  | hasS96_1_1IncomeShareRight
+  | disposesOfRightInTaxationYear
+  | amountIncludedUnderS96_1_1OrS96_1_2
+  | hasS96_1_1RightAtDeath
+  | partnershipCarriesOnBusinessInCanada
+  | deemedMemberUnderS96_1_1a
+  | fiscalPeriodEndsInTaxationYear
+  | fractionCCannotBeDetermined
+  | fiscalPeriodEndedBeforeOrIncludes2000TransitionDates
+  | periodEndedOrBeganBefore20000228
+  | periodBeganIn20000228To20001017
+  | deemedFractionIsThreeFourths
+  | deemedFractionIsTwoThirds
+  | deemedFractionIsOneHalf
+  | individualTransferredOrLentPropertyToPerson
+  | propertyOrSubstitutedPropertyIsPartnershipInterest
+  | personWasSpecifiedMemberInFiscalPeriod
+  | isLimitedPartnerInYear
+  | taxpayerIsPartnership
+  | lossFromNonFarmingBusinessOrProperty
+  | isLimitedPartnerAtParticularTime
+  | acquiredInterestFromNonPartnershipTransferor
+  | isExemptPartnershipInterestS96_2_5
+  | appliesAtTimeOrWithin3YearsAfter
+  | liabilityLimitedByGoverningLaw
+  | llpShieldOnlyForOthersFault
+  | entitledToS96_2_2dBenefit
+  | existenceReasonLimitingLiabilityNotEffectiveBusiness
+  | dispositionArrangementToAvoidS96_2_4
+  | isPrescribedPartnershipInterest
+  | activeBusinessOrRentalSinceBefore19860226
+  | substantialPost19860225CapitalOrDebtIncrease
+  | meetsS96_2_5SafeHarbourAToC
+  | amountOwingRepaid
+  | partOfSeriesOfLoansAndRepayments
+  | taxpayerContributedCapitalToPartnership
+  | partnershipOrNonArmsLengthMakesLoanOrRepaysCapital
+  | isEnumeratedPartnershipElectionS96_3
+  | executedOnBehalfOfAllFiscalPeriodMembers
+  | taxpayerHasAuthorityToActForPartnership
+  | isS97_2OrS98_3Election
+  | madeByS96_4Deadline
+  | madeInPrescribedForm
+  | penaltyEstimatePaidWhenMade
+  | ministerConsidersJustAndEquitable
+  | isAmendmentOfS97_2Election
+  | isLateOrAmendedS97_2ElectionUnderS96_5Or5_1
+  | isLateS98_3ElectionUnderS96_5Or5_1
+  | penaltyAssessedUnderS96_7
+  | canadianResidentBecomesPartnerOrMemberBecomesResident
+  | noMemberResidentInCanadaImmediatelyBefore
+  | mainReasonPartnerResidentInCanadaIsAvoidS96_8
+  | upperTierPartnershipIsMemberOfLowerTierPartnership
+  | transferorIsPartnerImmediatelyAfter
+  | isCapitalOrResourcePropertyOrInventory
+  | isExcludedS10_1EligibleDerivative
+  | isCanadianPartnershipImmediatelyAfter
+  | allMembersJointlyElectTimelyS96_4
+  | validS97_2ElectionApplies
+  | seriesIncludesControlAcqWindUpAnd88_1dBump
+  | dispositionAfterSubsidiaryControlAcquisition
+  | propertyIs88_1dClauseAToCOrHoldingPartnership
+  | subsidiaryIsOrHoldsInterestInTaxpayer
+  | isDepreciableProperty
+  | capitalCostExceedsProceedsOfDisposition
+  | transferorIsIndividual
+  | costIncludedInS8_1rOrSToolDeduction
+  | partnershipWouldCeaseToExist
+  | allPropertyNotYetDistributed
+  | partnershipContinuedUnderS98_1
+  | atEndOfPartnershipFiscalPeriod
+  | s53_2DeductionsExceedCostPlusS53_1Additions
+  | acquiringTaxpayerWasPartnerImmediatelyBefore
+  | canadianPartnershipCeasesToExist
+  | allPropertyDistributedToFormerMembersEqually
+  | s98_5Applies
+  | s85_3Applies
+  | isNonDepreciableCapitalProperty
+  | s98_3RolloverApplies
+  | s98_5RolloverApplies
+  | singleFormerMemberCarriesOnBusinessAlone
+  | proprietorContinuesUsingReceivedPartnershipProperty
+  | allPropertyTransferredToSuccessorCanadianPartnership
+  | newPartnershipOnlyHasPredecessorMembers
+  | isRightOtherThanS96_1_1IncomeShare
+  | holdsResidualInterestUnderS98_1
+  | originalPartnershipCeasedOrWouldHaveButForS98_1
+  | taxpayerHeldS98_1_1aRightsAtTime
+  | otherPartnershipMembersAgreeToSatisfyRights
+  | acquisitionByVirtueOfIndividualDeath
+  | s98_1AppliedImmediatelyBeforeDeath
+  | taxpayerIsIndividual
+  | s249_1_4AppliesToPartnership
+  | isS99_2Election
+  | individualResidentInCanadaAtDeemedEnd
+  | individualElectsItarMultiFiscalPeriod
+  | taxpayerDisposesOfPartnershipInterest
+  | interestAcquiredByS100_1_1aToD
+  | s100_1_2DeMinimisApplies
+  | s100_1_3CanadianPeExceptionApplies
+  | acquirerIsS149TaxExempt
+  | acquirerIsNonResident
+  | acquirerIsS100_1_1cLookThroughPartnership
+  | acquirerIsS100_1_1dLookThroughNonMftTrust
+  | acquirerIsDiscretionaryTrust
+  | propertyUsedInCanadianPeBeforeAndAfter
+  | purposeOfDilutionOrAlterationIsAvoidS100_1
+  | sameSeriesIncludesS100_1_1aToDAcquisitionOrAlteration
+  | triggeredByS100_1_4
+  | interestPassesToNewCorpOnAmalgamationOrMerger
+  | predecessorRelatedToNewCorp
+  | propertyWasPartnershipInterestBeforeDeath
+  | taxpayerIsOrBecomesPartner
+  | partnershipHoldsCorporateShareDirectlyOrIndirectly
+  | previouslyDisposedInterestOrAcquiredS100_3Right
+  | paymentMadeAfterPriorDispositionOrAcquisition
+  | amountWouldBeS53_1eIvContribution
+  | paidPursuantToLegalObligation
+  | partnerAtEndOfFarmlandDispositionYear
+  | lossNotDeductibleUnderS31
+  | lossNotDeductedInThatOrPrecedingYear
+  | withinS101cAndDCaps
+  | membersAgreedToShareInSpecifiedProportion
+  | principalReasonIsTaxReductionOrPostponement
+  | nonArmsLengthPartnersAgreedToShare
+  | agreedShareIsNotReasonable
+  | trustOrEstateReferenceApplies
+  | isBareTrustAgentForAllBeneficiaries
+  | isExceptionProvisionForBareTrust
+  | isS108_1ParaAToE1Trust
+  | beneficiallyInterestedSolelyViaS104_1_1aToE
+  | isTrustForS104_4
+  | isNonExemptNonDepreciableCapPropOrInventoryLand
+  | isPost1971SpousalOrClpTrust
+  | isAlterEgoTrustPost1999
+  | electedOutOfAlterEgoInFirstReturn
+  | isJointSpousalOrClpTrustPost1999
+  | isQualifyingPre1972SpousalTrust
+  | isLiabilityFinancedCapitalDistToAvoidDeathTax
+  | isPreEmigrationS73_1TransferAndCeasedResidence
+  | isS73Or107_4IndividualNoChangeBeneficialTransfer
+  | is21YearDeemedDispositionDay
+  | isS104_4DeemedDispositionDay
+  | isNonExemptDepreciablePropertyOfTrust
+  | trustHoldsNisaFundNo2UnderS70_6_1b
+  | spouseOrClpDiesOnDay
+  | trustOwnsNonExemptResourceProperty
+  | qualifyingPropertyTransferredTrustToTrustUnder107_2Or107_4Or248_1f
+  | isExemptMatchingCategoryTrustTransferWhileAlive
+  | isSpecializedTrustS104_6aToA4
+  | beneficiaryIsDesignatedBeneficiaryS210_3
+  | trustResidentInCanadaThroughoutYear
+  | trustDeemedResidentUnderS94_3
+  | isPartXIIIAmountPayableToNonResidentBeneficiary
+  | treatyLimitationEstablishedToMinister
+  | isEstateArisingOnIndividualDeath
+  | paymentIsGiftDeductedUnderS118_1
+  | isPersonalTrust
+  | mainPurposePropertyPctExceedsIncomePct
+  | acquiredRightToTrustInterestOrProperty
+  | mainPurposeOfAcquisitionAvoidS104_7_1
+  | disposesRightNotByExerciseOrDisposesInterestOrProp
+  | hasS104_14PreferredBeneficiaryDesignations
+  | isNonParaAS108_1TrustWithAmountPayable
+  | isEbpTrustEmployerBeneficiaryPaidInYear
+  | trustNotExemptUnderS149_1ThroughoutYear
+  | designatedInTrustPartIReturn
+  | withinS104_13_1Limit
+  | withinS104_13_2Limit
+  | isS104_13_1Or13_2Designation
+  | deathIsMeasuringDeathUnderS104_4aA1OrA4
+  | trustAndPreferredBeneficiaryJointlyElect
+  | withinS104_15AllocableAmount
+  | isSpousalOrAlterEgoOrJointTrustWithMeasuringAlive
+  | preferredBeneficiaryIsMeasuringBeneficiary
+  | interestSolelyContingentOnCapitalBeneficiaryDeath
+  | siftTrustHasNonDeductibleDistributionsAmount
+  | amountBecamePayableToBeneficiaryInYear
+  | incomeNotPayableInYear
+  | rightVestedNonDiscretionarily
+  | hasFutureConditionOtherThanSurvivalToMaxAge
+  | taxpayerIsBeneficiaryInTrustYear
+  | reasonablyPartOfBeneficiaryTrustIncome
+  | withinTotalTaxableCanadianDividendsReceived
+  | nonTaxableDividendFromCanadianCorp
+  | beneficiaryResidentInCanada
+  | trustIsMutualFundTrustThroughoutYear
+  | withinNetTaxableCapitalGains
+  | filedReturnFor19940222Year
+  | solelyDueToS110_6_25To27ElectionOrRevocation
+  | filedWithAmendedReturnAtSameTime
+  | s104_21_01ActionAffectsS104_21_2
+  | makesAndFilesMatchingS104_21_2Action
+  | actionUnderS104_21Or21_2PerS104_21_01
+  | isPersonalOrS7_2Trust
+  | trustDesignatesUnderS104_21
+  | deemedQffpGainUnderS104_21_2bIiA
+  | trustCompliesWithS104_21_22
+  | deemedQsbcGainUnderS104_21_2bIiB
+  | trustCompliesWithS104_21_24
+  | excludedAlreadyInS104_21_21Qffp
+  | trustComputesNetTaxableCapitalGains
+  | withinTrustForeignSourceIncome
+  | beneficiaryHasS104_22ForeignSourceDesignation
+  | trustIsGraduatedRateEstate
+  | amountPaidInYearToBeneficiary
+  | beneficiaryEntitledToEnforcePaymentInYear
+  | trustResidentInCanada
+  | greReceivesPensionOrForeignRetirementBenefit
+  | designatedSolelyToThisBeneficiaryInReturn
+  | beneficiaryIsSpouseOrClp
+  | beneficiaryIsInfirmDependantChildOrGrandchild
+  | beneficiaryIsChildOrGrandchild
+  | benefitWouldBeS60jAmountForBeneficiary
+  | greReceivesNonPeriodicDpspDeathLumpSum
+  | deceasedWasParticipatingEmployerEmployee
+  | includedInTrustIncomeUnderS147_10AndDesignated
+  | greReceivesDeathBenefitInRecognitionOfService
+  | amountDeemedPaidUnderS210_2_3
+  | receivedBenefitFromOrUnderTrust
+  | valueOtherwiseRequiredInIncome
+  | valueDeductedUnderS53_2h
+  | trustPaidOutOfIncomeForPropertyUpkeepOrTaxes
+  | propertyRequiredMaintainedForBeneficiaryUse
+  | incomeInterestAmountIncludedUnderS106_2Or104_13
+  | deductedUnderS112_1Or138_6
+  | acquiredFromImmediatePriorBeneficiary
+  | nonNilCostUnderS128_1_1cOr4c
+  | taxpayerDisposesOfIncomeInterest
+  | trustDistributesPropertyToBeneficiary
+  | inSatisfactionOfIncomeInterest
+  | isPersonalOrPrescribedTrust
+  | disposesOfCapitalInterestForGain
+  | interestEverAcquiredForConsideration
+  | trustIsNonResidentAtDisposition
+  | taxpayerIsMutualFundTrust
+  | disposesOfCapitalInterest
+  | hasRelevantPriorS104_19Or20Dividends
+  | partnerIsPartnershipOrMft
+  | capitalInterestIsCapitalProperty
+  | elected1994S110_6_19OnInterestAndTrustDidNot
+  | nonNilCostUnderPre1993S48Or111_4eOr128_1
+  | s10InventoryValuationOfCapitalInterest
+  | isSiftTrustWindUpEvent
+  | distributionInSatisfactionOfCapitalInterest
+  | s107_2RolloverApplies
+  | trustElectsInPrescribedFormS107_2_001
+  | propertyIsTaxableCanadianProperty
+  | propertyIsCanadianPeBusinessCapPropOrInventory
+  | beneficiaryElectsInPrescribedFormS107_2_002
+  | qualifiesAsPersonalTrustPrincipalResidence
+  | trustElectsInReturnS107_2_01
+  | s107_3_1Or88_1Or132_2Applies
+  | makesS107_2_1DistributionsInYear
+  | electsInPrescribedFormS107_2_11
+  | isCanadianDollarCashDistribution
+  | s107_2_11ElectionMadePost20001220Pre2003
+  | beneficiaryProceedsDeterminedUnderS107_2_1e
+  | fromS39_1FlowThroughEntityTrust
+  | propertyIsMoney
+  | timelyPrescribedElectionS107_2_2
+  | s88_1Applies
+  | isSingleClassShareOfTaxableCanadianCorp
+  | trustIsSiftWindUpEntity
+  | triggeredByS107_3
+  | isPara104_4aTrust
+  | recipientIsMeasuringBeneficiary
+  | distributionOnOrBeforeDeathReacquisitionOrCessation
+  | propertyIsExcludedProperty
+  | s75_2Or94_8_2AttributionAppliedWithoutFmvDisp
+  | recipientIsContributorOrS73_1Eligible
+  | contributorInExistenceAtDistribution
+  | pre20021221S107_4QualifyingDispByCorpOrPartnership
+  | beneficiaryIsThatCorpOrPartnership
+  | recipientIsNonResidentOrNonCanadianPartnership
+  | isNroSharesOrS128_1_4bProperty
+  | s107_2DisappliedSolelyByS107_5OnTcp
+  | vendorWouldOtherwiseHaveLoss
+  | lossAccruedWhileHeldByTrust
+  | neitherVendorNorAffiliatedHeldCapitalInterest
+  | isElhtEmployeeEbpOrParaA1Trust
+  | isRcaTrust
+  | isBeneficiaryUnderQet
+  | propertyOfQetTransferredForInterest
+  | trustCeasesToBeQet
+  | trustIsQetDuringTaxationYear
+  | transferorIsPersonOrPartnership
+  | noChangeInBeneficialOwnership
+  | proceedsNotOtherwiseDetermined
+  | transfereeTrustResidentInCanada
+  | transferorIsTrust
+  | noOtherBeneficiaryRightS104_1_1
+  | prohibitedNonParaAE1ToParaAE1Transfer
+  | partOfProhibitedS107_4_1gSeries
+  | prohibitedPost19991217Consideration
+  | s73_1AppliesOrWouldApply
+  | sameSpecialTrustTypeIfListedS107_4_1j
+  | noConsiderationForTrustSplit
+  | identicalBeneficiaryValuePerProperty
+  | isSameAnnuitantFhsaRrspRrifTransfer
+  | isPara107_4_2aTransferWithShareAndMoney
+  | substitutesForFractionalShareInterest
+  | valueNotExceedingFractionalShareFmv
+  | isQualifyingDispositionS107_4_1
+  | capitalInterestVestedIndefeasibly
+  | interestsOrdinarilyDisposedAtNetAssetFmv
+  | computingTrustAccumulatingIncome
+  | isBeneficiaryRightUnderTrust
+  | isRightToEnforcePayment
+  | acquiredPre2000AndDisposedPre200003
+  | isIncomeInterestInTrust
+  | forS107_3_1Or107_4OrForeignAffiliateTrust
+  | assumedDebtApplicableToDistributedProperty
+  | distributionConditionalOnDebtAssumption
+  | computingEligibleTaxableCapitalGains
+  | ownedByTrustAtEndOf2016AndDistributedAfter2016
+  | isEligiblePrTrustUnderS54c1Iii1Post2016
+  | wouldQualifyAsPrincipalResidenceIgnoringIii1
+  | isBeneficiaryRightToIncomeUnderPersonalTrust
+  | createdByWillOfPre1972Decedent
+  | createdInterVivosPre19710618
+  | spouseExclusiveIncomeAndNoOtherUseThroughoutPeriod
+  | beneficiaryAtTrustYearEndResidentInCanada
+  | isDtcEligibleS118_3
+  | isInfirmDependantS118_6
+  | pre104_14IncomeLeS118_1_1F
+  | isSettlorOrQualifyingFamilyMember
+  | isTestamentaryTrust
+  | soleCreatorContributedMajorityFmv
+  | jointSpouseClpCreatorsContributedMajorityFmv
+  | aroseOnAndAsConsequenceOfIndividualDeath
+  | disqualifiedUnderS108_1TestamentaryTrustAToD
+  | isInterVivosOrTestamentaryTrust
+  | isS108_1ParaFToHTrust
+  | forS104_4To15Or105To107Context
+  | forS104_4To15OnlyContext
+  | isQualifyingRenovationExpenditureS118_04Or041Or122_92
+  | isDeathYearTaxPaymentUnderS104_13_4bJointElection
+  | isInterVivosUnitTrust
+  | passiveOrRealEstateUndertakingWithClosedEndTests
+  | isPre1994GrandfatheredRealEstateUnitTrust
+  | isInterestRateHedgeOnS108_2bIiiDebt
+  | isTrustLawIncomeContext
+  | trustCreatedByTaxpayer
+  | safeHarbourDeathDutiesOrTrustTaxes
+  | safeHarbourPrincipalResidenceOccupation
+  | beneficiaryIncomeInclusionOrTrustDeductionUnderPartI
+  | termsOfTrustVaried
+  | acquiredSolelyInSatisfactionOfEnforcePaymentRight
+  | allPropertyTransferInterestsAcquiredByOneOrRelatedPersons
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for `ita-partnerships-trusts` predicates. -/
+structure ItaPtCase where
+  facts : List ItaPtFact := []
+  dateYmd : Nat := 0
+  year : Nat := 0
+  months : Nat := 0
+  days : Nat := 0
+  ageYears : Nat := 0
+  survivalAgeYears : Nat := 0
+  pct : Nat := 0
+  amountCents : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition predicates for `ita-partnerships-trusts`. -/
+inductive ItaPtCond where
+  | fact : ItaPtFact → ItaPtCond
+  | dateGt : Nat → ItaPtCond
+  | dateGe : Nat → ItaPtCond
+  | yearGt : Nat → ItaPtCond
+  | yearLt : Nat → ItaPtCond
+  | monthsLe : Nat → ItaPtCond
+  | daysLe : Nat → ItaPtCond
+  | ageGe : Nat → ItaPtCond
+  | ageLt : Nat → ItaPtCond
+  | survivalAgeLe : Nat → ItaPtCond
+  | pctLe : Nat → ItaPtCond
+  | pctGe : Nat → ItaPtCond
+  | amountCentsGt : Nat → ItaPtCond
+  | amountCentsLe : Nat → ItaPtCond
+  | and : ItaPtCond → ItaPtCond → ItaPtCond
+  | or : ItaPtCond → ItaPtCond → ItaPtCond
+  | not : ItaPtCond → ItaPtCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate an `ItaPtCond` predicate against an `ItaPtCase`. -/
+def evalItaPtCond (c : ItaPtCase) : ItaPtCond → Bool
+  | .fact f => c.facts.contains f
+  | .dateGt n => n < c.dateYmd
+  | .dateGe n => n ≤ c.dateYmd
+  | .yearGt n => n < c.year
+  | .yearLt n => c.year < n
+  | .monthsLe n => c.months ≤ n
+  | .daysLe n => c.days ≤ n
+  | .ageGe n => n ≤ c.ageYears
+  | .ageLt n => c.ageYears < n
+  | .survivalAgeLe n => c.survivalAgeYears ≤ n
+  | .pctLe n => c.pct ≤ n
+  | .pctGe n => n ≤ c.pct
+  | .amountCentsGt n => n < c.amountCents
+  | .amountCentsLe n => c.amountCents ≤ n
+  | .and a b => evalItaPtCond c a && evalItaPtCond c b
+  | .or a b => evalItaPtCond c a || evalItaPtCond c b
+  | .not a => !evalItaPtCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,7 +722,15 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  itaPtCond : Option ItaPtCond := none
   deriving DecidableEq, Repr
+
+/-- Evaluate a rule's typed `itaPtCond` against an `ItaPtCase`; returns `false`
+    when the rule has no lifted `itaPtCond`. -/
+def evalRuleItaPtCond (r : Rule) (c : ItaPtCase) : Bool :=
+  match r.itaPtCond with
+  | some k => evalItaPtCond c k
+  | none => false
 
 /-- All rule ids in the list are distinct. -/
 def idsUnique (rules : List Rule) : Bool :=
