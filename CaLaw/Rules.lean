@@ -73,6 +73,11 @@ first slice): the core also carries `InsolvencyMatter`,
 field `insolvencyCond` defaulting to none. It does not change
 `Cond`, `Taxpayer` or `cond`. Day-count leaves measure whole
 days after a reference day and do not count that day.
+
+Discharge extension (ss. 168.1, 168.2 and 176, first slice):
+the same insolvency vocabulary gains fields and constructors
+only. Month counts sit beside the day counts. No earlier
+field, constructor, or equation is removed or rewritten.
 -/
 
 namespace CaLaw.Rules
@@ -1017,7 +1022,18 @@ def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
     day the trustee informed the creditor of the amount
     fixed under subsection 68(4) or (5.1).
     `daysAfterThirtyDayPeriodEnds` is counted from the day
-    the thirty-day period in subsection 68(7) ends. -/
+    the thirty-day period in subsection 68(7) ends.
+    The fields after `onDayWouldHaveBeenAutomaticallyDischarged`
+    are the discharge slice. They default, so a matter
+    literal written for s. 68 still elaborates.
+    `priorBankruptcies` counts earlier bankruptcies under
+    the laws of Canada or of any prescribed jurisdiction.
+    `monthsSinceDateOfBankruptcy` is whole months elapsed
+    after the date of bankruptcy: 0 is that date, and n
+    is the expiry of n months. `monthsWhenOppositionFiled`
+    and `monthsWhenSection68PaymentsRequired` are the
+    month counts of those two acts. Month 0 on either is
+    the date of bankruptcy. -/
 structure InsolvencyMatter where
   daysAfterTrusteeInformedCreditor : Nat
   daysAfterThirtyDayPeriodEnds : Nat
@@ -1044,11 +1060,28 @@ structure InsolvencyMatter where
   bankruptIndividualRequiredToPayEstate : Bool
   oppositionToAutomaticDischargeFiled : Bool
   onDayWouldHaveBeenAutomaticallyDischarged : Bool
+  priorBankruptcies : Nat := 0
+  monthsSinceDateOfBankruptcy : Nat := 0
+  monthsWhenOppositionFiled : Nat := 0
+  monthsWhenSection68PaymentsRequired : Nat := 0
+  individualBankrupt : Bool := false
+  bankruptReferredToIn172_1_1 : Bool := false
+  appliedToCourtForDischarge : Bool := false
+  beforeWouldOtherwiseBeAutomaticallyDischarged : Bool := false
+  superintendentOpposesAutomaticDischarge : Bool := false
+  creditorOpposesAutomaticDischarge : Bool := false
+  trusteeOpposesAutomaticDischarge : Bool := false
+  orderGrantedOnTerms : Bool := false
+  orderGrantedOnConditions : Bool := false
+  orderGrantedOnConsentToJudgment : Bool := false
+  termsConditionsOrJudgmentSatisfied : Bool := false
+  conditionalOrderProvidesFurtherDividendOrSum : Bool := false
   deriving DecidableEq, Repr
 
 /-- A named yes-or-no fact about an insolvency matter.
-    The vocabulary is the facts the first surplus-income
-    slice turns on. A leaf is one of these constructors,
+    The first constructors are the surplus-income slice.
+    The constructors from `individualBankrupt` on are the
+    discharge slice. A leaf is one of these constructors,
     never a string. -/
 inductive InsolvencyFact where
   | bankruptcyOrderGranted
@@ -1074,6 +1107,18 @@ inductive InsolvencyFact where
   | bankruptIndividualRequiredToPayEstate
   | oppositionToAutomaticDischargeFiled
   | onDayWouldHaveBeenAutomaticallyDischarged
+  | individualBankrupt
+  | bankruptReferredToIn172_1_1
+  | appliedToCourtForDischarge
+  | beforeWouldOtherwiseBeAutomaticallyDischarged
+  | superintendentOpposesAutomaticDischarge
+  | creditorOpposesAutomaticDischarge
+  | trusteeOpposesAutomaticDischarge
+  | orderGrantedOnTerms
+  | orderGrantedOnConditions
+  | orderGrantedOnConsentToJudgment
+  | termsConditionsOrJudgmentSatisfied
+  | conditionalOrderProvidesFurtherDividendOrSum
   deriving DecidableEq, Repr
 
 /-- Whether a named insolvency fact holds of a matter. -/
@@ -1112,6 +1157,25 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
       m.oppositionToAutomaticDischargeFiled
   | .onDayWouldHaveBeenAutomaticallyDischarged =>
       m.onDayWouldHaveBeenAutomaticallyDischarged
+  | .individualBankrupt => m.individualBankrupt
+  | .bankruptReferredToIn172_1_1 => m.bankruptReferredToIn172_1_1
+  | .appliedToCourtForDischarge => m.appliedToCourtForDischarge
+  | .beforeWouldOtherwiseBeAutomaticallyDischarged =>
+      m.beforeWouldOtherwiseBeAutomaticallyDischarged
+  | .superintendentOpposesAutomaticDischarge =>
+      m.superintendentOpposesAutomaticDischarge
+  | .creditorOpposesAutomaticDischarge =>
+      m.creditorOpposesAutomaticDischarge
+  | .trusteeOpposesAutomaticDischarge =>
+      m.trusteeOpposesAutomaticDischarge
+  | .orderGrantedOnTerms => m.orderGrantedOnTerms
+  | .orderGrantedOnConditions => m.orderGrantedOnConditions
+  | .orderGrantedOnConsentToJudgment =>
+      m.orderGrantedOnConsentToJudgment
+  | .termsConditionsOrJudgmentSatisfied =>
+      m.termsConditionsOrJudgmentSatisfied
+  | .conditionalOrderProvidesFurtherDividendOrSum =>
+      m.conditionalOrderProvidesFurtherDividendOrSum
 
 /-- A typed insolvency condition. `withinDaysAfterTrusteeInformed n`
     holds when the act is on a day that is after the day the
@@ -1120,11 +1184,31 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
     count: a time expressed to begin after a specified day
     does not include that day. `withinDaysAfterThirtyDayPeriodEnds`
     is the same comparison counted from the day the thirty-day
-    period ends. There is no string atom. -/
+    period ends. The month leaves are the discharge slice,
+    beside those day counts, and they do not change them.
+    `monthsSinceDateOfBankruptcyAtLeast n` holds when at
+    least n months have expired after the date of bankruptcy
+    (`months ≥ n`): n is the expiry, and n − 1 is not.
+    `priorBankruptciesEq n` holds when the earlier-bankruptcy
+    count is n. `oppositionFiledWithinMonths n` and
+    `section68PaymentsRequiredWithinMonths n` hold when that
+    act is recorded and its month count is after the date of
+    bankruptcy and at most n (`0 < months ≤ n`). Month 0,
+    the date itself, is outside a period that runs after
+    that date; month n is still inside the n-month period.
+    `oppositionFiledBeforeMonth n` holds when an opposition
+    is recorded and its month count is strictly before n
+    (`months < n`), which is "before the expiry of n months".
+    There is no string atom. -/
 inductive InsolvencyCond where
   | fact : InsolvencyFact → InsolvencyCond
   | withinDaysAfterTrusteeInformed : Nat → InsolvencyCond
   | withinDaysAfterThirtyDayPeriodEnds : Nat → InsolvencyCond
+  | monthsSinceDateOfBankruptcyAtLeast : Nat → InsolvencyCond
+  | priorBankruptciesEq : Nat → InsolvencyCond
+  | oppositionFiledWithinMonths : Nat → InsolvencyCond
+  | oppositionFiledBeforeMonth : Nat → InsolvencyCond
+  | section68PaymentsRequiredWithinMonths : Nat → InsolvencyCond
   | and : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | or : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | not : InsolvencyCond → InsolvencyCond
@@ -1139,6 +1223,20 @@ def evalInsolvencyCond (m : InsolvencyMatter) : InsolvencyCond → Bool
   | .withinDaysAfterThirtyDayPeriodEnds n =>
       (0 < m.daysAfterThirtyDayPeriodEnds)
         && (m.daysAfterThirtyDayPeriodEnds ≤ n)
+  | .monthsSinceDateOfBankruptcyAtLeast n =>
+      n ≤ m.monthsSinceDateOfBankruptcy
+  | .priorBankruptciesEq n => m.priorBankruptcies == n
+  | .oppositionFiledWithinMonths n =>
+      insolvencyFactHolds m .oppositionToAutomaticDischargeFiled
+        && (0 < m.monthsWhenOppositionFiled)
+        && (m.monthsWhenOppositionFiled ≤ n)
+  | .oppositionFiledBeforeMonth n =>
+      insolvencyFactHolds m .oppositionToAutomaticDischargeFiled
+        && (m.monthsWhenOppositionFiled < n)
+  | .section68PaymentsRequiredWithinMonths n =>
+      insolvencyFactHolds m .bankruptIndividualRequiredToPayEstate
+        && (0 < m.monthsWhenSection68PaymentsRequired)
+        && (m.monthsWhenSection68PaymentsRequired ≤ n)
   | .and a b => evalInsolvencyCond m a && evalInsolvencyCond m b
   | .or a b => evalInsolvencyCond m a || evalInsolvencyCond m b
   | .not a => !evalInsolvencyCond m a
