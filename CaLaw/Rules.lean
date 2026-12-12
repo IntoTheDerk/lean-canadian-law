@@ -5323,6 +5323,352 @@ def evalEtaRfCond (env : EtaRfEnv) : EtaRfCond → Bool
   | .daysLt n => decide (env.days < n)
   | .daysGt n => decide (env.days > n)
   | .yyyymmGe n => decide (env.yyyymm ≥ n)
+/-- Atomic factual predicates for Excise Tax Act (E-15) block `eta-input-tax-credits`. -/
+inductive EtaItcFact where
+  | acquiredExclusivelyForPersonalBenefitOfEmployeeOfficerOrRelated
+  | acquiredExclusivelyForResupplyInOrdinaryCourseOfMembershipBusiness
+  | acquiredImportedOrBroughtInExclusivelyForCommercialUse
+  | acquiredImportedOrBroughtInForUseInEndeavour
+  | acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther
+  | acquiredImportedOrBroughtInPrimarilyForCommercialUse
+  | acquiredImportedOrBroughtInPropertyOrService
+  | acquisitionOrImprovementTaxPreviouslyClaimedAsItc
+  | allConsumptionUseOrSupply
+  | allOrSubstantiallyAllConsumptionUseOrSupply
+  | allowanceDeductibleOrWouldBeUnderIta
+  | allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor
+  | amountAlreadyClaimedInS225_1_2BForPrecedingPeriod
+  | amountAlreadyIncludedInS225_1_2AForPrecedingPeriod
+  | appropriatesNonCapitalCommercialPropOrServiceForInsiderNonFmv
+  | appropriatesNonCapitalCommercialPropOrServiceForPersonalUse
+  | assistanceFundsActivityMakingTaxableSuppliesForNoConsideration
+  | auctionSupplyOfPrescribedPropertyForRegistrantOtherwiseTaxable
+  | automobileReimbursementReducesS6OrS15Benefit
+  | becomesRegistrant
+  | becomesRegistrantAtParticularTime
+  | beginsToUsePrimarilyInCommercialActivities
+  | beneficiaryIsRegistrantEntitledToItcOrDivVIRebate
+  | beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax
+  | benefitIsOrWouldBeItaS6_1kOrL
+  | buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial
+  | capitalPersonalPropLastAcqNotPrimarilyForCommercialUse
+  | capitalPersonalPropertyAcqImpOrBroughtIn
+  | capitalPropertyUsedImmediatelyBeforeInCommercialActivities
+  | capitalPropertyUsedPrimarilyInCommercialWhenTaxPayable
+  | ceasesToBeRegistrant
+  | charityAppliedUnderS178_7_2
+  | charityDesignatedUnderS178_7
+  | charityRequestsRevocationInWriting
+  | charityS225_1_6OptOutElectionBecomesEffective
+  | charityS225_1_6OptOutElectionInEffect
+  | claimingWithoutMinisterialDisallowance
+  | collectingBodyOrCollectiveSocietyMakesTaxableSupplyToEligibleRecipient
+  | computingBasicTaxContentOfProperty
+  | considerationAtLeastRegistrantsChargePlusTax
+  | considerationExceedsFmvAtOwnershipTransfer
+  | constructiveImporterReceivesTaxAdjustmentNote
+  | consumedOrUsedInCourseOfEndeavour
+  | deemedCircumstanceAndAllOtherRequiredConditionsExist
+  | deemedCollectedOnLastDayOfFollowingFebruary
+  | deemedCollectedOnLastDayOfRegistrantsTaxYear
+  | deemedImporterUnderS178_8_2
+  | deemedUnderS203ToHaveMadeTaxableSupplyOfVehicleOrAircraft
+  | determiningExtentOfCommercialOrOtherUseInFiscalYear
+  | determiningS225_2_2SamAdjustmentOfSlfi
+  | directSellerProvisionAppliedEarlierToProperty
+  | divIIITaxPaidOrPayableByRegistrantAbsentS178_8_2
+  | engagedInCommercialActivities
+  | engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale
+  | entitledToIncludeInS225_1_2BForPreElectionPeriod
+  | entitledToItaIncludedIncomeOrBusinessIncome
+  | filesPrescribedRevocationNoticeByLastPeriodReturnDueDate
+  | forPostRegistrationCommercialRentOrRoyaltyPeriod
+  | forPostRegistrationCommercialServices
+  | forPreCessationCommercialRentOrRoyaltyPeriod
+  | forPreCessationCommercialServices
+  | forPreRegistrationRentOrRoyaltyPeriod
+  | forPreRegistrationServices
+  | forWorkSpaceInSelfContainedDomesticEstablishmentWhereResiding
+  | givesRiseToItaS6_1aeklOrS15_1Benefit
+  | goodsImportedForRecipientConsumptionUseOrSupply
+  | gstOnlyTaxAppliesUnderS202_4Ai
+  | hadPriorVoluntaryRevocationUnderS178_7_4
+  | importationTaxPayableOrPaidInPeriod
+  | importedToMakeTaxableCommercialServiceSupplyToNonResident
+  | importsGoodsOfUnregisteredNonResident
+  | improvementToCapitalPassengerVehicleOrAircraft
+  | improvementToCapitalPersonalProperty
+  | includedInS225_2_2AForSlfiPeriod
+  | includedInS232_3CreditOrDebitNoteBeforePeriodEnd
+  | incomePayableOrAvailableForPersonalBenefitOfMember
+  | inputAcquiredForMakingFreeSupply
+  | inputConsumedOrUsedForMakingFreeSupply
+  | involvesMakingExemptSupplies
+  | isAccidentAndSicknessInsuranceContract
+  | isAdventureOrConcernInNatureOfTrade
+  | isAgentDeemedSupplyUnderS177_1Or1_2
+  | isBuildingPartWithResidentialUnits
+  | isBusinessCarriedOnByPerson
+  | isCapitalPassengerVehicleOrAircraft
+  | isCharity
+  | isConstructionBidPerformanceMaintenanceOrPaymentBond
+  | isDeemedSupplyUnderS175_1Or181_1Or183_5To6
+  | isDisabilityCareEmploymentTrainingPlacementOrInstructionService
+  | isEmployee
+  | isEmployeeSupplyToEmployerInOfficeOrEmployment
+  | isEntityRegistrantCorpPartnerTrustCharityPubInstOrNpo
+  | isExcludedFinancialActivityParasNToT
+  | isExemptSupply
+  | isFinancialInstitution
+  | isFinancialService
+  | isFloatingHome
+  | isHotelMotelInnBoardingOrLodgingPremises
+  | isInRelationToOfficer
+  | isIndividualEstateTrustCharityPublicInstMunicipalityOrGov
+  | isIndividualOrPartnershipRegistrant
+  | isIndividualOwnedPrimaryResidenceBuilding
+  | isIndividualRegistrant
+  | isInsuranceContractIssuedByInsurer
+  | isItaRegSchIIClass12_14_14_1Or44
+  | isItaRegisteredCaaa
+  | isItaRegisteredCharity
+  | isItaS248_1Office
+  | isItaS6_1bvToVii1AllowanceType
+  | isLfiS149_1aItoXDuringTaxationYear
+  | isListedFinancialActivityParasAToM
+  | isMobileHome
+  | isMobileOrFloatingHomeOrInterestTherein
+  | isMoney
+  | isNoReopByIndividualPersonalTrustOrAllIndivPartnership
+  | isNonQuebecCanadianLandEstateOrInterestInRealProperty
+  | isNonTaxableSupplyPartOfPlatformBusiness
+  | isOfficeOrEmployment
+  | isOfficer
+  | isOrWouldBeItaCapitalProperty
+  | isOrWouldBeItaS15_1ShareholderBenefit
+  | isParticipatingProvinceBenefitUnderS173_1dviBI
+  | isPassengerVehicleOrAircraft
+  | isPlatformArrangedAutomobilePassengerTransportInCanada
+  | isPrescribedAmountForS169_3c
+  | isPrescribedExcludedTaxiBusinessOrActivity
+  | isPrescribedFiThroughoutReportingPeriod
+  | isPrescribedPersonForS259_12DuringPeriod
+  | isPrescribedRegistrantForS199
+  | isPrescribedTaxForS225_2_2Fa
+  | isProfessionCallingTradeManufactureOrUndertaking
+  | isProperty
+  | isPublicInstitution
+  | isQuebecImmovablePropertyOrLease
+  | isRealPersonalTangibleIntangibleRightShareOrChoseInAction
+  | isReceiverIncludingS266_1
+  | isRegistrant
+  | isRegistrantDuringReportingPeriod
+  | isRegularOrContinuousLeaseLicenceActivity
+  | isRegulatedTaxiPassengerTransportBusinessInCanada
+  | isSaleOfRealOrCapitalProperty
+  | isSeparateParcelResidentialUnit
+  | isService
+  | isServiceForMiningActivityS188_2InCanada
+  | isServiceInRespectOfTpp
+  | isShippingServiceSuppliedByCarrier
+  | isSightseeingOrSchoolTransportOperation
+  | isSlfi
+  | isSlfiOfPrescribedClass
+  | isSlfiWhenTaxBecameOrWouldBecomePayable
+  | isSmallSupplier
+  | isSupplyOfPersonsRealProperty
+  | isSupplyUnderS172_2OrS173_1
+  | isTangiblePropertyWarrantyToNonReseller
+  | isTaxDeemedPaidUnderS171_1Or171_1_2Or206Or208
+  | isTaxDeemedPayableUnderS202_4
+  | isTaxableSupply
+  | isTrustTrusteeOrDeceasedPersonalRep
+  | isTrusteeInBankruptcy
+  | itaS6_1eOrS15_1BenefitIncludedInIndivIncome
+  | itcPermittedUnderS193_1Or2
+  | jointS150ElectionInEffectWithOtherPerson
+  | jointS177_1_12RevocationInPrescribedFormWithEffectiveDate
+  | jointS177_1_1ElectionInPrescribedForm
+  | jointS177_1_3AuctionElectionInPrescribedForm
+  | leaseLicenceSupplyPrimarilyForPersonalBenefitOfInsiderOrRelated
+  | leasedVehicleOrAircraftUsedOtherwiseThanPrimarilyCommercial
+  | mainPurposeIsDisabilityEmploymentTrainingPlacementOrInstruction
+  | makesS225_1_6OptOutElection
+  | makesSuppliesOutsideCanadaOrZeroRatedInOrdinaryBusiness
+  | makesTaxableSpecifiedSupplyOutsideCanadaToConstructiveImporter
+  | makesTaxableSupplyForNoOrNominalConsiderationInEndeavour
+  | memberIsCanadianAmateurAthleticsPromotionClub
+  | ministerSatisfiedS178_7_2ConditionsMet
+  | ministerSatisfiedS178_7_2ConditionsNoLongerMet
+  | ministerSatisfiedSufficientRecordsAvailableToEstablishParticularsAndTax
+  | noItaS6IncomeInclusionEvenIfNothingPayable
+  | nonCapitalPropertyHeldImmediatelyBeforeForCommercialActivities
+  | nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities
+  | nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting
+  | nonExemptNonZeroRatedNonSaleSupplyToIndivOrRelated
+  | nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated
+  | nonResidentDeliversOrMakesTppAvailableInCanadaBeforeUse
+  | nonResidentNotRegisteredUnderSubdivD
+  | nonResidentPaidDivIIIOrS179_1Tax
+  | nonResidentProvidesSatisfactoryTaxPaymentEvidence
+  | nonResidentTransfersPossessionToRegistrantForCommercialService
+  | obtainedSufficientDocumentaryEvidenceBeforeFiling
+  | onLastDayOfTaxationYearEndingAfterAcquisition
+  | organizedAndOperatedSolelyForNonProfitPurpose
+  | otherPartIXProvisionDeemsFactsBasedOnCommercialExtent
+  | otherPersonIsPrescribedPersonOrClassForS225_2_4
+  | otherwiseRebatedRefundedRemittedOrRecoveredBeforePeriodEnd
+  | paidAmountAndInterestAtOrBeforeFiling
+  | particularPersonDeemedUnderS180dToHavePaidNonResidentTax
+  | partiesAgreeInPrescribedFormForS178_8_4
+  | passengerVehicleAcqImpOrBroughtInAsCapitalPropInCommercial
+  | passengerVehicleImprovementPushesCostAboveItaS13_7Ceiling
+  | payerConsideredAllowanceReasonableAtPayment
+  | paysRemunerationToOfficer
+  | paysWarrantyReimbursementWithWrittenTaxIndication
+  | postCessationTaxForPreCessationServicesOrRentInOtherActivities
+  | postEffectiveLeaseTaxPreviouslyClaimedAsItc
+  | postEffectiveOperatingTaxPreviouslyClaimedAsItc
+  | preExpansionTaxForPostExpansionServicesOrRentInOtherActivities
+  | prescribedParticipatingProvinceAllowanceCircumstances
+  | prescribedRegistrantInCommercialActivitySuppliesArtistIppOnBehalfOfOther
+  | principalAndAgentJointlyElectInWriting
+  | principalIsRegistrant
+  | priorDisentitlementSolelyForS169_4BeforeFiling
+  | priorItcClaimedForPostCessationServicesOrLeaseInOtherActivities
+  | priorItcClaimedForPostCessationServicesOrRentRoyaltyPeriod
+  | propertyBroughtIntoParticipatingProvinceUnderS220_05
+  | propertyHeldImmediatelyBeforeCessation
+  | propertyHeldImmediatelyBeforeForCommercialActivities
+  | propertyLastSuppliedByLease
+  | propertyLastSuppliedBySale
+  | propertyLastUsedOrAcquiredInS141_01Endeavour
+  | provincialHstOrPrescribedTaxAppliesUnderS202_4AiiToIv
+  | provincialTaxUnderS165_2OrS212_1Payable
+  | purchasedOrLeasedPassengerVehicleOrAircraft
+  | purposeFacilitatesAnyPersonsEndeavour
+  | purposeFacilitatesOtherPersonsPropertyOrService
+  | qualityNatureOrCostReasonableForCommercialActivities
+  | realPropertyIncludesResidentialComplexAndNonResidentialPart
+  | reasonableForPayerToHaveSoConsidered
+  | receivesNonConsiderationAssistanceFromQualifyingPublicBody
+  | recipientIsPublicSectorBodyOrGovBoard
+  | recipientOfSpecifiedSupplyMadeOutsideCanada
+  | recipientSuppliedGoodsOutsideCanadaBeforeRelease
+  | registrantActsAsAuctioneerAndAgentInCommercialActivityForTppAuction
+  | registrantActsAsBillingAgentChargingAndCollectingWithoutSupplyAgency
+  | registrantActsAsNonAuctionAgentForTaxCollectingSupplierNon177_1d
+  | registrantAgentActsInCommercialActivity
+  | registrantMakesFmvTaxableSupplyToIndividualDueInPeriod
+  | registrationAppliesToOtherCommercialActivities
+  | registrationBeginsToApplyToOtherCommercialActivities
+  | registrationCeasesToApplyToOtherCommercialActivities
+  | regularlySuppliesSpecifiedServicesPerformedByIndividualsWithDisabilities
+  | reimbursementForPartnershipMemberInput
+  | reimbursementPaidAfterMemberFiledS238ReturnClaimingItc
+  | reportedAtLeast3MonthsBeforeS298_1Expiry
+  | reportedPriorErrorInWritingAtOrBeforeFiling
+  | reportedSelfAssessedSupplyTaxInReturn
+  | requiredToSelfAssessOrReportSupplyTaxInReturn
+  | s141_02FinancialInstitutionAllocationApplies
+  | s155_1NonArmsLengthFmvRuleApplies
+  | s15_1WithYearEndResidenceInParticipatingProvince
+  | s167BusinessAssetElectionApplies
+  | s169_2AppliesToImportedGoods
+  | s170BarredItcOnLastAcqOrImp
+  | s171_1Applies
+  | s173AppliesToAppropriatedPropertyOrService
+  | s173_1dExclusionIToIVApplies
+  | s173_2ElectionBecomesEffectiveInPeriod
+  | s173_2ElectionInEffect
+  | s175_2PartnershipReturnFilingExclusionApplies
+  | s177_1_3PrescribedAuctionElectionApplies
+  | s178_8_3AgreementEnteredForPreviousImportation
+  | s178_8_3AgreementInEffect
+  | s178_8_4Or7Or8Or9DisappliesS178_8_2
+  | s178_8_5AgreementInEffect
+  | s180OrS211_23_1ciDeemsTaxPaidEqualToDivIIITax
+  | s199_1ExcludesProperty
+  | s225_2_4ElectionInPrescribedForm
+  | s225_2_4ElectionMadeBySlfi
+  | s225_2_6_1RevocationInPrescribedForm
+  | s263_01WouldBarRebateToConstructiveImporter
+  | s272_1_2bAppliesToInput
+  | s6_1aOrEWithLastEstablishmentInParticipatingProvince
+  | specifiedImporterIdentifiedUnderCustomsActS32AndPaidDivIIITax
+  | specifiedImporterIssuesTaxAdjustmentNoteWithinReasonableTime
+  | substantiallyAllConsumptionOrUseInCommercialActivities
+  | substantiallyAllConsumptionOrUseInNonCommercialActivities
+  | substantiallyAllDayAuctionConsiderationFromElectedPrescribedProp
+  | substantiallyAllIntendedUseOnAcqImpBringInCommercial
+  | substantiallyAllIntendedUseOnAcqImpBringInNonCommercial
+  | substantiallyAllLeasesProvideShortTermPossession
+  | substantiallyAllSuppliesAreTaxableSupplies
+  | supplierAndRegistrantNotAtArmsLength
+  | suppliesMadeByAnotherSlfi
+  | supplyIncludesCopyrightActS82LevyCollectionOrDistribution
+  | supplyMadeInParticipatingProvince
+  | supplyOfDiningRecreationalOrSportingClubMembership
+  | taxBecamePayableBeforeBecomingRegistrant
+  | taxBecomesPayableAfterBecomingRegistrant
+  | taxBecomesPayableAfterCessation
+  | taxBecomesPayableOrPaidWithoutBecomingPayableInPeriod
+  | taxCalculatedOnReasonableConsiderationOrValue
+  | taxExemptUnderOtherActOrLaw
+  | taxRelatesToPostEffectiveOperatingPropertyOrServices
+  | unclaimedPreElectionItcOrSpecifiedSupplyDeduction
+  | usedExclusivelyInCommercialThroughoutPeriodUntilImprovementTax
+  | usesCapitalMusicalInstrumentInEmploymentOrPartnershipBusiness
+  | wasSmallSupplierImmediatelyBefore
+  | workSpaceIsPrincipalPlaceOfBusiness
+  | workSpaceUsedExclusivelyToEarnBusinessIncome
+  | workSpaceUsedRegularlyAndContinuouslyToMeetClients
+  | workerPaidTaxOnInputForPersonsActivitiesAndReimbursed
+  deriving Repr, DecidableEq, BEq
+
+/-- Decidable condition DSL for Excise Tax Act (E-15) block `eta-input-tax-credits`.
+    Calendar-day counts (`daysLt`, `daysLe`, `daysGt`, `daysGe`) measure elapsed days
+    (e.g., s. 178.7(3)-(4) 365-day lookback ending immediately before the effective day
+    excludes `days <= 365`, whereas s. 225.2(6.1) requires `days >= 365`).
+    Year-month boundaries (`yyyymmLt`, `yyyymmGe`) are exact for month-start cutoffs
+    (July 1, 2006 = `200607`; January 1, 2008 = `200801`). -/
+inductive EtaItcCond where
+  | fact (f : EtaItcFact)
+  | not (c : EtaItcCond)
+  | and (a b : EtaItcCond)
+  | or (a b : EtaItcCond)
+  | yyyymmLt (n : Nat)
+  | yyyymmGe (n : Nat)
+  | daysLt (n : Nat)
+  | daysLe (n : Nat)
+  | daysGt (n : Nat)
+  | daysGe (n : Nat)
+  | costLe (limit : Int)
+  | completedYearsGe (n : Nat)
+  deriving Repr, DecidableEq, BEq
+
+/-- Evaluation environment for `EtaItcCond`. -/
+structure EtaItcEnv where
+  facts : List EtaItcFact := []
+  yyyymm : Nat := 0
+  days : Nat := 0
+  cost : Int := 0
+  completedYears : Nat := 0
+  deriving Repr, DecidableEq
+
+/-- Decidable evaluator for `EtaItcCond`. -/
+def evalEtaItcCond (env : EtaItcEnv) : EtaItcCond → Bool
+  | .fact f => env.facts.contains f
+  | .not c => !(evalEtaItcCond env c)
+  | .and a b => evalEtaItcCond env a && evalEtaItcCond env b
+  | .or a b => evalEtaItcCond env a || evalEtaItcCond env b
+  | .yyyymmLt n => decide (env.yyyymm < n)
+  | .yyyymmGe n => decide (env.yyyymm ≥ n)
+  | .daysLt n => decide (env.days < n)
+  | .daysLe n => decide (env.days ≤ n)
+  | .daysGt n => decide (env.days > n)
+  | .daysGe n => decide (env.days ≥ n)
+  | .costLe limit => decide (env.cost ≤ limit)
   | .completedYearsGe n => decide (env.completedYears ≥ n)
 
 /-- One hand-encoded rule. `provision` is the designation of
@@ -5398,6 +5744,7 @@ structure Rule where
   sredCond : Option SredCond := none
   ogrCond : Option OgrCond := none
   etaRfCond : Option EtaRfCond := none
+  etaItcCond : Option EtaItcCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
