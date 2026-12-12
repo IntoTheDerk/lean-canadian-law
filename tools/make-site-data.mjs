@@ -338,27 +338,46 @@ const submissions = { counts: { open: open.length, unreviewed: open.filter(p => 
 // claim ended. The derivation is mechanical, in this order:
 // (1) An open claim issue is a claim that stands: state held, with
 //     closed, pr, and reason all null.
-// (2) A closed claim issue first looks for its closing pull
+// (2) A closed claim issue first looks for a Steward ruling on the
+//     issue itself: a comment by the repo owner carrying one of the
+//     tight ruling forms below, latest first, duplicate tested
+//     before released. A Steward ruling on the issue is the
+//     authority for released and duplicate claims, so this step
+//     runs before the closing pull request step: a pull request
+//     body can reference a claim for many reasons (a registry
+//     update, a history change) without completing it, and claims
+//     #129 and #26 were first published as completed that way, by
+//     pull requests #869 and #877 naming them, though both claims
+//     were released on their issues. The ruling forms are tight on
+//     purpose: the loose word tests this step replaces read a
+//     waitlist sentence about a possible future release as a
+//     release ruling (claims #605 and #650). The duplicate forms
+//     are "closed as the duplicate", "is the duplicate",
+//     "duplicate of #N", and "this claim cannot stand" (the
+//     Dec 11, 2026 duplicate closures ruled a later claim dead in
+//     those words when an earlier claim already held its block).
+//     The release forms are "this claim is released", "releasing
+//     this claim", "claim releases on", "release the claims that
+//     have no code", and "released under the 48". A comment counts
+//     as a ruling comment when its author is the repo owner and it
+//     carries a ruling form, or carries the Steward mark (both
+//     forms on the record, "I'm Steward." and "I am Steward.",
+//     count; the mark alone assigns no state, and requiring the
+//     first form lost claim #152, whose ruling comment opens with
+//     the second). The first comment carrying a ruling form
+//     decides, and reason is the single sentence of that comment
+//     containing the matched form, trimmed and capped at 200
+//     characters, taken from the record only.
+// (3) With no ruling, the issue looks for its closing pull
 //     request: a merged pull request whose body closes, fixes, or
 //     resolves the issue, or whose claim reference names it (the
 //     closingPrFor match the lift record uses), with merged_at on
 //     the issue's closing date. Found, the state is completed and
 //     pr is that pull request's number.
-// (3) With no closing pull request, the issue's Steward comments
-//     decide, latest first. A Steward comment here is one authored
-//     by the repo owner whose body contains "I'm Steward." (claim
-//     comments open "I'm Steward. I review claims and pull
-//     requests", a different mark from the pull request one). In
-//     each comment, duplicate is tested before released: a body
-//     matching /duplicat/i makes the state duplicate; a body
-//     matching /releas/i, or /48.?hour/i together with /lease|lapsed/i,
-//     makes it released. The first comment that matches either test
-//     decides, and reason is the single sentence of that comment
-//     containing the matched word, trimmed and capped at 200
-//     characters, taken from the record only.
-// (4) A closed claim with neither a closing pull request nor a
-//     deciding Steward comment is state closed, with pr and reason
-//     null.
+// (4) A closed claim with neither a ruling nor a closing pull
+//     request is state closed, with pr and reason null. (Claim
+//     #649 stands here: its claimant closed it with no comment on
+//     the issue, so no ruling exists for any scan to find.)
 // Closed claim issues come from the paginated closed-issues list
 // the lifter record already fetched (closedIssuesForLifts); the
 // block is parsed with the same title match the open claims use,
@@ -366,7 +385,9 @@ const submissions = { counts: { open: open.length, unreviewed: open.filter(p => 
 // claims, like "Claim: lean-yukon-law") never enter. The merged
 // pull request list is mergedPrsForLifts, the same paginated list;
 // the capped contributors list further down stays untouched.
-const stewardClaimMark = "I'm Steward.";
+const stewardClaimMarks = ["I'm Steward.", "I am Steward."];
+const duplicateRulings = [/closed as (?:the |a )?duplicate/i, /is the duplicate/i, /duplicate of #\d+/i, /this claim cannot stand/i];
+const releaseRulings = [/this claim is released/i, /releasing this claim/i, /claim releases on/i, /release the claims that have no code/i, /released under the 48/i];
 const closedClaimIssues = (closedIssuesForLifts || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
   return { number: i.number, block: m ? m[1] : null, author: i.user.login, createdAt: i.created_at.slice(0, 10), closedAt: i.closed_at ? i.closed_at.slice(0, 10) : null };
@@ -378,23 +399,22 @@ for (const c of claims) {
 }
 for (const c of closedClaimIssues) {
   let state = "closed", pr = null, reason = null;
-  const closer = closingPrFor(c.number);
-  if (closer && closer.merged_at.slice(0, 10) === c.closedAt) {
-    state = "completed"; pr = closer.number;
-  } else {
-    const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${c.number}/comments?per_page=100`) || [];
-    const stewardComments = comments.filter(x => x.user && x.user.login === OWNER && x.body && x.body.includes(stewardClaimMark))
-      .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
-    for (const cm of stewardComments) {
-      let kw = null;
-      if (/duplicat/i.test(cm.body)) { state = "duplicate"; kw = /duplicat/i; }
-      else if (/releas/i.test(cm.body)) { state = "released"; kw = /releas/i; }
-      else if (/48.?hour/i.test(cm.body) && /lease|lapsed/i.test(cm.body)) { state = "released"; kw = /48.?hour|lease|lapsed/i; }
-      if (!kw) continue;
-      const sentence = cm.body.split(/(?<=[.!?])\s+/).find(s => kw.test(s)) || "";
-      reason = sentence.trim().slice(0, 200) || null;
-      break;
-    }
+  const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${c.number}/comments?per_page=100`) || [];
+  const rulingComments = comments.filter(x => x.user && x.user.login === OWNER && x.body &&
+    (stewardClaimMarks.some(m => x.body.includes(m)) || duplicateRulings.some(p => p.test(x.body)) || releaseRulings.some(p => p.test(x.body))))
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+  for (const cm of rulingComments) {
+    let kw = null;
+    for (const p of duplicateRulings) if (p.test(cm.body)) { state = "duplicate"; kw = p; break; }
+    if (!kw) for (const p of releaseRulings) if (p.test(cm.body)) { state = "released"; kw = p; break; }
+    if (!kw) continue;
+    const sentence = cm.body.split(/(?<=[.!?])\s+/).find(s => kw.test(s)) || "";
+    reason = sentence.trim().slice(0, 200) || null;
+    break;
+  }
+  if (state === "closed") {
+    const closer = closingPrFor(c.number);
+    if (closer && closer.merged_at.slice(0, 10) === c.closedAt) { state = "completed"; pr = closer.number; }
   }
   claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: c.closedAt, state, pr, reason });
 }
