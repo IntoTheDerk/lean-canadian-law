@@ -2382,6 +2382,17 @@ inductive StudentStatus where
 /-- Designated rural or remote community professions eligible for student
     loan forgiveness under S-22.7 s. 9.2(1) paragraphs (a) through (m). -/
 inductive RuralProfession where
+/-- Terms whose definitions in the Canada Student Financial Assistance Act
+    (`S-22.7`, s. 2(2)) are assigned by the regulations (`csfa-repayment`
+    block's 19 encoded s. 2(2) regulatory-pointer definitions, plus
+    `otherTerm` for terms outside this list). -/
+inductive CsfaRegDefinedTerm where
+  | otherTerm
+  | borrower
+  | studentLoan
+  | fullTimeStudent
+  | partTimeStudent
+  | loanYear
   | familyPhysician
   | nurse
   | nursePractitioner
@@ -2733,6 +2744,124 @@ def evalCapGainCond (c : CapGainCase) : CapGainCond → Bool
   | .and a b => evalCapGainCond c a && evalCapGainCond c b
   | .or a b => evalCapGainCond c a || evalCapGainCond c b
   | .not a => !evalCapGainCond c a
+  | underservedRuralOrRemoteCommunity
+  deriving DecidableEq, Repr
+
+/-- The 13 designated rural/remote professions eligible for Canada Student Loan
+    forgiveness under S-22.7 s. 9.2(1)(a)–(m), plus `otherProfession` for
+    non-listed occupations. -/
+inductive CsfaRuralProfession where
+  | otherProfession
+  | familyPhysician
+  | nurse
+  | nursePractitioner
+  | earlyChildhoodEducator
+  | dentist
+  | dentalHygienist
+  | pharmacist
+  | midwife
+  | teacher
+  | socialWorker
+  | psychologist
+  | personalSupportWorker
+  | physiotherapist
+  deriving DecidableEq, Repr
+
+/-- Atomic statutory facts for the Canada Student Financial Assistance Act
+    repayment block (`csfa-repayment`, `S-22.7` ss. 2, 7–9.4, 20.1). Each
+    constructor corresponds to an enacted statutory element in the verbatim
+    English and French Act texts. -/
+inductive CsfaRepayFact where
+  | memberOfPrivyCouncilForCanada
+  | designatedByGovernorInCouncilAsMinister
+  | bankActFinancialInstitution
+  | otherCorporation
+  | partyToS5AgreementWithMinister
+  | isFormOrFormInformation
+  | prescribedByMinister
+  | prescribedByRegulations
+  | usedInCsfaAct
+  | loanYearBeforeS2InForce
+  | isBorrowerOnStudentLoan
+  | interestAccruedOnLoan
+  | inPeriodOfStudiesAsFtOrPtStudent
+  | loanMadeToFullTimeStudent
+  | ceasedFullTimeStudent
+  | loanMadeToPartTimeStudent
+  | ceasedAllStudiesFtAndPt
+  | loanPrescribedUnderS15_1_j
+  | agreementWithLenderForInterest
+  | agreementWithProvinceForProvincialLoanInterest
+  | borrowerReferredToInS15_1_k2Reg
+  | s9_1AgreementExists
+  | isPrivacyActS3PersonalInfo
+  | underControlOfPrivacyActGovInstitution
+  | informationRequested
+  | forS15_1_k1_k2_k3RegPurpose
+  | meetsS9_2PrescribedConditions
+  | beginsWorkInUnderservedRuralOrRemoteCommunity
+  | forgivenessGrantedUnderS9_2_1
+  | isPrescribedEffectiveDay
+  | forS9_2_1Purposes
+  | counterpartyIsLender
+  | agreementForPurchaseOfLendersStudentLoan
+  | loanReferredToInFormerS7_1_a
+  | ceasedFullTimeWithin6MonthsBeforeS325InForce
+  | loanReferredToInFormerS7_1_b
+  | ceasedAllStudiesWithin6MonthsBeforeS325InForce
+  | onOrAfterS325InForce
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Canada Student Financial Assistance Act
+    repayment (`S-22.7`, `csfa-repayment`) conditions.
+    - `yyyymmdd`: Gregorian calendar date encoded as `YYYYMMDD` (e.g.
+      `20230401` for April 1, 2023; `20200330` for March 30, 2020). Zero is
+      guarded as invalid in `dateBefore`.
+    - `monthsAfterCessation`: calendar months elapsed after the month in which
+      the borrower ceased full-time study (or all study for part-time loans):
+      `0` = month of cessation, `6` = sixth month after cessation (ss. 7(2),
+      20.1), `7` = seventh month after cessation (s. 8).
+    - `regTerm`: s. 2(2) regulatory-pointer term under evaluation.
+    - `profession`: borrower's rural/remote occupation under s. 9.2(1)(a)–(m). -/
+structure CsfaRepayCase where
+  yyyymmdd : Nat := 0
+  monthsAfterCessation : Nat := 0
+  regTerm : CsfaRegDefinedTerm := .otherTerm
+  profession : CsfaRuralProfession := .otherProfession
+  facts : List CsfaRepayFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic CSFA repayment fact holds for a case. -/
+def csfaRepayFactHolds (c : CsfaRepayCase) (f : CsfaRepayFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for the CSFA repayment block (`csfa-repayment`,
+    `S-22.7` ss. 2, 7–9.4, 20.1). -/
+inductive CsfaRepayCond where
+  | hasFact : CsfaRepayFact → CsfaRepayCond
+  | hasRegTerm : CsfaRegDefinedTerm → CsfaRepayCond
+  | hasProfession : CsfaRuralProfession → CsfaRepayCond
+  | dateOnOrAfter : Nat → CsfaRepayCond
+  | dateBefore : Nat → CsfaRepayCond
+  | dateBetween : Nat → Nat → CsfaRepayCond
+  | monthsAfterCessationAtMost : Nat → CsfaRepayCond
+  | and : CsfaRepayCond → CsfaRepayCond → CsfaRepayCond
+  | or : CsfaRepayCond → CsfaRepayCond → CsfaRepayCond
+  | not : CsfaRepayCond → CsfaRepayCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed CSFA repayment condition against a `CsfaRepayCase`. -/
+def evalCsfaRepayCond (c : CsfaRepayCase) : CsfaRepayCond → Bool
+  | .hasFact f => csfaRepayFactHolds c f
+  | .hasRegTerm t => c.regTerm == t
+  | .hasProfession p => c.profession == p
+  | .dateOnOrAfter d => d ≤ c.yyyymmdd
+  | .dateBefore d => 0 < c.yyyymmdd && c.yyyymmdd < d
+  | .dateBetween lo hi => lo ≤ c.yyyymmdd && c.yyyymmdd ≤ hi
+  | .monthsAfterCessationAtMost n => c.monthsAfterCessation ≤ n
+  | .and a b => evalCsfaRepayCond c a && evalCsfaRepayCond c b
+  | .or a b => evalCsfaRepayCond c a || evalCsfaRepayCond c b
+  | .not a => !evalCsfaRepayCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -2770,6 +2899,8 @@ def evalCapGainCond (c : CapGainCase) : CapGainCond → Bool
     
     where the rule has been lifted; `capGainCond` carries the
     typed `CapGainCond` for ITA capital gains core rules; the
+    where the rule has been lifted; `csfaRepayCond` carries
+    the typed `CsfaRepayCond` for CSFA repayment rules; the
     prose stays in `conditions` either way. -/
 structure Rule where
   id : String
@@ -2798,6 +2929,7 @@ structure Rule where
   eiCond : Option EiCond := none
   csfaCond : Option CsfaCond := none
   capGainCond : Option CapGainCond := none
+  csfaRepayCond : Option CsfaRepayCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
