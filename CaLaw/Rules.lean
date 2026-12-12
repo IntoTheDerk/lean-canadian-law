@@ -1256,6 +1256,135 @@ def evalLossCond (c : LossCase) : LossCond → Bool
   | .and a b => evalLossCond c a && evalLossCond c b
   | .or a b => evalLossCond c a || evalLossCond c b
   | .not a => !(evalLossCond c a)
+/-- Taxpayer or person entity kind for Income Tax Act Part I administration
+    rules (ss. 150(1), 150(1.1), 162(7), 165(1)): distinguishes individuals,
+    graduated rate estates, other estates/trusts, corporations, corporate
+    registered charities (s. 150(1.1)(a)), charitable trusts that are
+    registered charities (filing under s. 150(1)(c) as trusts, exempt under
+    s. 162(7), not covered by s. 150(1.1)(a)), and partnerships. -/
+inductive AdminEntityKind where
+  | individual
+  | graduatedRateEstate
+  | otherEstateOrTrust
+  | corporation
+  | registeredCharityCorp
+  | registeredCharityTrust
+  | partnership
+  deriving DecidableEq, Repr
+
+/-- Typed statutory facts for Income Tax Act Part I administration, filing,
+    assessment, interest, penalties, refunds, objections, Tax Court appeals,
+    taxpayer relief, record retention, and information requirements
+    (I-3.3, ss. 150, 152, 158, 161-166.1, 169, 220, 230, 231.2).
+    No string atoms: every fact is an explicit constructor grounded in
+    both the English and French statutory text. -/
+inductive AdminFact where
+  -- Filing duties and exceptions (ss. 150(1), 150(1.1), 150(2))
+  | exemptUnderS150_1_1
+  | corpMeetsS150_1_aTrigger
+  | designatedPersonUnderS150_1_e
+  | s150_1_2OverrideApplies
+  | registeredCharityThroughoutYear
+  | partITaxPayableForYear
+  | residentWithGainOrCapitalDisposition
+  | nonResidentWithNonExcludedGainOrTcpDisposition
+  | positiveHbpOrLlpBalanceAtYearEnd
+  | ministerSentDemandForReturn
+  -- Assessments and reassessments (ss. 152(2), 152(4), 158)
+  | ministerExaminedReturn
+  | withinNormalReassessmentPeriod
+  | ministerNotifyingNoTaxPayable
+  | s152_4_a_MisrepFraudOrWaiver
+  | s152_4_b_to_b95_ExtendedException
+  | s152_4_c_or_c1_AdditionalWaiver
+  | s152_4_d_ProvincialReassessment
+  | ministerMailedNoticeOfAssessmentPayable
+  -- Interest and penalties (ss. 161(1), 162(1), 162(2), 162(7), 163(1.1))
+  | afterBalanceDueDay
+  | totalTaxesPayableExceedAmountsPaidAndApplied
+  | failedToFileAsRequiredByS150_1
+  | priorS162_1Or2PenaltyIn3PrecedingYears
+  | failedToFileRequiredInfoReturn
+  | failedToComplyWithStatutoryDuty
+  | otherPenaltyProvisionAppliesOutsideCarveout
+  | liableToPenaltyUnderS163_1
+  -- Refunds (s. 164(1)(b) mandatory duty)
+  | returnFiledWithin3YearsOfYearEnd
+  | noticeOfAssessmentSent
+  | writtenRefundApplicationWithinS152_4Excl4a
+  -- Objections, extensions, and Tax Court appeals (ss. 165(1), 165(3), 166.1(1), 166.1(7), 169(1))
+  | noticeOfObjectionInWritingWithReasonsAndFacts
+  | assessmentIsForTaxationYear
+  | withinOneYearAfterFilingDueDate
+  | ministerReceivedNoticeOfObjectionUnderS165
+  | timeExpiredWithoutS165ObjectionOrS245_6Request
+  | extensionAppWithinOneYearOfExpiry
+  | unableToActOrInstructWithinLimit
+  | hadBonaFideIntentionWithinLimit
+  | justAndEquitableToGrantExtension
+  | extensionAppMadeAsSoonAsPermitted
+  | servedNoticeOfObjectionUnderS165
+  | ministerConfirmedOrReassessed
+  | ministerNotifiedDispositionOfObjection
+  -- Taxpayer relief, records, and information requirements (ss. 220(3.1), 230(4), 231.2(1))
+  | ministerActsOnOwnInitiative
+  | taxpayerOrPartnershipAppliedForRelief
+  | requiredByS230ToKeepRecords
+  | relatesToUnnamedPersons
+  | hasS231_2_3JudicialAuthorization
+  | purposeIsActAdminOrEnforcement
+  | purposeIsListedInternationalAgreement
+  | purposeIsTaxTreaty
+  deriving DecidableEq, Repr
+
+/-- Typed case fixture for evaluating Income Tax Act Part I administration
+    conditions. `ministerActionYearsAfterYearEnd` counts calendar years after
+    tax year / fiscal period end when the Minister acts on own initiative under
+    s. 220(3.1); `reliefApplicationYearsAfterYearEnd` counts calendar years
+    after year end when the taxpayer or partnership makes the s. 220(3.1)
+    application (which the Minister may decide after year 10). -/
+structure AdminCase where
+  entityKind : AdminEntityKind := .individual
+  daysSinceAssessmentNotice : Nat := 999
+  daysSinceConfirmationNotice : Nat := 999
+  completeDaysElapsedSinceObjection : Nat := 0
+  ministerActionYearsAfterYearEnd : Nat := 99
+  reliefApplicationYearsAfterYearEnd : Nat := 99
+  facts : List AdminFact := []
+  deriving DecidableEq, Repr
+
+/-- Test whether a typed ITA administration fact holds. -/
+def adminFactHolds (c : AdminCase) (f : AdminFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition AST for Income Tax Act Part I administration rules
+    (I-3.3, ss. 150, 152, 158, 161-166.1, 169, 220, 230, 231.2).
+    Additive to `Cond`; existing ITA blocks are unchanged. -/
+inductive AdminCond where
+  | entityKindIs : AdminEntityKind → AdminCond
+  | hasFact : AdminFact → AdminCond
+  | daysSinceAssessmentNoticeAtMost : Nat → AdminCond
+  | daysSinceConfirmationNoticeAtMost : Nat → AdminCond
+  | completeDaysElapsedSinceObjectionAtLeast : Nat → AdminCond
+  | ministerActionYearsAtMost : Nat → AdminCond
+  | reliefApplicationYearsAtMost : Nat → AdminCond
+  | and : AdminCond → AdminCond → AdminCond
+  | or : AdminCond → AdminCond → AdminCond
+  | not : AdminCond → AdminCond
+  deriving DecidableEq, Repr
+
+/-- Kernel-reducible evaluator for `AdminCond`. -/
+def evalAdminCond (c : AdminCase) : AdminCond → Bool
+  | .entityKindIs k => c.entityKind == k
+  | .hasFact f => adminFactHolds c f
+  | .daysSinceAssessmentNoticeAtMost d => c.daysSinceAssessmentNotice ≤ d
+  | .daysSinceConfirmationNoticeAtMost d => c.daysSinceConfirmationNotice ≤ d
+  | .completeDaysElapsedSinceObjectionAtLeast d => d ≤ c.completeDaysElapsedSinceObjection
+  | .ministerActionYearsAtMost y => c.ministerActionYearsAfterYearEnd ≤ y
+  | .reliefApplicationYearsAtMost y => c.reliefApplicationYearsAfterYearEnd ≤ y
+  | .and a b => evalAdminCond c a && evalAdminCond c b
+  | .or a b => evalAdminCond c a || evalAdminCond c b
+  | .not a => !(evalAdminCond c a)
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -1279,7 +1408,8 @@ def evalLossCond (c : LossCase) : LossCond → Bool
     also defaults to none. The field `insolvencyCond`
     defaults to none the same way, for a condition lifted
     over an `InsolvencyMatter` rather than a `Taxpayer`.
-    It does not replace `cond`. -/
+    It does not replace `cond`. `adminCond` is the additive
+    typed condition field for ITA administration rules. -/
 structure Rule where
   id : String
   provision : String
@@ -1299,6 +1429,7 @@ structure Rule where
   benefitCond : Option BenefitCond := none
   insolvencyCond : Option InsolvencyCond := none
   lossCond : Option LossCond := none
+  adminCond : Option AdminCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
