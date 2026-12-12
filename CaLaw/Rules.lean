@@ -2382,6 +2382,22 @@ inductive StudentStatus where
 /-- Designated rural or remote community professions eligible for student
     loan forgiveness under S-22.7 s. 9.2(1) paragraphs (a) through (m). -/
 inductive RuralProfession where
+  | familyPhysician
+  | nurse
+  | nursePractitioner
+  | earlyChildhoodEducator
+  | dentist
+  | dentalHygienist
+  | pharmacist
+  | midwife
+  | teacher
+  | socialWorker
+  | psychologist
+  | personalSupportWorker
+  | physiotherapist
+  | otherProfession
+  deriving DecidableEq, Repr
+
 /-- Terms whose definitions in the Canada Student Financial Assistance Act
     (`S-22.7`, s. 2(2)) are assigned by the regulations (`csfa-repayment`
     block's 19 encoded s. 2(2) regulatory-pointer definitions, plus
@@ -2406,7 +2422,7 @@ inductive CsfaRegDefinedTerm where
   | psychologist
   | personalSupportWorker
   | physiotherapist
-  | otherProfession
+  | underservedRuralOrRemoteCommunity
   deriving DecidableEq, Repr
 
 /-- Statutory category of a student loan under S-22.7: guaranteed/prescribed
@@ -2744,8 +2760,6 @@ def evalCapGainCond (c : CapGainCase) : CapGainCond → Bool
   | .and a b => evalCapGainCond c a && evalCapGainCond c b
   | .or a b => evalCapGainCond c a || evalCapGainCond c b
   | .not a => !evalCapGainCond c a
-  | underservedRuralOrRemoteCommunity
-  deriving DecidableEq, Repr
 
 /-- The 13 designated rural/remote professions eligible for Canada Student Loan
     forgiveness under S-22.7 s. 9.2(1)(a)–(m), plus `otherProfession` for
@@ -3460,6 +3474,13 @@ def evalEiPremCond (c : EiPremCase) : EiPremCond → Bool
   | .not a => !evalEiPremCond c a
 /-- Payment quarter start month (`YYYYMM` or quarter selector) for `oas-allowance`. -/
 inductive OasPaymentQuarter where
+  | april
+  | july
+  | october
+  | january
+  | unspecified
+  deriving DecidableEq, Repr
+
 /-- Payment quarter selector for `oas-gis` (`O-9` Part II, s. 2 adjustment quarters). -/
 inductive OasGisQuarter where
   | april
@@ -3476,13 +3497,6 @@ inductive OasAllowFact where
   | computedUnderIta
   | adjustedByS2IncomeParagraphs
   | paraCDeductionsLimitedToIncludedAmounts
-/-- Atomic legal facts for the Old Age Security Act (`O-9`) Part II
-    Guaranteed Income Supplement block (`oas-gis`, ss. 2, 2.1, 10–18.2). -/
-inductive OasGisFact where
-  | cohabitingInConjugalRelationship
-  | singleCombinedAmountAcrossAllEmployments
-  | itaS121AndS126_7InputsSupplied
-  | computedUnderItaWithS2Adjustments
   | isSpeciallyQualifiedIndividual
   | pensionOrAllowancePayableByMarch1996
   | pensionOrAllowancePayableByJan2001
@@ -3583,98 +3597,17 @@ inductive OasGisFact where
   | s14AndS15InfoAlreadySubmittedForPartIISupp
   deriving DecidableEq, Repr
 
-/-- Typed case record for evaluating Old Age Security Act (`O-9`) Part III
-    conditions (`oas-allowance`, ss. 2, 19–26).
-    - `cohabitationMonths`: continuous conjugal cohabitation in months (s. 2: `≥ 12`).
-    - `paymentQuarter`: quarter selector for s. 2 first/second adjustment quarters.
-    - `yyyymm`: benefit month encoded as `YYYYMM` (zero-guarded `≥ 190001` on `<` checks).
-    - `paymentQuarterStartYyyymm`: payment quarter start month as `YYYYMM`.
-    - `separationYyyymmdd`: separation start date as `YYYYMMDD` (s. 19(1): `> 19990630`).
-    - `monthsSinceSeparation`: months before payment month (s. 19(1): `≤ 3`).
-    - `ageYears`: applicant age in whole years (ss. 19(1)(b), 21(1)(a): `60 ≤ age < 65`; s. 21(8): `≥ 65`).
-    - `canadaResYearsAfter18`: aggregate residence years in Canada after age 18 (`< 10`, `≥ 10`, `≥ 20`).
-    - `monthsBeforeAppOrWaiver`: months before application receipt/deemed/waiver month (`> 11`).
-    - `consecutiveAbsenceMonthsPrior`: consecutive months outside Canada before benefit month (`≥ 6`).
-    - `prisonSentenceDays`: provincial prison sentence length in days (`> 90`).
-    - `becameSurvivorYyyymmdd`: date person became survivor as `YYYYMMDD` (zero-guarded `< 19980101`).
-    - `monthlyIncomeCents` / `incomeThresholdCents`: monthly (joint or survivor) income and
-      rounded 4/3 pension-equivalent threshold in cents (ss. 22(3)/(4)). -/
-structure OasAllowCase where
-  cohabitationMonths : Nat := 0
-  paymentQuarter : OasPaymentQuarter := .unspecified
-  yyyymm : Nat := 0
-  paymentQuarterStartYyyymm : Nat := 0
-  separationYyyymmdd : Nat := 0
-  monthsSinceSeparation : Nat := 0
-  ageYears : Nat := 0
-  canadaResYearsAfter18 : Nat := 0
-  monthsBeforeAppOrWaiver : Nat := 0
-  consecutiveAbsenceMonthsPrior : Nat := 0
-  prisonSentenceDays : Nat := 0
-  becameSurvivorYyyymmdd : Nat := 0
-  monthlyIncomeCents : Nat := 0
-  incomeThresholdCents : Nat := 0
-  facts : List OasAllowFact := []
-  deriving DecidableEq, Repr
-
-/-- Whether an atomic OAS Part III fact holds for a case. -/
-def oasAllowFactHolds (c : OasAllowCase) (f : OasAllowFact) : Bool :=
-  c.facts.contains f
-
-/-- Typed condition language for Old Age Security Act (`O-9`) Part III
-    (`oas-allowance`, ss. 2, 19–26). Each rule's `oasAllowCond` evaluates to
-    `true` when that rule's operative legal effect is triggered. -/
-inductive OasAllowCond where
-  | hasFact : OasAllowFact → OasAllowCond
-  | cohabitationMonthsAtLeast : Nat → OasAllowCond
-  | paymentQuarterIsSpecified : OasAllowCond
-  | yyyymmAfter : Nat → OasAllowCond
-  | yyyymmBefore : Nat → OasAllowCond
-  | paymentQuarterStartEq : Nat → OasAllowCond
-  | paymentQuarterStartAfter : Nat → OasAllowCond
-  | separationDateAfter : Nat → OasAllowCond
-  | monthsSinceSeparationAtMost : Nat → OasAllowCond
-  | ageInRange : Nat → Nat → OasAllowCond
-  | ageAtLeast : Nat → OasAllowCond
-  | canadaResYearsBelow : Nat → OasAllowCond
-  | canadaResYearsAtLeast : Nat → OasAllowCond
-  | monthsBeforeAppOrWaiverAbove : Nat → OasAllowCond
-  | consecutiveAbsenceMonthsAtLeast : Nat → OasAllowCond
-  | prisonSentenceDaysAbove : Nat → OasAllowCond
-  | becameSurvivorDateBefore : Nat → OasAllowCond
-  | monthlyIncomeIsZero : OasAllowCond
-  | monthlyIncomePositiveAtMostThreshold : OasAllowCond
-  | monthlyIncomeAboveThreshold : OasAllowCond
-  | and : OasAllowCond → OasAllowCond → OasAllowCond
-  | or : OasAllowCond → OasAllowCond → OasAllowCond
-  | not : OasAllowCond → OasAllowCond
-  deriving DecidableEq, Repr
-
-/-- Evaluate a typed OAS Part III condition against a case. -/
-def evalOasAllowCond (c : OasAllowCase) : OasAllowCond → Bool
-  | .hasFact f => oasAllowFactHolds c f
-  | .cohabitationMonthsAtLeast n => n ≤ c.cohabitationMonths
-  | .paymentQuarterIsSpecified => c.paymentQuarter != .unspecified
-  | .yyyymmAfter ym => ym < c.yyyymm
-  | .yyyymmBefore ym => 190001 ≤ c.yyyymm && c.yyyymm < ym
-  | .paymentQuarterStartEq ym => c.paymentQuarterStartYyyymm == ym
-  | .paymentQuarterStartAfter ym => ym < c.paymentQuarterStartYyyymm
-  | .separationDateAfter ymd => ymd < c.separationYyyymmdd
-  | .monthsSinceSeparationAtMost n => c.monthsSinceSeparation ≤ n
-  | .ageInRange lo hi => lo ≤ c.ageYears && c.ageYears < hi
-  | .ageAtLeast n => n ≤ c.ageYears
-  | .canadaResYearsBelow n => c.canadaResYearsAfter18 < n
-  | .canadaResYearsAtLeast n => n ≤ c.canadaResYearsAfter18
-  | .monthsBeforeAppOrWaiverAbove n => n < c.monthsBeforeAppOrWaiver
-  | .consecutiveAbsenceMonthsAtLeast n => n ≤ c.consecutiveAbsenceMonthsPrior
-  | .prisonSentenceDaysAbove n => n < c.prisonSentenceDays
-  | .becameSurvivorDateBefore ymd => 19000101 ≤ c.becameSurvivorYyyymmdd && c.becameSurvivorYyyymmdd < ymd
-  | .monthlyIncomeIsZero => c.monthlyIncomeCents == 0
-  | .monthlyIncomePositiveAtMostThreshold => 0 < c.monthlyIncomeCents && c.monthlyIncomeCents ≤ c.incomeThresholdCents
-  | .monthlyIncomeAboveThreshold => c.incomeThresholdCents < c.monthlyIncomeCents
-  | .and a b => evalOasAllowCond c a && evalOasAllowCond c b
-  | .or a b => evalOasAllowCond c a || evalOasAllowCond c b
-  | .not a => !evalOasAllowCond c a
+/-- Atomic legal facts for the Old Age Security Act (`O-9`) Part II
+    Guaranteed Income Supplement block (`oas-gis`, ss. 2, 2.1, 10–18.2). -/
+inductive OasGisFact where
+  | cohabitingInConjugalRelationship
+  | singleCombinedAmountAcrossAllEmployments
+  | itaS121AndS126_7InputsSupplied
+  | computedUnderItaWithS2Adjustments
+  | isSpeciallyQualifiedIndividual
+  | pensionOrAllowancePayableByMarch1996
+  | pensionOrAllowancePayableByJan2001
+  | residedInCanadaAsCitizenOrPrBefore19960307
   | calculatedUnderS7
   | increasedUnderS7_1Deferral
   | recipientIsPensioner
@@ -3770,6 +3703,99 @@ def evalOasAllowCond (c : OasAllowCase) : OasAllowCond → Bool
   | supplementAndAllowanceRepaidWithinPrescribedTime
   deriving DecidableEq, Repr
 
+/-- Typed case record for evaluating Old Age Security Act (`O-9`) Part III
+    conditions (`oas-allowance`, ss. 2, 19–26).
+    - `cohabitationMonths`: continuous conjugal cohabitation in months (s. 2: `≥ 12`).
+    - `paymentQuarter`: quarter selector for s. 2 first/second adjustment quarters.
+    - `yyyymm`: benefit month encoded as `YYYYMM` (zero-guarded `≥ 190001` on `<` checks).
+    - `paymentQuarterStartYyyymm`: payment quarter start month as `YYYYMM`.
+    - `separationYyyymmdd`: separation start date as `YYYYMMDD` (s. 19(1): `> 19990630`).
+    - `monthsSinceSeparation`: months before payment month (s. 19(1): `≤ 3`).
+    - `ageYears`: applicant age in whole years (ss. 19(1)(b), 21(1)(a): `60 ≤ age < 65`; s. 21(8): `≥ 65`).
+    - `canadaResYearsAfter18`: aggregate residence years in Canada after age 18 (`< 10`, `≥ 10`, `≥ 20`).
+    - `monthsBeforeAppOrWaiver`: months before application receipt/deemed/waiver month (`> 11`).
+    - `consecutiveAbsenceMonthsPrior`: consecutive months outside Canada before benefit month (`≥ 6`).
+    - `prisonSentenceDays`: provincial prison sentence length in days (`> 90`).
+    - `becameSurvivorYyyymmdd`: date person became survivor as `YYYYMMDD` (zero-guarded `< 19980101`).
+    - `monthlyIncomeCents` / `incomeThresholdCents`: monthly (joint or survivor) income and
+      rounded 4/3 pension-equivalent threshold in cents (ss. 22(3)/(4)). -/
+structure OasAllowCase where
+  cohabitationMonths : Nat := 0
+  paymentQuarter : OasPaymentQuarter := .unspecified
+  yyyymm : Nat := 0
+  paymentQuarterStartYyyymm : Nat := 0
+  separationYyyymmdd : Nat := 0
+  monthsSinceSeparation : Nat := 0
+  ageYears : Nat := 0
+  canadaResYearsAfter18 : Nat := 0
+  monthsBeforeAppOrWaiver : Nat := 0
+  consecutiveAbsenceMonthsPrior : Nat := 0
+  prisonSentenceDays : Nat := 0
+  becameSurvivorYyyymmdd : Nat := 0
+  monthlyIncomeCents : Nat := 0
+  incomeThresholdCents : Nat := 0
+  facts : List OasAllowFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic OAS Part III fact holds for a case. -/
+def oasAllowFactHolds (c : OasAllowCase) (f : OasAllowFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Old Age Security Act (`O-9`) Part III
+    (`oas-allowance`, ss. 2, 19–26). Each rule's `oasAllowCond` evaluates to
+    `true` when that rule's operative legal effect is triggered. -/
+inductive OasAllowCond where
+  | hasFact : OasAllowFact → OasAllowCond
+  | cohabitationMonthsAtLeast : Nat → OasAllowCond
+  | paymentQuarterIsSpecified : OasAllowCond
+  | yyyymmAfter : Nat → OasAllowCond
+  | yyyymmBefore : Nat → OasAllowCond
+  | paymentQuarterStartEq : Nat → OasAllowCond
+  | paymentQuarterStartAfter : Nat → OasAllowCond
+  | separationDateAfter : Nat → OasAllowCond
+  | monthsSinceSeparationAtMost : Nat → OasAllowCond
+  | ageInRange : Nat → Nat → OasAllowCond
+  | ageAtLeast : Nat → OasAllowCond
+  | canadaResYearsBelow : Nat → OasAllowCond
+  | canadaResYearsAtLeast : Nat → OasAllowCond
+  | monthsBeforeAppOrWaiverAbove : Nat → OasAllowCond
+  | consecutiveAbsenceMonthsAtLeast : Nat → OasAllowCond
+  | prisonSentenceDaysAbove : Nat → OasAllowCond
+  | becameSurvivorDateBefore : Nat → OasAllowCond
+  | monthlyIncomeIsZero : OasAllowCond
+  | monthlyIncomePositiveAtMostThreshold : OasAllowCond
+  | monthlyIncomeAboveThreshold : OasAllowCond
+  | and : OasAllowCond → OasAllowCond → OasAllowCond
+  | or : OasAllowCond → OasAllowCond → OasAllowCond
+  | not : OasAllowCond → OasAllowCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed OAS Part III condition against a case. -/
+def evalOasAllowCond (c : OasAllowCase) : OasAllowCond → Bool
+  | .hasFact f => oasAllowFactHolds c f
+  | .cohabitationMonthsAtLeast n => n ≤ c.cohabitationMonths
+  | .paymentQuarterIsSpecified => c.paymentQuarter != .unspecified
+  | .yyyymmAfter ym => ym < c.yyyymm
+  | .yyyymmBefore ym => 190001 ≤ c.yyyymm && c.yyyymm < ym
+  | .paymentQuarterStartEq ym => c.paymentQuarterStartYyyymm == ym
+  | .paymentQuarterStartAfter ym => ym < c.paymentQuarterStartYyyymm
+  | .separationDateAfter ymd => ymd < c.separationYyyymmdd
+  | .monthsSinceSeparationAtMost n => c.monthsSinceSeparation ≤ n
+  | .ageInRange lo hi => lo ≤ c.ageYears && c.ageYears < hi
+  | .ageAtLeast n => n ≤ c.ageYears
+  | .canadaResYearsBelow n => c.canadaResYearsAfter18 < n
+  | .canadaResYearsAtLeast n => n ≤ c.canadaResYearsAfter18
+  | .monthsBeforeAppOrWaiverAbove n => n < c.monthsBeforeAppOrWaiver
+  | .consecutiveAbsenceMonthsAtLeast n => n ≤ c.consecutiveAbsenceMonthsPrior
+  | .prisonSentenceDaysAbove n => n < c.prisonSentenceDays
+  | .becameSurvivorDateBefore ymd => 19000101 ≤ c.becameSurvivorYyyymmdd && c.becameSurvivorYyyymmdd < ymd
+  | .monthlyIncomeIsZero => c.monthlyIncomeCents == 0
+  | .monthlyIncomePositiveAtMostThreshold => 0 < c.monthlyIncomeCents && c.monthlyIncomeCents ≤ c.incomeThresholdCents
+  | .monthlyIncomeAboveThreshold => c.incomeThresholdCents < c.monthlyIncomeCents
+  | .and a b => evalOasAllowCond c a && evalOasAllowCond c b
+  | .or a b => evalOasAllowCond c a || evalOasAllowCond c b
+  | .not a => !evalOasAllowCond c a
+
 /-- Typed case record for evaluating Old Age Security Act (`O-9`) Part II
     Guaranteed Income Supplement conditions (`oas-gis`, ss. 2, 2.1, 10–18.2).
     - `cohabitationMonths`: continuous conjugal cohabitation in months (s. 2: `≥ 12`).
@@ -3863,6 +3889,7 @@ def evalOasGisCond (c : OasGisCase) : OasGisCond → Bool
   | .and a b => evalOasGisCond c a && evalOasGisCond c b
   | .or a b => evalOasGisCond c a || evalOasGisCond c b
   | .not a => !evalOasGisCond c a
+
 /-- Atomic statutory facts for `eta-charging-place-of-supply` (Excise Tax Act,
     `E-15`, Part IX ss. 123, 142-144.1, 165-168, 221, Schedules VIII & IX). -/
 inductive EtaPosFact where
@@ -5323,6 +5350,8 @@ def evalEtaRfCond (env : EtaRfEnv) : EtaRfCond → Bool
   | .daysLt n => decide (env.days < n)
   | .daysGt n => decide (env.days > n)
   | .yyyymmGe n => decide (env.yyyymm ≥ n)
+  | .completedYearsGe n => decide (env.completedYears ≥ n)
+
 /-- Atomic factual predicates for Excise Tax Act (E-15) block `eta-input-tax-credits`. -/
 inductive EtaItcFact where
   | acquiredExclusivelyForPersonalBenefitOfEmployeeOfficerOrRelated
@@ -5695,24 +5724,22 @@ def evalEtaItcCond (env : EtaItcEnv) : EtaItcCond → Bool
     over an `InsolvencyMatter` rather than a `Taxpayer`.
     It does not replace `cond`. `adminCond` is the additive
     typed condition field for ITA administration rules. `ccaCond` is the additive
-    typed condition field for Capital Cost Allowance rules. -/
-    
-    where the rule has been lifted; `intlCond` carries the
-    typed `IntlCond` for ITA international rules; the prose
-    stays in `conditions` either way. `contributionCond` is the same
-    kind of optional field for a contributions condition.
-    It defaults to none, and no earlier field changes. `corpCond` is the same kind of
-    optional field for a corporate condition. It defaults
-    to none, and no earlier field changes. -/
-    
-    where the rule has been lifted; `capGainCond` carries the
-    typed `CapGainCond` for ITA capital gains core rules; the
-    where the rule has been lifted; `csfaRepayCond` carries
-    the typed `CsfaRepayCond` for CSFA repayment rules; the
+    typed condition field for Capital Cost Allowance rules.
+    `intlCond` carries the typed `IntlCond` for ITA
+    international rules; the prose stays in `conditions`
+    either way. `contributionCond` is the same kind of
+    optional field for a contributions condition. It defaults
+    to none, and no earlier field changes. `corpCond` is the
+    same kind of optional field for a corporate condition.
+    It defaults to none, and no earlier field changes.
+    `capGainCond` carries the typed `CapGainCond` for ITA
+    capital gains core rules; the prose stays in
+    `conditions` either way. `csfaRepayCond` carries the
+    typed `CsfaRepayCond` for CSFA repayment rules; the
+    prose stays in `conditions` either way. `sredCond`
+    carries the typed `SredCond` for ITA SR&ED rules; the
     prose stays in `conditions` either way. -/
-    where the rule has been lifted; `sredCond` carries the
-    typed `SredCond` for ITA SR&ED rules; the prose stays in
-    `conditions` either way. -/
+
 structure Rule where
   id : String
   provision : String
@@ -5745,6 +5772,14 @@ structure Rule where
   ogrCond : Option OgrCond := none
   etaRfCond : Option EtaRfCond := none
   etaItcCond : Option EtaItcCond := none
+  eiPremCond : Option EiPremCond := none
+  oasAllowCond : Option OasAllowCond := none
+  oasGisCond : Option OasGisCond := none
+  etaPosCond : Option EtaPosCond := none
+  itaAaCond : Option ItaAaCond := none
+  itaPtCond : Option ItaPtCond := none
+  itaIbCond : Option ItaIbCond := none
+  itaDivCond : Option ItaDivCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -5752,64 +5787,56 @@ structure Rule where
 def evalRuleOgrCond (r : Rule) (c : OgrCase) : Bool :=
   match r.ogrCond with
   | some k => evalOgrCond c k
-  eiPremCond : Option EiPremCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `eiPremCond` against an `EiPremCase`; returns `false`
     when the rule has no lifted `eiPremCond`. -/
 def evalRuleEiPremCond (r : Rule) (c : EiPremCase) : Bool :=
   match r.eiPremCond with
   | some k => evalEiPremCond c k
-  oasAllowCond : Option OasAllowCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `oasAllowCond` against an `OasAllowCase`; returns `false`
     when the rule has no lifted `oasAllowCond`. -/
 def evalRuleOasAllowCond (r : Rule) (c : OasAllowCase) : Bool :=
   match r.oasAllowCond with
   | some k => evalOasAllowCond c k
-  oasGisCond : Option OasGisCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `oasGisCond` against an `OasGisCase`; returns `false`
     when the rule has no lifted `oasGisCond`. -/
 def evalRuleOasGisCond (r : Rule) (c : OasGisCase) : Bool :=
   match r.oasGisCond with
   | some k => evalOasGisCond c k
-  etaPosCond : Option EtaPosCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `etaPosCond` against an `EtaPosCase`; returns `false`
     when the rule has no lifted `etaPosCond`. -/
 def evalRuleEtaPosCond (r : Rule) (c : EtaPosCase) : Bool :=
   match r.etaPosCond with
   | some k => evalEtaPosCond c k
-  itaAaCond : Option ItaAaCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `itaAaCond` against an `ItaAaCase`; returns `false`
     when the rule has no lifted `itaAaCond`. -/
 def evalRuleItaAaCond (r : Rule) (c : ItaAaCase) : Bool :=
   match r.itaAaCond with
   | some k => evalItaAaCond c k
-  itaPtCond : Option ItaPtCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `itaPtCond` against an `ItaPtCase`; returns `false`
     when the rule has no lifted `itaPtCond`. -/
 def evalRuleItaPtCond (r : Rule) (c : ItaPtCase) : Bool :=
   match r.itaPtCond with
   | some k => evalItaPtCond c k
-  itaIbCond : Option ItaIbCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `itaIbCond` against an `ItaIbCase`; returns `false`
     when the rule has no lifted `itaIbCond`. -/
 def evalRuleItaIbCond (r : Rule) (c : ItaIbCase) : Bool :=
   match r.itaIbCond with
   | some k => evalItaIbCond c k
-  itaDivCond : Option ItaDivCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `itaDivCond` against an `ItaDivCase`; returns `false`
     when the rule has no lifted `itaDivCond`. -/
