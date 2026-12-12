@@ -188,10 +188,25 @@ const closedLiftClaims = (closedIssuesForLifts || []).filter(i => !i.pull_reques
 const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`)).filter(p => p.merged_at);
 // The PR that closed a lift claim: a merged PR whose body closes,
 // fixes, or resolves the issue, or whose claim reference names it
-// (the same claimFromBody match the open PR list uses).
-const closingPrFor = issueNumber => mergedPrsForLifts.find(p =>
-  new RegExp(`(?:Closes?|Fixes|Resolves?)\\s+#${issueNumber}\\b`, "i").test(p.body || "") ||
-  claimFromBody(p.body) === issueNumber) || null;
+// (the same claimFromBody match the open PR list uses). A pull
+// request body can mention a claim for many reasons, including
+// documenting a generator change (PR #876 named claim #670 as a
+// fixture case), without being the PR that closed it. So when
+// several merged PRs resolve to the same claim, the winner is the
+// one whose merged_at sits closest to the claim's closed_at: the
+// merge is what closes the claim, so the closing PR merged at the
+// moment the claim closed, while later mentions merged later.
+const closingPrFor = claim => {
+  const matches = mergedPrsForLifts.filter(p =>
+    new RegExp(`(?:Closes?|Fixes|Resolves?)\\s+#${claim.number}\\b`, "i").test(p.body || "") ||
+    claimFromBody(p.body) === claim.number);
+  if (!matches.length) return null;
+  const closedMs = Date.parse(claim.closedAt);
+  matches.sort((a, b) =>
+    Math.abs(Date.parse(a.merged_at) - closedMs) - Math.abs(Date.parse(b.merged_at) - closedMs) ||
+    Date.parse(a.merged_at) - Date.parse(b.merged_at));
+  return matches[0];
+};
 // The stage overlay's note text, for the fallback below: a block
 // lifted before the lift claim track opened (ita-cwb, PR #652) has
 // no lift claim at all, closed or open, but its paragraph in the
@@ -237,7 +252,7 @@ const lifterByBlock = new Map();
     let rec = null;
     if (claimsForBlock && claimsForBlock.length) {
       const sorted = claimsForBlock.slice().sort((a, b) => (a.closedAt < b.closedAt ? 1 : -1));
-      for (const c of sorted) { const pr = closingPrFor(c.number); if (pr) { rec = { lifter: pr.user.login, liftPr: pr.number }; break; } }
+      for (const c of sorted) { const pr = closingPrFor(c); if (pr) { rec = { lifter: pr.user.login, liftPr: pr.number }; break; } }
     } else {
       const m = noteParagraphOf(b.id).match(/PR #(\d+)/);
       if (m) { const pr = mergedPrsForLifts.find(p => p.number === parseInt(m[1], 10)); if (pr) rec = { lifter: pr.user.login, liftPr: pr.number }; }
@@ -413,7 +428,7 @@ for (const c of closedClaimIssues) {
     break;
   }
   if (state === "closed") {
-    const closer = closingPrFor(c.number);
+    const closer = closingPrFor(c);
     if (closer && closer.merged_at.slice(0, 10) === c.closedAt) { state = "completed"; pr = closer.number; }
   }
   claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: c.closedAt, state, pr, reason });
