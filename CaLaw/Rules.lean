@@ -780,6 +780,227 @@ def evalEiSpecialCond (c : EiSpecialClaimant) : EiSpecialCond → Bool
   | .and a b => evalEiSpecialCond c a && evalEiSpecialCond c b
   | .or a b => evalEiSpecialCond c a || evalEiSpecialCond c b
   | .not a => !(evalEiSpecialCond c a)
+/-- A federal benefits claimant / contributor scenario (Design Plan v2
+    rule 2: typed domain structure for federal benefit regimes such as
+    the Canada Pension Plan, Employment Insurance, and Old Age Security).
+    All fields carry zero/false defaults so fixtures state only the facts
+    relevant to the provision under test. One value is one scenario: `ageYears`
+    is the age of the person that scenario's condition is about.
+
+    The fields and constructors through `appliedForRetirementPension` are the
+    vocabulary proposed for `cpp-retirement` (claim #798, PR #801). PR #801
+    has not merged. This definition matches that proposal and then extends it
+    strictly additively for `cpp-disability` (claim #804): `deemedDisabledYear`
+    and the constructors that follow `appliedForRetirementPension`. No earlier
+    field or constructor is removed or renamed. -/
+structure BenefitClaimant where
+  ageYears : Nat := 0
+  commencementYear : Nat := 0
+  benefitPayableYear : Nat := 0
+  currentYear : Nat := 0
+  monthsAfterDeath : Nat := 0
+  daysAfterNotice : Nat := 0
+  includedProvinces : Nat := 0
+  consentingProvinces : Nat := 0
+  includedPopulation : Nat := 0
+  consentingPopulation : Nat := 0
+  /-- Calendar year of the s. 42(2) deemed-disabled date. `0` means unset,
+      not year 0: a CPP deemed-disabled year is never 0. -/
+  deemedDisabledYear : Nat := 0
+  isContributor : Bool := false
+  benefitPayable : Bool := false
+  isFormerDisabilityRecipient : Bool := false
+  divisionApprovedUnder55Or55_1 : Bool := false
+  divisionReducesRetirementPension : Bool := false
+  divisionIncreasesAlreadyPayablePension : Bool := false
+  divisionAfterAge65BeforeCommencement : Bool := false
+  commencesInMonthOfAge65 : Bool := false
+  ministerOfFinanceRecommends : Bool := false
+  wasFamilyAllowanceRecipient : Bool := false
+  earningsBelowAverageMonthly : Bool := false
+  preservesBasicContributoryMonths : Bool := false
+  applicationMade : Bool := false
+  paymentApproved : Bool := false
+  isDeathBenefit : Bool := false
+  deceasedEntitledPriorToDeath : Bool := false
+  appliedByEstateOrEligibleRepresentative : Bool := false
+  isEstateApplicant : Bool := false
+  cancellationRequestedInPrescribedMannerAndTime : Bool := false
+  disabilityPensionCeasedByReversal : Bool := false
+  disabilityPensionCeasedByRecovery : Bool := false
+  ministerAllowedLongerPeriod : Bool := false
+  appliedForRetirementPension : Bool := false
+  /-- s. 42(1) "dependent child" (b)(ii): in part-time attendance at a school
+      or university. What the regulations call a school or university stays
+      inside this status. -/
+  inPartTimeAttendanceAtSchoolOrUniversity : Bool := false
+  /-- s. 42(1) "child" of the contributor. The adoption and parenting-time
+      criteria of that definition stay inside this status. -/
+  isChildOfContributor : Bool := false
+  /-- s. 69: payment of a disability pension is approved. Not the s. 60(1)
+      general `paymentApproved` gate, and not approval of another benefit. -/
+  disabilityPensionPaymentApproved : Bool := false
+  /-- s. 70(1)(c) / s. 70(2): the disability pension ceases because the
+      beneficiary reaches age 65, rather than by recovery, retirement, or death. -/
+  disabilityPensionCeasedByReachingAge65 : Bool := false
+  /-- s. 70(3): has commenced to receive a retirement pension under the CPP
+      or under a provincial pension plan. -/
+  commencedReceivingRetirementPensionCppOrProvincial : Bool := false
+  /-- s. 70(3) exception: s. 66.1, or a substantially similar provision of a
+      provincial pension plan, applies. -/
+  section66_1OrSimilarProvincialCancellationApplies : Bool := false
+  /-- s. 70.01: payment of a post-retirement disability benefit is approved. -/
+  postRetirementDisabilityBenefitPaymentApproved : Bool := false
+  /-- s. 70.1(2): the person requests reinstatement of a disability pension
+      or a post-retirement disability benefit. The regulation manner and the
+      incorporated s. 60 subsections stay outside this status. -/
+  requestsReinstatementUnder70_1 : Bool := false
+  /-- s. 74(1): an application is made on behalf of a disabled contributor's
+      child (by the child or by another person or agency). The orphan limb
+      of s. 74(1) is the cpp-survivor-death block. -/
+  applicationOnBehalfOfDisabledContributorsChild : Bool := false
+  /-- s. 74(2): payment of a disabled contributor's child's benefit is approved. -/
+  disabledContributorsChildBenefitPaymentApproved : Bool := false
+  /-- s. 75(1): a disabled contributor's child's benefit is payable to a child
+      of a disabled contributor. The orphan limb of s. 75(1) is the
+      cpp-survivor-death block. -/
+  disabledContributorsChildBenefitPayable : Bool := false
+  /-- s. 74(1): the applicant is the disabled contributor's child. -/
+  applicantIsDisabledContributorsChild : Bool := false
+  /-- s. 74(1): the applicant is another person or agency to whom the
+      child's benefit would, if the application were approved, be payable
+      under Part II. Which Part II rules make it payable stays inside
+      this status. -/
+  applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Named typed yes-or-no facts over `BenefitClaimant` (no string atoms).
+    Constructors through `appliedForRetirementPension` match PR #801.
+    Constructors after that line are the cpp-disability extension. -/
+inductive BenefitFact where
+  | isContributor
+  | benefitPayable
+  | isFormerDisabilityRecipient
+  | divisionApprovedUnder55Or55_1
+  | divisionReducesRetirementPension
+  | divisionIncreasesAlreadyPayablePension
+  | divisionAfterAge65BeforeCommencement
+  | commencesInMonthOfAge65
+  | ministerOfFinanceRecommends
+  | wasFamilyAllowanceRecipient
+  | earningsBelowAverageMonthly
+  | preservesBasicContributoryMonths
+  | applicationMade
+  | paymentApproved
+  | isDeathBenefit
+  | deceasedEntitledPriorToDeath
+  | appliedByEstateOrEligibleRepresentative
+  | isEstateApplicant
+  | cancellationRequestedInPrescribedMannerAndTime
+  | disabilityPensionCeasedByReversal
+  | disabilityPensionCeasedByRecovery
+  | ministerAllowedLongerPeriod
+  | appliedForRetirementPension
+  | inPartTimeAttendanceAtSchoolOrUniversity
+  | isChildOfContributor
+  | disabilityPensionPaymentApproved
+  | disabilityPensionCeasedByReachingAge65
+  | commencedReceivingRetirementPensionCppOrProvincial
+  | section66_1OrSimilarProvincialCancellationApplies
+  | postRetirementDisabilityBenefitPaymentApproved
+  | requestsReinstatementUnder70_1
+  | applicationOnBehalfOfDisabledContributorsChild
+  | disabledContributorsChildBenefitPaymentApproved
+  | disabledContributorsChildBenefitPayable
+  | applicantIsDisabledContributorsChild
+  | applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable
+  deriving DecidableEq, Repr
+
+/-- Whether a named federal-benefit fact holds of a `BenefitClaimant`. -/
+def benefitFactHolds (c : BenefitClaimant) : BenefitFact → Bool
+  | .isContributor => c.isContributor
+  | .benefitPayable => c.benefitPayable
+  | .isFormerDisabilityRecipient => c.isFormerDisabilityRecipient
+  | .divisionApprovedUnder55Or55_1 => c.divisionApprovedUnder55Or55_1
+  | .divisionReducesRetirementPension => c.divisionReducesRetirementPension
+  | .divisionIncreasesAlreadyPayablePension => c.divisionIncreasesAlreadyPayablePension
+  | .divisionAfterAge65BeforeCommencement => c.divisionAfterAge65BeforeCommencement
+  | .commencesInMonthOfAge65 => c.commencesInMonthOfAge65
+  | .ministerOfFinanceRecommends => c.ministerOfFinanceRecommends
+  | .wasFamilyAllowanceRecipient => c.wasFamilyAllowanceRecipient
+  | .earningsBelowAverageMonthly => c.earningsBelowAverageMonthly
+  | .preservesBasicContributoryMonths => c.preservesBasicContributoryMonths
+  | .applicationMade => c.applicationMade
+  | .paymentApproved => c.paymentApproved
+  | .isDeathBenefit => c.isDeathBenefit
+  | .deceasedEntitledPriorToDeath => c.deceasedEntitledPriorToDeath
+  | .appliedByEstateOrEligibleRepresentative => c.appliedByEstateOrEligibleRepresentative
+  | .isEstateApplicant => c.isEstateApplicant
+  | .cancellationRequestedInPrescribedMannerAndTime => c.cancellationRequestedInPrescribedMannerAndTime
+  | .disabilityPensionCeasedByReversal => c.disabilityPensionCeasedByReversal
+  | .disabilityPensionCeasedByRecovery => c.disabilityPensionCeasedByRecovery
+  | .ministerAllowedLongerPeriod => c.ministerAllowedLongerPeriod
+  | .appliedForRetirementPension => c.appliedForRetirementPension
+  | .inPartTimeAttendanceAtSchoolOrUniversity => c.inPartTimeAttendanceAtSchoolOrUniversity
+  | .isChildOfContributor => c.isChildOfContributor
+  | .disabilityPensionPaymentApproved => c.disabilityPensionPaymentApproved
+  | .disabilityPensionCeasedByReachingAge65 => c.disabilityPensionCeasedByReachingAge65
+  | .commencedReceivingRetirementPensionCppOrProvincial => c.commencedReceivingRetirementPensionCppOrProvincial
+  | .section66_1OrSimilarProvincialCancellationApplies => c.section66_1OrSimilarProvincialCancellationApplies
+  | .postRetirementDisabilityBenefitPaymentApproved => c.postRetirementDisabilityBenefitPaymentApproved
+  | .requestsReinstatementUnder70_1 => c.requestsReinstatementUnder70_1
+  | .applicationOnBehalfOfDisabledContributorsChild => c.applicationOnBehalfOfDisabledContributorsChild
+  | .disabledContributorsChildBenefitPaymentApproved => c.disabledContributorsChildBenefitPaymentApproved
+  | .disabledContributorsChildBenefitPayable => c.disabledContributorsChildBenefitPayable
+  | .applicantIsDisabledContributorsChild => c.applicantIsDisabledContributorsChild
+  | .applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable =>
+      c.applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable
+
+/-- A typed condition over a `BenefitClaimant`, mirroring `Cond` for
+    `Taxpayer`. No string atoms: leaves are typed `BenefitFact` values
+    or exact `Nat` comparisons for statutory age thresholds, calendar-year
+    regime cutoffs, filing deadlines, and the CPP s. 46(8) two-thirds
+    provinces and two-thirds population consent formula.
+    `deemedDisabledYearAtLeast` is the cpp-disability extension: the
+    calendar year of the s. 42(2) deemed-disabled date is at least `n`,
+    and an unset year (`0`) does not satisfy it. -/
+inductive BenefitCond where
+  | fact : BenefitFact → BenefitCond
+  | ageAtLeast : Nat → BenefitCond
+  | ageBelow : Nat → BenefitCond
+  | commencementYearAtLeast : Nat → BenefitCond
+  | commencementYearBelow : Nat → BenefitCond
+  | benefitPayableYearAtLeast : Nat → BenefitCond
+  | commencedInPriorYear : BenefitCond
+  | monthsAfterDeathAtMost : Nat → BenefitCond
+  | daysAfterNoticeAtMost : Nat → BenefitCond
+  | twoThirdsProvincesAndPopulationConsent : BenefitCond
+  | deemedDisabledYearAtLeast : Nat → BenefitCond
+  | and : BenefitCond → BenefitCond → BenefitCond
+  | or : BenefitCond → BenefitCond → BenefitCond
+  | not : BenefitCond → BenefitCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed federal-benefits condition against a `BenefitClaimant`. -/
+def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
+  | .fact f => benefitFactHolds c f
+  | .ageAtLeast n => n ≤ c.ageYears
+  | .ageBelow n => c.ageYears < n
+  | .commencementYearAtLeast n => n ≤ c.commencementYear
+  | .commencementYearBelow n => 0 < c.commencementYear && c.commencementYear < n
+  | .benefitPayableYearAtLeast n => n ≤ c.benefitPayableYear
+  | .commencedInPriorYear => 0 < c.commencementYear && c.commencementYear < c.currentYear
+  | .monthsAfterDeathAtMost n => c.monthsAfterDeath ≤ n
+  | .daysAfterNoticeAtMost n => c.daysAfterNotice ≤ n
+  | .twoThirdsProvincesAndPopulationConsent =>
+      0 < c.includedProvinces &&
+      2 * c.includedProvinces ≤ 3 * c.consentingProvinces &&
+      0 < c.includedPopulation &&
+      2 * c.includedPopulation ≤ 3 * c.consentingPopulation
+  | .deemedDisabledYearAtLeast n => 0 < c.deemedDisabledYear && n ≤ c.deemedDisabledYear
+  | .and a b => evalBenefitCond c a && evalBenefitCond c b
+  | .or a b => evalBenefitCond c a || evalBenefitCond c b
+  | .not a => !evalBenefitCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -798,7 +1019,9 @@ def evalEiSpecialCond (c : EiSpecialClaimant) : EiSpecialCond → Bool
     field `cond` defaults to none the same way: it is the
     provision's conditions lifted into a typed `Cond`,
     where the rule has been lifted; the prose stays in
-    `conditions` either way. -/
+    `conditions` either way. `benefitCond` is the same optional
+    lift for a federal benefits rule, over `BenefitCond`, and
+    also defaults to none. -/
 structure Rule where
   id : String
   provision : String
@@ -815,6 +1038,7 @@ structure Rule where
   cond : Option Cond := none
   criminalCond : Option CriminalCond := none
   eiSpecialCond : Option EiSpecialCond := none
+  benefitCond : Option BenefitCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
