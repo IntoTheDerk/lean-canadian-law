@@ -3863,6 +3863,325 @@ def evalOasGisCond (c : OasGisCase) : OasGisCond → Bool
   | .and a b => evalOasGisCond c a && evalOasGisCond c b
   | .or a b => evalOasGisCond c a || evalOasGisCond c b
   | .not a => !evalOasGisCond c a
+/-- Atomic statutory facts for `eta-charging-place-of-supply` (Excise Tax Act,
+    `E-15`, Part IX ss. 123, 142-144.1, 165-168, 221, Schedules VIII & IX). -/
+inductive EtaPosFact where
+  | isBusinessActivity
+  | isOfficeOrEmployment
+  | isItaCapitalProperty
+  | isItrSch2Class12_14_14_1_or_44
+  | isBusinessCarriedOnByPerson
+  | isAdventureInNatureOfTrade
+  | isNoReopByIndivTrustOrIndivPartnership
+  | involvesMakingExemptSupplies
+  | isSupplyOfRealPropertyOfPerson
+  | isExemptSupply
+  | isFormalMeetingNotOpenToPublic
+  | principalPurposeAmusementOrRec
+  | principalPurposeContestsOrChance
+  | principalPurposeTransactBusinessAtPublicTradeShow
+  | principalPurposeTransactBusinessOutsideTradeShow
+  | isRealPropLeaseLicenceByConventionSponsorOrOrg
+  | usedExclusivelyAsConventionSite
+  | isPropertyOfS259DesignatedMunicipality
+  | intendedForDesignatedActivitiesNotExclNonDesignated
+  | hasS259NonCreditableTaxChargedEvent
+  | isAllowanceCreditOrInstrument
+  | isPrescribedExcludedEmissionInstrument
+  | issuedByOrOnBehalfOfRegulator
+  | usableUnderGhgOrPrescribedScheme
+  | representsSpecificCo2eQuantity
+  | isPrescribedEmissionProperty
+  | isFinancialInstitution
+  | isAllOrSubstantiallyAllUse
+  | isAllOfUse
+  | isFloatingPlatformWithAffixedResidentialBldg
+  | isFreestandingApplianceOrFurniture
+  | isSelfPropelledOrReadilyAdaptable
+  | isCompletedMoveableResidentialBldg
+  | isTravelTrailerMotorHomeOrRecVehicle
+  | beginsOnParticularDayInCalendarMonth
+  | nextMonthHasSameCalendarDay
+  | endsOnDayBeforeSameCalendarDay
+  | endsOnLastDayOfNextMonth
+  | isInSchedule8ProvinceOrArea
+  | isOffshoreArea
+  | offshoreActivitiesCarriedOn
+  | hasHarmonizationAgreement
+  | isPrescribedParticipatingProvince
+  | isFixedPlaceOfBusinessMakingSupplies
+  | isFixedPlaceOfAgentInCanadaMakingSupplies
+  | isIndependentBrokerOrCommissionAgent
+  | isPropertyAnyKind
+  | isMoney
+  | acquiredExclusivelyForConvention
+  | isTransportationService
+  | isCharteredAttendeeShuttle
+  | isEntertainment
+  | isFoodBeverageOrCatering
+  | appliedForS167_2_1OrS252_4
+  | suppliedForSeparateConsiderationFromAdmission
+  | acquiredExclusivelyForConventionPromotion
+  | isResComplexLimbA
+  | isResComplexLimbB
+  | isResComplexLimbC
+  | isResComplexLimbD
+  | isResComplexLimbE
+  | isHotelMotelOrSimilarPremises
+  | isAnythingSupplied
+  | isEmployeeServiceToEmployer
+  | isParticipatingProvince
+  | hasPrescribedRateForProvince
+  | usesPrescribedRate
+  | usesSchedule8Rate
+  | isSaleOfTpp
+  | tppDeliveredOrMadeAvailableInCanada
+  | isNonSaleTppSupply
+  | tppPossessionOrUseInCanada
+  | isIppSupply
+  | ippMayBeUsedInCanada
+  | ippRelatesToCanadianPropertyOrService
+  | isRealPropertyOrRealPropService
+  | realPropertySituatedInCanada
+  | isPrescribedServiceS142_1f
+  | isOtherService
+  | servicePerformedInWholeOrPartInCanada
+  | tppDeliveredOrMadeAvailableOutsideCanada
+  | tppPossessionOrUseOutsideCanada
+  | ippMayNotBeUsedInCanada
+  | ippRelatesToForeignPropertyOrService
+  | realPropertySituatedOutsideCanada
+  | isPrescribedServiceS142_2f
+  | servicePerformedWhollyOutsideCanada
+  | isFloatingHome
+  | isMobileHomeNotAffixedToLand
+  | isPersonalPropertyOrServiceMadeInCanadaByNonResident
+  | madeInCourseOfBusinessCarriedOnInCanada
+  | supplierRegisteredUnderSubdivDAtSupplyTime
+  | isQualifyingTppSupplyS211_1AndRequiredRegS211_22
+  | isAdmissionNotAcquiredFromAnotherPerson
+  | supplyMadeInCanada
+  | supplyMadeInProvinceUnderSch9
+  | supplyMadeInAnyParticipatingProvince
+  | agreementEnteredPropertyNeverDeliveredOrServiceNeverPerformed
+  | sch9RefersToOrdinaryLocationOfProperty
+  | supplierAndRecipientAgreeOnOrdinaryLocation
+  | tppDeliveredOrMadeAvailableInProvince
+  | isSpecifiedMotorVehicle
+  | motorVehicleRegRequiredInProvince
+  | propertyOrdinaryLocationInProvince
+  | shippedOrTransferredToCarrierForProvinceDestination
+  | sentByMailOrCourierToProvinceAddress
+  | s136_1_1aDeemsMultipleSupplies
+  | absentS136_1_1aSupplyMadeInProvince
+  | ippRelatesToRealPropTppOrServices
+  | allOrSubstAllCanadianSubjectInProvince
+  | placeOfNegotiationInProvince
+  | allOrSubstAllSubjectOutsideProvince
+  | allOrSubstAllCanadianRightsUsableOnlyInProvince
+  | ippUsableOtherwiseThanExclusivelyOutsideProvince
+  | notCapturedBySch9PriorSection2
+  | canadianSubjectPrimarilyInParticipatingProvinces
+  | placeOfNegotiationOutsideCanada
+  | allOrSubstAllSubjectInCanada
+  | ippUsableOtherwiseThanExclusivelyInCanada
+  | realPropertySituatedInProvince
+  | allOrSubstAllCanadianRealPropInProvince
+  | allOrSubstAllRealPropOutsideProvince
+  | canadianRealPropPrimarilyInParticipatingProvinces
+  | allOrSubstAllRealPropInCanada
+  | allOrSubstAllCanadianServiceInProvince
+  | allOrSubstAllServiceOutsideProvince
+  | canadianServicePrimarilyInParticipatingProvinces
+  | allOrSubstAllServiceInCanada
+  | isSch6P7S1Stopover
+  | isPlaceOutsideCanada
+  | isNonAirContinuousJourneyOfIndivOrGroup
+  | originAndTerminationInCanada
+  | isPassengerTransportInContinuousJourney
+  | firstTicketSpecifiesOrigin
+  | originInProvince
+  | terminationAndAllStopoversInCanada
+  | isOnBoardTppSaleOrNonPassengerServiceToIndiv
+  | transferredOrWhollyPerformedOnParticipatingToParticipatingLeg
+  | suppliedBySamePersonWithPassengerTransport
+  | isBaggageTransportService
+  | isUnaccompaniedChildSupervisionService
+  | isTicketingOrReservationServiceBySamePassengerSupplier
+  | freightDestinationInProvince
+  | isCanadaPostAuthorizedStampOrPrepaidItem
+  | bearsBusinessReplyIndicia
+  | deliveredInProvinceToRecipient
+  | usedAsEvidenceOfPostageForMailDelivery
+  | madePursuantToBillOfLading
+  | mailDestinationInParticipatingProvince
+  | isCanadaPostMeterImpressionMailService
+  | isCanadaPostPermitImprintMailService
+  | considerationChargedToRecipientTelecomFacilityAccount
+  | allAccountTelecomFacilitiesOrdinarilyInProvince
+  | initiatingTelecomFacilityInProvince
+  | isSoleAccessTelecomChannelS3
+  | isMakingTelecomFacilitiesAvailable
+  | allTelecomFacilitiesOrdinarilyInProvince
+  | invoiceSentToAddressInProvince
+  | telecomEmittedInProvince
+  | telecomReceivedInProvince
+  | billingLocationInProvince
+  | billingLocationInEmittedOrReceivedProvince
+  | isTaxableSupply
+  | isZeroRatedSupplySch6
+  | supplyMadeInNsOrNlOffshoreArea
+  | supplierMakesSupplyInOffshoreActivity
+  | recipientAcquiresForOffshoreActivity
+  | telecomPaidByCoinsInPayphone
+  | tppOrServicePaidBySingleCoinInMechanicalDevice
+  | tppDispensedOrServiceRenderedByDevice
+  | multipleTaxableSuppliesInOneInvoiceOrAgreement
+  | taxImposedAtSameRateOrRates
+  | div2TaxIncludesFractionOfCent
+  | considerationDueOrPaidWhileSmallSupplierNonRegistrant
+  | isTaxableSaleOfRealProperty
+  | isMunicipalityCapitalPersonalPropertySale
+  | isDesignatedMunicipalityCapitalDesigMuniPropSale
+  | isSupplyOfBusinessOrPartEstablishedOrAcquired
+  | recipientAcquiresAllOrSubstAllNecessaryProperty
+  | supplierIsRegistrant
+  | recipientIsRegistrant
+  | jointElectionInPrescribedFormS167_1
+  | s167ElectionFiledTimelyOrByMinisterDay
+  | isTaxableServiceRenderedBySupplier
+  | isTaxableLeaseLicenceArrangement
+  | deceasedHeldPropertyForBusinessImmediatelyBeforeDeath
+  | estateSuppliesUnderWillOrSuccessionToIndivRegistrant
+  | beneficiaryReceivesForCommercialActivities
+  | estateAndBeneficiaryJointlyElectS167_2
+  | considerationPartAttributableToGoodwill
+  | supplyMadeInCanadaUnderAgreement
+  | madeByCanadianResidentCorpRelatedToRecipient
+  | bankActS534OrderMadeInPostAssentYear
+  | supplyMadeBeforeOneYearAfterS534Order
+  | supplyMadeBeforeOneYearAfterRoyalAssent
+  | recipientIsNonResident
+  | recipientIsOrAppliedToBeAuthorizedForeignBank
+  | acquiredForEstablishingForeignBankBranchInCanada
+  | jointElectionInAccordanceWithS167_11_7
+  | jointElectionUnderS167_11_2
+  | isTaxableService
+  | s167_1aAppliesToQualifyingSupply
+  | previouslyRelievedUnderS167_11_3
+  | isTaxableNonCapitalIpp
+  | taxWouldHaveBeenPayableAbsentS167_11_3
+  | propertyWasCapitalPropertyOfSupplier
+  | acquiredAsCapitalPropertyOfRecipient
+  | propertyUsedBySupplierOtherwiseThanAsCapital
+  | noTaxPayableByReasonOfS167_11_3
+  | lastAcquisitionWasQualifyingSupply
+  | lastSupplyWasQualifyingSupply
+  | priorActionInSupplierPeriodBeforeQualifyingSupply
+  | taxPaidDespiteS167_11_3Relief
+  | deductionTakenInFilingReportingPeriod
+  | assessmentSolelyForElectedQualifyingSupply
+  | assessmentWithin4YearsOfLaterOfFilingOrSupply
+  | filedInPrescribedFormAndInfoS167_11_7
+  | filedByRegistrantReturnDueDate
+  | filedWithinOneMonthOfPeriodEnd
+  | filedWithinOneYearOfRoyalAssent
+  | filedByMinisterDeterminedDay
+  | supplyMadeWithinOneYearOfFirstElectedQualifyingSupply
+  | recipientMadeS167_1_1ElectionOnOrBeforeFilingDay
+  | sponsorSuppliesConventionAdmissionToNonResident
+  | sponsorLeasesRealPropToNonResidentExclForConventionPromo
+  | considerationPaidOrDueOnMoreThanOneDay
+  | considerationNotPaidOrDueByEndOfFollowingMonth
+  | isStandardTppSale
+  | tppOwnershipOrPossessionTransferred
+  | isApprovalOrConsignmentTppSale
+  | recipientAcquiredOwnership
+  | recipientSuppliedToThirdParty
+  | isWrittenConstructionAgreementRealProperty
+  | isWrittenConstructionAgreementShipOrVessel
+  | workSubstantiallyCompleted
+  | isContinuousConduitUtilitySupply
+  | supplierInvoicesPeriodically
+  | isResidentialCondoUnit
+  | possessionTransferredBeforeCondoReg
+  | timingIsOwnershipOr60DaysPostReg
+  | timingIsOwnershipOrPossession
+  | taxPayableUnderS168_3OrS168_5
+  | considerationValueNotAscertainableOnDay
+  | recipientRetainsPartPendingFullPerformance
+  | retainedPursuantToFederalOrProvincialAct
+  | retainedPursuantToWrittenRealPropOrVesselConstructionAgmt
+  | isCombinedSupplyUnallocatedConsideration
+  | isDepositOtherThanS137ContainerDeposit
+  | isPrescribedSupplier
+  | supplierNonResidentOrS132_2Only
+  | recipientRegisteredUnderSubdivD
+  | recipientIsIndividual
+  | isResidentialComplex
+  | isCemeteryOrBurialPlot
+  | sch5Part1S2ElectionMade
+  | isPrescribedRecipient
+  | isTaxableSupplyOfEmissionAllowance
+  | isCarrierTppTransportService
+  | shipperProvidedSch6P7S7Declaration
+  | carrierKnewOrShouldKnowNotForExport
+  | carrierKnewOrShouldKnowNotContinuousOutbound
+  | carrierKnewOrShouldKnowDiversionToCanada
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for `eta-charging-place-of-supply` predicates. -/
+structure EtaPosCase where
+  facts : List EtaPosFact := []
+  leaseDays : Nat := 0
+  leaseMonths : Nat := 0
+  foreignStayHours : Nat := 0
+  mailConsiderationCents : Nat := 0
+  depositCents : Nat := 0
+  maxCoinCents : Nat := 0
+  supplierCommUsePct : Nat := 0
+  recipientCommUsePct : Nat := 0
+  supplyDateYmd : Nat := 0
+  vesselDurationMonths : Nat := 0
+  possessionYear : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition predicates for `eta-charging-place-of-supply`. -/
+inductive EtaPosCond where
+  | fact : EtaPosFact → EtaPosCond
+  | leaseDaysLt : Nat → EtaPosCond
+  | leaseMonthsLe : Nat → EtaPosCond
+  | foreignStayHoursLt : Nat → EtaPosCond
+  | mailConsiderationCentsGe : Nat → EtaPosCond
+  | depositCentsLe : Nat → EtaPosCond
+  | maxCoinCentsLe : Nat → EtaPosCond
+  | ippCommercialUseDropGt : Nat → EtaPosCond
+  | supplyDateGt : Nat → EtaPosCond
+  | supplyDateLt : Nat → EtaPosCond
+  | vesselDurationMonthsGt : Nat → EtaPosCond
+  | possessionYearGt : Nat → EtaPosCond
+  | and : EtaPosCond → EtaPosCond → EtaPosCond
+  | or : EtaPosCond → EtaPosCond → EtaPosCond
+  | not : EtaPosCond → EtaPosCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate an `EtaPosCond` predicate against an `EtaPosCase`. -/
+def evalEtaPosCond (c : EtaPosCase) : EtaPosCond → Bool
+  | .fact f => c.facts.contains f
+  | .leaseDaysLt n => c.leaseDays < n
+  | .leaseMonthsLe n => c.leaseMonths ≤ n
+  | .foreignStayHoursLt n => c.foreignStayHours < n
+  | .mailConsiderationCentsGe n => n ≤ c.mailConsiderationCents
+  | .depositCentsLe n => c.depositCents ≤ n
+  | .maxCoinCentsLe n => c.maxCoinCents ≤ n
+  | .ippCommercialUseDropGt n => c.recipientCommUsePct + n < c.supplierCommUsePct
+  | .supplyDateGt n => n < c.supplyDateYmd
+  | .supplyDateLt n => c.supplyDateYmd < n
+  | .vesselDurationMonthsGt n => n < c.vesselDurationMonths
+  | .possessionYearGt n => n < c.possessionYear
+  | .and a b => evalEtaPosCond c a && evalEtaPosCond c b
+  | .or a b => evalEtaPosCond c a || evalEtaPosCond c b
+  | .not a => !evalEtaPosCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -3967,6 +4286,14 @@ def evalRuleOasAllowCond (r : Rule) (c : OasAllowCase) : Bool :=
 def evalRuleOasGisCond (r : Rule) (c : OasGisCase) : Bool :=
   match r.oasGisCond with
   | some k => evalOasGisCond c k
+  etaPosCond : Option EtaPosCond := none
+  deriving DecidableEq, Repr
+
+/-- Evaluate a rule's typed `etaPosCond` against an `EtaPosCase`; returns `false`
+    when the rule has no lifted `etaPosCond`. -/
+def evalRuleEtaPosCond (r : Rule) (c : EtaPosCase) : Bool :=
+  match r.etaPosCond with
+  | some k => evalEtaPosCond c k
   | none => false
 
 /-- All rule ids in the list are distinct. -/
