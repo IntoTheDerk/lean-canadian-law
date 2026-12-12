@@ -241,3 +241,17 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. A material bilingual payor divergence omitted from a rule
+
+A rule records one language's payors without noting that the
+other official language adds a payor or changes who may pay
+together. Instance: Bankruptcy and Insolvency Act s. 96(1),
+`BIA-96-1`, whose English text names a party or person privy to
+the transfer (or all those persons), while French names the
+debtor as able to pay alone or with all or some parties or
+persons interested in the transaction. Check: the second
+reading compares the operative actor and payor scope in both
+official language texts against the rule statement and flags
+any material actor or scope stated in one language but absent
+from the encoding.
