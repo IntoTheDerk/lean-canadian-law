@@ -273,6 +273,121 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Statutory loss or carryover class under s. 111(1) of the Income Tax Act (I-3.3). -/
+inductive LossKind where
+  | nonCapitalLoss          -- s. 111(1)(a): 20 preceding / 3 following
+  | rife                    -- s. 111(1)(a.1): indefinite preceding only
+  | netCapitalLoss          -- s. 111(1)(b): indefinite preceding / 3 following
+  | restrictedFarmLoss      -- s. 111(1)(c): 20 preceding / 3 following
+  | farmLoss                -- s. 111(1)(d): 20 preceding / 3 following
+  | limitedPartnershipLoss  -- s. 111(1)(e): indefinite preceding only
+  deriving DecidableEq, Repr
+
+/-- Signed taxation-year offset of a loss relative to the year of claim.
+    `preceding y` and `following y` require `1 ≤ y` in evaluation so a zero
+    argument cannot masquerade as a prior or subsequent taxation year. -/
+inductive LossYearOffset where
+  | sameYear
+  | preceding (years : Nat)
+  | following (years : Nat)
+  deriving DecidableEq, Repr
+
+/-- Typed statutory facts for Income Tax Act loss carryovers, ordering, and
+    loss restriction events (I-3.3, ss. 111, 111.1, 251.2(3), 256(8)).
+    No string atoms: every fact is an explicit constructor grounded in both
+    English and French statutory text. -/
+inductive LossFact where
+  -- s. 111(1) caps
+  | withinRifeExcessPlusReceivedCapacityCap
+  | withinFarmingBusinessIncomeCap
+  | withinNetAtRiskAmountCap
+  -- s. 111(2) year of death
+  | taxpayerDiedInTaxationYear
+  | computingYearOfDeath
+  | computingImmediatelyPrecedingYearOfDeath
+  -- s. 111(3) non-duplication and FIFO ordering prohibition triggers
+  -- (`earlierYearSameClassLossesRemainUndeducted` means earlier-year
+  -- deductible losses of the same class under s. 111(3)(b)(i)-(v))
+  | claimedAmountExceedsUndeductedBalance
+  | earlierYearSameClassLossesRemainUndeducted
+  -- ss. 111(4)-(5.5) loss restriction events
+  | subjectToLossRestrictionEvent
+  | lossCrossesLreBoundary
+  | isBusinessLossPortion
+  | businessCarriedOnForProfitThroughout
+  | withinSameOrSimilarBusinessIncome
+  | preLreUccExceedsFmvPlusCcaOrTerminalLoss
+  | becomesOrCeasesToBeTaxExemptAtLre
+  | mainReasonForLreIsToTriggerWriteDown
+  -- ss. 111(9), 111(12), 111.1(1)-(2)
+  | notResidentInCanadaDuringYearOrPart
+  | owesForeignCurrencyDebt
+  | repaymentWouldYieldCapitalGainOrLoss
+  | taxpayerIsIndividual
+  | gainPortionDeductedUnderS110_61
+  | gainPortionDeductedUnderS110_62
+  -- s. 251.2(3)(a)-(f) exempt trust equity acquisitions
+  | trustExceptionParaA_AffiliatedOrDeath
+  | trustExceptionParaB_VariationAffiliated
+  | trustExceptionParaC_CleanAcquirerTransfer
+  | trustExceptionParaD_SameControllerTransfer
+  | trustExceptionParaE_PreMarch21_2013Agreement
+  | trustExceptionParaF_InvestmentFund
+  -- s. 256(8)(a)-(e) anti-avoidance deemed exercise of para. 251(5)(b) share right
+  | acquiredPara251_5_bShareRight
+  | mainPurposeAvoidLossLimit_256_8_a
+  | mainPurposeAvoidAntiAvoidance_256_8_b
+  | mainPurposeAvoidItcDef_256_8_c
+  | mainPurposeAvoidS251_1_256_8_d
+  | mainPurposeAffectS80_256_8_e
+  deriving DecidableEq, Repr
+
+/-- Typed case fixture for evaluating Income Tax Act loss carryover and
+    loss restriction event conditions. -/
+structure LossCase where
+  lossKind : LossKind := .nonCapitalLoss
+  yearOffset : LossYearOffset := .sameYear
+  facts : List LossFact := []
+  deriving DecidableEq, Repr
+
+/-- Test whether a typed ITA loss carryover fact holds. -/
+def lossFactHolds (c : LossCase) (f : LossFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition AST for Income Tax Act loss carryovers and loss
+    restriction events (I-3.3, ss. 111, 111.1, 251.2(3), 256(8)).
+    Additive to `Cond`; existing ITA blocks are unchanged. -/
+inductive LossCond where
+  | lossKindIs : LossKind → LossCond
+  | offsetPrecedingAny : LossCond
+  | offsetPrecedingAtMost : Nat → LossCond
+  | offsetFollowingAtMost : Nat → LossCond
+  | hasFact : LossFact → LossCond
+  | and : LossCond → LossCond → LossCond
+  | or : LossCond → LossCond → LossCond
+  | not : LossCond → LossCond
+  deriving DecidableEq, Repr
+
+/-- Kernel-reducible evaluator for `LossCond`. -/
+def evalLossCond (c : LossCase) : LossCond → Bool
+  | .lossKindIs k => c.lossKind == k
+  | .offsetPrecedingAny =>
+      match c.yearOffset with
+      | .preceding y => 1 ≤ y
+      | _ => false
+  | .offsetPrecedingAtMost maxY =>
+      match c.yearOffset with
+      | .preceding y => 1 ≤ y && y ≤ maxY
+      | _ => false
+  | .offsetFollowingAtMost maxY =>
+      match c.yearOffset with
+      | .following y => 1 ≤ y && y ≤ maxY
+      | _ => false
+  | .hasFact f => lossFactHolds c f
+  | .and a b => evalLossCond c a && evalLossCond c b
+  | .or a b => evalLossCond c a || evalLossCond c b
+  | .not a => !(evalLossCond c a)
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,6 +420,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  lossCond : Option LossCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
