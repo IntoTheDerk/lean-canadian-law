@@ -273,6 +273,141 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- A federal benefits claimant / contributor scenario (Design Plan v2
+    rule 2: typed domain structure for federal benefit regimes such as
+    the Canada Pension Plan, Employment Insurance, and Old Age Security).
+    All fields carry zero/false defaults so fixtures state only the facts
+    relevant to the provision under test. -/
+structure BenefitClaimant where
+  ageYears : Nat := 0
+  commencementYear : Nat := 0
+  benefitPayableYear : Nat := 0
+  currentYear : Nat := 0
+  monthsAfterDeath : Nat := 0
+  daysAfterNotice : Nat := 0
+  includedProvinces : Nat := 0
+  consentingProvinces : Nat := 0
+  includedPopulation : Nat := 0
+  consentingPopulation : Nat := 0
+  isContributor : Bool := false
+  benefitPayable : Bool := false
+  isFormerDisabilityRecipient : Bool := false
+  divisionApprovedUnder55Or55_1 : Bool := false
+  divisionReducesRetirementPension : Bool := false
+  divisionIncreasesAlreadyPayablePension : Bool := false
+  divisionAfterAge65BeforeCommencement : Bool := false
+  commencesInMonthOfAge65 : Bool := false
+  ministerOfFinanceRecommends : Bool := false
+  wasFamilyAllowanceRecipient : Bool := false
+  earningsBelowAverageMonthly : Bool := false
+  preservesBasicContributoryMonths : Bool := false
+  applicationMade : Bool := false
+  paymentApproved : Bool := false
+  isDeathBenefit : Bool := false
+  deceasedEntitledPriorToDeath : Bool := false
+  appliedByEstateOrEligibleRepresentative : Bool := false
+  isEstateApplicant : Bool := false
+  cancellationRequestedInPrescribedMannerAndTime : Bool := false
+  disabilityPensionCeasedByReversal : Bool := false
+  disabilityPensionCeasedByRecovery : Bool := false
+  ministerAllowedLongerPeriod : Bool := false
+  appliedForRetirementPension : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Named typed yes-or-no facts over `BenefitClaimant` (no string atoms). -/
+inductive BenefitFact where
+  | isContributor
+  | benefitPayable
+  | isFormerDisabilityRecipient
+  | divisionApprovedUnder55Or55_1
+  | divisionReducesRetirementPension
+  | divisionIncreasesAlreadyPayablePension
+  | divisionAfterAge65BeforeCommencement
+  | commencesInMonthOfAge65
+  | ministerOfFinanceRecommends
+  | wasFamilyAllowanceRecipient
+  | earningsBelowAverageMonthly
+  | preservesBasicContributoryMonths
+  | applicationMade
+  | paymentApproved
+  | isDeathBenefit
+  | deceasedEntitledPriorToDeath
+  | appliedByEstateOrEligibleRepresentative
+  | isEstateApplicant
+  | cancellationRequestedInPrescribedMannerAndTime
+  | disabilityPensionCeasedByReversal
+  | disabilityPensionCeasedByRecovery
+  | ministerAllowedLongerPeriod
+  | appliedForRetirementPension
+  deriving DecidableEq, Repr
+
+/-- Whether a named federal-benefit fact holds of a `BenefitClaimant`. -/
+def benefitFactHolds (c : BenefitClaimant) : BenefitFact → Bool
+  | .isContributor => c.isContributor
+  | .benefitPayable => c.benefitPayable
+  | .isFormerDisabilityRecipient => c.isFormerDisabilityRecipient
+  | .divisionApprovedUnder55Or55_1 => c.divisionApprovedUnder55Or55_1
+  | .divisionReducesRetirementPension => c.divisionReducesRetirementPension
+  | .divisionIncreasesAlreadyPayablePension => c.divisionIncreasesAlreadyPayablePension
+  | .divisionAfterAge65BeforeCommencement => c.divisionAfterAge65BeforeCommencement
+  | .commencesInMonthOfAge65 => c.commencesInMonthOfAge65
+  | .ministerOfFinanceRecommends => c.ministerOfFinanceRecommends
+  | .wasFamilyAllowanceRecipient => c.wasFamilyAllowanceRecipient
+  | .earningsBelowAverageMonthly => c.earningsBelowAverageMonthly
+  | .preservesBasicContributoryMonths => c.preservesBasicContributoryMonths
+  | .applicationMade => c.applicationMade
+  | .paymentApproved => c.paymentApproved
+  | .isDeathBenefit => c.isDeathBenefit
+  | .deceasedEntitledPriorToDeath => c.deceasedEntitledPriorToDeath
+  | .appliedByEstateOrEligibleRepresentative => c.appliedByEstateOrEligibleRepresentative
+  | .isEstateApplicant => c.isEstateApplicant
+  | .cancellationRequestedInPrescribedMannerAndTime => c.cancellationRequestedInPrescribedMannerAndTime
+  | .disabilityPensionCeasedByReversal => c.disabilityPensionCeasedByReversal
+  | .disabilityPensionCeasedByRecovery => c.disabilityPensionCeasedByRecovery
+  | .ministerAllowedLongerPeriod => c.ministerAllowedLongerPeriod
+  | .appliedForRetirementPension => c.appliedForRetirementPension
+
+/-- A typed condition over a `BenefitClaimant`, mirroring `Cond` for
+    `Taxpayer`. No string atoms: leaves are typed `BenefitFact` values
+    or exact `Nat` comparisons for statutory age thresholds, calendar-year
+    regime cutoffs, filing deadlines, and the CPP s. 46(8) two-thirds
+    provinces and two-thirds population consent formula. -/
+inductive BenefitCond where
+  | fact : BenefitFact → BenefitCond
+  | ageAtLeast : Nat → BenefitCond
+  | ageBelow : Nat → BenefitCond
+  | commencementYearAtLeast : Nat → BenefitCond
+  | commencementYearBelow : Nat → BenefitCond
+  | benefitPayableYearAtLeast : Nat → BenefitCond
+  | commencedInPriorYear : BenefitCond
+  | monthsAfterDeathAtMost : Nat → BenefitCond
+  | daysAfterNoticeAtMost : Nat → BenefitCond
+  | twoThirdsProvincesAndPopulationConsent : BenefitCond
+  | and : BenefitCond → BenefitCond → BenefitCond
+  | or : BenefitCond → BenefitCond → BenefitCond
+  | not : BenefitCond → BenefitCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed federal-benefits condition against a `BenefitClaimant`. -/
+def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
+  | .fact f => benefitFactHolds c f
+  | .ageAtLeast n => n ≤ c.ageYears
+  | .ageBelow n => c.ageYears < n
+  | .commencementYearAtLeast n => n ≤ c.commencementYear
+  | .commencementYearBelow n => 0 < c.commencementYear && c.commencementYear < n
+  | .benefitPayableYearAtLeast n => n ≤ c.benefitPayableYear
+  | .commencedInPriorYear => 0 < c.commencementYear && c.commencementYear < c.currentYear
+  | .monthsAfterDeathAtMost n => c.monthsAfterDeath ≤ n
+  | .daysAfterNoticeAtMost n => c.daysAfterNotice ≤ n
+  | .twoThirdsProvincesAndPopulationConsent =>
+      0 < c.includedProvinces &&
+      2 * c.includedProvinces ≤ 3 * c.consentingProvinces &&
+      0 < c.includedPopulation &&
+      2 * c.includedPopulation ≤ 3 * c.consentingPopulation
+  | .and a b => evalBenefitCond c a && evalBenefitCond c b
+  | .or a b => evalBenefitCond c a || evalBenefitCond c b
+  | .not a => !evalBenefitCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,6 +440,7 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  benefitCond : Option BenefitCond := none
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
