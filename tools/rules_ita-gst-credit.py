@@ -66,9 +66,10 @@ Scope, temporal model, and marked prose debt (docs/rule-shape.md):
   which month is specified (ss. 122.5(4) and (4.1)-(4.5)) and the
   s. 122.5(4.6) nil-deeming of s. 122.5(3) during s. 122.5(4.5)
   months remain prose debt.
-- s. 122.5(5) single-claimant rule: gates every *-couple rule (only
-  the Minister-designated spouse is the eligible individual) and
-  remains prose debt on ITA-122.5-5.
+- s. 122.5(5) single-claimant rule: applies only where both
+  individuals would otherwise be eligible individuals for that
+  specified month (in which case only the Minister-designated spouse
+  is the eligible individual), and remains prose debt on ITA-122.5-5.
 - s. 122.5(1) "return of income": TaxpayerFact.filesReturn is reused
   from CWB; the narrower s. 122.5(1) definition (excluding returns
   under ss. 70(2), 104(23), 128(2)(e) and 150(4) and requiring a
