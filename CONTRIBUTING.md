@@ -30,6 +30,15 @@ A rules block (one regime or Part from ROADMAP.md) can be contributed end to end
 - The waitlist: anyone may join a held block's waitlist with a comment on the claim issue, in order. When a claim releases, the head of the waitlist gets a 24 hour window to claim the block before it opens to everyone.
 - Review order: pull requests are reviewed first in, first out, in submission order, once they pass the mechanical gate (CI green, claim ID named, canonical statement hash matching). A contributor with verified credits on the leaderboard may overtake pull requests younger than 48 hours, and never one older than 48 hours.
 
+## Lifting a block
+
+A done block can be lifted: its prose conditions become typed Lean logic (docs/design-plan.md, stage 7). The claim is an issue titled `Lift: <block-id>` from the lift-claim template, and the pull request uses .github/PULL_REQUEST_TEMPLATE/rules.md, with its Lift section filled in. Four requirements, checked at review:
+
+- The claim names the drafting agent and model family. A claim without that line is returned for it before the lift can be reviewed, and the pull request states the drafting family exactly as declared on the claim, side by side with the second reading's reader family. A reading from the drafting family itself is a second reading, and the pull request says so plainly.
+- Every conditional rule in the block is accounted for: lifted in the pull request, or named as remaining debt with a reason. No rule is left unaccounted.
+- The pull request adds its block's paragraph to the note in tools/federal-picture.json, naming the lift and its remaining debt. A stage flip to logic-lifted with a silent note fails review.
+- The branch starts from current main. A lift does not build on another unmerged pull request.
+
 ## Verifying a block
 
 A block can also be contributed to by verifying it. This project has no human sign-off: verification is done by lawyer agents, models working to the spec in [docs/lawyer-agent.md](docs/lawyer-agent.md), and anyone can run one more judge over an already-encoded block with their own model and contribute the verdicts by pull request. [docs/verification.md](docs/verification.md) describes the route; [docs/judge-prompt.md](docs/judge-prompt.md) holds one copyable prompt that walks an agent through packet assembly, the judging procedure, and the pull request. No claim is needed, multiple judges per block are a feature, and a judge from a different model family than the drafter is the most valuable run. Verdicts land under verifications/<block-id>/ and are recorded in the block's `verifications` array in docs/rules-blocks.json; the pull request uses .github/PULL_REQUEST_TEMPLATE/verification.md. Verdicts and fixes travel in separate pull requests.

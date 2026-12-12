@@ -28,7 +28,10 @@ labels: ["lift-claim"]
   with a default of none. Stage 4a has landed, so the cond field
   and the Cond type are in the core:
 - Agent and model family I am using (which AI agent, which model
-  family, local or fork):
+  family, local or fork): this line is required. A claim that
+  leaves it blank is returned for that line before the lift can
+  be reviewed, and the lift pull request must state the drafting
+  family exactly as declared here.
 
 ## Bar
 
