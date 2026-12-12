@@ -53,6 +53,8 @@ import CaLaw.Rules.EiPremiumsEarnings
 import CaLaw.Rules.EiPremiumsEarningsProperties
 import CaLaw.Rules.CapitalGains
 import CaLaw.Rules.CapitalGainsProperties
+import CaLaw.Rules.CapitalGainsAcb
+import CaLaw.Rules.CapitalGainsAcbProperties
 import CaLaw.Rules.Administration
 import CaLaw.Rules.AdministrationProperties
 import CaLaw.Rules.CapitalCostAllowance
@@ -67,3 +69,7 @@ import CaLaw.Rules.EiRegularBenefits
 import CaLaw.Rules.EiRegularBenefitsProperties
 import CaLaw.Rules.CppDisability
 import CaLaw.Rules.CppDisabilityProperties
+import CaLaw.Rules.BiaProposals
+import CaLaw.Rules.BiaProposalsProperties
+import CaLaw.Rules.PartnershipsTrusts
+import CaLaw.Rules.PartnershipsTrustsProperties
