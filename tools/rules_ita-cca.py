@@ -791,8 +791,9 @@ DATA = [
             "more than 357 days before the beginning of the inclusion year and "
             "that has not become available for use at or before the end of the "
             "inclusion year (except where it first became available for use "
-            "of the inclusion year because of s. 13(29), 13(27)(b), or "
-            "13(28)(c)) over (d) [(b) FR] the total of the capital costs to "
+            "before the end of the inclusion year because of s. 13(29), "
+            "13(27)(b), or 13(28)(c)) over (d) [(b) FR] the total of the "
+            "capital costs to "
             "the taxpayer of project depreciable property (other than that "
             "particular portion) to the extent considered under s. 13(29) to "
             "have become available for use before the end of the inclusion year",
