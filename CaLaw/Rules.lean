@@ -257,6 +257,55 @@ inductive TaxpayerFact where
   | transactionIsAvoidanceTransaction
   | misuseOrAbuseOfListedProvisions
   | taxBenefitNotMainPurpose
+  -- Added additively for ita-gst-credit (s. 122.5, Lift #686).
+  -- Because s. 122.5 evaluates eligibility per (taxation year, specified
+  -- month) pair, a `Taxpayer` value carrying these facts stands for one
+  -- `(taxYear, specified month)` pair.
+  /-- s. 122.5(1) "eligible individual": the taxpayer is a trust
+      ("other than a trust" / "à l'exception d'une fiducie"). -/
+  | isTrust
+  /-- s. 122.5(1)(a): attained the age of 19 years before the
+      specified month (distinct from `ageAtYearEnd`, since specified
+      months fall after the taxation year). -/
+  | attainedAge19BeforeSpecifiedMonth
+  /-- s. 122.5(1)(b)(i) (FR: 122.5(1)b)): was, at any time before
+      the specified month, a parent who resided with their child. -/
+  | wasEverParentOfResidentChild
+  /-- s. 122.5(1)(b)(ii) (FR: 122.5(1)c)): was, at any time before
+      the specified month, married or in a common-law partnership. -/
+  | wasEverMarriedOrCommonLaw
+  /-- s. 122.5(2)(a): died before the specified month. -/
+  | diedBeforeSpecifiedMonth
+  /-- s. 122.5(2)(b): confined to a prison or similar institution for
+      a period of at least 90 days that includes the first day of the
+      specified month. -/
+  | confinedInPrisonOrSimilarAtSpecifiedMonth
+  /-- s. 122.5(2)(c): is at the beginning of the specified month a
+      non-resident person. -/
+  | isNonResidentAtSpecifiedMonth
+  /-- s. 122.5(2)(c)(i): at the beginning of the specified month, is
+      the cohabiting spouse or common-law partner of a person deemed
+      under s. 250(1) to be resident in Canada throughout the taxation
+      year that includes the first day of the specified month. -/
+  | isCohabitingSpouseOfDeemedResident250
+  /-- s. 122.5(2)(c)(ii): was resident in Canada at any time before
+      the specified month. -/
+  | wasResidentInCanadaBeforeSpecifiedMonth
+  /-- s. 122.5(2)(d): is at the beginning of the specified month a
+      person described in paragraph 149(1)(a) or (b). -/
+  | describedIn149_1_a_or_b_AtSpecifiedMonth
+  /-- s. 122.5(2)(e): is a person in respect of whom a special
+      allowance under the Children's Special Allowances Act is payable
+      for the specified month. -/
+  | specialAllowancePayableInRespectOfPerson
+  /-- s. 122.5(1) "qualified relation": has a qualified relation in
+      relation to the specified month (presupposing that other person
+      is not excluded by s. 122.5(2)). -/
+  | hasQualifiedRelation
+  /-- s. 122.5(1) "qualified dependant": has one or more qualified
+      dependants in relation to the specified month (presupposing each
+      is not excluded by s. 122.5(2)). -/
+  | hasQualifiedDependant
   deriving DecidableEq, Repr
 
 /-- A taxpayer in a taxation year: the typed domain
@@ -312,6 +361,19 @@ structure Taxpayer where
   transactionIsAvoidanceTransaction : Bool := false
   misuseOrAbuseOfListedProvisions : Bool := false
   taxBenefitNotMainPurpose : Bool := false
+  isTrust : Bool := false
+  attainedAge19BeforeSpecifiedMonth : Bool := false
+  wasEverParentOfResidentChild : Bool := false
+  wasEverMarriedOrCommonLaw : Bool := false
+  diedBeforeSpecifiedMonth : Bool := false
+  confinedInPrisonOrSimilarAtSpecifiedMonth : Bool := false
+  isNonResidentAtSpecifiedMonth : Bool := false
+  isCohabitingSpouseOfDeemedResident250 : Bool := false
+  wasResidentInCanadaBeforeSpecifiedMonth : Bool := false
+  describedIn149_1_a_or_b_AtSpecifiedMonth : Bool := false
+  specialAllowancePayableInRespectOfPerson : Bool := false
+  hasQualifiedRelation : Bool := false
+  hasQualifiedDependant : Bool := false
   deriving DecidableEq, Repr
 
 /-- Whether a named fact holds of a taxpayer. -/
@@ -367,6 +429,19 @@ def factHolds (t : Taxpayer) : TaxpayerFact → Bool
   | .transactionIsAvoidanceTransaction => t.transactionIsAvoidanceTransaction
   | .misuseOrAbuseOfListedProvisions => t.misuseOrAbuseOfListedProvisions
   | .taxBenefitNotMainPurpose => t.taxBenefitNotMainPurpose
+  | .isTrust => t.isTrust
+  | .attainedAge19BeforeSpecifiedMonth => t.attainedAge19BeforeSpecifiedMonth
+  | .wasEverParentOfResidentChild => t.wasEverParentOfResidentChild
+  | .wasEverMarriedOrCommonLaw => t.wasEverMarriedOrCommonLaw
+  | .diedBeforeSpecifiedMonth => t.diedBeforeSpecifiedMonth
+  | .confinedInPrisonOrSimilarAtSpecifiedMonth => t.confinedInPrisonOrSimilarAtSpecifiedMonth
+  | .isNonResidentAtSpecifiedMonth => t.isNonResidentAtSpecifiedMonth
+  | .isCohabitingSpouseOfDeemedResident250 => t.isCohabitingSpouseOfDeemedResident250
+  | .wasResidentInCanadaBeforeSpecifiedMonth => t.wasResidentInCanadaBeforeSpecifiedMonth
+  | .describedIn149_1_a_or_b_AtSpecifiedMonth => t.describedIn149_1_a_or_b_AtSpecifiedMonth
+  | .specialAllowancePayableInRespectOfPerson => t.specialAllowancePayableInRespectOfPerson
+  | .hasQualifiedRelation => t.hasQualifiedRelation
+  | .hasQualifiedDependant => t.hasQualifiedDependant
 
 /-- A typed condition: a provision's conditions carried as
     data over the typed domain structures, in the pattern
