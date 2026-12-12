@@ -273,6 +273,141 @@ def evalCond (t : Taxpayer) : Cond → Bool
   | .or a b => evalCond t a || evalCond t b
   | .not a => !evalCond t a
 
+/-- Atomic statutory facts for `ita-anti-avoidance` (Income Tax Act,
+    `I-3.3`, GAAR, attribution, non-arm's-length transfers, income splitting,
+    benefit conferral, ss. 56, 67-69, 74.1-74.5, 103, 245-246). -/
+inductive ItaAaFact where
+  | isAvoidanceTransactionS245_3
+  | misuseOrAbuseGateSatisfiedS245_4
+  | resultsInTaxBenefitAlone
+  | partOfSeriesResultingInTaxBenefit
+  | obtainingTaxBenefitNotOneOfMainPurposes
+  | resultsInMisuseOfEnactment
+  | resultsInAbuseOfProvisionsAsWhole
+  | significantlyLackingEconomicSubstance
+  | opportunityForGainAndRiskUnchanged
+  | expectedTaxBenefitExceedsNonTaxReturn
+  | entireOrAlmostEntirePurposeTaxBenefit
+  | otherEconomicSubstanceLackFactor
+  | s245_2AppliesToAvoidanceTransaction
+  | disclosedUnderS237_3Or237_4
+  | s245_5_2RelianceExceptionApplies
+  | reasonableToConcludeS245_2WouldNotApply
+  | reliedOnPublishedAdminGuidance
+  | reliedOnCourtDecisions
+  | gaarNoticeOrS152_1_11SentToOtherPerson
+  | requestMadeInWriting
+  | requestReceivedUnderS245_6
+  | reasonablyRelatesToS245_6Transaction
+  | personConfersBenefitOnTaxpayer
+  | amountOtherwiseIncludedUnderPartI
+  | wouldBeIncludedIfPaidDirectlyToResident
+  | partiesDealAtArmsLength
+  | transactionIsBonaFide
+  | enteredIntoAsPartOfOtherTransaction
+  | enteredIntoToEffectObligationPayment
+  | receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust
+  | mainReasonTaxReductionByIncomeSplitting
+  | creditorResidentAndNonArmsLengthDuringPeriod
+  | interestChargedAtLeastPrescribedOrArmsLengthRate
+  | priorYearsInterestPaidWithin30Days
+  | propertyUsedToRepayAcquisitionLoan
+  | outlayOrExpenseOtherwiseDeductible
+  | exceedsReasonableInCircumstances
+  | considerationForPropertyDisposition
+  | considerationForServices
+  | considerationForRestrictiveCovenant
+  | expressContraryProvisionApplies
+  | acquiredNonArmsLengthAboveFmv
+  | disposedNonArmsLengthGiftOrNoChangeTrustBelowFmv
+  | acquiredByGiftBequestInheritanceOrNoChangeTrust
+  | propertyIsS70_3RightOrThing
+  | actualProceedsGeFmv
+  | nonArmsLengthBelowMarketUseAgreementExisted
+  | corporatePropertyAppropriatedToShareholderBelowFmv
+  | fmvSaleWouldIncreaseIncomeOrReduceLoss
+  | corporatePropertyAppropriatedToShareholderOnWindingUp
+  | disposedBelowFmvAsPartOfSeries
+  | mainPurposeUnaffiliatedDeductionBenefit
+  | mainPurposeTaxExemptionOnSubsequentDisposition
+  | necessaryToGiveEffectToS69_11
+  | corporateAmalgamationOrMergerFormsNewEntity
+  | taxpayerComesIntoExistenceDuringSeries
+  | transferredOrLentPropertyToSpouseOrClp
+  | isCppOrProvincialPensionAssignment
+  | individualResidentInCanadaDuringPeriod
+  | recipientIsSpouseOrClpDuringPeriod
+  | transferredOrLentPropertyToMinor
+  | isCcbOrUccbAmount
+  | recipientNonArmsLength
+  | recipientIsNieceOrNephew
+  | lentOrTransferredPropUsedToRepayOtherPropDebt
+  | dispositionsDuringSpousalAttributionPeriod
+  | amountDeemedGainOrLossUnderAttributionRule
+  | isEmigrationDispositionS128_1_4b
+  | s74_2_3JointElectionFiled
+  | transferredOrLentPropertyToTrust
+  | designatedPersonBeneficiallyInterestedInTrust
+  | transferredOrLentPropertyToCorporation
+  | mainPurposeReduceIncomeAndBenefitDesignatedPerson
+  | designatedPersonIsModifiedSpecifiedShareholder
+  | corporationIsSmallBusinessCorporation
+  | onlyInterestIsBeneficialInterestInTrustShares
+  | trustTermsBarReceiptOrUseWhileDesignatedPerson
+  | noReceiptUseOrS104_6Or12DeductionOccurred
+  | transferredFmvLeConsiderationFmv
+  | considerationIncludesIndebtedness
+  | isSpousalTransfer
+  | transferorElectedOutOfS73_1
+  | livingSeparateAndApartDueToBreakdown
+  | isS74_1IncomeAttributionContext
+  | isS74_2CapitalGainAttributionContext
+  | s74_5_3JointElectionFiled
+  | designatedPersonIsSpouseOrClp
+  | backToBackOrConditionalThirdPartyLoanOrTransfer
+  | obligatedUnderGuaranteeForThirdPartyLoanToSpecifiedPerson
+  | mainReasonReducePartITaxOnPropertyIncomeAndGains
+  | isDeductibleSpousalRrspPremium
+  | isRdspContribution
+  | isDeductiblePaymentIncludedInRecipientIncome
+  | isTfsaOrFhsaTransferWithoutExcessAmount
+  | amountIncludedInSpecifiedIndividualSplitIncome
+  | membersAgreedToShareInSpecifiedProportion
+  | principalReasonTaxReductionOrPostponement
+  | nonArmsLengthPartnersAgreedToShare
+  | agreedShareNotReasonable
+  | anotherTaxpayerBeneficiallyInterestedInTrust
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for `ita-anti-avoidance` predicates. -/
+structure ItaAaCase where
+  facts : List ItaAaFact := []
+  days : Nat := 0
+  years : Nat := 0
+  ageYears : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition predicates for `ita-anti-avoidance`. -/
+inductive ItaAaCond where
+  | fact : ItaAaFact → ItaAaCond
+  | daysLe : Nat → ItaAaCond
+  | yearsLt : Nat → ItaAaCond
+  | ageLt : Nat → ItaAaCond
+  | and : ItaAaCond → ItaAaCond → ItaAaCond
+  | or : ItaAaCond → ItaAaCond → ItaAaCond
+  | not : ItaAaCond → ItaAaCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate an `ItaAaCond` predicate against an `ItaAaCase`. -/
+def evalItaAaCond (c : ItaAaCase) : ItaAaCond → Bool
+  | .fact f => c.facts.contains f
+  | .daysLe n => c.days ≤ n
+  | .yearsLt n => c.years < n
+  | .ageLt n => c.ageYears < n
+  | .and a b => evalItaAaCond c a && evalItaAaCond c b
+  | .or a b => evalItaAaCond c a || evalItaAaCond c b
+  | .not a => !evalItaAaCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -305,7 +440,15 @@ structure Rule where
   amounts : List (String × Amount) := []
   defLinks : List String := []
   cond : Option Cond := none
+  itaAaCond : Option ItaAaCond := none
   deriving DecidableEq, Repr
+
+/-- Evaluate a rule's typed `itaAaCond` against an `ItaAaCase`; returns `false`
+    when the rule has no lifted `itaAaCond`. -/
+def evalRuleItaAaCond (r : Rule) (c : ItaAaCase) : Bool :=
+  match r.itaAaCond with
+  | some k => evalItaAaCond c k
+  | none => false
 
 /-- All rule ids in the list are distinct. -/
 def idsUnique (rules : List Rule) : Bool :=
