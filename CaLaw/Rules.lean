@@ -58,6 +58,15 @@ predicate carried as data, in the pattern of `Expr`; there
 is no string atom. Prose conditions stay in a rule's
 `conditions` field until the rule is lifted, and a lifted
 rule carries its `Cond` beside the prose.
+
+Pilot-ita lift (Dec 11, 2026, Lift claim issue #670): the
+`TaxpayerFact` vocabulary and the `Taxpayer` structure gain
+the facts the pilot slice's condition sets turn on (the
+s. 2(3) Canadian-source facts, the ss. 8(1) and 20(1)
+deduction facts, the s. 104(2) multi-trust facts, and the
+administration and anti-avoidance facts of ss. 152 to 245).
+The new `Taxpayer` fields default to `false`, so the sample
+taxpayers of blocks already lifted compile unchanged.
 -/
 
 namespace CaLaw.Rules
@@ -211,6 +220,43 @@ inductive TaxpayerFact where
   | hasEligibleDependant
   | mayDeductDisabilityAmount
   | spouseMayDeductDisabilityAmount
+  -- The pilot-ita lift's facts (issue #670): s. 2(3)
+  -- Canadian-source connection, ss. 8(1) and 20(1) deduction
+  -- conditions, s. 18(1) purpose and travel conditions,
+  -- s. 104(2) multi-trust deeming conditions, and the
+  -- administration and anti-avoidance conditions of
+  -- ss. 152(1) to 245(4).
+  | employedInCanada
+  | carriedOnBusinessInCanada
+  | disposedOfTaxableCanadianProperty
+  | amountListedInSectionEight
+  | amountListedInSectionTwenty
+  | amountApplicableToSource
+  | outlayOrExpenseForIncomePurpose
+  | expenseIsBusinessTravelAwayFromHome
+  | multipleTrustsPropertyFromOnePerson
+  | trustsIncomeAccruesToSameBeneficiary
+  | trusteesDesignatedByMinister
+  | assessedWithDueDispatch
+  | withholdingDeterminedUnderPrescribedRules
+  | remittedAtPrescribedTime
+  | prescribedPayer
+  | remittanceViaDesignatedFinancialInstitution
+  | unreportedAmount500OrMore
+  | priorFailureToReport500OrMore
+  | liableToFalseStatementPenaltyForSameAmount
+  | falseStatementKnowingOrGrosslyNegligent
+  | penaltyIsGreaterOf100OrHalfTotal
+  | recordsKeptAtRequiredPlace
+  | recordsEnableTaxDetermination
+  | inspectionAtReasonableTime
+  | purposeRelatedToAdministrationOrEnforcement
+  | dwellingHouseEntryWithoutConsentUnderWarrant
+  | informationProvidedOrUsedKnowingly
+  | proceedingsAreCriminalOrTaxAdministration
+  | transactionIsAvoidanceTransaction
+  | misuseOrAbuseOfListedProvisions
+  | taxBenefitNotMainPurpose
   deriving DecidableEq, Repr
 
 /-- A taxpayer in a taxation year: the typed domain
@@ -231,6 +277,41 @@ structure Taxpayer where
   hasEligibleDependant : Bool
   mayDeductDisabilityAmount : Bool
   spouseMayDeductDisabilityAmount : Bool
+  -- The pilot-ita lift's fields (issue #670). Each defaults
+  -- to `false`, so a taxpayer record written before the lift
+  -- (the Canada Workers Benefit samples) still compiles and
+  -- still means what it meant: none of these facts holds.
+  employedInCanada : Bool := false
+  carriedOnBusinessInCanada : Bool := false
+  disposedOfTaxableCanadianProperty : Bool := false
+  amountListedInSectionEight : Bool := false
+  amountListedInSectionTwenty : Bool := false
+  amountApplicableToSource : Bool := false
+  outlayOrExpenseForIncomePurpose : Bool := false
+  expenseIsBusinessTravelAwayFromHome : Bool := false
+  multipleTrustsPropertyFromOnePerson : Bool := false
+  trustsIncomeAccruesToSameBeneficiary : Bool := false
+  trusteesDesignatedByMinister : Bool := false
+  assessedWithDueDispatch : Bool := false
+  withholdingDeterminedUnderPrescribedRules : Bool := false
+  remittedAtPrescribedTime : Bool := false
+  prescribedPayer : Bool := false
+  remittanceViaDesignatedFinancialInstitution : Bool := false
+  unreportedAmount500OrMore : Bool := false
+  priorFailureToReport500OrMore : Bool := false
+  liableToFalseStatementPenaltyForSameAmount : Bool := false
+  falseStatementKnowingOrGrosslyNegligent : Bool := false
+  penaltyIsGreaterOf100OrHalfTotal : Bool := false
+  recordsKeptAtRequiredPlace : Bool := false
+  recordsEnableTaxDetermination : Bool := false
+  inspectionAtReasonableTime : Bool := false
+  purposeRelatedToAdministrationOrEnforcement : Bool := false
+  dwellingHouseEntryWithoutConsentUnderWarrant : Bool := false
+  informationProvidedOrUsedKnowingly : Bool := false
+  proceedingsAreCriminalOrTaxAdministration : Bool := false
+  transactionIsAvoidanceTransaction : Bool := false
+  misuseOrAbuseOfListedProvisions : Bool := false
+  taxBenefitNotMainPurpose : Bool := false
   deriving DecidableEq, Repr
 
 /-- Whether a named fact holds of a taxpayer. -/
@@ -243,6 +324,49 @@ def factHolds (t : Taxpayer) : TaxpayerFact → Bool
   | .hasEligibleDependant => t.hasEligibleDependant
   | .mayDeductDisabilityAmount => t.mayDeductDisabilityAmount
   | .spouseMayDeductDisabilityAmount => t.spouseMayDeductDisabilityAmount
+  | .employedInCanada => t.employedInCanada
+  | .carriedOnBusinessInCanada => t.carriedOnBusinessInCanada
+  | .disposedOfTaxableCanadianProperty =>
+      t.disposedOfTaxableCanadianProperty
+  | .amountListedInSectionEight => t.amountListedInSectionEight
+  | .amountListedInSectionTwenty => t.amountListedInSectionTwenty
+  | .amountApplicableToSource => t.amountApplicableToSource
+  | .outlayOrExpenseForIncomePurpose => t.outlayOrExpenseForIncomePurpose
+  | .expenseIsBusinessTravelAwayFromHome =>
+      t.expenseIsBusinessTravelAwayFromHome
+  | .multipleTrustsPropertyFromOnePerson =>
+      t.multipleTrustsPropertyFromOnePerson
+  | .trustsIncomeAccruesToSameBeneficiary =>
+      t.trustsIncomeAccruesToSameBeneficiary
+  | .trusteesDesignatedByMinister => t.trusteesDesignatedByMinister
+  | .assessedWithDueDispatch => t.assessedWithDueDispatch
+  | .withholdingDeterminedUnderPrescribedRules =>
+      t.withholdingDeterminedUnderPrescribedRules
+  | .remittedAtPrescribedTime => t.remittedAtPrescribedTime
+  | .prescribedPayer => t.prescribedPayer
+  | .remittanceViaDesignatedFinancialInstitution =>
+      t.remittanceViaDesignatedFinancialInstitution
+  | .unreportedAmount500OrMore => t.unreportedAmount500OrMore
+  | .priorFailureToReport500OrMore => t.priorFailureToReport500OrMore
+  | .liableToFalseStatementPenaltyForSameAmount =>
+      t.liableToFalseStatementPenaltyForSameAmount
+  | .falseStatementKnowingOrGrosslyNegligent =>
+      t.falseStatementKnowingOrGrosslyNegligent
+  | .penaltyIsGreaterOf100OrHalfTotal => t.penaltyIsGreaterOf100OrHalfTotal
+  | .recordsKeptAtRequiredPlace => t.recordsKeptAtRequiredPlace
+  | .recordsEnableTaxDetermination => t.recordsEnableTaxDetermination
+  | .inspectionAtReasonableTime => t.inspectionAtReasonableTime
+  | .purposeRelatedToAdministrationOrEnforcement =>
+      t.purposeRelatedToAdministrationOrEnforcement
+  | .dwellingHouseEntryWithoutConsentUnderWarrant =>
+      t.dwellingHouseEntryWithoutConsentUnderWarrant
+  | .informationProvidedOrUsedKnowingly =>
+      t.informationProvidedOrUsedKnowingly
+  | .proceedingsAreCriminalOrTaxAdministration =>
+      t.proceedingsAreCriminalOrTaxAdministration
+  | .transactionIsAvoidanceTransaction => t.transactionIsAvoidanceTransaction
+  | .misuseOrAbuseOfListedProvisions => t.misuseOrAbuseOfListedProvisions
+  | .taxBenefitNotMainPurpose => t.taxBenefitNotMainPurpose
 
 /-- A typed condition: a provision's conditions carried as
     data over the typed domain structures, in the pattern
