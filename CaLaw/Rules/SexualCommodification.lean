@@ -25,7 +25,8 @@ def rule_CC_286_1_1 : Rule :=
     quote := "Everyone who, in any place, obtains for consideration, or communicates with anyone for the purpose of obtaining for consideration, the sexual services of a person is guilty of",
     formula := none,
     amounts := [],
-    defLinks := ["CC-286.1-5"] }
+    defLinks := ["CC-286.1-5"],
+    ccScCond := some (CcScCond.or (CcScCond.hasFact .obtainsSexualServicesForConsideration) (CcScCond.hasFact .communicatesToObtainSexualServicesForConsideration)) }
 
 def rule_CC_286_1_1_a_i : Rule :=
   { id := "CC-286.1-1-a-i",
@@ -39,7 +40,8 @@ def rule_CC_286_1_1_a_i : Rule :=
     quote := "(a) an indictable offence and liable to imprisonment for a term of not more than five years and a minimum punishment of, (i) in the case where the offence is committed in a public place, or in any place open to public view, that is or is next to a park or the grounds of a school or religious institution or that is or is next to any other place where persons under the age of 18 can reasonably be expected to be present, (A) for a first offence, a fine of $2,000, and (B) for each subsequent offence, a fine of $4,000",
     formula := none,
     amounts := [("minimum fine, first offence, indictment, near a park, school or similar place, dollars", ⟨2000, 1⟩), ("minimum fine, each subsequent offence, indictment, near a park, school or similar place, dollars", ⟨4000, 1⟩)],
-    defLinks := ["CC-286.1-4", "CC-286.1-5"] }
+    defLinks := ["CC-286.1-4", "CC-286.1-5"],
+    ccScCond := some (CcScCond.and (CcScCond.and (CcScCond.hasFact .prosecutedByIndictment) (CcScCond.hasFact .inPublicPlaceOrOpenToPublicView)) (CcScCond.hasFact .placeIsOrNextToProtectedPlace)) }
 
 def rule_CC_286_1_1_a_ii : Rule :=
   { id := "CC-286.1-1-a-ii",
@@ -53,7 +55,8 @@ def rule_CC_286_1_1_a_ii : Rule :=
     quote := "(ii) in any other case, (A) for a first offence, a fine of $1,000, and (B) for each subsequent offence, a fine of $2,000; or",
     formula := none,
     amounts := [("minimum fine, first offence, indictment, any other case, dollars", ⟨1000, 1⟩), ("minimum fine, each subsequent offence, indictment, any other case, dollars", ⟨2000, 1⟩)],
-    defLinks := ["CC-286.1-4"] }
+    defLinks := ["CC-286.1-4"],
+    ccScCond := some (CcScCond.and (CcScCond.hasFact .prosecutedByIndictment) (CcScCond.not (CcScCond.hasFact .caseUnder286_1_1_a_i))) }
 
 def rule_CC_286_1_1_b_i : Rule :=
   { id := "CC-286.1-1-b-i",
@@ -67,7 +70,8 @@ def rule_CC_286_1_1_b_i : Rule :=
     quote := "(b) an offence punishable on summary conviction and liable to a fine of not more than $5,000 or to imprisonment for a term of not more than two years less a day, or to both, and to a minimum punishment of, (i) in the case referred to in subparagraph (a)(i), (A) for a first offence, a fine of $1,000, and (B) for each subsequent offence, a fine of $2,000",
     formula := none,
     amounts := [("maximum fine on summary conviction, dollars", ⟨5000, 1⟩), ("minimum fine, first offence, summary conviction, case in (a)(i), dollars", ⟨1000, 1⟩), ("minimum fine, each subsequent offence, summary conviction, case in (a)(i), dollars", ⟨2000, 1⟩)],
-    defLinks := ["CC-286.1-4", "CC-286.1-5"] }
+    defLinks := ["CC-286.1-4", "CC-286.1-5"],
+    ccScCond := some (CcScCond.and (CcScCond.hasFact .prosecutedBySummaryConviction) (CcScCond.hasFact .caseUnder286_1_1_a_i)) }
 
 def rule_CC_286_1_1_b_ii : Rule :=
   { id := "CC-286.1-1-b-ii",
@@ -81,7 +85,8 @@ def rule_CC_286_1_1_b_ii : Rule :=
     quote := "(ii) in any other case, (A) for a first offence, a fine of $500, and (B) for each subsequent offence, a fine of $1,000.",
     formula := none,
     amounts := [("minimum fine, first offence, summary conviction, any other case, dollars", ⟨500, 1⟩), ("minimum fine, each subsequent offence, summary conviction, any other case, dollars", ⟨1000, 1⟩)],
-    defLinks := ["CC-286.1-4"] }
+    defLinks := ["CC-286.1-4"],
+    ccScCond := some (CcScCond.and (CcScCond.hasFact .prosecutedBySummaryConviction) (CcScCond.not (CcScCond.hasFact .caseUnder286_1_1_a_i))) }
 
 def rule_CC_286_1_2 : Rule :=
   { id := "CC-286.1-2",
@@ -95,7 +100,8 @@ def rule_CC_286_1_2 : Rule :=
     quote := "Everyone who, in any place, obtains for consideration, or communicates with anyone for the purpose of obtaining for consideration, the sexual services of a person under the age of 18 years is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years and to a minimum punishment of imprisonment for a term of (a) for a first offence, six months; and (b) for each subsequent offence, one year.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-286.1-3", "CC-286.1-4", "CC-286.1-5"] }
+    defLinks := ["CC-286.1-3", "CC-286.1-4", "CC-286.1-5"],
+    ccScCond := some (CcScCond.and (CcScCond.or (CcScCond.hasFact .obtainsSexualServicesForConsideration) (CcScCond.hasFact .communicatesToObtainSexualServicesForConsideration)) (CcScCond.providerAgeBelow 18)) }
 
 def rule_CC_286_1_3 : Rule :=
   { id := "CC-286.1-3",
@@ -111,7 +117,8 @@ def rule_CC_286_1_3 : Rule :=
     quote := "In determining, for the purpose of subsection (2), whether a convicted person has committed a subsequent offence, if the person was earlier convicted of any of the following offences, that offence is to be considered as an earlier offence: (a) an offence under that subsection; or (b) an offence under subsection 212(4) of this Act, as it read from time to time before the day on which this subsection comes into force.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.or (CcScCond.hasFact .earlierConviction286_1_2) (CcScCond.hasFact .earlierConvictionFormer212_4)) }
 
 def rule_CC_286_1_4 : Rule :=
   { id := "CC-286.1-4",
@@ -153,7 +160,8 @@ def rule_CC_286_2_1 : Rule :=
     quote := "Every person who receives a financial or other material benefit, knowing that it is obtained by or derived directly or indirectly from the commission of an offence under subsection 286.1(1), is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than 10 years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.and (CcScCond.hasFact .receivesMaterialBenefit) (CcScCond.hasFact .knowsBenefitDerivedFrom286_1_1)) }
 
 def rule_CC_286_2_2 : Rule :=
   { id := "CC-286.2-2",
@@ -167,7 +175,8 @@ def rule_CC_286_2_2 : Rule :=
     quote := "Everyone who receives a financial or other material benefit, knowing that it is obtained by or derived directly or indirectly from the commission of an offence under subsection 286.1(2), is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years and to a minimum punishment of imprisonment for a term of two years.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.and (CcScCond.hasFact .receivesMaterialBenefit) (CcScCond.hasFact .knowsBenefitDerivedFrom286_1_2)) }
 
 def rule_CC_286_2_3 : Rule :=
   { id := "CC-286.2-3",
@@ -181,7 +190,8 @@ def rule_CC_286_2_3 : Rule :=
     quote := "For the purposes of subsections (1) and (2), evidence that a person lives with or is habitually in the company of a person who offers or provides sexual services for consideration is, in the absence of evidence to the contrary, proof that the person received a financial or other material benefit from those services.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.and (CcScCond.hasFact .evidenceLivesWithOrHabituallyInCompanyOfProvider) (CcScCond.not (CcScCond.hasFact .evidenceToTheContrary))) }
 
 def rule_CC_286_2_4_a : Rule :=
   { id := "CC-286.2-4-a",
@@ -199,7 +209,8 @@ def rule_CC_286_2_4_a : Rule :=
     quote := "(a) in the context of a legitimate living arrangement with the person from whose sexual services the benefit is derived",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.hasFact .benefitInLegitimateLivingArrangement) }
 
 def rule_CC_286_2_4_b : Rule :=
   { id := "CC-286.2-4-b",
@@ -217,7 +228,8 @@ def rule_CC_286_2_4_b : Rule :=
     quote := "(b) as a result of a legal or moral obligation of the person from whose sexual services the benefit is derived",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.hasFact .benefitFromLegalOrMoralObligation) }
 
 def rule_CC_286_2_4_c : Rule :=
   { id := "CC-286.2-4-c",
@@ -235,7 +247,8 @@ def rule_CC_286_2_4_c : Rule :=
     quote := "(c) in consideration for a service or good that they offer, on the same terms and conditions, to the general public",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.hasFact .benefitForServiceOrGoodOfferedToGeneralPublicOnSameTerms) }
 
 def rule_CC_286_2_4_d : Rule :=
   { id := "CC-286.2-4-d",
@@ -253,7 +266,8 @@ def rule_CC_286_2_4_d : Rule :=
     quote := "(d) in consideration for a service or good that they do not offer to the general public but that they offered or provided to the person from whose sexual services the benefit is derived, if they did not counsel or encourage that person to provide sexual services and the benefit is proportionate to the value of the service or good.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.and (CcScCond.and (CcScCond.hasFact .benefitForServiceOrGoodNotOfferedToGeneralPublic) (CcScCond.not (CcScCond.hasFact .counselledOrEncouragedProvider))) (CcScCond.hasFact .benefitProportionateToValue)) }
 
 def rule_CC_286_2_5 : Rule :=
   { id := "CC-286.2-5",
@@ -272,7 +286,8 @@ def rule_CC_286_2_5 : Rule :=
     quote := "Subsection (4) does not apply to a person who commits an offence under subsection (1) or (2) if that person (a) used, threatened to use or attempted to use violence, intimidation or coercion in relation to the person from whose sexual services the benefit is derived; (b) abused a position of trust, power or authority in relation to the person from whose sexual services the benefit is derived; (c) provided a drug, alcohol or any other intoxicating substance to the person from whose sexual services the benefit is derived for the purpose of aiding or abetting that person to offer or provide sexual services for consideration; (d) engaged in conduct, in relation to any person, that would constitute an offence under section 286.3; or (e) received the benefit in the context of a commercial enterprise that offers sexual services for consideration.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.and (CcScCond.hasFact .commitsOffence286_2_1Or2) (CcScCond.or (CcScCond.or (CcScCond.or (CcScCond.or (CcScCond.hasFact .usedOrThreatenedViolenceIntimidationCoercion) (CcScCond.hasFact .abusedPositionOfTrustPowerAuthority)) (CcScCond.hasFact .providedIntoxicatingSubstanceToAidProvider)) (CcScCond.hasFact .engagedInConduct286_3Offence)) (CcScCond.hasFact .benefitInCommercialEnterprise))) }
 
 def rule_CC_286_2_6 : Rule :=
   { id := "CC-286.2-6",
@@ -286,7 +301,8 @@ def rule_CC_286_2_6 : Rule :=
     quote := "If a person is convicted of an offence under this section, the court that imposes the sentence shall consider as an aggravating factor the fact that that person received the benefit in the context of a commercial enterprise that offers sexual services for consideration.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.and (CcScCond.hasFact .convictedOf286_2Offence) (CcScCond.hasFact .benefitInCommercialEnterprise)) }
 
 def rule_CC_286_3_1 : Rule :=
   { id := "CC-286.3-1",
@@ -300,7 +316,8 @@ def rule_CC_286_3_1 : Rule :=
     quote := "Everyone who procures a person to offer or provide sexual services for consideration or, for the purpose of facilitating an offence under subsection 286.1(1), recruits, holds, conceals or harbours a person who offers or provides sexual services for consideration, or exercises control, direction or influence over the movements of that person, is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.or (CcScCond.hasFact .procuresPersonToOfferSexualServices) (CcScCond.hasFact .facilitates286_1_1ByRecruitingHoldingOrControl)) }
 
 def rule_CC_286_3_2 : Rule :=
   { id := "CC-286.3-2",
@@ -314,7 +331,8 @@ def rule_CC_286_3_2 : Rule :=
     quote := "Everyone who procures a person under the age of 18 years to offer or provide sexual services for consideration or, for the purpose of facilitating an offence under subsection 286.1(2), recruits, holds, conceals or harbours a person under the age of 18 who offers or provides sexual services for consideration, or exercises control, direction or influence over the movements of that person, is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years and to a minimum punishment of imprisonment for a term of five years.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.and (CcScCond.or (CcScCond.hasFact .procuresPersonToOfferSexualServices) (CcScCond.hasFact .facilitates286_1_2ByRecruitingHoldingOrControl)) (CcScCond.providerAgeBelow 18)) }
 
 def rule_CC_286_4 : Rule :=
   { id := "CC-286.4",
@@ -328,7 +346,8 @@ def rule_CC_286_4 : Rule :=
     quote := "Everyone who knowingly advertises an offer to provide sexual services for consideration is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.hasFact .knowinglyAdvertisesSexualServicesOffer) }
 
 def rule_CC_286_5_1_a : Rule :=
   { id := "CC-286.5-1-a",
@@ -345,7 +364,8 @@ def rule_CC_286_5_1_a : Rule :=
     quote := "No person shall be prosecuted for (a) an offence under section 286.2 if the benefit is derived from the provision of their own sexual services",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.hasFact .benefitDerivedFromOwnSexualServices) }
 
 def rule_CC_286_5_1_b : Rule :=
   { id := "CC-286.5-1-b",
@@ -361,7 +381,8 @@ def rule_CC_286_5_1_b : Rule :=
     quote := "(b) an offence under section 286.4 in relation to the advertisement of their own sexual services.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.hasFact .advertisementRelatesToOwnSexualServices) }
 
 def rule_CC_286_5_2 : Rule :=
   { id := "CC-286.5-2",
@@ -383,7 +404,8 @@ def rule_CC_286_5_2 : Rule :=
     quote := "No person shall be prosecuted for aiding, abetting, conspiring or attempting to commit an offence under any of sections 286.1 to 286.4 or being an accessory after the fact or counselling a person to be a party to such an offence, if the offence relates to the offering or provision of their own sexual services.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccScCond := some (CcScCond.and (CcScCond.hasFact .prosecutedAsPartyNotPrincipal) (CcScCond.hasFact .offenceRelatesToOwnSexualServices)) }
 
 def rules : List Rule := [rule_CC_286_1_1, rule_CC_286_1_1_a_i, rule_CC_286_1_1_a_ii, rule_CC_286_1_1_b_i, rule_CC_286_1_1_b_ii, rule_CC_286_1_2, rule_CC_286_1_3, rule_CC_286_1_4, rule_CC_286_1_5, rule_CC_286_2_1, rule_CC_286_2_2, rule_CC_286_2_3, rule_CC_286_2_4_a, rule_CC_286_2_4_b, rule_CC_286_2_4_c, rule_CC_286_2_4_d, rule_CC_286_2_5, rule_CC_286_2_6, rule_CC_286_3_1, rule_CC_286_3_2, rule_CC_286_4, rule_CC_286_5_1_a, rule_CC_286_5_1_b, rule_CC_286_5_2]
 
@@ -408,5 +430,61 @@ theorem golden_286_1_1_fines_double_for_subsequent_offences : (rule_CC_286_1_1_a
 theorem golden_286_2_4_exceptions_yield_to_5 : (edgeExists rules "CC-286.2-4-a" "286.2(5)" .subjectTo && edgeExists rules "CC-286.2-5" "286.2(4)(b)" .exception && edgeExists rules "CC-286.2-5" "286.2(4)(c)" .exception) = true := by decide
 theorem golden_286_5_own_services_immunity : (edgeExists rules "CC-286.5-1-a" "286.2(2)" .exception && edgeExists rules "CC-286.5-2" "286.1(1)" .exception && edgeExists rules "CC-286.5-2" "286.4" .exception && rule_CC_286_5_2.kind == .exemption) = true := by decide
 theorem golden_286_1_subsequent_offences_count_convictions : (rule_CC_286_1_2.defLinks.contains "CC-286.1-3" && rule_CC_286_1_2.defLinks.contains "CC-286.1-4" && rule_CC_286_1_4.defLinks.contains "CC-286.1-3") = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.ccScCond.isSome) = true := by decide
+theorem cond_ccsc_286_1_1_obtains_true : evalRuleCcScCond rule_CC_286_1_1 { facts := [.obtainsSexualServicesForConsideration] } = true := by decide
+theorem cond_ccsc_286_1_1_communicates_true : evalRuleCcScCond rule_CC_286_1_1 { facts := [.communicatesToObtainSexualServicesForConsideration] } = true := by decide
+theorem cond_ccsc_286_1_1_neither_false : evalRuleCcScCond rule_CC_286_1_1 {} = false := by decide
+theorem cond_ccsc_286_1_1_a_i_true : evalRuleCcScCond rule_CC_286_1_1_a_i { facts := [.prosecutedByIndictment, .inPublicPlaceOrOpenToPublicView, .placeIsOrNextToProtectedPlace] } = true := by decide
+theorem cond_ccsc_286_1_1_a_i_summary_false : evalRuleCcScCond rule_CC_286_1_1_a_i { facts := [.prosecutedBySummaryConviction, .inPublicPlaceOrOpenToPublicView, .placeIsOrNextToProtectedPlace] } = false := by decide
+theorem cond_ccsc_286_1_1_a_i_not_protected_false : evalRuleCcScCond rule_CC_286_1_1_a_i { facts := [.prosecutedByIndictment, .inPublicPlaceOrOpenToPublicView] } = false := by decide
+theorem cond_ccsc_286_1_1_a_ii_true : evalRuleCcScCond rule_CC_286_1_1_a_ii { facts := [.prosecutedByIndictment] } = true := by decide
+theorem cond_ccsc_286_1_1_a_ii_a_i_case_false : evalRuleCcScCond rule_CC_286_1_1_a_ii { facts := [.prosecutedByIndictment, .caseUnder286_1_1_a_i] } = false := by decide
+theorem cond_ccsc_286_1_1_b_i_true : evalRuleCcScCond rule_CC_286_1_1_b_i { facts := [.prosecutedBySummaryConviction, .caseUnder286_1_1_a_i] } = true := by decide
+theorem cond_ccsc_286_1_1_b_i_indictment_false : evalRuleCcScCond rule_CC_286_1_1_b_i { facts := [.prosecutedByIndictment, .caseUnder286_1_1_a_i] } = false := by decide
+theorem cond_ccsc_286_1_1_b_ii_true : evalRuleCcScCond rule_CC_286_1_1_b_ii { facts := [.prosecutedBySummaryConviction] } = true := by decide
+theorem cond_ccsc_286_1_1_b_ii_a_i_case_false : evalRuleCcScCond rule_CC_286_1_1_b_ii { facts := [.prosecutedBySummaryConviction, .caseUnder286_1_1_a_i] } = false := by decide
+theorem cond_ccsc_286_1_2_age17_true : evalRuleCcScCond rule_CC_286_1_2 { providerAge := 17, facts := [.obtainsSexualServicesForConsideration] } = true := by decide
+theorem cond_ccsc_286_1_2_age18_false : evalRuleCcScCond rule_CC_286_1_2 { providerAge := 18, facts := [.obtainsSexualServicesForConsideration] } = false := by decide
+theorem cond_ccsc_286_1_2_age17_no_obtaining_false : evalRuleCcScCond rule_CC_286_1_2 { providerAge := 17 } = false := by decide
+theorem cond_ccsc_286_1_3_286_1_2_true : evalRuleCcScCond rule_CC_286_1_3 { facts := [.earlierConviction286_1_2] } = true := by decide
+theorem cond_ccsc_286_1_3_former212_4_true : evalRuleCcScCond rule_CC_286_1_3 { facts := [.earlierConvictionFormer212_4] } = true := by decide
+theorem cond_ccsc_286_1_3_neither_false : evalRuleCcScCond rule_CC_286_1_3 {} = false := by decide
+theorem cond_ccsc_286_2_1_true : evalRuleCcScCond rule_CC_286_2_1 { facts := [.receivesMaterialBenefit, .knowsBenefitDerivedFrom286_1_1] } = true := by decide
+theorem cond_ccsc_286_2_1_no_knowledge_false : evalRuleCcScCond rule_CC_286_2_1 { facts := [.receivesMaterialBenefit] } = false := by decide
+theorem cond_ccsc_286_2_2_true : evalRuleCcScCond rule_CC_286_2_2 { facts := [.receivesMaterialBenefit, .knowsBenefitDerivedFrom286_1_2] } = true := by decide
+theorem cond_ccsc_286_2_2_no_benefit_false : evalRuleCcScCond rule_CC_286_2_2 { facts := [.knowsBenefitDerivedFrom286_1_2] } = false := by decide
+theorem cond_ccsc_286_2_3_true : evalRuleCcScCond rule_CC_286_2_3 { facts := [.evidenceLivesWithOrHabituallyInCompanyOfProvider] } = true := by decide
+theorem cond_ccsc_286_2_3_contrary_false : evalRuleCcScCond rule_CC_286_2_3 { facts := [.evidenceLivesWithOrHabituallyInCompanyOfProvider, .evidenceToTheContrary] } = false := by decide
+theorem cond_ccsc_286_2_3_no_evidence_false : evalRuleCcScCond rule_CC_286_2_3 {} = false := by decide
+theorem cond_ccsc_286_2_4_a_true : evalRuleCcScCond rule_CC_286_2_4_a { facts := [.benefitInLegitimateLivingArrangement] } = true := by decide
+theorem cond_ccsc_286_2_4_a_false : evalRuleCcScCond rule_CC_286_2_4_a {} = false := by decide
+theorem cond_ccsc_286_2_4_b_true : evalRuleCcScCond rule_CC_286_2_4_b { facts := [.benefitFromLegalOrMoralObligation] } = true := by decide
+theorem cond_ccsc_286_2_4_b_false : evalRuleCcScCond rule_CC_286_2_4_b {} = false := by decide
+theorem cond_ccsc_286_2_4_c_true : evalRuleCcScCond rule_CC_286_2_4_c { facts := [.benefitForServiceOrGoodOfferedToGeneralPublicOnSameTerms] } = true := by decide
+theorem cond_ccsc_286_2_4_c_false : evalRuleCcScCond rule_CC_286_2_4_c {} = false := by decide
+theorem cond_ccsc_286_2_4_d_true : evalRuleCcScCond rule_CC_286_2_4_d { facts := [.benefitForServiceOrGoodNotOfferedToGeneralPublic, .benefitProportionateToValue] } = true := by decide
+theorem cond_ccsc_286_2_4_d_counselled_false : evalRuleCcScCond rule_CC_286_2_4_d { facts := [.benefitForServiceOrGoodNotOfferedToGeneralPublic, .counselledOrEncouragedProvider, .benefitProportionateToValue] } = false := by decide
+theorem cond_ccsc_286_2_4_d_disproportionate_false : evalRuleCcScCond rule_CC_286_2_4_d { facts := [.benefitForServiceOrGoodNotOfferedToGeneralPublic] } = false := by decide
+theorem cond_ccsc_286_2_5_violence_true : evalRuleCcScCond rule_CC_286_2_5 { facts := [.commitsOffence286_2_1Or2, .usedOrThreatenedViolenceIntimidationCoercion] } = true := by decide
+theorem cond_ccsc_286_2_5_commercial_true : evalRuleCcScCond rule_CC_286_2_5 { facts := [.commitsOffence286_2_1Or2, .benefitInCommercialEnterprise] } = true := by decide
+theorem cond_ccsc_286_2_5_no_conduct_false : evalRuleCcScCond rule_CC_286_2_5 { facts := [.commitsOffence286_2_1Or2] } = false := by decide
+theorem cond_ccsc_286_2_5_no_offence_false : evalRuleCcScCond rule_CC_286_2_5 { facts := [.usedOrThreatenedViolenceIntimidationCoercion] } = false := by decide
+theorem cond_ccsc_286_2_6_true : evalRuleCcScCond rule_CC_286_2_6 { facts := [.convictedOf286_2Offence, .benefitInCommercialEnterprise] } = true := by decide
+theorem cond_ccsc_286_2_6_no_commercial_false : evalRuleCcScCond rule_CC_286_2_6 { facts := [.convictedOf286_2Offence] } = false := by decide
+theorem cond_ccsc_286_3_1_procures_true : evalRuleCcScCond rule_CC_286_3_1 { facts := [.procuresPersonToOfferSexualServices] } = true := by decide
+theorem cond_ccsc_286_3_1_facilitates_true : evalRuleCcScCond rule_CC_286_3_1 { facts := [.facilitates286_1_1ByRecruitingHoldingOrControl] } = true := by decide
+theorem cond_ccsc_286_3_1_neither_false : evalRuleCcScCond rule_CC_286_3_1 {} = false := by decide
+theorem cond_ccsc_286_3_2_age17_true : evalRuleCcScCond rule_CC_286_3_2 { providerAge := 17, facts := [.procuresPersonToOfferSexualServices] } = true := by decide
+theorem cond_ccsc_286_3_2_age18_false : evalRuleCcScCond rule_CC_286_3_2 { providerAge := 18, facts := [.procuresPersonToOfferSexualServices] } = false := by decide
+theorem cond_ccsc_286_3_2_age17_facilitates_true : evalRuleCcScCond rule_CC_286_3_2 { providerAge := 17, facts := [.facilitates286_1_2ByRecruitingHoldingOrControl] } = true := by decide
+theorem cond_ccsc_286_4_true : evalRuleCcScCond rule_CC_286_4 { facts := [.knowinglyAdvertisesSexualServicesOffer] } = true := by decide
+theorem cond_ccsc_286_4_false : evalRuleCcScCond rule_CC_286_4 {} = false := by decide
+theorem cond_ccsc_286_5_1_a_true : evalRuleCcScCond rule_CC_286_5_1_a { facts := [.benefitDerivedFromOwnSexualServices] } = true := by decide
+theorem cond_ccsc_286_5_1_a_false : evalRuleCcScCond rule_CC_286_5_1_a {} = false := by decide
+theorem cond_ccsc_286_5_1_b_true : evalRuleCcScCond rule_CC_286_5_1_b { facts := [.advertisementRelatesToOwnSexualServices] } = true := by decide
+theorem cond_ccsc_286_5_1_b_false : evalRuleCcScCond rule_CC_286_5_1_b {} = false := by decide
+theorem cond_ccsc_286_5_2_true : evalRuleCcScCond rule_CC_286_5_2 { facts := [.prosecutedAsPartyNotPrincipal, .offenceRelatesToOwnSexualServices] } = true := by decide
+theorem cond_ccsc_286_5_2_principal_false : evalRuleCcScCond rule_CC_286_5_2 { facts := [.offenceRelatesToOwnSexualServices] } = false := by decide
 
 end CaLaw.Rules.SexualCommodification

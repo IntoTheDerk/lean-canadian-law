@@ -1,0 +1,1621 @@
+{
+  "block": "cc-bodily-harm-threats",
+  "act": "Criminal Code (C-46)",
+  "layer": "cross-family-judge",
+  "judge": {
+    "handle": "@djennings016",
+    "model": "google/gemini-4-neon",
+    "family": "Google",
+    "drafter_family": "Anthropic (Claude Opus 5.5)",
+    "cross_family": true,
+    "blind": true,
+    "bilingual": true,
+    "date": "2026-12-13"
+  },
+  "source": {
+    "en": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "fr": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+    "lims_pit_date": "2026-07-18",
+    "lims_current_date": "2026-07-21"
+  },
+  "summary": {
+    "rules_total": 45,
+    "rules_all_ok": 39,
+    "fields_total": 360,
+    "field_verdicts": {
+      "ok": 354,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 6
+    },
+    "anchor_failures": 0,
+    "bilingual": {
+      "agree": 40,
+      "diverge-shared-meaning": 3,
+      "diverge-escalate": 2
+    }
+  },
+  "rules": [
+    {
+      "id": "CC-244-1",
+      "provision": "244(1)",
+      "section": "244",
+      "en_anchor": "Every person commits an offence who discharges a firearm at a person with intent to wound, maim or disfigure",
+      "fr_anchor": "Commet une infraction quiconque, dans l’intention de blesser, mutiler ou défigurer une personne",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244-2-a",
+      "provision": "244(2)(a)",
+      "section": "244",
+      "en_anchor": "to imprisonment for a term not exceeding 14 years and to a minimum punishment of imprisonment for a term of(i)in the case of a first offence, five years, and(ii)in the case of a second or subsequent offence, seven years",
+      "fr_anchor": "d’un emprisonnement maximal de quatorze ans, la peine minimale étant :(i)de cinq ans, dans le cas d’une première infraction,(ii)de sept ans, en cas de récidive",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244-2-b",
+      "provision": "244(2)(b)",
+      "section": "244",
+      "en_anchor": "in any other case, to imprisonment for a term of not more than 14 years.",
+      "fr_anchor": "dans tous les autres cas, d’un emprisonnement maximal de quatorze ans.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244-3",
+      "provision": "244(3)",
+      "section": "244",
+      "en_anchor": "However, an earlier offence shall not be taken into account if 10 years have elapsed between the day on which the person was convicted of the earlier offence and the day on which the person was convicted of the offence for which sentence is being imposed, not taking into account any time in custody.",
+      "fr_anchor": "Toutefois, il n’est pas tenu compte des condamnations précédant de plus de dix ans la condamnation à l’égard de laquelle la peine doit être déterminée, compte non tenu du temps passé sous garde.",
+      "bilingual": "diverge-escalate",
+      "bilingual_note": "Boundary divergence at exactly 10 years: English excludes if \"10 years have elapsed\" (>= 10), whereas French excludes convictions \"précédant de plus de dix ans\" (> 10). Already noted by the drafter.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "note": "Carries a deeming edge on \"is to be considered as an earlier offence\" (FR \"il est tenu compte de toute condamnation antérieure\") without \"deemed\" / \"réputé\" text."
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244-4",
+      "provision": "244(4)",
+      "section": "244",
+      "en_anchor": "For the purposes of subsection (3), the only question to be considered is the sequence of convictions",
+      "fr_anchor": "Pour l’application du paragraphe (3), il est tenu compte de l’ordre des déclarations de culpabilité",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244.1-AIRGUN",
+      "provision": "244.1",
+      "section": "244.1",
+      "en_anchor": "discharges an air or compressed gas gun or pistol at any person",
+      "fr_anchor": "décharge soit un pistolet à vent ou à gaz comprimé soit un fusil à vent ou à gaz comprimé contre quelqu’un",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244.2-1-a",
+      "provision": "244.2(1)(a)",
+      "section": "244.2",
+      "en_anchor": "who intentionally discharges a firearm into or at a place, knowing that or being reckless as to whether another person is present in the place",
+      "fr_anchor": "soit décharge intentionnellement une arme à feu en direction d’un lieu, sachant qu’il s’y trouve une personne ou sans se soucier qu’il s’y trouve ou non une personne",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244.2-1-b",
+      "provision": "244.2(1)(b)",
+      "section": "244.2",
+      "en_anchor": "who intentionally discharges a firearm while being reckless as to the life or safety of another person.",
+      "fr_anchor": "soit décharge intentionnellement une arme à feu sans se soucier de la vie ou la sécurité d’autrui.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244.2-2",
+      "provision": "244.2(2)",
+      "section": "244.2",
+      "en_anchor": "For the purpose of paragraph (1)(a), place means any building or structure — or part of one — or any motor vehicle, vessel, aircraft, railway vehicle, container or trailer.",
+      "fr_anchor": "Pour l’application de l’alinéa (1)a), lieu s’entend de tout bâtiment ou construction — ou partie de ceux-ci —, véhicule à moteur, navire, aéronef, matériel ferroviaire, contenant ou remorque.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English uses undefined \"railway vehicle\", whereas French uses \"matériel ferroviaire\" (the s. 2 term for railway equipment). Already noted by the drafter.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244.2-3-a",
+      "provision": "244.2(3)(a)",
+      "section": "244.2",
+      "en_anchor": "is liable to imprisonment for a term of not more than 14 years and to a minimum punishment of imprisonment for a term of(i)five years, in the case of a first offence, and(ii)seven years, in the case of a second or subsequent offence",
+      "fr_anchor": "d’un emprisonnement maximal de quatorze ans, la peine minimale étant :(i)de cinq ans, dans le cas d’une première infraction,(ii)de sept ans, en cas de récidive",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244.2-3-b",
+      "provision": "244.2(3)(b)",
+      "section": "244.2",
+      "en_anchor": "in any other case, is liable to imprisonment for a term of not more than 14 years.",
+      "fr_anchor": "dans tous les autres cas, d’un emprisonnement maximal de quatorze ans.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244.2-4",
+      "provision": "244.2(4)",
+      "section": "244.2",
+      "en_anchor": "However, an earlier offence shall not be taken into account if 10 years have elapsed between the day on which the person was convicted of the earlier offence and the day on which the person was convicted of the offence for which sentence is being imposed, not taking into account any time in custody.",
+      "fr_anchor": "Toutefois, il n’est pas tenu compte des condamnations précédant de plus de dix ans la condamnation à l’égard de laquelle la peine doit être déterminée, compte non tenu du temps passé sous garde.",
+      "bilingual": "diverge-escalate",
+      "bilingual_note": "Same 10-year boundary divergence as s. 244(3): English >= 10 years vs French > 10 years. Already noted by the drafter.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "note": "Carries a deeming edge on \"is to be considered as an earlier offence\" (FR \"il est tenu compte de toute condamnation antérieure\") without \"deemed\" / \"réputé\" text."
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-244.2-5",
+      "provision": "244.2(5)",
+      "section": "244.2",
+      "en_anchor": "For the purpose of subsection (4), the only question to be considered is the sequence of convictions",
+      "fr_anchor": "Pour l’application du paragraphe (4), il est tenu compte de l’ordre des déclarations de culpabilité",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-245-1-a",
+      "provision": "245(1)(a)",
+      "section": "245",
+      "en_anchor": "of an indictable offence and liable to imprisonment for a term of not more than 14 years, if they did so with intent to endanger the life of or to cause bodily harm to that person",
+      "fr_anchor": "d’un acte criminel passible d’un emprisonnement maximal de quatorze ans, s’il a l’intention, par là, de mettre la vie de cette personne en danger ou de lui causer des lésions corporelles",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-245-1-b",
+      "provision": "245(1)(b)",
+      "section": "245",
+      "en_anchor": "of an indictable offence and liable to imprisonment for a term of not more than two years or of an offence punishable on summary conviction, if they did so with intent to aggrieve or annoy that person.",
+      "fr_anchor": "d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire, s’il a l’intention, par là, d’affliger ou de tourmenter cette personne.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-245-2-a",
+      "provision": "245(2)(a)",
+      "section": "245",
+      "en_anchor": "a medical practitioner or nurse practitioner who provides medical assistance in dying in accordance with section 241.2",
+      "fr_anchor": "au médecin ou à l’infirmier praticien qui fournit l’aide médicale à mourir en conformité avec l’article 241.2",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-245-2-b",
+      "provision": "245(2)(b)",
+      "section": "245",
+      "en_anchor": "a person who does anything for the purpose of aiding a medical practitioner or nurse practitioner to provide medical assistance in dying in accordance with section 241.2.",
+      "fr_anchor": "à la personne qui fait quelque chose en vue d’aider un médecin ou un infirmier praticien à fournir l’aide médicale à mourir en conformité avec l’article 241.2.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-245-3",
+      "provision": "245(3)",
+      "section": "245",
+      "en_anchor": "In subsection (2), medical assistance in dying, medical practitioner and nurse practitioner have the same meanings as in section 241.1.",
+      "fr_anchor": "Au paragraphe (2), aide médicale à mourir, infirmier praticien et médecin s’entendent au sens de l’article 241.1.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-246-a",
+      "provision": "246(a)",
+      "section": "246",
+      "en_anchor": "attempts, by any means, to choke, suffocate or strangle another person",
+      "fr_anchor": "soit tente, par quelque moyen, d’étouffer, de suffoquer ou d’étrangler une autre personne",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-246-b",
+      "provision": "246(b)",
+      "section": "246",
+      "en_anchor": "administers or causes to be administered to any person, or attempts to administer to any person, or causes or attempts to cause any person to take a stupefying or overpowering drug, matter or thing",
+      "fr_anchor": "soit administre, ou fait administrer à une personne ou tente d’administrer à une personne, ou lui fait prendre ou tente de lui faire prendre une drogue, matière ou chose stupéfiante ou soporifique.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-247-1-a",
+      "provision": "247(1)(a)",
+      "section": "247",
+      "en_anchor": "sets or places a trap, device or other thing that is likely to cause death or bodily harm to a person",
+      "fr_anchor": "soit tend ou place une trappe, un appareil ou une autre chose susceptible de causer la mort d’une personne ou des lésions corporelles à une personne",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-247-1-b",
+      "provision": "247(1)(b)",
+      "section": "247",
+      "en_anchor": "being in occupation or possession of a place, knowingly permits such a trap, device or other thing to remain in that place.",
+      "fr_anchor": "soit, sciemment, permet qu’une telle chose demeure dans un lieu qu’il occupe ou dont il a la possession.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-247-2",
+      "provision": "247(2)",
+      "section": "247",
+      "en_anchor": "Every person who commits an offence under subsection (1), and by doing so causes bodily harm to any other person",
+      "fr_anchor": "Quiconque commet l’infraction prévue au paragraphe (1) et cause ainsi des lésions corporelles à une autre personne",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-247-3",
+      "provision": "247(3)",
+      "section": "247",
+      "en_anchor": "Every person who commits an offence under subsection (1), in a place kept or used for the purpose of committing another indictable offence",
+      "fr_anchor": "Quiconque commet l’infraction prévue au paragraphe (1) dans un lieu tenu ou utilisé en vue de la perpétration d’un autre acte criminel",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-247-4",
+      "provision": "247(4)",
+      "section": "247",
+      "en_anchor": "and thereby causes bodily harm to a person is guilty of an indictable offence and liable to a term of imprisonment not exceeding fourteen years.",
+      "fr_anchor": "et cause ainsi des lésions corporelles à une autre personne est coupable d’un acte criminel passible d’un emprisonnement maximal de quatorze ans.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English reads \"to a person\", whereas French reads \"à une autre personne\" (another person, matching ss. 247(2) and (5)). Already noted by the drafter.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-247-5",
+      "provision": "247(5)",
+      "section": "247",
+      "en_anchor": "Every one who commits an offence under subsection (1) and thereby causes the death of any other person is guilty of an indictable offence and liable to imprisonment for life.",
+      "fr_anchor": "Quiconque commet l’infraction prévue au paragraphe (1) et cause ainsi la mort d’une autre personne est coupable d’un acte criminel passible de l’emprisonnement à perpétuité.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-248",
+      "provision": "248",
+      "section": "248",
+      "en_anchor": "Every one who, with intent to endanger the safety of any person, places anything on or does anything to any property that is used for or in connection with the transportation of persons or goods by land, water or air",
+      "fr_anchor": "quiconque, avec l’intention de porter atteinte à la sécurité d’une personne, place quelque chose sur un bien employé au transport ou relativement au transport de personnes ou de marchandises par terre, par eau ou par air",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-262-a",
+      "provision": "262(a)",
+      "section": "262",
+      "en_anchor": "prevents or impedes or attempts to prevent or impede any person who is attempting to save his own life",
+      "fr_anchor": "empêche ou entrave, ou tente d’empêcher ou d’entraver, une personne qui essaie de sauver sa propre vie",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-262-b",
+      "provision": "262(b)",
+      "section": "262",
+      "en_anchor": "without reasonable cause prevents or impedes or attempts to prevent or impede any person who is attempting to save the life of another person.",
+      "fr_anchor": "sans motif raisonnable, empêche ou entrave, ou tente d’empêcher ou d’entraver, toute personne qui essaie de sauver la vie d’une autre.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263-1",
+      "provision": "263(1)",
+      "section": "263",
+      "en_anchor": "Every one who makes or causes to be made an opening in ice that is open to or frequented by the public is under a legal duty to guard it",
+      "fr_anchor": "Quiconque pratique ou fait pratiquer une ouverture dans une étendue de glace accessible au public ou fréquentée par le public, est légalement tenu de la protéger",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263-2",
+      "provision": "263(2)",
+      "section": "263",
+      "en_anchor": "Every one who leaves an excavation on land that he owns or of which he has charge or supervision is under a legal duty to guard it",
+      "fr_anchor": "Quiconque laisse une excavation sur un terrain qui lui appartient, ou dont il a la garde ou la surveillance, est légalement tenu de la protéger",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263-3-a",
+      "provision": "263(3)(a)",
+      "section": "263",
+      "en_anchor": "manslaughter, if the death of any person results therefrom;",
+      "fr_anchor": "soit d’homicide involontaire coupable, si la mort d’une personne en résulte;",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263-3-b",
+      "provision": "263(3)(b)",
+      "section": "263",
+      "en_anchor": "an offence under section 269, if bodily harm to any person results therefrom;",
+      "fr_anchor": "soit de l’infraction prévue à l’article 269, s’il en résulte des lésions corporelles à une personne;",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263-3-c",
+      "provision": "263(3)(c)",
+      "section": "263",
+      "en_anchor": "an offence punishable on summary conviction.",
+      "fr_anchor": "soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263.1-1",
+      "provision": "263.1(1)",
+      "section": "263.1",
+      "en_anchor": "Everyone who commits an offence — referred to in this section as the “included offence” — in which violence is used, threatened or attempted against their intimate partner",
+      "fr_anchor": "Quiconque commet une infraction (appelée « infraction incluse » au présent article) avec usage, tentative ou menace de violence contre son partenaire intime",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263.1-2-a",
+      "provision": "263.1(2)(a)",
+      "section": "263.1",
+      "en_anchor": "commenced by way of indictment if the included offence may be prosecuted only by way of summary conviction proceedings;",
+      "fr_anchor": "par mise en accusation si l’infraction incluse ne peut être poursuivie que par procédure sommaire;",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263.1-2-b",
+      "provision": "263.1(2)(b)",
+      "section": "263.1",
+      "en_anchor": "commenced by way of summary conviction proceedings if the included offence may be prosecuted only by way of indictment.",
+      "fr_anchor": "par procédure sommaire si l’infraction incluse ne peut être poursuivie que par mise en accusation;",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263.1-3-a",
+      "provision": "263.1(3)(a)",
+      "section": "263.1",
+      "en_anchor": "five years, if the maximum term of imprisonment for the included offence is two years or more but less than five years;",
+      "fr_anchor": "de cinq ans, dans le cas où la peine maximale d’emprisonnement pour l’infraction incluse est de deux à cinq ans moins un jour;",
+      "bilingual": "agree",
+      "bilingual_note": "Exact functional equivalence (\"less than five years\" / \"à cinq ans moins un jour\").",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "Omits the 2-to-5-year bracket bounds and 5-year cap from amounts (contrast CC-244-2-a / CC-244.2-3-a, which populate amounts for year thresholds)."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263.1-3-b",
+      "provision": "263.1(3)(b)",
+      "section": "263.1",
+      "en_anchor": "10 years, if the maximum term of imprisonment for the included offence is five years or more but less than 10 years;",
+      "fr_anchor": "de dix ans, dans le cas où la peine maximale d’emprisonnement pour l’infraction incluse est de cinq à dix ans moins un jour;",
+      "bilingual": "agree",
+      "bilingual_note": "Exact functional equivalence.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "Omits the 5-to-10-year bracket bounds and 10-year cap from amounts."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263.1-3-c",
+      "provision": "263.1(3)(c)",
+      "section": "263.1",
+      "en_anchor": "14 years, if the maximum term of imprisonment for the included offence is 10 years or more but less than 14 years;",
+      "fr_anchor": "de quatorze ans, dans le cas où la peine maximale d’emprisonnement pour l’infraction incluse est de dix à quatorze ans moins un jour;",
+      "bilingual": "agree",
+      "bilingual_note": "Exact functional equivalence.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "Omits the 10-to-14-year bracket bounds and 14-year cap from amounts."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263.1-3-d",
+      "provision": "263.1(3)(d)",
+      "section": "263.1",
+      "en_anchor": "life, if the maximum term of imprisonment for the included offence is 14 years or more and up to imprisonment for life.",
+      "fr_anchor": "à perpétuité, dans le cas où la peine maximale d’emprisonnement pour l’infraction incluse est de quatorze ans à la perpétuité.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "Omits the 14-year lower bound from amounts."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-263.1-4",
+      "provision": "263.1(4)",
+      "section": "263.1",
+      "en_anchor": "Subject to paragraphs (1)(a) and (b) and subsections (2) and (3), any provision of this Act or any other Act of Parliament",
+      "fr_anchor": "Sous réserve des alinéas (1)a) et b) et des paragraphes (2) et (3), toute disposition de la présente loi ou de toute autre loi fédérale",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-264-2",
+      "provision": "264(2)",
+      "section": "264",
+      "en_anchor": "The conduct mentioned in subsection (1) consists of doing any of the following in person, by a means of telecommunication or by any other means:(a)repeatedly following from place to place the other person or anyone known to them;",
+      "fr_anchor": "Sont interdits aux termes du paragraphe (1), les actes ci-après accomplis, en personne ou par tout moyen, notamment un moyen de télécommunication :a)suivre cette personne ou une de ses connaissances de façon répétée;",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "In para. (a), English reads \"repeatedly following from place to place\", whereas French reads \"suivre ... de façon répétée\" (omitting \"from place to place\").",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-264-4",
+      "provision": "264(4)",
+      "section": "264",
+      "en_anchor": "the court imposing the sentence on the person shall consider as an aggravating factor that, at the time the offence was committed, the person contravened",
+      "fr_anchor": "Le tribunal qui détermine la peine à infliger à une personne déclarée coupable d’une infraction prévue au présent article est tenu de considérer comme circonstance aggravante le fait que cette personne, en commettant l’infraction, enfreignait",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-264-5",
+      "provision": "264(5)",
+      "section": "264",
+      "en_anchor": "Where the court is satisfied of the existence of an aggravating factor referred to in subsection (4), but decides not to give effect to it for sentencing purposes, the court shall give reasons for its decision.",
+      "fr_anchor": "Dans la détermination de la peine, le tribunal qui décide de ne pas tenir compte de la circonstance aggravante prévue au paragraphe (4) est tenu de motiver sa décision.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    }
+  ]
+}
