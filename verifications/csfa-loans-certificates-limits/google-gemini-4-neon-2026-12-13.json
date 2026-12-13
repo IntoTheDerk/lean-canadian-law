@@ -1,0 +1,1271 @@
+{
+  "block": "csfa-loans-certificates-limits",
+  "act": "Canada Student Financial Assistance Act (S-22.7)",
+  "layer": "cross-family-judge",
+  "judge": {
+    "handle": "@djennings016",
+    "model": "google/gemini-4-neon",
+    "family": "Google",
+    "drafter_family": "Meta (Muse Spark)",
+    "cross_family": true,
+    "blind": true,
+    "bilingual": true,
+    "date": "2026-12-13"
+  },
+  "source": {
+    "en": "src-data/laws-lois-xml/eng/acts/S-22.7.xml",
+    "fr": "src-data/laws-lois-xml/fra/lois/S-22.7.xml",
+    "lims_pit_date": "2026-03-26",
+    "lims_current_date": "2026-03-31"
+  },
+  "summary": {
+    "rules_total": 35,
+    "rules_all_ok": 30,
+    "fields_total": 280,
+    "field_verdicts": {
+      "ok": 274,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 6
+    },
+    "anchor_failures": 0,
+    "bilingual": {
+      "agree": 30,
+      "diverge-shared-meaning": 5,
+      "diverge-escalate": 0
+    }
+  },
+  "rules": [
+    {
+      "id": "CSFA-D-APPROPRIATE-AUTHORITY",
+      "provision": "2(1)",
+      "section": "2",
+      "en_anchor": "appropriate authority, in respect of a province, means an appropriate authority designated for the province pursuant to subsection 3(1);",
+      "fr_anchor": "autorité compétente Toute autorité désignée en vertu du paragraphe 3(1).",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English specifies \"in respect of a province ... designated for the province\", while French reads \"Toute autorité désignée en vertu du paragraphe 3(1)\"; provincial designation is implicit in s. 3(1).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-DESIGNATED-INSTITUTION",
+      "provision": "2(1)",
+      "section": "2",
+      "en_anchor": "designated educational institution means an institution of learning designated pursuant to subsection 3(1), and includes a specified educational institution within the meaning of the Canada Student Loans Act;",
+      "fr_anchor": "établissement agréé Établissement d’enseignement agréé conformément au paragraphe 3(1) ou au sens de la Loi fédérale sur les prêts aux étudiants.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English structures the Canada Student Loans Act branch as an inclusion (\"and includes\"), while French structures it as an alternative (\"ou\"); identical extension of coverage (already noted by drafter).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "note": "Places the s. 3(1) limb and the Canada Student Loans Act inclusion limb as two entries in a conjunctive conditions list rather than a single disjunctive condition."
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-LENDER",
+      "provision": "2(1)",
+      "section": "2",
+      "en_anchor": "lender means a financial institution within the meaning of the Bank Act or other corporation that is a party to an agreement with the Minister entered into under section 5;",
+      "fr_anchor": "prêteur S’entend d’une institution financière au sens de la Loi sur les banques ou autre personne morale qui est partie à un accord conclu avec le ministre en vertu de l’article 5.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-MINISTER",
+      "provision": "2(1)",
+      "section": "2",
+      "en_anchor": "Minister means such member of the Queen’s Privy Council for Canada as may be designated by the Governor in Council as the Minister for the purposes of this Act;",
+      "fr_anchor": "ministre Le membre du Conseil privé de la Reine pour le Canada chargé par le gouverneur en conseil de l’application de la présente loi.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-PRESCRIBED",
+      "provision": "2(1)",
+      "section": "2",
+      "en_anchor": "prescribed, in the case of a form or the information to be given on a form, means prescribed by the Minister and, in any other case, means prescribed by the regulations; (Version anglaise seulement)",
+      "fr_anchor": "Les définitions qui suivent s’appliquent à la présente loi.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English-only definition (\"Version anglaise seulement\"); French renders \"prescribed\" contextually in each provision as \"déterminée par le ministre\" or \"réglementaire\"/\"prévu par règlement\". Drafter documents this explicitly.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-QUALIFYING-STUDENT",
+      "provision": "2(1)",
+      "section": "2",
+      "en_anchor": "qualifying student means a person(a)who is a Canadian citizen, a person registered as an Indian under the Indian Act, a permanent resident as defined in subsection 2(1) of the Immigration and Refugee Protection Act or a protected person within the meaning of subsection 95(2) of that Act",
+      "fr_anchor": "étudiant admissible S’entend de quiconque, à la fois :a)est un citoyen canadien, une personne inscrite à titre d’Indien sous le régime de la Loi sur les Indiens, un résident permanent au sens du paragraphe 2(1) de la Loi sur l’immigration et la protection des réfugiés ou une personne protégée au sens du paragraphe 95(2) de cette loi",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment across paragraphs (a)-(c).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-BORROWER",
+      "provision": "2(2)",
+      "section": "2",
+      "en_anchor": "“borrower”",
+      "fr_anchor": "« emprunteur »",
+      "bilingual": "agree",
+      "bilingual_note": "Delegates to regulations in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-FINANCIAL-ASSISTANCE",
+      "provision": "2(2)",
+      "section": "2",
+      "en_anchor": "“financial assistance”",
+      "fr_anchor": "« aide financière »",
+      "bilingual": "agree",
+      "bilingual_note": "Delegates to regulations in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-FT-STUDENT",
+      "provision": "2(2)",
+      "section": "2",
+      "en_anchor": "“full-time student”",
+      "fr_anchor": "« étudiant à temps plein »",
+      "bilingual": "agree",
+      "bilingual_note": "Delegates to regulations in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-LOAN-YEAR",
+      "provision": "2(2)",
+      "section": "2",
+      "en_anchor": "“loan year”",
+      "fr_anchor": "« année de prêt »",
+      "bilingual": "agree",
+      "bilingual_note": "Delegates to regulations in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-PT-STUDENT",
+      "provision": "2(2)",
+      "section": "2",
+      "en_anchor": "“part-time student”",
+      "fr_anchor": "« étudiant à temps partiel »",
+      "bilingual": "agree",
+      "bilingual_note": "Delegates to regulations in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-PERIOD-OF-STUDIES",
+      "provision": "2(2)",
+      "section": "2",
+      "en_anchor": "“period of studies”",
+      "fr_anchor": "« période d’études »",
+      "bilingual": "agree",
+      "bilingual_note": "Delegates to regulations in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-POST-SECONDARY-LEVEL",
+      "provision": "2(2)",
+      "section": "2",
+      "en_anchor": "“post-secondary school level”",
+      "fr_anchor": "« niveau post­secondaire »",
+      "bilingual": "agree",
+      "bilingual_note": "Delegates to regulations in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-PROGRAM-OF-STUDIES",
+      "provision": "2(2)",
+      "section": "2",
+      "en_anchor": "“program of studies”",
+      "fr_anchor": "« programme d’études »",
+      "bilingual": "agree",
+      "bilingual_note": "Delegates to regulations in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-STUDENT-LOAN",
+      "provision": "2(2)",
+      "section": "2",
+      "en_anchor": "“student loan”",
+      "fr_anchor": "« prêt d’études »",
+      "bilingual": "agree",
+      "bilingual_note": "Delegates to regulations in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-SERVICE-PROVIDER",
+      "provision": "6.2(1)",
+      "section": "6.2",
+      "en_anchor": "any corporation incorporated under the laws of Canada or a province and carrying on business in Canada (a “service provider”)",
+      "fr_anchor": "une personne morale constituée par une loi fédérale ou provinciale faisant affaire au Canada (ci-après « fournisseur de services »)",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-12-1",
+      "provision": "12(1)",
+      "section": "12",
+      "en_anchor": "Subject to the regulations, the appropriate authority for a province designated under paragraph 3(1)(a) may, on application of a qualifying student, issue or cause to be issued a certificate of eligibility in the prescribed form",
+      "fr_anchor": "Sous réserve des règlements, l’autorité compétente visée à l’alinéa 3(1)a) peut, sur demande de l’étudiant admissible, délivrer ou faire délivrer à celui-ci ou à son égard, en la forme déterminée par le ministre, un certificat d’admissibilité",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment (\"satisfactory scholastic standard\" / \"un niveau et des résultats satisfaisants\").",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-12-2",
+      "provision": "12(2)",
+      "section": "12",
+      "en_anchor": "it shall determine the amount the student needs, taking into consideration(a)the program of studies in which the qualifying student is registered;(b)the cost of books and other course-related supplies; and(c)whether the qualifying student is enrolled in an institution outside the province of residence of the student.",
+      "fr_anchor": "l’autorité compétente détermine le montant nécessaire à l’étudiant; ce montant prend notamment en compte le programme d’études auquel l’étudiant admissible est inscrit, les frais de fournitures scolaires, ainsi que le fait que l’étudiant admissible fréquente un établissement agréé situé à l’extérieur de sa province de résidence.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "French adds \"notamment\" (making the factor list expressly non-exhaustive) and specifies \"établissement agréé\" (designated educational institution) where English says \"an institution\". Shared meaning requires considering the three listed factors.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "note": "Places the three mandatory considerations (a)-(c) inside conditions alongside the trigger, though they describe how the determination must be made rather than preconditions to the duty arising."
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-12-3",
+      "provision": "12(3)",
+      "section": "12",
+      "en_anchor": "A certificate of eligibility must set out the social insurance number of the qualifying student and the maximum amount of the financial assistance that may be given to the student.",
+      "fr_anchor": "Le certificat d’admissibilité doit préciser le numéro d’assurance sociale de l’étudiant admissible et le plafond de l’aide financière qui peut lui être octroyée.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-12-4",
+      "provision": "12(4)",
+      "section": "12",
+      "en_anchor": "In the case of a full-time student, the maximum amount, for a province, of a student loan prescribed by regulations made under paragraph 15(1)(j), and in respect of which a certificate of eligibility is issued, is the lesser of",
+      "fr_anchor": "Dans le cas d’un étudiant à temps plein, le plafond pour la province du prêt d’études visé par les règlements pris en vertu de l’alinéa 15(1)j) est le moindre des éléments suivants",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment on the lesser-of formula.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-12-5",
+      "provision": "12(5)",
+      "section": "12",
+      "en_anchor": "The amount referred to in paragraph (4)(a) may be adjusted annually by an escalator determined in accordance with the prescribed formula.",
+      "fr_anchor": "Le plafond visé à l’alinéa (4)a) peut être rajusté annuellement par application du facteur de progression déterminé selon la formule réglementaire.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "note": "Carried as definition, though \"may be adjusted annually\" confers a discretionary adjustment power (power)."
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-12-6",
+      "provision": "12(6)",
+      "section": "12",
+      "en_anchor": "In the case of a part-time student, the maximum amount, for a province, of a student loan in respect of which a certificate of eligibility is issued is the prescribed amount.",
+      "fr_anchor": "Dans le cas d’un étudiant à temps partiel, le plafond du prêt d’études pour la province est celui déterminé par règlement.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-12-7",
+      "provision": "12(7)",
+      "section": "12",
+      "en_anchor": "The maximum amount of financial assistance in respect of which a certificate of eligibility is issued, other than a loan to which subsection (4) or (6) applies, is the prescribed amount, or the amount calculated in accordance with the prescribed formulas.",
+      "fr_anchor": "Le montant maximal de toute autre aide financière est fixé par règlement ou calculé conformément aux formules réglementaires.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-12-8",
+      "provision": "12(8)",
+      "section": "12",
+      "en_anchor": "The maximum amount of financial assistance in respect of which a certificate of eligibility is not required is the prescribed amount, or the amount calculated in accordance with the prescribed formulas.",
+      "fr_anchor": "Le montant maximal de l’aide financière, quand un certificat d’admissibilité n’est pas requis, est fixé par règlement ou calculé conformément aux formules réglementaires.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-13",
+      "provision": "13",
+      "section": "13",
+      "en_anchor": "The aggregate amount of student loans made under this Act that are outstanding may not exceed the prescribed amount.",
+      "fr_anchor": "Le montant total des prêts d’études consentis sous le régime de la présente loi et impayés ne peut dépasser le montant prévu par règlement.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-14-1",
+      "provision": "14(1)",
+      "section": "14",
+      "en_anchor": "Where the government of a province has, at least twelve months before the beginning of a loan year, notified the Minister in writing that a provincial student financial assistance plan will be in operation in that province in that loan year",
+      "fr_anchor": "Lorsqu’un gouvernement provincial l’informe par écrit, au moins douze mois avant le commencement d’une année de prêt, qu’un régime provincial d’aide financière aux étudiants sera en vigueur dans la province pendant l’année de prêt",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment on 12-month notice and 6-month payment deadline.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "note": "Fourth condition (\"the payment is made not later than six months...\") states the timing obligation of the Minister's duty rather than a precondition to the duty arising."
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "Omits the 12-month notice period and 6-month payment deadline from amounts, whereas CSFA-14-4 and CSFA-D-NET-PER-CAPITA-COSTS populate amounts for integer year bounds."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-14-2",
+      "provision": "14(2)",
+      "section": "14",
+      "en_anchor": "is deemed to have notified the Minister as described in subsection (1) in respect of the loan year in which this section comes into force.",
+      "fr_anchor": "sont réputées avoir donné au ministre l’avis prévu au paragraphe (1), relativement à l’année de prêt pendant laquelle le présent article entre en vigueur.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment (\"deemed\" / \"réputées\").",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-14-3",
+      "provision": "14(3)",
+      "section": "14",
+      "en_anchor": "may do so by so notifying the Minister in writing at least six months, or such shorter period as the Minister may fix, before the beginning of the loan year in which it wishes to participate.",
+      "fr_anchor": "peuvent le faire en informant par écrit le ministre de leur intention au moins six mois avant le début de l’année de prêt à laquelle elles veulent participer ou dans le délai inférieur fixé par le ministre.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "Omits the 6-month minimum notice period from amounts."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-14-4",
+      "provision": "14(4)",
+      "section": "14",
+      "en_anchor": "The alternative amount for a province for a loan year (in this subsection referred to as the “current loan year”) is the amount, as determined by the Minister after consultation with the Chief Statistician of Canada, obtained by",
+      "fr_anchor": "Le montant compensatoire versé pour toute année de prêt — appelée « année courante » au présent paragraphe — est déterminé par le ministre, après consultation du statisticien en chef du Canada, par application de la formule suivante",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment on the alternative-amount formula and 18-to-25 population bounds.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-14-5",
+      "provision": "14(5)",
+      "section": "14",
+      "en_anchor": "subject to paragraph (b), the escalator for a loan year is a fraction of which(i)the numerator is the net per capita costs for participating provinces for that loan year",
+      "fr_anchor": "sous réserve de l’alinéa b), le facteur de progression retenu pour une année de prêt est une fraction dont :(i)le numérateur est le coût net par tête pour les provinces participantes pendant l’année en question",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "In para. (b), English refers to a \"provincial student financial assistance plan\", whereas French reads \"régime provincial de prêts d’études\" (student loan plan); both cross-reference the same s. 14(1) notice.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-NET-COSTS",
+      "provision": "14(6)",
+      "section": "14",
+      "en_anchor": "net costs, for a province for a loan year, means the amount determined by the formula (A + B) - (C + D)",
+      "fr_anchor": "coût net À l’égard d’une province, pour une année de prêt, le montant obtenu par la formule suivante :(A + B) - (C + D)",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment across A, B, C, and D.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-NET-PER-CAPITA-COSTS",
+      "provision": "14(6)",
+      "section": "14",
+      "en_anchor": "net per capita costs, for participating provinces for a loan year, means a fraction of which",
+      "fr_anchor": "coût net par tête À l’égard des provinces participantes pour une année de prêt, la fraction dont",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment on numerator and 18-to-25 denominator.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-D-TOTAL-PROG-NET-COSTS",
+      "provision": "14(6)",
+      "section": "14",
+      "en_anchor": "total program net costs, for a loan year, means the amount determined by the formula(A + B) - (C + D)",
+      "fr_anchor": "coût net total du programme Pour une année de prêt, le montant obtenu par la formule suivante :(A + B) - (C + D)",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment across program-wide A, B, C, and D.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-14-7",
+      "provision": "14(7)",
+      "section": "14",
+      "en_anchor": "The following amounts shall be included in the calculations described in the definitions net costs and total program net costs in subsection (6) only if the government of the province satisfies the Minister",
+      "fr_anchor": "Les sommes ci-après ne sont prises en compte pour le calcul visé aux définitions de coût net ou coût net total du programme au paragraphe (6) que si le gouvernement de la province convainc le ministre",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment across paragraphs (a)-(c) (paragraph (d) repealed).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CSFA-14-8",
+      "provision": "14(8)",
+      "section": "14",
+      "en_anchor": "If the amount determined by the formula “(A + B) - (C + D)” in subsection (6) would, but for this subsection, be a negative amount, it is deemed to be zero.",
+      "fr_anchor": "Si le montant calculé conformément à la formule « (A + B) - (C + D) » au paragraphe (6) est négatif, il est considéré comme égal à zéro.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment (\"deemed to be zero\" / \"considéré comme égal à zéro\").",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    }
+  ]
+}

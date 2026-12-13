@@ -1,0 +1,1029 @@
+{
+  "block": "cpp-survivor-death-entitlement",
+  "act": "Canada Pension Plan (C-8)",
+  "layer": "cross-family-judge",
+  "judge": {
+    "handle": "@djennings016",
+    "model": "google/gemini-4-neon",
+    "family": "Google",
+    "drafter_family": "xAI (Grok)",
+    "cross_family": true,
+    "blind": true,
+    "bilingual": true,
+    "date": "2026-12-13"
+  },
+  "source": {
+    "en": "src-data/laws-lois-xml/eng/acts/C-8.xml",
+    "fr": "src-data/laws-lois-xml/fra/lois/C-8.xml",
+    "lims_pit_date": "2024-12-17",
+    "lims_current_date": "2026-10-19"
+  },
+  "summary": {
+    "rules_total": 28,
+    "rules_all_ok": 20,
+    "fields_total": 224,
+    "field_verdicts": {
+      "ok": 215,
+      "wrong": 1,
+      "missing": 0,
+      "contestable": 8
+    },
+    "anchor_failures": 0,
+    "bilingual": {
+      "agree": 25,
+      "diverge-shared-meaning": 3,
+      "diverge-escalate": 0
+    }
+  },
+  "rules": [
+    {
+      "id": "CPP-44-1-C",
+      "provision": "44(1)(c)",
+      "section": "44",
+      "en_anchor": "a death benefit shall be paid to the estate or succession of a deceased contributor who has made base contributions for not less than the minimum qualifying period;",
+      "fr_anchor": "une prestation de décès doit être payée à la succession d’un cotisant qui a versé des cotisations de base pendant au moins la période minimale d’admissibilité;",
+      "bilingual": "agree",
+      "bilingual_note": "Standard bijural Canadian statutory equivalence (\"estate or succession\" / \"succession\").",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44-1-D",
+      "provision": "44(1)(d)",
+      "section": "44",
+      "en_anchor": "a survivor’s pension shall be paid(i)before 2019, to the survivor of a deceased contributor who has made base contributions for not less than the minimum qualifying period",
+      "fr_anchor": "une pension de survivant doit être payée :(i)avant 2019, à la personne qui a la qualité de survivant d’un cotisant qui a versé des cotisations de base pendant au moins la période minimale d’admissibilité",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English uses plural \"survivor with dependent children\", whereas French uses singular \"survivant avec enfant à charge\"; shared meaning covers one or more dependent children.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "note": "Lists the disjunctive pre-2019 and post-2018 branches as separate entries in the prose conditions array (executable BenefitCond handles the disjunction properly)."
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44-1-F",
+      "provision": "44(1)(f)",
+      "section": "44",
+      "en_anchor": "an orphan’s benefit shall be paid to each orphan of a deceased contributor who has made base contributions for not less than the minimum qualifying period;",
+      "fr_anchor": "une prestation d’orphelin doit être payée à chaque orphelin d’un cotisant qui a versé des cotisations de base pendant au moins la période minimale d’admissibilité;",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44-3",
+      "provision": "44(3)",
+      "section": "44",
+      "en_anchor": "For the purposes of paragraphs (1)(c), (d) and (f), a contributor is deemed to have made base contributions for not less than the minimum qualifying period only if",
+      "fr_anchor": "Pour l’application des alinéas (1)c), d) et f), le cotisant n’est réputé avoir versé des cotisations de base pendant au moins la période minimale d’admissibilité que s’il a versé des cotisations de base",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment on one-third/3-year floor and 10-year alternatives.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "note": "Lists the disjunctive 10-year alternative (\"Or base contributions for at least ten years\") as a separate entry in the prose conditions array."
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44p1-1",
+      "provision": "44.1(1)",
+      "section": "44.1",
+      "en_anchor": "Despite section 44, a survivor’s pension, death benefit or orphan’s benefit is not payable to an individual in the following circumstances:",
+      "fr_anchor": "Malgré l’article 44, aucune pension de survivant, prestation de décès ou prestation d’orphelin n’est payable dans les circonstances suivantes :",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment across paragraphs (a)-(c).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44p1-2",
+      "provision": "44.1(2)",
+      "section": "44.1",
+      "en_anchor": "If the Minister is informed and satisfied that an individual’s conviction for first or second degree murder or manslaughter of the contributor has been reversed, the charges have been withdrawn or the proceedings were stayed and not recommenced within the required time period",
+      "fr_anchor": "Si le ministre est informé et convaincu que la condamnation de la personne pour meurtre au premier ou au deuxième degré ou pour homicide involontaire coupable du cotisant a été renversée ou que les accusations ont été retirées ou que les procédures ont été arrêtées et n’ont pas été reprises dans le délai prescrit",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English reads \"within the required time period\", whereas French reads \"dans le délai prescrit\" (prescribed time limit).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44p1-3",
+      "provision": "44.1(3)",
+      "section": "44.1",
+      "en_anchor": "the Minister may deem that conviction to be a conviction of first or second degree murder or manslaughter for the purposes of this section.",
+      "fr_anchor": "le ministre peut considérer cette déclaration de culpabilité comme une déclaration de culpabilité de meurtre au premier ou au deuxième degré ou d’homicide involontaire coupable pour l’application du présent article.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44p1-4",
+      "provision": "44.1(4)",
+      "section": "44.1",
+      "en_anchor": "shall be deemed not to have been entitled to receive such pension or benefit, which shall constitute a debt due to Her Majesty under section 66 and the Minister shall recover those amounts",
+      "fr_anchor": "est réputée ne pas avoir eu droit à une telle pension ou prestation. Les montants payés au titre de celles-ci constituent alors une créance de Sa Majesté en application de l’article 66, et le ministre doit recouvrer ces montants",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "note": "Carried purely as definition (actor: the Act), though the provision also imposes a mandatory recovery duty (\"the Minister shall recover those amounts\" / \"le ministre doit recouvrer ces montants\")."
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44p1-5",
+      "provision": "44.1(5)",
+      "section": "44.1",
+      "en_anchor": "For greater certainty, this section applies in respect of any first or second degree murder or manslaughter conviction of which the Minister is informed before, on or after the coming into force of this section.",
+      "fr_anchor": "Il est entendu que le présent article s’applique à toute déclaration de culpabilité de meurtre au premier ou au deuxième degré ou d’homicide involontaire coupable dont le ministre est informé avant la date d’entrée en vigueur du présent article ou à partir de cette date.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44p1-6",
+      "provision": "44.1(6)",
+      "section": "44.1",
+      "en_anchor": "For the purpose of this section, first or second degree murder means murder within the meaning of section 231 of the Criminal Code.",
+      "fr_anchor": "Pour l’application du présent article, meurtre au premier ou au deuxième degré s’entend au sens de l’article 231 du Code Criminel.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44p1-7",
+      "provision": "44.1(7)",
+      "section": "44.1",
+      "en_anchor": "For the purpose of this section, manslaughter means manslaughter within the meaning of the Criminal Code.",
+      "fr_anchor": "Pour l’application du présent article, homicide involontaire coupable s’entend au sens du Code criminel.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44p1-8",
+      "provision": "44.1(8)",
+      "section": "44.1",
+      "en_anchor": "This section does not apply to an individual who is convicted of manslaughter if the individual is released on the conditions prescribed in a probation order under paragraph 731(1)(a) of the Criminal Code.",
+      "fr_anchor": "Le présent article ne s’applique pas à la personne reconnue coupable d’un homicide involontaire coupable qui est libérée selon les conditions prévues dans une ordonnance de probation au titre de l’alinéa 731(1)a) du Code criminel.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-44p2",
+      "provision": "44.2",
+      "section": "44.2",
+      "en_anchor": "Despite paragraph 44(1)(d), a survivor’s pension is not payable to an individual as a result of a contributor’s death if, on or after January 1, 2025, a division of unadjusted pensionable earnings has taken place under paragraph 55.1(1)(b)",
+      "fr_anchor": "Malgré l’alinéa 44(1)d), aucune pension de survivant n’est payable à une personne par suite du décès d’un cotisant s’il y a eu partage des gains non ajustés ouvrant droit à pension en application de l’alinéa 55.1(1)b) le 1er janvier 2025 ou après cette date",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English specifies \"a continuous period of at least one year\", whereas French reads \"depuis au moins un an\" (continuity implied by \"vivait ... depuis\").",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "note": "Third prose condition leaves \"Unless, at the time of the contributor's death, the individual had been cohabiting...\" unnegated inside a conjunctive conditions array instead of stating the negated predicate (\"had not been cohabiting...\")."
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-1",
+      "provision": "63(1)",
+      "section": "63",
+      "en_anchor": "Where a person whose spouse has died remarries at a time when no survivor’s pension is payable to him, no survivor’s pension is payable to that person during the period of his remarriage",
+      "fr_anchor": "Lorsqu’une personne dont l’époux est décédé se remarie à un moment où aucune pension de survivant ne lui est payable, aucune pension de survivant n’est payable à cette personne durant la période de son remariage",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "note": "Uses \"a person whose spouse has died\" as actor for a payment prohibition (\"no survivor's pension is payable\"), whereas sibling payment prohibitions CPP-63-6 and CPP-63-7 use \"the Minister\"."
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "note": "Second prose condition (\"During that remarriage, no survivor's pension is payable\") restates the rule's consequent rather than a precondition."
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-2",
+      "provision": "63(2)",
+      "section": "63",
+      "en_anchor": "Where a person to whom a survivor’s pension is being paid remarries, the survivor’s pension shall be discontinued commencing with the month following the month in which that person was married.",
+      "fr_anchor": "Lorsqu’une personne à qui est payée une pension de survivant se remarie, la pension de survivant cesse d’être versée à compter du mois qui suit celui où elle s’est remariée.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-3",
+      "provision": "63(3)",
+      "section": "63",
+      "en_anchor": "Where the spouse of a person whose survivor’s pension has been discontinued under subsection (2) dies, that person may on application therefor be paid a survivor’s pension",
+      "fr_anchor": "Lorsque l’époux d’une personne dont la pension de survivant a été interrompue aux termes du paragraphe (2) meurt, cette personne peut, sur demande à cet effet, recevoir une pension de survivant",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-4",
+      "provision": "63(4)",
+      "section": "63",
+      "en_anchor": "Where the marriage of a person whose survivor’s pension has been discontinued under subsection (2) is terminated otherwise than by the death of his spouse, the survivor’s pension previously payable to that person shall thereupon become payable to him.",
+      "fr_anchor": "Lorsque le mariage d’une personne dont la pension de survivant a été interrompue aux termes du paragraphe (2) s’est terminé autrement que par le décès de l’époux, la pension de survivant antérieurement payable à cette personne lui devient dès lors payable.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-5",
+      "provision": "63(5)",
+      "section": "63",
+      "en_anchor": "the basic monthly amount of the pension thereupon payable to that person shall be calculated as though the pension discontinued under subsection (2) had not been discontinued.",
+      "fr_anchor": "le montant mensuel de base de la pension qui devient ainsi payable à cette personne doit être calculé comme si la pension interrompue aux termes du paragraphe (2) n’avait pas été interrompue.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "note": "Carries a deeming edge on \"as though ... had not been discontinued\" (\"comme si\") without \"deemed\" / \"réputé\" statutory language."
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-6",
+      "provision": "63(6)",
+      "section": "63",
+      "en_anchor": "only one survivor’s pension shall be payable to that person, the amount of which shall be the greatest or greater of the survivor’s pensions that would, but for this subsection, be payable to that person.",
+      "fr_anchor": "n’est payable à cette personne qu’une seule pension de survivant, dont le montant est celui de la plus élevée des pensions de survivant qui lui seraient payables en l’absence du présent paragraphe.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-7",
+      "provision": "63(7)",
+      "section": "63",
+      "en_anchor": "Where a contributor dies within one year after his marriage, no survivor’s pension is payable to his survivor if the Minister is not satisfied that the contributor was at the time of his marriage in such a condition of health as to justify him in having an expectation of surviving for at least one year thereafter.",
+      "fr_anchor": "Lorsqu’un cotisant meurt dans l’année qui suit son mariage, aucune pension de survivant n’est payable à son survivant si le ministre n’est pas convaincu que l’état de santé du cotisant, lors de son mariage, justifiait chez lui une espérance de vie d’au moins un an par la suite.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-7-1",
+      "provision": "63(7.1)",
+      "section": "63",
+      "en_anchor": "Subsection (7) does not apply if the aggregate of the following periods is one year or more:",
+      "fr_anchor": "Le paragraphe (7) ne s’applique pas si les périodes suivantes totalisent un an ou plus :",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "note": "Prose condition repeats the rule consequent (\"Subsection 63(7) does not apply if...\") rather than stating only the triggering predicate."
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-8",
+      "provision": "63(8)",
+      "section": "63",
+      "en_anchor": "Subsection (3) applies only to a person who has made an application pursuant to that subsection that is pending on the coming into force of section 63.1.",
+      "fr_anchor": "Le paragraphe (3) ne s’applique qu’aux personnes qui ont présenté une demande conformément à ce paragraphe et dont la demande est encore pendante lors de l’entrée en vigueur de l’article 63.1.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-9",
+      "provision": "63(9)",
+      "section": "63",
+      "en_anchor": "Subsection (4) applies only to a person whose marriage is terminated as described in that subsection before the coming into force of section 63.1.",
+      "fr_anchor": "Le paragraphe (4) ne s’applique qu’aux personnes dont le mariage s’est terminé de la façon décrite à ce paragraphe avant l’entrée en vigueur de l’article 63.1.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63-10",
+      "provision": "63(10)",
+      "section": "63",
+      "en_anchor": "Subsection (5) does not apply in respect of a survivor’s pension that becomes payable pursuant to section 63.1.",
+      "fr_anchor": "Le paragraphe (5) ne s’applique pas à l’égard d’une pension de survivant qui devient payable conformément à l’article 63.1.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63p1-1",
+      "provision": "63.1(1)",
+      "section": "63.1",
+      "en_anchor": "Subsections 63(1) and (2) do not apply to a person who remarries after the coming into force of this section.",
+      "fr_anchor": "Les paragraphes 63(1) et (2) ne s’appliquent pas à une personne qui se remarie après l’entrée en vigueur du présent article.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63p1-2",
+      "provision": "63.1(2)",
+      "section": "63.1",
+      "en_anchor": "an application in writing to the Minister for the commencement or reinstatement, as the case may be, of the survivor’s pension may be made by the person or on behalf of the person by such other person as may be prescribed.",
+      "fr_anchor": "une demande écrite peut, dans le but d’obtenir l’ouverture ou le rétablissement de la pension de survivant, être faite au ministre par cette personne ou de sa part par une personne prescrite.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63p1-3",
+      "provision": "63.1(3)",
+      "section": "63.1",
+      "en_anchor": "On approval by the Minister of an application referred to in subsection (2), a survivor’s pension is payable to the applicant for each month commencing with the later of",
+      "fr_anchor": "Dès l’approbation par le ministre de la demande prévue au paragraphe (2), une pension de survivant devient payable au requérant pour chaque mois commençant avec celui des mois suivants qui survient le dernier",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CPP-63p1-4",
+      "provision": "63.1(4)",
+      "section": "63.1",
+      "en_anchor": "the basic monthly amount of the pension shall be calculated in accordance with section 58 as though",
+      "fr_anchor": "le montant mensuel de base de la pension est calculé conformément à l’article 58 comme si",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "note": "Carries deeming edges on \"as though\" (\"comme si\") without \"deemed\" / \"réputé\" statutory language."
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    }
+  ]
+}
