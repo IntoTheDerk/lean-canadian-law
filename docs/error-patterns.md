@@ -547,3 +547,18 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+### 36. A borrowed assessment period encoded as an exception override
+
+A provision uses the period in which an authority could assess under a
+cross-referenced provision, sometimes under a stated counterfactual reading,
+only to set a separate application deadline. Recording that reference as an
+`exception` override falsely suggests that the assessment provision or its
+assessment authority is displaced. Instance: Income Tax Act s. 129(1)(b)
+(`DIV-129-1B`, Finding #526), which measures the written dividend-refund
+application period by the time the Minister would be allowed under s. 152(4)
+if read without para. 152(4)(a); the paragraph does not alter s. 152(4).
+Check: for a cross-reference that supplies a borrowed period or meaning,
+identify what legal operation the provision actually changes. Add an override
+edge only where the text displaces or modifies the target rule; otherwise
+preserve the reference in the statement and conditions without an override.
