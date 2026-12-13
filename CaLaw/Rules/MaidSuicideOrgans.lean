@@ -25,7 +25,8 @@ def rule_CC_240_1_1_a : Rule :=
     quote := "Everyone commits an offence who (a) obtains an organ to be transplanted into their body or into the body of another person, knowing that the person from whom it was removed or a person lawfully authorized to consent on behalf of the person from whom it was removed did not give informed consent to the removal, or being reckless as to whether or not such consent was given;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .obtainsOrganForTransplantIntoSelfOrOther) (.or (.fact .knowsNeitherDonorNorAuthorizedGaveInformedConsent) (.fact .recklessAsToInformedConsent))) }
 
 def rule_CC_240_1_1_b : Rule :=
   { id := "CC-240.1-1-b",
@@ -39,7 +40,8 @@ def rule_CC_240_1_1_b : Rule :=
     quote := "(b) carries out, participates in or facilitates the removal of an organ from the body of another person, knowing that the person from whom it was removed or a person lawfully authorized to consent on behalf of the person from whom it was removed did not give informed consent to the removal, or being reckless as to whether or not such consent was given;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .carriesOutParticipatesOrFacilitatesOrganRemoval) (.or (.fact .knowsNeitherDonorNorAuthorizedGaveInformedConsent) (.fact .recklessAsToInformedConsent))) }
 
 def rule_CC_240_1_1_c : Rule :=
   { id := "CC-240.1-1-c",
@@ -53,7 +55,8 @@ def rule_CC_240_1_1_c : Rule :=
     quote := "(c) does anything in connection with the removal of an organ from the body of another person on behalf of, at the direction of or in association with the person who removes the organ, knowing that the person from whom it was removed or a person lawfully authorized to consent on behalf of the person from whom it was removed did not give informed consent to the removal, or being reckless as to whether or not such consent was given.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .doesAnythingInConnectionWithOrganRemoval) (.and (.fact .actsOnBehalfAtDirectionOrInAssociationWithRemover) (.or (.fact .knowsNeitherDonorNorAuthorizedGaveInformedConsent) (.fact .recklessAsToInformedConsent)))) }
 
 def rule_CC_240_1_2 : Rule :=
   { id := "CC-240.1-2",
@@ -67,7 +70,8 @@ def rule_CC_240_1_2 : Rule :=
     quote := "Everyone commits an offence who obtains or participates in or facilitates the obtaining of an organ from the body of another person for the purposes of having that organ transplanted into their body or the body of another person, knowing that it was obtained for consideration or being reckless as to whether or not it was obtained for consideration.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .obtainsParticipatesOrFacilitatesObtainingOrganFromOther) (.and (.fact .purposeIsTransplantIntoSelfOrOther) (.or (.fact .knowsOrganObtainedForConsideration) (.fact .recklessAsToConsideration)))) }
 
 def rule_CC_240_1_3 : Rule :=
   { id := "CC-240.1-3",
@@ -81,7 +85,8 @@ def rule_CC_240_1_3 : Rule :=
     quote := "Everyone who commits an offence under subsection (1) or (2) is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.or (.fact .committedOffence240_1_1) (.fact .committedOffence240_1_2)) }
 
 def rule_CC_241_1_a : Rule :=
   { id := "CC-241-1-a",
@@ -95,7 +100,8 @@ def rule_CC_241_1_a : Rule :=
     quote := "Everyone is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years who, whether suicide ensues or not, (a) counsels a person to die by suicide or abets a person in dying by suicide;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.or (.fact .counselsPersonToDieBySuicide) (.fact .abetsPersonInDyingBySuicide)) }
 
 def rule_CC_241_1_b : Rule :=
   { id := "CC-241-1-b",
@@ -109,7 +115,8 @@ def rule_CC_241_1_b : Rule :=
     quote := "(b) aids a person to die by suicide.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.fact .aidsPersonToDieBySuicide) }
 
 def rule_CC_241_2 : Rule :=
   { id := "CC-241-2",
@@ -125,7 +132,8 @@ def rule_CC_241_2 : Rule :=
     quote := "No medical practitioner or nurse practitioner commits an offence under paragraph (1)(b) if they provide a person with medical assistance in dying in accordance with section 241.2.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241-7-MAID", "CC-241-7-MP", "CC-241-7-NP"] }
+    defLinks := ["CC-241-7-MAID", "CC-241-7-MP", "CC-241-7-NP"],
+    ccMaidCond := some (.and (.fact .practitionerProvidesMaidToPerson) (.fact .maidProvidedInAccordanceWithS241_2)) }
 
 def rule_CC_241_3 : Rule :=
   { id := "CC-241-3",
@@ -141,7 +149,8 @@ def rule_CC_241_3 : Rule :=
     quote := "No person is a party to an offence under paragraph (1)(b) if they do anything for the purpose of aiding a medical practitioner or nurse practitioner to provide a person with medical assistance in dying in accordance with section 241.2.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241-7-MAID", "CC-241-7-MP", "CC-241-7-NP"] }
+    defLinks := ["CC-241-7-MAID", "CC-241-7-MP", "CC-241-7-NP"],
+    ccMaidCond := some (.and (.fact .doesAnythingToAidPractitionerProvideMaid) (.fact .maidProvidedInAccordanceWithS241_2)) }
 
 def rule_CC_241_4 : Rule :=
   { id := "CC-241-4",
@@ -157,7 +166,8 @@ def rule_CC_241_4 : Rule :=
     quote := "No pharmacist who dispenses a substance to a person other than a medical practitioner or nurse practitioner commits an offence under paragraph (1)(b) if the pharmacist dispenses the substance further to a prescription that is written by such a practitioner in providing medical assistance in dying in accordance with section 241.2.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241-7-MAID", "CC-241-7-MP", "CC-241-7-NP", "CC-241-7-PHARM"] }
+    defLinks := ["CC-241-7-MAID", "CC-241-7-MP", "CC-241-7-NP", "CC-241-7-PHARM"],
+    ccMaidCond := some (.and (.fact .pharmacistDispensesSubstanceToNonPractitioner) (.and (.fact .dispensedFurtherToPractitionerMaidPrescription) (.fact .maidProvidedInAccordanceWithS241_2))) }
 
 def rule_CC_241_5 : Rule :=
   { id := "CC-241-5",
@@ -173,7 +183,8 @@ def rule_CC_241_5 : Rule :=
     quote := "No person commits an offence under paragraph (1)(b) if they do anything, at another person’s explicit request, for the purpose of aiding that other person to self-administer a substance that has been prescribed for that other person as part of the provision of medical assist­ance in dying in accordance with section 241.2.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241-7-MAID"] }
+    defLinks := ["CC-241-7-MAID"],
+    ccMaidCond := some (.and (.fact .actsAtOtherPersonsExplicitRequest) (.and (.fact .purposeIsAidSelfAdministerPrescribedMaidSubstance) (.fact .maidProvidedInAccordanceWithS241_2))) }
 
 def rule_CC_241_5_1 : Rule :=
   { id := "CC-241-5.1",
@@ -190,7 +201,8 @@ def rule_CC_241_5_1 : Rule :=
     quote := "For greater certainty, no social worker, psychologist, psychiatrist, therapist, medical practitioner, nurse practitioner or other health care professional commits an offence if they provide information to a person on the lawful provision of medical assistance in dying.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241-7-MAID", "CC-241-7-MP", "CC-241-7-NP"] }
+    defLinks := ["CC-241-7-MAID", "CC-241-7-MP", "CC-241-7-NP"],
+    ccMaidCond := some (.fact .healthCareProfessionalProvidesLawfulMaidInfo) }
 
 def rule_CC_241_6 : Rule :=
   { id := "CC-241-6",
@@ -209,7 +221,8 @@ def rule_CC_241_6 : Rule :=
     quote := "For greater certainty, the exemption set out in any of subsections (2) to (5) applies even if the person invoking the exemption has a reasonable but mistaken belief about any fact that is an element of the exemption.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .invokesExemptionInS241_2_To_5) (.fact .hasReasonableButMistakenBeliefAboutExemptionFact)) }
 
 def rule_CC_241_7_MAID : Rule :=
   { id := "CC-241-7-MAID",
@@ -279,7 +292,8 @@ def rule_CC_241_1_MAID : Rule :=
     quote := "medical assistance in dying means (a) the administering by a medical practitioner or nurse practitioner of a substance to a person, at their request, that causes their death; or (b) the prescribing or providing by a medical practitioner or nurse practitioner of a substance to a person, at their request, so that they may self-administer the substance and in doing so cause their own death.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.or (.fact .practitionerAdministersLethalSubstanceAtRequest) (.fact .practitionerPrescribesOrProvidesSubstanceForSelfAdminAtRequest)) }
 
 def rule_CC_241_1_MP : Rule :=
   { id := "CC-241.1-MP",
@@ -307,7 +321,8 @@ def rule_CC_241_1_NP : Rule :=
     quote := "nurse practitioner means a registered nurse who, under the laws of a province, is entitled to practise as a nurse practitioner — or under an equivalent designation — and to autonomously make diagnoses, order and interpret diagnostic tests, prescribe substances and treat patients.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .isRegisteredNurse) (.and (.fact .entitledUnderProvincialLawAsNpOrEquivalent) (.fact .entitledToAutonomouslyDiagnoseTestPrescribeAndTreat))) }
 
 def rule_CC_241_1_PHARM : Rule :=
   { id := "CC-241.1-PHARM",
@@ -335,7 +350,8 @@ def rule_CC_241_2_1 : Rule :=
     quote := "A person may receive medical assistance in dying only if they meet all of the following criteria:",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.2-2"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.2-2"],
+    ccMaidCond := some (.and (.fact .eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod) (.and (.ageYearsAtLeast 18) (.and (.fact .capableOfHealthDecisions) (.and (.fact .hasGrievousAndIrremediableMedicalCondition) (.and (.fact .madeVoluntaryRequestFreeOfExternalPressure) (.fact .givesInformedConsentAfterSufferingReliefAndPalliativeInfo)))))) }
 
 def rule_CC_241_2_2 : Rule :=
   { id := "CC-241.2-2",
@@ -349,7 +365,8 @@ def rule_CC_241_2_2 : Rule :=
     quote := "A person has a grievous and irremediable medical condition only if they meet all of the following criteria: (a) they have a serious and incurable illness, disease or disability; (b) they are in an advanced state of irreversible decline in capability; and (c) that illness, disease or disability or that state of decline causes them enduring physical or psychological suffering that is intolerable to them and that cannot be relieved under conditions that they consider acceptable.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.2-2.1"] }
+    defLinks := ["CC-241.2-2.1"],
+    ccMaidCond := some (.and (.fact .hasSeriousAndIncurableIllnessDiseaseOrDisability) (.and (.not (.fact .conditionIsMentalIllnessOnly)) (.and (.fact .inAdvancedStateOfIrreversibleDeclineInCapability) (.fact .causesEnduringIntolerableUnrelievableSuffering)))) }
 
 def rule_CC_241_2_2_1 : Rule :=
   { id := "CC-241.2-2.1",
@@ -379,7 +396,8 @@ def rule_CC_241_2_3_a : Rule :=
     quote := "be of the opinion that the person meets all of the criteria set out in subsection (1);",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.fact .naturalDeathReasonablyForeseeable) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_b : Rule :=
   { id := "CC-241.2-3-b",
@@ -393,7 +411,8 @@ def rule_CC_241_2_3_b : Rule :=
     quote := "ensure that the person’s request for medical assist­ance in dying was (i) made in writing and signed and dated by the person or by another person under subsection (4), and (ii) signed and dated after the person was informed by a medical practitioner or nurse practitioner that the person has a grievous and irremediable medical condition;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-2"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-2"],
+    ccMaidCond := some (.and (.fact .naturalDeathReasonablyForeseeable) (.and (.fact .beforeProvidingMaid) (.and (.or (.fact .requestInWritingSignedDatedByRequester) (.fact .requestInWritingSignedDatedByProxyUnderS241_2_4)) (.fact .requestSignedDatedAfterInformedOfGimcByPractitioner)))) }
 
 def rule_CC_241_2_3_c : Rule :=
   { id := "CC-241.2-3-c",
@@ -407,7 +426,8 @@ def rule_CC_241_2_3_c : Rule :=
     quote := "be satisfied that the request was signed and dated by the person — or by another person under subsection (4) — before an independent witness who then also signed and dated the request;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-5", "CC-241.2-5.1"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-5", "CC-241.2-5.1"],
+    ccMaidCond := some (.and (.fact .naturalDeathReasonablyForeseeable) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_d : Rule :=
   { id := "CC-241.2-3-d",
@@ -421,7 +441,8 @@ def rule_CC_241_2_3_d : Rule :=
     quote := "ensure that the person has been informed that they may, at any time and in any manner, withdraw their request;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.fact .naturalDeathReasonablyForeseeable) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_e : Rule :=
   { id := "CC-241.2-3-e",
@@ -435,7 +456,8 @@ def rule_CC_241_2_3_e : Rule :=
     quote := "ensure that another medical practitioner or nurse practitioner has provided a written opinion confirming that the person meets all of the criteria set out in subsection (1);",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.fact .naturalDeathReasonablyForeseeable) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_f : Rule :=
   { id := "CC-241.2-3-f",
@@ -449,7 +471,8 @@ def rule_CC_241_2_3_f : Rule :=
     quote := "be satisfied that they and the other medical practitioner or nurse practitioner referred to in paragraph (e) are independent;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-6"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-6"],
+    ccMaidCond := some (.and (.fact .naturalDeathReasonablyForeseeable) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_g : Rule :=
   { id := "CC-241.2-3-g",
@@ -463,7 +486,8 @@ def rule_CC_241_2_3_g : Rule :=
     quote := "if the person has difficulty communicating, take all necessary measures to provide a reliable means by which the person may understand the information that is provided to them and communicate their decision; and",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.fact .naturalDeathReasonablyForeseeable) (.and (.fact .beforeProvidingMaid) (.fact .personHasDifficultyCommunicating))) }
 
 def rule_CC_241_2_3_h : Rule :=
   { id := "CC-241.2-3-h",
@@ -479,7 +503,8 @@ def rule_CC_241_2_3_h : Rule :=
     quote := "immediately before providing the medical assist­ance in dying, give the person an opportunity to withdraw their request and ensure that the person gives express consent to receive medical assistance in dying.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.fact .naturalDeathReasonablyForeseeable) (.and (.fact .beforeProvidingMaid) (.not (.fact .finalConsentWaiverS241_2_3_2Applies)))) }
 
 def rule_CC_241_2_3_1_a : Rule :=
   { id := "CC-241.2-3.1-a",
@@ -493,7 +518,8 @@ def rule_CC_241_2_3_1_a : Rule :=
     quote := "be of the opinion that the person meets all of the criteria set out in subsection (1);",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_1_b : Rule :=
   { id := "CC-241.2-3.1-b",
@@ -507,7 +533,8 @@ def rule_CC_241_2_3_1_b : Rule :=
     quote := "ensure that the person’s request for medical assistance in dying was (i) made in writing and signed and dated by the person or by another person under subsection (4), and (ii) signed and dated after the person was informed by a medical practitioner or nurse practitioner that the person has a grievous and irremediable medical condition;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-2"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-2"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.and (.fact .beforeProvidingMaid) (.and (.or (.fact .requestInWritingSignedDatedByRequester) (.fact .requestInWritingSignedDatedByProxyUnderS241_2_4)) (.fact .requestSignedDatedAfterInformedOfGimcByPractitioner)))) }
 
 def rule_CC_241_2_3_1_c : Rule :=
   { id := "CC-241.2-3.1-c",
@@ -521,7 +548,8 @@ def rule_CC_241_2_3_1_c : Rule :=
     quote := "be satisfied that the request was signed and dated by the person — or by another person under subsection (4) — before an independent witness who then also signed and dated the request;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-5", "CC-241.2-5.1"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-5", "CC-241.2-5.1"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_1_d : Rule :=
   { id := "CC-241.2-3.1-d",
@@ -535,7 +563,8 @@ def rule_CC_241_2_3_1_d : Rule :=
     quote := "ensure that the person has been informed that the person may, at any time and in any manner, withdraw their request;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_1_e : Rule :=
   { id := "CC-241.2-3.1-e",
@@ -549,7 +578,8 @@ def rule_CC_241_2_3_1_e : Rule :=
     quote := "ensure that another medical practitioner or nurse practitioner has provided a written opinion confirming that the person meets all of the criteria set out in subsection (1);",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_1_e_1 : Rule :=
   { id := "CC-241.2-3.1-e.1",
@@ -563,7 +593,8 @@ def rule_CC_241_2_3_1_e_1 : Rule :=
     quote := "if neither they nor the other medical practitioner or nurse practitioner referred to in paragraph (e) has expertise in the condition that is causing the person’s suffering, ensure that they or the medical practitioner or nurse practitioner referred to in paragraph (e) consult with a medical practitioner or nurse practitioner who has that expertise and share the results of that consultation with the other practitioner;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.and (.fact .beforeProvidingMaid) (.and (.not (.fact .providingPractitionerHasConditionExpertise)) (.not (.fact .secondPractitionerHasConditionExpertise))))) }
 
 def rule_CC_241_2_3_1_f : Rule :=
   { id := "CC-241.2-3.1-f",
@@ -577,7 +608,8 @@ def rule_CC_241_2_3_1_f : Rule :=
     quote := "be satisfied that they and the medical practitioner or nurse practitioner referred to in paragraph (e) are independent;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-6"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-6"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_1_g : Rule :=
   { id := "CC-241.2-3.1-g",
@@ -591,7 +623,8 @@ def rule_CC_241_2_3_1_g : Rule :=
     quote := "ensure that the person has been informed of the means available to relieve their suffering, including, where appropriate, counselling services, mental health and disability support services, community services and palliative care and has been offered consultations with relevant professionals who provide those services or that care;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_1_h : Rule :=
   { id := "CC-241.2-3.1-h",
@@ -605,7 +638,8 @@ def rule_CC_241_2_3_1_h : Rule :=
     quote := "ensure that they and the medical practitioner or nurse practitioner referred to in paragraph (e) have discussed with the person the reasonable and available means to relieve the person’s suffering and they and the medical practitioner or nurse practitioner referred to in paragraph (e) agree with the person that the person has given serious consideration to those means;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_1_i : Rule :=
   { id := "CC-241.2-3.1-i",
@@ -619,7 +653,8 @@ def rule_CC_241_2_3_1_i : Rule :=
     quote := "ensure that there are at least 90 clear days between the day on which the first assessment under this subsection of whether the person meets the criteria set out in subsection (1) begins and the day on which medical assistance in dying is provided to them or — if the assessments have been completed and they and the medical practitioner or nurse practitioner referred to in paragraph (e) are both of the opinion that the loss of the person’s capacity to provide consent to receive medical assistance in dying is imminent — any shorter period that the first medical practitioner or nurse practitioner considers appropriate in the circumstances;",
     formula := none,
     amounts := [("minimum period between the start of the first assessment and the provision of medical assistance in dying, clear days", ⟨90, 1⟩)],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.and (.fact .beforeProvidingMaid) (.or (.clearDaysAtLeast 90) (.and (.fact .assessmentsCompleted) (.and (.fact .bothPractitionersOpineCapacityLossImminent) (.fact .firstPractitionerConsidersShorterPeriodAppropriate)))))) }
 
 def rule_CC_241_2_3_1_j : Rule :=
   { id := "CC-241.2-3.1-j",
@@ -633,7 +668,8 @@ def rule_CC_241_2_3_1_j : Rule :=
     quote := "if the person has difficulty communicating, take all necessary measures to provide a reliable means by which the person may understand the information that is provided to them and communicate their decision; and",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.and (.fact .beforeProvidingMaid) (.fact .personHasDifficultyCommunicating))) }
 
 def rule_CC_241_2_3_1_k : Rule :=
   { id := "CC-241.2-3.1-k",
@@ -647,7 +683,8 @@ def rule_CC_241_2_3_1_k : Rule :=
     quote := "immediately before providing the medical assistance in dying, give the person an opportunity to withdraw their request and ensure that the person gives express consent to receive medical assistance in dying.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .naturalDeathReasonablyForeseeable)) (.fact .beforeProvidingMaid)) }
 
 def rule_CC_241_2_3_2 : Rule :=
   { id := "CC-241.2-3.2",
@@ -663,7 +700,8 @@ def rule_CC_241_2_3_2 : Rule :=
     quote := "For the purposes of subsection (3), the medical practitioner or nurse practitioner may administer a substance to a person to cause their death without meeting the requirement set out in paragraph (3)(h) if",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.fact .naturalDeathReasonablyForeseeable) (.and (.fact .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss) (.and (.fact .enteredWrittenArrangementForAdminOnSpecifiedDay) (.and (.fact .informedOfRiskOfLosingCapacityBeforeSpecifiedDay) (.and (.fact .consentedInWrittenArrangementToAdminIfCapacityLost) (.and (.fact .hasLostCapacityToConsentToMaid) (.and (.not (.and (.fact .demonstratesRefusalOrResistanceByWordsSoundsOrGestures) (.not (.fact .wordsSoundsGesturesInvoluntaryResponseToContact)))) (.fact .substanceAdministeredPerArrangementTerms)))))))) }
 
 def rule_CC_241_2_3_3 : Rule :=
   { id := "CC-241.2-3.3",
@@ -679,7 +717,8 @@ def rule_CC_241_2_3_3 : Rule :=
     quote := "For greater certainty, involuntary words, sounds or gestures made in response to contact do not constitute a demonstration of refusal or resistance for the purposes of paragraph (3.2)(c).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.fact .wordsSoundsGesturesInvoluntaryResponseToContact) }
 
 def rule_CC_241_2_3_4 : Rule :=
   { id := "CC-241.2-3.4",
@@ -695,7 +734,8 @@ def rule_CC_241_2_3_4 : Rule :=
     quote := "Once a person demonstrates, by words, sounds or gestures, in accordance with subsection (3.2), refusal to have the substance administered or resistance to its administration, medical assistance in dying can no longer be provided to them on the basis of the consent given by them under subparagraph (3.2)(a)(iv).",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.2-3.3"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.2-3.3"],
+    ccMaidCond := some (.and (.fact .demonstratesRefusalOrResistanceByWordsSoundsOrGestures) (.and (.not (.fact .wordsSoundsGesturesInvoluntaryResponseToContact)) (.fact .maidProvidedOnBasisOfAdvanceConsentS241_2_3_2_a_iv))) }
 
 def rule_CC_241_2_3_5 : Rule :=
   { id := "CC-241.2-3.5",
@@ -709,7 +749,8 @@ def rule_CC_241_2_3_5 : Rule :=
     quote := "In the case of a person who loses the capacity to consent to receiving medical assistance in dying after self-administering a substance, provided to them under this section, so as to cause their own death, a medical practitioner or nurse practitioner may administer a substance to cause the death of that person if",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.fact .lostCapacityAfterSelfAdministeringS241_2Substance) (.and (.fact .enteredWrittenArrangementForPresenceAndSecondSubstance) (.and (.fact .selfAdministeredFirstSubstanceAndDidNotDieWithinPeriod) (.fact .secondSubstanceAdministeredPerArrangementTerms)))) }
 
 def rule_CC_241_2_4 : Rule :=
   { id := "CC-241.2-4",
@@ -723,7 +764,8 @@ def rule_CC_241_2_4 : Rule :=
     quote := "If the person requesting medical assistance in dying is unable to sign and date the request, another person — who is at least 18 years of age, who understands the nature of the request for medical assistance in dying and who does not know or believe that they are a beneficiary under the will of the person making the request, or a recipient, in any other way, of a financial or other material benefit resulting from that person’s death — may do so in the person’s presence, on the person’s behalf and under the person’s express direction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID"] }
+    defLinks := ["CC-241.1-MAID"],
+    ccMaidCond := some (.and (.fact .requesterUnableToSignAndDateRequest) (.and (.ageYearsAtLeast 18) (.and (.fact .understandsNatureOfMaidRequest) (.and (.not (.fact .knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath)) (.fact .signsAndDatesInPresenceOnBehalfAndExpressDirection))))) }
 
 def rule_CC_241_2_5 : Rule :=
   { id := "CC-241.2-5",
@@ -737,7 +779,8 @@ def rule_CC_241_2_5 : Rule :=
     quote := "Any person who is at least 18 years of age and who understands the nature of the request for medical assist­ance in dying may act as an independent witness, except if they",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID"] }
+    defLinks := ["CC-241.1-MAID"],
+    ccMaidCond := some (.and (.ageYearsAtLeast 18) (.and (.fact .understandsNatureOfMaidRequest) (.and (.not (.fact .knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath)) (.and (.not (.fact .ownsOrOperatesRequesterCareOrResidenceFacility)) (.and (.not (.fact .directlyInvolvedInProvidingHealthCareToRequester)) (.not (.fact .directlyProvidesPersonalCareToRequester))))))) }
 
 def rule_CC_241_2_5_1 : Rule :=
   { id := "CC-241.2-5.1",
@@ -753,7 +796,8 @@ def rule_CC_241_2_5_1 : Rule :=
     quote := "Despite paragraphs (5)(c) and (d), a person who provides health care services or personal care as their primary occupation and who is paid to provide that care to the person requesting medical assistance in dying is permitted to act as an independent witness, except for",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-5"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.2-5"],
+    ccMaidCond := some (.and (.ageYearsAtLeast 18) (.and (.fact .understandsNatureOfMaidRequest) (.and (.not (.fact .knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath)) (.and (.not (.fact .ownsOrOperatesRequesterCareOrResidenceFacility)) (.and (.fact .providesHealthOrPersonalCareAsPrimaryOccupation) (.and (.fact .paidToProvideCareToRequester) (.and (.not (.fact .isProvidingMaidPractitioner)) (.not (.fact .isSecondOpinionPractitioner))))))))) }
 
 def rule_CC_241_2_6 : Rule :=
   { id := "CC-241.2-6",
@@ -767,7 +811,8 @@ def rule_CC_241_2_6 : Rule :=
     quote := "The medical practitioner or nurse practitioner providing medical assistance in dying and the medical practitioner or nurse practitioner who provides the opinion referred to in paragraph (3)(e) or (3.1)(e) are independent if they",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.not (.fact .practitionerIsMentorOrSupervisorOfOther)) (.and (.not (.fact .practitionerKnowsOrBelievesNonStandardBenefitFromDeath)) (.not (.fact .practitionerConnectedAffectingObjectivity)))) }
 
 def rule_CC_241_2_7 : Rule :=
   { id := "CC-241.2-7",
@@ -781,7 +826,8 @@ def rule_CC_241_2_7 : Rule :=
     quote := "Medical assistance in dying must be provided with reasonable knowledge, care and skill and in accordance with any applicable provincial laws, rules or standards.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID"] }
+    defLinks := ["CC-241.1-MAID"],
+    ccMaidCond := some (.fact .practitionerProvidesMaidToPerson) }
 
 def rule_CC_241_2_8 : Rule :=
   { id := "CC-241.2-8",
@@ -795,7 +841,8 @@ def rule_CC_241_2_8 : Rule :=
     quote := "The medical practitioner or nurse practitioner who, in providing medical assistance in dying, prescribes or obtains a substance for that purpose must, before any pharmacist dispenses the substance, inform the pharmacist that the substance is intended for that purpose.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.1-PHARM"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.1-PHARM"],
+    ccMaidCond := some (.and (.fact .practitionerPrescribesOrObtainsSubstanceForMaid) (.fact .beforeAnyPharmacistDispensesSubstance)) }
 
 def rule_CC_241_2_9 : Rule :=
   { id := "CC-241.2-9",
@@ -827,7 +874,8 @@ def rule_CC_241_3_SAFE : Rule :=
     quote := "A medical practitioner or nurse practitioner who, in providing medical assistance in dying, knowingly fails to comply, subject to subsection 241.2(3.2), with all of the requirements set out in paragraphs 241.2(3)(b) to (h) or paragraphs 241.2(3.1)(b) to (k), as the case may be, and with subsection 241.2(8) is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.fact .practitionerProvidesMaidToPerson) (.or (.fact .knowinglyFailsNonWaivableSafeguardOrS241_2_8) (.and (.fact .knowinglyFailsS241_2_3_h) (.not (.fact .finalConsentWaiverS241_2_3_2Applies))))) }
 
 def rule_CC_241_31_1 : Rule :=
   { id := "CC-241.31-1",
@@ -843,7 +891,8 @@ def rule_CC_241_31_1 : Rule :=
     quote := "a medical practitioner or nurse practitioner who carries out an assessment of whether a person meets the criteria set out in subsection 241.2(1) or who receives a written request for medical assistance in dying must, in accordance with those regulations, provide the information required by those regulations to the recipient designated in those regulations.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP"],
+    ccMaidCond := some (.and (.or (.fact .practitionerCarriesOutS241_2_1Assessment) (.fact .practitionerReceivesWrittenMaidRequest)) (.not (.fact .exemptedUnderS241_31_3Regulations))) }
 
 def rule_CC_241_31_1_1 : Rule :=
   { id := "CC-241.31-1.1",
@@ -859,7 +908,8 @@ def rule_CC_241_31_1_1 : Rule :=
     quote := "any person who has the responsibility to carry out preliminary assessments of whether a person meets the criteria set out in subsection 241.2(1) must, in accordance with those regulations, provide the information required by those regulations to the recipient designated in those regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .responsibleForPreliminaryS241_2_1Assessments) (.not (.fact .exemptedUnderS241_31_3Regulations))) }
 
 def rule_CC_241_31_2 : Rule :=
   { id := "CC-241.31-2",
@@ -875,7 +925,8 @@ def rule_CC_241_31_2 : Rule :=
     quote := "a pharmacist who dispenses a substance in connection with the provision of medical assistance in dying, or the person permitted to act as a pharmacy technician under the laws of a province who dispenses a substance to aid a medical practitioner or nurse practitioner in providing a person with medical assistance in dying, must, in accordance with those regulations, provide the information required by those regulations to the recipient designated in those regulations.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.1-PHARM"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.1-PHARM"],
+    ccMaidCond := some (.and (.or (.fact .pharmacistDispensesSubstanceInConnectionWithMaid) (.fact .pharmacyTechnicianDispensesSubstanceToAidPractitionerMaid)) (.not (.fact .exemptedUnderS241_31_3Regulations))) }
 
 def rule_CC_241_31_3 : Rule :=
   { id := "CC-241.31-3",
@@ -889,7 +940,8 @@ def rule_CC_241_31_3 : Rule :=
     quote := "The Minister of Health must make regulations that he or she considers necessary (a) respecting the provision and collection, for the purpose of monitoring medical assistance in dying, of information relating to requests for, and the provision of, medical assistance in dying, including",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.1-PHARM"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.1-MP", "CC-241.1-NP", "CC-241.1-PHARM"],
+    ccMaidCond := some (.and (.fact .ministerConsidersRegulationsNecessary) (.and (.fact .regsCoverMonitoringProvisionAndCollection) (.and (.fact .regsCoverUseAnalysisAndInterpretation) (.and (.fact .regsCoverProtectionPublicationAndDisclosure) (.and (.fact .regsCoverDisposal) (.fact .regsCoverClassExemptionsFromS241_31_1_To_2)))))) }
 
 def rule_CC_241_31_3_1 : Rule :=
   { id := "CC-241.31-3.1",
@@ -903,7 +955,8 @@ def rule_CC_241_31_3_1 : Rule :=
     quote := "The Minister of Health, after consultation with representatives of the provincial governments responsible for health, must establish guidelines on the information to be included on death certificates in cases where medical assistance in dying has been provided, which may include the way in which to clearly identify medical assist­ance in dying as the manner of death, as well as the illness, disease or disability that prompted the request for medical assistance in dying.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID"] }
+    defLinks := ["CC-241.1-MAID"],
+    ccMaidCond := some (.and (.fact .ministerConsultedProvincialHealthRepresentatives) (.fact .guidelinesConcernDeathCertificatesWhereMaidProvided)) }
 
 def rule_CC_241_31_4 : Rule :=
   { id := "CC-241.31-4",
@@ -917,7 +970,8 @@ def rule_CC_241_31_4 : Rule :=
     quote := "A medical practitioner or nurse practitioner who knowingly fails to comply with subsection (1), a person having the responsibility to carry out preliminary assessments who knowingly fails to comply with subsection (1.1) or a pharmacist or pharmacy technician who knowingly fails to comply with subsection (2), (a) is guilty of an indictable offence and liable to a term of imprisonment of not more than two years; or (b) is guilty of an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MP", "CC-241.1-NP", "CC-241.1-PHARM"] }
+    defLinks := ["CC-241.1-MP", "CC-241.1-NP", "CC-241.1-PHARM"],
+    ccMaidCond := some (.or (.fact .practitionerKnowinglyFailsS241_31_1) (.or (.fact .preliminaryAssessorKnowinglyFailsS241_31_1_1) (.fact .pharmacistOrTechKnowinglyFailsS241_31_2))) }
 
 def rule_CC_241_31_5 : Rule :=
   { id := "CC-241.31-5",
@@ -931,7 +985,8 @@ def rule_CC_241_31_5 : Rule :=
     quote := "Everyone who knowingly contravenes the regulations made under subsection (3) (a) is guilty of an indictable offence and liable to a term of imprisonment of not more than two years; or (b) is guilty of an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.fact .knowinglyContravenesS241_31_3Regulations) }
 
 def rule_CC_241_31_6 : Rule :=
   { id := "CC-241.31-6",
@@ -945,7 +1000,8 @@ def rule_CC_241_31_6 : Rule :=
     quote := "In performing his or her functions or duties under subsection (3), the Minister of Health must, when appropriate, consult with the minister responsible for the status of persons with disabilities.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .ministerPerformingS241_31_3FunctionsOrDuties) (.fact .consultationWithDisabilitiesMinisterAppropriate)) }
 
 def rule_CC_241_4_1 : Rule :=
   { id := "CC-241.4-1",
@@ -959,7 +1015,8 @@ def rule_CC_241_4_1 : Rule :=
     quote := "Everyone commits an offence who commits forgery in relation to a request for medical assistance in dying.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID"] }
+    defLinks := ["CC-241.1-MAID"],
+    ccMaidCond := some (.fact .commitsForgeryInRelationToMaidRequest) }
 
 def rule_CC_241_4_2 : Rule :=
   { id := "CC-241.4-2",
@@ -973,7 +1030,8 @@ def rule_CC_241_4_2 : Rule :=
     quote := "Everyone commits an offence who destroys a document that relates to a request for medical assistance in dying with intent to interfere with",
     formula := none,
     amounts := [],
-    defLinks := ["CC-241.1-MAID", "CC-241.4-4"] }
+    defLinks := ["CC-241.1-MAID", "CC-241.4-4"],
+    ccMaidCond := some (.and (.fact .destroysDocumentRelatingToMaidRequest) (.or (.fact .intendsInterfereWithAccessToMaid) (.or (.fact .intendsInterfereWithLawfulAssessment) (.or (.fact .intendsInterfereWithInvokingMaidExemption) (.fact .intendsInterfereWithS241_31InfoProvision))))) }
 
 def rule_CC_241_4_3 : Rule :=
   { id := "CC-241.4-3",
@@ -987,7 +1045,8 @@ def rule_CC_241_4_3 : Rule :=
     quote := "Everyone who commits an offence under subsection (1) or (2) is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.or (.fact .committedOffence241_4_1) (.fact .committedOffence241_4_2)) }
 
 def rule_CC_241_4_4 : Rule :=
   { id := "CC-241.4-4",
@@ -1015,7 +1074,8 @@ def rule_CC_242 : Rule :=
     quote := "A female person who, being pregnant and about to be delivered, with intent that the child shall not live or with intent to conceal the birth of the child, fails to make provision for reasonable assistance in respect of her delivery is, if the child is permanently injured as a result of the failure or dies immediately before, during or in a short time after birth, as a result of the failure, guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .isFemalePregnantAndAboutToBeDelivered) (.and (.fact .failsToProvideReasonableDeliveryAssistance) (.and (.or (.fact .intendsChildShallNotLive) (.fact .intendsToConcealBirthOfChild)) (.or (.fact .childPermanentlyInjuredAsResultOfFailure) (.fact .childDiesNearBirthAsResultOfFailure))))) }
 
 def rule_CC_243 : Rule :=
   { id := "CC-243",
@@ -1029,7 +1089,8 @@ def rule_CC_243 : Rule :=
     quote := "Every person who in any manner disposes of the dead body of a child, with intent to conceal the fact that its mother has been delivered of it, whether the child died before, during or after birth, is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than two years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMaidCond := some (.and (.fact .disposesOfDeadBodyOfChild) (.fact .intendsToConcealMotherDeliveredOfChild)) }
 
 def rules : List Rule := [rule_CC_240_1_1_a, rule_CC_240_1_1_b, rule_CC_240_1_1_c, rule_CC_240_1_2, rule_CC_240_1_3, rule_CC_241_1_a, rule_CC_241_1_b, rule_CC_241_2, rule_CC_241_3, rule_CC_241_4, rule_CC_241_5, rule_CC_241_5_1, rule_CC_241_6, rule_CC_241_7_MAID, rule_CC_241_7_MP, rule_CC_241_7_NP, rule_CC_241_7_PHARM, rule_CC_241_1_MAID, rule_CC_241_1_MP, rule_CC_241_1_NP, rule_CC_241_1_PHARM, rule_CC_241_2_1, rule_CC_241_2_2, rule_CC_241_2_2_1, rule_CC_241_2_3_a, rule_CC_241_2_3_b, rule_CC_241_2_3_c, rule_CC_241_2_3_d, rule_CC_241_2_3_e, rule_CC_241_2_3_f, rule_CC_241_2_3_g, rule_CC_241_2_3_h, rule_CC_241_2_3_1_a, rule_CC_241_2_3_1_b, rule_CC_241_2_3_1_c, rule_CC_241_2_3_1_d, rule_CC_241_2_3_1_e, rule_CC_241_2_3_1_e_1, rule_CC_241_2_3_1_f, rule_CC_241_2_3_1_g, rule_CC_241_2_3_1_h, rule_CC_241_2_3_1_i, rule_CC_241_2_3_1_j, rule_CC_241_2_3_1_k, rule_CC_241_2_3_2, rule_CC_241_2_3_3, rule_CC_241_2_3_4, rule_CC_241_2_3_5, rule_CC_241_2_4, rule_CC_241_2_5, rule_CC_241_2_5_1, rule_CC_241_2_6, rule_CC_241_2_7, rule_CC_241_2_8, rule_CC_241_2_9, rule_CC_241_3_SAFE, rule_CC_241_31_1, rule_CC_241_31_1_1, rule_CC_241_31_2, rule_CC_241_31_3, rule_CC_241_31_3_1, rule_CC_241_31_4, rule_CC_241_31_5, rule_CC_241_31_6, rule_CC_241_4_1, rule_CC_241_4_2, rule_CC_241_4_3, rule_CC_241_4_4, rule_CC_242, rule_CC_243]
 
@@ -1055,5 +1116,263 @@ theorem golden_241_2_waiver_lifts_only_3h_and_3_4_ends_it : (edgeExists rules "C
 theorem golden_241_2_3_1_i_ninety_clear_days : (rule_CC_241_2_3_1_i.amounts.map (·.2) = [⟨90, 1⟩] && rule_CC_241_2_3_1_i.kind == .duty) = true := by decide
 theorem golden_241_2_safeguard_counts : ((rules.filter (fun r => r.kind == .duty && r.actor == "a medical practitioner or nurse practitioner who provides medical assistance in dying to a person whose natural death is reasonably foreseeable")).length == 8 && (rules.filter (fun r => r.kind == .duty && r.actor == "a medical practitioner or nurse practitioner who provides medical assistance in dying to a person whose natural death is not reasonably foreseeable")).length == 12) = true := by decide
 theorem golden_241_3_safeguard_offence : (edgeExists rules "CC-241.3-SAFE" "241.2(3.2)" .subjectTo && rule_CC_241_3_SAFE.kind == .prohibition && rule_CC_241_2_8.kind == .duty && rule_CC_241_2_3_a.kind == .duty) = true := by decide
+
+theorem lift_CC_240_1_1_a_pos_1 : evalRuleCcMaidCond rule_CC_240_1_1_a { facts := [.knowsNeitherDonorNorAuthorizedGaveInformedConsent, .obtainsOrganForTransplantIntoSelfOrOther] } = true := by decide
+theorem lift_CC_240_1_1_a_neg_2 : evalRuleCcMaidCond rule_CC_240_1_1_a { facts := [.knowsNeitherDonorNorAuthorizedGaveInformedConsent] } = false := by decide
+theorem lift_CC_240_1_1_a_pos_3 : evalRuleCcMaidCond rule_CC_240_1_1_a { facts := [.obtainsOrganForTransplantIntoSelfOrOther, .recklessAsToInformedConsent] } = true := by decide
+theorem lift_CC_240_1_1_a_neg_4 : evalRuleCcMaidCond rule_CC_240_1_1_a { facts := [.obtainsOrganForTransplantIntoSelfOrOther] } = false := by decide
+theorem lift_CC_240_1_1_b_pos_1 : evalRuleCcMaidCond rule_CC_240_1_1_b { facts := [.carriesOutParticipatesOrFacilitatesOrganRemoval, .knowsNeitherDonorNorAuthorizedGaveInformedConsent] } = true := by decide
+theorem lift_CC_240_1_1_b_neg_2 : evalRuleCcMaidCond rule_CC_240_1_1_b { facts := [.knowsNeitherDonorNorAuthorizedGaveInformedConsent] } = false := by decide
+theorem lift_CC_240_1_1_b_pos_3 : evalRuleCcMaidCond rule_CC_240_1_1_b { facts := [.carriesOutParticipatesOrFacilitatesOrganRemoval, .recklessAsToInformedConsent] } = true := by decide
+theorem lift_CC_240_1_1_b_neg_4 : evalRuleCcMaidCond rule_CC_240_1_1_b { facts := [.carriesOutParticipatesOrFacilitatesOrganRemoval] } = false := by decide
+theorem lift_CC_240_1_1_c_pos_1 : evalRuleCcMaidCond rule_CC_240_1_1_c { facts := [.actsOnBehalfAtDirectionOrInAssociationWithRemover, .doesAnythingInConnectionWithOrganRemoval, .knowsNeitherDonorNorAuthorizedGaveInformedConsent] } = true := by decide
+theorem lift_CC_240_1_1_c_neg_2 : evalRuleCcMaidCond rule_CC_240_1_1_c { facts := [.actsOnBehalfAtDirectionOrInAssociationWithRemover, .knowsNeitherDonorNorAuthorizedGaveInformedConsent] } = false := by decide
+theorem lift_CC_240_1_1_c_neg_3 : evalRuleCcMaidCond rule_CC_240_1_1_c { facts := [.actsOnBehalfAtDirectionOrInAssociationWithRemover, .doesAnythingInConnectionWithOrganRemoval] } = false := by decide
+theorem lift_CC_240_1_1_c_pos_4 : evalRuleCcMaidCond rule_CC_240_1_1_c { facts := [.actsOnBehalfAtDirectionOrInAssociationWithRemover, .doesAnythingInConnectionWithOrganRemoval, .recklessAsToInformedConsent] } = true := by decide
+theorem lift_CC_240_1_1_c_neg_5 : evalRuleCcMaidCond rule_CC_240_1_1_c { facts := [.doesAnythingInConnectionWithOrganRemoval, .knowsNeitherDonorNorAuthorizedGaveInformedConsent] } = false := by decide
+theorem lift_CC_240_1_2_pos_1 : evalRuleCcMaidCond rule_CC_240_1_2 { facts := [.knowsOrganObtainedForConsideration, .obtainsParticipatesOrFacilitatesObtainingOrganFromOther, .purposeIsTransplantIntoSelfOrOther] } = true := by decide
+theorem lift_CC_240_1_2_neg_2 : evalRuleCcMaidCond rule_CC_240_1_2 { facts := [.knowsOrganObtainedForConsideration, .purposeIsTransplantIntoSelfOrOther] } = false := by decide
+theorem lift_CC_240_1_2_neg_3 : evalRuleCcMaidCond rule_CC_240_1_2 { facts := [.obtainsParticipatesOrFacilitatesObtainingOrganFromOther, .purposeIsTransplantIntoSelfOrOther] } = false := by decide
+theorem lift_CC_240_1_2_pos_4 : evalRuleCcMaidCond rule_CC_240_1_2 { facts := [.obtainsParticipatesOrFacilitatesObtainingOrganFromOther, .purposeIsTransplantIntoSelfOrOther, .recklessAsToConsideration] } = true := by decide
+theorem lift_CC_240_1_2_neg_5 : evalRuleCcMaidCond rule_CC_240_1_2 { facts := [.knowsOrganObtainedForConsideration, .obtainsParticipatesOrFacilitatesObtainingOrganFromOther] } = false := by decide
+theorem lift_CC_240_1_3_pos_1 : evalRuleCcMaidCond rule_CC_240_1_3 { facts := [.committedOffence240_1_1] } = true := by decide
+theorem lift_CC_240_1_3_neg_2 : evalRuleCcMaidCond rule_CC_240_1_3 { facts := [] } = false := by decide
+theorem lift_CC_240_1_3_pos_3 : evalRuleCcMaidCond rule_CC_240_1_3 { facts := [.committedOffence240_1_2] } = true := by decide
+theorem lift_CC_241_1_a_pos_1 : evalRuleCcMaidCond rule_CC_241_1_a { facts := [.counselsPersonToDieBySuicide] } = true := by decide
+theorem lift_CC_241_1_a_neg_2 : evalRuleCcMaidCond rule_CC_241_1_a { facts := [] } = false := by decide
+theorem lift_CC_241_1_a_pos_3 : evalRuleCcMaidCond rule_CC_241_1_a { facts := [.abetsPersonInDyingBySuicide] } = true := by decide
+theorem lift_CC_241_1_b_pos_1 : evalRuleCcMaidCond rule_CC_241_1_b { facts := [.aidsPersonToDieBySuicide] } = true := by decide
+theorem lift_CC_241_1_b_neg_2 : evalRuleCcMaidCond rule_CC_241_1_b { facts := [] } = false := by decide
+theorem lift_CC_241_2_pos_1 : evalRuleCcMaidCond rule_CC_241_2 { facts := [.maidProvidedInAccordanceWithS241_2, .practitionerProvidesMaidToPerson] } = true := by decide
+theorem lift_CC_241_2_neg_2 : evalRuleCcMaidCond rule_CC_241_2 { facts := [.maidProvidedInAccordanceWithS241_2] } = false := by decide
+theorem lift_CC_241_2_neg_3 : evalRuleCcMaidCond rule_CC_241_2 { facts := [.practitionerProvidesMaidToPerson] } = false := by decide
+theorem lift_CC_241_3_pos_1 : evalRuleCcMaidCond rule_CC_241_3 { facts := [.doesAnythingToAidPractitionerProvideMaid, .maidProvidedInAccordanceWithS241_2] } = true := by decide
+theorem lift_CC_241_3_neg_2 : evalRuleCcMaidCond rule_CC_241_3 { facts := [.maidProvidedInAccordanceWithS241_2] } = false := by decide
+theorem lift_CC_241_3_neg_3 : evalRuleCcMaidCond rule_CC_241_3 { facts := [.doesAnythingToAidPractitionerProvideMaid] } = false := by decide
+theorem lift_CC_241_4_pos_1 : evalRuleCcMaidCond rule_CC_241_4 { facts := [.dispensedFurtherToPractitionerMaidPrescription, .maidProvidedInAccordanceWithS241_2, .pharmacistDispensesSubstanceToNonPractitioner] } = true := by decide
+theorem lift_CC_241_4_neg_2 : evalRuleCcMaidCond rule_CC_241_4 { facts := [.dispensedFurtherToPractitionerMaidPrescription, .maidProvidedInAccordanceWithS241_2] } = false := by decide
+theorem lift_CC_241_4_neg_3 : evalRuleCcMaidCond rule_CC_241_4 { facts := [.maidProvidedInAccordanceWithS241_2, .pharmacistDispensesSubstanceToNonPractitioner] } = false := by decide
+theorem lift_CC_241_4_neg_4 : evalRuleCcMaidCond rule_CC_241_4 { facts := [.dispensedFurtherToPractitionerMaidPrescription, .pharmacistDispensesSubstanceToNonPractitioner] } = false := by decide
+theorem lift_CC_241_5_pos_1 : evalRuleCcMaidCond rule_CC_241_5 { facts := [.actsAtOtherPersonsExplicitRequest, .maidProvidedInAccordanceWithS241_2, .purposeIsAidSelfAdministerPrescribedMaidSubstance] } = true := by decide
+theorem lift_CC_241_5_neg_2 : evalRuleCcMaidCond rule_CC_241_5 { facts := [.maidProvidedInAccordanceWithS241_2, .purposeIsAidSelfAdministerPrescribedMaidSubstance] } = false := by decide
+theorem lift_CC_241_5_neg_3 : evalRuleCcMaidCond rule_CC_241_5 { facts := [.actsAtOtherPersonsExplicitRequest, .maidProvidedInAccordanceWithS241_2] } = false := by decide
+theorem lift_CC_241_5_neg_4 : evalRuleCcMaidCond rule_CC_241_5 { facts := [.actsAtOtherPersonsExplicitRequest, .purposeIsAidSelfAdministerPrescribedMaidSubstance] } = false := by decide
+theorem lift_CC_241_5_1_pos_1 : evalRuleCcMaidCond rule_CC_241_5_1 { facts := [.healthCareProfessionalProvidesLawfulMaidInfo] } = true := by decide
+theorem lift_CC_241_5_1_neg_2 : evalRuleCcMaidCond rule_CC_241_5_1 { facts := [] } = false := by decide
+theorem lift_CC_241_6_pos_1 : evalRuleCcMaidCond rule_CC_241_6 { facts := [.hasReasonableButMistakenBeliefAboutExemptionFact, .invokesExemptionInS241_2_To_5] } = true := by decide
+theorem lift_CC_241_6_neg_2 : evalRuleCcMaidCond rule_CC_241_6 { facts := [.hasReasonableButMistakenBeliefAboutExemptionFact] } = false := by decide
+theorem lift_CC_241_6_neg_3 : evalRuleCcMaidCond rule_CC_241_6 { facts := [.invokesExemptionInS241_2_To_5] } = false := by decide
+theorem lift_CC_241_1_MAID_pos_1 : evalRuleCcMaidCond rule_CC_241_1_MAID { facts := [.practitionerAdministersLethalSubstanceAtRequest] } = true := by decide
+theorem lift_CC_241_1_MAID_neg_2 : evalRuleCcMaidCond rule_CC_241_1_MAID { facts := [] } = false := by decide
+theorem lift_CC_241_1_MAID_pos_3 : evalRuleCcMaidCond rule_CC_241_1_MAID { facts := [.practitionerPrescribesOrProvidesSubstanceForSelfAdminAtRequest] } = true := by decide
+theorem lift_CC_241_1_NP_pos_1 : evalRuleCcMaidCond rule_CC_241_1_NP { facts := [.entitledToAutonomouslyDiagnoseTestPrescribeAndTreat, .entitledUnderProvincialLawAsNpOrEquivalent, .isRegisteredNurse] } = true := by decide
+theorem lift_CC_241_1_NP_neg_2 : evalRuleCcMaidCond rule_CC_241_1_NP { facts := [.entitledToAutonomouslyDiagnoseTestPrescribeAndTreat, .entitledUnderProvincialLawAsNpOrEquivalent] } = false := by decide
+theorem lift_CC_241_1_NP_neg_3 : evalRuleCcMaidCond rule_CC_241_1_NP { facts := [.entitledToAutonomouslyDiagnoseTestPrescribeAndTreat, .isRegisteredNurse] } = false := by decide
+theorem lift_CC_241_1_NP_neg_4 : evalRuleCcMaidCond rule_CC_241_1_NP { facts := [.entitledUnderProvincialLawAsNpOrEquivalent, .isRegisteredNurse] } = false := by decide
+theorem lift_CC_241_2_1_pos_1 : evalRuleCcMaidCond rule_CC_241_2_1 { facts := [.capableOfHealthDecisions, .eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod, .givesInformedConsentAfterSufferingReliefAndPalliativeInfo, .hasGrievousAndIrremediableMedicalCondition, .madeVoluntaryRequestFreeOfExternalPressure], ageYears := 18 } = true := by decide
+theorem lift_CC_241_2_1_neg_2 : evalRuleCcMaidCond rule_CC_241_2_1 { facts := [.capableOfHealthDecisions, .givesInformedConsentAfterSufferingReliefAndPalliativeInfo, .hasGrievousAndIrremediableMedicalCondition, .madeVoluntaryRequestFreeOfExternalPressure], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_1_neg_3 : evalRuleCcMaidCond rule_CC_241_2_1 { facts := [.capableOfHealthDecisions, .eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod, .givesInformedConsentAfterSufferingReliefAndPalliativeInfo, .hasGrievousAndIrremediableMedicalCondition], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_1_neg_4 : evalRuleCcMaidCond rule_CC_241_2_1 { facts := [.capableOfHealthDecisions, .eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod, .givesInformedConsentAfterSufferingReliefAndPalliativeInfo, .hasGrievousAndIrremediableMedicalCondition, .madeVoluntaryRequestFreeOfExternalPressure], ageYears := 17 } = false := by decide
+theorem lift_CC_241_2_1_neg_5 : evalRuleCcMaidCond rule_CC_241_2_1 { facts := [.eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod, .givesInformedConsentAfterSufferingReliefAndPalliativeInfo, .hasGrievousAndIrremediableMedicalCondition, .madeVoluntaryRequestFreeOfExternalPressure], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_1_neg_6 : evalRuleCcMaidCond rule_CC_241_2_1 { facts := [.capableOfHealthDecisions, .eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod, .givesInformedConsentAfterSufferingReliefAndPalliativeInfo, .madeVoluntaryRequestFreeOfExternalPressure], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_1_neg_7 : evalRuleCcMaidCond rule_CC_241_2_1 { facts := [.capableOfHealthDecisions, .eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod, .hasGrievousAndIrremediableMedicalCondition, .madeVoluntaryRequestFreeOfExternalPressure], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_2_pos_1 : evalRuleCcMaidCond rule_CC_241_2_2 { facts := [.causesEnduringIntolerableUnrelievableSuffering, .hasSeriousAndIncurableIllnessDiseaseOrDisability, .inAdvancedStateOfIrreversibleDeclineInCapability] } = true := by decide
+theorem lift_CC_241_2_2_neg_2 : evalRuleCcMaidCond rule_CC_241_2_2 { facts := [.causesEnduringIntolerableUnrelievableSuffering, .inAdvancedStateOfIrreversibleDeclineInCapability] } = false := by decide
+theorem lift_CC_241_2_2_neg_3 : evalRuleCcMaidCond rule_CC_241_2_2 { facts := [.causesEnduringIntolerableUnrelievableSuffering, .hasSeriousAndIncurableIllnessDiseaseOrDisability] } = false := by decide
+theorem lift_CC_241_2_2_neg_4 : evalRuleCcMaidCond rule_CC_241_2_2 { facts := [.causesEnduringIntolerableUnrelievableSuffering, .conditionIsMentalIllnessOnly, .hasSeriousAndIncurableIllnessDiseaseOrDisability, .inAdvancedStateOfIrreversibleDeclineInCapability] } = false := by decide
+theorem lift_CC_241_2_2_neg_5 : evalRuleCcMaidCond rule_CC_241_2_2 { facts := [.hasSeriousAndIncurableIllnessDiseaseOrDisability, .inAdvancedStateOfIrreversibleDeclineInCapability] } = false := by decide
+theorem lift_CC_241_2_3_a_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_a { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = true := by decide
+theorem lift_CC_241_2_3_a_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_a { facts := [.beforeProvidingMaid] } = false := by decide
+theorem lift_CC_241_2_3_a_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_a { facts := [.naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_b_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_b { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable, .requestInWritingSignedDatedByRequester, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = true := by decide
+theorem lift_CC_241_2_3_b_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_b { facts := [.beforeProvidingMaid, .requestInWritingSignedDatedByRequester, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = false := by decide
+theorem lift_CC_241_2_3_b_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_b { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = false := by decide
+theorem lift_CC_241_2_3_b_pos_4 : evalRuleCcMaidCond rule_CC_241_2_3_b { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable, .requestInWritingSignedDatedByProxyUnderS241_2_4, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = true := by decide
+theorem lift_CC_241_2_3_b_neg_5 : evalRuleCcMaidCond rule_CC_241_2_3_b { facts := [.naturalDeathReasonablyForeseeable, .requestInWritingSignedDatedByRequester, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = false := by decide
+theorem lift_CC_241_2_3_b_neg_6 : evalRuleCcMaidCond rule_CC_241_2_3_b { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable, .requestInWritingSignedDatedByRequester] } = false := by decide
+theorem lift_CC_241_2_3_c_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_c { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = true := by decide
+theorem lift_CC_241_2_3_c_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_c { facts := [.beforeProvidingMaid] } = false := by decide
+theorem lift_CC_241_2_3_c_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_c { facts := [.naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_d_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_d { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = true := by decide
+theorem lift_CC_241_2_3_d_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_d { facts := [.beforeProvidingMaid] } = false := by decide
+theorem lift_CC_241_2_3_d_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_d { facts := [.naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_e_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_e { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = true := by decide
+theorem lift_CC_241_2_3_e_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_e { facts := [.beforeProvidingMaid] } = false := by decide
+theorem lift_CC_241_2_3_e_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_e { facts := [.naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_f_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_f { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = true := by decide
+theorem lift_CC_241_2_3_f_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_f { facts := [.beforeProvidingMaid] } = false := by decide
+theorem lift_CC_241_2_3_f_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_f { facts := [.naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_g_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_g { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable, .personHasDifficultyCommunicating] } = true := by decide
+theorem lift_CC_241_2_3_g_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_g { facts := [.beforeProvidingMaid, .personHasDifficultyCommunicating] } = false := by decide
+theorem lift_CC_241_2_3_g_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_g { facts := [.naturalDeathReasonablyForeseeable, .personHasDifficultyCommunicating] } = false := by decide
+theorem lift_CC_241_2_3_g_neg_4 : evalRuleCcMaidCond rule_CC_241_2_3_g { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_h_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_h { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = true := by decide
+theorem lift_CC_241_2_3_h_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_h { facts := [.beforeProvidingMaid] } = false := by decide
+theorem lift_CC_241_2_3_h_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_h { facts := [.naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_h_neg_4 : evalRuleCcMaidCond rule_CC_241_2_3_h { facts := [.beforeProvidingMaid, .finalConsentWaiverS241_2_3_2Applies, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_a_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_a { facts := [.beforeProvidingMaid] } = true := by decide
+theorem lift_CC_241_2_3_1_a_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_a { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_a_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_a { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_1_b_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_b { facts := [.beforeProvidingMaid, .requestInWritingSignedDatedByRequester, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = true := by decide
+theorem lift_CC_241_2_3_1_b_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_b { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable, .requestInWritingSignedDatedByRequester, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = false := by decide
+theorem lift_CC_241_2_3_1_b_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_b { facts := [.beforeProvidingMaid, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = false := by decide
+theorem lift_CC_241_2_3_1_b_pos_4 : evalRuleCcMaidCond rule_CC_241_2_3_1_b { facts := [.beforeProvidingMaid, .requestInWritingSignedDatedByProxyUnderS241_2_4, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = true := by decide
+theorem lift_CC_241_2_3_1_b_neg_5 : evalRuleCcMaidCond rule_CC_241_2_3_1_b { facts := [.requestInWritingSignedDatedByRequester, .requestSignedDatedAfterInformedOfGimcByPractitioner] } = false := by decide
+theorem lift_CC_241_2_3_1_b_neg_6 : evalRuleCcMaidCond rule_CC_241_2_3_1_b { facts := [.beforeProvidingMaid, .requestInWritingSignedDatedByRequester] } = false := by decide
+theorem lift_CC_241_2_3_1_c_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_c { facts := [.beforeProvidingMaid] } = true := by decide
+theorem lift_CC_241_2_3_1_c_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_c { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_c_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_c { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_1_d_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_d { facts := [.beforeProvidingMaid] } = true := by decide
+theorem lift_CC_241_2_3_1_d_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_d { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_d_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_d { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_1_e_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_e { facts := [.beforeProvidingMaid] } = true := by decide
+theorem lift_CC_241_2_3_1_e_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_e { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_e_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_e { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_1_e_1_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_e_1 { facts := [.beforeProvidingMaid] } = true := by decide
+theorem lift_CC_241_2_3_1_e_1_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_e_1 { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_e_1_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_e_1 { facts := [.beforeProvidingMaid, .providingPractitionerHasConditionExpertise] } = false := by decide
+theorem lift_CC_241_2_3_1_e_1_neg_4 : evalRuleCcMaidCond rule_CC_241_2_3_1_e_1 { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_1_e_1_neg_5 : evalRuleCcMaidCond rule_CC_241_2_3_1_e_1 { facts := [.beforeProvidingMaid, .secondPractitionerHasConditionExpertise] } = false := by decide
+theorem lift_CC_241_2_3_1_f_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_f { facts := [.beforeProvidingMaid] } = true := by decide
+theorem lift_CC_241_2_3_1_f_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_f { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_f_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_f { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_1_g_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_g { facts := [.beforeProvidingMaid] } = true := by decide
+theorem lift_CC_241_2_3_1_g_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_g { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_g_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_g { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_1_h_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_h { facts := [.beforeProvidingMaid] } = true := by decide
+theorem lift_CC_241_2_3_1_h_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_h { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_h_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_h { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_1_i_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.beforeProvidingMaid, .bothPractitionersOpineCapacityLossImminent, .firstPractitionerConsidersShorterPeriodAppropriate], clearDaysSinceFirstAssessment := 90 } = true := by decide
+theorem lift_CC_241_2_3_1_i_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.beforeProvidingMaid, .bothPractitionersOpineCapacityLossImminent, .firstPractitionerConsidersShorterPeriodAppropriate, .naturalDeathReasonablyForeseeable], clearDaysSinceFirstAssessment := 90 } = false := by decide
+theorem lift_CC_241_2_3_1_i_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.assessmentsCompleted, .beforeProvidingMaid, .firstPractitionerConsidersShorterPeriodAppropriate], clearDaysSinceFirstAssessment := 89 } = false := by decide
+theorem lift_CC_241_2_3_1_i_pos_4 : evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.assessmentsCompleted, .beforeProvidingMaid, .bothPractitionersOpineCapacityLossImminent, .firstPractitionerConsidersShorterPeriodAppropriate], clearDaysSinceFirstAssessment := 89 } = true := by decide
+theorem lift_CC_241_2_3_1_i_neg_5 : evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.bothPractitionersOpineCapacityLossImminent, .firstPractitionerConsidersShorterPeriodAppropriate], clearDaysSinceFirstAssessment := 90 } = false := by decide
+theorem lift_CC_241_2_3_1_i_neg_6 : evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.beforeProvidingMaid, .bothPractitionersOpineCapacityLossImminent, .firstPractitionerConsidersShorterPeriodAppropriate], clearDaysSinceFirstAssessment := 89 } = false := by decide
+theorem lift_CC_241_2_3_1_i_neg_7 : evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.assessmentsCompleted, .beforeProvidingMaid, .bothPractitionersOpineCapacityLossImminent], clearDaysSinceFirstAssessment := 89 } = false := by decide
+theorem lift_CC_241_2_3_1_j_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_j { facts := [.beforeProvidingMaid, .personHasDifficultyCommunicating] } = true := by decide
+theorem lift_CC_241_2_3_1_j_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_j { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable, .personHasDifficultyCommunicating] } = false := by decide
+theorem lift_CC_241_2_3_1_j_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_j { facts := [.personHasDifficultyCommunicating] } = false := by decide
+theorem lift_CC_241_2_3_1_j_neg_4 : evalRuleCcMaidCond rule_CC_241_2_3_1_j { facts := [.beforeProvidingMaid] } = false := by decide
+theorem lift_CC_241_2_3_1_k_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_1_k { facts := [.beforeProvidingMaid] } = true := by decide
+theorem lift_CC_241_2_3_1_k_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_1_k { facts := [.beforeProvidingMaid, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_1_k_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_1_k { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_2_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.consentedInWrittenArrangementToAdminIfCapacityLost, .enteredWrittenArrangementForAdminOnSpecifiedDay, .hasLostCapacityToConsentToMaid, .informedOfRiskOfLosingCapacityBeforeSpecifiedDay, .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss, .naturalDeathReasonablyForeseeable, .substanceAdministeredPerArrangementTerms] } = true := by decide
+theorem lift_CC_241_2_3_2_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.consentedInWrittenArrangementToAdminIfCapacityLost, .enteredWrittenArrangementForAdminOnSpecifiedDay, .hasLostCapacityToConsentToMaid, .informedOfRiskOfLosingCapacityBeforeSpecifiedDay, .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss, .substanceAdministeredPerArrangementTerms] } = false := by decide
+theorem lift_CC_241_2_3_2_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.consentedInWrittenArrangementToAdminIfCapacityLost, .demonstratesRefusalOrResistanceByWordsSoundsOrGestures, .enteredWrittenArrangementForAdminOnSpecifiedDay, .hasLostCapacityToConsentToMaid, .informedOfRiskOfLosingCapacityBeforeSpecifiedDay, .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss, .naturalDeathReasonablyForeseeable, .substanceAdministeredPerArrangementTerms] } = false := by decide
+theorem lift_CC_241_2_3_2_pos_4 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.consentedInWrittenArrangementToAdminIfCapacityLost, .demonstratesRefusalOrResistanceByWordsSoundsOrGestures, .enteredWrittenArrangementForAdminOnSpecifiedDay, .hasLostCapacityToConsentToMaid, .informedOfRiskOfLosingCapacityBeforeSpecifiedDay, .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss, .naturalDeathReasonablyForeseeable, .substanceAdministeredPerArrangementTerms, .wordsSoundsGesturesInvoluntaryResponseToContact] } = true := by decide
+theorem lift_CC_241_2_3_2_neg_5 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.consentedInWrittenArrangementToAdminIfCapacityLost, .enteredWrittenArrangementForAdminOnSpecifiedDay, .hasLostCapacityToConsentToMaid, .informedOfRiskOfLosingCapacityBeforeSpecifiedDay, .naturalDeathReasonablyForeseeable, .substanceAdministeredPerArrangementTerms] } = false := by decide
+theorem lift_CC_241_2_3_2_neg_6 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.consentedInWrittenArrangementToAdminIfCapacityLost, .hasLostCapacityToConsentToMaid, .informedOfRiskOfLosingCapacityBeforeSpecifiedDay, .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss, .naturalDeathReasonablyForeseeable, .substanceAdministeredPerArrangementTerms] } = false := by decide
+theorem lift_CC_241_2_3_2_neg_7 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.consentedInWrittenArrangementToAdminIfCapacityLost, .enteredWrittenArrangementForAdminOnSpecifiedDay, .hasLostCapacityToConsentToMaid, .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss, .naturalDeathReasonablyForeseeable, .substanceAdministeredPerArrangementTerms] } = false := by decide
+theorem lift_CC_241_2_3_2_neg_8 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.enteredWrittenArrangementForAdminOnSpecifiedDay, .hasLostCapacityToConsentToMaid, .informedOfRiskOfLosingCapacityBeforeSpecifiedDay, .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss, .naturalDeathReasonablyForeseeable, .substanceAdministeredPerArrangementTerms] } = false := by decide
+theorem lift_CC_241_2_3_2_neg_9 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.consentedInWrittenArrangementToAdminIfCapacityLost, .enteredWrittenArrangementForAdminOnSpecifiedDay, .informedOfRiskOfLosingCapacityBeforeSpecifiedDay, .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss, .naturalDeathReasonablyForeseeable, .substanceAdministeredPerArrangementTerms] } = false := by decide
+theorem lift_CC_241_2_3_2_neg_10 : evalRuleCcMaidCond rule_CC_241_2_3_2 { facts := [.consentedInWrittenArrangementToAdminIfCapacityLost, .enteredWrittenArrangementForAdminOnSpecifiedDay, .hasLostCapacityToConsentToMaid, .informedOfRiskOfLosingCapacityBeforeSpecifiedDay, .metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss, .naturalDeathReasonablyForeseeable] } = false := by decide
+theorem lift_CC_241_2_3_3_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_3 { facts := [.wordsSoundsGesturesInvoluntaryResponseToContact] } = true := by decide
+theorem lift_CC_241_2_3_3_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_3 { facts := [] } = false := by decide
+theorem lift_CC_241_2_3_4_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_4 { facts := [.demonstratesRefusalOrResistanceByWordsSoundsOrGestures, .maidProvidedOnBasisOfAdvanceConsentS241_2_3_2_a_iv] } = true := by decide
+theorem lift_CC_241_2_3_4_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_4 { facts := [.maidProvidedOnBasisOfAdvanceConsentS241_2_3_2_a_iv] } = false := by decide
+theorem lift_CC_241_2_3_4_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_4 { facts := [.demonstratesRefusalOrResistanceByWordsSoundsOrGestures, .maidProvidedOnBasisOfAdvanceConsentS241_2_3_2_a_iv, .wordsSoundsGesturesInvoluntaryResponseToContact] } = false := by decide
+theorem lift_CC_241_2_3_4_neg_4 : evalRuleCcMaidCond rule_CC_241_2_3_4 { facts := [.demonstratesRefusalOrResistanceByWordsSoundsOrGestures] } = false := by decide
+theorem lift_CC_241_2_3_5_pos_1 : evalRuleCcMaidCond rule_CC_241_2_3_5 { facts := [.enteredWrittenArrangementForPresenceAndSecondSubstance, .lostCapacityAfterSelfAdministeringS241_2Substance, .secondSubstanceAdministeredPerArrangementTerms, .selfAdministeredFirstSubstanceAndDidNotDieWithinPeriod] } = true := by decide
+theorem lift_CC_241_2_3_5_neg_2 : evalRuleCcMaidCond rule_CC_241_2_3_5 { facts := [.enteredWrittenArrangementForPresenceAndSecondSubstance, .secondSubstanceAdministeredPerArrangementTerms, .selfAdministeredFirstSubstanceAndDidNotDieWithinPeriod] } = false := by decide
+theorem lift_CC_241_2_3_5_neg_3 : evalRuleCcMaidCond rule_CC_241_2_3_5 { facts := [.enteredWrittenArrangementForPresenceAndSecondSubstance, .lostCapacityAfterSelfAdministeringS241_2Substance, .secondSubstanceAdministeredPerArrangementTerms] } = false := by decide
+theorem lift_CC_241_2_3_5_neg_4 : evalRuleCcMaidCond rule_CC_241_2_3_5 { facts := [.lostCapacityAfterSelfAdministeringS241_2Substance, .secondSubstanceAdministeredPerArrangementTerms, .selfAdministeredFirstSubstanceAndDidNotDieWithinPeriod] } = false := by decide
+theorem lift_CC_241_2_3_5_neg_5 : evalRuleCcMaidCond rule_CC_241_2_3_5 { facts := [.enteredWrittenArrangementForPresenceAndSecondSubstance, .lostCapacityAfterSelfAdministeringS241_2Substance, .selfAdministeredFirstSubstanceAndDidNotDieWithinPeriod] } = false := by decide
+theorem lift_CC_241_2_4_pos_1 : evalRuleCcMaidCond rule_CC_241_2_4 { facts := [.requesterUnableToSignAndDateRequest, .signsAndDatesInPresenceOnBehalfAndExpressDirection, .understandsNatureOfMaidRequest], ageYears := 18 } = true := by decide
+theorem lift_CC_241_2_4_neg_2 : evalRuleCcMaidCond rule_CC_241_2_4 { facts := [.signsAndDatesInPresenceOnBehalfAndExpressDirection, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_4_neg_3 : evalRuleCcMaidCond rule_CC_241_2_4 { facts := [.knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath, .requesterUnableToSignAndDateRequest, .signsAndDatesInPresenceOnBehalfAndExpressDirection, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_4_neg_4 : evalRuleCcMaidCond rule_CC_241_2_4 { facts := [.requesterUnableToSignAndDateRequest, .signsAndDatesInPresenceOnBehalfAndExpressDirection, .understandsNatureOfMaidRequest], ageYears := 17 } = false := by decide
+theorem lift_CC_241_2_4_neg_5 : evalRuleCcMaidCond rule_CC_241_2_4 { facts := [.requesterUnableToSignAndDateRequest, .signsAndDatesInPresenceOnBehalfAndExpressDirection], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_4_neg_6 : evalRuleCcMaidCond rule_CC_241_2_4 { facts := [.requesterUnableToSignAndDateRequest, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_pos_1 : evalRuleCcMaidCond rule_CC_241_2_5 { facts := [.understandsNatureOfMaidRequest], ageYears := 18 } = true := by decide
+theorem lift_CC_241_2_5_neg_2 : evalRuleCcMaidCond rule_CC_241_2_5 { facts := [.understandsNatureOfMaidRequest], ageYears := 17 } = false := by decide
+theorem lift_CC_241_2_5_neg_3 : evalRuleCcMaidCond rule_CC_241_2_5 { facts := [.directlyInvolvedInProvidingHealthCareToRequester, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_neg_4 : evalRuleCcMaidCond rule_CC_241_2_5 { facts := [], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_neg_5 : evalRuleCcMaidCond rule_CC_241_2_5 { facts := [.knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_neg_6 : evalRuleCcMaidCond rule_CC_241_2_5 { facts := [.ownsOrOperatesRequesterCareOrResidenceFacility, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_neg_7 : evalRuleCcMaidCond rule_CC_241_2_5 { facts := [.directlyProvidesPersonalCareToRequester, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_1_pos_1 : evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.paidToProvideCareToRequester, .providesHealthOrPersonalCareAsPrimaryOccupation, .understandsNatureOfMaidRequest], ageYears := 18 } = true := by decide
+theorem lift_CC_241_2_5_1_neg_2 : evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.paidToProvideCareToRequester, .providesHealthOrPersonalCareAsPrimaryOccupation, .understandsNatureOfMaidRequest], ageYears := 17 } = false := by decide
+theorem lift_CC_241_2_5_1_neg_3 : evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.isProvidingMaidPractitioner, .paidToProvideCareToRequester, .providesHealthOrPersonalCareAsPrimaryOccupation, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_1_neg_4 : evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.paidToProvideCareToRequester, .providesHealthOrPersonalCareAsPrimaryOccupation], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_1_neg_5 : evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath, .paidToProvideCareToRequester, .providesHealthOrPersonalCareAsPrimaryOccupation, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_1_neg_6 : evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.ownsOrOperatesRequesterCareOrResidenceFacility, .paidToProvideCareToRequester, .providesHealthOrPersonalCareAsPrimaryOccupation, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_1_neg_7 : evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.paidToProvideCareToRequester, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_1_neg_8 : evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.providesHealthOrPersonalCareAsPrimaryOccupation, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_5_1_neg_9 : evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.isSecondOpinionPractitioner, .paidToProvideCareToRequester, .providesHealthOrPersonalCareAsPrimaryOccupation, .understandsNatureOfMaidRequest], ageYears := 18 } = false := by decide
+theorem lift_CC_241_2_6_pos_1 : evalRuleCcMaidCond rule_CC_241_2_6 { facts := [] } = true := by decide
+theorem lift_CC_241_2_6_neg_2 : evalRuleCcMaidCond rule_CC_241_2_6 { facts := [.practitionerIsMentorOrSupervisorOfOther] } = false := by decide
+theorem lift_CC_241_2_6_neg_3 : evalRuleCcMaidCond rule_CC_241_2_6 { facts := [.practitionerKnowsOrBelievesNonStandardBenefitFromDeath] } = false := by decide
+theorem lift_CC_241_2_6_neg_4 : evalRuleCcMaidCond rule_CC_241_2_6 { facts := [.practitionerConnectedAffectingObjectivity] } = false := by decide
+theorem lift_CC_241_2_7_pos_1 : evalRuleCcMaidCond rule_CC_241_2_7 { facts := [.practitionerProvidesMaidToPerson] } = true := by decide
+theorem lift_CC_241_2_7_neg_2 : evalRuleCcMaidCond rule_CC_241_2_7 { facts := [] } = false := by decide
+theorem lift_CC_241_2_8_pos_1 : evalRuleCcMaidCond rule_CC_241_2_8 { facts := [.beforeAnyPharmacistDispensesSubstance, .practitionerPrescribesOrObtainsSubstanceForMaid] } = true := by decide
+theorem lift_CC_241_2_8_neg_2 : evalRuleCcMaidCond rule_CC_241_2_8 { facts := [.beforeAnyPharmacistDispensesSubstance] } = false := by decide
+theorem lift_CC_241_2_8_neg_3 : evalRuleCcMaidCond rule_CC_241_2_8 { facts := [.practitionerPrescribesOrObtainsSubstanceForMaid] } = false := by decide
+theorem lift_CC_241_3_SAFE_pos_1 : evalRuleCcMaidCond rule_CC_241_3_SAFE { facts := [.knowinglyFailsNonWaivableSafeguardOrS241_2_8, .practitionerProvidesMaidToPerson] } = true := by decide
+theorem lift_CC_241_3_SAFE_neg_2 : evalRuleCcMaidCond rule_CC_241_3_SAFE { facts := [.knowinglyFailsNonWaivableSafeguardOrS241_2_8] } = false := by decide
+theorem lift_CC_241_3_SAFE_neg_3 : evalRuleCcMaidCond rule_CC_241_3_SAFE { facts := [.finalConsentWaiverS241_2_3_2Applies, .knowinglyFailsS241_2_3_h, .practitionerProvidesMaidToPerson] } = false := by decide
+theorem lift_CC_241_3_SAFE_pos_4 : evalRuleCcMaidCond rule_CC_241_3_SAFE { facts := [.knowinglyFailsS241_2_3_h, .practitionerProvidesMaidToPerson] } = true := by decide
+theorem lift_CC_241_3_SAFE_neg_5 : evalRuleCcMaidCond rule_CC_241_3_SAFE { facts := [.practitionerProvidesMaidToPerson] } = false := by decide
+theorem lift_CC_241_31_1_pos_1 : evalRuleCcMaidCond rule_CC_241_31_1 { facts := [.practitionerCarriesOutS241_2_1Assessment] } = true := by decide
+theorem lift_CC_241_31_1_neg_2 : evalRuleCcMaidCond rule_CC_241_31_1 { facts := [] } = false := by decide
+theorem lift_CC_241_31_1_pos_3 : evalRuleCcMaidCond rule_CC_241_31_1 { facts := [.practitionerReceivesWrittenMaidRequest] } = true := by decide
+theorem lift_CC_241_31_1_neg_4 : evalRuleCcMaidCond rule_CC_241_31_1 { facts := [.exemptedUnderS241_31_3Regulations, .practitionerCarriesOutS241_2_1Assessment] } = false := by decide
+theorem lift_CC_241_31_1_1_pos_1 : evalRuleCcMaidCond rule_CC_241_31_1_1 { facts := [.responsibleForPreliminaryS241_2_1Assessments] } = true := by decide
+theorem lift_CC_241_31_1_1_neg_2 : evalRuleCcMaidCond rule_CC_241_31_1_1 { facts := [] } = false := by decide
+theorem lift_CC_241_31_1_1_neg_3 : evalRuleCcMaidCond rule_CC_241_31_1_1 { facts := [.exemptedUnderS241_31_3Regulations, .responsibleForPreliminaryS241_2_1Assessments] } = false := by decide
+theorem lift_CC_241_31_2_pos_1 : evalRuleCcMaidCond rule_CC_241_31_2 { facts := [.pharmacistDispensesSubstanceInConnectionWithMaid] } = true := by decide
+theorem lift_CC_241_31_2_neg_2 : evalRuleCcMaidCond rule_CC_241_31_2 { facts := [] } = false := by decide
+theorem lift_CC_241_31_2_pos_3 : evalRuleCcMaidCond rule_CC_241_31_2 { facts := [.pharmacyTechnicianDispensesSubstanceToAidPractitionerMaid] } = true := by decide
+theorem lift_CC_241_31_2_neg_4 : evalRuleCcMaidCond rule_CC_241_31_2 { facts := [.exemptedUnderS241_31_3Regulations, .pharmacistDispensesSubstanceInConnectionWithMaid] } = false := by decide
+theorem lift_CC_241_31_3_pos_1 : evalRuleCcMaidCond rule_CC_241_31_3 { facts := [.ministerConsidersRegulationsNecessary, .regsCoverClassExemptionsFromS241_31_1_To_2, .regsCoverDisposal, .regsCoverMonitoringProvisionAndCollection, .regsCoverProtectionPublicationAndDisclosure, .regsCoverUseAnalysisAndInterpretation] } = true := by decide
+theorem lift_CC_241_31_3_neg_2 : evalRuleCcMaidCond rule_CC_241_31_3 { facts := [.regsCoverClassExemptionsFromS241_31_1_To_2, .regsCoverDisposal, .regsCoverMonitoringProvisionAndCollection, .regsCoverProtectionPublicationAndDisclosure, .regsCoverUseAnalysisAndInterpretation] } = false := by decide
+theorem lift_CC_241_31_3_neg_3 : evalRuleCcMaidCond rule_CC_241_31_3 { facts := [.ministerConsidersRegulationsNecessary, .regsCoverClassExemptionsFromS241_31_1_To_2, .regsCoverMonitoringProvisionAndCollection, .regsCoverProtectionPublicationAndDisclosure, .regsCoverUseAnalysisAndInterpretation] } = false := by decide
+theorem lift_CC_241_31_3_neg_4 : evalRuleCcMaidCond rule_CC_241_31_3 { facts := [.ministerConsidersRegulationsNecessary, .regsCoverClassExemptionsFromS241_31_1_To_2, .regsCoverDisposal, .regsCoverProtectionPublicationAndDisclosure, .regsCoverUseAnalysisAndInterpretation] } = false := by decide
+theorem lift_CC_241_31_3_neg_5 : evalRuleCcMaidCond rule_CC_241_31_3 { facts := [.ministerConsidersRegulationsNecessary, .regsCoverClassExemptionsFromS241_31_1_To_2, .regsCoverDisposal, .regsCoverMonitoringProvisionAndCollection, .regsCoverProtectionPublicationAndDisclosure] } = false := by decide
+theorem lift_CC_241_31_3_neg_6 : evalRuleCcMaidCond rule_CC_241_31_3 { facts := [.ministerConsidersRegulationsNecessary, .regsCoverClassExemptionsFromS241_31_1_To_2, .regsCoverDisposal, .regsCoverMonitoringProvisionAndCollection, .regsCoverUseAnalysisAndInterpretation] } = false := by decide
+theorem lift_CC_241_31_3_neg_7 : evalRuleCcMaidCond rule_CC_241_31_3 { facts := [.ministerConsidersRegulationsNecessary, .regsCoverDisposal, .regsCoverMonitoringProvisionAndCollection, .regsCoverProtectionPublicationAndDisclosure, .regsCoverUseAnalysisAndInterpretation] } = false := by decide
+theorem lift_CC_241_31_3_1_pos_1 : evalRuleCcMaidCond rule_CC_241_31_3_1 { facts := [.guidelinesConcernDeathCertificatesWhereMaidProvided, .ministerConsultedProvincialHealthRepresentatives] } = true := by decide
+theorem lift_CC_241_31_3_1_neg_2 : evalRuleCcMaidCond rule_CC_241_31_3_1 { facts := [.guidelinesConcernDeathCertificatesWhereMaidProvided] } = false := by decide
+theorem lift_CC_241_31_3_1_neg_3 : evalRuleCcMaidCond rule_CC_241_31_3_1 { facts := [.ministerConsultedProvincialHealthRepresentatives] } = false := by decide
+theorem lift_CC_241_31_4_pos_1 : evalRuleCcMaidCond rule_CC_241_31_4 { facts := [.practitionerKnowinglyFailsS241_31_1] } = true := by decide
+theorem lift_CC_241_31_4_neg_2 : evalRuleCcMaidCond rule_CC_241_31_4 { facts := [] } = false := by decide
+theorem lift_CC_241_31_4_pos_3 : evalRuleCcMaidCond rule_CC_241_31_4 { facts := [.preliminaryAssessorKnowinglyFailsS241_31_1_1] } = true := by decide
+theorem lift_CC_241_31_4_pos_4 : evalRuleCcMaidCond rule_CC_241_31_4 { facts := [.pharmacistOrTechKnowinglyFailsS241_31_2] } = true := by decide
+theorem lift_CC_241_31_5_pos_1 : evalRuleCcMaidCond rule_CC_241_31_5 { facts := [.knowinglyContravenesS241_31_3Regulations] } = true := by decide
+theorem lift_CC_241_31_5_neg_2 : evalRuleCcMaidCond rule_CC_241_31_5 { facts := [] } = false := by decide
+theorem lift_CC_241_31_6_pos_1 : evalRuleCcMaidCond rule_CC_241_31_6 { facts := [.consultationWithDisabilitiesMinisterAppropriate, .ministerPerformingS241_31_3FunctionsOrDuties] } = true := by decide
+theorem lift_CC_241_31_6_neg_2 : evalRuleCcMaidCond rule_CC_241_31_6 { facts := [.consultationWithDisabilitiesMinisterAppropriate] } = false := by decide
+theorem lift_CC_241_31_6_neg_3 : evalRuleCcMaidCond rule_CC_241_31_6 { facts := [.ministerPerformingS241_31_3FunctionsOrDuties] } = false := by decide
+theorem lift_CC_241_4_1_pos_1 : evalRuleCcMaidCond rule_CC_241_4_1 { facts := [.commitsForgeryInRelationToMaidRequest] } = true := by decide
+theorem lift_CC_241_4_1_neg_2 : evalRuleCcMaidCond rule_CC_241_4_1 { facts := [] } = false := by decide
+theorem lift_CC_241_4_2_pos_1 : evalRuleCcMaidCond rule_CC_241_4_2 { facts := [.destroysDocumentRelatingToMaidRequest, .intendsInterfereWithAccessToMaid] } = true := by decide
+theorem lift_CC_241_4_2_neg_2 : evalRuleCcMaidCond rule_CC_241_4_2 { facts := [.intendsInterfereWithAccessToMaid] } = false := by decide
+theorem lift_CC_241_4_2_pos_3 : evalRuleCcMaidCond rule_CC_241_4_2 { facts := [.destroysDocumentRelatingToMaidRequest, .intendsInterfereWithInvokingMaidExemption] } = true := by decide
+theorem lift_CC_241_4_2_neg_4 : evalRuleCcMaidCond rule_CC_241_4_2 { facts := [.destroysDocumentRelatingToMaidRequest] } = false := by decide
+theorem lift_CC_241_4_2_pos_5 : evalRuleCcMaidCond rule_CC_241_4_2 { facts := [.destroysDocumentRelatingToMaidRequest, .intendsInterfereWithLawfulAssessment] } = true := by decide
+theorem lift_CC_241_4_2_pos_6 : evalRuleCcMaidCond rule_CC_241_4_2 { facts := [.destroysDocumentRelatingToMaidRequest, .intendsInterfereWithS241_31InfoProvision] } = true := by decide
+theorem lift_CC_241_4_3_pos_1 : evalRuleCcMaidCond rule_CC_241_4_3 { facts := [.committedOffence241_4_1] } = true := by decide
+theorem lift_CC_241_4_3_neg_2 : evalRuleCcMaidCond rule_CC_241_4_3 { facts := [] } = false := by decide
+theorem lift_CC_241_4_3_pos_3 : evalRuleCcMaidCond rule_CC_241_4_3 { facts := [.committedOffence241_4_2] } = true := by decide
+theorem lift_CC_242_pos_1 : evalRuleCcMaidCond rule_CC_242 { facts := [.childPermanentlyInjuredAsResultOfFailure, .failsToProvideReasonableDeliveryAssistance, .intendsChildShallNotLive, .isFemalePregnantAndAboutToBeDelivered] } = true := by decide
+theorem lift_CC_242_neg_2 : evalRuleCcMaidCond rule_CC_242 { facts := [.childPermanentlyInjuredAsResultOfFailure, .failsToProvideReasonableDeliveryAssistance, .intendsChildShallNotLive] } = false := by decide
+theorem lift_CC_242_neg_3 : evalRuleCcMaidCond rule_CC_242 { facts := [.childPermanentlyInjuredAsResultOfFailure, .failsToProvideReasonableDeliveryAssistance, .isFemalePregnantAndAboutToBeDelivered] } = false := by decide
+theorem lift_CC_242_pos_4 : evalRuleCcMaidCond rule_CC_242 { facts := [.childDiesNearBirthAsResultOfFailure, .failsToProvideReasonableDeliveryAssistance, .intendsToConcealBirthOfChild, .isFemalePregnantAndAboutToBeDelivered] } = true := by decide
+theorem lift_CC_242_neg_5 : evalRuleCcMaidCond rule_CC_242 { facts := [.childPermanentlyInjuredAsResultOfFailure, .intendsChildShallNotLive, .isFemalePregnantAndAboutToBeDelivered] } = false := by decide
+theorem lift_CC_242_neg_6 : evalRuleCcMaidCond rule_CC_242 { facts := [.failsToProvideReasonableDeliveryAssistance, .intendsChildShallNotLive, .isFemalePregnantAndAboutToBeDelivered] } = false := by decide
+theorem lift_CC_243_pos_1 : evalRuleCcMaidCond rule_CC_243 { facts := [.disposesOfDeadBodyOfChild, .intendsToConcealMotherDeliveredOfChild] } = true := by decide
+theorem lift_CC_243_neg_2 : evalRuleCcMaidCond rule_CC_243 { facts := [.intendsToConcealMotherDeliveredOfChild] } = false := by decide
+theorem lift_CC_243_neg_3 : evalRuleCcMaidCond rule_CC_243 { facts := [.disposesOfDeadBodyOfChild] } = false := by decide
+
+theorem all_conditional_rules_lifted : (rules.filter (fun r => !r.conditions.isEmpty && r.ccMaidCond.isNone)).isEmpty = true := by decide
+theorem track1_and_track2_mutually_exclusive : ∀ c : CcMaidCase, !(evalRuleCcMaidCond rule_CC_241_2_3_a c && evalRuleCcMaidCond rule_CC_241_2_3_1_a c) := by intro c; dsimp only [evalRuleCcMaidCond, rule_CC_241_2_3_a, rule_CC_241_2_3_1_a, evalCcMaidCond]; cases c.facts.contains .naturalDeathReasonablyForeseeable <;> cases c.facts.contains .beforeProvidingMaid <;> decide
+theorem s241_2_1_requires_age_18_exact_boundary : evalRuleCcMaidCond rule_CC_241_2_1 { facts := [.eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod, .capableOfHealthDecisions, .hasGrievousAndIrremediableMedicalCondition, .madeVoluntaryRequestFreeOfExternalPressure, .givesInformedConsentAfterSufferingReliefAndPalliativeInfo], ageYears := 17 } = false ∧ evalRuleCcMaidCond rule_CC_241_2_1 { facts := [.eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod, .capableOfHealthDecisions, .hasGrievousAndIrremediableMedicalCondition, .madeVoluntaryRequestFreeOfExternalPressure, .givesInformedConsentAfterSufferingReliefAndPalliativeInfo], ageYears := 18 } = true := by decide
+theorem s241_2_2_1_mental_illness_excludes_gimc : ∀ c : CcMaidCase, c.facts.contains .conditionIsMentalIllnessOnly = true → evalRuleCcMaidCond rule_CC_241_2_2 c = false := by intro c h; dsimp only [evalRuleCcMaidCond, rule_CC_241_2_2, evalCcMaidCond]; rw [h]; cases c.facts.contains .hasSeriousAndIncurableIllnessDiseaseOrDisability <;> rfl
+theorem s241_2_3_1_i_90_clear_days_boundary : evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.beforeProvidingMaid], clearDaysSinceFirstAssessment := 89 } = false ∧ evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.beforeProvidingMaid], clearDaysSinceFirstAssessment := 90 } = true := by decide
+theorem s241_2_3_1_i_imminent_capacity_loss_shortens_period : evalRuleCcMaidCond rule_CC_241_2_3_1_i { facts := [.beforeProvidingMaid, .assessmentsCompleted, .bothPractitionersOpineCapacityLossImminent, .firstPractitionerConsidersShorterPeriodAppropriate], clearDaysSinceFirstAssessment := 10 } = true := by decide
+theorem s241_2_3_3_involuntary_response_does_not_invalidate_waiver : ∀ c : CcMaidCase, c.facts.contains .wordsSoundsGesturesInvoluntaryResponseToContact = true → evalRuleCcMaidCond rule_CC_241_2_3_4 c = false := by intro c h; dsimp only [evalRuleCcMaidCond, rule_CC_241_2_3_4, evalCcMaidCond]; rw [h]; cases c.facts.contains .demonstratesRefusalOrResistanceByWordsSoundsOrGestures <;> rfl
+theorem s241_2_3_4_voluntary_refusal_blocks_waiver : ∀ c : CcMaidCase, c.facts.contains .demonstratesRefusalOrResistanceByWordsSoundsOrGestures = true → c.facts.contains .wordsSoundsGesturesInvoluntaryResponseToContact = false → evalRuleCcMaidCond rule_CC_241_2_3_2 c = false := by intro c h1 h2; dsimp only [evalRuleCcMaidCond, rule_CC_241_2_3_2, evalCcMaidCond]; rw [h1, h2]; simp
+theorem s241_2_5_1_rescues_paid_caregiver_but_excludes_practitioners : (evalRuleCcMaidCond rule_CC_241_2_5 { facts := [.understandsNatureOfMaidRequest, .directlyProvidesPersonalCareToRequester, .providesHealthOrPersonalCareAsPrimaryOccupation, .paidToProvideCareToRequester], ageYears := 18 } = false ∧ evalRuleCcMaidCond rule_CC_241_2_5_1 { facts := [.understandsNatureOfMaidRequest, .directlyProvidesPersonalCareToRequester, .providesHealthOrPersonalCareAsPrimaryOccupation, .paidToProvideCareToRequester], ageYears := 18 } = true) ∧ (∀ c : CcMaidCase, (c.facts.contains .isProvidingMaidPractitioner = true ∨ c.facts.contains .isSecondOpinionPractitioner = true) → evalRuleCcMaidCond rule_CC_241_2_5_1 c = false) := by refine ⟨by decide, ?_⟩; intro c h; dsimp only [evalRuleCcMaidCond, rule_CC_241_2_5_1, evalCcMaidCond]; rcases h with h | h <;> rw [h] <;> simp
+theorem s241_3_waiver_immunizes_only_s241_2_3_h : evalRuleCcMaidCond rule_CC_241_3_SAFE { facts := [.practitionerProvidesMaidToPerson, .knowinglyFailsS241_2_3_h, .finalConsentWaiverS241_2_3_2Applies] } = false ∧ evalRuleCcMaidCond rule_CC_241_3_SAFE { facts := [.practitionerProvidesMaidToPerson, .knowinglyFailsS241_2_3_h] } = true ∧ evalRuleCcMaidCond rule_CC_241_3_SAFE { facts := [.practitionerProvidesMaidToPerson, .knowinglyFailsNonWaivableSafeguardOrS241_2_8, .finalConsentWaiverS241_2_3_2Applies] } = true := by decide
 
 end CaLaw.Rules.MaidSuicideOrgans

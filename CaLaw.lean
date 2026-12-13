@@ -8,6 +8,8 @@ import CaLaw.Rules.NonRefundableCredits
 import CaLaw.Rules.NonRefundableCreditsProperties
 import CaLaw.Rules.CsfaForgivenessRecovery
 import CaLaw.Rules.CsfaLoansAgreements
+import CaLaw.Rules.CsfaLoansCertificatesLimits
+import CaLaw.Rules.CsfaLoansCertificatesLimitsProperties
 import CaLaw.Rules.CsfaRepayment
 import CaLaw.Rules.GstHstCredit
 import CaLaw.Rules.GstHstCreditProperties
@@ -91,3 +93,4 @@ import CaLaw.Rules.MaidSuicideOrgans
 import CaLaw.Rules.BodilyHarmThreats
 import CaLaw.Rules.KidnappingTraffickingAbduction
 import CaLaw.Rules.DefamatoryLibel
+import CaLaw.Rules.HateConversionTherapy

@@ -25,7 +25,8 @@ def rule_CSFA_D_APPROPRIATE_AUTHORITY : Rule :=
     quote := "appropriate authority , in respect of a province, means an appropriate authority designated for the province pursuant to subsection 3(1);",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .authorityDesignatedForProvinceUnderS3_1) }
 
 def rule_CSFA_D_DESIGNATED_INSTITUTION : Rule :=
   { id := "CSFA-D-DESIGNATED-INSTITUTION",
@@ -39,7 +40,8 @@ def rule_CSFA_D_DESIGNATED_INSTITUTION : Rule :=
     quote := "designated educational institution means an institution of learning designated pursuant to subsection 3(1), and includes a specified educational institution within the meaning of the Canada Student Loans Act ;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.or (.fact .institutionDesignatedUnderS3_1) (.fact .specifiedEducationalInstitutionUnderCSLA)) }
 
 def rule_CSFA_D_LENDER : Rule :=
   { id := "CSFA-D-LENDER",
@@ -53,7 +55,8 @@ def rule_CSFA_D_LENDER : Rule :=
     quote := "lender means a financial institution within the meaning of the Bank Act or other corporation that is a party to an agreement with the Minister entered into under section 5;",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-MINISTER"] }
+    defLinks := ["CSFA-D-MINISTER"],
+    csfaLaCond := some (.and (.or (.fact .isBankActFinancialInstitution) (.fact .isOtherCorporation)) (.fact .isPartyToS5AgreementWithMinister)) }
 
 def rule_CSFA_D_MINISTER : Rule :=
   { id := "CSFA-D-MINISTER",
@@ -67,7 +70,8 @@ def rule_CSFA_D_MINISTER : Rule :=
     quote := "Minister means such member of the Queen’s Privy Council for Canada as may be designated by the Governor in Council as the Minister for the purposes of this Act;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.and (.fact .isMemberOfPrivyCouncilForCanada) (.fact .designatedByGovernorInCouncilAsMinister)) }
 
 def rule_CSFA_D_PRESCRIBED : Rule :=
   { id := "CSFA-D-PRESCRIBED",
@@ -81,7 +85,8 @@ def rule_CSFA_D_PRESCRIBED : Rule :=
     quote := "prescribed , in the case of a form or the information to be given on a form, means prescribed by the Minister and, in any other case, means prescribed by the regulations;",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-MINISTER"] }
+    defLinks := ["CSFA-D-MINISTER"],
+    csfaLaCond := some (.or (.and (.fact .isFormOrInfoGivenOnForm) (.fact .prescribedByMinister)) (.and (.not (.fact .isFormOrInfoGivenOnForm)) (.fact .prescribedByRegulations))) }
 
 def rule_CSFA_D_QUALIFYING_STUDENT : Rule :=
   { id := "CSFA-D-QUALIFYING-STUDENT",
@@ -95,7 +100,8 @@ def rule_CSFA_D_QUALIFYING_STUDENT : Rule :=
     quote := "qualifying student means a person (a) who is a Canadian citizen, a person registered as an Indian under the Indian Act , a permanent resident as defined in subsection 2(1) of the Immigration and Refugee Protection Act or a protected person within the meaning of subsection 95(2) of that Act, (b) who is qualified for enrolment or is enrolled at a designated educational institution as a full-time student or part-time student for a period of studies at a post-secondary school level, and (c) who intends to attend a designated educational institution as a full-time student or part-time student for a period of studies described in paragraph (b) if it is financially possible for that person to do so.",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-DESIGNATED-INSTITUTION", "CSFA-D-FT-STUDENT", "CSFA-D-PT-STUDENT", "CSFA-D-PERIOD-OF-STUDIES", "CSFA-D-POST-SECONDARY-LEVEL"] }
+    defLinks := ["CSFA-D-DESIGNATED-INSTITUTION", "CSFA-D-FT-STUDENT", "CSFA-D-PT-STUDENT", "CSFA-D-PERIOD-OF-STUDIES", "CSFA-D-POST-SECONDARY-LEVEL"],
+    csfaLaCond := some (.and (.or (.fact .isCanadianCitizen) (.or (.fact .isRegisteredIndianUnderIndianAct) (.or (.fact .isPermanentResidentUnderIRPA) (.fact .isProtectedPersonUnderIRPA)))) (.and (.or (.fact .qualifiedForEnrolmentAtDesignatedInstitution) (.fact .enrolledAtDesignatedInstitution)) (.and (.or (.fact .isFullTimeStudent) (.fact .isPartTimeStudent)) (.and (.fact .periodOfStudiesAtPostSecondaryLevel) (.fact .intendsToAttendDesignatedInstitutionIfFinanciallyPossible))))) }
 
 def rule_CSFA_D_BORROWER : Rule :=
   { id := "CSFA-D-BORROWER",
@@ -109,7 +115,8 @@ def rule_CSFA_D_BORROWER : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_CONSOLIDATED_AGREEMENT : Rule :=
   { id := "CSFA-D-CONSOLIDATED-AGREEMENT",
@@ -123,7 +130,8 @@ def rule_CSFA_D_CONSOLIDATED_AGREEMENT : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_COURSE : Rule :=
   { id := "CSFA-D-COURSE",
@@ -137,7 +145,8 @@ def rule_CSFA_D_COURSE : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_FINANCIAL_ASSISTANCE : Rule :=
   { id := "CSFA-D-FINANCIAL-ASSISTANCE",
@@ -151,7 +160,8 @@ def rule_CSFA_D_FINANCIAL_ASSISTANCE : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_FT_STUDENT : Rule :=
   { id := "CSFA-D-FT-STUDENT",
@@ -165,7 +175,8 @@ def rule_CSFA_D_FT_STUDENT : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_LOAN_YEAR : Rule :=
   { id := "CSFA-D-LOAN-YEAR",
@@ -179,7 +190,8 @@ def rule_CSFA_D_LOAN_YEAR : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_PT_STUDENT : Rule :=
   { id := "CSFA-D-PT-STUDENT",
@@ -193,7 +205,8 @@ def rule_CSFA_D_PT_STUDENT : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_PERIOD_OF_STUDIES : Rule :=
   { id := "CSFA-D-PERIOD-OF-STUDIES",
@@ -207,7 +220,8 @@ def rule_CSFA_D_PERIOD_OF_STUDIES : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_POST_SECONDARY_LEVEL : Rule :=
   { id := "CSFA-D-POST-SECONDARY-LEVEL",
@@ -221,7 +235,8 @@ def rule_CSFA_D_POST_SECONDARY_LEVEL : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_PROGRAM_OF_STUDIES : Rule :=
   { id := "CSFA-D-PROGRAM-OF-STUDIES",
@@ -235,7 +250,8 @@ def rule_CSFA_D_PROGRAM_OF_STUDIES : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_STUDENT_LOAN : Rule :=
   { id := "CSFA-D-STUDENT-LOAN",
@@ -249,7 +265,8 @@ def rule_CSFA_D_STUDENT_LOAN : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_D_STUDENT_LOAN_AGREEMENT : Rule :=
   { id := "CSFA-D-STUDENT-LOAN-AGREEMENT",
@@ -263,7 +280,8 @@ def rule_CSFA_D_STUDENT_LOAN_AGREEMENT : Rule :=
     quote := "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .meaningAssignedByRegulations) }
 
 def rule_CSFA_2_3 : Rule :=
   { id := "CSFA-2-3",
@@ -277,7 +295,8 @@ def rule_CSFA_2_3 : Rule :=
     quote := "Words and expressions used in this Act have, when used in respect of a loan year before the loan year in which this section comes into force, the meanings assigned to them by the Canada Student Loans Act .",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-LOAN-YEAR"] }
+    defLinks := ["CSFA-D-LOAN-YEAR"],
+    csfaLaCond := some (.fact .usedInRespectOfLoanYearBeforeS2InForce) }
 
 def rule_CSFA_2_4 : Rule :=
   { id := "CSFA-2-4",
@@ -377,7 +396,8 @@ def rule_CSFA_4_3 : Rule :=
     quote := "The Statutory Instruments Act does not apply in respect of directives given under subsection (2).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.fact .directiveGivenUnderS4_2) }
 
 def rule_CSFA_5 : Rule :=
   { id := "CSFA-5",
@@ -391,7 +411,8 @@ def rule_CSFA_5 : Rule :=
     quote := "The Minister may, if the Minister considers it appropriate, with the concurrence of the Minister of Finance, enter into an agreement with any lender respecting the making of student loans or the provision of other forms of financial assistance to students by the lender, and such an agreement may, without limiting the generality of the foregoing, provide for",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-LENDER", "CSFA-D-MINISTER", "CSFA-D-STUDENT-LOAN", "CSFA-D-FINANCIAL-ASSISTANCE"] }
+    defLinks := ["CSFA-D-LENDER", "CSFA-D-MINISTER", "CSFA-D-STUDENT-LOAN", "CSFA-D-FINANCIAL-ASSISTANCE"],
+    csfaLaCond := some (.and (.fact .ministerConsidersAgreementAppropriate) (.fact .ministerOfFinanceConcurs)) }
 
 def rule_CSFA_5A : Rule :=
   { id := "CSFA-5A",
@@ -405,7 +426,8 @@ def rule_CSFA_5A : Rule :=
     quote := "provide for (a) the payment by the Minister to the lender of all or a portion of (i) amounts equivalent to interest on a student loan made by the lender in respect of the period before April 1, 2023 for which no interest is payable by the borrower under subsection 7(1), as it read from time to time before April 1, 2023, (ii) amounts equivalent to interest on a student loan made by the lender in respect of any period for which no interest is payable by the borrower under regulations made under paragraph 15(1)(n), as that paragraph and those regulations read from time to time before April 1, 2023, (iii) principal and interest on a student loan made by the lender to a borrower whose obligations in respect of the loan are terminated in the circumstances set out in section 10 or 11, (iv) amounts in respect of a student loan made by the lender that are paid under regulations made under paragraph 15(1)(l), (v) a risk premium for lending risks on a student loan made by the lender, (vi) amounts necessary for the purchase of a student loan made by the lender that is payable and on which no payment has been made by the borrower in at least one year, and a percentage of amounts recovered by the Minister in respect of that loan, (vii) adjusted amounts in respect of principal and interest on a student loan, where an inadvertent error concerning the rate of interest or the amount to be repaid is made by the lender in drawing up the consolidated student loan agreement or the student loan agreement, (viii) amounts in respect of the loss suffered by the lender on a student loan made to a full-time student who, before the month following the month in which the borrower ceases to be a full-time student, (A) makes an assignment under the Bankruptcy and Insolvency Act that is filed and not cancelled, is deemed under that Act, by reason of circumstances occurring before that following month, to have made an assignment, or is the subject of a bankruptcy order made under that Act, (B) makes a proposal under Division I or II of Part III of that Act that is approved or deemed to be approved by a court under that Act, (C) is granted a consolidation order under Part X of that Act, or (D) is granted relief under a provincial law relating to the orderly payment of debts, and (ix) any other amounts that the Minister considers appropriate in respect of a student loan made, or other financial assistance provided, by the lender;",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-LENDER", "CSFA-D-MINISTER", "CSFA-D-BORROWER", "CSFA-D-STUDENT-LOAN", "CSFA-D-FINANCIAL-ASSISTANCE", "CSFA-D-FT-STUDENT", "CSFA-D-CONSOLIDATED-AGREEMENT", "CSFA-D-STUDENT-LOAN-AGREEMENT"] }
+    defLinks := ["CSFA-D-LENDER", "CSFA-D-MINISTER", "CSFA-D-BORROWER", "CSFA-D-STUDENT-LOAN", "CSFA-D-FINANCIAL-ASSISTANCE", "CSFA-D-FT-STUDENT", "CSFA-D-CONSOLIDATED-AGREEMENT", "CSFA-D-STUDENT-LOAN-AGREEMENT"],
+    csfaLaCond := some (.or (.fact .isPreApr2023S7_1InterestEquivalent) (.or (.fact .isPreApr2023Reg15_1_nInterestEquivalent) (.or (.fact .isPrincipalAndInterestTerminatedUnderS10OrS11) (.or (.fact .isAmountPaidUnderReg15_1_l) (.or (.fact .isRiskPremiumForLendingRisks) (.or (.and (.fact .isPayableStudentLoanForPurchase) (.yearsWithoutPaymentAtLeast 1)) (.or (.fact .isAdjustedAmountForLenderInadvertentError) (.or (.and (.fact .isLossOnFullTimeStudentLoan) (.and (.fact .insolvencyEventBeforeMonthFollowingFtCessation) (.or (.fact .biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder) (.or (.fact .biaDiv1Or2ProposalApprovedOrDeemedApproved) (.or (.fact .biaPartXConsolidationOrderGranted) (.fact .provincialOrderlyPaymentOfDebtsReliefGranted)))))) (.fact .isOtherAmountMinisterConsidersAppropriate))))))))) }
 
 def rule_CSFA_5B : Rule :=
   { id := "CSFA-5B",
@@ -433,7 +455,8 @@ def rule_CSFA_5C : Rule :=
     quote := "(c) subject to the regulations, the circumstances in which the lender is, on application, required to provide financial assistance to a qualifying student in an amount not exceeding the maximum amount determined in accordance with section 12;",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-LENDER", "CSFA-D-QUALIFYING-STUDENT", "CSFA-D-FINANCIAL-ASSISTANCE"] }
+    defLinks := ["CSFA-D-LENDER", "CSFA-D-QUALIFYING-STUDENT", "CSFA-D-FINANCIAL-ASSISTANCE"],
+    csfaLaCond := some (.and (.fact .compliesWithRegulations) (.and (.fact .applicationMadeByQualifyingStudent) (.amountNotExceedingS12Max))) }
 
 def rule_CSFA_5E : Rule :=
   { id := "CSFA-5E",
@@ -549,7 +572,8 @@ def rule_CSFA_6_1_2 : Rule :=
     quote := "Any terms and conditions in the agreement that could have a financial impact on Her Majesty in right of Canada are subject to approval by the Governor in Council, on the recommendation of the Minister with the concurrence of the Minister of Finance.",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-MINISTER"] }
+    defLinks := ["CSFA-D-MINISTER"],
+    csfaLaCond := some (.fact .termsCouldHaveFinancialImpactOnCrown) }
 
 def rule_CSFA_D_SERVICE_PROVIDER : Rule :=
   { id := "CSFA-D-SERVICE-PROVIDER",
@@ -563,7 +587,8 @@ def rule_CSFA_D_SERVICE_PROVIDER : Rule :=
     quote := "any corporation incorporated under the laws of Canada or a province and carrying on business in Canada (a “service provider”)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    csfaLaCond := some (.and (.or (.fact .incorporatedUnderFederalLaw) (.fact .incorporatedUnderProvincialLaw)) (.fact .carriesOnBusinessInCanada)) }
 
 def rule_CSFA_6_2_1 : Rule :=
   { id := "CSFA-6.2-1",
@@ -577,7 +602,8 @@ def rule_CSFA_6_2_1 : Rule :=
     quote := "The Minister may enter into an agreement with any corporation incorporated under the laws of Canada or a province and carrying on business in Canada (a “service provider”), respecting the administration of student loans made, or other forms of financial assistance provided, by the Minister.",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-SERVICE-PROVIDER", "CSFA-D-MINISTER", "CSFA-D-STUDENT-LOAN", "CSFA-D-FINANCIAL-ASSISTANCE"] }
+    defLinks := ["CSFA-D-SERVICE-PROVIDER", "CSFA-D-MINISTER", "CSFA-D-STUDENT-LOAN", "CSFA-D-FINANCIAL-ASSISTANCE"],
+    csfaLaCond := some (.and (.fact .counterpartyIsServiceProvider) (.fact .agreementRespectsAdministrationOfMinisterLoansOrAssistance)) }
 
 def rule_CSFA_6_2_2 : Rule :=
   { id := "CSFA-6.2-2",
@@ -593,7 +619,8 @@ def rule_CSFA_6_2_2 : Rule :=
     quote := "Despite section 3 of the Receipt and Deposit of Public Money Regulations, 1997 , the portion of the following money that is public money and is collected or received electronically by a service provider that has entered into an agreement under subsection (1) shall be paid to the credit of the Receiver General by depositing it, within two business days after the day of collection or receipt, in an account established under subsection 17(2) of the Financial Administration Act : (a) money collected or received as repayment of financial assistance, as repayment of a guaranteed student loan as defined in subsection 2(1) of the Canada Student Loans Act or as payment of interest owing on that assistance or loan; and (b) interest received by the service provider on the money referred to in paragraph (a).",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-SERVICE-PROVIDER", "CSFA-D-FINANCIAL-ASSISTANCE", "CSFA-D-STUDENT-LOAN"] }
+    defLinks := ["CSFA-D-SERVICE-PROVIDER", "CSFA-D-FINANCIAL-ASSISTANCE", "CSFA-D-STUDENT-LOAN"],
+    csfaLaCond := some (.and (.fact .isPublicMoney) (.and (.fact .collectedOrReceivedElectronicallyUnderS6_2_1Agreement) (.and (.or (.fact .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest) (.fact .isInterestReceivedByServiceProviderOnSuchMoney)) (.businessDaysSinceCollectionAtMost 2)))) }
 
 def rule_CSFA_6_2_3 : Rule :=
   { id := "CSFA-6.2-3",
@@ -637,7 +664,8 @@ def rule_CSFA_6_31 : Rule :=
     quote := "The Minister shall deny the provision of financial assistance to all those who are qualifying students in relation to a designated educational institution outside Canada that is private and for-profit and offers courses at a post-secondary school level.",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-MINISTER", "CSFA-D-QUALIFYING-STUDENT", "CSFA-D-DESIGNATED-INSTITUTION", "CSFA-D-FINANCIAL-ASSISTANCE", "CSFA-D-COURSE", "CSFA-D-POST-SECONDARY-LEVEL"] }
+    defLinks := ["CSFA-D-MINISTER", "CSFA-D-QUALIFYING-STUDENT", "CSFA-D-DESIGNATED-INSTITUTION", "CSFA-D-FINANCIAL-ASSISTANCE", "CSFA-D-COURSE", "CSFA-D-POST-SECONDARY-LEVEL"],
+    csfaLaCond := some (.and (.fact .designatedInstitutionOutsideCanada) (.and (.fact .institutionIsPrivate) (.and (.fact .institutionIsForProfit) (.fact .institutionOffersPostSecondaryCourses)))) }
 
 def rule_CSFA_6_4 : Rule :=
   { id := "CSFA-6.4",
@@ -651,7 +679,8 @@ def rule_CSFA_6_4 : Rule :=
     quote := "The Minister may suspend or deny the provision of financial assistance to all those who are qualifying students in relation to a designated educational institution if the Minister is satisfied that there are compelling reasons to believe that the provision of the financial assistance would (a) facilitate the commission by the designated educational institution of an offence under this Act or any other Act of Parliament; or (b) expose the qualifying students or Her Majesty in right of Canada to significant financial risk.",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-MINISTER", "CSFA-D-QUALIFYING-STUDENT", "CSFA-D-DESIGNATED-INSTITUTION", "CSFA-D-FINANCIAL-ASSISTANCE"] }
+    defLinks := ["CSFA-D-MINISTER", "CSFA-D-QUALIFYING-STUDENT", "CSFA-D-DESIGNATED-INSTITUTION", "CSFA-D-FINANCIAL-ASSISTANCE"],
+    csfaLaCond := some (.and (.fact .ministerSatisfiedCompellingReasonsExist) (.or (.fact .wouldFacilitateInstitutionOffenceUnderActOfParliament) (.fact .wouldExposeStudentsOrCrownToSignificantFinancialRisk))) }
 
 def rule_CSFA_6_5 : Rule :=
   { id := "CSFA-6.5",
@@ -665,7 +694,8 @@ def rule_CSFA_6_5 : Rule :=
     quote := "If a province has suspended or denied the provision of financial assistance in relation to a class of qualifying students, of designated educational institutions or of programs of studies at designated educational institutions, the Minister may do the same in relation to that class if the Minister is satisfied that there are compelling reasons to believe that the provision of the financial assistance would (a) facilitate the commission by the qualifying students or designated educational institutions of an offence under this Act or any other Act of Parliament; (b) constitute a risk to the integrity of the provision of financial assistance under this Act; or (c) expose the qualifying students or His Majesty in right of Canada to financial risk.",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-MINISTER", "CSFA-D-QUALIFYING-STUDENT", "CSFA-D-DESIGNATED-INSTITUTION", "CSFA-D-FINANCIAL-ASSISTANCE", "CSFA-D-PROGRAM-OF-STUDIES"] }
+    defLinks := ["CSFA-D-MINISTER", "CSFA-D-QUALIFYING-STUDENT", "CSFA-D-DESIGNATED-INSTITUTION", "CSFA-D-FINANCIAL-ASSISTANCE", "CSFA-D-PROGRAM-OF-STUDIES"],
+    csfaLaCond := some (.and (.fact .provinceSuspendedOrDeniedForClass) (.and (.fact .ministerSatisfiedCompellingReasonsExist) (.or (.fact .wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament) (.or (.fact .wouldConstituteRiskToIntegrityOfAssistance) (.fact .wouldExposeStudentsOrCrownToFinancialRisk))))) }
 
 def rules : List Rule := [rule_CSFA_D_APPROPRIATE_AUTHORITY, rule_CSFA_D_DESIGNATED_INSTITUTION, rule_CSFA_D_LENDER, rule_CSFA_D_MINISTER, rule_CSFA_D_PRESCRIBED, rule_CSFA_D_QUALIFYING_STUDENT, rule_CSFA_D_BORROWER, rule_CSFA_D_CONSOLIDATED_AGREEMENT, rule_CSFA_D_COURSE, rule_CSFA_D_FINANCIAL_ASSISTANCE, rule_CSFA_D_FT_STUDENT, rule_CSFA_D_LOAN_YEAR, rule_CSFA_D_PT_STUDENT, rule_CSFA_D_PERIOD_OF_STUDIES, rule_CSFA_D_POST_SECONDARY_LEVEL, rule_CSFA_D_PROGRAM_OF_STUDIES, rule_CSFA_D_STUDENT_LOAN, rule_CSFA_D_STUDENT_LOAN_AGREEMENT, rule_CSFA_2_3, rule_CSFA_2_4, rule_CSFA_3_1, rule_CSFA_3_1A, rule_CSFA_3_2, rule_CSFA_4_1, rule_CSFA_4_2, rule_CSFA_4_3, rule_CSFA_5, rule_CSFA_5A, rule_CSFA_5B, rule_CSFA_5C, rule_CSFA_5E, rule_CSFA_5F, rule_CSFA_5G, rule_CSFA_5H, rule_CSFA_5I, rule_CSFA_6, rule_CSFA_6_1_1, rule_CSFA_6_1_2, rule_CSFA_D_SERVICE_PROVIDER, rule_CSFA_6_2_1, rule_CSFA_6_2_2, rule_CSFA_6_2_3, rule_CSFA_6_3, rule_CSFA_6_31, rule_CSFA_6_4, rule_CSFA_6_5]
 
@@ -686,5 +716,120 @@ theorem golden_6_1_approval_gate : (rule_CSFA_6_1_2.kind == .applicationGate && 
 theorem golden_6_payment_duty : (rule_CSFA_6.kind == .duty && edgeExists rules "CSFA-6" "this Act and the regulations" .subjectTo) = true := by decide
 theorem golden_6_2_2_deposit_duty : (rule_CSFA_6_2_2.kind == .duty && edgeExists rules "CSFA-6.2-2" "section 3 of the Receipt and Deposit of Public Money Regulations, 1997" .notwithstanding && rule_CSFA_6_2_2.conditions.contains "the deposit is made within two business days after the day of collection or receipt") = true := by decide
 theorem golden_6_31_mandatory_denial : (rule_CSFA_6_31.kind == .duty && rule_CSFA_6_31.defLinks.contains "CSFA-D-QUALIFYING-STUDENT" && rule_CSFA_6_4.kind == .power && rule_CSFA_6_5.kind == .power) = true := by decide
+
+theorem lift_CSFA_D_APPROPRIATE_AUTHORITY_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_APPROPRIATE_AUTHORITY { facts := [.authorityDesignatedForProvinceUnderS3_1] } = true := by decide
+theorem lift_CSFA_D_APPROPRIATE_AUTHORITY_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_APPROPRIATE_AUTHORITY { facts := [] } = false := by decide
+theorem lift_CSFA_D_DESIGNATED_INSTITUTION_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_DESIGNATED_INSTITUTION { facts := [.institutionDesignatedUnderS3_1] } = true := by decide
+theorem lift_CSFA_D_DESIGNATED_INSTITUTION_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_DESIGNATED_INSTITUTION { facts := [] } = false := by decide
+theorem lift_CSFA_D_DESIGNATED_INSTITUTION_pos_3 : evalRuleCsfaLaCond rule_CSFA_D_DESIGNATED_INSTITUTION { facts := [.specifiedEducationalInstitutionUnderCSLA] } = true := by decide
+theorem lift_CSFA_D_LENDER_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_LENDER { facts := [.isBankActFinancialInstitution, .isPartyToS5AgreementWithMinister] } = true := by decide
+theorem lift_CSFA_D_LENDER_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_LENDER { facts := [.isPartyToS5AgreementWithMinister] } = false := by decide
+theorem lift_CSFA_D_LENDER_pos_3 : evalRuleCsfaLaCond rule_CSFA_D_LENDER { facts := [.isOtherCorporation, .isPartyToS5AgreementWithMinister] } = true := by decide
+theorem lift_CSFA_D_LENDER_neg_4 : evalRuleCsfaLaCond rule_CSFA_D_LENDER { facts := [.isBankActFinancialInstitution] } = false := by decide
+theorem lift_CSFA_D_MINISTER_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_MINISTER { facts := [.designatedByGovernorInCouncilAsMinister, .isMemberOfPrivyCouncilForCanada] } = true := by decide
+theorem lift_CSFA_D_MINISTER_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_MINISTER { facts := [.designatedByGovernorInCouncilAsMinister] } = false := by decide
+theorem lift_CSFA_D_MINISTER_neg_3 : evalRuleCsfaLaCond rule_CSFA_D_MINISTER { facts := [.isMemberOfPrivyCouncilForCanada] } = false := by decide
+theorem lift_CSFA_D_PRESCRIBED_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.isFormOrInfoGivenOnForm, .prescribedByMinister, .prescribedByRegulations] } = true := by decide
+theorem lift_CSFA_D_PRESCRIBED_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.prescribedByMinister] } = false := by decide
+theorem lift_CSFA_D_PRESCRIBED_neg_3 : evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.isFormOrInfoGivenOnForm, .prescribedByRegulations] } = false := by decide
+theorem lift_CSFA_D_PRESCRIBED_pos_4 : evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.prescribedByMinister, .prescribedByRegulations] } = true := by decide
+theorem lift_CSFA_D_QUALIFYING_STUDENT_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_QUALIFYING_STUDENT { facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isCanadianCitizen, .isFullTimeStudent, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] } = true := by decide
+theorem lift_CSFA_D_QUALIFYING_STUDENT_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_QUALIFYING_STUDENT { facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isFullTimeStudent, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] } = false := by decide
+theorem lift_CSFA_D_QUALIFYING_STUDENT_pos_3 : evalRuleCsfaLaCond rule_CSFA_D_QUALIFYING_STUDENT { facts := [.enrolledAtDesignatedInstitution, .intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isPartTimeStudent, .isPermanentResidentUnderIRPA, .periodOfStudiesAtPostSecondaryLevel] } = true := by decide
+theorem lift_CSFA_D_QUALIFYING_STUDENT_neg_4 : evalRuleCsfaLaCond rule_CSFA_D_QUALIFYING_STUDENT { facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isCanadianCitizen, .isFullTimeStudent, .qualifiedForEnrolmentAtDesignatedInstitution] } = false := by decide
+theorem lift_CSFA_D_QUALIFYING_STUDENT_pos_5 : evalRuleCsfaLaCond rule_CSFA_D_QUALIFYING_STUDENT { facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isFullTimeStudent, .isRegisteredIndianUnderIndianAct, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] } = true := by decide
+theorem lift_CSFA_D_QUALIFYING_STUDENT_pos_6 : evalRuleCsfaLaCond rule_CSFA_D_QUALIFYING_STUDENT { facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isFullTimeStudent, .isProtectedPersonUnderIRPA, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] } = true := by decide
+theorem lift_CSFA_D_QUALIFYING_STUDENT_neg_7 : evalRuleCsfaLaCond rule_CSFA_D_QUALIFYING_STUDENT { facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isCanadianCitizen, .isFullTimeStudent, .periodOfStudiesAtPostSecondaryLevel] } = false := by decide
+theorem lift_CSFA_D_QUALIFYING_STUDENT_neg_8 : evalRuleCsfaLaCond rule_CSFA_D_QUALIFYING_STUDENT { facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isCanadianCitizen, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] } = false := by decide
+theorem lift_CSFA_D_QUALIFYING_STUDENT_neg_9 : evalRuleCsfaLaCond rule_CSFA_D_QUALIFYING_STUDENT { facts := [.isCanadianCitizen, .isFullTimeStudent, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] } = false := by decide
+theorem lift_CSFA_D_BORROWER_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_BORROWER { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_BORROWER_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_BORROWER { facts := [] } = false := by decide
+theorem lift_CSFA_D_CONSOLIDATED_AGREEMENT_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_CONSOLIDATED_AGREEMENT { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_CONSOLIDATED_AGREEMENT_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_CONSOLIDATED_AGREEMENT { facts := [] } = false := by decide
+theorem lift_CSFA_D_COURSE_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_COURSE { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_COURSE_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_COURSE { facts := [] } = false := by decide
+theorem lift_CSFA_D_FINANCIAL_ASSISTANCE_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_FINANCIAL_ASSISTANCE { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_FINANCIAL_ASSISTANCE_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_FINANCIAL_ASSISTANCE { facts := [] } = false := by decide
+theorem lift_CSFA_D_FT_STUDENT_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_FT_STUDENT { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_FT_STUDENT_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_FT_STUDENT { facts := [] } = false := by decide
+theorem lift_CSFA_D_LOAN_YEAR_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_LOAN_YEAR { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_LOAN_YEAR_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_LOAN_YEAR { facts := [] } = false := by decide
+theorem lift_CSFA_D_PT_STUDENT_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_PT_STUDENT { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_PT_STUDENT_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_PT_STUDENT { facts := [] } = false := by decide
+theorem lift_CSFA_D_PERIOD_OF_STUDIES_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_PERIOD_OF_STUDIES { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_PERIOD_OF_STUDIES_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_PERIOD_OF_STUDIES { facts := [] } = false := by decide
+theorem lift_CSFA_D_POST_SECONDARY_LEVEL_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_POST_SECONDARY_LEVEL { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_POST_SECONDARY_LEVEL_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_POST_SECONDARY_LEVEL { facts := [] } = false := by decide
+theorem lift_CSFA_D_PROGRAM_OF_STUDIES_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_PROGRAM_OF_STUDIES { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_PROGRAM_OF_STUDIES_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_PROGRAM_OF_STUDIES { facts := [] } = false := by decide
+theorem lift_CSFA_D_STUDENT_LOAN_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_STUDENT_LOAN { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_STUDENT_LOAN_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_STUDENT_LOAN { facts := [] } = false := by decide
+theorem lift_CSFA_D_STUDENT_LOAN_AGREEMENT_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_STUDENT_LOAN_AGREEMENT { facts := [.meaningAssignedByRegulations] } = true := by decide
+theorem lift_CSFA_D_STUDENT_LOAN_AGREEMENT_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_STUDENT_LOAN_AGREEMENT { facts := [] } = false := by decide
+theorem lift_CSFA_2_3_pos_1 : evalRuleCsfaLaCond rule_CSFA_2_3 { facts := [.usedInRespectOfLoanYearBeforeS2InForce] } = true := by decide
+theorem lift_CSFA_2_3_neg_2 : evalRuleCsfaLaCond rule_CSFA_2_3 { facts := [] } = false := by decide
+theorem lift_CSFA_4_3_pos_1 : evalRuleCsfaLaCond rule_CSFA_4_3 { facts := [.directiveGivenUnderS4_2] } = true := by decide
+theorem lift_CSFA_4_3_neg_2 : evalRuleCsfaLaCond rule_CSFA_4_3 { facts := [] } = false := by decide
+theorem lift_CSFA_5_pos_1 : evalRuleCsfaLaCond rule_CSFA_5 { facts := [.ministerConsidersAgreementAppropriate, .ministerOfFinanceConcurs] } = true := by decide
+theorem lift_CSFA_5_neg_2 : evalRuleCsfaLaCond rule_CSFA_5 { facts := [.ministerOfFinanceConcurs] } = false := by decide
+theorem lift_CSFA_5_neg_3 : evalRuleCsfaLaCond rule_CSFA_5 { facts := [.ministerConsidersAgreementAppropriate] } = false := by decide
+theorem lift_CSFA_5A_pos_1 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isPreApr2023S7_1InterestEquivalent] } = true := by decide
+theorem lift_CSFA_5A_neg_2 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation] } = false := by decide
+theorem lift_CSFA_5A_pos_3 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaPartXConsolidationOrderGranted, .insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan], yearsWithoutBorrowerPayment := 1 } = true := by decide
+theorem lift_CSFA_5A_neg_4 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan, .isPayableStudentLoanForPurchase] } = false := by decide
+theorem lift_CSFA_5A_pos_5 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isPayableStudentLoanForPurchase], yearsWithoutBorrowerPayment := 1 } = true := by decide
+theorem lift_CSFA_5A_pos_6 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isPreApr2023Reg15_1_nInterestEquivalent] } = true := by decide
+theorem lift_CSFA_5A_pos_7 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isPrincipalAndInterestTerminatedUnderS10OrS11] } = true := by decide
+theorem lift_CSFA_5A_pos_8 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isAmountPaidUnderReg15_1_l] } = true := by decide
+theorem lift_CSFA_5A_pos_9 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isRiskPremiumForLendingRisks] } = true := by decide
+theorem lift_CSFA_5A_pos_10 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isAdjustedAmountForLenderInadvertentError], yearsWithoutBorrowerPayment := 1 } = true := by decide
+theorem lift_CSFA_5A_pos_11 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan], yearsWithoutBorrowerPayment := 1 } = true := by decide
+theorem lift_CSFA_5A_pos_12 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaDiv1Or2ProposalApprovedOrDeemedApproved, .insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan], yearsWithoutBorrowerPayment := 1 } = true := by decide
+theorem lift_CSFA_5A_pos_13 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan, .provincialOrderlyPaymentOfDebtsReliefGranted], yearsWithoutBorrowerPayment := 1 } = true := by decide
+theorem lift_CSFA_5A_pos_14 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isOtherAmountMinisterConsidersAppropriate], yearsWithoutBorrowerPayment := 1 } = true := by decide
+theorem lift_CSFA_5A_neg_15 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .isLossOnFullTimeStudentLoan] } = false := by decide
+theorem lift_CSFA_5A_neg_16 : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation], yearsWithoutBorrowerPayment := 1 } = false := by decide
+theorem lift_CSFA_5C_pos_1 : evalRuleCsfaLaCond rule_CSFA_5C { facts := [.applicationMadeByQualifyingStudent, .compliesWithRegulations], requestedAssistanceCents := 1000, s12MaximumCents := 1000 } = true := by decide
+theorem lift_CSFA_5C_neg_2 : evalRuleCsfaLaCond rule_CSFA_5C { facts := [.applicationMadeByQualifyingStudent], requestedAssistanceCents := 1000, s12MaximumCents := 1000 } = false := by decide
+theorem lift_CSFA_5C_neg_3 : evalRuleCsfaLaCond rule_CSFA_5C { facts := [.compliesWithRegulations], requestedAssistanceCents := 1000, s12MaximumCents := 1000 } = false := by decide
+theorem lift_CSFA_5C_neg_4 : evalRuleCsfaLaCond rule_CSFA_5C { facts := [.applicationMadeByQualifyingStudent, .compliesWithRegulations], requestedAssistanceCents := 1001, s12MaximumCents := 1000 } = false := by decide
+theorem lift_CSFA_6_1_2_pos_1 : evalRuleCsfaLaCond rule_CSFA_6_1_2 { facts := [.termsCouldHaveFinancialImpactOnCrown] } = true := by decide
+theorem lift_CSFA_6_1_2_neg_2 : evalRuleCsfaLaCond rule_CSFA_6_1_2 { facts := [] } = false := by decide
+theorem lift_CSFA_D_SERVICE_PROVIDER_pos_1 : evalRuleCsfaLaCond rule_CSFA_D_SERVICE_PROVIDER { facts := [.carriesOnBusinessInCanada, .incorporatedUnderFederalLaw] } = true := by decide
+theorem lift_CSFA_D_SERVICE_PROVIDER_neg_2 : evalRuleCsfaLaCond rule_CSFA_D_SERVICE_PROVIDER { facts := [.carriesOnBusinessInCanada] } = false := by decide
+theorem lift_CSFA_D_SERVICE_PROVIDER_pos_3 : evalRuleCsfaLaCond rule_CSFA_D_SERVICE_PROVIDER { facts := [.carriesOnBusinessInCanada, .incorporatedUnderProvincialLaw] } = true := by decide
+theorem lift_CSFA_D_SERVICE_PROVIDER_neg_4 : evalRuleCsfaLaCond rule_CSFA_D_SERVICE_PROVIDER { facts := [.incorporatedUnderFederalLaw] } = false := by decide
+theorem lift_CSFA_6_2_1_pos_1 : evalRuleCsfaLaCond rule_CSFA_6_2_1 { facts := [.agreementRespectsAdministrationOfMinisterLoansOrAssistance, .counterpartyIsServiceProvider] } = true := by decide
+theorem lift_CSFA_6_2_1_neg_2 : evalRuleCsfaLaCond rule_CSFA_6_2_1 { facts := [.agreementRespectsAdministrationOfMinisterLoansOrAssistance] } = false := by decide
+theorem lift_CSFA_6_2_1_neg_3 : evalRuleCsfaLaCond rule_CSFA_6_2_1 { facts := [.counterpartyIsServiceProvider] } = false := by decide
+theorem lift_CSFA_6_2_2_pos_1 : evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isPublicMoney, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 2 } = true := by decide
+theorem lift_CSFA_6_2_2_neg_2 : evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 2 } = false := by decide
+theorem lift_CSFA_6_2_2_neg_3 : evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isPublicMoney], businessDaysSinceCollection := 2 } = false := by decide
+theorem lift_CSFA_6_2_2_neg_4 : evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isPublicMoney, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 3 } = false := by decide
+theorem lift_CSFA_6_2_2_pos_5 : evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isInterestReceivedByServiceProviderOnSuchMoney, .isPublicMoney], businessDaysSinceCollection := 2 } = true := by decide
+theorem lift_CSFA_6_2_2_neg_6 : evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.isPublicMoney, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 2 } = false := by decide
+theorem lift_CSFA_6_31_pos_1 : evalRuleCsfaLaCond rule_CSFA_6_31 { facts := [.designatedInstitutionOutsideCanada, .institutionIsForProfit, .institutionIsPrivate, .institutionOffersPostSecondaryCourses] } = true := by decide
+theorem lift_CSFA_6_31_neg_2 : evalRuleCsfaLaCond rule_CSFA_6_31 { facts := [.institutionIsForProfit, .institutionIsPrivate, .institutionOffersPostSecondaryCourses] } = false := by decide
+theorem lift_CSFA_6_31_neg_3 : evalRuleCsfaLaCond rule_CSFA_6_31 { facts := [.designatedInstitutionOutsideCanada, .institutionIsPrivate, .institutionOffersPostSecondaryCourses] } = false := by decide
+theorem lift_CSFA_6_31_neg_4 : evalRuleCsfaLaCond rule_CSFA_6_31 { facts := [.designatedInstitutionOutsideCanada, .institutionIsForProfit, .institutionOffersPostSecondaryCourses] } = false := by decide
+theorem lift_CSFA_6_31_neg_5 : evalRuleCsfaLaCond rule_CSFA_6_31 { facts := [.designatedInstitutionOutsideCanada, .institutionIsForProfit, .institutionIsPrivate] } = false := by decide
+theorem lift_CSFA_6_4_pos_1 : evalRuleCsfaLaCond rule_CSFA_6_4 { facts := [.ministerSatisfiedCompellingReasonsExist, .wouldFacilitateInstitutionOffenceUnderActOfParliament] } = true := by decide
+theorem lift_CSFA_6_4_neg_2 : evalRuleCsfaLaCond rule_CSFA_6_4 { facts := [.wouldFacilitateInstitutionOffenceUnderActOfParliament] } = false := by decide
+theorem lift_CSFA_6_4_pos_3 : evalRuleCsfaLaCond rule_CSFA_6_4 { facts := [.ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToSignificantFinancialRisk] } = true := by decide
+theorem lift_CSFA_6_4_neg_4 : evalRuleCsfaLaCond rule_CSFA_6_4 { facts := [.ministerSatisfiedCompellingReasonsExist] } = false := by decide
+theorem lift_CSFA_6_5_pos_1 : evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.ministerSatisfiedCompellingReasonsExist, .provinceSuspendedOrDeniedForClass, .wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament] } = true := by decide
+theorem lift_CSFA_6_5_neg_2 : evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.ministerSatisfiedCompellingReasonsExist, .wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament] } = false := by decide
+theorem lift_CSFA_6_5_neg_3 : evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.ministerSatisfiedCompellingReasonsExist, .provinceSuspendedOrDeniedForClass] } = false := by decide
+theorem lift_CSFA_6_5_pos_4 : evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.ministerSatisfiedCompellingReasonsExist, .provinceSuspendedOrDeniedForClass, .wouldConstituteRiskToIntegrityOfAssistance] } = true := by decide
+theorem lift_CSFA_6_5_pos_5 : evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.ministerSatisfiedCompellingReasonsExist, .provinceSuspendedOrDeniedForClass, .wouldExposeStudentsOrCrownToFinancialRisk] } = true := by decide
+theorem lift_CSFA_6_5_neg_6 : evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.provinceSuspendedOrDeniedForClass, .wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament] } = false := by decide
+
+theorem all_conditional_rules_lifted : (rules.filter (fun r => !r.conditions.isEmpty && r.csfaLaCond.isNone)).isEmpty = true := by decide
+theorem s2_1_prescribed_branches_mutually_exclusive_on_form : evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.isFormOrInfoGivenOnForm, .prescribedByRegulations] } = false ∧ evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.isFormOrInfoGivenOnForm, .prescribedByMinister] } = true ∧ evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.prescribedByMinister] } = false ∧ evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.prescribedByRegulations] } = true := by decide
+theorem s5_a_vi_one_year_nonpayment_boundary : evalRuleCsfaLaCond rule_CSFA_5A { facts := [.isPayableStudentLoanForPurchase], yearsWithoutBorrowerPayment := 0 } = false ∧ evalRuleCsfaLaCond rule_CSFA_5A { facts := [.isPayableStudentLoanForPurchase], yearsWithoutBorrowerPayment := 1 } = true := by decide
+theorem s5_c_maximum_amount_exact_boundary : evalRuleCsfaLaCond rule_CSFA_5C { facts := [.compliesWithRegulations, .applicationMadeByQualifyingStudent], requestedAssistanceCents := 1000, s12MaximumCents := 1000 } = true ∧ evalRuleCsfaLaCond rule_CSFA_5C { facts := [.compliesWithRegulations, .applicationMadeByQualifyingStudent], requestedAssistanceCents := 1001, s12MaximumCents := 1000 } = false := by decide
+theorem s6_2_2_two_business_days_deposit_boundary : evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.isPublicMoney, .collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 2 } = true ∧ evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.isPublicMoney, .collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 3 } = false := by decide
+theorem s6_31_requires_outside_canada : ∀ c : CsfaLaCase, c.facts.contains .designatedInstitutionOutsideCanada = false → evalRuleCsfaLaCond rule_CSFA_6_31 c = false := by intro c h; dsimp only [evalRuleCsfaLaCond, rule_CSFA_6_31, evalCsfaLaCond]; rw [h]; rfl
+theorem s6_5_requires_prior_provincial_suspension_unlike_s6_4 : evalRuleCsfaLaCond rule_CSFA_6_4 { facts := [.ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToSignificantFinancialRisk] } = true ∧ evalRuleCsfaLaCond rule_CSFA_6_4 { facts := [.ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToFinancialRisk] } = false ∧ evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToFinancialRisk] } = false ∧ evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.provinceSuspendedOrDeniedForClass, .ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToFinancialRisk] } = true := by decide
 
 end CaLaw.Rules.CsfaLoansAgreements

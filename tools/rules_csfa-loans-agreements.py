@@ -3,6 +3,8 @@
 # Reader: Muse Spark (Meta family), blind bilingual second reading
 #   (separate run; sees only the draft data, the full provision text
 #   EN and FR, and docs/rule-shape.md)
+# Drafting family: Google Gemini 4 Neon (via Antigravity; Lift claim #989)
+# Reading family: Anthropic Claude Fable 5.2 (via Claude Code CLI; cross-family second reading of lift)
 """Rules block csfa-loans-agreements: Canada Student Financial
 Assistance Act (S-22.7), ss. 2 to 6.5 (the s. 2 definitions, the
 designation of appropriate authorities and designated educational
@@ -1197,6 +1199,187 @@ def section_texts(path):
     return out
 
 
+CSFA_LA_CONDS = {
+    'CSFA-D-APPROPRIATE-AUTHORITY': '.fact .authorityDesignatedForProvinceUnderS3_1',
+    'CSFA-D-DESIGNATED-INSTITUTION': '.or (.fact .institutionDesignatedUnderS3_1) (.fact .specifiedEducationalInstitutionUnderCSLA)',
+    'CSFA-D-LENDER': '.and (.or (.fact .isBankActFinancialInstitution) (.fact .isOtherCorporation)) (.fact .isPartyToS5AgreementWithMinister)',
+    'CSFA-D-MINISTER': '.and (.fact .isMemberOfPrivyCouncilForCanada) (.fact .designatedByGovernorInCouncilAsMinister)',
+    'CSFA-D-PRESCRIBED': '.or (.and (.fact .isFormOrInfoGivenOnForm) (.fact .prescribedByMinister)) (.and (.not (.fact .isFormOrInfoGivenOnForm)) (.fact .prescribedByRegulations))',
+    'CSFA-D-QUALIFYING-STUDENT': '.and (.or (.fact .isCanadianCitizen) (.or (.fact .isRegisteredIndianUnderIndianAct) (.or (.fact .isPermanentResidentUnderIRPA) (.fact .isProtectedPersonUnderIRPA)))) (.and (.or (.fact .qualifiedForEnrolmentAtDesignatedInstitution) (.fact .enrolledAtDesignatedInstitution)) (.and (.or (.fact .isFullTimeStudent) (.fact .isPartTimeStudent)) (.and (.fact .periodOfStudiesAtPostSecondaryLevel) (.fact .intendsToAttendDesignatedInstitutionIfFinanciallyPossible))))',
+    'CSFA-D-BORROWER': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-CONSOLIDATED-AGREEMENT': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-COURSE': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-FINANCIAL-ASSISTANCE': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-FT-STUDENT': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-LOAN-YEAR': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-PT-STUDENT': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-PERIOD-OF-STUDIES': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-POST-SECONDARY-LEVEL': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-PROGRAM-OF-STUDIES': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-STUDENT-LOAN': '.fact .meaningAssignedByRegulations',
+    'CSFA-D-STUDENT-LOAN-AGREEMENT': '.fact .meaningAssignedByRegulations',
+    'CSFA-2-3': '.fact .usedInRespectOfLoanYearBeforeS2InForce',
+    'CSFA-4-3': '.fact .directiveGivenUnderS4_2',
+    'CSFA-5': '.and (.fact .ministerConsidersAgreementAppropriate) (.fact .ministerOfFinanceConcurs)',
+    'CSFA-5A': '.or (.fact .isPreApr2023S7_1InterestEquivalent) (.or (.fact .isPreApr2023Reg15_1_nInterestEquivalent) (.or (.fact .isPrincipalAndInterestTerminatedUnderS10OrS11) (.or (.fact .isAmountPaidUnderReg15_1_l) (.or (.fact .isRiskPremiumForLendingRisks) (.or (.and (.fact .isPayableStudentLoanForPurchase) (.yearsWithoutPaymentAtLeast 1)) (.or (.fact .isAdjustedAmountForLenderInadvertentError) (.or (.and (.fact .isLossOnFullTimeStudentLoan) (.and (.fact .insolvencyEventBeforeMonthFollowingFtCessation) (.or (.fact .biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder) (.or (.fact .biaDiv1Or2ProposalApprovedOrDeemedApproved) (.or (.fact .biaPartXConsolidationOrderGranted) (.fact .provincialOrderlyPaymentOfDebtsReliefGranted)))))) (.fact .isOtherAmountMinisterConsidersAppropriate))))))))',
+    'CSFA-5C': '.and (.fact .compliesWithRegulations) (.and (.fact .applicationMadeByQualifyingStudent) (.amountNotExceedingS12Max))',
+    'CSFA-6.1-2': '.fact .termsCouldHaveFinancialImpactOnCrown',
+    'CSFA-D-SERVICE-PROVIDER': '.and (.or (.fact .incorporatedUnderFederalLaw) (.fact .incorporatedUnderProvincialLaw)) (.fact .carriesOnBusinessInCanada)',
+    'CSFA-6.2-1': '.and (.fact .counterpartyIsServiceProvider) (.fact .agreementRespectsAdministrationOfMinisterLoansOrAssistance)',
+    'CSFA-6.2-2': '.and (.fact .isPublicMoney) (.and (.fact .collectedOrReceivedElectronicallyUnderS6_2_1Agreement) (.and (.or (.fact .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest) (.fact .isInterestReceivedByServiceProviderOnSuchMoney)) (.businessDaysSinceCollectionAtMost 2)))',
+    'CSFA-6.31': '.and (.fact .designatedInstitutionOutsideCanada) (.and (.fact .institutionIsPrivate) (.and (.fact .institutionIsForProfit) (.fact .institutionOffersPostSecondaryCourses)))',
+    'CSFA-6.4': '.and (.fact .ministerSatisfiedCompellingReasonsExist) (.or (.fact .wouldFacilitateInstitutionOffenceUnderActOfParliament) (.fact .wouldExposeStudentsOrCrownToSignificantFinancialRisk))',
+    'CSFA-6.5': '.and (.fact .provinceSuspendedOrDeniedForClass) (.and (.fact .ministerSatisfiedCompellingReasonsExist) (.or (.fact .wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament) (.or (.fact .wouldConstituteRiskToIntegrityOfAssistance) (.fact .wouldExposeStudentsOrCrownToFinancialRisk))))',
+}
+
+LIFT_WITNESSES = [
+    ('lift_CSFA_D_APPROPRIATE_AUTHORITY_pos_1', 'rule_CSFA_D_APPROPRIATE_AUTHORITY', '{ facts := [.authorityDesignatedForProvinceUnderS3_1] }', 'true'),
+    ('lift_CSFA_D_APPROPRIATE_AUTHORITY_neg_2', 'rule_CSFA_D_APPROPRIATE_AUTHORITY', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_DESIGNATED_INSTITUTION_pos_1', 'rule_CSFA_D_DESIGNATED_INSTITUTION', '{ facts := [.institutionDesignatedUnderS3_1] }', 'true'),
+    ('lift_CSFA_D_DESIGNATED_INSTITUTION_neg_2', 'rule_CSFA_D_DESIGNATED_INSTITUTION', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_DESIGNATED_INSTITUTION_pos_3', 'rule_CSFA_D_DESIGNATED_INSTITUTION', '{ facts := [.specifiedEducationalInstitutionUnderCSLA] }', 'true'),
+    ('lift_CSFA_D_LENDER_pos_1', 'rule_CSFA_D_LENDER', '{ facts := [.isBankActFinancialInstitution, .isPartyToS5AgreementWithMinister] }', 'true'),
+    ('lift_CSFA_D_LENDER_neg_2', 'rule_CSFA_D_LENDER', '{ facts := [.isPartyToS5AgreementWithMinister] }', 'false'),
+    ('lift_CSFA_D_LENDER_pos_3', 'rule_CSFA_D_LENDER', '{ facts := [.isOtherCorporation, .isPartyToS5AgreementWithMinister] }', 'true'),
+    ('lift_CSFA_D_LENDER_neg_4', 'rule_CSFA_D_LENDER', '{ facts := [.isBankActFinancialInstitution] }', 'false'),
+    ('lift_CSFA_D_MINISTER_pos_1', 'rule_CSFA_D_MINISTER', '{ facts := [.designatedByGovernorInCouncilAsMinister, .isMemberOfPrivyCouncilForCanada] }', 'true'),
+    ('lift_CSFA_D_MINISTER_neg_2', 'rule_CSFA_D_MINISTER', '{ facts := [.designatedByGovernorInCouncilAsMinister] }', 'false'),
+    ('lift_CSFA_D_MINISTER_neg_3', 'rule_CSFA_D_MINISTER', '{ facts := [.isMemberOfPrivyCouncilForCanada] }', 'false'),
+    ('lift_CSFA_D_PRESCRIBED_pos_1', 'rule_CSFA_D_PRESCRIBED', '{ facts := [.isFormOrInfoGivenOnForm, .prescribedByMinister, .prescribedByRegulations] }', 'true'),
+    ('lift_CSFA_D_PRESCRIBED_neg_2', 'rule_CSFA_D_PRESCRIBED', '{ facts := [.prescribedByMinister] }', 'false'),
+    ('lift_CSFA_D_PRESCRIBED_neg_3', 'rule_CSFA_D_PRESCRIBED', '{ facts := [.isFormOrInfoGivenOnForm, .prescribedByRegulations] }', 'false'),
+    ('lift_CSFA_D_PRESCRIBED_pos_4', 'rule_CSFA_D_PRESCRIBED', '{ facts := [.prescribedByMinister, .prescribedByRegulations] }', 'true'),
+    ('lift_CSFA_D_QUALIFYING_STUDENT_pos_1', 'rule_CSFA_D_QUALIFYING_STUDENT', '{ facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isCanadianCitizen, .isFullTimeStudent, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] }', 'true'),
+    ('lift_CSFA_D_QUALIFYING_STUDENT_neg_2', 'rule_CSFA_D_QUALIFYING_STUDENT', '{ facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isFullTimeStudent, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] }', 'false'),
+    ('lift_CSFA_D_QUALIFYING_STUDENT_pos_3', 'rule_CSFA_D_QUALIFYING_STUDENT', '{ facts := [.enrolledAtDesignatedInstitution, .intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isPartTimeStudent, .isPermanentResidentUnderIRPA, .periodOfStudiesAtPostSecondaryLevel] }', 'true'),
+    ('lift_CSFA_D_QUALIFYING_STUDENT_neg_4', 'rule_CSFA_D_QUALIFYING_STUDENT', '{ facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isCanadianCitizen, .isFullTimeStudent, .qualifiedForEnrolmentAtDesignatedInstitution] }', 'false'),
+    ('lift_CSFA_D_QUALIFYING_STUDENT_pos_5', 'rule_CSFA_D_QUALIFYING_STUDENT', '{ facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isFullTimeStudent, .isRegisteredIndianUnderIndianAct, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] }', 'true'),
+    ('lift_CSFA_D_QUALIFYING_STUDENT_pos_6', 'rule_CSFA_D_QUALIFYING_STUDENT', '{ facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isFullTimeStudent, .isProtectedPersonUnderIRPA, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] }', 'true'),
+    ('lift_CSFA_D_QUALIFYING_STUDENT_neg_7', 'rule_CSFA_D_QUALIFYING_STUDENT', '{ facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isCanadianCitizen, .isFullTimeStudent, .periodOfStudiesAtPostSecondaryLevel] }', 'false'),
+    ('lift_CSFA_D_QUALIFYING_STUDENT_neg_8', 'rule_CSFA_D_QUALIFYING_STUDENT', '{ facts := [.intendsToAttendDesignatedInstitutionIfFinanciallyPossible, .isCanadianCitizen, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] }', 'false'),
+    ('lift_CSFA_D_QUALIFYING_STUDENT_neg_9', 'rule_CSFA_D_QUALIFYING_STUDENT', '{ facts := [.isCanadianCitizen, .isFullTimeStudent, .periodOfStudiesAtPostSecondaryLevel, .qualifiedForEnrolmentAtDesignatedInstitution] }', 'false'),
+    ('lift_CSFA_D_BORROWER_pos_1', 'rule_CSFA_D_BORROWER', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_BORROWER_neg_2', 'rule_CSFA_D_BORROWER', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_CONSOLIDATED_AGREEMENT_pos_1', 'rule_CSFA_D_CONSOLIDATED_AGREEMENT', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_CONSOLIDATED_AGREEMENT_neg_2', 'rule_CSFA_D_CONSOLIDATED_AGREEMENT', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_COURSE_pos_1', 'rule_CSFA_D_COURSE', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_COURSE_neg_2', 'rule_CSFA_D_COURSE', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_FINANCIAL_ASSISTANCE_pos_1', 'rule_CSFA_D_FINANCIAL_ASSISTANCE', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_FINANCIAL_ASSISTANCE_neg_2', 'rule_CSFA_D_FINANCIAL_ASSISTANCE', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_FT_STUDENT_pos_1', 'rule_CSFA_D_FT_STUDENT', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_FT_STUDENT_neg_2', 'rule_CSFA_D_FT_STUDENT', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_LOAN_YEAR_pos_1', 'rule_CSFA_D_LOAN_YEAR', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_LOAN_YEAR_neg_2', 'rule_CSFA_D_LOAN_YEAR', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_PT_STUDENT_pos_1', 'rule_CSFA_D_PT_STUDENT', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_PT_STUDENT_neg_2', 'rule_CSFA_D_PT_STUDENT', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_PERIOD_OF_STUDIES_pos_1', 'rule_CSFA_D_PERIOD_OF_STUDIES', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_PERIOD_OF_STUDIES_neg_2', 'rule_CSFA_D_PERIOD_OF_STUDIES', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_POST_SECONDARY_LEVEL_pos_1', 'rule_CSFA_D_POST_SECONDARY_LEVEL', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_POST_SECONDARY_LEVEL_neg_2', 'rule_CSFA_D_POST_SECONDARY_LEVEL', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_PROGRAM_OF_STUDIES_pos_1', 'rule_CSFA_D_PROGRAM_OF_STUDIES', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_PROGRAM_OF_STUDIES_neg_2', 'rule_CSFA_D_PROGRAM_OF_STUDIES', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_STUDENT_LOAN_pos_1', 'rule_CSFA_D_STUDENT_LOAN', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_STUDENT_LOAN_neg_2', 'rule_CSFA_D_STUDENT_LOAN', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_STUDENT_LOAN_AGREEMENT_pos_1', 'rule_CSFA_D_STUDENT_LOAN_AGREEMENT', '{ facts := [.meaningAssignedByRegulations] }', 'true'),
+    ('lift_CSFA_D_STUDENT_LOAN_AGREEMENT_neg_2', 'rule_CSFA_D_STUDENT_LOAN_AGREEMENT', '{ facts := [] }', 'false'),
+    ('lift_CSFA_2_3_pos_1', 'rule_CSFA_2_3', '{ facts := [.usedInRespectOfLoanYearBeforeS2InForce] }', 'true'),
+    ('lift_CSFA_2_3_neg_2', 'rule_CSFA_2_3', '{ facts := [] }', 'false'),
+    ('lift_CSFA_4_3_pos_1', 'rule_CSFA_4_3', '{ facts := [.directiveGivenUnderS4_2] }', 'true'),
+    ('lift_CSFA_4_3_neg_2', 'rule_CSFA_4_3', '{ facts := [] }', 'false'),
+    ('lift_CSFA_5_pos_1', 'rule_CSFA_5', '{ facts := [.ministerConsidersAgreementAppropriate, .ministerOfFinanceConcurs] }', 'true'),
+    ('lift_CSFA_5_neg_2', 'rule_CSFA_5', '{ facts := [.ministerOfFinanceConcurs] }', 'false'),
+    ('lift_CSFA_5_neg_3', 'rule_CSFA_5', '{ facts := [.ministerConsidersAgreementAppropriate] }', 'false'),
+    ('lift_CSFA_5A_pos_1', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isPreApr2023S7_1InterestEquivalent] }', 'true'),
+    ('lift_CSFA_5A_neg_2', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation] }', 'false'),
+    ('lift_CSFA_5A_pos_3', 'rule_CSFA_5A', '{ facts := [.biaPartXConsolidationOrderGranted, .insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan], yearsWithoutBorrowerPayment := 1 }', 'true'),
+    ('lift_CSFA_5A_neg_4', 'rule_CSFA_5A', '{ facts := [.insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan, .isPayableStudentLoanForPurchase] }', 'false'),
+    ('lift_CSFA_5A_pos_5', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isPayableStudentLoanForPurchase], yearsWithoutBorrowerPayment := 1 }', 'true'),
+    ('lift_CSFA_5A_pos_6', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isPreApr2023Reg15_1_nInterestEquivalent] }', 'true'),
+    ('lift_CSFA_5A_pos_7', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isPrincipalAndInterestTerminatedUnderS10OrS11] }', 'true'),
+    ('lift_CSFA_5A_pos_8', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isAmountPaidUnderReg15_1_l] }', 'true'),
+    ('lift_CSFA_5A_pos_9', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isRiskPremiumForLendingRisks] }', 'true'),
+    ('lift_CSFA_5A_pos_10', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isAdjustedAmountForLenderInadvertentError], yearsWithoutBorrowerPayment := 1 }', 'true'),
+    ('lift_CSFA_5A_pos_11', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan], yearsWithoutBorrowerPayment := 1 }', 'true'),
+    ('lift_CSFA_5A_pos_12', 'rule_CSFA_5A', '{ facts := [.biaDiv1Or2ProposalApprovedOrDeemedApproved, .insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan], yearsWithoutBorrowerPayment := 1 }', 'true'),
+    ('lift_CSFA_5A_pos_13', 'rule_CSFA_5A', '{ facts := [.insolvencyEventBeforeMonthFollowingFtCessation, .isLossOnFullTimeStudentLoan, .provincialOrderlyPaymentOfDebtsReliefGranted], yearsWithoutBorrowerPayment := 1 }', 'true'),
+    ('lift_CSFA_5A_pos_14', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation, .isOtherAmountMinisterConsidersAppropriate], yearsWithoutBorrowerPayment := 1 }', 'true'),
+    ('lift_CSFA_5A_neg_15', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .isLossOnFullTimeStudentLoan] }', 'false'),
+    ('lift_CSFA_5A_neg_16', 'rule_CSFA_5A', '{ facts := [.biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder, .insolvencyEventBeforeMonthFollowingFtCessation], yearsWithoutBorrowerPayment := 1 }', 'false'),
+    ('lift_CSFA_5C_pos_1', 'rule_CSFA_5C', '{ facts := [.applicationMadeByQualifyingStudent, .compliesWithRegulations], requestedAssistanceCents := 1000, s12MaximumCents := 1000 }', 'true'),
+    ('lift_CSFA_5C_neg_2', 'rule_CSFA_5C', '{ facts := [.applicationMadeByQualifyingStudent], requestedAssistanceCents := 1000, s12MaximumCents := 1000 }', 'false'),
+    ('lift_CSFA_5C_neg_3', 'rule_CSFA_5C', '{ facts := [.compliesWithRegulations], requestedAssistanceCents := 1000, s12MaximumCents := 1000 }', 'false'),
+    ('lift_CSFA_5C_neg_4', 'rule_CSFA_5C', '{ facts := [.applicationMadeByQualifyingStudent, .compliesWithRegulations], requestedAssistanceCents := 1001, s12MaximumCents := 1000 }', 'false'),
+    ('lift_CSFA_6_1_2_pos_1', 'rule_CSFA_6_1_2', '{ facts := [.termsCouldHaveFinancialImpactOnCrown] }', 'true'),
+    ('lift_CSFA_6_1_2_neg_2', 'rule_CSFA_6_1_2', '{ facts := [] }', 'false'),
+    ('lift_CSFA_D_SERVICE_PROVIDER_pos_1', 'rule_CSFA_D_SERVICE_PROVIDER', '{ facts := [.carriesOnBusinessInCanada, .incorporatedUnderFederalLaw] }', 'true'),
+    ('lift_CSFA_D_SERVICE_PROVIDER_neg_2', 'rule_CSFA_D_SERVICE_PROVIDER', '{ facts := [.carriesOnBusinessInCanada] }', 'false'),
+    ('lift_CSFA_D_SERVICE_PROVIDER_pos_3', 'rule_CSFA_D_SERVICE_PROVIDER', '{ facts := [.carriesOnBusinessInCanada, .incorporatedUnderProvincialLaw] }', 'true'),
+    ('lift_CSFA_D_SERVICE_PROVIDER_neg_4', 'rule_CSFA_D_SERVICE_PROVIDER', '{ facts := [.incorporatedUnderFederalLaw] }', 'false'),
+    ('lift_CSFA_6_2_1_pos_1', 'rule_CSFA_6_2_1', '{ facts := [.agreementRespectsAdministrationOfMinisterLoansOrAssistance, .counterpartyIsServiceProvider] }', 'true'),
+    ('lift_CSFA_6_2_1_neg_2', 'rule_CSFA_6_2_1', '{ facts := [.agreementRespectsAdministrationOfMinisterLoansOrAssistance] }', 'false'),
+    ('lift_CSFA_6_2_1_neg_3', 'rule_CSFA_6_2_1', '{ facts := [.counterpartyIsServiceProvider] }', 'false'),
+    ('lift_CSFA_6_2_2_pos_1', 'rule_CSFA_6_2_2', '{ facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isPublicMoney, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 2 }', 'true'),
+    ('lift_CSFA_6_2_2_neg_2', 'rule_CSFA_6_2_2', '{ facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 2 }', 'false'),
+    ('lift_CSFA_6_2_2_neg_3', 'rule_CSFA_6_2_2', '{ facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isPublicMoney], businessDaysSinceCollection := 2 }', 'false'),
+    ('lift_CSFA_6_2_2_neg_4', 'rule_CSFA_6_2_2', '{ facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isPublicMoney, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 3 }', 'false'),
+    ('lift_CSFA_6_2_2_pos_5', 'rule_CSFA_6_2_2', '{ facts := [.collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isInterestReceivedByServiceProviderOnSuchMoney, .isPublicMoney], businessDaysSinceCollection := 2 }', 'true'),
+    ('lift_CSFA_6_2_2_neg_6', 'rule_CSFA_6_2_2', '{ facts := [.isPublicMoney, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 2 }', 'false'),
+    ('lift_CSFA_6_31_pos_1', 'rule_CSFA_6_31', '{ facts := [.designatedInstitutionOutsideCanada, .institutionIsForProfit, .institutionIsPrivate, .institutionOffersPostSecondaryCourses] }', 'true'),
+    ('lift_CSFA_6_31_neg_2', 'rule_CSFA_6_31', '{ facts := [.institutionIsForProfit, .institutionIsPrivate, .institutionOffersPostSecondaryCourses] }', 'false'),
+    ('lift_CSFA_6_31_neg_3', 'rule_CSFA_6_31', '{ facts := [.designatedInstitutionOutsideCanada, .institutionIsPrivate, .institutionOffersPostSecondaryCourses] }', 'false'),
+    ('lift_CSFA_6_31_neg_4', 'rule_CSFA_6_31', '{ facts := [.designatedInstitutionOutsideCanada, .institutionIsForProfit, .institutionOffersPostSecondaryCourses] }', 'false'),
+    ('lift_CSFA_6_31_neg_5', 'rule_CSFA_6_31', '{ facts := [.designatedInstitutionOutsideCanada, .institutionIsForProfit, .institutionIsPrivate] }', 'false'),
+    ('lift_CSFA_6_4_pos_1', 'rule_CSFA_6_4', '{ facts := [.ministerSatisfiedCompellingReasonsExist, .wouldFacilitateInstitutionOffenceUnderActOfParliament] }', 'true'),
+    ('lift_CSFA_6_4_neg_2', 'rule_CSFA_6_4', '{ facts := [.wouldFacilitateInstitutionOffenceUnderActOfParliament] }', 'false'),
+    ('lift_CSFA_6_4_pos_3', 'rule_CSFA_6_4', '{ facts := [.ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToSignificantFinancialRisk] }', 'true'),
+    ('lift_CSFA_6_4_neg_4', 'rule_CSFA_6_4', '{ facts := [.ministerSatisfiedCompellingReasonsExist] }', 'false'),
+    ('lift_CSFA_6_5_pos_1', 'rule_CSFA_6_5', '{ facts := [.ministerSatisfiedCompellingReasonsExist, .provinceSuspendedOrDeniedForClass, .wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament] }', 'true'),
+    ('lift_CSFA_6_5_neg_2', 'rule_CSFA_6_5', '{ facts := [.ministerSatisfiedCompellingReasonsExist, .wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament] }', 'false'),
+    ('lift_CSFA_6_5_neg_3', 'rule_CSFA_6_5', '{ facts := [.ministerSatisfiedCompellingReasonsExist, .provinceSuspendedOrDeniedForClass] }', 'false'),
+    ('lift_CSFA_6_5_pos_4', 'rule_CSFA_6_5', '{ facts := [.ministerSatisfiedCompellingReasonsExist, .provinceSuspendedOrDeniedForClass, .wouldConstituteRiskToIntegrityOfAssistance] }', 'true'),
+    ('lift_CSFA_6_5_pos_5', 'rule_CSFA_6_5', '{ facts := [.ministerSatisfiedCompellingReasonsExist, .provinceSuspendedOrDeniedForClass, .wouldExposeStudentsOrCrownToFinancialRisk] }', 'true'),
+    ('lift_CSFA_6_5_neg_6', 'rule_CSFA_6_5', '{ facts := [.provinceSuspendedOrDeniedForClass, .wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament] }', 'false'),
+]
+
+STRUCTURAL_THEOREMS = [
+    (
+        "all_conditional_rules_lifted",
+        "(rules.filter (fun r => !r.conditions.isEmpty && r.csfaLaCond.isNone)).isEmpty = true",
+        "by decide",
+    ),
+    (
+        "s2_1_prescribed_branches_mutually_exclusive_on_form",
+        "evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.isFormOrInfoGivenOnForm, .prescribedByRegulations] } = false ∧ evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.isFormOrInfoGivenOnForm, .prescribedByMinister] } = true ∧ evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.prescribedByMinister] } = false ∧ evalRuleCsfaLaCond rule_CSFA_D_PRESCRIBED { facts := [.prescribedByRegulations] } = true",
+        "by decide",
+    ),
+    (
+        "s5_a_vi_one_year_nonpayment_boundary",
+        "evalRuleCsfaLaCond rule_CSFA_5A { facts := [.isPayableStudentLoanForPurchase], yearsWithoutBorrowerPayment := 0 } = false ∧ evalRuleCsfaLaCond rule_CSFA_5A { facts := [.isPayableStudentLoanForPurchase], yearsWithoutBorrowerPayment := 1 } = true",
+        "by decide",
+    ),
+    (
+        "s5_c_maximum_amount_exact_boundary",
+        "evalRuleCsfaLaCond rule_CSFA_5C { facts := [.compliesWithRegulations, .applicationMadeByQualifyingStudent], requestedAssistanceCents := 1000, s12MaximumCents := 1000 } = true ∧ evalRuleCsfaLaCond rule_CSFA_5C { facts := [.compliesWithRegulations, .applicationMadeByQualifyingStudent], requestedAssistanceCents := 1001, s12MaximumCents := 1000 } = false",
+        "by decide",
+    ),
+    (
+        "s6_2_2_two_business_days_deposit_boundary",
+        "evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.isPublicMoney, .collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 2 } = true ∧ evalRuleCsfaLaCond rule_CSFA_6_2_2 { facts := [.isPublicMoney, .collectedOrReceivedElectronicallyUnderS6_2_1Agreement, .isRepaidAssistanceOrCslaGuaranteedLoanOrInterest], businessDaysSinceCollection := 3 } = false",
+        "by decide",
+    ),
+    (
+        "s6_31_requires_outside_canada",
+        "∀ c : CsfaLaCase, c.facts.contains .designatedInstitutionOutsideCanada = false → evalRuleCsfaLaCond rule_CSFA_6_31 c = false",
+        "by intro c h; dsimp only [evalRuleCsfaLaCond, rule_CSFA_6_31, evalCsfaLaCond]; rw [h]; rfl",
+    ),
+    (
+        "s6_5_requires_prior_provincial_suspension_unlike_s6_4",
+        "evalRuleCsfaLaCond rule_CSFA_6_4 { facts := [.ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToSignificantFinancialRisk] } = true ∧ evalRuleCsfaLaCond rule_CSFA_6_4 { facts := [.ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToFinancialRisk] } = false ∧ evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToFinancialRisk] } = false ∧ evalRuleCsfaLaCond rule_CSFA_6_5 { facts := [.provinceSuspendedOrDeniedForClass, .ministerSatisfiedCompellingReasonsExist, .wouldExposeStudentsOrCrownToFinancialRisk] } = true",
+        "by decide",
+    ),
+]
+
+
 def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -1261,7 +1444,11 @@ def render(rules, labels, definition_ids, path):
         lines.append("    formula := none,")
         lines.append("    amounts := [],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r["id"] in CSFA_LA_CONDS:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    csfaLaCond := some ({CSFA_LA_CONDS[r['id']]}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1293,6 +1480,14 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    for tname, rname, case_lean, exp_lean in LIFT_WITNESSES:
+        lines.append(
+            f"theorem {tname} : evalRuleCsfaLaCond {rname} {case_lean} = {exp_lean} := by decide"
+        )
+    lines.append("")
+    for tname, stmt, proof in STRUCTURAL_THEOREMS:
+        lines.append(f"theorem {tname} : {stmt} := {proof}")
     lines.append("")
     lines.append("end CaLaw.Rules.CsfaLoansAgreements")
     lines.append("")
