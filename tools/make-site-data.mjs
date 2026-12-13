@@ -487,7 +487,15 @@ const federalPicture = {
       // A definition is closed when the term is defined somewhere in
       // its Act family, the F2 family scope in results/counts.json.
       definitionsClosed: layer1Closure?.definitionsClosed ?? (fc.defRefs - (fc.defRefsFamily?.scope_family?.faults ?? fc.faults?.defRefs ?? 0)),
-      definitionsTotal: fc.defRefs,
+      // Richardson's ruling, Dec 13, 2026: the references with no
+      // federal definition (definitionsOpen in the overlay) were
+      // never closable inside federal scope, so they do not sit in
+      // the bar's total. With the overlay, the federal-scope total
+      // is the closed count itself, and the open count rides on its
+      // own field for its own line on the page. Without the overlay,
+      // the total stays the raw counts file total.
+      definitionsTotal: layer1Closure ? layer1Closure.definitionsClosed : fc.defRefs,
+      ...(layer1Closure ? { definitionsNoFederal: layer1Closure.definitionsOpen ?? 0 } : {}),
       duplicatesFederal: fc.faults?.duplicates ?? 0,
       danglingRefs: (fc.faults?.internal ?? 0) + (fc.faults?.externalBreakdown?.notInIndex ?? 0),
       refsToTombstones: fc.refsToTombstones ?? 0,
