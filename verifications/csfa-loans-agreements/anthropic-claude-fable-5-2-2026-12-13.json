@@ -1,0 +1,3024 @@
+{
+  "block": "csfa-loans-agreements",
+  "act": "Canada Student Financial Assistance Act (S-22.7)",
+  "layer": "cross-family-judge",
+  "layerNote": "The block's registry entry records the drafter's family in its notes: 'Independent blind bilingual second reading (Muse Spark, same family as drafter Muse Spark; no cross-family judge yet)'. The drafter is Muse Spark; this judge is Anthropic Claude, a different family, so the run is filed as cross-family-judge.",
+  "who": "independent blind bilingual judge, Anthropic Claude Fable 5.2 (claude-fable-5-2)",
+  "model": "claude-fable-5-2",
+  "date": "2026-12-13",
+  "sourceVersion": "Canada Student Financial Assistance Act, S-22.7.xml, English and French, lims:pit-date 2026-03-26 (lastAmendedDate 2026-03-26, current-date 2026-03-31), from laws-lois-xml commit 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (Laws Site Update 2026-12-11). The block's registry entry names the file ('against S-22.7.xml EN/FR') but records no consolidation date; all 46 quotes and all 5 edge words were confirmed verbatim against this snapshot, so the packets match the text the block was encoded from.",
+  "packetPath": "scratch/packets/<rule-id>.json in the operator's output directory (one packet per rule, built by scratch/build_verdicts.py from results/csfa-loans-agreements-rules.json, the S-22.7 XML in both languages, the slice's golden and combination theorems, and the registry entry; not committed to the repository)",
+  "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each judged against the English and the French text of ss. 2 to 6.5; bilingual pass on all 46 rules. Rules judged as they stand at checkout commit 87b8f95.",
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run in this environment (the operator skipped it), so the slice's kernel theorems, its 5 golden theorems and its 5 combination theorems were read but not re-checked",
+    "the block's own golden check: its goldens are Lean theorems inside the slice and depend on the build that was not run; tools/check_golden.py --committed-only passed but reports nothing specific to this block",
+    "accounting as a block layer: the block has no accounting vars file in tools/; the tool was run without one and its 11 flags are attached as findings of that layer and were not re-decided",
+    "comparator accounting, boundary suites, combination properties and boundary evaluation: not applicable, the block has no typed formulas",
+    "French version of the definition of 'prescribed': there is none (English-only definition); the French version of every other rule was judged",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure: the regulations under the Act, the Canada Student Loans Act, Bank Act, Immigration and Refugee Protection Act, Indian Act, Financial Administration Act, Bankruptcy and Insolvency Act, Statutory Instruments Act, the Receipt and Deposit of Public Money Regulations, 1997, and ss. 7, 10, 11, 12 and 15 of the Act (s. 14 was read only to see whether 'service provider' is used outside s. 6.2)",
+    "versions after the pinned date (lims:pit-date 2026-03-26)"
+  ],
+  "mechanical": {
+    "leanBuild": {
+      "status": "not run",
+      "note": "lake build CaLaw was not run in this environment; nothing in this file should be read as saying it passed"
+    },
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "note": "repository-wide structural goldens; no line is specific to this block"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/csfa-loans-agreements-rules.json --xml src-data/laws-lois-xml/eng/acts/S-22.7.xml --out <output dir>/scratch/accounting-report.json",
+      "exit": 1,
+      "note": "Run WITHOUT a vars file: this block has none in tools/. Exit 1 means unaccounted items were reported. They are attached here as findings of the accounting layer and are not re-decided. The field verdicts in this file are the judge's own reading; where a reading-level verdict touches a flagged item, the field reason says so.",
+      "summary": "accounting: 46 rules, 11 unaccounted items",
+      "unaccounted": [
+        "CSFA-3-1A [defLinks/D1] defined term 'minister' is used in the provision text but its definition (CSFA-D-MINISTER) is not linked",
+        "CSFA-5 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...respect of payments made to the lender by the minister; (c) subject to the regulations, the circumstances in which the lender is, on applica...",
+        "CSFA-5 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...kruptcy and insolvency act that is filed and not cancelled, is deemed under that act, by reason of circumstances occurring before that follo...",
+        "CSFA-5 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...ivision i or ii of part iii of that act that is approved or deemed to be approved by a court under that act, (c) is granted a consolidation ...",
+        "CSFA-5 [defLinks/D1] defined term 'qualifying student' is used in the provision text but its definition (CSFA-D-QUALIFYING-STUDENT) is not linked",
+        "CSFA-5A [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...kruptcy and insolvency act that is filed and not cancelled, is deemed under that act, by reason of circumstances occurring before that follo...",
+        "CSFA-5A [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...ivision i or ii of part iii of that act that is approved or deemed to be approved by a court under that act, (c) is granted a consolidation ...",
+        "CSFA-5B [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...ivision i or ii of part iii of that act that is approved or deemed to be approved by a court under that act,...",
+        "CSFA-6.1-2 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...ve a financial impact on her majesty in right of canada are subject to approval by the governor in council, on the recommendation of the min...",
+        "CSFA-D-SERVICE-PROVIDER [defLinks/D1] defined term 'minister' is used in the provision text but its definition (CSFA-D-MINISTER) is not linked",
+        "CSFA-6.2-2 [defLinks/D1] defined term 'business day' is used in the provision text but its definition (CSFA-6.2-3) is not linked"
+      ]
+    },
+    "judgeSubstringCheck": {
+      "note": "the judge's own read-only check, not a project tool: 46 of 46 quotes and 5 of 5 edge words are verbatim (whitespace-normalised) substrings of the English section text; 81 definition links all resolve to rules in the block; kinds are 22 definition, 11 power, 8 permission, 3 duty, 2 applicationGate, as the registry says"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CSFA-D-APPROPRIATE-AUTHORITY",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The French definition is shorter (it does not repeat 'in respect of a province ... for the province'), but French s. 3(1) designates 'par province', so the two versions name the same authorities.",
+        "frenchAnchor": "Toute autorité désignée en vertu du paragraphe 3(1)"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes what 'appropriate authority' means; definition is the right kind.",
+          "anchor": "appropriate authority, in respect of a province, means"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A definition rule carries 'the Act' under the rule-shape convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement repeats the definition word for word, including the 'in respect of a province' qualifier and the pointer to subsection 3(1).",
+          "anchor": "means an appropriate authority designated for the province pursuant to subsection 3(1)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The single condition (designated for the province under s. 3(1)) is the only test the definition sets.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The definition states no amount, rate or period; the empty list is right.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed by this definition; no formula is right.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The definition has no 'subject to', 'despite', 'does not apply' or deeming words; the empty edge list is right.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The definition uses no other defined term (it refers to s. 3(1) by number); no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-DESIGNATED-INSTITUTION",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English says the term 'means' an institution designated under s. 3(1) 'and includes' a Canada Student Loans Act institution; French puts the two as alternatives joined by 'ou'. Both give the same extension (either source suffices), so the shared meaning is the union and the rule's English-form encoding matches it. I see no need for escalation on this point; the statement's own 'marked contestable' flag can be closed on that basis.",
+        "frenchAnchor": "Établissement d’enseignement agréé conformément au paragraphe 3(1) ou au sens de la Loi fédérale sur les prêts aux étudiants."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the meaning of 'designated educational institution'; definition is right.",
+          "anchor": "designated educational institution means"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule; 'the Act' is the conventional actor.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs are carried (designation under s. 3(1); inclusion of a specified educational institution under the Canada Student Loans Act), the outside-Act gap is named and the French structure is recorded.",
+          "anchor": "and includes a specified educational institution within the meaning of the"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two conditions are the two limbs of the definition and neither is narrowed.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or period appears in the definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'and includes' extends the term and overrides nothing; no edge is called for.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The definition's own words use no in-block defined term ('institution of learning' is not defined); no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "meaning of 'specified educational institution'",
+          "where": "Canada Student Loans Act (not in the packet)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-LENDER",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions have the same word order and the same open question whether the party-to-an-agreement words qualify both kinds of body; the rule reads them as qualifying both, which fits both texts.",
+        "frenchAnchor": "ou autre personne morale qui est partie à un accord conclu avec le ministre en vertu de l’article 5"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the meaning of 'lender'; definition is right.",
+          "anchor": "lender means"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement keeps both kinds of body and the party-to-a-section-5-agreement test and names the Bank Act gap. Its added commas read the agreement test as applying to both bodies; s. 5 ('enter into an agreement with any lender') supports that reading.",
+          "anchor": "that is a party to an agreement with the Minister entered into under section 5"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two conditions restate the two tests in the text without adding or dropping one.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount in the definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in the definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'Minister' is the one in-block defined term used and it is linked.",
+          "anchor": "an agreement with the Minister"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "meaning of 'financial institution'",
+          "where": "Bank Act (not in the packet)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-MINISTER",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French says the member 'chargé par le gouverneur en conseil de l’application de la présente loi'; same designation by the Governor in Council for the Act.",
+        "frenchAnchor": "chargé par le gouverneur en conseil de l’application de la présente loi"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes who 'Minister' is; definition is right.",
+          "anchor": "Minister means such member"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement of the definition.",
+          "anchor": "as may be designated by the Governor in Council as the Minister for the purposes of this Act"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Privy Council membership and designation by the Governor in Council are the two elements of the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount in the definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other defined term is used; none linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-PRESCRIBED",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "The English text marks this definition as English only and French s. 2(1) has no matching entry, so there is no French wording to compare. The rule says so. The word 'prescribed' is not used in ss. 3 to 6.5, so nothing in this block turns on it.",
+        "frenchAnchor": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes what 'prescribed' means in two cases; definition is right.",
+          "anchor": "prescribed, in the case of a form"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both branches (forms: by the Minister; otherwise: by the regulations) are carried, and the English-only marking is recorded.",
+          "anchor": "(Version anglaise seulement)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two conditions are the two branches of the definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount in the definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'Minister' is used and linked.",
+          "anchor": "means prescribed by the Minister"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulations and ministerial forms that do the prescribing",
+          "where": "regulations under the Act (not in the packet)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-QUALIFYING-STUDENT",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The three paragraphs match and are cumulative in both ('à la fois' / 'and'). French (c) says 'à temps plein ou partiel' and 'un tel établissement' where English repeats the defined terms; same sense.",
+        "frenchAnchor": "a l’intention de suivre, à temps plein ou partiel, les cours d’un tel établissement, pour cette période d’études, s’il a les moyens financiers pour le faire"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the meaning of 'qualifying student'; definition is right.",
+          "anchor": "qualifying student means a person"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three paragraphs are carried in the text's words, joined by 'and', and the outside-Act gaps are named.",
+          "anchor": "if it is financially possible for that person to do so"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Three conditions, one per paragraph; the third keeps the link back to the paragraph (b) period of studies and the financial-possibility proviso.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount in the definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in paragraphs (a) to (c).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The five in-block terms the definition uses (designated educational institution, full-time student, part-time student, period of studies, post-secondary school level) are all linked.",
+          "anchor": "as a full-time student or part-time student for a period of studies at a post-secondary school level"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "meanings of 'permanent resident' and 'protected person'",
+          "where": "Immigration and Refugee Protection Act, ss. 2(1) and 95(2) (not in the packet)",
+          "limits": "statement, conditions"
+        },
+        {
+          "what": "registration as an Indian",
+          "where": "Indian Act (not in the packet)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-BORROWER",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'emprunteur' for 'borrower', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'borrower' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“borrower”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'borrower'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'borrower', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). Section 5 uses the term (for example in subparagraph 5(a)(i)), as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'borrower' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'borrower'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'borrower' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'borrower' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'borrower'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-CONSOLIDATED-AGREEMENT",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'contrat de prêt consolidé' for 'consolidated student loan agreement', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'consolidated student loan agreement' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“consolidated student loan agreement”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'consolidated student loan agreement'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'consolidated student loan agreement', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). Subparagraph 5(a)(vii) uses the term, as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'consolidated student loan agreement' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'consolidated student loan agreement'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'consolidated student loan agreement' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'consolidated student loan agreement' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'consolidated student loan agreement'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-COURSE",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'cours' for 'course', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'course' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“course”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'course'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'course', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). Subsection 3(1) and section 6.31 use 'courses', as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'course' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'course'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'course' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'course' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'course'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-FINANCIAL-ASSISTANCE",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'aide financière' for 'financial assistance', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'financial assistance' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“financial assistance”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'financial assistance'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The assigning words are right, but the usage note is not: the statement says the term is 'Used by sections 3 to 6.5 throughout', and sections 3, 4, 6, 6.1 and 6.3 do not use it at all (it appears in ss. 5, 6.2, 6.31, 6.4 and 6.5). Same class as error pattern 25, a cross-reference in prose that the text does not bear out.",
+          "anchor": "Used by sections 3 to 6.5 throughout"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'financial assistance' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'financial assistance'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'financial assistance' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'financial assistance' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'financial assistance'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-FT-STUDENT",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'étudiant à temps plein' for 'full-time student', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'full-time student' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“full-time student”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'full-time student'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'full-time student', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). The qualifying student definition and subparagraph 5(a)(viii) use the term, as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'full-time student' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'full-time student'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'full-time student' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'full-time student' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'full-time student'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-LOAN-YEAR",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'année de prêt' for 'loan year', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'loan year' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“loan year”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'loan year'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'loan year', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). Subsection 2(3) uses the term, as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'loan year' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'loan year'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'loan year' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'loan year' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'loan year'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-PT-STUDENT",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'étudiant à temps partiel' for 'part-time student', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'part-time student' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“part-time student”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'part-time student'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'part-time student', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). The qualifying student definition uses the term, as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'part-time student' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'part-time student'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'part-time student' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'part-time student' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'part-time student'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-PERIOD-OF-STUDIES",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'période d’études' for 'period of studies', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'period of studies' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“period of studies”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'period of studies'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'period of studies', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). The qualifying student definition uses the term, as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'period of studies' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'period of studies'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'period of studies' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'period of studies' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'period of studies'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-POST-SECONDARY-LEVEL",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'niveau postsecondaire' for 'post-secondary school level', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'post-secondary school level' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“post-secondary school level”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'post-secondary school level'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'post-secondary school level', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). Subsections 2(1) and 3(1) and section 6.31 use the term, as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'post-secondary school level' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'post-secondary school level'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'post-secondary school level' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'post-secondary school level' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'post-secondary school level'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-PROGRAM-OF-STUDIES",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'programme d’études' for 'program of studies', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'program of studies' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“program of studies”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'program of studies'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'program of studies', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). Section 6.5 uses the term ('programs of studies'), as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'program of studies' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'program of studies'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'program of studies' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'program of studies' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'program of studies'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-STUDENT-LOAN",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'prêt d’études' for 'student loan', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'student loan' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“student loan”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'student loan'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The assigning words are right, but the usage note is not: the statement says the term is 'Used by sections 4 to 6.5 throughout', and sections 4, 6, 6.31, 6.4 and 6.5 do not use it (it appears in ss. 5, 6.1, 6.2 and 6.3). Same class as error pattern 25.",
+          "anchor": "Used by sections 4 to 6.5 throughout"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'student loan' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'student loan'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'student loan' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'student loan' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'student loan'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-STUDENT-LOAN-AGREEMENT",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French s. 2(2) lists 28 terms, as English does, including 'contrat de prêt simple' for 'student loan agreement', and assigns them 'au sens des règlements'.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) gives 'student loan agreement' its meaning by reference to the regulations; a definition by cross-reference is still kind definition.",
+          "anchor": "“student loan agreement”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule for 'student loan agreement'; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives only the Act's assigning words for 'student loan agreement', names the regulatory text as a gap, and lists the 16 other s. 2(2) terms correctly (28 in the list, 12 encoded). Subparagraph 5(a)(vii) uses the term, as the statement says.",
+          "anchor": "have the meanings assigned by the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition restates the assignment of 'student loan agreement' to the regulations. The second ('The regulatory text itself is a named gap') is an editorial marker, not a condition the provision attaches; the same convention is used in the csfa-repayment slice and I record it as marked debt, not a defect.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no amount for 'student loan agreement'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed in assigning 'student loan agreement' to the regulations.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference to the regulations overrides nothing; rule-shape puts a definition by cross-reference in the statement, not in an edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The assigning sentence uses no other defined term to give 'student loan agreement' its meaning; no link is needed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'student loan agreement'",
+          "where": "regulations made under the Act (not in the packet)",
+          "limits": "statement, conditions; and the same fields of every rule that links this term"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-2-3",
+      "provision": "2(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French gives the same rule for 'une année de prêt antérieure à celle au cours de laquelle le présent article entre en vigueur'.",
+        "frenchAnchor": "s’entendent au sens de la Loi fédérale sur les prêts aux étudiants"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An interpretation rule fixing which meanings apply for earlier loan years; rule-shape carries interpretation provisions as definition.",
+          "anchor": "have, when used in respect of a loan year before"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Interpretation rule; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement keeps the trigger (use in respect of a loan year before the one in which s. 2 comes into force) and the source of meaning, and names the gap.",
+          "anchor": "the meanings assigned to them by the"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one condition is the temporal trigger in the text; 'this section' is correctly resolved to section 2.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount; the 'loan year' reference is a defined period, not a number.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection assigns meanings and has no override or deeming words; no edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'loan year' is used and linked.",
+          "anchor": "loan year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the meanings the Canada Student Loans Act assigns, and the loan year in which s. 2 came into force",
+          "where": "Canada Student Loans Act and the coming-into-force instrument (not in the packet)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-2-4",
+      "provision": "2(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French says the document or communication 'peut être établi sous forme électronique' and that a mention of a document 'vise notamment sa version électronique'; same two limbs.",
+        "frenchAnchor": "la mention de tout document vise notamment sa version électronique"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The second limb is an inclusive interpretation rule for the whole Act and the first is permissive. The rule carries the subsection as definition under the scope-provision convention and records that strain in the statement, which is one of the three marked-gap forms.",
+          "anchor": "a reference in this Act or the regulations to a document includes a document in electronic form"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Interpretation rule for the whole Act; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs are carried in the text's words and the convention strain is stated.",
+          "anchor": "may be in electronic form"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The subsection attaches no trigger, deadline or carve-out; an empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'includes' extends the word 'document' and overrides nothing; no edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-3-1",
+      "provision": "3(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "French (b) says the Minister may designate 'la même autorité, ou une autre autorité compétente' for institutions outside Canada; English says only 'an appropriate authority'. English covers both cases, so the shared meaning is that the (b) authority may be the (a) authority or a different one. The statement records this.",
+        "frenchAnchor": "la même autorité, ou une autre autorité compétente, pour l’agrément de tels établissements situés à l’extérieur du Canada"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is authorised to designate authorities by order; power is right.",
+          "anchor": "the Minister may, by order, designate for a province"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the designating power.",
+          "anchor": "the Minister may, by order"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the purposes limit, the 'by order' form, 'for a province' and both paragraphs, and points to CSFA-3-1A for the authorities' own power.",
+          "anchor": "For the purposes of this Act, the Minister may, by order, designate for a province"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The Minister's power has no 'if', 'where' or 'unless' trigger; 'by order' is the form of the act and is in the statement. An empty list is acceptable.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 3(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Appropriate authority, designated educational institution, Minister, course and post-secondary school level all appear in the subsection and are linked.",
+          "anchor": "institutions of learning in Canada that offer courses at a post-secondary school level"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-3-1A",
+      "provision": "3(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same texts as CSFA-3-1. French makes the split plainer than English: the (a) authority is 'chargée d’agréer' institutions in Canada, and (b) designates the same or another authority 'pour l’agrément' of those outside Canada. Both versions tie each authority's power to the paragraph it was designated under.",
+        "frenchAnchor": "une autorité compétente chargée d’agréer, à titre particulier ou collectif, certains établissements d’enseignement situés au Canada"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The authority is authorised to designate institutions; power is right.",
+          "anchor": "which authority may designate as designated educational institutions"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The designating power here belongs to the appropriate authority.",
+          "anchor": "an appropriate authority, which authority may designate"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement gives every authority 'designated under subsection 3(1)' the power to designate institutions both in Canada and outside Canada. The text gives the in-Canada power to the authority designated under paragraph (a) and the outside-Canada power to the authority designated under paragraph (b), which French says may be the same or another authority. An authority designated only under (a) has no power over institutions outside Canada, and the statement says it has.",
+          "anchor": "(b) an appropriate authority, which authority may designate as designated educational institutions any institutions of learning outside Canada"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The list is empty. The power to designate institutions in Canada is attached to designation under paragraph (a), and the power over institutions outside Canada to designation under paragraph (b); neither limit is recorded (error patterns 28 and 30).",
+          "anchor": "(a) an appropriate authority, which authority may designate as designated educational institutions any institutions of learning in Canada"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in the paragraphs encoded here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The four terms used in the authority's own power are linked. The accounting tool (run without a vars file) flags 'Minister' as unlinked on this rule because it reads the whole subsection; that flag stands as an accounting-layer finding and is not re-decided here. The portion this rule quotes does not use 'Minister'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-3-2",
+      "provision": "3(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English limits revocation to a designation 'made by it under subsection (1)'; French says 'l’agrément fait en application de la présente loi' without 'by it'. English is the narrower and clearer text and is what the rule encodes. The statement does not record this difference.",
+        "frenchAnchor": "L’autorité compétente peut révoquer l’agrément fait en application de la présente loi ou celui fait pour sa province en application de la Loi fédérale sur les prêts aux étudiants"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The authority is authorised to revoke and to exclude; power is right.",
+          "anchor": "An appropriate authority may revoke any designation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The appropriate authority holds both powers.",
+          "anchor": "An appropriate authority may revoke"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the two kinds of designation that may be revoked and the exclusion power for class designations, and names the Canada Student Loans Act gap.",
+          "anchor": "may exclude any named institution from that designation"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The list is empty, but the exclusion power applies only 'in the case of a designation of a class', and the revocation power only to a designation 'made by it' under s. 3(1) or made 'in respect of the province' under the Canada Student Loans Act. These limits are in the statement only (error pattern 32).",
+          "anchor": "in the case of a designation of a class"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 3(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'appropriate authority' is used and linked; the link to designated educational institution is fair, since the designations revoked are the ones that make an institution a designated one.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "designations made under the Canada Student Loans Act",
+          "where": "Canada Student Loans Act (not in the packet)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-4-1",
+      "provision": "4(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English names 'the government of the province'; French says 'la province'. French 'attributions' covers 'powers, duties or functions'. Same parties and subject in substance; the statement records the first point.",
+        "frenchAnchor": "ou avec celle-ci et la province pour laquelle elle a été désignée"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is authorised to enter into agreements; power is right.",
+          "anchor": "The Minister may enter into an agreement with an appropriate authority"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the power.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both possible sets of parties and the subject of the agreement are carried in the text's words.",
+          "anchor": "respecting the exercise or performance of any of the authority’s powers, duties or functions under this Act or the regulations"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger, deadline or carve-out is attached to the power; an empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 4(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'appropriate authority' and 'Minister' are the defined terms used and both are linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-4-2",
+      "provision": "4(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: the Minister 'peut donner des instructions' and 'l’autorité ne peut y déroger'; same power and same binding effect.",
+        "frenchAnchor": "l’autorité ne peut y déroger"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is authorised to give binding directives; power is right. The binding effect on the authority is carried in the statement.",
+          "anchor": "The Minister may give directives to any appropriate authority"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister gives the directives.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement keeps both the subject of the directives and the words that make them binding.",
+          "anchor": "such directives are binding on the appropriate authority"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger or limit is attached; an empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 4(2); the Statutory Instruments Act carve-out sits in s. 4(3) and its edge is on CSFA-4-3.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'appropriate authority' and 'Minister' are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-4-3",
+      "provision": "4(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'La Loi sur les textes réglementaires ne s’applique pas aux instructions visées au paragraphe (2)'.",
+        "frenchAnchor": "ne s’applique pas aux instructions visées au paragraphe (2)"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes that another enactment does not apply to s. 4(2) directives. Rule-shape's applicationGate ('fixes when another rule applies', carrying an exception edge to the gated rule) fits. I note the statement's gloss says it fixes the reach of the s. 4(2) power; what it fixes is the reach of the Statutory Instruments Act.",
+          "anchor": "does not apply in respect of directives given under subsection (2)"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "No person bears this norm; 'the Act' is acceptable for a provision that disapplies another Act.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The operative sentence is carried in full and the gate convention is stated.",
+          "anchor": "The Statutory Instruments Act does not apply"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one condition (the directive is given under s. 4(2)) is the provision's only limit.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One exception edge, on the provision that contains the words, pointing at the Act disapplied, marked unencoded. Kind, direction and words are right.",
+          "anchor": "The Statutory Instruments Act does not apply in respect of directives given under subsection (2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used in s. 4(3).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "what the Statutory Instruments Act would otherwise require of such directives",
+          "where": "Statutory Instruments Act (not in the packet)",
+          "limits": "overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-5",
+      "provision": "5",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 's’il le juge à propos, avec l’agrément du ministre des Finances'; the list is introduced by 'notamment', matching 'without limiting the generality of the foregoing'.",
+        "frenchAnchor": "Le ministre peut, s’il le juge à propos, avec l’agrément du ministre des Finances, conclure un accord avec un prêteur"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is authorised to enter into agreements with lenders; power is right.",
+          "anchor": "enter into an agreement with any lender"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the power; the Minister of Finance's concurrence is a condition.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the two preconditions, the party and the subject, and records that paragraph (d) is repealed. It does not repeat 'without limiting the generality of the foregoing', but it states the general power without limiting it to the listed matters, so nothing of the law is lost.",
+          "anchor": "respecting the making of student loans or the provision of other forms of financial assistance to students by the lender"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both preconditions in the chapeau are listed.",
+          "anchor": "if the Minister considers it appropriate, with the concurrence of the Minister of Finance"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The chapeau states no amount; the 2023 dates and the one-year period sit in paragraph (a) and are carried by CSFA-5A.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the chapeau.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The chapeau has no override or deeming words. The accounting tool (run without a vars file) flags 'subject to' and two 'deemed' occurrences against this rule because it reads the whole section; those flags stand as accounting-layer findings and are not re-decided here. The 'subject to the regulations' words are in paragraph (c); see CSFA-5C.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Lender, Minister, student loan and financial assistance are used in the chapeau and linked. The accounting tool's 'qualifying student' flag on this rule concerns paragraph (c), where CSFA-5C links the term; it stands as an accounting-layer finding.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-5A",
+      "provision": "5(a)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "French is terser throughout: (iii) says only 'dans les cas prévus par les articles 10 ou 11', (iv) 'des montants visés à l’alinéa 15(1)l)', and (vii) does not say the error is one made 'by the lender in drawing up' the agreement. English is the more explicit text in each place and nothing in French contradicts it; the rule encodes the English wording.",
+        "frenchAnchor": "des montants correspondant au rajustement du principal et de l’intérêt en cas d’erreur, commise par inadvertance, sur le taux d’intérêt ou le montant à rembourser"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (a) says what an agreement may provide for; permission is right.",
+          "anchor": "such an agreement may, without limiting the generality of the foregoing, provide for"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The payment provided for is one 'by the Minister to the lender' and the Minister is the party who agrees to it; acceptable, though the sibling rules name both parties.",
+          "anchor": "the payment by the Minister to the lender of all or a portion of"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement's own summary of the nine categories misdescribes three of them. It gives (i) and (ii) as 'interest equivalents for periods when no interest is payable by the borrower', dropping the limit to periods before April 1, 2023 and to the former s. 7(1) and regulations; and it gives (viii) as loss amounts where the borrower 'enters bankruptcy or a proposal', dropping clauses (C) and (D). The conditions carry the full text, so this is error pattern 23: a statement narrower (viii) and wider (i), (ii) than both its own conditions and the Act.",
+          "anchor": "(C) is granted a consolidation order under Part X of that Act, or"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The nine entries reproduce subparagraphs (i) to (ix) word for word, including clauses (A) to (D) of (viii). They are payment categories, not conditions in the strict sense; the statement says they are carried here.",
+          "anchor": "in respect of the period before April 1, 2023 for which no interest is payable by the borrower under subsection 7(1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The dates (April 1, 2023) and the 'at least one year' period are carried as text in the conditions, as rule-shape allows for a prose rule; 'a percentage' in (vi) is not a stated figure.",
+          "anchor": "on which no payment has been made by the borrower in at least one year"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Paragraph (a) lists categories and computes nothing; no formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The two 'deemed' occurrences in (viii)(A) and (B) describe what the Bankruptcy and Insolvency Act deems, not a deeming by this provision, so no deeming edge is called for on my reading. The accounting tool (run without a vars file) flags both; those flags stand as accounting-layer findings and are not re-decided here.",
+          "anchor": "is deemed under that Act"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "All eight in-block terms the paragraph uses are linked: lender, Minister, borrower, student loan, financial assistance, full-time student, consolidated student loan agreement, student loan agreement.",
+          "anchor": "in drawing up the consolidated student loan agreement or the student loan agreement"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "former s. 7(1) and former para. 15(1)(n) regulations as they read before April 1, 2023; ss. 10 and 11; regulations under para. 15(1)(l)",
+          "where": "other sections of the Act, historical versions, and the regulations (outside the block's closure, not in the packet)",
+          "limits": "conditions; and the statement's claim that those provisions are encoded in other blocks, which was not checked"
+        },
+        {
+          "what": "assignment, deemed assignment, bankruptcy order, Division I or II proposal, Part X consolidation order",
+          "where": "Bankruptcy and Insolvency Act (not in the packet)",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-5B",
+      "provision": "5(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'les modalités de vérification et de rectification de tous ces paiements'.",
+        "frenchAnchor": "les modalités de vérification et de rectification de tous ces paiements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) names a matter an agreement may provide for; permission is right.",
+          "anchor": "audits and adjustments"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The agreement is between the Minister and the lender; both are the parties who may so provide.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement of paragraph (b).",
+          "anchor": "audits and adjustments in respect of payments made to the lender by the Minister"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) attaches no condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) has no override or deeming words. The accounting tool's 'deemed' flag on this rule quotes clause (viii)(B) of paragraph (a), not paragraph (b); it stands as an accounting-layer finding and is not re-decided here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'lender' and 'Minister' are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-5C",
+      "provision": "5(c)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Two differences. French says the lender is bound 'sur demande d’un étudiant admissible' (English: 'on application', applicant unstated), and French says 'jusqu’à concurrence du plafond ou du montant maximal' (English: 'the maximum amount'). Both read together give: on a qualifying student's application, up to the s. 12 maximum. The statement records the second point only.",
+        "frenchAnchor": "sur demande d’un étudiant admissible, tenu de lui consentir une aide financière jusqu’à concurrence du plafond ou du montant maximal déterminé conformément à l’article 12"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (c) names a matter an agreement may provide for; permission is right.",
+          "anchor": "the circumstances in which the lender is, on application, required to provide financial assistance"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The actor is 'a lender under a section 5 agreement'. The norm in paragraph (c) is a permission about what the agreement may contain, and its bearers are the parties who make the agreement; the seven sibling rules name the Minister, or the Minister and the lender. The lender is the person the agreed term would bind, not the holder of the permission. Either reading can be defended, but the block is not consistent.",
+          "anchor": "such an agreement may, without limiting the generality of the foregoing, provide for"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The legal content is right, but the statement says 'Section 12 is encoded in block csfa-loans-certificates-limits'. The registry shows that block is registered and unclaimed, with no rules; s. 12 is not encoded anywhere.",
+          "anchor": "remainder registered as csfa-loans-certificates-limits, which stays under claim issue #882"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two limits on what may be agreed (subject to the regulations; not exceeding the s. 12 maximum) are listed.",
+          "anchor": "in an amount not exceeding the maximum amount determined in accordance with section 12"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The maximum is set by s. 12 and no figure appears in paragraph (c).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; 'not exceeding' is carried in prose with the right direction in both languages.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph (c) opens with 'subject to the regulations' and the rule has no edge. The block's own convention, on CSFA-6, is a subjectTo edge with an unencoded target for words of this form. The accounting tool also reports this 'subject to' as uncovered (it files the flag under CSFA-5). Error pattern 18.",
+          "anchor": "subject to the regulations, the circumstances in which the lender is"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Lender, qualifying student and financial assistance are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the maximum amount under s. 12, and the regulations paragraph (c) is subject to",
+          "where": "s. 12 of the Act (outside the block) and the regulations (not in the packet)",
+          "limits": "conditions, overrides"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Who is the actor of a permission that says what a section 5 agreement may provide for?",
+          "readingA": "The parties who make the agreement (the Minister, or the Minister and the lender). Basis: 'The Minister may ... enter into an agreement with any lender ... and such an agreement may ... provide for'.",
+          "readingB": "The lender, as the person the agreed term would bind. Basis: 'the circumstances in which the lender is, on application, required to provide financial assistance to a qualifying student'.",
+          "whatTurnsOnIt": "Consistency of the actor field across CSFA-5A to CSFA-5I and, once conditions and norms are typed, which party the permission attaches to."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-5E",
+      "provision": "5(e)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: repayment 'par l’emprunteur ou par une catégorie d’emprunteurs, en fonction du revenu'.",
+        "frenchAnchor": "le remboursement du prêt d’études par l’emprunteur ou par une catégorie d’emprunteurs, en fonction du revenu"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (e) names a matter a section 5 agreement may provide for; permission is right.",
+          "anchor": "the repayment of student loans by borrowers"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister and the lender are the parties to the agreement that may deal with the paragraph (e) matter.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement, keeping 'or classes of borrowers' and the income-contingent basis.",
+          "anchor": "on an income-contingent basis"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraph (e) attaches no trigger, limit or carve-out; an empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (e) states no amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Paragraph (e) computes nothing.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph (e) has no override or deeming words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'borrower' and 'student loan' are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-5F",
+      "provision": "5(f)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French is shorter ('les dispositions qui doivent figurer dans les contrats de prêts, la possibilité de modifier ces contrats et les conditions et effets des modifications') but covers the same three matters.",
+        "frenchAnchor": "la possibilité de modifier ces contrats et les conditions et effets des modifications"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (f) names a matter a section 5 agreement may provide for; permission is right.",
+          "anchor": "the provisions to be included in an agreement between a borrower and the lender"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister and the lender are the parties to the agreement that may deal with the paragraph (f) matter.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three matters (provisions to include, making amendments, conditions and consequences of an amendment) are carried.",
+          "anchor": "the conditions and consequences of making an amendment"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraph (f) attaches no trigger, limit or carve-out; an empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (f) states no amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Paragraph (f) computes nothing.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph (f) has no override or deeming words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, lender and student loan are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-5G",
+      "provision": "5(g)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'la procédure à suivre par le prêteur en ce qui concerne les prêts d’études, notamment en matière d’octroi et de recouvrement'; 'notamment' matches 'or otherwise dealing with'.",
+        "frenchAnchor": "notamment en matière d’octroi et de recouvrement"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (g) names a matter a section 5 agreement may provide for; permission is right.",
+          "anchor": "the procedures to be followed by the lender"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister and the lender are the parties to the agreement that may deal with the paragraph (g) matter.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement, keeping 'or otherwise dealing with'.",
+          "anchor": "in making, collecting or otherwise dealing with a student loan"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraph (g) attaches no trigger, limit or carve-out; an empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (g) states no amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Paragraph (g) computes nothing.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph (g) has no override or deeming words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'lender' and 'student loan' are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-5H",
+      "provision": "5(h)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'l’établissement de rapports au ministre concernant les prêts d’études'.",
+        "frenchAnchor": "l’établissement de rapports au ministre concernant les prêts d’études"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (h) names a matter a section 5 agreement may provide for; permission is right.",
+          "anchor": "the making of reports to the Minister"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister and the lender are the parties to the agreement that may deal with the paragraph (h) matter.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement of paragraph (h).",
+          "anchor": "the making of reports to the Minister respecting student loans"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraph (h) attaches no trigger, limit or carve-out; an empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (h) states no amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Paragraph (h) computes nothing.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph (h) has no override or deeming words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'Minister' and 'student loan' are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-5I",
+      "provision": "5(i)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'les conditions et modalités relatives aux obligations contractuelles du ministre et du prêteur'.",
+        "frenchAnchor": "les conditions et modalités relatives aux obligations contractuelles du ministre et du prêteur"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (i) names a matter a section 5 agreement may provide for; permission is right.",
+          "anchor": "the terms and conditions respecting the obligations"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister and the lender are the parties to the agreement that may deal with the paragraph (i) matter.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement of paragraph (i).",
+          "anchor": "the obligations of the Minister and the lender under the agreement"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraph (i) attaches no trigger, limit or carve-out; an empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (i) states no amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Paragraph (i) computes nothing.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph (i) has no override or deeming words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'Minister' and 'lender' are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6",
+      "provision": "6",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'le ministre verse au prêteur, sous réserve des autres dispositions de la présente loi et de ses règlements'; the present tense is mandatory and the subject-to words match.",
+        "frenchAnchor": "sous réserve des autres dispositions de la présente loi et de ses règlements"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall pay' imposes an obligation on the Minister; duty is right.",
+          "anchor": "the Minister shall pay to a lender"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister owes the payment.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement, keeping the subject-to words, 'in accordance with any agreement entered into under section 5' and 'payable ... under the agreement'.",
+          "anchor": "any amount that is payable by the Minister to the lender under the agreement"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The duty has no separate 'if' or 'where' trigger; that an amount is payable under a s. 5 agreement defines the object of the duty and is in the statement. An empty list is acceptable.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No figure is stated; the amount is whatever the agreement makes payable.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One subjectTo edge on the provision that contains the words, target the Act and regulations as a whole, marked unencoded. Kind, direction and words are right.",
+          "anchor": "Subject to this Act and the regulations"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'lender' and 'Minister' are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6.1-1",
+      "provision": "6.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'le ministre, ou toute personne qu’il autorise par arrêté à agir en son nom, peut conclure un accord avec un étudiant admissible en vue de lui consentir un prêt'. French says 'un prêt' where English says 'a student loan'; in context the same thing.",
+        "frenchAnchor": "Sous réserve du paragraphe (2), le ministre, ou toute personne qu’il autorise par arrêté à agir en son nom"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorises entry into loan agreements with qualifying students; power is right.",
+          "anchor": "may enter into an agreement with any qualifying student"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field names the Minister only. A person authorised by order acts 'on the Minister’s behalf', so the power remains the Minister's, and the authorised person is in the statement.",
+          "anchor": "to act on the Minister’s behalf"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement, keeping the subject-to words, the authorised person and the purpose.",
+          "anchor": "for the purpose of making a student loan"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only limit is 'Subject to subsection (2)', which is carried as an edge; an empty list is acceptable.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One subjectTo edge, sitting on s. 6.1(1) where the words are, pointing at s. 6.1(2), which resolves to CSFA-6.1-2. Kind, direction and words are right.",
+          "anchor": "Subject to subsection (2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, qualifying student and student loan are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6.1-2",
+      "provision": "6.1(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "French says the terms 'doivent être approuvées au préalable' (must be approved beforehand); English says they 'are subject to approval' without a word about timing. The shared meaning is prior approval, which is also the natural effect of the English. The statement and condition do not mention the timing; I record it here for the drafter and do not treat it as a defect of the English-form encoding.",
+        "frenchAnchor": "doivent être approuvées au préalable par le gouverneur en conseil sur la recommandation du ministre, à laquelle doit souscrire le ministre des Finances"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection limits when the s. 6.1(1) power reaches terms with a financial impact, and s. 6.1(1) is made 'Subject to subsection (2)'. applicationGate is defensible and the statement records the convention. A duty reading (French 'doivent être approuvées') is also possible; I do not think it is the better one.",
+          "anchor": "are subject to approval by the Governor in Council"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "No single person bears the norm (Governor in Council approves, Minister recommends, Minister of Finance concurs); 'the Act' is acceptable for a gate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the class of terms, the approving body, the recommendation and the concurrence.",
+          "anchor": "on the recommendation of the Minister with the concurrence of the Minister of Finance"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one condition identifies the terms the gate applies to.",
+          "anchor": "that could have a financial impact on Her Majesty in right of Canada"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount; 'financial impact' is not a figure.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "On my reading 'subject to approval' subjects terms to an act of approval, not one provision to another, and the edge between the two subsections already sits on CSFA-6.1-1. The accounting tool (run without a vars file) flags this 'subject to' as uncovered; that flag stands as an accounting-layer finding and is not re-decided here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'Minister' is used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-D-SERVICE-PROVIDER",
+      "provision": "6.2(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "French says 'constituée par une loi fédérale ou provinciale' where English says 'incorporated under the laws of Canada or a province'; the French can be read as 'by' or 'under' a law and the English is clear, so the shared meaning is incorporation under federal or provincial law. French introduces the label with 'ci-après' (hereinafter), which gives it no section-only scope.",
+        "frenchAnchor": "une personne morale constituée par une loi fédérale ou provinciale faisant affaire au Canada (ci-après « fournisseur de services »)"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The parenthesis fixes a label for the corporations described; definition is right.",
+          "anchor": "(a “service provider”)"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement adds 'for the purposes of section 6.2'. The text has no such scope words: English simply labels the corporation and French says 'ci-après'. Subsection 6.2(3) shows how the Act limits a term to the section when it means to ('In this section, business day means'). The term is in fact used outside s. 6.2, in the s. 14 cost formulas ('to lenders, service providers or financial institutions under this Act').",
+          "anchor": "any corporation incorporated under the laws of Canada or a province and carrying on business in Canada (a “service provider”)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Incorporation under federal or provincial law and carrying on business in Canada are the two elements, joined by 'and' as in the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in the defining phrase.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The defining phrase uses no in-block defined term. The accounting tool (run without a vars file) flags 'Minister' as unlinked because it reads the whole subsection; that flag stands as an accounting-layer finding and is not re-decided here.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6.2-1",
+      "provision": "6.2(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "French describes the assistance as that which the Minister 'octroie aux étudiants admissibles'; the English chapeau has no such words. Since s. 6.1 loans are made only to qualifying students, the two come to the same thing. The statement records the point. 'notamment' matches 'is not limited to'.",
+        "frenchAnchor": "un accord concernant l’administration de prêts d’études ou d’autres formes d’aide financière qu’il octroie aux étudiants admissibles"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorises the Minister to enter into administration agreements; power is right.",
+          "anchor": "The Minister may enter into an agreement with any corporation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the power.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the counterparty, the subject, and that the list is not limiting, and says the listed matters are in the conditions.",
+          "anchor": "An agreement may provide for, but is not limited to, the following matters"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The seven entries reproduce paragraphs (a) to (g) word for word. They are matters an agreement may cover, not preconditions; the statement declares that use of the field, and s. 5 was split into separate permission rules instead. Recorded as marked debt, not a defect.",
+          "anchor": "the payment of compensation by the Minister to the service provider for the administration of student loans and other forms of financial assistance"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No figure; paragraph (c) speaks of a rate and an amount to be set by the agreement.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; the manner of calculating interest is left to the agreement.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 6.2(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Service provider, Minister, student loan and financial assistance are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6.2-2",
+      "provision": "6.2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'Malgré l’article 3 du Règlement', deposit 'au plus tard deux jours ouvrables suivant leur perception ou réception'; same override, same deadline and direction. Both versions are passive about who must deposit.",
+        "frenchAnchor": "au plus tard deux jours ouvrables suivant leur perception ou réception"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be paid to the credit of the Receiver General' imposes an obligation; duty is right.",
+          "anchor": "shall be paid to the credit of the Receiver General by depositing it"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive in both languages, but the money is that 'collected or received electronically by a service provider', so the service provider is the natural bearer.",
+          "anchor": "collected or received electronically by a service provider"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the override, the public-money and electronic-receipt limits, the s. 6.2(1) agreement, the deadline and the account.",
+          "anchor": "in an account established under subsection 17(2) of the"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The first condition says the money is collected or received 'by the service provider' but leaves out that the provider must be one 'that has entered into an agreement under subsection (1)'. Because the service provider definition covers any corporation carrying on business in Canada, the agreement is what confines this duty; it is in the statement only (error pattern 32).",
+          "anchor": "a service provider that has entered into an agreement under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The two-business-day period is carried as text in the conditions and statement, as rule-shape allows for a prose rule.",
+          "anchor": "within two business days after the day of collection or receipt"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; the deadline is a prose condition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One notwithstanding edge for 'Despite section 3 of' the Regulations, on the provision that contains the words, target outside the block and marked unencoded. Kind, direction and words are right.",
+          "anchor": "Despite section 3 of the"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule uses 'business days', which s. 6.2(3) defines for this section, and does not link CSFA-6.2-3; the accounting tool reports the same gap (error pattern 17). Separately, the link to the 'student loan' definition is surplus: s. 6.2(2) uses that phrase only inside 'guaranteed student loan as defined in subsection 2(1) of the Canada Student Loans Act', a different term with its own source (error pattern 19).",
+          "anchor": "In this section, business day means a day other than a Saturday or a holiday."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "section 3 of the Receipt and Deposit of Public Money Regulations, 1997",
+          "where": "those Regulations (not in the packet)",
+          "limits": "overrides"
+        },
+        {
+          "what": "'public money', the Receiver General, and accounts under s. 17(2)",
+          "where": "Financial Administration Act (not in the packet)",
+          "limits": "statement, conditions"
+        },
+        {
+          "what": "meaning of 'guaranteed student loan'",
+          "where": "Canada Student Loans Act, s. 2(1) (not in the packet)",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6.2-3",
+      "provision": "6.2(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'Pour l’application du présent article, jour ouvrable s’entend d’un jour qui n’est ni un samedi ni un jour férié'; same scope and same two exclusions.",
+        "frenchAnchor": "jour ouvrable s’entend d’un jour qui n’est ni un samedi ni un jour férié"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the meaning of 'business day'; definition is right.",
+          "anchor": "business day means"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule; 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement keeps the section-only scope ('In this section') and both exclusions.",
+          "anchor": "In this section, business day means a day other than a Saturday or a holiday."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition has no trigger beyond its own terms, which are in the statement; an empty list is acceptable for a definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "meaning of 'holiday'",
+          "where": "not defined in ss. 2 to 6.5; wherever federal law defines it generally (not in the packet)",
+          "limits": "statement; and the deadline in CSFA-6.2-2"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6.3",
+      "provision": "6.3",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'Malgré le paragraphe 41(1) de la Loi sur la gestion des finances publiques ... une institution financière, telle que définie par règlement, un accord concernant le versement de prêts d’études'.",
+        "frenchAnchor": "une institution financière, telle que définie par règlement"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorises the Minister to enter into disbursement agreements; power is right.",
+          "anchor": "the Minister may enter into an agreement with any financial institution"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the power.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement; it notes that 'financial institution' here is the one defined in the regulations, which differs from the Bank Act sense used in the lender definition.",
+          "anchor": "as defined in the regulations, with respect to the disbursement of student loans"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger or limit beyond the override; an empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One notwithstanding edge for 'Despite subsection 41(1) of' the Financial Administration Act, on the provision that contains the words, marked unencoded. Kind, direction and words are right.",
+          "anchor": "Despite subsection 41(1) of the"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'Minister' and 'student loan' are used and linked; 'financial institution' has no in-block definition and is named as a gap.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the regulatory definition of 'financial institution'",
+          "where": "regulations under the Act (not in the packet)",
+          "limits": "statement"
+        },
+        {
+          "what": "what s. 41(1) would otherwise require",
+          "where": "Financial Administration Act (not in the packet)",
+          "limits": "overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6.31",
+      "provision": "6.31",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'Le ministre refuse l’octroi d’aide financière à l’ensemble des étudiants admissibles relativement à un établissement agréé situé à l’extérieur du Canada qui est privé, à but lucratif et qui dispense des cours de niveau postsecondaire'; the present tense is mandatory, and the three attributes are cumulative as in English.",
+        "frenchAnchor": "qui est privé, à but lucratif et qui dispense des cours de niveau postsecondaire"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall deny' is mandatory; duty is right.",
+          "anchor": "The Minister shall deny the provision of financial assistance"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister must deny.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement, keeping 'all those who are qualifying students in relation to' the institution.",
+          "anchor": "to all those who are qualifying students in relation to a designated educational institution outside Canada"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Three conditions (outside Canada; private and for-profit; offers post-secondary courses), cumulative as in the text.",
+          "anchor": "that is private and for-profit and offers courses at a post-secondary school level"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The enacted text has no override words; the word 'Exception' is in the marginal note only, which is not part of the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "All six terms used (Minister, qualifying student, designated educational institution, financial assistance, course, post-secondary school level) are linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6.4",
+      "provision": "6.4",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'peut refuser ou suspendre ... s’il est convaincu qu’il existe des motifs impérieux de croire' with the same two grounds, including 'un risque financier important'.",
+        "frenchAnchor": "exposerait ces étudiants ou Sa Majesté du chef du Canada à un risque financier important"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may suspend or deny' is discretionary; power is right.",
+          "anchor": "The Minister may suspend or deny the provision of financial assistance"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the power.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement, with both grounds and the word 'significant'.",
+          "anchor": "expose the qualifying students or Her Majesty in right of Canada to significant financial risk"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one condition carries the satisfaction standard and both grounds in full, including who commits the offence and under which Acts.",
+          "anchor": "facilitate the commission by the designated educational institution of an offence under this Act or any other Act of Parliament"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No figure; 'significant financial risk' is a standard.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 6.4.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, qualifying student, designated educational institution and financial assistance are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CSFA-6.5",
+      "provision": "6.5",
+      "bilingual": {
+        "status": "agree",
+        "note": "French: 'Lorsqu’une province refuse ou suspend ... le ministre peut faire de même relativement à cette catégorie' with the same three grounds; 'risque financier' has no 'important', matching the English 'financial risk'.",
+        "frenchAnchor": "faciliterait la perpétration par ces étudiants admissibles ou ces établissements agréés d’une infraction à la présente loi ou à toute autre loi fédérale"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the Minister may do the same' is discretionary; power is right.",
+          "anchor": "the Minister may do the same in relation to that class"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the power.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Word-for-word restatement: the provincial trigger, the three kinds of class, the satisfaction standard and all three grounds.",
+          "anchor": "of designated educational institutions or of programs of studies at designated educational institutions"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The second condition shortens ground (a) to 'would facilitate an offence'. The text limits it to an offence committed 'by the qualifying students or designated educational institutions' and one 'under this Act or any other Act of Parliament'. As written the condition covers any offence by anyone. The statement has the full words, and the sibling rule CSFA-6.4 carries its equivalent ground in full.",
+          "anchor": "facilitate the commission by the qualifying students or designated educational institutions of an offence under this Act or any other Act of Parliament"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No figure; 'financial risk' is a standard, here without 'significant'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 6.5.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, qualifying student, designated educational institution, financial assistance and program of studies are used and linked.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ],
+  "counts": {
+    "ok": 355,
+    "wrong": 7,
+    "missing": 5,
+    "contestable": 1
+  },
+  "defectsByFieldAndClass": {
+    "statement": {
+      "wrong": 6,
+      "missing": 0,
+      "contestable": 0
+    },
+    "conditions": {
+      "wrong": 1,
+      "missing": 3,
+      "contestable": 0
+    },
+    "actor": {
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 1
+    },
+    "overrides": {
+      "wrong": 0,
+      "missing": 1,
+      "contestable": 0
+    },
+    "defLinks": {
+      "wrong": 0,
+      "missing": 1,
+      "contestable": 0
+    }
+  },
+  "gapCalls": [
+    {
+      "rule": "CSFA-D-DESIGNATED-INSTITUTION",
+      "what": "meaning of 'specified educational institution'",
+      "where": "Canada Student Loans Act (not in the packet)",
+      "limits": "statement, conditions"
+    },
+    {
+      "rule": "CSFA-D-LENDER",
+      "what": "meaning of 'financial institution'",
+      "where": "Bank Act (not in the packet)",
+      "limits": "statement, conditions"
+    },
+    {
+      "rule": "CSFA-D-PRESCRIBED",
+      "what": "the regulations and ministerial forms that do the prescribing",
+      "where": "regulations under the Act (not in the packet)",
+      "limits": "statement"
+    },
+    {
+      "rule": "CSFA-D-QUALIFYING-STUDENT",
+      "what": "meanings of 'permanent resident' and 'protected person'",
+      "where": "Immigration and Refugee Protection Act, ss. 2(1) and 95(2) (not in the packet)",
+      "limits": "statement, conditions"
+    },
+    {
+      "rule": "CSFA-D-QUALIFYING-STUDENT",
+      "what": "registration as an Indian",
+      "where": "Indian Act (not in the packet)",
+      "limits": "statement, conditions"
+    },
+    {
+      "rule": "CSFA-D-BORROWER",
+      "what": "the regulatory definition of 'borrower'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-CONSOLIDATED-AGREEMENT",
+      "what": "the regulatory definition of 'consolidated student loan agreement'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-COURSE",
+      "what": "the regulatory definition of 'course'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-FINANCIAL-ASSISTANCE",
+      "what": "the regulatory definition of 'financial assistance'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-FT-STUDENT",
+      "what": "the regulatory definition of 'full-time student'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-LOAN-YEAR",
+      "what": "the regulatory definition of 'loan year'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-PT-STUDENT",
+      "what": "the regulatory definition of 'part-time student'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-PERIOD-OF-STUDIES",
+      "what": "the regulatory definition of 'period of studies'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-POST-SECONDARY-LEVEL",
+      "what": "the regulatory definition of 'post-secondary school level'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-PROGRAM-OF-STUDIES",
+      "what": "the regulatory definition of 'program of studies'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-STUDENT-LOAN",
+      "what": "the regulatory definition of 'student loan'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-D-STUDENT-LOAN-AGREEMENT",
+      "what": "the regulatory definition of 'student loan agreement'",
+      "where": "regulations made under the Act (not in the packet)",
+      "limits": "statement, conditions; and the same fields of every rule that links this term"
+    },
+    {
+      "rule": "CSFA-2-3",
+      "what": "the meanings the Canada Student Loans Act assigns, and the loan year in which s. 2 came into force",
+      "where": "Canada Student Loans Act and the coming-into-force instrument (not in the packet)",
+      "limits": "statement, conditions"
+    },
+    {
+      "rule": "CSFA-3-2",
+      "what": "designations made under the Canada Student Loans Act",
+      "where": "Canada Student Loans Act (not in the packet)",
+      "limits": "statement"
+    },
+    {
+      "rule": "CSFA-4-3",
+      "what": "what the Statutory Instruments Act would otherwise require of such directives",
+      "where": "Statutory Instruments Act (not in the packet)",
+      "limits": "overrides"
+    },
+    {
+      "rule": "CSFA-5A",
+      "what": "former s. 7(1) and former para. 15(1)(n) regulations as they read before April 1, 2023; ss. 10 and 11; regulations under para. 15(1)(l)",
+      "where": "other sections of the Act, historical versions, and the regulations (outside the block's closure, not in the packet)",
+      "limits": "conditions; and the statement's claim that those provisions are encoded in other blocks, which was not checked"
+    },
+    {
+      "rule": "CSFA-5A",
+      "what": "assignment, deemed assignment, bankruptcy order, Division I or II proposal, Part X consolidation order",
+      "where": "Bankruptcy and Insolvency Act (not in the packet)",
+      "limits": "conditions"
+    },
+    {
+      "rule": "CSFA-5C",
+      "what": "the maximum amount under s. 12, and the regulations paragraph (c) is subject to",
+      "where": "s. 12 of the Act (outside the block) and the regulations (not in the packet)",
+      "limits": "conditions, overrides"
+    },
+    {
+      "rule": "CSFA-6.2-2",
+      "what": "section 3 of the Receipt and Deposit of Public Money Regulations, 1997",
+      "where": "those Regulations (not in the packet)",
+      "limits": "overrides"
+    },
+    {
+      "rule": "CSFA-6.2-2",
+      "what": "'public money', the Receiver General, and accounts under s. 17(2)",
+      "where": "Financial Administration Act (not in the packet)",
+      "limits": "statement, conditions"
+    },
+    {
+      "rule": "CSFA-6.2-2",
+      "what": "meaning of 'guaranteed student loan'",
+      "where": "Canada Student Loans Act, s. 2(1) (not in the packet)",
+      "limits": "conditions"
+    },
+    {
+      "rule": "CSFA-6.2-3",
+      "what": "meaning of 'holiday'",
+      "where": "not defined in ss. 2 to 6.5; wherever federal law defines it generally (not in the packet)",
+      "limits": "statement; and the deadline in CSFA-6.2-2"
+    },
+    {
+      "rule": "CSFA-6.3",
+      "what": "the regulatory definition of 'financial institution'",
+      "where": "regulations under the Act (not in the packet)",
+      "limits": "statement"
+    },
+    {
+      "rule": "CSFA-6.3",
+      "what": "what s. 41(1) would otherwise require",
+      "where": "Financial Administration Act (not in the packet)",
+      "limits": "overrides"
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CSFA-5C",
+      "question": "Who is the actor of a permission that says what a section 5 agreement may provide for?",
+      "readingA": "The parties who make the agreement (the Minister, or the Minister and the lender). Basis: 'The Minister may ... enter into an agreement with any lender ... and such an agreement may ... provide for'.",
+      "readingB": "The lender, as the person the agreed term would bind. Basis: 'the circumstances in which the lender is, on application, required to provide financial assistance to a qualifying student'.",
+      "whatTurnsOnIt": "Consistency of the actor field across CSFA-5A to CSFA-5I and, once conditions and norms are typed, which party the permission attaches to."
+    }
+  ],
+  "disagreements": [
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-4-3",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRun": "not ok (the registry records, as not sustained, 'the reading's point that applicationGate is not a kind'; which class it used is not stated)",
+      "basis": "inferred"
+    },
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-6.1-2",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRun": "not ok (same registry sentence; applies to both applicationGate rules)",
+      "basis": "inferred"
+    },
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-6.2-2",
+      "field": "defLinks",
+      "thisRun": "missing",
+      "priorRun": "ok (the registry places all 21 of that run's findings in statement, conditions and overrides)",
+      "basis": "inferred"
+    },
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-5C",
+      "field": "actor",
+      "thisRun": "contestable",
+      "priorRun": "ok or contestable (the registry records 2 contestable verdicts without naming their rules, and no actor findings)",
+      "basis": "inferred"
+    },
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-D-PRESCRIBED",
+      "field": "bilingual status",
+      "thisRun": "diverge-shared-meaning (English-only definition)",
+      "priorRun": "agree (the registry lists that run's 5 diverging provisions as the s. 2(1) designated educational institution definition and ss. 3(1), 4(1), 5(c) and 6.2(1); this provision is not among them)",
+      "basis": "inferred"
+    },
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-3-1A",
+      "field": "bilingual status",
+      "thisRun": "diverge-shared-meaning (rule created after that run by the split of s. 3(1); same text as CSFA-3-1, which that run did mark as diverging)",
+      "priorRun": "not judged as a separate rule",
+      "basis": "inferred"
+    },
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-3-2",
+      "field": "bilingual status",
+      "thisRun": "diverge-shared-meaning ('made by it' has no French counterpart)",
+      "priorRun": "agree (the registry lists that run's 5 diverging provisions as the s. 2(1) designated educational institution definition and ss. 3(1), 4(1), 5(c) and 6.2(1); this provision is not among them)",
+      "basis": "inferred"
+    },
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-5A",
+      "field": "bilingual status",
+      "thisRun": "diverge-shared-meaning (French is terser in (iii), (iv) and (vii))",
+      "priorRun": "agree (the registry lists that run's 5 diverging provisions as the s. 2(1) designated educational institution definition and ss. 3(1), 4(1), 5(c) and 6.2(1); this provision is not among them)",
+      "basis": "inferred"
+    },
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-6.1-2",
+      "field": "bilingual status",
+      "thisRun": "diverge-shared-meaning (French 'au préalable')",
+      "priorRun": "agree (the registry lists that run's 5 diverging provisions as the s. 2(1) designated educational institution definition and ss. 3(1), 4(1), 5(c) and 6.2(1); this provision is not among them)",
+      "basis": "inferred"
+    },
+    {
+      "prior": "registry notes: independent blind bilingual second reading (Muse Spark); no raw file and no entry in the verifications array",
+      "rule": "CSFA-D-SERVICE-PROVIDER",
+      "field": "bilingual status",
+      "thisRun": "diverge-shared-meaning ('constituée par une loi' and 'ci-après')",
+      "priorRun": "agree (the registry lists that run's 5 diverging provisions as the s. 2(1) designated educational institution definition and ss. 3(1), 4(1), 5(c) and 6.2(1); this provision is not among them)",
+      "basis": "inferred"
+    }
+  ]
+}

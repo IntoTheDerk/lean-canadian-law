@@ -1,0 +1,1851 @@
+{
+  "run": {
+    "block": "oas-pension-payment",
+    "role": "independent lawyer agent",
+    "modelFamilyVersion": "OpenAI Codex (gpt-6-luna)",
+    "date": "2026-12-12",
+    "layer": "cross-family-judge",
+    "sourceVersion": "Old Age Security Act (O-9), Justice Canada laws-lois-xml; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14; English and French",
+    "sourceFiles": [
+      "src-data/laws-lois-xml/eng/acts/O-9.xml",
+      "src-data/laws-lois-xml/fra/lois/O-9.xml"
+    ],
+    "packet": "/tmp/oas-pension-packet-codex.json",
+    "statementHash": "stmt-cbe338fd",
+    "mainRegistryDrafterFamily": "Anthropic Claude (the main registry records the same-family second reading as Anthropic Claude, claude-opus-5-5; the block drafter is identified in the registry notes as the same family)",
+    "scope": "31 of 31 rules, 248 of 248 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual EN/FR, operative phrase coverage, override direction, definition closure, and gap calls.",
+    "mechanical": {
+      "golden": "PASS: python3 tools/check_golden.py --committed-only; all committed expectations reproduced. No block-specific golden cases for this block.",
+      "counts": "PASS: python3 tools/check_counts.py; counts.json agrees with recountable CSVs.",
+      "accounting": "2 flags, both documented in the main registry as adjudicated false positives: OASPAY-2-APPLICANT T1 ('deemed' refers to other provisions deeming applications) and OASPAY-8-1A D1 ('prescribed' is used by the separately encoded 8-1B limb). No accounting vars file exists for this block.",
+      "comparators": "not-applicable: 0 typed formula rules.",
+      "boundary": "not-applicable: 0 typed formula rules.",
+      "lake": "PASS: $LEANLAWBAR_LAKE_SHIM build CaLaw; 90 jobs completed successfully."
+    },
+    "fieldOrder": [
+      "kind",
+      "actor",
+      "statement",
+      "conditions",
+      "amounts",
+      "formula",
+      "overrides",
+      "defLinks"
+    ],
+    "found": {
+      "fieldAndVerdictCounts": {
+        "actor.contestable": 14,
+        "statement.contestable": 2,
+        "overrides.contestable": 2,
+        "statement.wrong": 1
+      },
+      "nonOkFields": 19,
+      "rulesWithAllFieldsOk": 15,
+      "totalFields": 248,
+      "gapCalls": 21,
+      "escalations": 18,
+      "wrongFields": 1
+    },
+    "disagreementsWithPrior": [],
+    "priorRunLimit": "The prior second-reading run has no committed raw verdict files. The main registry preserves aggregate counts and says French was checked, but not its field-level calls; exact disagreements cannot be established.",
+    "independentSecondReading": "A fresh isolated Codex sub-agent, given only OASPAY-8-2 draft data, the complete English and French s. 8(2) text, and docs/rule-shape.md, independently confirmed that the English condition is accurate but the statement must flag the French same-day birthday boundary. Metadata and field verdict are in verifications/oas-pension-payment/timing-second-reading-2026-12-12.json.",
+    "findingIssue": "https://github.com/richardsondx/lean-canadian-law/issues/949"
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "rules": [
+    {
+      "rule": "OASPAY-2-PENSION",
+      "bilingualSummary": "EN and FR define the term and both refer to a monthly pension payable under Part I.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 2 fixes the meaning of a defined term."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the rule-shape convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The s. 2 definition says a monthly pension authorized under Part I; the statement also maps the block split."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition imposes no separate condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The definition states no numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The definition computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The definition contains no override trigger."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The cross-block Part I explanation does not require an in-block link."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Parts II and III pension-related benefits and the OAS Regulations are outside this block.",
+          "where": "Old Age Security Act Parts II and III; Old Age Security Regulations.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-2-PENSIONER",
+      "bilingualSummary": "The bilingual definition identifies a person whose pension application has been approved.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The text defines pensioner."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate under the definition-rule convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the defined person and approved-application criterion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate condition appears in the definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is enacted in the definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Application and pension are linked to their encoded definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-2-APPLICATION",
+      "bilingualSummary": "The English definition is explicitly English-only; the French uses demande in context, and the statement records this.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines application."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is correct for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The English-only status and contextual French equivalent are recorded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is attached to the term."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The definition states no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is part of the definition."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Benefit is linked as the definition's defined object."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-2-APPLICANT",
+      "bilingualSummary": "EN and FR define applicant; the FR assimilates deemed or waived applications, matching the statement.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The term is defined in s. 2."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement includes applied, deemed-to-have-applied, and waived-application cases."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Those alternatives are parts of the definition, not omitted conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is present."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The rule defines status and computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The trigger-accounting 'deemed' mention describes persons deemed under other provisions; it does not create an override edge here."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Benefit and application are the defined terms used in the rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-2-BENEFIT",
+      "bilingualSummary": "The definition lists pension, supplement, and allowance in both versions.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The text fixes the defined term's meaning."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is correct for a definition rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three listed benefit categories are included."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition adds no condition beyond the list."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No displacement or exception appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "All three listed terms point to their encoded definitions."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Supplement and allowance regimes are defined in Parts II and III outside this block.",
+          "where": "Old Age Security Act Parts II and III.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-2-MINISTER",
+      "bilingualSummary": "Both texts identify the Minister of Employment and Social Development.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines Minister."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The office named in the statement matches the statutory definition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach to the defined office."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "There is no override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The definition names an office directly and uses no other encoded defined term."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-2-PRESCRIBED",
+      "bilingualSummary": "The English-only defined term and its French regulatory equivalents are identified.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 2 defines prescribed."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves the regulation-defined meaning and notes the language asymmetry."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition has no further condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is present."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The external regulations are named as a gap rather than misrepresented as an in-block definition."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The regulations prescribing dates, manner, and time are outside this block.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-2-SUPPLEMENT",
+      "bilingualSummary": "The definition identifies the monthly GIS under Part II.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines supplement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Monthly guaranteed income supplement and Part II limitation are retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition states no additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The definition is not a computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Part II is correctly treated as outside the present block."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The supplement regime is outside this block.",
+          "where": "Old Age Security Act Part II; oas-gis.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-2-ALLOWANCE",
+      "bilingualSummary": "The definition identifies the allowance under Part III.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines allowance."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves the Part III limitation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is added by the definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase is present."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Part III allowance regime is correctly named as outside this block."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The allowance regime is outside this block.",
+          "where": "Old Age Security Act Part III; oas-allowance.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-2-RELEASE",
+      "bilingualSummary": "The bilingual definition covers earned remission, expiry of sentence, parole, and statutory release unless terminated or revoked.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines release."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the standard definition actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Each listed release route and the termination/revocation limit is included."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated release routes and limit are not dropped from the rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is set."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is contained in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The definition has no in-block links omitted from its closure."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-8-1A",
+      "bilingualSummary": "The first payment month is the month after approval in both versions.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The mandatory commencement is a duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 8(1) says “Payment of pension to any person shall commence”; it does not name the bearer of the commencement duty. The Crown is plausible, but not established by this packet."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It matches 'shall commence in the first month after the application therefor has been approved'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval of the pension application is the statutory prerequisite."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision sets timing, not a dollar amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount calculation is enacted."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This limb contains no override phrase; s. 8(2) is separately encoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and application are linked; prescribed belongs to the separate 8-1B limb."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "Payment of pension to any person shall commence in the first month after the application therefor has been approved",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-8-1B",
+      "bilingualSummary": "The ministerial retroactive effective-date permission and receipt-date floor appear in both versions.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The approval may take effect earlier, a permission."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 8(1) says “the approval may be effective as of such earlier date”; it does not identify who may make the approval effective. The Minister is plausible, but not established here."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures approval after receipt-month end, prescribed earlier date, and receipt-date limit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three statutory constraints are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision selects a date, not a computed amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in this limb."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Application, pension, and prescribed are linked to the relevant definitions."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The prescribed earlier effective date is not in this packet.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "the approval may be effective as of such earlier date",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-8-2",
+      "bilingualSummary": "The English and French agree on the floor, but diverge on the age-65 trigger: English requires attaining 65 before the receipt day; French requires already being 65 at receipt, potentially including receipt later on the birthday.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The approval may take effect earlier, so permission is apt."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 8(2) says “the approval of the application may be effective as of such earlier day”; no actor is named as the decision-maker."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement records the English “before the day” trigger but omits a material French difference: “a déjà atteint ... au moment de la réception” may include an application received later on the 65th birthday. The bilingual encoding must identify this boundary separately from the applicant-class question."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the English test and its floor. It does not encode the French wording, which is a bilingual statement omission recorded above; keep this condition tied to the English text rather than silently substituting the French test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The numbers are periods and age criteria, not monetary amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The later date is a condition, not an amount formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Notwithstanding subsection (1)' correctly points to 8(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension, application, applicant, and prescribed are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The prescribed earlier day is not supplied by this block.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "the approval of the application may be effective as of such earlier day",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        },
+        {
+          "question": "Does the later defined term “applicant” broaden s. 8(2) beyond persons who actually applied?",
+          "readingA": "The rule statement uses applicant as the defined class, which also includes persons deemed to have applied or whose application was waived.",
+          "readingB": "The operative condition begins “where a person who has applied to receive a pension”; that express limitation may confine the later “applicant” reference to that person.",
+          "basis": "s. 8(2): “where a person who has applied to receive a pension attained the age of sixty-five years” and later “the day on which the applicant attained the age of sixty-five years.”",
+          "adjudication": "Contestable: the statement may extend the retroactivity class; the packet text supports both readings."
+        },
+        {
+          "question": "Does French s. 8(2) include an application received on the applicant’s 65th birthday after the birthday, unlike the English before-the-day test?",
+          "readingA": "Yes: “a déjà atteint ... au moment de la réception” asks whether age 65 has already been attained at receipt, and can be satisfied on the birthday after the birthday occurs.",
+          "readingB": "No: the bilingual provision should be read with English’s “before the day” rule, excluding any application received on the birthday.",
+          "basis": "EN “attained ... before the day on which the application was received”; FR “a déjà atteint ... au moment de la réception de la demande.”",
+          "adjudication": "The fresh isolated second reading confirms a distinct same-day boundary in the French wording. Encode the English condition as written and flag the bilingual divergence; do not resolve the statutory interpretation silently in this rule record."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-8-2.1",
+      "bilingualSummary": "Both languages provide release-month commencement after written notice despite s. 8(1).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The commencement obligation is a duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 8(2.1) says “payment of their pension shall commence”; it names the Minister only as recipient of written notice, not as the bearer of the commencement norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The incarceration approval, release month, and written notice are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval while incarcerated, release, and notice before or after release are all included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The rule gives timing only."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Despite subsection (1)' correctly overrides 8(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Application, pension, Minister, and release definitions are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The incarceration rule in s. 5(3) is outside this block.",
+          "where": "OAS Part I, s. 5(3), rule OASP-5-3 in oas-pension-eligibility-amount.",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "payment of their pension shall commence",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-8-3",
+      "bilingualSummary": "Lifetime payment ending with the month of death is stated subject to the Act in both versions.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The norm requires continued payment subject to the Act."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 8(3) says “the pension shall continue to be paid”; the passive norm does not name the payer/bearer. Crown is plausible but not textually fixed."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lifetime duration and payment through the month of death are preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No unexpressed condition is added; the statutory subject-to limitation is in overrides."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Subject to this Act' is correctly identified as an unencoded whole-Act edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner definitions are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Other Act rules can limit duration/payment.",
+          "where": "Old Age Security Act outside this provision, including ss. 9, 9.1, 9.3 and other Parts.",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "the pension shall continue to be paid during the lifetime of the pensioner",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9-1A",
+      "bilingualSummary": "The bilingual trigger and effect align: six months of absence after pension entitlement opens, excluding departure month, followed by mandatory suspension. Actor attribution is unresolved from passive wording.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision requires suspension: 'shall be suspended'."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 9(1) says payment “shall be suspended” without naming who performs the suspension. Crown is plausible but not determined by the passive wording."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "EN requires six consecutive months after becoming a pensioner; FR says 'après le sixième mois d’absence ininterrompue ... qui suit l’ouverture du droit à pension'; both exclude the departure month and require suspension."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Leaving before or after becoming a pensioner, six consecutive months outside Canada, the excluded departure month, and continued absence are captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Six months is a duration trigger, not a monetary amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words occur in s. 9(1); the exception is separately stated in 9(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner are the defined terms used."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Residence and absence from Canada have regulatory meaning outside this block.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the English/French timing language in s. 9(1) establish materially different suspension triggers?",
+          "readingA": "Potential divergence: EN says outside Canada after becoming a pensioner for six consecutive months; FR says the sixth month of uninterrupted absence following opening of pension entitlement.",
+          "readingB": "Same operative trigger: both count six consecutive months following entitlement, exclude the departure month, and require suspension; FR expressly covers departure before or after opening of entitlement.",
+          "basis": "EN: 'after becoming a pensioner for six consecutive months, exclusive of the month ... left Canada'; FR: 'après le sixième mois d’absence ininterrompue ... qui suit l’ouverture du droit à pension — le mois du départ n’étant pas compté et indépendamment du fait que celui-ci soit survenu avant ou après cette ouverture'.",
+          "adjudication": "Reading B adopted; no bilingual defect. Actor attribution remains contestable because the clause is passive."
+        },
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "payment ... shall be suspended",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9-1B",
+      "bilingualSummary": "Both versions limit resumption to the return month; actor attribution is not stated.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision permits payment resumption."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 9(1) says “payment may be resumed with the month in which the pensioner returns to Canada”; neither English nor French names the Minister as actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures resumption in the month the pensioner returns to Canada."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prior suspension under s. 9(1) and return to Canada are both stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision sets a month, not a monetary amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is enacted."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection contains no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner are linked to their definitions."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The meaning of residence/absence from Canada depends on regulations outside the block.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 9(1) authorize the Minister specifically to resume payment?",
+          "readingA": "The Minister is the institutional decision-maker and could bear the permission.",
+          "readingB": "The text identifies only that payment may resume in the return month, with no actor in either language.",
+          "basis": "EN: 'payment may be resumed with the month in which the pensioner returns to Canada'; FR: 'le service ne peut reprendre que le mois où le pensionné revient au Canada'.",
+          "adjudication": "Actor remains contestable; the statutory text does not name the Minister."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9-2",
+      "bilingualSummary": "The English permits continued payment without suspension; French states no suspension under a notwithstanding clause. The legal force diverges and remains contestable.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This takes a class out of the s. 9(1) suspension."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The pensioner must establish the exception criteria."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English says payment “may be continued without suspension,” while the French says “Malgré le paragraphe (1), il n’y a pas suspension du service de la pension.” The statement acknowledges the difference but encodes only the English discretionary effect; the shared bilingual meaning and mandatory force are unresolved on this packet."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The s. 9(1) circumstances and proof of residence are captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Twenty years and age eighteen are eligibility measures, not benefit amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The exception makes no amount calculation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The English exception phrase is “payment of the pension may be continued without suspension”; the French adds “Malgré le paragraphe (1), il n’y a pas suspension du service de la pension.” The edge targets the right suspension rule, but the recorded English words do not capture the French mandatory no-suspension formulation."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Residence in Canada is not defined in this block.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "What shared meaning follows from the English permission and French mandatory no-suspension wording in this exception?",
+          "readingA": "The English phrase “may be continued without suspension” makes continuation permissive, subject to the pensioner proving the residence condition.",
+          "readingB": "The French phrase “Malgré le paragraphe (1), il n’y a pas suspension du service de la pension” states that suspension does not occur once the exception applies, which is mandatory.",
+          "basis": "EN: “payment of the pension may be continued without suspension”; FR: “Malgré le paragraphe (1), il n’y a pas suspension du service de la pension.”",
+          "adjudication": "Contestable: the bilingual difference affects the legal force of the exception and remains unresolved on this packet; no single-language resolution is adopted."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9-3A",
+      "bilingualSummary": "Both versions suspend six months after the end of the month residence ceases.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection imposes a mandatory suspension."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 9(3) says “payment of the pension shall be suspended”; the passive clause does not name the bearer of that norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Cessation of residence and six months after month-end are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision permits cessation before or after becoming a pensioner, as captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The six-month period is a time trigger, not a monetary amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount computation is present."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "There is no override in the suspension limb."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner terms are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Residence in Canada is defined through regulations outside this block.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "payment of the pension shall be suspended",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9-3B",
+      "bilingualSummary": "Both versions resume payment from the month residence resumes.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a permission to resume payment."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 9(3) says “payment may be resumed”; it does not name the Minister or another actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves resumption in the month Canadian residence resumes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prior s. 9(3) suspension and resumed residence are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The rule sets timing only."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The meaning of residence is set outside this block.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "payment may be resumed with the month in which the pensioner resumes residence in Canada",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9-4",
+      "bilingualSummary": "The English permits continued payment without suspension; French states that service is not suspended under a notwithstanding clause. The legal force diverges and remains contestable.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision exempts the pensioner from the suspension."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The pensioner establishes the factual residence criterion."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English says payment “may be continued without suspension,” while the French says “Malgré le paragraphe (3), le service de la pension n’est pas suspendu.” The statement acknowledges the difference but encodes only the English discretionary effect; the shared bilingual meaning and mandatory force are unresolved on this packet."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "s. 9(3) circumstances and proof of residence are conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Twenty years and age eighteen are criteria, not money amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The English exception phrase is “payment of the pension may be continued without suspension”; the French adds “Malgré le paragraphe (3), le service de la pension n’est pas suspendu.” The edge targets the right suspension rule, but the recorded English words do not capture the French mandatory no-suspension formulation."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner definitions are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Residence has regulatory meaning outside the block.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "What shared meaning follows from the English permission and French mandatory no-suspension wording in this exception?",
+          "readingA": "The English phrase “may be continued without suspension” makes continuation permissive, subject to the pensioner proving the residence condition.",
+          "readingB": "The French phrase “Malgré le paragraphe (3), le service de la pension n’est pas suspendu” states that suspension does not occur once the exception applies, which is mandatory.",
+          "basis": "EN: “payment of the pension may be continued without suspension”; FR: “Malgré le paragraphe (3), le service de la pension n’est pas suspendu.”",
+          "adjudication": "Contestable: the bilingual difference affects the legal force of the exception and remains unresolved on this packet; no single-language resolution is adopted."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9-5A",
+      "bilingualSummary": "Both languages permit suspension for non-compliance with the Act or regulations.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection authorizes suspension, a power."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 9(5) says “payment of the pension may be suspended”; it does not identify the Minister as the person exercising the power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Failure to comply with any Act or regulation provision is the trigger."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition matches non-compliance with any provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or numeric threshold is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is expressed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pensioner and pension are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Other statutory and regulatory requirements may define the non-compliance trigger.",
+          "where": "Old Age Security Act and Regulations provisions outside the closure.",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "payment of the pension may be suspended",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9-5B",
+      "bilingualSummary": "Both versions permit resumption once the breached provisions are complied with.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The text permits resumption."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 9(5) says “payment may be resumed”; no institutional actor is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It ties resumption to compliance with the provisions previously breached."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prior suspension and subsequent compliance are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount calculation is required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The provisions with which the pensioner must comply may be outside the closure.",
+          "where": "Old Age Security Act and Regulations.",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "payment may be resumed when the pensioner has complied with those provisions",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9.1-1",
+      "bilingualSummary": "The request-to-cease permission is written and available to any pensioner in both versions.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The pensioner may make the request."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The pensioner bears the request permission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It includes a written request to the Minister to cease payment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The statutory written form is retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is enacted."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pensioner, Minister, and pension are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9.1-2",
+      "bilingualSummary": "Cessation occurs on the last day of the month of ministerial approval in both languages.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The mandatory cessation date is a duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 9.1(2) says “A pension shall cease to be payable”; the Minister is named only in the approval condition, not as bearer of the cessation duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The last day of the approval month is preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Ministerial approval of a s. 9.1(1) request is required."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The last day is a date, not a monetary amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language is present."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and Minister are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "A pension shall cease to be payable",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9.1-3",
+      "bilingualSummary": "The pensioner may request reinstatement in writing after cessation under s. 9.1(2).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection permits the request."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The pensioner exercises the request right."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Request to reinstate after cessation is accurately stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prior cessation under 9.1(2) and written request are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is given."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pensioner, Minister, and pension are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9.1-4",
+      "bilingualSummary": "Reinstatement/payment begins in the later of the month after receipt and the month chosen by the pensioner.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision requires reinstatement/payment on the specified month."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 9.1(4) says “A pension shall be reinstated and payment shall commence”; the actor is not named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both alternatives and the later-month rule are retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Receipt and claimant choice are stated, including whichever is later."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "These are month dates, not monetary amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The later-of operation selects a month, not an amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension, Minister, and pensioner are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "A pension shall be reinstated and payment shall commence",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9.2-RESUME",
+      "bilingualSummary": "Both versions resume payment in the release month after written notice.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection imposes resumption when its conditions are met."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "s. 9.2 says “Payment of a pension ... shall resume”; the passive text does not identify the bearer of the resumption duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Release-month resumption and written notice are retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "s. 5(3) suspension, release, and notice before or after release are captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The rule sets a month, not an amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated in this resumption provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension, pensioner, Minister, and release are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The incarceration suspension rule is outside this block.",
+          "where": "Old Age Security Act s. 5(3), encoded in sibling block oas-pension-eligibility-amount.",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the provision identify the encoded institutional actor as bearer of this payment norm?",
+          "readingA": "Crown/Minister may be the institutional actor needed to give effect to payment commencement, suspension, cessation, or resumption.",
+          "readingB": "The operative clause is passive or impersonal and does not name the actor; a recipient or condition participant does not establish who bears the norm.",
+          "basis": "Payment of a pension ... shall resume",
+          "adjudication": "Contestable: the actor is plausible, but the enacted wording in this packet does not settle the attribution."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9.3-1",
+      "bilingualSummary": "A pensioner may request cancellation after payment begins in the prescribed manner and time.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision grants a cancellation-request permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The pensioner makes the request."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Commencement, prescribed manner, and prescribed time are included."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Payment must have begun and prescribed manner/time apply."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No benefit amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pensioner, prescribed, and pension are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The prescribed manner and time for cancellation are not supplied.",
+          "where": "Old Age Security Regulations.",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9.3-2-a",
+      "bilingualSummary": "After grant and timely repayment, the application is deemed never made in both versions.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection defines a legal consequence by deeming."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Grant, repayment within prescribed time, and never-made application are preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both statutory prerequisites are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Repayment refers to amounts but specifies no numeric value."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount formula appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming target is subject matter, so the edge is correctly marked unencoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Application, pension, supplement, allowance, and prescribed terms are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The prescribed repayment time and Part II/III benefit meanings are outside this block.",
+          "where": "Old Age Security Regulations and Old Age Security Act Parts II/III.",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "OASPAY-9.3-2-b",
+      "bilingualSummary": "After grant and timely repayment, pension payability is deemed absent for the period in both versions.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision states a legal deeming consequence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The relevant period and not-payable deeming are retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Grant and repayment within the prescribed period are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision refers to repayment amounts without specifying a numeric value."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is enacted."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming concerns payability, not another provision; target correctly remains unencoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension, supplement, allowance, and prescribed are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The prescribed repayment period and supplementary benefit regimes are outside the block.",
+          "where": "Old Age Security Regulations and Parts II/III.",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

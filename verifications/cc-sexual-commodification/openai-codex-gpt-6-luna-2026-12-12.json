@@ -1,0 +1,960 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent, second reading",
+    "modelFamilyAndVersion": "OpenAI Codex (GPT-6 Luna)",
+    "date": "2026-12-12",
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml snapshot; lims:pit-date 2026-07-18; lims:current-date 2026-07-21; English and French",
+    "layer": "second-reading",
+    "drafterFamily": "not recorded in cc-sexual-commodification entry on upstream/main",
+    "statementHash": "stmt-fc509f1b (claim issue 921; inherited cc-offences-person brief)",
+    "packetPath": "verifications/cc-sexual-commodification/openai-codex-gpt-6-luna-2026-12-12-packet.json"
+  },
+  "mechanicalOutputs": {
+    "golden": "PASS",
+    "counts": "PASS",
+    "accounting": "one documented false positive: s. 286.2(3)",
+    "comparators": "n/a",
+    "boundary": "n/a",
+    "leanSlice": "PASS",
+    "fullBuild": "PASS: lake build CaLaw completed successfully (91 jobs)"
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "frenchChecked": true,
+  "escalations": [
+    {
+      "id": "CC-286.2-3",
+      "field": "kind",
+      "status": "contestable",
+      "reason": "This is a rebuttable evidentiary presumption, not a definition; draft discloses use of definition because no presumption kind exists. Anchor: “in the absence of evidence to the contrary, proof that the person received ... benefit.”"
+    },
+    {
+      "id": "CC-286.2-5",
+      "field": "kind",
+      "status": "contestable",
+      "reason": "This disables subsection (4) exceptions under listed facts and fits applicationGate better than definition. Anchor: “Subsection (4) does not apply ... if ... (a)...(e).”"
+    }
+  ],
+  "gapCalls": [
+    "The draft names the external s. 197(1), former s. 212(4), general summary-conviction penalty in s. 787(1), interpretive terms “sexual services”, “consideration”, “procures”, “legitimate living arrangement”, and “legal or moral obligation”, and party-liability/conspiracy references as gaps.",
+    "No omitted target under s. 286.2(5)(e): it is a trigger negating the subsection (4) exceptions, not a separate subsection (4) exception.",
+    "No gap found in s. 286.5 immunity scope: subsection (1) covers ss. 286.2 and 286.4 as specified; subsection (2) covers listed secondary liabilities for ss. 286.1–286.4, not principal liability."
+  ],
+  "rules": [
+    {
+      "id": "CC-286.1-1",
+      "fields": {
+        "kind": {
+          "reason": "Offence conduct is a prohibition.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Everyone is the statutory subject.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Conduct and separate penalty tiers are summarized accurately.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Obtaining or communicating to obtain sexual services for consideration matches the text.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts belong on this offence rule; penalties are separate.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "s. 286.1(5) place definitions are relevant.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.1-1-a-i",
+      "fields": {
+        "kind": {
+          "reason": "Penalty tier.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Court sentencing the convicted person is apt.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Indictable maximum and $2,000/$4,000 venue minima are accurate.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Venue alternatives track the text: public/open-to-view place at/next to park, school/religious grounds, or other place where minors reasonably expected.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "Both minimum-fine tiers are listed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Subsequent-offence and place definitions are relevant.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.1-1-a-ii",
+      "fields": {
+        "kind": {
+          "reason": "Penalty tier.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Sentencing court is apt.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Any-other-case $1,000/$2,000 minima and five-year maximum are accurate.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "“Any other case” excludes subparagraph (i).",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "Both minimum-fine tiers listed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Subsequent-offence rule relevant.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.1-1-b-i",
+      "fields": {
+        "kind": {
+          "reason": "Penalty tier.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Sentencing court is apt.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "$5,000 cap, two years less a day, both, and $1,000/$2,000 minima match text.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Summary conviction and case in (a)(i) are correctly limited.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "Summary fine cap and two minimum fines listed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Subsequent-offence and place definitions relevant.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.1-1-b-ii",
+      "fields": {
+        "kind": {
+          "reason": "Penalty tier.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Sentencing court is apt.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Any-other-case $500/$1,000 minima and paragraph (b) maxima are accurate.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Any other case excludes (a)(i).",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "Both minimum-fine tiers listed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Subsequent-offence rule relevant.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.1-2",
+      "fields": {
+        "kind": {
+          "reason": "Under-18 offence is a prohibition.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Everyone is the statutory subject.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Fourteen-year maximum and six-month/one-year minima are accurate.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Conduct and under-18 status of service provider are stated.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "Prison measures are stated in prose; no typed amount needed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Subsequent-offence and place rules relevant.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.1-3",
+      "fields": {
+        "kind": {
+          "reason": "Deeming/interpretive rule reasonably carried as definition by convention.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "The Act bears this interpretive rule.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Prior 286.1(2) and former 212(4) convictions are included accurately.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Prior-conviction alternatives match (a)/(b).",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Deeming edge captures “that offence is to be considered as an earlier offence”; former law is external.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No separate definition link required.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.1-4",
+      "fields": {
+        "kind": {
+          "reason": "Definition convention fits interpretive rule.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "The Act bears the rule.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Conviction sequence alone controls; offence sequence and prosecution mode excluded.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "No additional predicate needed.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Link to subsequent-offence rule is appropriate.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.1-5",
+      "fields": {
+        "kind": {
+          "reason": "Cross-reference definition.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "The Act bears the term rule.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Place/public place refer to s. 197(1).",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "No extra condition.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Cross-reference is not an override.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "External s. 197(1) definitions are named as a gap.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.2-1",
+      "fields": {
+        "kind": {
+          "reason": "Material-benefit offence is a prohibition.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Every person matches text.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Knowledge of direct/indirect derivation from 286.1(1), ten-year indictable cap and summary mode are accurate.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Receipt and knowledge/source elements included.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No dollar threshold; prison cap stated in prose.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No additional definition link needed.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.2-2",
+      "fields": {
+        "kind": {
+          "reason": "Material-benefit offence is a prohibition.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Everyone matches text.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Knowledge/source requirement and 14-year/two-year measures accurate.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Receipt and knowing derivation from 286.1(2) stated.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No dollar threshold; prison measures in prose.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No additional definition link needed.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.2-3",
+      "fields": {
+        "kind": {
+          "reason": "This is a rebuttable evidentiary presumption, not a definition; draft discloses use of definition because no presumption kind exists. Anchor: “in the absence of evidence to the contrary, proof that the person received ... benefit.”",
+          "verdict": "contestable"
+        },
+        "actor": {
+          "reason": "The Act bears the evidentiary rule.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Living together/habitual company creates rebuttable proof of benefit receipt.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Relationship evidence and no contrary evidence match the text.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No separate definition link needed.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.2-4-a",
+      "fields": {
+        "kind": {
+          "reason": "Statutory exception is an exemption.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Benefit recipient is the affected class.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Legitimate living arrangement ground, subject to (5), stated.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Condition tracks arrangement with source person.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Edges to (1)/(2) and subjectTo (5) match chapeau.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link; interpretive gap named.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.2-4-b",
+      "fields": {
+        "kind": {
+          "reason": "Statutory exception is an exemption.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Benefit recipient is the affected class.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Legal/moral obligation ground, subject to (5), stated.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Obligation is tied to source person as text provides.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Edges to (1)/(2) and subjectTo (5) match chapeau.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link; interpretive gap named.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.2-4-c",
+      "fields": {
+        "kind": {
+          "reason": "Statutory exception is an exemption.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Benefit recipient is the affected class.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Public-facing good/service on same terms, subject to (5), stated.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Same-terms and general-public limits preserved.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Edges to (1)/(2) and subjectTo (5) match chapeau.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link needed.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.2-4-d",
+      "fields": {
+        "kind": {
+          "reason": "Statutory exception is an exemption.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Benefit recipient is the affected class.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Non-public good/service, no counselling/encouraging, proportional value all included.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "All three qualifications separately captured.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Edges to (1)/(2) and subjectTo (5) match chapeau.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link needed.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.2-5",
+      "fields": {
+        "kind": {
+          "reason": "This disables subsection (4) exceptions under listed facts and fits applicationGate better than definition. Anchor: “Subsection (4) does not apply ... if ... (a)...(e).”",
+          "verdict": "contestable"
+        },
+        "actor": {
+          "reason": "The Act bears the limiting rule.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "All five circumstances removing (4) exceptions included.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Offence under (1)/(2) and each trigger (a)-(e), including commercial enterprise, stated.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Edges disable each encoded (4)(a)-(d); (e) is a trigger, not an omitted exception target.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link required.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.2-6",
+      "fields": {
+        "kind": {
+          "reason": "Mandatory sentencing consideration is a duty.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Sentencing court is express bearer.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Must consider commercial-enterprise benefit as aggravating factor.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Conviction and enterprise-context benefit both required.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link required.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.3-1",
+      "fields": {
+        "kind": {
+          "reason": "Procuring offence is a prohibition.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Everyone matches text.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Conduct branches and 14-year maximum stated.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "All conduct branches and facilitation purpose captured.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "Prison maximum stated in prose.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link; “procures” gap disclosed.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.3-2",
+      "fields": {
+        "kind": {
+          "reason": "Under-18 procuring offence is a prohibition.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Everyone matches text.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Conduct, 14-year maximum, five-year minimum accurate.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Under-18 status and conduct branches included.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "Prison measures stated in prose.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link required.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.4",
+      "fields": {
+        "kind": {
+          "reason": "Advertising offence is a prohibition.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Everyone matches text.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Knowing advertisement and indictable/summary modes with five-year cap accurate.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Knowingly advertising an offer for consideration captured.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "Prison cap in prose; summary penalty under s. 787(1) is an external gap.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "No override stated.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link; s. 787(1) gap named.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.5-1-a",
+      "fields": {
+        "kind": {
+          "reason": "Prosecution immunity is an exemption.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Own-service benefit recipient is covered class.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "No prosecution under s. 286.2 when benefit derives from own services.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Own-service source condition matches text.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Edges to both encoded 286.2 offences capture immunity reach.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link required.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.5-1-b",
+      "fields": {
+        "kind": {
+          "reason": "Prosecution immunity is an exemption.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Own-service advertiser is covered class.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "No prosecution under 286.4 in relation to own-service ad.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Own-service advertisement relation matches text.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Edge to 286.4 captures immunity.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "No definition link required.",
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "CC-286.5-2",
+      "fields": {
+        "kind": {
+          "reason": "Immunity from prosecution is an exemption.",
+          "verdict": "ok"
+        },
+        "actor": {
+          "reason": "Person whose own services are implicated is covered class.",
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "Enumerated secondary liability and own-service nexus accurate; principal liability is not immunized by this subsection.",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Secondary liability and own-service nexus stated; principal commission excluded.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "reason": "No amounts prescribed.",
+          "verdict": "ok"
+        },
+        "formula": {
+          "reason": "No formula needed.",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "reason": "Edges to each encoded offence in 286.1–286.4 reflect the broad scope.",
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Party-liability references and external conspiracy gap are stated.",
+          "verdict": "ok"
+        }
+      }
+    }
+  ],
+  "notCheckedMenu": [
+    {
+      "item": "French version",
+      "status": "checked across all 5 provisions"
+    },
+    {
+      "item": "case law",
+      "status": "not checked; identified case-law gaps recorded"
+    },
+    {
+      "item": "guidance divergence",
+      "status": "not checked"
+    },
+    {
+      "item": "provisions outside the closure",
+      "status": "not checked beyond named cross-references/gaps"
+    },
+    {
+      "item": "versions after the pinned date",
+      "status": "not checked"
+    }
+  ],
+  "priorRunComparison": "The registry records one earlier same-family second-reading with aggregate rounds, but no per-field raw verdict file is committed or available. No itemized disagreement claim is made."
+}
