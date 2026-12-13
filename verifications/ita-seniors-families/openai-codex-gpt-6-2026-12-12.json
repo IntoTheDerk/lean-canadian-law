@@ -1,0 +1,4141 @@
+{
+  "block": "ita-seniors-families",
+  "statementHash": "stmt-6dae7186",
+  "reviewer": {
+    "role": "independent cross-family lawyer agent",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6",
+    "date": "2026-12-12"
+  },
+  "layer": "cross-family-judge",
+  "sourceVersion": "Income Tax Act (I-3.3) consolidated 2026-10-29 (lims:pit-date 2026-06-18; current-date 2026-10-29), src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
+  "packetPaths": [
+    "results/ita-seniors-families-rules.json",
+    "src-data/laws-lois-xml/eng/acts/I-3.3.xml",
+    "src-data/laws-lois-xml/fra/lois/I-3.3.xml",
+    "CaLaw/Rules/SeniorsFamilies.lean",
+    "tests/boundary/BoundarySeniorsFamilies.lean",
+    "docs/rule-shape.md",
+    "docs/error-patterns.md",
+    "docs/rules-blocks.json"
+  ],
+  "mechanicalLayers": {
+    "golden": "PASS: python3 tools/check_golden.py --committed-only",
+    "counts": "PASS: python3 tools/check_counts.py",
+    "accounting": "12 unaccounted D1 flags; all match the registry’s documented false positives (0 unexplained items); no seniors accounting vars file exists.",
+    "comparators": "8 EN/FR flags; all match the registry’s documented false positives (0 unexplained items).",
+    "boundary": "49 theorems over 18 formula rules; one documented discrimination gap: SF-118.01-2 lesser 15000 threshold is not discriminated and not inert on random sample.",
+    "lean": "PASS: full lake build CaLaw (84 jobs); targeted lake env lean CaLaw/Rules/SeniorsFamilies.lean passed.",
+    "forbiddenTokens": "PASS: no sorry or native_decide in CaLaw/Rules."
+  },
+  "rules": [
+    {
+      "rule": "SF-248-AMOUNT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the money/value meaning and identifies stock-dividend valuation exceptions as outside the block."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition apart from the stated exceptions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Definition, not computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Edge quotes only ‘except that’; source opening: ‘amount means money, rights or things expressed in terms of the amount of money or the value in terms of money of the right or thing,’; edge does not itself identify the exception.",
+          "quote": "except that"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate encoded term is needed."
+        }
+      },
+      "gapCalls": [
+        "Stock-dividend valuation exceptions in 248(1) are outside block."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-APPROPRIATE-PCT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines appropriate percentage."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches ‘the lowest percentage referred to in subsection 117(2) for the taxation year’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Only the taxation-year reference qualifies the definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No block-encoded term link needed for 117(2) reference."
+        }
+      },
+      "gapCalls": [
+        "Section 117(2) rate brackets are outside block."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-CLP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines common-law partner."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures conjugal relationship, 12-month or common-child test, and continued cohabitation rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes alternative tests and separation of at least 90 days including the particular time because of breakdown."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "12 months and 90 days match the source periods."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Definition and time tests, not arithmetic."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Targets 252(1) and (2) broadly; source says ‘without reference to paragraphs 252(1)(c) and (e) and subparagraph 252(2)(a)(iii)’.",
+          "quote": "without reference to paragraphs 252(1)(c) and (e) and subparagraph 252(2)(a)(iii)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer, person, child, and parent are the terms used by the definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        "Review whether exception targets should cite the specified paragraphs/subparagraph rather than whole subsections."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-CLSHIP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines common-law partnership."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks relationship between two persons who are partners of each other."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition in source."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person and common-law partner are the source terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-DEATH-BENEFIT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines death benefit."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States total received and both recipient branches; expressly identifies formula as branch (a) only."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Describes surviving-spouse branch and non-spouse proration branch."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$10,000 matches both statutory cap branches."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Typed formula covers branch (a) only; branch (b) B/C proration is prose and expressly marked as omitted from formula. The source branch (b) requires “that proportion of (A) the amount, if any, by which $10,000 exceeds ... that (B) the amount described in subparagraph (i)”.",
+          "quote": "the amount, if any, by which $10,000 exceeds the total of all amounts received by the surviving spouse or common-law partner"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Amount, taxpayer, common-law partner, and person are used in definition."
+        }
+      },
+      "gapCalls": [
+        "Branch (b) proration remains prose, not typed formula."
+      ],
+      "escalations": [
+        "Compare French ‘au cours des années d’imposition antérieures au décès de l’employé ou postérieurement’ with English ‘in preceding taxation years on or after the death’; French wording may affect prior-year period."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [
+        "Draft flags French/English difference and follows English reading."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-FILING-DUE-DATE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines filing-due date."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks day return is required, including hypothetical Part I tax payable."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes ‘or would be required’ if Part I tax were payable."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer is the term used in definition."
+        }
+      },
+      "gapCalls": [
+        "Return filing deadlines in section 150 are outside block."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-INDIVIDUAL",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines individual."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches person other than a corporation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Corporation exclusion is included in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person is the source term included."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-MINISTER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines Minister."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches Minister of National Revenue."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra condition in source."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other encoded term needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-PERSON",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines person."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "French adds ‘La notion est visée dans des formulations générales, impersonnelles ou comportant des pronoms ou adjectifs indéfinis’; this extra sentence is noted but not represented as an operative element.",
+          "quote": "La notion est visée dans des formulations générales, impersonnelles ou comportant des pronoms ou adjectifs indéfinis"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes source classes; no separate conditional test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded term link needed."
+        }
+      },
+      "gapCalls": [
+        "French-only sentence noted, not separately encoded."
+      ],
+      "escalations": [
+        "Review whether French sentence should be represented or treated explicitly as translation divergence."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [
+        "French XML contains the quoted sentence absent from English rendering."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-PRESCRIBED",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines prescribed."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "French gloss ‘par règlement du gouverneur en conseil’ is inserted for English ‘prescribed by regulation’ without clarifying translation versus substantive distinction.",
+          "quote": "par règlement du gouverneur en conseil"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers forms, elections, and other regulation cases in source."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister is used in form/election cases."
+        }
+      },
+      "gapCalls": [
+        "Income Tax Regulations and Ministerial forms outside block."
+      ],
+      "escalations": [
+        "Clarify status of French parenthetical as translation note or operative paraphrase."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [
+        "French ‘par règlement du gouverneur en conseil’ versus English ‘prescribed by regulation’. "
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-RPP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines registered pension plan."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks pension plan, pooled-plan exclusion, Minister registration, and non-revocation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both pooled-plan exclusion and registration not revoked are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister is used by registration phrase."
+        }
+      },
+      "gapCalls": [
+        "Registration rules in section 147.1 outside block."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-RCA",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines retirement compensation arrangement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The packet contains the full 248(1) definition; statement and conditions cover the listed exclusions and closing trust deeming, while the quote marks the definition opening."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Lists source exclusions (a)–(n), including RPP, PRPP, RRSP, salary-deferral and prescribed-plan cases."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No numerical computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming words match source: ‘the arrangement shall be deemed to be a retirement compensation arrangement of which the particular person is the custodian’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer, person, amount, prescribed, and RPP are used in definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-SCDE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines self-contained domestic establishment."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks dwelling-house/apartment/similar residence where person generally sleeps and eats."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes ‘as a general rule sleeps and eats’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person is used in source definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-248-TAXPAYER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "248(1) defines taxpayer."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches ‘includes any person whether or not liable to pay tax’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No-liability phrase is retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person is included by definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-252-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "252(1) extends meaning of child."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Summarizes (a), (b), (c), (e), notes repealed (d), and flags French differences."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes legal parent, dependent/custody-control and age timing, spouse’s child, and spouse/common-law partner of child."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 19 matches paragraph (b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Extended definition, not arithmetic."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer, person, and common-law partner are source terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [
+        "French omits English ‘for support’ in (b); French (e) ‘le conjoint d’un enfant’ differs from English ‘a spouse or common-law partner of a child of the taxpayer’. "
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-252-2A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "252(2)(a) extends meaning of parent."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks all three parent-inclusion cases in source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes each source case without extra conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer, person, child in 252(1)(b), and common-law partner are source terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-252-2B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "252(2)(b) extends meaning of brother."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks spouse’s brother and taxpayer’s sister’s spouse cases."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both inclusive relationships are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer, person, common-law partner, and sister in 252(2)(c) are source terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-252-2C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "252(2)(c) extends meaning of sister."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks spouse’s sister and taxpayer’s brother’s spouse cases."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both inclusive relationships are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer, person, common-law partner, and brother in 252(2)(b) are source terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-252-2D",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "252(2)(d) extends meaning of grandparent."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks both relationships involving spouse/common-law partner’s grandparent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes grandfather/grandmother and spouse/common-law partner relations."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer, person, and common-law partner are source terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-252-2E",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "252(2)(e) extends meaning of aunt or uncle."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defined-term actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks spouse/common-law partner of taxpayer’s aunt or uncle, as applicable."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Retains ‘as the case may be’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in source."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer and common-law partner are source terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-252-2F",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 252(2)(f) extends kinship-word meanings."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level interpretive rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures great-aunt/great-uncle extension."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No further condition in para. (f)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None in this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase in para. (f)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer and common-law-partner terms are used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-252-2G",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 252(2)(g) extends kinship-word meanings."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level interpretive rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures niece/nephew extension through taxpayer's spouse or common-law partner."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No further condition in para. (g)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None in this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase in para. (g)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Taxpayer and common-law-partner terms are used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-257",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 257 fixes treatment of negative amounts calculated under an algebraic formula."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act supplies the calculation rule."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Draft notes bilingual difference, but leads with narrower English “specifically”; French is “Sauf disposition contraire”",
+          "quote": "Sauf disposition contraire"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures algebraic-formula scope and otherwise-provided exception."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "greater(0, algebraicResult) expresses the general statutory zero floor."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Edge quotes English “Except as specifically otherwise provided”; French “Sauf disposition contraire” lacks that qualifier.",
+          "quote": "Except as specifically otherwise provided"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Amount/number are the relevant terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        "Preserve or resolve the English/French difference in the exception's scope."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-1-EPI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60.03(1) defines eligible pension income."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures paras. (a)-(c), age gate in (b), and no age gate in (c)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "States age test and separate caps in (b) and (c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 65 and multiplier 35 match the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nested lesser/excess terms express the two caps."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase in the definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links individual, amount, RCA, RPP, and s. 118(7) term."
+        }
+      },
+      "gapCalls": [
+        "Veterans Well-being Act and Income Tax Regulations s. 8500(1)/Part LXXXIII are outside the block."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-1-JE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60.03(1) defines joint election."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes joint execution, prescribed form, filing with both returns and respective due dates."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures joint-form and filing requirements."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links pensioner, transferee, prescribed form, Minister, and filing-due date."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-1-PENSIONER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60.03(1) defines pensioner."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures eligible-pension-income receipt and applicable residence time."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Distinguishes pre-death residence from residence at calendar-year end."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links individual and eligible pension income."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-1-PI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60.03(1) cross-refers to s. 118 meaning."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition by cross-reference."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches “pension income has the meaning assigned by section 118.”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to s. 118 pension-income definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-1-PT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60.03(1) defines pension transferee."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures residence, relationship, and breakdown-related separation exclusion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes 90 days, year-end test, and breakdown condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "90 days matches the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links individual, common-law relationship, and pensioner."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-1-QPI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60.03(1) cross-refers to s. 118 meaning."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition by cross-reference."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches statutory cross-reference to section 118."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to s. 118 qualified-pension-income definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-1-SPA",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60.03(1) defines split-pension amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures elected amount and statutory maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explains B/C and relationship-month count."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "One-half matches 0.5 multiplier."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Lesser of elected amount and 0.5 × eligible pension income × month fraction implements cap."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links amount, pensioner, transferee, election, EPI, and relationship terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60.03(2) deeming/computation provision; definition is the documented convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level deeming rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures reduced pensioner receipt and deemed transferee receipt, including age-65 limit in (b)(iii)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "States election trigger, s. 118(3) purpose, and age condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 65 matches (b)(iii)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "All four deeming edges target “118(3)”; shape contract says a deeming target is the subject matter deemed, not a provision.",
+          "quote": "the pension transferee is deemed to have received the split-pension amount"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links parties, election, income categories, split amount, and amount."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        "Review the four deeming-edge targets against shape contract."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60.03(3) bars more than one election per year."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The pensioner is the statutory actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches “A pensioner may file only one joint election for a particular taxation year.”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Limit is per taxation year."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "One election per year matches provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links pensioner and joint election."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60.03-4",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "applicationGate is not one of seven kinds. Shape contract says: “a gate is carried as a **definition** of the gated rule's reach” The anchor is the rule-shape instruction: “a gate is carried as a **definition** of the gated rule's reach”.",
+          "quote": "a gate is carried as a **definition**"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister must establish the specified false declaration."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches invalidity for knowing or grossly negligent false declaration in election."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Minister establishment, false declaration, and mental state."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Same full statutory phrase is repeated on each edge; shape contract says phrase carrying several edges gets full note on first and empty notes on others.",
+          "quote": "A joint election is invalid if the Minister establishes"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links election, Minister, pensioner, and transferee."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        "Re-encode kind under documented gate convention; review repeated edge words/notes."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-56-1-A2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Duty is defensible for mandatory inclusion, though s. 56(1)(a.2) is phrased as an amount included in computation, not a direct command. The source says “any amount that is a split-pension amount ... in respect of the pension transferee for the taxation year” is included under s. 56(1)(a.2).",
+          "quote": "any amount that is a split-pension amount"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies where taxpayer is a pension transferee."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures para. (a.2) split-pension amount inclusion for year."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires transferee status and amount in respect of transferee."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Included amount is the split-pension amount itself."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase in para. (a.2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links taxpayer, transferee, amount, and split-pension amount."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-60-C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 60 chapeau says applicable amounts “may be deducted.”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Para. (c) applies where taxpayer is pensioner."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures split-pension deduction and chapeau context."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires pensioner status and amount in respect of pensioner."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Deductible amount is split-pension amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase in para. (c)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links taxpayer, pensioner, amount, and split-pension amount."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 118(3) permits deduction from Part I tax payable."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Provision applies to individual."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures A × B, appropriate percentage, and capped base."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes $2,000 cap and pension/Veterans-benefit components."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$2,000 matches s. 118(3)(b)(i)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Multiplication and lesser-of structure track statutory formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase in s. 118(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links individual, amount, percentage, and s. 118(7) EPI."
+        }
+      },
+      "gapCalls": [
+        "Veterans Well-being Act provisions are external."
+      ],
+      "escalations": [
+        "French says Veterans benefits “qui lui est à verser” (payable to individual); draft records this."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-7-EPI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 118(7) defines eligible pension income."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures pension income age 65+ and qualified pension income below 65."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes s. 118(8)/(8.1) qualifications and year-end age test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 65 matches provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject-to edges identify ss. 118(8) and (8.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links individual, pension income, qualified pension income."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-7-PI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 118(7) defines pension income."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Summarizes included amounts in paras. (a),(b) and identifies external plan sections."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "For para. (a)(iii.1), statement says non-(i) payment under RPP money-purchase provision/SPP; French adds “à titre de paiement périodique” (periodic payment), flagged in draft.",
+          "quote": "à titre de paiement périodique"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No typed threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject-to edges identify ss. 118(8),(8.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links individual, amount, RPP; external plan terms named in statement."
+        }
+      },
+      "gapCalls": [
+        "Underlying plan provisions and PRPP/SPP definitions are outside block."
+      ],
+      "escalations": [
+        "Preserve or resolve English/French periodic-payment wording difference."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-7-QPI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 118(7) defines qualified pension income."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures para. (a)(i) and other listed amounts received due to spouse/common-law partner's death."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Separates life-annuity route and death-consequence route."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject-to edges identify ss. 118(8),(8.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links individual, amount, pension income, common-law partner."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-8-EXCL",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 118(8) excludes listed amounts from s. 118(7) terms."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act-level exclusion."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers exclusions (a)-(f), including paragraph (f)'s two-part test."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Paragraph (d) simplifies the nested statutory amount to lesser(X,D), which assumes nonnegative inputs. The provision says “an amount required to be included in computing the individual’s income” and then “the total of all amounts deducted”; assess whether those descriptions alone entail the nonnegative assumption.",
+          "quote": "an amount required to be included in computing the individual’s income"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; computation remains prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge identifies s. 118(7), whose terms are narrowed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links pension-income terms, individual, amount, death benefit, RCA, common-law partner."
+        }
+      },
+      "gapCalls": [
+        "CPP and related statutory categories and SDA/EBP/employee-trust definitions are external dependencies."
+      ],
+      "escalations": [
+        "Retain nested statutory wording or state assumptions for algebraic simplification; s. 257's floor applies generally to algebraic-formula amounts."
+      ],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-8.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule for pension-income treatment."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act fixes the statutory deeming."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures when bridging benefits enter s. 118(7)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers membership, age period, annual frequency, and benefit ceiling."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 65 is the stated limit."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula is required."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Deeming edges target subject matter, not a provision. Text: “is deemed to include a payment in respect of bridging benefits”; target that subject matter, not “118(7)”",
+          "quote": "is deemed to include a payment in respect of bridging benefits"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover pension income and relevant defined terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-1-A-CARE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (a) authorizes the deduction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The claimant supports a spouse or common-law partner."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the C + C.01 − C.1 component and infirmity supplement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Tracks relationship, support, separation, infirmity, and income rules."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$2,150 is the amount stated in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Represents the statutory component; s. 257 supplies the stated floor."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated in paragraph (a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover the spouse, income treatment, and amount concepts."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-1-B-CARE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) authorizes the deduction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Claimant must satisfy s. 118(1)(b)(i)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "“resident in Canada unless a child, under 18 or infirm or parent/grandparent” conflates separate tests. Residence says “except in the case of a child of the individual, resident in Canada”; the age/infirmity test separately says “except in the case of a parent or grandparent … either under 18 years of age or so dependent by reason of mental or physical infirmity.”",
+          "quote": "except in the case of a parent or grandparent"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Does not separately state the residence, wholly-dependent, and related-person requirements: “resident in Canada,” “wholly dependent for support” and “related to the individual”",
+          "quote": "wholly dependent for support on the taxpayer"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$2,150 and age 18 match the supplement test."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Represents D + D.01 − D.1; s. 257 supplies the stated floor."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated in paragraph (b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links include relationship, domestic-establishment, and income provisions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-1-B1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (b.1) permits the child caregiver deduction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The claimant is the parent of a qualifying child."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the per-child amount and alternate qualifying routes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes age, infirmity, residence/eligibility routes, claimant limit, and support bar."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$2,150 and under age 18 match the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Multiplies child count and amount by appropriate percentage."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches counterfactual text: “paragraph (4)(a) and the reference in paragraph (4)(b) to ‘or the same domestic establishment’ did not apply.”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links include the child and partial-year residence rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-1-D",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (d) permits the caregiver amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Claimant supports a qualifying infirm person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States base amount, income threshold, and qualifying categories."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Tracks infirmity, age/relationship, and applicable subsection limits."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$6,883, $16,163, and age 18 match the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nested excess expressions model E and the resulting amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in paragraph (d)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links include dependant definition and income treatment."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-1-E",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (e) permits an additional amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Requires entitlement under (a)/(b) and hypothetical entitlement under (d)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the difference between paragraph (d) and (a)/(b) amounts."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both entitlements and pre-rate comparison."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Applies appropriate percentage to the excess of the two components."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“but for paragraph (4)(c)” supports the counterfactual edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover the compared provisions and amount terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-4-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (4)(a) imposes a claim limit."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Limit applies to an individual claiming under (a) or (b)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures combined one-person limit for “paragraphs (a) and (b).”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The cap is unconditional within this paragraph."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Maximum is one other person."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edges identify both deductions governed by the cap."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links identify claimant, amount, and other person."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-4-A1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Bars a conflicting paragraph (b) deduction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The claimant is an individual seeking a paragraph (b) amount."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures another person’s (a) claim and relationship condition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches the other claim and throughout-year relationship/separation test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed threshold occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edge targets the paragraph (b) deduction barred by this rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover person and relationship terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-4-A2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines how income references in s. 118(1) are read."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act fixes the interpretive rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States income is computed without the s. 20(1)(ww) deduction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies to income references for the year."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edges cover affected (a), (b), and (d) income references."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Amount link is relevant to the income computation."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-4-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Limits duplicate paragraph (b) claims."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies to individuals claiming under paragraph (b)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States one claimant for same person/establishment and denial on disagreement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger is competing entitlement for the same person or establishment."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Maximum is one claimant."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edge targets the deduction this paragraph limits."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover person and domestic establishment."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-4-B1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Limits duplicate paragraph (b.1) claims."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies to competing claimants for the same child."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States one claimant and denial on disagreement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger is competing eligibility for the same child."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Maximum is one claimant."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edge targets the child deduction constrained by this paragraph."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover individual and child concepts."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-4-C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibits (d) deduction when (a) or (b) applies."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Bar applies to any individual claiming (d) for that person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States trigger and no-deduction result."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires another individual’s entitlement under (a) or (b) for that person."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edge targets paragraph (d), whose deduction is barred."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover the claimant and person."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-4-D-i",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes a combined cap on shared paragraph (d) claims."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies when multiple individuals claim for the same person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Caps total at a single claimant’s maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires multiple paragraph (d) entitlements for one person."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The cap is relative, not a fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is supplied by this prose cap."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edge targets paragraph (d) deductions governed by the cap."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover the person and deduction."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-4-D-ii",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorizes Ministerial apportionment."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names the Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States apportionment power when claimants cannot agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires multiple claimants and inability to agree on portions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision grants power without an override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links identify Minister and relevant deductions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (5) bars deductions when its support-payment tests apply."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule concerns an individual required to pay support."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures support obligation and either statutory trigger."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Tracks separation throughout year or a s. 60 deduction claim."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The gate edge properly sits on rule 118(5.1), not on this rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover individual, person, and relationship terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-5.1",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "applicationGate is not an available kind. Rule shape requires a gate as definition, with strain recorded in the statement. The anchor is the same rule-shape instruction: “a gate is carried as a **definition** of the gated rule's reach”.",
+          "quote": "a gate is carried as a **definition**"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act states the gate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Explains when subsection (5) does not apply to a child."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches the counterfactual sole-cause eligibility test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Gate edges use subjectTo, not exception. Text: “subsection (5) shall not apply in respect of that child for that taxation year.”",
+          "quote": "subsection (5) shall not apply in respect of that child for that taxation year"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links identify claimant and child concepts used by the gate."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (6) defines dependant for paragraph (d)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States support dependence and relationship classes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Correctly limits Canadian residence to the relatives in paragraph (b)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Definition states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover listed relatives and relationships."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118-9.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Interpretive clarification is carried under the definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the clarification."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States partial-year residence reading for birth, adoption, or death."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger events match the subsection."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "forGreaterCertainty matches the statutory opening words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the affected child provision."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 118.7 permits a tax deduction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies to an individual computing Part I tax."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists premium and contribution components and caps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records statutory caps and s. 60 reductions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Maximums are external variable amounts, not fixed literals."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Encodes five lesser caps and two statutory excesses."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cover individual, amount, and appropriate percentage."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.01-1-AP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection defines adoption period."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures start/end tests and notes translation divergence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "States earlier start and later end alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Definition states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links eligible-child and individual terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.01-1-EAE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.01(1) says: “eligible adoption expense , in respect of an eligible child of an individual, means an amount paid for expenses incurred during the adoption period in respect of the adoption of that child, ”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “eligible adoption expense , in respect of an eligible child of an individual, means an amount paid for expenses incurred during the adoption period in respect of the adoption of that child, ”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “eligible adoption expense , in respect of an eligible child of an individual, means an amount paid for expenses incurred during the adoption period in respect of the adoption of that child, ”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.01(1): “eligible adoption expense , in respect of an eligible child of an individual, means an amount paid for expenses incurred during the adoption period in respect of the adoption of that child, ”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.01(1): “eligible adoption expense , in respect of an eligible child of an individual, means an amount paid for expenses incurred during the adoption period in respect of the adoption of that child, ”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “eligible adoption expense , in respect of an eligible child of an individual, means an amount paid for expenses incurred during the adoption period in respect of the adoption of that child, ”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.01(1)'s operative text: “eligible adoption expense , in respect of an eligible child of an individual, means an amount paid for expenses incurred during the adoption period in respect of the adoption of that child, ”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.01(1), whose text says: “eligible adoption expense , in respect of an eligible child of an individual, means an amount paid for expenses incurred during the adoption period in respect of the adoption of that child, ”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.01-1-EC",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.01(1) says: “eligible child , of an individual, means a child who has not attained the age of 18 years at the time that an adoption order is issued or recognized by a government in Canada in respect of t”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “eligible child , of an individual, means a child who has not attained the age of 18 years at the time that an adoption order is issued or recognized by a government in Canada in respect of t”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “eligible child , of an individual, means a child who has not attained the age of 18 years at the time that an adoption order is issued or recognized by a government in Canada in respect of t”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.01(1): “eligible child , of an individual, means a child who has not attained the age of 18 years at the time that an adoption order is issued or recognized by a government in Canada in respect of t”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.01(1): “eligible child , of an individual, means a child who has not attained the age of 18 years at the time that an adoption order is issued or recognized by a government in Canada in respect of t”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “eligible child , of an individual, means a child who has not attained the age of 18 years at the time that an adoption order is issued or recognized by a government in Canada in respect of t”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.01(1)'s operative text: “eligible child , of an individual, means a child who has not attained the age of 18 years at the time that an adoption order is issued or recognized by a government in Canada in respect of t”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.01(1), whose text says: “eligible child , of an individual, means a child who has not attained the age of 18 years at the time that an adoption order is issued or recognized by a government in Canada in respect of t”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.01-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.01(2) says: “For the purpose of computing the tax payable under this Part by an individual for the taxation year that includes the end of the adoption period in respect of an eligible child of the indivi”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “For the purpose of computing the tax payable under this Part by an individual for the taxation year that includes the end of the adoption period in respect of an eligible child of the indivi”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “For the purpose of computing the tax payable under this Part by an individual for the taxation year that includes the end of the adoption period in respect of an eligible child of the indivi”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.01(2): “For the purpose of computing the tax payable under this Part by an individual for the taxation year that includes the end of the adoption period in respect of an eligible child of the indivi”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.01(2): “For the purpose of computing the tax payable under this Part by an individual for the taxation year that includes the end of the adoption period in respect of an eligible child of the indivi”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The computation form is supported by s. 118.01(2): “For the purpose of computing the tax payable under this Part by an individual for the taxation year that includes the end of the adoption period in respect of an eligible child of the indivi”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.01(2)'s operative text: “For the purpose of computing the tax payable under this Part by an individual for the taxation year that includes the end of the adoption period in respect of an eligible child of the indivi”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.01(2), whose text says: “For the purpose of computing the tax payable under this Part by an individual for the taxation year that includes the end of the adoption period in respect of an eligible child of the indivi”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.01-3-CAP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.01(3) says: “Where more than one individual is entitled to a deduction under this section for a taxation year in respect of the adoption of an eligible child, the total of all amounts so deductible shall”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “Where more than one individual is entitled to a deduction under this section for a taxation year in respect of the adoption of an eligible child, the total of all amounts so deductible shall”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “Where more than one individual is entitled to a deduction under this section for a taxation year in respect of the adoption of an eligible child, the total of all amounts so deductible shall”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.01(3): “Where more than one individual is entitled to a deduction under this section for a taxation year in respect of the adoption of an eligible child, the total of all amounts so deductible shall”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.01(3): “Where more than one individual is entitled to a deduction under this section for a taxation year in respect of the adoption of an eligible child, the total of all amounts so deductible shall”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “Where more than one individual is entitled to a deduction under this section for a taxation year in respect of the adoption of an eligible child, the total of all amounts so deductible shall”."
+        },
+        "overrides": {
+          "reason": "A shared-cap edge is encoded as exception, although the provision states a positive aggregate maximum rather than expressly disapplying the deduction rule. Classification is defensible but not compelled.",
+          "quote": "the total of all amounts so deductible shall not exceed the maximum amount",
+          "verdict": "contestable"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.01(3), whose text says: “Where more than one individual is entitled to a deduction under this section for a taxation year in respect of the adoption of an eligible child, the total of all amounts so deductible shall”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.01-3-FIX",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.01(3) says: “if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions.”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions.”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions.”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.01(3): “if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions.”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.01(3): “if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions.”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions.”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.01(3)'s operative text: “if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions.”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.01(3), whose text says: “if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions.”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-1-ED",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(1) says: “eligible dwelling of an individual, at any time in a taxation year, means a housing unit (including the land subjacent to the housing unit and the immediately contiguous land, but not includ”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “eligible dwelling of an individual, at any time in a taxation year, means a housing unit (including the land subjacent to the housing unit and the immediately contiguous land, but not includ”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “eligible dwelling of an individual, at any time in a taxation year, means a housing unit (including the land subjacent to the housing unit and the immediately contiguous land, but not includ”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(1): “eligible dwelling of an individual, at any time in a taxation year, means a housing unit (including the land subjacent to the housing unit and the immediately contiguous land, but not includ”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.041(1): “eligible dwelling of an individual, at any time in a taxation year, means a housing unit (including the land subjacent to the housing unit and the immediately contiguous land, but not includ”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “eligible dwelling of an individual, at any time in a taxation year, means a housing unit (including the land subjacent to the housing unit and the immediately contiguous land, but not includ”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.041(1)'s operative text: “eligible dwelling of an individual, at any time in a taxation year, means a housing unit (including the land subjacent to the housing unit and the immediately contiguous land, but not includ”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(1), whose text says: “eligible dwelling of an individual, at any time in a taxation year, means a housing unit (including the land subjacent to the housing unit and the immediately contiguous land, but not includ”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-1-EI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(1) says: “eligible individual , in respect of a qualifying individual for a taxation year, means (a) an individual who is the qualifying individual’s spouse or common-law partner in the year;”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “eligible individual , in respect of a qualifying individual for a taxation year, means (a) an individual who is the qualifying individual’s spouse or common-law partner in the year;”."
+        },
+        "statement": {
+          "reason": "Accurately follows English text and records the material English/French kinship divergence; eligibility differs across language versions.",
+          "quotes": [
+            "EN: the qualifying individual is a parent, grandparent, child, grandchild, brother, sister, aunt, uncle, nephew or niece of the individual, or of the individual’s spouse or common-law partner",
+            "FR: le particulier déterminé est le père, la mère, le grand-père, la grand-mère, un enfant, un petit-enfant, le frère, la soeur, la tante, l’oncle, le neveu ou la nièce du particulier déterminé ou de son époux ou conjoint de fait"
+          ],
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Conditions capture the alternative spouse, disability-credit, and age-65 relative/counterfactual tests; rule notes the English wording chosen for the kinship divergence.",
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.041(1): “eligible individual , in respect of a qualifying individual for a taxation year, means (a) an individual who is the qualifying individual’s spouse or common-law partner in the year;”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “eligible individual , in respect of a qualifying individual for a taxation year, means (a) an individual who is the qualifying individual’s spouse or common-law partner in the year;”."
+        },
+        "overrides": {
+          "reason": "The two exception edges characterize counterfactual eligibility assumptions as overrides of 118(1)(b)/(d); the provision instead describes what the person could have claimed under stated assumptions, without expressly disapplying those provisions.",
+          "quote": "could have claimed for the year a deduction referred to in subparagraph (i) in respect of the qualifying individual if",
+          "verdict": "contestable"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(1), whose text says: “eligible individual , in respect of a qualifying individual for a taxation year, means (a) an individual who is the qualifying individual’s spouse or common-law partner in the year;”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-1-IND",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(1) says: “individual does not include a trust.”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “individual does not include a trust.”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “individual does not include a trust.”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(1): “individual does not include a trust.”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.041(1): “individual does not include a trust.”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “individual does not include a trust.”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge list reflects the interaction stated in s. 118.041(1): “individual does not include a trust.”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(1), whose text says: “individual does not include a trust.”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-1-QE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(1) says: “qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(1): “qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.041(1): “qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.041(1)'s operative text: “qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(1), whose text says: “qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-1-QI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(1) says: “qualifying individual , in respect of a taxation year, means an individual (a) who has attained the age of 65 years before the end of the taxation year; or (b) in respect of whom an amount i”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “qualifying individual , in respect of a taxation year, means an individual (a) who has attained the age of 65 years before the end of the taxation year; or (b) in respect of whom an amount i”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “qualifying individual , in respect of a taxation year, means an individual (a) who has attained the age of 65 years before the end of the taxation year; or (b) in respect of whom an amount i”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(1): “qualifying individual , in respect of a taxation year, means an individual (a) who has attained the age of 65 years before the end of the taxation year; or (b) in respect of whom an amount i”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.041(1): “qualifying individual , in respect of a taxation year, means an individual (a) who has attained the age of 65 years before the end of the taxation year; or (b) in respect of whom an amount i”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “qualifying individual , in respect of a taxation year, means an individual (a) who has attained the age of 65 years before the end of the taxation year; or (b) in respect of whom an amount i”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge list reflects the interaction stated in s. 118.041(1): “qualifying individual , in respect of a taxation year, means an individual (a) who has attained the age of 65 years before the end of the taxation year; or (b) in respect of whom an amount i”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(1), whose text says: “qualifying individual , in respect of a taxation year, means an individual (a) who has attained the age of 65 years before the end of the taxation year; or (b) in respect of whom an amount i”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-1-QR",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(1) says: “qualifying renovation means a renovation or alteration of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual that (a) is of an en”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “qualifying renovation means a renovation or alteration of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual that (a) is of an en”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “qualifying renovation means a renovation or alteration of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual that (a) is of an en”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(1): “qualifying renovation means a renovation or alteration of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual that (a) is of an en”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.041(1): “qualifying renovation means a renovation or alteration of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual that (a) is of an en”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “qualifying renovation means a renovation or alteration of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual that (a) is of an en”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.041(1)'s operative text: “qualifying renovation means a renovation or alteration of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual that (a) is of an en”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(1), whose text says: “qualifying renovation means a renovation or alteration of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual that (a) is of an en”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-2A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(2)(a) says: “For the purpose of this section, (a) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in resp”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “For the purpose of this section, (a) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in resp”."
+        },
+        "statement": {
+          "reason": "Describes the qualifying expenditure as the particular individual's share; statute limits inclusion to the share reasonably attributable to the eligible dwelling. It also omits the alternative written-notice recipient (qualifying individual when the particular individual is eligible individual).",
+          "quote": "to the extent of the share of that outlay or expense that is reasonably attributable to the eligible dwelling",
+          "verdict": "wrong"
+        },
+        "conditions": {
+          "reason": "Does not capture the eligible-dwelling apportionment nor the statutory alternative notice recipient.",
+          "quotes": [
+            "to the extent of the share of that outlay or expense that is reasonably attributable to the eligible dwelling",
+            "the corporation has notified, in writing, either the particular individual or, if the particular individual is an eligible individual in respect of a qualifying individual, the qualifying individual"
+          ],
+          "verdict": "wrong",
+          "quote": "the corporation has notified, in writing, either the particular individual or, if the particular individual is an eligible individual in respect of a qualifying individual, the qualifying individual"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.041(2)(a): “For the purpose of this section, (a) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in resp”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “For the purpose of this section, (a) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in resp”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.041(2)(a)'s operative text: “For the purpose of this section, (a) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in resp”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(2)(a), whose text says: “For the purpose of this section, (a) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in resp”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-2B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(2)(b) says: “(b) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in respect of a qualifying individual — ”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “(b) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in respect of a qualifying individual — ”."
+        },
+        "statement": {
+          "reason": "Correctly states trust inclusion and records EN/FR wording divergence ('individual' versus 'personne physique').",
+          "quote": "the outlay or expense would be a qualifying expenditure of the trust if the trust were an individual",
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(2)(b): “(b) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in respect of a qualifying individual — ”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.041(2)(b): “(b) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in respect of a qualifying individual — ”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “(b) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in respect of a qualifying individual — ”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.041(2)(b)'s operative text: “(b) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in respect of a qualifying individual — ”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(2)(b), whose text says: “(b) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in respect of a qualifying individual — ”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(3) says: “For the purpose of computing the tax payable under this Part by a qualifying individual or an eligible individual, in respect of an eligible dwelling for a taxation year, there may be deduct”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “For the purpose of computing the tax payable under this Part by a qualifying individual or an eligible individual, in respect of an eligible dwelling for a taxation year, there may be deduct”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “For the purpose of computing the tax payable under this Part by a qualifying individual or an eligible individual, in respect of an eligible dwelling for a taxation year, there may be deduct”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(3): “For the purpose of computing the tax payable under this Part by a qualifying individual or an eligible individual, in respect of an eligible dwelling for a taxation year, there may be deduct”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.041(3): “For the purpose of computing the tax payable under this Part by a qualifying individual or an eligible individual, in respect of an eligible dwelling for a taxation year, there may be deduct”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The computation form is supported by s. 118.041(3): “For the purpose of computing the tax payable under this Part by a qualifying individual or an eligible individual, in respect of an eligible dwelling for a taxation year, there may be deduct”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.041(3)'s operative text: “For the purpose of computing the tax payable under this Part by a qualifying individual or an eligible individual, in respect of an eligible dwelling for a taxation year, there may be deduct”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(3), whose text says: “For the purpose of computing the tax payable under this Part by a qualifying individual or an eligible individual, in respect of an eligible dwelling for a taxation year, there may be deduct”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-5A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(5)(a) says: “For the purpose of this section, (a) a maximum of $20,000 of qualifying expenditures for a taxation year in respect of a qualifying individual can be claimed under subsection (3) by the qual”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “For the purpose of this section, (a) a maximum of $20,000 of qualifying expenditures for a taxation year in respect of a qualifying individual can be claimed under subsection (3) by the qual”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “For the purpose of this section, (a) a maximum of $20,000 of qualifying expenditures for a taxation year in respect of a qualifying individual can be claimed under subsection (3) by the qual”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(5)(a): “For the purpose of this section, (a) a maximum of $20,000 of qualifying expenditures for a taxation year in respect of a qualifying individual can be claimed under subsection (3) by the qual”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.041(5)(a): “For the purpose of this section, (a) a maximum of $20,000 of qualifying expenditures for a taxation year in respect of a qualifying individual can be claimed under subsection (3) by the qual”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “For the purpose of this section, (a) a maximum of $20,000 of qualifying expenditures for a taxation year in respect of a qualifying individual can be claimed under subsection (3) by the qual”."
+        },
+        "overrides": {
+          "reason": "The exception edge represents a positive shared maximum; an exception interaction with the deduction rule is plausible but the text does not expressly say the permission does not apply.",
+          "quote": "a maximum of $20,000 of qualifying expenditures for a taxation year in respect of a qualifying individual can be claimed under subsection (3)",
+          "verdict": "contestable"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(5)(a), whose text says: “For the purpose of this section, (a) a maximum of $20,000 of qualifying expenditures for a taxation year in respect of a qualifying individual can be claimed under subsection (3) by the qual”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-5B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(5)(b) says: “(b) if there is more than one qualifying individual in respect of an eligible dwelling, a maximum of $20,000 of qualifying expenditures for a taxation year in respect of the eligible dwellin”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “(b) if there is more than one qualifying individual in respect of an eligible dwelling, a maximum of $20,000 of qualifying expenditures for a taxation year in respect of the eligible dwellin”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “(b) if there is more than one qualifying individual in respect of an eligible dwelling, a maximum of $20,000 of qualifying expenditures for a taxation year in respect of the eligible dwellin”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(5)(b): “(b) if there is more than one qualifying individual in respect of an eligible dwelling, a maximum of $20,000 of qualifying expenditures for a taxation year in respect of the eligible dwellin”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.041(5)(b): “(b) if there is more than one qualifying individual in respect of an eligible dwelling, a maximum of $20,000 of qualifying expenditures for a taxation year in respect of the eligible dwellin”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “(b) if there is more than one qualifying individual in respect of an eligible dwelling, a maximum of $20,000 of qualifying expenditures for a taxation year in respect of the eligible dwellin”."
+        },
+        "overrides": {
+          "reason": "The exception edge represents a positive shared maximum; an exception interaction with the deduction rule is plausible but the text does not expressly say the permission does not apply.",
+          "quote": "if there is more than one qualifying individual in respect of an eligible dwelling, a maximum of $20,000 of qualifying expenditures for a taxation year in respect of the eligible dwelling can be claimed under subsection (3)",
+          "verdict": "contestable"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(5)(b), whose text says: “(b) if there is more than one qualifying individual in respect of an eligible dwelling, a maximum of $20,000 of qualifying expenditures for a taxation year in respect of the eligible dwellin”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-5C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(5)(c) says: “(c) if more than one individual is entitled to a deduction under subsection (3) for a taxation year in respect of the same qualifying individual or the same eligible dwelling and the individ”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “(c) if more than one individual is entitled to a deduction under subsection (3) for a taxation year in respect of the same qualifying individual or the same eligible dwelling and the individ”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “(c) if more than one individual is entitled to a deduction under subsection (3) for a taxation year in respect of the same qualifying individual or the same eligible dwelling and the individ”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(5)(c): “(c) if more than one individual is entitled to a deduction under subsection (3) for a taxation year in respect of the same qualifying individual or the same eligible dwelling and the individ”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.041(5)(c): “(c) if more than one individual is entitled to a deduction under subsection (3) for a taxation year in respect of the same qualifying individual or the same eligible dwelling and the individ”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “(c) if more than one individual is entitled to a deduction under subsection (3) for a taxation year in respect of the same qualifying individual or the same eligible dwelling and the individ”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.041(5)(c)'s operative text: “(c) if more than one individual is entitled to a deduction under subsection (3) for a taxation year in respect of the same qualifying individual or the same eligible dwelling and the individ”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(5)(c), whose text says: “(c) if more than one individual is entitled to a deduction under subsection (3) for a taxation year in respect of the same qualifying individual or the same eligible dwelling and the individ”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(6) says: “For the purpose of subsection (5), if an individual becomes bankrupt in a particular calendar year, despite subsection 128(2), any reference to the taxation year of the individual is deemed ”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “For the purpose of subsection (5), if an individual becomes bankrupt in a particular calendar year, despite subsection 128(2), any reference to the taxation year of the individual is deemed ”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “For the purpose of subsection (5), if an individual becomes bankrupt in a particular calendar year, despite subsection 128(2), any reference to the taxation year of the individual is deemed ”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(6): “For the purpose of subsection (5), if an individual becomes bankrupt in a particular calendar year, despite subsection 128(2), any reference to the taxation year of the individual is deemed ”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.041(6): “For the purpose of subsection (5), if an individual becomes bankrupt in a particular calendar year, despite subsection 128(2), any reference to the taxation year of the individual is deemed ”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “For the purpose of subsection (5), if an individual becomes bankrupt in a particular calendar year, despite subsection 128(2), any reference to the taxation year of the individual is deemed ”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge list reflects the interaction stated in s. 118.041(6): “For the purpose of subsection (5), if an individual becomes bankrupt in a particular calendar year, despite subsection 128(2), any reference to the taxation year of the individual is deemed ”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(6), whose text says: “For the purpose of subsection (5), if an individual becomes bankrupt in a particular calendar year, despite subsection 128(2), any reference to the taxation year of the individual is deemed ”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.041-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.041(7) says: “For the purpose of this section, (a) if an individual dies during a calendar year and would have attained 65 years of age if the individual were alive at the end of the year, the individual ”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “For the purpose of this section, (a) if an individual dies during a calendar year and would have attained 65 years of age if the individual were alive at the end of the year, the individual ”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “For the purpose of this section, (a) if an individual dies during a calendar year and would have attained 65 years of age if the individual were alive at the end of the year, the individual ”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.041(7): “For the purpose of this section, (a) if an individual dies during a calendar year and would have attained 65 years of age if the individual were alive at the end of the year, the individual ”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.041(7): “For the purpose of this section, (a) if an individual dies during a calendar year and would have attained 65 years of age if the individual were alive at the end of the year, the individual ”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision states no computation formula; its operative excerpt is: “For the purpose of this section, (a) if an individual dies during a calendar year and would have attained 65 years of age if the individual were alive at the end of the year, the individual ”."
+        },
+        "overrides": {
+          "reason": "Deeming edges target the broad subsection 118.041(1), although each deeming specifically changes age or qualifying-individual status. A more precise target would identify the qualifying-individual definition in (1).",
+          "quotes": [
+            "the individual is deemed to have attained 65 years of age at the beginning of the year",
+            "the individual is deemed to be a qualifying individual at the beginning of that year"
+          ],
+          "verdict": "contestable",
+          "quote": "the individual is deemed to have attained 65 years of age at the beginning of the year"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.041(7), whose text says: “For the purpose of this section, (a) if an individual dies during a calendar year and would have attained 65 years of age if the individual were alive at the end of the year, the individual ”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.8 says: “For the purpose of computing the tax payable under this Part for a taxation year by an individual who, at any time in the year, is a married person or a person who is in a common-law partner”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “For the purpose of computing the tax payable under this Part for a taxation year by an individual who, at any time in the year, is a married person or a person who is in a common-law partner”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “For the purpose of computing the tax payable under this Part for a taxation year by an individual who, at any time in the year, is a married person or a person who is in a common-law partner”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.8: “For the purpose of computing the tax payable under this Part for a taxation year by an individual who, at any time in the year, is a married person or a person who is in a common-law partner”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.8: “For the purpose of computing the tax payable under this Part for a taxation year by an individual who, at any time in the year, is a married person or a person who is in a common-law partner”."
+        },
+        "formula": {
+          "reason": "Correct: s.257 applies Act-wide to amounts determined by algebraic formula and supplies the zero floor for the formula subtraction. The rule links s.257.",
+          "quote": "an amount determined by the formula A + B - C",
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.8's operative text: “For the purpose of computing the tax payable under this Part for a taxation year by an individual who, at any time in the year, is a married person or a person who is in a common-law partner”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.8, whose text says: “For the purpose of computing the tax payable under this Part for a taxation year by an individual who, at any time in the year, is a married person or a person who is in a common-law partner”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.81",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.81 says: “In this Subdivision, the tuition tax credit transferred for a taxation year by a person to an individual is the lesser of (a) the amount determined by the formula A - B”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “In this Subdivision, the tuition tax credit transferred for a taxation year by a person to an individual is the lesser of (a) the amount determined by the formula A - B”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “In this Subdivision, the tuition tax credit transferred for a taxation year by a person to an individual is the lesser of (a) the amount determined by the formula A - B”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.81: “In this Subdivision, the tuition tax credit transferred for a taxation year by a person to an individual is the lesser of (a) the amount determined by the formula A - B”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The recorded threshold/amount is supported by s. 118.81: “In this Subdivision, the tuition tax credit transferred for a taxation year by a person to an individual is the lesser of (a) the amount determined by the formula A - B”."
+        },
+        "formula": {
+          "reason": "Correct: s.257 applies Act-wide to amounts determined by algebraic formula and supplies the zero floor for the formula subtractions. The rule links s.257.",
+          "quotes": [
+            "the amount determined by the formula A - B",
+            "the amount for the year that the person designates in writing"
+          ],
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.81's operative text: “In this Subdivision, the tuition tax credit transferred for a taxation year by a person to an individual is the lesser of (a) the amount determined by the formula A - B”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.81, whose text says: “In this Subdivision, the tuition tax credit transferred for a taxation year by a person to an individual is the lesser of (a) the amount determined by the formula A - B”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "SF-118.9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative force supports the encoded kind; s. 118.9 says: “If for a taxation year a parent or grandparent of an individual (other than an individual in respect of whom the individual’s spouse or common-law partner deducts an amount under section 118”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person/class identified by this provision's operative wording: “If for a taxation year a parent or grandparent of an individual (other than an individual in respect of whom the individual’s spouse or common-law partner deducts an amount under section 118”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded proposition tracks the provision's stated rule or definition: “If for a taxation year a parent or grandparent of an individual (other than an individual in respect of whom the individual’s spouse or common-law partner deducts an amount under section 118”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and qualifications represented here match s. 118.9: “If for a taxation year a parent or grandparent of an individual (other than an individual in respect of whom the individual’s spouse or common-law partner deducts an amount under section 118”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold is stated in the operative excerpt of s. 118.9: “If for a taxation year a parent or grandparent of an individual (other than an individual in respect of whom the individual’s spouse or common-law partner deducts an amount under section 118”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The computation form is supported by s. 118.9: “If for a taxation year a parent or grandparent of an individual (other than an individual in respect of whom the individual’s spouse or common-law partner deducts an amount under section 118”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 118.9's operative text: “If for a taxation year a parent or grandparent of an individual (other than an individual in respect of whom the individual’s spouse or common-law partner deducts an amount under section 118”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links support terms and references used in s. 118.9, whose text says: “If for a taxation year a parent or grandparent of an individual (other than an individual in respect of whom the individual’s spouse or common-law partner deducts an amount under section 118”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingualNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "aggregate": {
+    "scope": "all 82 rules × 8 fields; English and French checked",
+    "disagreementList": [
+      {
+        "rule": "SF-248-AMOUNT",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-248-CLP",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-248-DEATH-BENEFIT",
+        "field": "formula",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-248-PERSON",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-248-PRESCRIBED",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-257",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-257",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-60.03-2",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-60.03-4",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-60.03-4",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-56-1-A2",
+        "field": "kind",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118-7-PI",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118-8-EXCL",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118-8.1",
+        "field": "overrides",
+        "thisRun": "wrong",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118-1-B-CARE",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118-1-B-CARE",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118-5.1",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118-5.1",
+        "field": "overrides",
+        "thisRun": "wrong",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118.01-3-CAP",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118.041-1-EI",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118.041-2A",
+        "field": "statement",
+        "thisRun": "wrong",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118.041-2A",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118.041-5A",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118.041-5B",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      },
+      {
+        "rule": "SF-118.041-7",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRegistry": "post-fix re-judgment PASS (0 HIGH, 0 MEDIUM remaining); no raw artifact path recorded"
+      }
+    ]
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ]
+}

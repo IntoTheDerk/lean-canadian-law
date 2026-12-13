@@ -1,0 +1,2646 @@
+{
+  "block": "ita-cwb",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-c09dde7a (from the ita-cwb block agent brief; no hash was recorded on the main registry entry before this run)",
+  "layer": "second-reading",
+  "layerNote": "The main registry entry says machine-drafted but records no drafter model family; per instruction this run is second-reading.",
+  "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna runner)",
+  "modelFamily": "OpenAI Codex",
+  "modelVersion": "GPT-6 Luna",
+  "date": "2026-12-12",
+  "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (Income Tax Act I-3.3, EN+FR; consolidation 2026-10-30, lims:pit-date 2026-06-18)",
+  "packetPath": "verifications/ita-cwb/openai-codex-gpt-6-packets-2026-12-12.json",
+  "scope": "42 of 42 rules, all 8 fields per rule (kind, actor, statement, conditions, amounts, formula, overrides, defLinks): 336 fields; EN and FR compared for every rule.; no CBCA or provincial Securities Act intersection identified",
+  "summary": {
+    "rulesTotal": 42,
+    "fieldsTotal": 336,
+    "countsByVerdict": {
+      "ok": 295,
+      "wrong": 41
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 35,
+        "wrong": 7
+      },
+      "actor": {
+        "wrong": 23,
+        "ok": 19
+      },
+      "statement": {
+        "ok": 39,
+        "wrong": 3
+      },
+      "conditions": {
+        "ok": 41,
+        "wrong": 1
+      },
+      "amounts": {
+        "ok": 42
+      },
+      "formula": {
+        "ok": 42
+      },
+      "overrides": {
+        "ok": 35,
+        "wrong": 7
+      },
+      "defLinks": {
+        "ok": 42
+      }
+    },
+    "bilingual": {
+      "agree": 32,
+      "diverge-shared-meaning": 10
+    },
+    "anchorFailures": 0,
+    "adjudications": 2,
+    "gapCalls": 9,
+    "disagreementsWithPrior": 46
+  },
+  "mechanicalLayers": {
+    "layer0": "PASS: tools/rules_cwb.py — 42 rules, 36 override edges, 91 definition links, 6 lifted conditions; all quote, override-words, section, defLink, formula and condition checks pass.",
+    "golden": "PASS: python3 tools/check_golden.py --committed-only — every committed-file golden expectation reproduced; 0 faults moved to the table class.",
+    "counts": "PASS: python3 tools/check_counts.py — counts.json agrees with every recountable CSV.",
+    "accounting": "2 flags only, both false positives documented for fixed CWB rules: CWB-D-CHILD-252 ordinary-sense “parent”; CWB-122.7-3c “eligible dependant” in other branches of shared s. 122.7(3) text. No unexplained accounting items.",
+    "comparators": "PASS: 8 formula rules, 0 unaccounted items in English and French.",
+    "boundary": "PASS: generated suite has 312 theorems over 8 formula rules; `lake env lean` on generated suite exited 0. Five excess-3000 flips are value-inert in the reported sample; this known limit is recorded.",
+    "sliceLean": "PASS: lake env lean CaLaw/Rules/CanadaWorkersBenefit.lean exited 0.",
+    "lakeBuild": "PASS: lake build CaLaw completed successfully (88 jobs).",
+    "forbidden": "PASS: no sorry or native_decide in CaLaw/ or Rules/."
+  },
+  "methodNote": "Packets contain each rule record, full EN and FR section text, linked definitions and named gaps, override neighbours, block golden evidence, and docs/error-patterns.md. Stage-1 applicationGate and saving constructors exist in CaLaw/Rules.lean and are addressed by lawyer-agent error patterns 13/14, though docs/rule-shape.md retains older “do not exist yet” prose; the actual stage-1 kinds were judged against the core and lawyer-agent guidance. Automatic deemed-payment computations were judged against rule-shape’s definition/computation convention.",
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CWB-D-ANI",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN/FR exclusions and hypothetical-income base match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘adjusted net income … means’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "The following definitions apply in this Subdivision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures hypothetical income and both adjustments: ‘no amount were included’; ‘no amount were deductible’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves taxation-year scope and gain limits: ‘for a taxation year’; ‘in respect of any gain’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold; cited numbers are provision references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose computation; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition cross-reference in this definition."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The income-computation provisions referenced in adjusted net income are outside this block.",
+          "where": "ITA ss. 20(1)(ww), 40(3.21), 56(1)(q.1), 56(6), 60(y), 60(z), and 79.",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-COHAB",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses “cohabiting spouse or common-law partner”; FR says “conjoint visé” in s. 122.7(1), while s. 122.6 defines “époux ou conjoint de fait visé”. In context the imported s. 122.6 meaning covers both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition: ‘has the meaning assigned by section 122.6’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "The following definitions apply in this Subdivision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches express import: ‘has the meaning assigned by section 122.6’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra condition; preserves ‘at any time’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold in this cross-reference."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Imported meaning; no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Link matches ‘section 122.6’."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-DEI",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions import the s. 118.6(1) meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition: ‘has the meaning assigned by subsection 118.6(1)’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "The following definitions apply in this Subdivision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches express import: ‘has the meaning assigned by subsection 118.6(1)’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra condition; criteria are imported by reference."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold in this cross-reference."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Imported meaning; no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Link matches ‘subsection 118.6(1)’."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-EDEP",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions require residence, under-19 age and not being an eligible individual at year end."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘eligible dependant … means a child’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "The following definitions apply in this Subdivision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures child and all three tests: ‘resided with’; ‘under the age of 19 years’; ‘was not an eligible individual’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves the end-of-year conjunctive tests in (a)–(c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches ‘under the age of 19 years’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Child and eligible-individual links resolve to draft rules."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-EIND",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions require year-long residence, no ineligibility and one of three end-year alternatives."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘eligible individual … means an individual’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "The following definitions apply in this Subdivision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures ineligibility exclusion, residence and three alternatives: ‘19 years of age or older’; ‘cohabiting spouse’; ‘parent of a child’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves conjunctive residence/ineligibility tests and disjunctive (a)–(c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches ‘19 years of age or older’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the ineligible, cohabiting spouse, parent and child concepts."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-ESPOUSE",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions match on ineligibility exclusion, residence and relationship at year end."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘eligible spouse … means an individual’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "The following definitions apply in this Subdivision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures exclusion, residence throughout and year-end cohabiting relationship."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches ‘other than an ineligible individual’; ‘resident in Canada throughout’; ‘at the end of the taxation year’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the ineligible-person and cohabiting-partner terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-IIND",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says “for a total of more than 13 weeks in the taxation year”; FR says “pendant une période de plus de treize semaines comprise dans l’année.” The narrower shared meaning is one continuous period."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘ineligible individual … means an individual’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "The following definitions apply in this Subdivision."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement adopts the broader English aggregate reading; the bilingual texts share the narrower requirement of one continuous period longer than 13 weeks.",
+          "anchor": "for a total of more than 13 weeks in the taxation year / pendant une période de plus de treize semaines comprise dans l’année"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition says more than 13 weeks in total instead of requiring one continuous period, the narrower shared meaning.",
+          "anchor": "for a total of more than 13 weeks / pendant une période de plus de treize semaines"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches ‘more than 13 weeks’ and ‘at least 90 days’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge matches ‘except where the individual has an eligible dependant’; target is outside encoded rules."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links eligible dependant and designated educational institution."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The student-status branch depends on outside student-program definitions.",
+          "where": "ITA s. 118.6(1), “qualifying educational program” and “specified educational program”.",
+          "fieldsLimited": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Do “for a total of more than 13 weeks” and “pendant une période de plus de treize semaines” share a meaning that permits non-contiguous periods?",
+          "readingA": "The English “total” can aggregate separate enrollment periods.",
+          "readingABasis": "“for a total of more than 13 weeks in the taxation year”.",
+          "readingB": "The French singular “une période” points to one continuous period, the narrower common meaning.",
+          "readingBBasis": "“pendant une période de plus de treize semaines comprise dans l’année”.",
+          "adjudication": "Fresh isolated bilingual reading applied the shared-meaning approach: diverge-shared-meaning, narrower continuous-period reading. Statement and conditions are wrong because they preserve the broader aggregate reading; no unresolved escalation remains.",
+          "turnsOn": "Which enrollment periods satisfy the full-time-student exclusion."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-ROI",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN excludes returns “filed under” the listed provisions; FR says “à produire aux termes de” those provisions. Both describe the same prescribed return filings."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘return of income … means a return of income’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "The following definitions apply in this Subdivision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures excluded filings and required-or-hypothetically-required filing test."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches listed exclusions and ‘required to be filed’ / ‘would be required … if … tax payable’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Parenthetical exclusions delimit this term; they do not override another rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition cross-reference."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Several filing provisions excluded from the return-of-income definition are outside this block.",
+          "where": "ITA ss. 70(2), 104(23), 128(2)(e), and 150(4).",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-WI",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions include employment, listed included amounts and qualifying business income, with s. 8 disregarded for employment income."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation definition: ‘working income … means the total’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "The following definitions apply in this Subdivision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all three components, s. 8 reading instruction and specified-member limitation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches ‘without reference to section 8’ and ‘otherwise than as a specified member of a partnership’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose computation, permitted by guide; no typed formula."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The phrase directs hypothetical computation; it does not deem one thing to be another.",
+          "anchor": "if this Act were read without reference to section 8"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition cross-reference."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The income-computation provisions used by the working-income definition are outside this block.",
+          "where": "ITA ss. 8, 56(1)(n), 56(1)(o), 56(1)(r)(v), and 60; Income Tax Regulations.",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-COHAB-1226",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions require spouse/partner status, not living separate, and a 90-day breakdown period including the time."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘means the person who at that time’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "cohabiting spouse or common-law partner of an individual at any time means"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures relationship, separation and breakdown conditions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches ‘not … living separate and apart’ plus breakdown-based separation requirement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches ‘at least 90 days that includes that time’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Qualification is internal to definition; no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition cross-reference."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-DEI-1186",
+      "provision": "118.6(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In paragraph (c), FR “fasse régulièrement la navette” expressly adds regularity to EN “commuted”; in (a)(i), FR omits the phrase “as a specified educational institution”. The institution categories and statutory context supply a shared reading."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘designated educational institution means’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "For the purposes of sections 63 and 64 and this Subdivision,"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The definition statement omits the source scope for sections 63 and 64 and this Subdivision, and therefore states a broader definition than the text.",
+          "anchor": "For the purposes of sections 63 and 64 and this Subdivision"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves Canadian designation/certification and foreign institution course, residence and commuting conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches ‘not less than three consecutive weeks duration’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Qualifying-student cross-reference links to QSTUD-1186."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-QSTUD-1186",
+      "provision": "118.6(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN/FR student routes, requested certificate, conditional age/occupation test and US post-secondary limit align; both share s. 118.6(1) scope."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘qualifying student … means an individual’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "For the purposes of sections 63 and 64 and this Subdivision,"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The definition statement omits the source scope for sections 63 and 64 and this Subdivision, and therefore states a broader definition than the text.",
+          "anchor": "For the purposes of sections 63 and 64 and this Subdivision"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves alternatives, requested certificate, conditional age/occupation test and US post-secondary condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches ‘not less than 12 hours in the month’ and ‘age of 16 years before the end of the year’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Explicit designated-institution reference linked; program definitions are treated as block gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The qualifying-student definition uses two separately defined education-program terms that the block names as gaps.",
+          "where": "ITA s. 118.6(1), “qualifying educational program” and “specified educational program”.",
+          "fieldsLimited": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-CHILD-252",
+      "provision": "252(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "For paragraph (e), EN says “a spouse or common-law partner of a child”; FR says “le conjoint d’un enfant du contribuable”. In context “conjoint” includes the spouse/partner relationship."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Act-wide definition extension: ‘words referring to a child … include’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "In this Act, words referring to a child of a taxpayer include"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes the operative (a), (b), (c) and (e) branches and identifies repealed (d)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves wholly-dependent and custody/control tests in (b)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches ‘immediately before … attained the age of 19 years’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition cross-reference."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-D-PARENT-252",
+      "provision": "252(2)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN/FR both enumerate current child, former child under 252(1)(b), and spouse/partner’s parent."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Act-wide definition extension: ‘words referring to a parent … include’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Guide requires ‘the Act’ for definitions.",
+          "anchor": "In this Act, words referring to (a) a parent of a taxpayer include"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all three parent relationships in subparagraphs (i)–(iii)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves three alternatives, including prior child status under 252(1)(b)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prior-child-status limb links to CWB-D-CHILD-252."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-1.1",
+      "provision": "122.7(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both allow the optional working-income computation for both spouses and require the paired adjusted-net-income computation if used (FR: « Le cas échéant »)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computational permission fits the convention; EN: ‘An individual may determine’; FR: ‘Un particulier peut établir’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both texts place the option on an individual; both specify the eligible spouse if applicable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both require paired ANI computation if the WI option is used; EN: ‘if so’; FR: ‘Le cas échéant’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both-person and both-definition scope matches EN: ‘for both the individual and the individual’s eligible spouse’; FR: ‘pour lui-même, et pour son conjoint admissible s’il en a un’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Neither version specifies fixed dollar amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Neither version gives a numeric formula; each prescribes a computation basis."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "A hypothetical computation instruction is not a statutory deeming: nothing is directed to be treated as another thing. No override edge is the best fit; an exception edge is the strongest alternative, but the provision frames this as how to calculate the amounts.",
+          "anchor": "as if the Act were read without reference to paragraph 81(1)(a) and subsection 81(4)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both texts use working income, adjusted net income, and eligible spouse; all are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does “as if the Act were read without reference to” paragraph 81(1)(a) and subsection 81(4) support a deeming override edge?",
+          "readingA": "The encoded deeming edge treats the excluded statutory references as a legal fiction in the optional computation.",
+          "readingABasis": "“as if the Act were read without reference to paragraph 81(1)(a) and subsection 81(4)” / “comme si la présente loi s’appliquait compte non tenu de l’alinéa 81(1)a) et du paragraphe 81(4)”.",
+          "readingB": "It specifies a hypothetical computation method, so there is no deeming edge; an exception edge is the strongest alternative.",
+          "readingBBasis": "Rule-shape defines a deeming edge as directing one thing to be treated as another; this clause only says how to determine amounts.",
+          "adjudication": "A fresh isolated same-runner adjudication recommended wrong: remove the deeming edge; no override edge is the best fit, with exception as the strongest alternative. gpt-6.2-sol was unavailable; adjudicator saw only the rule, statutory text, and rule-shape.",
+          "turnsOn": "Whether the overrides field records a valid edge kind and statutory operation."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-1.2",
+      "provision": "122.7(1.2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says the individual “shall not fail to qualify ... solely because” of receipt; FR says “demeure le père ou la mère ... même si” the amount is paid. The narrower shared meaning is that receipt alone does not disqualify parent status; both carry the special-allowance carve-out."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind is supported by the stage-1 RuleKind extension in CaLaw/Rules.lean and the corresponding lawyer-agent convention for this provision type."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both texts identify an individual whose parent status is assessed (EN ‘an individual’; FR ‘un particulier’)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both preserve qualification solely against receipt of specified assistance and state the special-allowance exception; EN: ‘unless the amount is a special allowance’; FR: ‘sauf s’il s’agit d’une allocation spéciale’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The source, program, beneficiary and exception limits appear in both; FR: ‘au profit de l’autre particulier’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Neither text specifies a dollar amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Both state a qualification rule, not a numerical computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge matches the special-allowance carve-out; EN: ‘unless the amount is a special allowance’; FR: ‘sauf s’il s’agit d’une allocation spéciale’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both refer to eligible dependant, eligible individual, and parent under section 252; the draft links these."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-1.3a",
+      "provision": "122.7(1.3)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions apply the exemption to the lower-working-income eligible individual, for subsections (2) and (3), using the lesser of that person’s WI and $14,000."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deemed amount computation fits rule-shape’s definition/computation convention; EN: ‘is deemed’; FR: ‘est réputé’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Definition rules carry actor “the Act” under rule-shape; the draft names the claimant.",
+          "anchor": "the eligible individual’s adjusted net income for the year is deemed"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The purpose and lower-WI branch are retained; EN: ‘For the purposes of subsections (2) and (3)’ and ‘was less than’; FR: ‘Pour l’application des paragraphes (2) et (3)’ and ‘était inférieur’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Spouse, comparison, purpose, and ANI-before-this-subsection conditions match EN: ‘determined without reference to this subsection’; FR: ‘déterminé compte non tenu du présent paragraphe’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The cap is $14,000 in both texts; FR: ‘14 000 $’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "ANI less the lesser of WI and $14,000 matches EN: ‘exceeds the lesser of’; FR: ‘sur le moins élevé des montants suivants’. The excess operation floors at zero, reflecting ‘if any’/‘éventuel’."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming ANI matches EN: ‘adjusted net income … is deemed’; FR: ‘revenu net rajusté … est réputé’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both texts use eligible individual, eligible spouse, WI and ANI; links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-1.3b",
+      "provision": "122.7(1.3)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions apply the rule when the eligible individual’s WI is equal to or greater than the spouse’s, with the same $14,000 lesser-of reduction to spouse ANI."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deemed amount computation fits rule-shape’s definition/computation convention; EN: ‘is deemed’; FR: ‘est réputé’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Definition rules carry actor “the Act” under rule-shape; the draft names the spouse.",
+          "anchor": "the eligible spouse’s adjusted net income for the year is deemed"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The equal-or-higher comparison and spouse’s ANI treatment match EN: ‘greater than or equal to’; FR: ‘égal ou supérieur’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Purpose and pre-adjustment conditions match EN: ‘determined without reference to this subsection’; FR: ‘déterminé compte non tenu du présent paragraphe’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Both texts set the cap at $14,000; FR: ‘14 000 $’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Spouse ANI less the lesser of spouse WI and $14,000 matches ‘exceeds the lesser of’ / ‘sur le moins élevé’. `if any`/‘éventuel’ is represented by zero-floored excess."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge captures deemed spouse ANI; EN: ‘the eligible spouse’s adjusted net income … is deemed’; FR: ‘le revenu net rajusté du conjoint admissible … est réputé’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both versions use eligible individual, eligible spouse, WI and ANI; links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-2-single",
+      "provision": "122.7(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions describe the no-spouse/no-dependant branch, return filing, end-of-year deemed payment, and matching A and B amounts and comparators."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This provision computes an amount automatically deemed paid; it does not impose an act on the individual. Rule-shape carries computation provisions as definition. The text says “is deemed to have paid”.",
+          "anchor": "is deemed to have paid"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both make the eligible individual who files the claimant; EN: ‘an eligible individual’; FR: ‘le particulier admissible’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Filing, year-end payment and A-minus-B are stated; both texts say ‘at the end of the taxation year’ / ‘à la fin de l’année’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Return and no-family-status conditions match EN: ‘files a return’ and ‘neither an eligible spouse nor an eligible dependant’; FR: ‘produit une déclaration’ and ‘ni de conjoint admissible ni de personne à charge admissible’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$1,395 cap, 27% over $3,000, 15% over $22,944 match EN and FR (FR: 1 395 $, 3 000 $, 22 944 $)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Lesser-of phase-in less phase-out matches formula A-B and each ‘amount, if any’/‘excédent’ base is zero-floored."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject-to and payment edges match EN: ‘Subject to subsection (5)’ and ‘is deemed’; FR: ‘Sous réserve du paragraphe (5)’ and ‘est réputé’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both versions use eligible individual, return, WI, ANI, spouse and dependant; links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-2-family",
+      "provision": "122.7(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions describe the family branch and matching joint-WI and joint-ANI thresholds, caps, rates, and deemed payment."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This provision computes an amount automatically deemed paid; it does not impose an act on the individual. Rule-shape carries computation provisions as definition. The text says “is deemed to have paid”.",
+          "anchor": "is deemed to have paid"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both make the eligible individual who files the claimant; spouse/dependant status selects the family formula."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The family branch, return, year-end payment and A-B are stated; both texts say ‘at the end of the taxation year’ / ‘à la fin de l’année’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The filing and family-status conditions match ‘files a return’ / ‘produit une déclaration’ and ‘eligible spouse or eligible dependant’ / ‘conjoint admissible ou personne à charge admissible’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$2,403; 27% over $3,000; 15% over $26,177 match both texts (FR: 2 403 $, 3 000 $, 26 177 $)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Lesser-of phase-in minus phase-out matches statutory A-B; ‘amount, if any’/‘excédent’ is zero-floored."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject-to and payment edges match EN: ‘Subject to subsection (5)’ and ‘is deemed’; FR: ‘Sous réserve du paragraphe (5)’ and ‘est réputé’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both versions use eligible individual, return, WI, ANI, spouse and dependant; links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-3a",
+      "provision": "122.7(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both texts match the claimant’s disability deduction, no-family-status branch, $720 cap, $1,150 phase-in and $32,244 phase-out."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This provision computes an amount automatically deemed paid; it does not impose an act on the individual. Rule-shape carries computation provisions as definition. The text says “is deemed to have paid”.",
+          "anchor": "is deemed to have paid"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both identify eligible individual who files and may deduct under 118.3(1); FR: ‘le particulier admissible … qui peut déduire’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The single branch and all formula terms match EN ‘neither … spouse nor … dependant’ and FR ‘ni … conjoint … ni … personne à charge’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Filing, 118.3(1) deduction and no spouse/dependant conditions match both language versions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$720, 27%, $1,150, 15%, $32,244 match both versions (FR: 720 $, 1 150 $, 32 244 $)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Lesser-of cap/phase-in minus ANI phase-out matches ‘amount, if any’/‘excédent’ and is zero-floored."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge matches deemed payment at year-end; EN: ‘at the end of the taxation year’; FR: ‘à la fin de l’année’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule’s eligibility, filing, income, spouse and dependant terms are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The amount of the disability deduction itself is outside this block; entitlement is an input condition only.",
+          "where": "ITA s. 118.3(1).",
+          "fieldsLimited": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-3b",
+      "provision": "122.7(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions match the spouse-not-entitled-or-dependant branch, combined ANI base, $42,197 threshold and 15% rate."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This provision computes an amount automatically deemed paid; it does not impose an act on the individual. Rule-shape carries computation provisions as definition. The text says “is deemed to have paid”.",
+          "anchor": "is deemed to have paid"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both identify eligible individual who files and may deduct under 118.3(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The alternate spouse/dependant branch and combined ANI are reflected; EN: ‘or had an eligible dependant’; FR: ‘ou s’il avait une personne à charge admissible’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Filing, own deduction and either specified spouse or dependant conditions match both texts."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$720, 27%, $1,150, 15%, $42,197 match both versions (FR: 720 $, 1 150 $, 42 197 $)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The encoded individual-plus-spouse ANI phase-out, with spouse ANI nil absent spouse, matches ‘if applicable’ / ‘le cas échéant’; zero-floored excess matches ‘amount, if any’ / ‘excédent’."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge matches deemed payment at year-end; EN: ‘is deemed to have paid’; FR: ‘est réputé avoir payé’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Eligibility, return, income, spouse, dependant and secondary-earner-adjusted ANI links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The amount of the disability deduction itself is outside this block; entitlement is an input condition only.",
+          "where": "ITA s. 118.3(1).",
+          "fieldsLimited": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-3c",
+      "provision": "122.7(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says the adjusted-income total is that of “the individual and of the eligible spouse”; FR says “du particulier et, le cas échéant, de son conjoint admissible”. The spouse is required in this branch, so “le cas échéant” does not change the result."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This provision computes an amount automatically deemed paid; it does not impose an act on the individual. Rule-shape carries computation provisions as definition. The text says “is deemed to have paid”.",
+          "anchor": "is deemed to have paid"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both identify the eligible individual who files and may deduct under 118.3(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The spouse-entitlement branch and 7.5% rate match EN: ‘was entitled to deduct’ and FR: ‘avait droit à la déduction’; the added explanation of halving is supported by parallel spouse eligibility, but is explanatory."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The individual’s deduction and spouse’s entitlement conditions appear in both versions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$720, 27%, $1,150, 7.5%, $42,197 match both texts (FR: 720 $, 1 150 $, 7,5 %, 42 197 $)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The encoded lesser-of phase-in minus 7.5% combined-ANI phase-out matches the subsection; ‘amount, if any’/‘excédent’ is zero-floored."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge matches the year-end deemed payment in both texts."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Eligibility, return, WI, ANI and spouse/ANI adjustment terms are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The amount of the disability deduction itself is outside this block; entitlement is an input condition only.",
+          "where": "ITA s. 118.3(1).",
+          "fieldsLimited": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-5a",
+      "provision": "122.7(5)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions say agreement makes only the agreed individual eligible for subsection (2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind is supported by the stage-1 RuleKind extension in CaLaw/Rules.lean and the corresponding lawyer-agent convention for this provision type."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both texts concern the eligible individual and eligible spouse; the draft actor identifies the two individuals."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Agreement determines the sole subsection (2) claimant in both language versions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Spouse relationship, both otherwise eligible, agreement, and subsection (2) scope track both texts."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Neither paragraph gives dollar amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Both versions state an eligibility gate, not a calculation."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "For an application gate the edge should be subjectTo and point to the gated rule. The draft uses an exception edge to 122.7(2) instead.",
+          "anchor": "only that individual shall be an eligible individual for the purposes of subsection (2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both texts use eligible individual and eligible spouse; links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-5b",
+      "provision": "122.7(5)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign sole subsection (2) eligibility to the individual designated by the Minister where there is no agreement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind is supported by the stage-1 RuleKind extension in CaLaw/Rules.lean and the corresponding lawyer-agent convention for this provision type."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both texts involve the two individuals and Minister designation; draft identifies these actors."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "No-agreement outcome and Minister designation match both texts: ‘in any other case’ / ‘sinon’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The no-agreement condition, spouse relation, both otherwise eligible, and subsection (2) limit match the paragraph."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Neither paragraph gives dollar amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Both versions state an eligibility gate, not a calculation."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "For an application gate the edge should be subjectTo and point to the gated rule. The draft uses an exception edge to 122.7(2) instead.",
+          "anchor": "only the individual that the Minister designates is the eligible individual for the purposes of subsection (2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both texts use eligible individual and eligible spouse; links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-10a",
+      "provision": "122.7(10)(a)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses “eligible dependant”; FR says “personne admissible” without “à charge”. In the child-allocation context, the text immediately describes the child as a dependant of multiple claimants, supporting the same shared dependant-status meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind is supported by the stage-1 RuleKind extension in CaLaw/Rules.lean and the corresponding lawyer-agent convention for this provision type."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both versions concern multiple eligible individuals and the child; the draft identifies them."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Agreement and single-person deemed dependant status match EN: ‘the child is deemed only to be an eligible dependant’; FR: ‘l’enfant est réputé n’être une personne admissible que’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Limited purpose, but-for multiple dependant possibility and agreement appear in both texts."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Neither paragraph gives dollar amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Both versions allocate dependant status, not compute an amount."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The deeming edge is apt, but the extra exception edge treats the but-for premise as an override when it is a condition. The scope gate should also carry subjectTo edges to 122.7(2) and (3).",
+          "anchor": "For the purpose of applying subsections (2) and (3)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both versions use eligible dependant and eligible individual; links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-10b",
+      "provision": "122.7(10)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses “eligible dependant”; FR says “personne admissible” without “à charge”. In the child-allocation context, the text immediately describes the child as a dependant of multiple claimants, supporting the same shared dependant-status meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind is supported by the stage-1 RuleKind extension in CaLaw/Rules.lean and the corresponding lawyer-agent convention for this provision type."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both versions involve multiple eligible individuals, the child and Minister designation; the draft identifies these actors."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "No-agreement outcome and Minister designation match EN ‘in any other case’ and FR ‘sinon’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The limited purpose, but-for multiple-dependant possibility and no-agreement condition match both texts."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Neither paragraph gives dollar amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Both versions allocate dependant status, not compute an amount."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The deeming edge is apt, but the extra exception edge treats the but-for premise as an override when it is a condition. The scope gate should also carry subjectTo edges to 122.7(2) and (3).",
+          "anchor": "For the purpose of applying subsections (2) and (3)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both versions use eligible dependant and eligible individual; links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-11a",
+      "provision": "122.7(11)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions substitute the calendar year for references to the bankrupt individual’s taxation year, except subsection (11), notwithstanding 128(2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A scope/reference computation is carried as definition under rule-shape; EN: ‘any reference … is deemed’; FR: ‘toute mention … vaut mention’."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Definition rules carry actor “the Act” under rule-shape; the draft names the individual.",
+          "anchor": "any reference to the taxation year of the individual"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Subdivision scope, bankruptcy trigger, calendar-year substitution and same-subsection exclusion match both texts; FR: ‘sauf au présent paragraphe’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Bankruptcy during a particular calendar year and subsection (11) carve-out are explicit in both versions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Neither text states a dollar amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Both versions substitute a year reference and give no numeric formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both state notwithstanding 128(2) and the deeming/substitution; FR: ‘malgré le paragraphe 128(2)’ and ‘vaut mention de l’année civile’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The paragraph’s reference substitution does not rely on an unlinked defined term."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-11b",
+      "provision": "122.7(11)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The EN and FR bankruptcy clauses both combine the working-income and adjusted-net-income amounts for the taxation years ending and beginning within the calendar year."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a statutory deeming about the amount used for this Subdivision, carried as a definition/computation rule."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor field for a definition rule is specified as ‘the Act’ in the rule-shape contract; this record instead names the bankrupt individual.",
+          "anchor": "For the purpose of this Subdivision"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It retains the December 31 taxation year and includes amounts from the year beginning January 1 of that calendar year."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The bankruptcy-in-a-particular-calendar-year trigger and Subdivision scope both match the subsection."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The dates are calendar-year boundaries, not amounts that belong in the numeric amounts field."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This is a prose deeming rule, not a typed arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge records the statutory deeming of one taxation year's income amounts to include the other year's amounts."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Working income and adjusted net income are both linked to their encoded definition rules."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-12a",
+      "provision": "122.7(12)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both continue Canadian residence and the same Canadian place of residence from death through year-end."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision creates an express residence deeming, which is represented as a definition rule."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor field for a definition rule is ‘the Act’ under rule-shape; the record names the deceased individual.",
+          "anchor": "For the purpose of this Subdivision, if an individual dies after June 30"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures residence through year-end and the pre-death Canadian residence location."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule preserves the trigger that death must occur after June 30."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "June 30 is the trigger date; no numeric amount is prescribed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge records residence and residence-location status through year-end."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision contains no defined-term cross-reference requiring a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-12b",
+      "provision": "122.7(12)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both deem age at year-end to be the age the individual would have reached if alive at year-end."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision establishes a statutory age deeming, carried as a definition rule."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor field for a definition rule is ‘the Act’ under rule-shape; this record names the deceased individual.",
+          "anchor": "For the purpose of this Subdivision, if an individual dies after June 30"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states the year-end age comparison as if the individual had survived."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The statement retains death after June 30 as the condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is given; the date is part of the trigger."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge accurately records the age-at-year-end deeming."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule does not use a defined term linked elsewhere in the slice."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-12c",
+      "provision": "122.7(12)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both continue spousal status at year-end only where the relationship existed immediately before death and the surviving spouse is not partnered with another person at year-end."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision creates a statutory spousal-status deeming, carried as a definition rule."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor field for a definition rule is ‘the Act’ under rule-shape; this record names the deceased and survivor.",
+          "anchor": "For the purpose of this Subdivision, if an individual dies after June 30"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries both the immediately-before-death relationship and the survivor's no-other-partner condition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule states both statutory conditions for the end-of-year deeming."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is prescribed; June 30 is part of the trigger."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge records the end-of-year spouse/partner status."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The ‘cohabiting spouse or common-law partner’ concept is linked to its encoded definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.7-12d",
+      "provision": "122.7(12)(d)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both treat a legal representative's filed return as the individual's return."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision creates a return-filing deeming, carried as a definition rule."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor field for a definition rule is ‘the Act’ under rule-shape; this record instead names the legal representative.",
+          "anchor": "For the purpose of this Subdivision, if an individual dies after June 30"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states that the representative's return is treated as filed by the deceased individual."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision limits the fiction to a return filed by the individual's legal representative."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or numeric threshold appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge matches the express deemed-return treatment."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The filed return concept links to the encoded return-of-income definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.71",
+      "provision": "122.71",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both authorize a federal-provincial agreement replacing the subsection 122.7(2) and (3) amounts for an eligible provincial resident."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘May enter into an agreement’ is a power of the Minister of Finance."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule names the Minister of Finance and the provincial government who may make the agreement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the agreement, residency condition, replacement of both amounts, and limited tax-calculation purpose."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The eligible-individual residency and agreement-determined amounts are retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "This subsection supplies no dollar amounts; the agreement's amounts are outside the Act text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both replacement edges sit on the provision containing ‘be replaced’ and point to encoded 122.7(2) and (3) rules."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The ‘eligible individual’ term is linked to its encoded definition."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The agreement may replace statutory benefit amounts, but agreement amounts are not stated in the Act.",
+          "where": "Applicable federal-provincial agreement.",
+          "fieldsLimited": [
+            "statement",
+            "amounts"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.72-1",
+      "provision": "122.72(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both condition the one-sixth advance on prior-year eligibility and filing by November 1, subject to subsection (5)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This formula computes an automatically deemed tax payment, so it fits the rule-shape definition/computation convention; no actor is required to perform an act. The provision says the individual ‘is deemed to have paid’.",
+          "anchor": "is deemed to have paid during the specified month"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person eligible for the preceding year in relation to a specified month."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures prior-year eligibility, timely filing, the monthly one-sixth amount, and subsection (5)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The filing deadline, specified month, prior-year eligibility, and disqualifiers are all stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The one-sixth fraction is carried as the statutory advance amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The typed formula multiplies the prior-year total by one-sixth, as the text directs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subject-to edge captures subsection (5), and the deeming edge captures payment in the specified month."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Eligible individual, return of income, and specified months link to encoded rules."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.72-2",
+      "provision": "122.72(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both require the current and reasonably projected subsequent monthly amounts to be strictly below $33."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision fixes when subsection (3) applies, so applicationGate describes its function."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the individual to whom the particular and subsequent monthly advances relate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves both the absent-subsection-(3) premise and the reasonable projection for each later month."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both less-than-$33 tests are stated separately and apply to the specified months."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The threshold is exactly $33."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This is an application condition and contains no calculation formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text directs subsection (3) to apply; it states no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The month-defined rule is linked for ‘month specified’ references."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.72-3a",
+      "provision": "122.72(3)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both deem the current and each later advance to be paid together in the particular month."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The provision automatically deems the advance total paid in one month; this computation/timing rule fits definition, not a duty to act. It says the total ‘is deemed to have been paid’.",
+          "anchor": "is deemed to have been paid by the individual"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person receiving the consolidated deemed payment is the individual to whom subsection (3) applies."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states the sum of the particular and all subsequent specified-month advances and their consolidation in the particular month."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule applies only when subsection (3)'s gate applies and includes each later specified month."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or threshold is stated in paragraph (a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The paragraph consolidates amounts but states no independent formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge captures the statutory change to the payment month."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The specified-month rule is linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.72-3b",
+      "provision": "122.72(3)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says “eligible individual”; FR says “le particulier”. The cross-reference to subsection (1) identifies the same person receiving the advances."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision preserves the later payment's treatment for the consolidation calculation; saving accurately characterizes that norm."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision's subject is the individual whose subsequent advances are consolidated."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves both the subsection-(3) exception and the no-double-counting extent limit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The deeming applies only to the extent the later amount is included in the consolidated amount."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or threshold appears in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge preserves subsection (3)'s own computation; the deeming edge gives effect to not-paid treatment to the included extent."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The term eligible individual and specified-month rule are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.72-4",
+      "provision": "122.72(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR define July, October, and January of the immediately following taxation year as the specified months."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This subsection defines the specified months for purposes of section 122.72."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Definition rules carry the actor ‘the Act’ under the rule-shape contract; this record names any person applying the section.",
+          "anchor": "For the purposes of this section"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states July and October in the year and January in the immediately following year."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule limits the definition to purposes of section 122.72."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The named months are dates, not amounts for the amounts field."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No further defined-term reference needs a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.72-5",
+      "provision": "122.72(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both disqualify death before July, 90-day confinement beginning by the month, and loss of Canadian residence by the month."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection fixes when the advance rule applies, so applicationGate fits its function."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The gate concerns the individual eligible for the preceding year in relation to a specified month."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states death, confinement, and cessation-of-residence disqualifiers and their specified-month timing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Each alternative, the 90-day minimum, and the on-or-before timing are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 90-day confinement threshold is carried in amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This is an eligibility gate with no formula."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "As a gate on subsection (1), the edge should be `subjectTo` and point to that encoded rule. The draft labels it an exception even though the text says ‘For the purposes of subsection (1), an individual is not an eligible individual ... if’.",
+          "anchor": "For the purposes of subsection (1), an individual is not an eligible individual for the preceding taxation year in relation to a month specified for a taxation year if"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Eligible-individual and specified-month definitions are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.72-6",
+      "provision": "122.72(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both require notification before the end of the following month for death, ceasing residence, or 90-day confinement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Shall notify the Minister’ imposes a legal duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The individual must notify; for a deceased individual the legal representative does so."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement includes the counterfactual eligibility trigger, each event, and the next-month deadline."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and event-specific reporting periods are preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The prison event's minimum 90 days appears in the amount list."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The notification duty uses no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge correctly tests entitlement in the absence of subsection (5)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The cohabiting-spouse term is linked to its encoded definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CWB-122.72-7",
+      "provision": "122.72(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both require a spouse who is ineligible under subsection (5) and apply the preceding-year calculation as though the claimant had no eligible spouse."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the special circumstances for applying subsection (1), fitting applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The particular individual and the other individual who was their eligible spouse are both identified."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures the prior-year no-spouse fiction and the condition that the spouse is ineligible for the specified month due to subsection (5)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions in paragraphs (a) and (b) are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or threshold appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This application rule has no independent typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge captures the ‘as if ... no eligible spouse’ recalculation."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Eligible spouse, eligible individual, and specified month are linked to their encoded definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "disagreementsWithPriorRun": {
+    "prior": "verifications/ita-cwb/claude-fable-5-2-2026-12-11.json",
+    "items": [
+      {
+        "rule": "CWB-D-ANI",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-ANI",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "CWB-D-ANI",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "CWB-D-COHAB",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-DEI",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-EDEP",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-EIND",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-ESPOUSE",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-IIND",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-IIND",
+        "field": "statement",
+        "thisRun": "wrong",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "CWB-D-IIND",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-IIND",
+        "field": "bilingual",
+        "thisRun": "diverge-shared-meaning",
+        "priorRun": "diverge-escalate"
+      },
+      {
+        "rule": "CWB-D-ROI",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-WI",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-WI",
+        "field": "overrides",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-COHAB-1226",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-DEI-1186",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-DEI-1186",
+        "field": "statement",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-QSTUD-1186",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-QSTUD-1186",
+        "field": "statement",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-CHILD-252",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-D-PARENT-252",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-1.1",
+        "field": "overrides",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-1.3a",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-1.3b",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-2-single",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "CWB-122.7-2-family",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "CWB-122.7-3a",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "CWB-122.7-3b",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "CWB-122.7-3c",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "CWB-122.7-3c",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "CWB-122.7-5a",
+        "field": "overrides",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-5b",
+        "field": "overrides",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-10a",
+        "field": "overrides",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-10b",
+        "field": "overrides",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-11a",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-11b",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-12a",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-12b",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-12c",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.7-12d",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.72-1",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "CWB-122.72-3a",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "CWB-122.72-3b",
+        "field": "kind",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "CWB-122.72-4",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "CWB-122.72-5",
+        "field": "overrides",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      }
+    ],
+    "count": 46
+  }
+}

@@ -39,8 +39,15 @@ jobs:
     if: github.event_name != 'check_run' || github.event.check_run.name != 'publish'
     runs-on: ubuntu-latest
     steps:
+      # Always generate from main. A pull request event otherwise
+      # checks out the pull request's branch, and a branch cut before
+      # a generator fix published stale data over the live file on
+      # Dec 12, 2026 (an old registry with fewer done blocks and no
+      # In review derivation). The triggers stay as they are; only
+      # the code and registry the generator reads are pinned.
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
