@@ -11,7 +11,8 @@
   "quote": "Attorney General (a) with respect to proceedings to which this Act applies, means the Attorney General or Solicitor General of the province in which those proceedings are taken and includes his or her lawful deputy or, if those proceedings are referred to in subsection 2.3(1), the Attorney General of Canada or the Attorney General or Solicitor General of the province in which those proceedings are taken and includes the lawful deputy of any of them, (b) means the Attorney General of Canada and includes his or her lawful deputy with respect to (i) Yukon, the Northwest Territories and Nunavut, or (ii) proceedings commenced at the instance of the Government of Canada and conducted by or on behalf of that Government in respect of an offence under any Act of Parliament — other than this Act or the Canada Elections Act — or any regulation made under such an Act, and (c) means the Director of Public Prosecutions appointed under subsection 3(1) of the Director of Public Prosecutions Act with respect to proceedings in relation to an offence under the Canada Elections Act",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-2-CF",
@@ -25,7 +26,8 @@
   "quote": "Canadian Forces means the armed forces of Her Majesty raised by Canada",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-2-CLP",
@@ -39,7 +41,8 @@
   "quote": "common-law partner , in relation to an individual, means a person who is cohabiting with the individual in a conjugal relationship, having so cohabited for a period of at least one year",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-2-PROP",
@@ -53,7 +56,8 @@
   "quote": "property includes (a) real and personal property of every description and deeds and instruments relating to or evidencing the title or right to property, or giving a right to recover or receive money or goods, (b) property originally in the possession or under the control of any person, and any property into or for which it has been converted or exchanged and anything acquired at any time by the conversion or exchange, and (c) any postal card, postage stamp or other stamp issued or prepared for issue under the authority of Parliament or the legislature of a province for the payment to the Crown or a corporate body of any fee, rate or duty, whether or not it is in the possession of the Crown or of any person",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-2-VICTIM",
@@ -67,7 +71,8 @@
   "quote": "victim means a person against whom an offence has been committed, or is alleged to have been committed, who has suffered, or is alleged to have suffered, physical or emotional harm, property damage or economic loss as the result of the commission or alleged commission of the offence and includes, for the purposes of sections 672.5, 722 and 745.63, a person who has suffered physical or emotional harm, property damage or economic loss as the result of the commission of an offence against any other person",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-2-VS",
@@ -81,7 +86,8 @@
   "quote": "valuable security includes (a) an order, exchequer acquittance or other security that entitles or evidences the title of any person (i) to a share or interest in a public stock or fund or in any fund of a body corporate, company or society, or (ii) to a deposit in a financial institution, (b) any debenture, deed, bond, bill, note, warrant, order or other security for money or for payment of money, (c) a document of title to lands or goods wherever situated, (d) a stamp or writing that secures or evidences title to or an interest in a chattel personal, or that evidences delivery of a chattel personal, and (e) a release, receipt, discharge or other instrument evidencing payment of money",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-2.1",
@@ -95,7 +101,8 @@
   "quote": "In this Act, ammunition , antique firearm , automatic firearm , cartridge magazine , cross-bow , firearm part , handgun , imitation firearm , prohibited ammunition , prohibited device , prohibited firearm , prohibited weapon , replica firearm , restricted firearm and restricted weapon , as well as authorization , licence and registration certificate when used in relation to those words and expressions, have the same meaning as in subsection 84(1)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-2.2-1",
@@ -115,7 +122,17 @@
   "defLinks": [
    "CC-2-VICTIM",
    "CC-2-CLP"
-  ]
+  ],
+  "ccFgCond": {
+   "and": [
+    {
+     "hasFact": "provisionInListedVictimSections"
+    },
+    {
+     "hasFact": "victimDeadOrIncapable"
+    }
+   ]
+  }
  },
  {
   "id": "CC-2.2-2",
@@ -141,7 +158,31 @@
   "amounts": [],
   "defLinks": [
    "CC-2-VICTIM"
-  ]
+  ],
+  "ccFgCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "hasFact": "isAccusedInRelationToOffence"
+        },
+        {
+         "hasFact": "foundGuiltyOfOffence"
+        }
+       ]
+      },
+      {
+       "hasFact": "foundNotCriminallyResponsibleMentalDisorder"
+      }
+     ]
+    },
+    {
+     "hasFact": "foundUnfitToStandTrial"
+    }
+   ]
+  }
  },
  {
   "id": "CC-2.3-1",
@@ -165,7 +206,8 @@
   "amounts": [],
   "defLinks": [
    "CC-2-AG"
-  ]
+  ],
+  "ccFgCond": null
  },
  {
   "id": "CC-2.3-2",
@@ -191,7 +233,17 @@
   "amounts": [],
   "defLinks": [
    "CC-2-AG"
-  ]
+  ],
+  "ccFgCond": {
+   "or": [
+    {
+     "hasFact": "proceedingArisesFromRelatedConduct"
+    },
+    {
+     "hasFact": "proceedingArisesFromActThatWouldBeOffenceInCanada"
+    }
+   ]
+  }
  },
  {
   "id": "CC-2.3-3",
@@ -224,7 +276,10 @@
   "amounts": [],
   "defLinks": [
    "CC-2-AG"
-  ]
+  ],
+  "ccFgCond": {
+   "hasFact": "subjectToDppAct"
+  }
  },
  {
   "id": "CC-3",
@@ -246,7 +301,8 @@
   "quote": "Where, in any provision of this Act, a reference to another provision of this Act or a provision of any other Act is followed by words in parenthesis that are or purport to be descriptive of the subject-matter of the provision referred to, the words in parenthesis form no part of the provision in which they occur but shall be deemed to have been inserted for convenience of reference only",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-3.1-1",
@@ -262,7 +318,12 @@
   "quote": "Unless otherwise provided or ordered, anything done by a court, justice or judge is effective from the moment it is done, whether or not it is reduced to writing",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "not": {
+    "hasFact": "otherwiseProvidedOrOrdered"
+   }
+  }
  },
  {
   "id": "CC-3.1-2",
@@ -279,7 +340,19 @@
   "quote": "Unless otherwise provided or ordered, if anything is done from the bench by a court, justice or judge and it is reduced to writing, the clerk of the court may sign the writing",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "and": [
+    {
+     "not": {
+      "hasFact": "otherwiseProvidedOrOrdered"
+     }
+    },
+    {
+     "hasFact": "doneFromBenchAndReducedToWriting"
+    }
+   ]
+  }
  },
  {
   "id": "CC-4-1",
@@ -303,7 +376,8 @@
   "amounts": [],
   "defLinks": [
    "CC-2-PROP"
-  ]
+  ],
+  "ccFgCond": null
  },
  {
   "id": "CC-4-2",
@@ -321,7 +395,10 @@
   "amounts": [],
   "defLinks": [
    "CC-2-VS"
-  ]
+  ],
+  "ccFgCond": {
+   "hasFact": "valueOfValuableSecurityIsMaterial"
+  }
  },
  {
   "id": "CC-4-3",
@@ -343,7 +420,8 @@
   "quote": "For the purposes of this Act, (a) a person has anything in possession when he has it in his personal possession or knowingly (i) has it in the actual possession or custody of another person, or (ii) has it in any place, whether or not that place belongs to or is occupied by him, for the use or benefit of himself or of another person; and (b) where one of two or more persons, with the knowledge and consent of the rest, has anything in his custody or possession, it shall be deemed to be in the custody and possession of each and all of them",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-4-4",
@@ -367,7 +445,10 @@
   "quote": "Where an offence that is dealt with in this Act relates to a subject that is dealt with in another Act, the words and expressions used in this Act with respect to that offence have, subject to this Act, the meaning assigned to them in that other Act",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "hasFact": "offenceRelatesToSubjectDealtWithInAnotherAct"
+  }
  },
  {
   "id": "CC-4-5",
@@ -389,7 +470,8 @@
   "quote": "For the purposes of this Act, sexual intercourse is complete on penetration to even the slightest degree, notwithstanding that seed is not emitted",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-4-6",
@@ -411,7 +493,8 @@
   "quote": "the service of any document and the giving or sending of any notice may be proved (a) by oral evidence given under oath by, or by the affidavit or solemn declaration of, the person claiming to have served, given or sent it; or (b) in the case of a peace officer, by a statement in writing certifying that the document was served or the notice was given or sent by the peace officer, and such a statement is deemed to be a statement made under oath",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-4-61",
@@ -433,7 +516,8 @@
   "quote": "Despite subsection (6), the service of documents may be proved in accordance with the laws of a province relating to offences created by the laws of that province",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-4-7",
@@ -462,7 +546,8 @@
   "quote": "Despite subsection (6) or (6.1), the court may require the person who appears to have signed an affidavit, a solemn declaration or a statement in accordance with that subsection to appear before it for examination or cross-examination in respect of the issue of proof of service or of the giving or sending of any notice",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-4-8",
@@ -484,7 +569,8 @@
   "quote": "For greater certainty, for the purposes of this Act, if the elements of an offence contain an explicit or implicit element of communication without specifying the means of communication, the communication may also be made by a means of telecommunication",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-5",
@@ -508,7 +594,8 @@
   "amounts": [],
   "defLinks": [
    "CC-2-CF"
-  ]
+  ],
+  "ccFgCond": null
  },
  {
   "id": "CC-6-1",
@@ -534,7 +621,10 @@
   "amounts": [],
   "defLinks": [
    "CC-6-3"
-  ]
+  ],
+  "ccFgCond": {
+   "hasFact": "enactmentCreatesOffenceAndAuthorizesPunishment"
+  }
  },
  {
   "id": "CC-6-1B",
@@ -552,7 +642,10 @@
   "amounts": [],
   "defLinks": [
    "CC-6-3"
-  ]
+  ],
+  "ccFgCond": {
+   "hasFact": "enactmentCreatesOffenceAndAuthorizesPunishment"
+  }
  },
  {
   "id": "CC-6-2",
@@ -574,7 +667,8 @@
   "quote": "Subject to this Act or any other Act of Parliament, no person shall be convicted or discharged under section 730 of an offence committed outside Canada",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-6-3",
@@ -588,7 +682,8 @@
   "quote": "In this section, enactment means (a) an Act of Parliament, or (b) an Act of the legislature of a province that creates an offence to which Part XXVII applies, or any regulation made thereunder",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-10-1",
@@ -604,7 +699,17 @@
   "quote": "Where a court, judge, justice or provincial court judge summarily convicts a person for a contempt of court committed in the face of the court and imposes punishment in respect thereof, that person may appeal (a) from the conviction; or (b) against the punishment imposed",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "and": [
+    {
+     "hasFact": "summaryContemptInFaceOfCourt"
+    },
+    {
+     "hasFact": "punishmentImposed"
+    }
+   ]
+  }
  },
  {
   "id": "CC-10-2",
@@ -620,7 +725,17 @@
   "quote": "Where a court or judge summarily convicts a person for a contempt of court not committed in the face of the court and punishment is imposed in respect thereof, that person may appeal (a) from the conviction; or (b) against the punishment imposed",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "and": [
+    {
+     "hasFact": "summaryContemptNotInFaceOfCourt"
+    },
+    {
+     "hasFact": "punishmentImposed"
+    }
+   ]
+  }
  },
  {
   "id": "CC-10-3",
@@ -642,7 +757,8 @@
   "quote": "An appeal under this section lies to the court of appeal of the province in which the proceedings take place, and, for the purposes of this section, the provisions of Part XXI apply, with such modifications as the circumstances require",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-11",
@@ -664,7 +780,8 @@
   "quote": "No civil remedy for an act or omission is suspended or affected by reason that the act or omission is a criminal offence",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-12",
@@ -681,7 +798,19 @@
   "quote": "Where an act or omission is an offence under more than one Act of Parliament, whether punishable by indictment or on summary conviction, a person who does the act or makes the omission is, unless a contrary intention appears, subject to proceedings under any of those Acts, but is not liable to be punished more than once for the same offence",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "and": [
+    {
+     "hasFact": "offenceUnderMoreThanOneAct"
+    },
+    {
+     "not": {
+      "hasFact": "contraryIntentionAppears"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CC-13",
@@ -697,7 +826,10 @@
   "quote": "No person shall be convicted of an offence in respect of an act or omission on his part while that person was under the age of twelve years",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "ageBelow": 12
+  }
  },
  {
   "id": "CC-14",
@@ -711,7 +843,8 @@
   "quote": "No person is entitled to consent to have death inflicted on them, and such consent does not affect the criminal responsibility of any person who inflicts death on the person who gave consent",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-15",
@@ -727,7 +860,10 @@
   "quote": "No person shall be convicted of an offence in respect of an act or omission in obedience to the laws for the time being made and enforced by persons in de facto possession of the sovereign power in and over the place where the act or omission occurs",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "hasFact": "actInObedienceToDeFactoSovereignLaws"
+  }
  },
  {
   "id": "CC-16-1",
@@ -744,7 +880,24 @@
   "quote": "No person is criminally responsible for an act committed or an omission made while suffering from a mental disorder that rendered the person incapable of appreciating the nature and quality of the act or omission or of knowing that it was wrong",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "and": [
+    {
+     "hasFact": "sufferingFromMentalDisorder"
+    },
+    {
+     "or": [
+      {
+       "hasFact": "incapableOfAppreciatingNatureAndQuality"
+      },
+      {
+       "hasFact": "incapableOfKnowingActWasWrong"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CC-16-2",
@@ -758,7 +911,8 @@
   "quote": "Every person is presumed not to suffer from a mental disorder so as to be exempt from criminal responsibility by virtue of subsection (1), until the contrary is proved on the balance of probabilities",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-16-3",
@@ -772,7 +926,8 @@
   "quote": "The burden of proof that an accused was suffering from a mental disorder so as to be exempt from criminal responsibility is on the party that raises the issue",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-17",
@@ -799,7 +954,35 @@
   "quote": "A person who commits an offence under compulsion by threats of immediate death or bodily harm from a person who is present when the offence is committed is excused for committing the offence if the person believes that the threats will be carried out and if the person is not a party to a conspiracy or association whereby the person is subject to compulsion, but this section does not apply where the offence that is committed is high treason or treason, murder, piracy, attempted murder, sexual assault, sexual assault with a weapon, threats to a third party or causing bodily harm, aggravated sexual assault, forcible abduction, hostage taking, robbery, assault with a weapon or causing bodily harm, aggravated assault, unlawfully causing bodily harm, arson or an offence under sections 280 to 283 (abduction and detention of young persons)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "compulsionByThreatsFromPresentPerson"
+        },
+        {
+         "hasFact": "believesThreatsWillBeCarriedOut"
+        }
+       ]
+      },
+      {
+       "not": {
+        "hasFact": "partyToConspiracyOrAssociationSubjectToCompulsion"
+       }
+      }
+     ]
+    },
+    {
+     "not": {
+      "hasFact": "offenceIsExcludedFromS17"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CC-18",
@@ -813,7 +996,8 @@
   "quote": "No presumption arises that a married person who commits an offence does so under compulsion by reason only that the offence is committed in the presence of the spouse of that married person",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  },
  {
   "id": "CC-20",
@@ -827,6 +1011,7 @@
   "quote": "A warrant, summons, appearance notice, undertaking, release order or recognizance that is authorized by this Act may be executed, issued, given or entered into, as the case may be, on a holiday",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccFgCond": null
  }
 ]

@@ -81,7 +81,8 @@ def rule_CC_22_2 : Rule :=
     quote := "Every one who counsels another person to be a party to an offence is a party to every offence that the other commits in consequence of the counselling that the person who counselled knew or ought to have known was likely to be committed in consequence of the counselling.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccPdCond := some (CcPdCond.and (CcPdCond.and (CcPdCond.hasFact .counselsAnotherToBeParty) (CcPdCond.hasFact .otherCommitsOffenceInConsequenceOfCounselling)) (CcPdCond.hasFact .knewOrOughtToHaveKnownOffenceLikely)) }
 
 def rule_CC_22_1_NEGL : Rule :=
   { id := "CC-22.1-NEGL",
@@ -95,7 +96,8 @@ def rule_CC_22_1_NEGL : Rule :=
     quote := "In respect of an offence that requires the prosecution to prove negligence, an organization is a party to the offence if (a) acting within the scope of their authority (i) one of its representatives is a party to the offence, or (ii) two or more of its representatives engage in conduct, whether by act or omission, such that, if it had been the conduct of only one representative, that representative would have been a party to the offence; and (b) the senior officer who is responsible for the aspect of the organization’s activities that is relevant to the offence departs — or the senior officers, collectively, depart — markedly from the standard of care that, in the circumstances, could reasonably be expected to prevent a representative of the organization from being a party to the offence.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-ORG", "CC-2-REP", "CC-2-SO"] }
+    defLinks := ["CC-2-ORG", "CC-2-REP", "CC-2-SO"],
+    ccPdCond := some (CcPdCond.and (CcPdCond.and (CcPdCond.hasFact .offenceRequiresProofOfNegligence) (CcPdCond.hasFact .representativePartyWithinAuthority)) (CcPdCond.hasFact .seniorOfficerMarkedlyDepartsStandardOfCare)) }
 
 def rule_CC_22_2_FAULT : Rule :=
   { id := "CC-22.2-FAULT",
@@ -109,7 +111,8 @@ def rule_CC_22_2_FAULT : Rule :=
     quote := "In respect of an offence that requires the prosecution to prove fault — other than negligence — an organization is a party to the offence if, with the intent at least in part to benefit the organization, one of its senior officers (a) acting within the scope of their authority, is a party to the offence; (b) having the mental state required to be a party to the offence and acting within the scope of their authority, directs the work of other representatives of the organization so that they do the act or make the omission specified in the offence; or (c) knowing that a representative of the organization is or is about to be a party to the offence, does not take all reasonable measures to stop them from being a party to the offence.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-ORG", "CC-2-REP", "CC-2-SO"] }
+    defLinks := ["CC-2-ORG", "CC-2-REP", "CC-2-SO"],
+    ccPdCond := some (CcPdCond.and (CcPdCond.and (CcPdCond.hasFact .offenceRequiresProofOfFaultOtherThanNegligence) (CcPdCond.hasFact .intentAtLeastInPartToBenefitOrganization)) (CcPdCond.or (CcPdCond.or (CcPdCond.hasFact .seniorOfficerPartyWithinAuthority) (CcPdCond.hasFact .seniorOfficerDirectsWorkOfRepresentatives)) (CcPdCond.hasFact .seniorOfficerFailsToStopRepresentative))) }
 
 def rule_CC_23_1 : Rule :=
   { id := "CC-23-1",
@@ -123,7 +126,8 @@ def rule_CC_23_1 : Rule :=
     quote := "An accessory after the fact to an offence is one who, knowing that a person has been a party to the offence, receives, comforts or assists that person for the purpose of enabling that person to escape.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccPdCond := some (CcPdCond.and (CcPdCond.hasFact .knowsOtherHasBeenPartyToOffence) (CcPdCond.hasFact .receivesComfortsOrAssistsToEnableEscape)) }
 
 def rule_CC_23_1_FGC : Rule :=
   { id := "CC-23.1-FGC",
@@ -156,7 +160,8 @@ def rule_CC_24_1 : Rule :=
     quote := "Every one who, having an intent to commit an offence, does or omits to do anything for the purpose of carrying out the intention is guilty of an attempt to commit the offence whether or not it was possible under the circumstances to commit the offence.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccPdCond := some (CcPdCond.and (CcPdCond.hasFact .intentToCommitOffence) (CcPdCond.hasFact .actOrOmissionToCarryOutIntention)) }
 
 def rule_CC_24_2 : Rule :=
   { id := "CC-24-2",
@@ -186,7 +191,8 @@ def rule_CC_33_1_1 : Rule :=
     quote := "A person who, by reason of self-induced extreme intoxication, lacks the general intent or voluntariness ordinarily required to commit an offence referred to in subsection (3), nonetheless commits the offence if (a) all the other elements of the offence are present; and (b) before they were in a state of extreme intoxication, they departed markedly from the standard of care expected of a reasonable person in the circumstances with respect to the consumption of intoxicating substances.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-33.1-3", "CC-33.1-4"] }
+    defLinks := ["CC-33.1-3", "CC-33.1-4"],
+    ccPdCond := some (CcPdCond.and (CcPdCond.and (CcPdCond.and (CcPdCond.hasFact .offenceWithin33_1_3) (CcPdCond.hasFact .lacksGeneralIntentOrVoluntarinessByExtremeIntoxication)) (CcPdCond.hasFact .allOtherElementsOfOffencePresent)) (CcPdCond.hasFact .markedDepartureBeforeExtremeIntoxication)) }
 
 def rule_CC_33_1_2 : Rule :=
   { id := "CC-33.1-2",
@@ -256,7 +262,8 @@ def rule_CC_35_1 : Rule :=
     quote := "A person is not guilty of an offence if (a) they either believe on reasonable grounds that they are in peaceable possession of property or are acting under the authority of, or lawfully assisting, a person whom they believe on reasonable grounds is in peaceable possession of property; (b) they believe on reasonable grounds that another person (i) is about to enter, is entering or has entered the property without being entitled by law to do so, (ii) is about to take the property, is doing so or has just done so, or (iii) is about to damage or destroy the property, or make it inoperative, or is doing so; (c) the act that constitutes the offence is committed for the purpose of (i) preventing the other person from entering the property, or removing that person from the property, or (ii) preventing the other person from taking, damaging or destroying the property or from making it inoperative, or retaking the property from that person; and (d) the act committed is reasonable in the circumstances.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccPdCond := some (CcPdCond.and (CcPdCond.and (CcPdCond.and (CcPdCond.hasFact .beliefOnReasonableGroundsPeaceablePossession) (CcPdCond.hasFact .beliefOnReasonableGroundsOtherEnteringTakingOrDamaging)) (CcPdCond.hasFact .actForPurposeOfPreventingOrRetaking)) (CcPdCond.hasFact .actReasonableInCircumstances)) }
 
 def rule_CC_35_2 : Rule :=
   { id := "CC-35-2",
@@ -272,7 +279,8 @@ def rule_CC_35_2 : Rule :=
     quote := "Subsection (1) does not apply if the person who believes on reasonable grounds that they are, or who is believed on reasonable grounds to be, in peaceable possession of the property does not have a claim of right to it and the other person is entitled to its possession by law.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccPdCond := some (CcPdCond.and (CcPdCond.hasFact .possessorHasNoClaimOfRight) (CcPdCond.hasFact .otherEntitledToPossessionByLaw)) }
 
 def rule_CC_35_3 : Rule :=
   { id := "CC-35-3",
@@ -288,7 +296,8 @@ def rule_CC_35_3 : Rule :=
     quote := "Subsection (1) does not apply if the other person is doing something that they are required or authorized by law to do in the administration or enforcement of the law, unless the person who commits the act that constitutes the offence believes on reasonable grounds that the other person is acting unlawfully.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccPdCond := some (CcPdCond.and (CcPdCond.hasFact .otherActingUnderLawInAdministrationOrEnforcement) (CcPdCond.not (CcPdCond.hasFact .beliefOnReasonableGroundsOtherActingUnlawfully))) }
 
 def rule_CC_43 : Rule :=
   { id := "CC-43",
@@ -302,7 +311,8 @@ def rule_CC_43 : Rule :=
     quote := "Every schoolteacher, parent or person standing in the place of a parent is justified in using force by way of correction toward a pupil or child, as the case may be, who is under his care, if the force does not exceed what is reasonable under the circumstances.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccPdCond := some (CcPdCond.and (CcPdCond.and (CcPdCond.hasFact .forceUsedByWayOfCorrection) (CcPdCond.hasFact .forceTowardPupilOrChildUnderCare)) (CcPdCond.hasFact .forceDoesNotExceedReasonable)) }
 
 def rule_CC_45 : Rule :=
   { id := "CC-45",
@@ -316,7 +326,8 @@ def rule_CC_45 : Rule :=
     quote := "Every one is protected from criminal responsibility for performing a surgical operation on any person for the benefit of that person if (a) the operation is performed with reasonable care and skill; and (b) it is reasonable to perform the operation, having regard to the state of health of the person at the time the operation is performed and to all the circumstances of the case.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccPdCond := some (CcPdCond.and (CcPdCond.and (CcPdCond.hasFact .operationForBenefitOfPerson) (CcPdCond.hasFact .operationWithReasonableCareAndSkill)) (CcPdCond.hasFact .reasonableToPerformOperation)) }
 
 def rule_CC_46_4 : Rule :=
   { id := "CC-46-4",
@@ -332,7 +343,8 @@ def rule_CC_46_4 : Rule :=
     quote := "Where it is treason to conspire with any person, the act of conspiring is an overt act of treason.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccPdCond := some (CcPdCond.hasFact .treasonToConspire) }
 
 def rules : List Rule := [rule_CC_2_ORG, rule_CC_2_REP, rule_CC_2_SO, rule_CC_2_WPN, rule_CC_22_2, rule_CC_22_1_NEGL, rule_CC_22_2_FAULT, rule_CC_23_1, rule_CC_23_1_FGC, rule_CC_24_1, rule_CC_24_2, rule_CC_33_1_1, rule_CC_33_1_2, rule_CC_33_1_3, rule_CC_33_1_4, rule_CC_34_2, rule_CC_35_1, rule_CC_35_2, rule_CC_35_3, rule_CC_43, rule_CC_45, rule_CC_46_4]
 
@@ -354,5 +366,37 @@ theorem golden_23_1_party_rules_apply_for_greater_certainty : (rule_CC_23_1_FGC.
 theorem golden_22_organization_definitions_close : (rule_CC_22_1_NEGL.defLinks.contains "CC-2-ORG" && rule_CC_22_1_NEGL.defLinks.contains "CC-2-REP" && rule_CC_22_1_NEGL.defLinks.contains "CC-2-SO" && rule_CC_22_2_FAULT.defLinks.contains "CC-2-ORG" && rule_CC_22_2_FAULT.defLinks.contains "CC-2-SO") = true := by decide
 theorem golden_33_1_extreme_intoxication_defined_and_linked : (rule_CC_33_1_1.defLinks.contains "CC-33.1-4" && rule_CC_33_1_2.defLinks.contains "CC-33.1-4" && rule_CC_33_1_4.kind == .definition && rule_CC_33_1_3.kind == .definition) = true := by decide
 theorem golden_46_4_conspiring_deemed_overt_act : (rule_CC_46_4.kind == .definition && edgeExists rules "CC-46-4" "an overt act of treason" .deeming) = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.ccPdCond.isSome) = true := by decide
+theorem cond_ccpd_22_2_true : evalRuleCcPdCond rule_CC_22_2 { facts := [.counselsAnotherToBeParty, .otherCommitsOffenceInConsequenceOfCounselling, .knewOrOughtToHaveKnownOffenceLikely] } = true := by decide
+theorem cond_ccpd_22_2_no_knowledge_false : evalRuleCcPdCond rule_CC_22_2 { facts := [.counselsAnotherToBeParty, .otherCommitsOffenceInConsequenceOfCounselling] } = false := by decide
+theorem cond_ccpd_22_1_negl_true : evalRuleCcPdCond rule_CC_22_1_NEGL { facts := [.offenceRequiresProofOfNegligence, .representativePartyWithinAuthority, .seniorOfficerMarkedlyDepartsStandardOfCare] } = true := by decide
+theorem cond_ccpd_22_1_negl_no_departure_false : evalRuleCcPdCond rule_CC_22_1_NEGL { facts := [.offenceRequiresProofOfNegligence, .representativePartyWithinAuthority] } = false := by decide
+theorem cond_ccpd_22_1_negl_fault_offence_false : evalRuleCcPdCond rule_CC_22_1_NEGL { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .representativePartyWithinAuthority, .seniorOfficerMarkedlyDepartsStandardOfCare] } = false := by decide
+theorem cond_ccpd_22_2_fault_branch_a_true : evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .intentAtLeastInPartToBenefitOrganization, .seniorOfficerPartyWithinAuthority] } = true := by decide
+theorem cond_ccpd_22_2_fault_branch_b_true : evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .intentAtLeastInPartToBenefitOrganization, .seniorOfficerDirectsWorkOfRepresentatives] } = true := by decide
+theorem cond_ccpd_22_2_fault_branch_c_true : evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .intentAtLeastInPartToBenefitOrganization, .seniorOfficerFailsToStopRepresentative] } = true := by decide
+theorem cond_ccpd_22_2_fault_no_branch_false : evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .intentAtLeastInPartToBenefitOrganization] } = false := by decide
+theorem cond_ccpd_22_2_fault_no_benefit_intent_false : evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .seniorOfficerPartyWithinAuthority] } = false := by decide
+theorem cond_ccpd_23_1_true : evalRuleCcPdCond rule_CC_23_1 { facts := [.knowsOtherHasBeenPartyToOffence, .receivesComfortsOrAssistsToEnableEscape] } = true := by decide
+theorem cond_ccpd_23_1_no_knowledge_false : evalRuleCcPdCond rule_CC_23_1 { facts := [.receivesComfortsOrAssistsToEnableEscape] } = false := by decide
+theorem cond_ccpd_24_1_true : evalRuleCcPdCond rule_CC_24_1 { facts := [.intentToCommitOffence, .actOrOmissionToCarryOutIntention] } = true := by decide
+theorem cond_ccpd_24_1_intent_only_false : evalRuleCcPdCond rule_CC_24_1 { facts := [.intentToCommitOffence] } = false := by decide
+theorem cond_ccpd_33_1_1_true : evalRuleCcPdCond rule_CC_33_1_1 { facts := [.offenceWithin33_1_3, .lacksGeneralIntentOrVoluntarinessByExtremeIntoxication, .allOtherElementsOfOffencePresent, .markedDepartureBeforeExtremeIntoxication] } = true := by decide
+theorem cond_ccpd_33_1_1_no_departure_false : evalRuleCcPdCond rule_CC_33_1_1 { facts := [.offenceWithin33_1_3, .lacksGeneralIntentOrVoluntarinessByExtremeIntoxication, .allOtherElementsOfOffencePresent] } = false := by decide
+theorem cond_ccpd_33_1_1_outside_scope_false : evalRuleCcPdCond rule_CC_33_1_1 { facts := [.lacksGeneralIntentOrVoluntarinessByExtremeIntoxication, .allOtherElementsOfOffencePresent, .markedDepartureBeforeExtremeIntoxication] } = false := by decide
+theorem cond_ccpd_35_1_true : evalRuleCcPdCond rule_CC_35_1 { facts := [.beliefOnReasonableGroundsPeaceablePossession, .beliefOnReasonableGroundsOtherEnteringTakingOrDamaging, .actForPurposeOfPreventingOrRetaking, .actReasonableInCircumstances] } = true := by decide
+theorem cond_ccpd_35_1_unreasonable_act_false : evalRuleCcPdCond rule_CC_35_1 { facts := [.beliefOnReasonableGroundsPeaceablePossession, .beliefOnReasonableGroundsOtherEnteringTakingOrDamaging, .actForPurposeOfPreventingOrRetaking] } = false := by decide
+theorem cond_ccpd_35_2_gate_true : evalRuleCcPdCond rule_CC_35_2 { facts := [.possessorHasNoClaimOfRight, .otherEntitledToPossessionByLaw] } = true := by decide
+theorem cond_ccpd_35_2_claim_of_right_false : evalRuleCcPdCond rule_CC_35_2 { facts := [.otherEntitledToPossessionByLaw] } = false := by decide
+theorem cond_ccpd_35_3_gate_true : evalRuleCcPdCond rule_CC_35_3 { facts := [.otherActingUnderLawInAdministrationOrEnforcement] } = true := by decide
+theorem cond_ccpd_35_3_unless_belief_unlawful_false : evalRuleCcPdCond rule_CC_35_3 { facts := [.otherActingUnderLawInAdministrationOrEnforcement, .beliefOnReasonableGroundsOtherActingUnlawfully] } = false := by decide
+theorem cond_ccpd_35_3_not_law_enforcement_false : evalRuleCcPdCond rule_CC_35_3 { facts := [] } = false := by decide
+theorem cond_ccpd_43_true : evalRuleCcPdCond rule_CC_43 { facts := [.forceUsedByWayOfCorrection, .forceTowardPupilOrChildUnderCare, .forceDoesNotExceedReasonable] } = true := by decide
+theorem cond_ccpd_43_excessive_false : evalRuleCcPdCond rule_CC_43 { facts := [.forceUsedByWayOfCorrection, .forceTowardPupilOrChildUnderCare] } = false := by decide
+theorem cond_ccpd_45_true : evalRuleCcPdCond rule_CC_45 { facts := [.operationForBenefitOfPerson, .operationWithReasonableCareAndSkill, .reasonableToPerformOperation] } = true := by decide
+theorem cond_ccpd_45_no_reasonable_care_false : evalRuleCcPdCond rule_CC_45 { facts := [.operationForBenefitOfPerson, .reasonableToPerformOperation] } = false := by decide
+theorem cond_ccpd_46_4_true : evalRuleCcPdCond rule_CC_46_4 { facts := [.treasonToConspire] } = true := by decide
+theorem cond_ccpd_46_4_false : evalRuleCcPdCond rule_CC_46_4 { facts := [] } = false := by decide
 
 end CaLaw.Rules.PartiesDefences

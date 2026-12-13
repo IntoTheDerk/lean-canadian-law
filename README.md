@@ -698,7 +698,7 @@ permission before a repo can be published.
 | Quebec | lean-quebec-law | Permission required |
 | Manitoba | [lean-manitoba-law](https://github.com/richardsondx/lean-manitoba-law) | Done (with notes) |
 | Saskatchewan | [lean-saskatchewan-law](https://github.com/richardsondx/lean-saskatchewan-law) | Done (with notes) |
-| Nova Scotia | lean-nova-scotia-law | Not started |
+| Nova Scotia | [lean-nova-scotia-law](https://github.com/gmann14/lean-nova-scotia-law) | Pilot (statutes only) |
 | New Brunswick | [lean-new-brunswick-law](https://github.com/richardsondx/lean-new-brunswick-law) | Not started |
 | Newfoundland and Labrador | lean-newfoundland-law | Not started |
 | Prince Edward Island | lean-pei-law | Not started |

@@ -7800,6 +7800,208 @@ def evalCcDnCond (c : CcDnCase) : CcDnCond → Bool
   | .or a b => evalCcDnCond c a || evalCcDnCond c b
   | .not a => !evalCcDnCond c a
 
+/-- Atomic statutory facts for `cc-sexual-commodification` (Criminal Code,
+    `C-46`, Part VIII ss. 286.1–286.5). Zero string atoms: the under-18
+    threshold lives on `CcScCase` as a typed `Nat`. -/
+inductive CcScFact where
+  | obtainsSexualServicesForConsideration
+  | communicatesToObtainSexualServicesForConsideration
+  | prosecutedByIndictment
+  | prosecutedBySummaryConviction
+  | inPublicPlaceOrOpenToPublicView
+  | placeIsOrNextToProtectedPlace
+  | caseUnder286_1_1_a_i
+  | earlierConviction286_1_2
+  | earlierConvictionFormer212_4
+  | receivesMaterialBenefit
+  | knowsBenefitDerivedFrom286_1_1
+  | knowsBenefitDerivedFrom286_1_2
+  | evidenceLivesWithOrHabituallyInCompanyOfProvider
+  | evidenceToTheContrary
+  | benefitInLegitimateLivingArrangement
+  | benefitFromLegalOrMoralObligation
+  | benefitForServiceOrGoodOfferedToGeneralPublicOnSameTerms
+  | benefitForServiceOrGoodNotOfferedToGeneralPublic
+  | counselledOrEncouragedProvider
+  | benefitProportionateToValue
+  | commitsOffence286_2_1Or2
+  | usedOrThreatenedViolenceIntimidationCoercion
+  | abusedPositionOfTrustPowerAuthority
+  | providedIntoxicatingSubstanceToAidProvider
+  | engagedInConduct286_3Offence
+  | benefitInCommercialEnterprise
+  | convictedOf286_2Offence
+  | procuresPersonToOfferSexualServices
+  | facilitates286_1_1ByRecruitingHoldingOrControl
+  | facilitates286_1_2ByRecruitingHoldingOrControl
+  | knowinglyAdvertisesSexualServicesOffer
+  | benefitDerivedFromOwnSexualServices
+  | advertisementRelatesToOwnSexualServices
+  | prosecutedAsPartyNotPrincipal
+  | offenceRelatesToOwnSexualServices
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part VIII
+    `cc-sexual-commodification` conditions (ss. 286.1–286.5). -/
+structure CcScCase where
+  providerAge : Nat := 0
+  facts : List CcScFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-sexual-commodification` fact holds for a case. -/
+def ccScFactHolds (c : CcScCase) (f : CcScFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-sexual-commodification` (C-46,
+    ss. 286.1–286.5). Zero string atoms. -/
+inductive CcScCond where
+  | hasFact : CcScFact → CcScCond
+  | providerAgeBelow : Nat → CcScCond
+  | and : CcScCond → CcScCond → CcScCond
+  | or : CcScCond → CcScCond → CcScCond
+  | not : CcScCond → CcScCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-sexual-commodification` condition against a
+    `CcScCase`. -/
+def evalCcScCond (c : CcScCase) : CcScCond → Bool
+  | .hasFact f => ccScFactHolds c f
+  | .providerAgeBelow n => c.providerAge < n
+  | .and a b => evalCcScCond c a && evalCcScCond c b
+  | .or a b => evalCcScCond c a || evalCcScCond c b
+  | .not a => !evalCcScCond c a
+/-- Atomic statutory facts for `cc-parties-defences` (Criminal Code,
+    `C-46`, ss. 21–24, 33.1–35, 43, 45 and 46(4)). Zero string atoms:
+    this block carries no numeric thresholds, so every lifted fact
+    lives on `CcPdCase` as a `CcPdFact`. Evaluative standards the
+    text states in words (marked departure, reasonableness) are
+    carried as fact atoms; their case-law content stays in the
+    rules' statements, as before. -/
+inductive CcPdFact where
+  | counselsAnotherToBeParty
+  | otherCommitsOffenceInConsequenceOfCounselling
+  | knewOrOughtToHaveKnownOffenceLikely
+  | offenceRequiresProofOfNegligence
+  | representativePartyWithinAuthority
+  | seniorOfficerMarkedlyDepartsStandardOfCare
+  | offenceRequiresProofOfFaultOtherThanNegligence
+  | intentAtLeastInPartToBenefitOrganization
+  | seniorOfficerPartyWithinAuthority
+  | seniorOfficerDirectsWorkOfRepresentatives
+  | seniorOfficerFailsToStopRepresentative
+  | knowsOtherHasBeenPartyToOffence
+  | receivesComfortsOrAssistsToEnableEscape
+  | intentToCommitOffence
+  | actOrOmissionToCarryOutIntention
+  | offenceWithin33_1_3
+  | lacksGeneralIntentOrVoluntarinessByExtremeIntoxication
+  | allOtherElementsOfOffencePresent
+  | markedDepartureBeforeExtremeIntoxication
+  | beliefOnReasonableGroundsPeaceablePossession
+  | beliefOnReasonableGroundsOtherEnteringTakingOrDamaging
+  | actForPurposeOfPreventingOrRetaking
+  | actReasonableInCircumstances
+  | possessorHasNoClaimOfRight
+  | otherEntitledToPossessionByLaw
+  | otherActingUnderLawInAdministrationOrEnforcement
+  | beliefOnReasonableGroundsOtherActingUnlawfully
+  | forceUsedByWayOfCorrection
+  | forceTowardPupilOrChildUnderCare
+  | forceDoesNotExceedReasonable
+  | operationForBenefitOfPerson
+  | operationWithReasonableCareAndSkill
+  | reasonableToPerformOperation
+  | treasonToConspire
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`)
+    `cc-parties-defences` conditions (ss. 21–24, 33.1–35, 43, 45
+    and 46(4)). -/
+structure CcPdCase where
+  facts : List CcPdFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-parties-defences` fact holds for a case. -/
+def ccPdFactHolds (c : CcPdCase) (f : CcPdFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-parties-defences` (C-46,
+    ss. 21–24, 33.1–35, 43, 45 and 46(4)). Zero string atoms. -/
+inductive CcPdCond where
+  | hasFact : CcPdFact → CcPdCond
+  | and : CcPdCond → CcPdCond → CcPdCond
+  | or : CcPdCond → CcPdCond → CcPdCond
+  | not : CcPdCond → CcPdCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-parties-defences` condition against a `CcPdCase`. -/
+def evalCcPdCond (c : CcPdCase) : CcPdCond → Bool
+  | .hasFact f => ccPdFactHolds c f
+  | .and a b => evalCcPdCond c a && evalCcPdCond c b
+  | .or a b => evalCcPdCond c a || evalCcPdCond c b
+  | .not a => !evalCcPdCond c a
+/-- Atomic statutory facts for `cc-foundations-general` (Criminal Code,
+    `C-46`, Part I ss. 2.1–6 and 8–20). Zero string atoms: the under-12
+    threshold of s. 13 lives on `CcFgCase` as a typed `Nat`. -/
+inductive CcFgFact where
+  | provisionInListedVictimSections
+  | victimDeadOrIncapable
+  | isAccusedInRelationToOffence
+  | foundGuiltyOfOffence
+  | foundNotCriminallyResponsibleMentalDisorder
+  | foundUnfitToStandTrial
+  | proceedingArisesFromRelatedConduct
+  | proceedingArisesFromActThatWouldBeOffenceInCanada
+  | subjectToDppAct
+  | otherwiseProvidedOrOrdered
+  | doneFromBenchAndReducedToWriting
+  | valueOfValuableSecurityIsMaterial
+  | offenceRelatesToSubjectDealtWithInAnotherAct
+  | enactmentCreatesOffenceAndAuthorizesPunishment
+  | summaryContemptInFaceOfCourt
+  | summaryContemptNotInFaceOfCourt
+  | punishmentImposed
+  | offenceUnderMoreThanOneAct
+  | contraryIntentionAppears
+  | actInObedienceToDeFactoSovereignLaws
+  | sufferingFromMentalDisorder
+  | incapableOfAppreciatingNatureAndQuality
+  | incapableOfKnowingActWasWrong
+  | compulsionByThreatsFromPresentPerson
+  | believesThreatsWillBeCarriedOut
+  | partyToConspiracyOrAssociationSubjectToCompulsion
+  | offenceIsExcludedFromS17
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part I
+    `cc-foundations-general` conditions (ss. 2.1–6 and 8–20). -/
+structure CcFgCase where
+  ageYears : Nat := 0
+  facts : List CcFgFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-foundations-general` fact holds for a case. -/
+def ccFgFactHolds (c : CcFgCase) (f : CcFgFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-foundations-general` (C-46,
+    ss. 2.1–6 and 8–20). Zero string atoms. -/
+inductive CcFgCond where
+  | hasFact : CcFgFact → CcFgCond
+  | ageBelow : Nat → CcFgCond
+  | and : CcFgCond → CcFgCond → CcFgCond
+  | or : CcFgCond → CcFgCond → CcFgCond
+  | not : CcFgCond → CcFgCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-foundations-general` condition against a `CcFgCase`. -/
+def evalCcFgCond (c : CcFgCase) : CcFgCond → Bool
+  | .hasFact f => ccFgFactHolds c f
+  | .ageBelow n => c.ageYears < n
+  | .and a b => evalCcFgCond c a && evalCcFgCond c b
+  | .or a b => evalCcFgCond c a || evalCcFgCond c b
+  | .not a => !evalCcFgCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -7851,7 +8053,10 @@ def evalCcDnCond (c : CcDnCase) : CcDnCond → Bool
     `conditions` either way.
     `csfaLaCond` carries the typed `CsfaLaCond` for Canada Student
     Financial Assistance Act ss. 2 to 6.5 (`csfa-loans-agreements`);
-    the prose stays in `conditions` either way. -/
+    the prose stays in `conditions` either way.
+    `ccFgCond` carries the typed `CcFgCond` for Criminal Code
+    Part I ss. 2.1–6 and 8–20 (`cc-foundations-general`); the prose
+    stays in `conditions` either way. -/
 
 structure Rule where
   id : String
@@ -7902,6 +8107,9 @@ structure Rule where
   csfaLaCond : Option CsfaLaCond := none
   cppSdpCond : Option CppSdpCond := none
   ccDnCond : Option CcDnCond := none
+  ccScCond : Option CcScCond := none
+  ccPdCond : Option CcPdCond := none
+  ccFgCond : Option CcFgCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8080,6 +8288,27 @@ def evalRuleCppSdpCond (r : Rule) (c : CppSdpCase) : Bool :=
 def evalRuleCcDnCond (r : Rule) (c : CcDnCase) : Bool :=
   match r.ccDnCond with
   | some k => evalCcDnCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccScCond` against a `CcScCase`; returns `false`
+    when the rule has no lifted `ccScCond`. -/
+def evalRuleCcScCond (r : Rule) (c : CcScCase) : Bool :=
+  match r.ccScCond with
+  | some k => evalCcScCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccPdCond` against a `CcPdCase`; returns `false`
+    when the rule has no lifted `ccPdCond`. -/
+def evalRuleCcPdCond (r : Rule) (c : CcPdCase) : Bool :=
+  match r.ccPdCond with
+  | some k => evalCcPdCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccFgCond` against a `CcFgCase`; returns `false`
+    when the rule has no lifted `ccFgCond`. -/
+def evalRuleCcFgCond (r : Rule) (c : CcFgCase) : Bool :=
+  match r.ccFgCond with
+  | some k => evalCcFgCond c k
   | none => false
 
 end CaLaw.Rules
