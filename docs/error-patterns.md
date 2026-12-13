@@ -251,7 +251,14 @@ together. Instance: Bankruptcy and Insolvency Act s. 96(1),
 the transfer (or all those persons), while French names the
 debtor as able to pay alone or with all or some parties or
 persons interested in the transaction. Check: the second
-reading compares the operative actor and payor scope in both
-official language texts against the rule statement and flags
-any material actor or scope stated in one language but absent
-from the encoding.
+reading checks both directions independently: it compares each
+official language's operative actor and payor scope against the
+rule statement, then flags any material actor or scope stated
+in either language but absent from the encoding. For this
+instance, it must detect omission of the French mandatory
+debtor and omission of the French category “persons interested
+in the transaction” (which must not be replaced by English
+“privy”), as well as omission of the English party-or-privy
+payors. A one-way check that only asks whether the English
+statement appears in the French text does not detect this
+pattern.

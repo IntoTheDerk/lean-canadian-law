@@ -21,8 +21,16 @@ English term “privy.” The note describes the bilingual scope; it does not
 purport to reconcile the texts as a matter of law.
 
 The blind reader found no further substantive issue after the wording
-was tightened. I independently checked the final statement against
-subsection 96(1) in both official XML files at the source version above.
+was tightened. A separate independent reread of the revised wording
+confirmed the distinction between the French “personnes intéressées”
+category and English “privy.” It also confirmed the payment measure and
+no-floor description. Its qualification was that “if paragraph (a) or
+(b) is met” depends on retaining those limbs' details; the adjacent
+rules `BIA-96-1-a` and `BIA-96-1-b` record the timing, insolvency, and
+intent limbs. Reviewer of record: independent blind second reader,
+OpenAI Codex, GPT-6 Luna; 2026-12-12; Justice Canada BIA s. 96(1),
+`lims:pit-date="2026-06-20"`, `laws-lois-xml` snapshot
+`855cdfc65207a6906c414e09a77d7f93267c5356` (English and French).
 
 ## Checks
 
