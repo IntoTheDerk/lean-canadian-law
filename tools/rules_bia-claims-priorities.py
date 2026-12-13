@@ -1234,7 +1234,8 @@ DATA += [
       "the province in which the leased premises are situated",
       [E("subjectTo", "136(1)", "Subject to priority of ranking as "
          "provided by section 136", "Priority ranking under s. 136(1) "
-         "governs all classes (136(1)(a) to (j)) ahead of lessors' rights."),
+         "governs the full order of priority, including lessor claims "
+         "under s. 136(1)(f)."),
        E("subjectTo", "136(1)(f)", "Subject to priority of ranking as "
          "provided by section 136"),
        E("subjectTo", "73(4)", "subject to subsection 73(4) and section "

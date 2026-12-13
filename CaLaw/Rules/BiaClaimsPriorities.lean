@@ -1850,7 +1850,7 @@ def rule_BIA_146 : Rule :=
     statement := "Subject to the s. 136 ranking, s. 73(4) and s. 84.1, lessors' rights are determined by the law of the province where the leased premises are. Provincial law is outside the encoding.",
     conditions := [],
     overrides := [
-      { kind := .subjectTo, target := "136(1)", targetEncoded := true, words := "Subject to priority of ranking as provided by section 136", note := "Priority ranking under s. 136(1) governs all classes (136(1)(a) to (j)) ahead of lessors' rights." },
+      { kind := .subjectTo, target := "136(1)", targetEncoded := true, words := "Subject to priority of ranking as provided by section 136", note := "Priority ranking under s. 136(1) governs the full order of priority, including lessor claims under s. 136(1)(f)." },
       { kind := .subjectTo, target := "136(1)(f)", targetEncoded := true, words := "Subject to priority of ranking as provided by section 136", note := "" },
       { kind := .subjectTo, target := "73(4)", targetEncoded := false, words := "subject to subsection 73(4) and section 84.1", note := "Encoded by block bia-property-exemptions." },
       { kind := .subjectTo, target := "84.1(1)", targetEncoded := false, words := "subject to subsection 73(4) and section 84.1", note := "Encoded by block bia-property-exemptions." },

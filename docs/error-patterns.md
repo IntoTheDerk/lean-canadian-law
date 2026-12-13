@@ -547,3 +547,17 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+## Rules layer patterns (from Gate 3/4 findings)
+
+### A section-wide priority reference narrowed to one class
+
+A `subjectTo` edge named only one paragraph even though the operative
+text made the full subsection's ranking control. Instance: Bankruptcy
+and Insolvency Act s. 146 says “Subject to priority of ranking as
+provided by section 136”, but BIA-146 targeted only 136(1)(f), omitting
+subsection 136(1) and the classes in 136(1)(a)–(e) that rank ahead of
+the lessor class. Check: compare the scope of each override's quoted
+statutory words with its encoded target; there is no complete mechanical
+form, so the second reading checks whether the target covers the full
+operative scope.
