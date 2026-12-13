@@ -31,6 +31,13 @@
 //   date (or the block's only verification pull request), else
 //   null; cleared is true only on the earliest cross-family entry
 //   of a block that no longer stands in the judgement queue.
+// A block whose status reads "in-review" also carries pr (the
+// open pull request that submitted its work) and prRules (the
+// rule count counted from that pull request's own changed
+// results files), so its tile can show the pull request chip and
+// the count in the pull request. Its rules field stays the
+// merged-only count from main.
+//
 //
 // One more section is derived from the claim issues, not the
 // registry:
@@ -137,12 +144,54 @@ const blockFromText = (title, body) => {
   return m ? m[1] : null;
 };
 const kindOf = title => /verification/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
-const claimFromBody = body => { const m = (body || "").match(/[Cc]laim(?:\s+issue)?\s*#(\d+)/); return m ? parseInt(m[1], 10) : null; };
+// The claim a pull request names, read tolerantly: contributors
+// write the reference in the title as often as the body, and with a
+// colon or backticks as often as bare ("Claim issue: #756",
+// "Claim `#756`", "(claim #69)"), and a plain "Closes #69" is a
+// claim reference too. The strict body-only form this replaces
+// missed PRs #874 and #168 entirely, so their blocks showed In
+// review with no pull request chip. Safety: the result is only
+// ever matched against real open Claim: issue numbers
+// (openPrForClaim), so a broader match cannot attach a pull
+// request to a claim that does not exist.
+const claimFromText = (title, body) => {
+  const text = `${title || ""}\n${body || ""}`;
+  const m = text.match(/[Cc]laim(?:\s+issue)?\s*:?\s*`?#(\d+)/) ||
+            text.match(/(?:Closes?|Fixes|Resolves?)\s+#(\d+)/i);
+  return m ? parseInt(m[1], 10) : null;
+};
 // The open pull request filed under a claim issue, for the claim
 // card's pull request icon: the earliest-filed open pull request
 // whose body names the claim, else null. Defined once here; the
 // open list itself is built below, so this only runs after it.
 const openPrForClaim = n => { const ps = open.filter(p => p.claimIssue === n); return ps.length ? Math.min(...ps.map(p => p.number)) : null; };
+// The rule count a pull request itself carries: the lengths of
+// the results/*-rules.json files the pull request changes, read
+// from the pull request's head repository at its head sha (both
+// In review heads live in contributor forks, so the base repo
+// does not hold these files). Counting the changed files, not
+// the registry block id, is what makes split blocks work: PR
+// #874's file is results/oas-pension-eligibility-amount-rules.json
+// while its tile block is oas-pension. Returns null when the pull
+// request changes no results file, so non-rules pull requests
+// publish no count. Called only for the pull requests of blocks
+// that read In review, a handful per run, not for every open PR.
+const prRulesCount = async pr => {
+  if (!pr.headRepo || !pr.headSha) return null;
+  const files = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls/${pr.number}/files?per_page=100`) || [];
+  let total = 0, found = false;
+  for (const f of files) {
+    if (!/^results\/.+-rules\.json$/.test(f.filename)) continue;
+    const fc = await get(`https://api.github.com/repos/${pr.headRepo}/contents/${f.filename}?ref=${pr.headSha}`);
+    if (!fc?.content) continue;
+    try {
+      const data = JSON.parse(Buffer.from(fc.content, "base64").toString("utf8"));
+      const list = Array.isArray(data) ? data : data?.rules;
+      if (Array.isArray(list)) { total += list.length; found = true; }
+    } catch {}
+  }
+  return found ? total : null;
+};
 async function checksState(sha) {
   const d = await get(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${sha}/check-runs?per_page=100`);
   const runs = d?.check_runs || [];
@@ -156,14 +205,27 @@ async function checksState(sha) {
 // silently cut the published list to the newest 100 and every older
 // open pull request fell off the site.
 const openPrs = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=open&per_page=100`);
+// Pull requests and claims share the repository issue-comment feed.
+// Page through it once so each open PR and closed claim can look up
+// its own thread without spending an API request per item.
+const issuesUrl = `https://api.github.com/repos/${OWNER}/${REPO}/issues`;
+const commentsByIssue = new Map();
+for (const comment of await getAll(`${issuesUrl}/comments?per_page=100`)) {
+  const key = comment.issue_url;
+  if (!commentsByIssue.has(key)) commentsByIssue.set(key, []);
+  commentsByIssue.get(key).push(comment);
+}
+const commentsFor = number => commentsByIssue.get(`${issuesUrl}/${number}`) || [];
+
 const open = [];
 for (const pr of openPrs) {
-  const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${pr.number}/comments?per_page=100`);
-  const steward = (comments || []).filter(x => x.body && x.body.includes(stewardMark)).sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
+  const comments = commentsFor(pr.number);
+  const steward = comments.filter(x => x.body && x.body.includes(stewardMark)).sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
   open.push({
     number: pr.number, title: pr.title, author: pr.user.login, avatar: pr.user.avatar_url, url: pr.html_url,
     createdAt: pr.created_at.slice(0, 10), updatedAt: pr.updated_at.slice(0, 10), draft: !!pr.draft,
-    block: blockFromText(pr.title, pr.body), kind: kindOf(pr.title), awaitingDetermination: /awaiting determination/i.test(pr.title), claimIssue: claimFromBody(pr.body),
+    block: blockFromText(pr.title, pr.body), kind: kindOf(pr.title), awaitingDetermination: /awaiting determination/i.test(pr.title), claimIssue: claimFromText(pr.title, pr.body),
+    headRepo: pr.head?.repo?.full_name ?? null, headSha: pr.head?.sha ?? null,
     stewardReviewed: !!steward, stewardReviewedAt: steward ? steward.created_at.slice(0, 10) : null, stewardUrl: steward ? steward.html_url : null,
     checks: await checksState(pr.head.sha),
   });
@@ -228,7 +290,7 @@ const closedLiftClaims = (closedIssuesForLifts || []).filter(i => !i.pull_reques
 const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`)).filter(p => p.merged_at);
 // The PR that closed a lift claim: a merged PR whose body closes,
 // fixes, or resolves the issue, or whose claim reference names it
-// (the same claimFromBody match the open PR list uses). A pull
+// (the same claimFromText match the open PR list uses). A pull
 // request body can mention a claim for many reasons, including
 // documenting a generator change (PR #876 named claim #670 as a
 // fixture case), without being the PR that closed it. So when
@@ -239,7 +301,7 @@ const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/$
 const closingPrFor = claim => {
   const matches = mergedPrsForLifts.filter(p =>
     new RegExp(`(?:Closes?|Fixes|Resolves?)\\s+#${claim.number}\\b`, "i").test(p.body || "") ||
-    claimFromBody(p.body) === claim.number);
+    claimFromText(p.title, p.body) === claim.number);
   if (!matches.length) return null;
   const closedMs = Date.parse(claim.closedAt);
   matches.sort((a, b) =>
@@ -311,6 +373,23 @@ const lifterByBlock = new Map();
 const readyBlocks = new Set();
 for (const p of open) if (p.block && !p.draft) readyBlocks.add(p.block);
 for (const b of blocks) if (b.status !== "done" && b.status !== "in-review" && readyBlocks.has(b.id)) b.status = "in-review";
+// An In review block also publishes its pull request and the rule
+// count that pull request carries (pr and prRules), so its tile
+// can show the chip and "N rules in PR #X" instead of the merged
+// count, which is still 0 for work that has not landed. b.rules
+// stays the merged-only count, so blocksSummary.rulesWritten
+// keeps counting merged work only. The pull request is the
+// earliest-filed open, non-draft pull request naming the block;
+// prRules is counted from that pull request's own changed
+// results files (prRulesCount), and stays null when it changes
+// none, so the site can fall back to the plain chip.
+for (const b of blocks) {
+  if (b.status !== "in-review") continue;
+  const ps = open.filter(p => p.block === b.id && !p.draft).sort((a, b2) => a.number - b2.number);
+  if (!ps.length) continue;
+  b.pr = ps[0].number;
+  b.prRules = await prRulesCount(ps[0]);
+}
 const takenBlocks = new Set();
 for (const cl of claims) if (cl.block && blocks.some(b => b.id === cl.block)) takenBlocks.add(cl.block);
 for (const p of open) if (p.block) takenBlocks.add(p.block);
@@ -462,7 +541,7 @@ for (const c of claims) {
 }
 for (const c of closedClaimIssues) {
   let state = "closed", pr = null, reason = null;
-  const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${c.number}/comments?per_page=100`) || [];
+  const comments = commentsFor(c.number);
   const rulingComments = comments.filter(x => x.user && x.user.login === OWNER && x.body &&
     (stewardClaimMarks.some(m => x.body.includes(m)) || duplicateRulings.some(p => p.test(x.body)) || releaseRulings.some(p => p.test(x.body))))
     .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));

@@ -104,7 +104,10 @@
   "defLinks": [
    "OASP-2-PAYMENT-QUARTER",
    "OASP-2-PAYMENT-PERIOD"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "paymentQuarterIsSpecified"
+  }
  },
  {
   "id": "OASP-2-MINISTER",
@@ -136,7 +139,26 @@
   "quote": "payment period , in relation to a month, means (a) the fiscal year that includes the month, where the month is before April, 1998, (b) the period that begins on April 1, 1998 and ends on June 30, 1999, where that period includes the month, and (c) the period after June 30, 1999 that begins on July 1 of one year and ends on June 30 of the next year, where that period includes the month;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "oasPensionCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "yyyymmBefore",
+     "value": 199804
+    },
+    "right": {
+     "op": "yyyymmInRange",
+     "lo": 199804,
+     "hi": 199907
+    }
+   },
+   "right": {
+    "op": "yyyymmAfter",
+    "value": 199906
+   }
+  }
  },
  {
   "id": "OASP-2-PAYMENT-QUARTER",
@@ -231,7 +253,10 @@
   "defLinks": [
    "OASP-2-PAYMENT-QUARTER",
    "OASP-2-PAYMENT-PERIOD"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "paymentQuarterIsSpecified"
+  }
  },
  {
   "id": "OASP-2-SUPPLEMENT",
@@ -268,7 +293,18 @@
    "OASP-7-2",
    "OASP-7-3",
    "OASP-7-5"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "fullPensionCalculatedUnderSection7"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "fullAmountExcludesS7_1DeferralIncrease"
+   }
+  }
  },
  {
   "id": "OASP-3-1A",
@@ -302,7 +338,11 @@
   "defLinks": [
    "OASP-2-PENSION",
    "OASP-2-PENSIONER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "hasFact",
+   "fact": "wasPensionerOn19770701"
+  }
  },
  {
   "id": "OASP-3-1B",
@@ -371,7 +411,69 @@
    "OASP-2-PENSION",
    "OASP-2-PENSIONER",
    "OASP-2-APPLICATION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "not",
+       "arg": {
+        "op": "hasFact",
+        "fact": "wasPensionerOn19770701"
+       }
+      },
+      "right": {
+       "op": "ageOn19770701AtLeast",
+       "value": 25
+      }
+     },
+     "right": {
+      "op": "or",
+      "left": {
+       "op": "or",
+       "left": {
+        "op": "hasFact",
+        "fact": "residedInCanadaOn19770701"
+       },
+       "right": {
+        "op": "hasFact",
+        "fact": "residedInCanadaAfter18Before19770701"
+       }
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "heldValidImmigrationVisaOn19770701"
+      }
+     }
+    },
+    "right": {
+     "op": "ageAtLeast",
+     "value": 65
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "residedInCanada10YearsPrecedingApproval"
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "presenceAtLeast3xAbsence"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "residedInCanada1YearPrecedingApproval"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OASP-3-1C",
@@ -424,7 +526,28 @@
    "OASP-2-PENSION",
    "OASP-2-PENSIONER",
    "OASP-2-APPLICATION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "hasFact",
+      "fact": "wasPensionerOn19770701"
+     }
+    },
+    "right": {
+     "op": "ageAtLeast",
+     "value": 65
+    }
+   },
+   "right": {
+    "op": "canadaResYearsAtLeast",
+    "value": 40
+   }
+  }
  },
  {
   "id": "OASP-3-2",
@@ -488,7 +611,41 @@
    "OASP-2-PENSION",
    "OASP-2-PAYMENT-QUARTER",
    "OASP-2-APPLICATION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "not",
+       "arg": {
+        "op": "hasFact",
+        "fact": "eligibleForFullPensionUnderS3_1"
+       }
+      },
+      "right": {
+       "op": "ageAtLeast",
+       "value": 65
+      }
+     },
+     "right": {
+      "op": "canadaResYearsAtLeast",
+      "value": 10
+     }
+    },
+    "right": {
+     "op": "canadaResYearsBelow",
+     "value": 40
+    }
+   },
+   "right": {
+    "op": "residenceDayBeforeApprovalGate"
+   }
+  }
  },
  {
   "id": "OASP-3-3",
@@ -549,7 +706,18 @@
    "OASP-2-APPLICANT",
    "OASP-2-APPLICATION",
    "OASP-3-4"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "yearsResidedRoundedPerS3_4"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "fullMonthlyPensionUnderS7Per2_1_1"
+   }
+  }
  },
  {
   "id": "OASP-3-4",
@@ -568,7 +736,17 @@
   "amounts": [],
   "defLinks": [
    "OASP-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "calculatingPartialPensionUnderS3_3"
+   },
+   "right": {
+    "op": "residenceAggregateNotWholeYears"
+   }
+  }
  },
  {
   "id": "OASP-3-5",
@@ -588,7 +766,18 @@
   "defLinks": [
    "OASP-2-APPLICATION",
    "OASP-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "partialPensionApplicationApproved"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "increaseBasedOnPostApprovalResidence"
+   }
+  }
  },
  {
   "id": "OASP-4-1",
@@ -632,7 +821,42 @@
    "OASP-2-PENSIONER",
    "OASP-2-PENSION",
    "OASP-2-APPLICATION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "wasPensionerOn19770701"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "hasFact",
+      "fact": "citizenOnDayPrecedingApproval"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "legallyResidentInCanadaOnDayPrecedingApproval"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "hasFact",
+      "fact": "citizenOnDayPrecedingCeasingResidence"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "legallyResidentInCanadaOnDayPrecedingCeasingResidence"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OASP-4-2",
@@ -648,7 +872,11 @@
   "quote": "The Governor in Council may make regulations respecting the meaning of legal residence for the purposes of subsection (1).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "oasPensionCond": {
+   "op": "hasFact",
+   "fact": "regulationsMadeForS4_1Purposes"
+  }
  },
  {
   "id": "OASP-4.1",
@@ -685,7 +913,25 @@
    "OASP-2-MINISTER",
    "OASP-2-APPLICATION",
    "OASP-2-PRESCRIBED"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "ministerIntendsToWaiveApplicationUnderS5_4"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "availableInfoIncludesPrescribedInfo"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "noEvidenceToTheContrary"
+   }
+  }
  },
  {
   "id": "OASP-5-1A",
@@ -704,7 +950,34 @@
   "defLinks": [
    "OASP-2-PENSION",
    "OASP-2-APPLICATION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "hasFact",
+      "fact": "qualifiedUnderS3_1OrS3_2"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "hasFact",
+      "fact": "applicationMadeOrDeemedOrWaived"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "applicationApproved"
+    }
+   }
+  }
  },
  {
   "id": "OASP-5-1B",
@@ -732,7 +1005,20 @@
   "defLinks": [
    "OASP-2-PENSION",
    "OASP-2-APPLICATION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "periodBeforeApprovalDay"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "statutoryExceptionAuthorizesPriorPayment"
+    }
+   }
+  }
  },
  {
   "id": "OASP-5-2",
@@ -774,7 +1060,18 @@
    "OASP-2-ALLOWANCE",
    "OASP-2-MINISTER",
    "OASP-2-APPLICATION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "allowanceCeasedPayableUnderPartIII"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "cessationByReasonOfAttaining65"
+   }
+  }
  },
  {
   "id": "OASP-5-3",
@@ -805,7 +1102,31 @@
   ],
   "defLinks": [
    "OASP-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "incarcerationMonthBeyondFirst"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "federalPenitentiarySentence"
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "prisonSentenceDaysAbove",
+      "value": 90
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "provincialAgreementUnderDesdaS41"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OASP-5-4",
@@ -840,7 +1161,18 @@
    "OASP-2-MINISTER",
    "OASP-2-APPLICATION",
    "OASP-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "waiverExercisedOnDayAttains65"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerSatisfiedOnDayAttains65OfQualification"
+   }
+  }
  },
  {
   "id": "OASP-5-5",
@@ -860,7 +1192,11 @@
    "OASP-2-MINISTER",
    "OASP-2-APPLICATION",
    "OASP-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "hasFact",
+   "fact": "ministerIntendsToWaiveApplicationUnderS5_4"
+  }
  },
  {
   "id": "OASP-5-6",
@@ -885,7 +1221,18 @@
   ],
   "defLinks": [
    "OASP-2-MINISTER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "beforeDayAttains65"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "inaccuraciesInMinisterInfoUnderS5_5"
+   }
+  }
  },
  {
   "id": "OASP-5-7",
@@ -911,7 +1258,18 @@
   "defLinks": [
    "OASP-2-APPLICATION",
    "OASP-2-MINISTER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "beforeDayAttains65"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "personDeclinesWaiverInWriting"
+   }
+  }
  },
  {
   "id": "OASP-5-8",
@@ -946,7 +1304,11 @@
    "OASP-2-APPLICATION",
    "OASP-2-MINISTER",
    "OASP-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "hasFact",
+   "fact": "beforeDayAttains65"
+  }
  },
  {
   "id": "OASP-5.1-1",
@@ -968,7 +1330,18 @@
    "OASP-2-APPLICATION",
    "OASP-2-PENSION",
    "OASP-2-MINISTER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "writtenWithdrawalNoticeGivenToMinister"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "beforePensionPaymentCommences"
+   }
+  }
  },
  {
   "id": "OASP-5.1-2",
@@ -990,7 +1363,25 @@
    "OASP-2-APPLICATION",
    "OASP-2-PENSION",
    "OASP-2-APPLICANT"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "applicationWithdrawnUnderS5_1_1"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "proposedUseAfterWithdrawal"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "useIsEligibilityDetermination"
+   }
+  }
  },
  {
   "id": "OASP-6",
@@ -1027,7 +1418,25 @@
    "OASP-2-PENSIONER",
    "OASP-2-APPLICANT",
    "OASP-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "requestToAscertainAgeOfPensionerOrApplicant"
+    },
+    "right": {
+     "op": "yearsSinceCensusAbove",
+     "value": 30
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "oasRegulationConditionsSatisfied"
+   }
+  }
  },
  {
   "id": "OASP-7-1",
@@ -1054,7 +1463,11 @@
   "defLinks": [
    "OASP-2-PENSION",
    "OASP-2-PAYMENT-QUARTER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "paymentQuarterStartEq",
+   "value": 19850101
+  }
  },
  {
   "id": "OASP-7-2",
@@ -1095,7 +1508,25 @@
    "OASP-2-FIRST-ADJ-Q",
    "OASP-2-SECOND-ADJ-Q",
    "OASP-7-1"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "paymentQuarterStartAfter",
+     "value": 19850331
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "adjustmentInPrescribedManner"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "cpiRatioIsFirstToSecondAdjustmentQuarter"
+   }
+  }
  },
  {
   "id": "OASP-7-3",
@@ -1183,7 +1614,25 @@
    "OASP-2-FIRST-ADJ-Q",
    "OASP-2-SECOND-ADJ-Q",
    "OASP-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "or",
+   "left": {
+    "op": "cpiFirstBelowSecond"
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "cpiDropBaselineSet"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "cpiRecoveryAboveDropBaseline"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OASP-7-5",
@@ -1232,7 +1681,24 @@
    "OASP-7-1",
    "OASP-7-2",
    "OASP-7-3"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "paymentQuarterStartAtLeast",
+     "value": 20220701
+    },
+    "right": {
+     "op": "monthAfterAttained75Month"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "fullPensionBaseCalculatedUnderS7_1To4"
+   }
+  }
  },
  {
   "id": "OASP-7.1-1",
@@ -1283,7 +1749,25 @@
    "OASP-7-1",
    "OASP-7-2",
    "OASP-7-3"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "appliesAfterQualifiedForFullPension"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "fullPensionBaseUnderS7_1To4ExcludingS7_5"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "deferralMonthsCountedPerS7_1_4"
+   }
+  }
  },
  {
   "id": "OASP-7.1-2",
@@ -1340,7 +1824,25 @@
    "OASP-2-PENSION",
    "OASP-2-APPLICATION",
    "OASP-3-3"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "appliesAfterQualifiedForPartialPension"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "partialPensionAtQualUnderS3_3ExcludingS7_5"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "deferralMonthsCountedPerS7_1_4"
+   }
+  }
  },
  {
   "id": "OASP-7.1-3",
@@ -1380,7 +1882,21 @@
    "OASP-7.1-1",
    "OASP-7.1-2",
    "OASP-3-3"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "qualifiedToReceiveMonthlyPension"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "personDecidesOtherwise"
+    }
+   }
+  }
  },
  {
   "id": "OASP-7.1-4",
@@ -1423,7 +1939,24 @@
   "defLinks": [
    "OASP-2-PENSION",
    "OASP-2-PENSIONER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "yyyymmBefore",
+     "value": 201307
+    },
+    "right": {
+     "op": "monthAfterAttained70Month"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "monthWouldBeUnpaidOrSuspendedIfPensioner"
+   }
+  }
  },
  {
   "id": "OASP-7.1-5",
@@ -1470,7 +2003,24 @@
    "OASP-2-PAYMENT-QUARTER",
    "OASP-2-PENSION",
    "OASP-7.1-1"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "paymentQuarterStartAtLeast",
+     "value": 20220701
+    },
+    "right": {
+     "op": "monthAfterAttained75Month"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "deferredFullUnderS7_1_1"
+   }
+  }
  },
  {
   "id": "OASP-7.1-6",
@@ -1517,6 +2067,23 @@
    "OASP-2-PAYMENT-QUARTER",
    "OASP-2-PENSION",
    "OASP-7.1-2"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "paymentQuarterStartAtLeast",
+     "value": 20220701
+    },
+    "right": {
+     "op": "monthAfterAttained75Month"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "deferredPartialUnderS7_1_2"
+   }
+  }
  }
 ]

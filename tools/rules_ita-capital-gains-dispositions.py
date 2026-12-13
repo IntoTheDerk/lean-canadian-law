@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Drafter: Google Gemini (google/gemini-4-neon)
+# Reader: Google Gemini (google/gemini-4-neon, blind bilingual second reading)
 """Rules layer: Income Tax Act (I-3.3), block
 ita-capital-gains-dispositions: Capital gains: special
 dispositions (Division B, Subdivision c in part).
@@ -1995,6 +1997,566 @@ def check_expr(e, rid, failures):
         failures.append(f"{rid}: unknown formula node {k!r}")
 
 
+CGD_FACTS = {
+    "propInFlowThroughShareClass",
+    "listedRolloverApplies",
+    "giftingArrOrS98_3OrNonArmLength",
+    "transferorReceivesTaxpayerShares",
+    "sharesListedOrMutualFundCorp",
+    "entitledToAdvantageOnGift",
+    "giftOfS38_a1OrA2Property",
+    "fxFluctuationGainOrLoss",
+    "s39_1Or1_1WouldApply",
+    "ownCapitalStockTransaction",
+    "foreignCurrencyDebtObligation",
+    "becameParkedObligation",
+    "holderNonArmLengthOrSigInterestNow",
+    "priorHolderArmLengthNoSigInterest",
+    "mainPurposeAvoidS39_2",
+    "borrowingFromCreditorAffiliateOrPartnership",
+    "loanRepaidInWholeOrPart",
+    "electionFiledJointlyByListedPersons",
+    "taxpayerIssuedDebtObligation",
+    "repurchasedInOpenMarketNormalManner",
+    "disposedCanadianSecurityInYear",
+    "electsPrescribedFormInReturn39_4",
+    "isMutualFundCorpOrTrust",
+    "withinS39_5ParasABFG",
+    "creditNotDeductedPrecedingYear",
+    "taxpayerIsIndividual",
+    "taxpayerIsTrust",
+    "badDebtDeductionS20_4_2PriorYear",
+    "amountReceivedOnAccountOfDebt",
+    "paidUnderCorpDebtGuarantee",
+    "paidToArmLengthPerson",
+    "corpWasSbcAtBothParaCTimes",
+    "repaymentOfDescribedAssistanceAfterDisp",
+    "s104_21DesignationByFlowThroughEntity",
+    "acquiredByPartnershipAfterFeb22_1994Under97_2",
+    "partnershipFiscalPeriodEndsInYear",
+    "gainsFromPostFeb22_1994FteElectionOrAlloc",
+    "ceasesToBeMemberShareholderOrBeneficiary",
+    "giftOfNonQualifyingSecurityToQualifiedDonee",
+    "exceptedGift",
+    "claimInPrescribedFormWithReturn",
+    "deemedGiftUnderS118_1_13BeforeYearEnd",
+    "dispOfCdnResidentCorpSharesToCorp",
+    "s84_1_2_31Or2_32ConditionsMet",
+    "dispUnderQualifyingBusinessTransfer",
+    "dispUnderQualifyingCoopConversion",
+    "taxpayerIsCorporation",
+    "propIsBondOrDebenture",
+    "obligationIsExcludedPropForFaSurplus",
+    "threePartiesRelatedUnder80_2j",
+    "settlementIncludesOtherCommercialObligations",
+    "computingFaExemptOrTaxableSurplus",
+    "foreignAffiliateOfOtherTaxpayer",
+    "chanceOrRightInLotteryOrPoolBettingS205",
+    "controlledCorpControlledInYear",
+    "prescribedCorpOrPlanShareOrSubstituted",
+    "limitedPartnerOrAlwaysSpecifiedMember",
+    "feb22_1994ExcludedInterestApplies",
+    "memberOfProfessionalPartnershipAtPeriodEnd",
+    "taxpayerIsGraduatedRateEstate",
+    "electedInFiscalPeriodEndReturn",
+    "s40_3_13LoanPaymentOrIndebtednessOccurs",
+    "partOfDescribedSeries40_3_13",
+    "mainReasonAvoidS40_3_1",
+    "s40_3_14ParasAToDMet",
+    "businessOrPropHeldFromFeb22_1994",
+    "substantialCapitalContribOrDebtIncrease",
+    "s40_3_16ParasAToDMet",
+    "s40_3_18SuccessionOrDocCaseMet",
+    "electedUnderS180_01_1",
+    "dispInSuperficialLossParasCToG",
+    "substitutedPropOwnedAtWindowEnd",
+    "s40_3_3Applies",
+    "corpAffiliatedAfterDisp",
+    "distressPreferredOrExcludedProp",
+    "s164_6ElectionCoversEstateLoss",
+    "dispAfterCeasingCanadianResidency",
+    "dividendsReceivedWhileNonResidentAfterAcq",
+    "dispToIndividualUnderS70_6Or73_1",
+    "ownedEnd1981AndContinuouslyFrom1982",
+    "trustOwnedEnd2016AndContinuouslyFrom2017",
+    "trustInPrincipalResSubparaC1_iii1",
+    "firstDispByTrustAfter2016",
+    "acquiredInSatisfactionOfTrustCapitalInterest",
+    "s107_2Applies",
+    "s107_4Applies",
+    "nonResidentPerson",
+    "s115ReadingTestsBCMet",
+    "fxDebtFluctuationAfterPriorS111_12Realization",
+    "s40_10Applies",
+    "subpara38_a1_iOr_iiiApplies",
+    "propInClass14_1ForBusiness",
+    "s40_13ParasAToDMet",
+    "s40_13Applies",
+    "s40_15ParasAAndBMet",
+    "s40_15Applies",
+    "receivedOrReceivableBySpecifiedDate",
+    "receivedOrReceivableAfterSpecifiedDate",
+    "outlayPaidOrPayableBySpecifiedDate",
+    "outlayPaidOrPayableAfterSpecifiedDate",
+    "dispOfCovenantEasementUnder110_1_5Or118_1_12",
+    "partDispSolelyFromTrustPaymentRight",
+    "preventedOnlyByDispDefParasHI",
+    "formerPropInS44_1ParaA",
+    "formerPropInS44_1ParaB",
+    "formerPropIsCorpShare",
+    "replacementDisposedBeforeFormerDisp",
+    "electsS44_1InAcqYearReturn",
+    "s44_1ElectionInEffect",
+    "afterDispOfFormerProp",
+    "formerPropIsRealOrImmovable",
+    "s73_3And73_3_1AppliedWithChild",
+    "compensationDistributedToBeneficiaries",
+    "electsS44_6InAcqYearReturn",
+    "s44_7CaseAToCMet",
+    "s44_1_10ExcludesCorp",
+    "agreementInWriting",
+    "commonShareIssuedToIndividual",
+    "eachShareMeetsS44_1QdParasAToC",
+    "s44_1_9Applies",
+    "designatedInYearReturn44_1",
+    "individualMadeQualifyingDispInYear",
+    "acquiredOnDeathOfSpouseOrParent",
+    "s44_1_4ParaAOrBMet",
+    "acquiredOnMarriageOrClpSettlement",
+    "eligibleSmallBusShareAndS73_1Applied",
+    "newSharesSoleConsideration",
+    "listed44_1RolloverApplied",
+    "exchangedShareDispWasQualifyingDisp",
+    "acquiredForS44_1_8ReasonAToC",
+    "canadaActivityTest44_1_9Met",
+    "corpWithinS44_1_10ParasAToD",
+    "s44_1_12ParasABCMet",
+}
+
+
+def cf(x):
+    return {"hasFact": x}
+
+
+def cand(a, b):
+    return {"and": [a, b]}
+
+
+def cor(a, b):
+    return {"or": [a, b]}
+
+
+def cnot(a):
+    return {"not": a}
+
+
+def call(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = cand(res, x)
+    return res
+
+
+def cany(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = cor(res, x)
+    return res
+
+
+# Stage 4a typed CgDispCond predicates for all 89 conditional rules (0 string atoms).
+CGD_CONDS = {
+    "ITA-38.1-A": call(cf("propInFlowThroughShareClass"), cf("listedRolloverApplies"), cf("giftingArrOrS98_3OrNonArmLength")),
+    "ITA-38.1-B": cand(cf("transferorReceivesTaxpayerShares"), cf("sharesListedOrMutualFundCorp")),
+    "ITA-38.2": cand(cf("entitledToAdvantageOnGift"), cf("giftOfS38_a1OrA2Property")),
+    "ITA-39-2": call(
+        {"eventYearAfter": 1971},
+        cf("fxFluctuationGainOrLoss"),
+        cnot(cf("s39_1Or1_1WouldApply")),
+        cnot(cf("ownCapitalStockTransaction")),
+    ),
+    "ITA-39-2.01": cand(cf("foreignCurrencyDebtObligation"), cf("becameParkedObligation")),
+    "ITA-39-2.02": call(
+        cf("holderNonArmLengthOrSigInterestNow"),
+        cf("priorHolderArmLengthNoSigInterest"),
+        cf("mainPurposeAvoidS39_2"),
+    ),
+    "ITA-39-2.1": cand(cf("borrowingFromCreditorAffiliateOrPartnership"), cf("loanRepaidInWholeOrPart")),
+    "ITA-39-2.3": cand({"eventYearBefore": 2019}, cf("electionFiledJointlyByListedPersons")),
+    "ITA-39-3A": call(cf("taxpayerIssuedDebtObligation"), cf("repurchasedInOpenMarketNormalManner"), {"eventYearAfter": 1971}),
+    "ITA-39-3B": call(cf("taxpayerIssuedDebtObligation"), cf("repurchasedInOpenMarketNormalManner"), {"eventYearAfter": 1971}),
+    "ITA-39-4": cand(cf("disposedCanadianSecurityInYear"), cf("electsPrescribedFormInReturn39_4")),
+    "ITA-39-5": cand(cnot(cf("isMutualFundCorpOrTrust")), cf("withinS39_5ParasABFG")),
+    "ITA-39-7": cf("creditNotDeductedPrecedingYear"),
+    "ITA-39-8": cand(cf("creditNotDeductedPrecedingYear"), cf("taxpayerIsIndividual")),
+    "ITA-39-9": cand(cf("taxpayerIsIndividual"), cnot(cf("taxpayerIsTrust"))),
+    "ITA-39-10": cf("taxpayerIsTrust"),
+    "ITA-39-11": cand(cf("badDebtDeductionS20_4_2PriorYear"), cf("amountReceivedOnAccountOfDebt")),
+    "ITA-39-12": call(cf("paidUnderCorpDebtGuarantee"), cf("paidToArmLengthPerson"), cf("corpWasSbcAtBothParaCTimes")),
+    "ITA-39-13": cf("repaymentOfDescribedAssistanceAfterDisp"),
+    "ITA-39.1-1ECGB": {"eventYearBefore": 2005},
+    "ITA-39.1-2": {"eventDateAfter": 19940222},
+    "ITA-39.1-3": cf("s104_21DesignationByFlowThroughEntity"),
+    "ITA-39.1-4": call(
+        cnot(cf("acquiredByPartnershipAfterFeb22_1994Under97_2")),
+        {"eventDateAfter": 19940222},
+        cf("partnershipFiscalPeriodEndsInYear"),
+    ),
+    "ITA-39.1-6": cand({"eventDateAfter": 19940222}, cf("gainsFromPostFeb22_1994FteElectionOrAlloc")),
+    "ITA-39.1-7": cf("ceasesToBeMemberShareholderOrBeneficiary"),
+    "ITA-40-1.01": call(
+        cf("giftOfNonQualifyingSecurityToQualifiedDonee"),
+        cnot(cf("exceptedGift")),
+        cf("claimInPrescribedFormWithReturn"),
+        cnot(cf("deemedGiftUnderS118_1_13BeforeYearEnd")),
+    ),
+    "ITA-40-1.2": cand(cf("dispOfCdnResidentCorpSharesToCorp"), cf("s84_1_2_31Or2_32ConditionsMet")),
+    "ITA-40-1.3": cf("dispUnderQualifyingBusinessTransfer"),
+    "ITA-40-1.4": cf("dispUnderQualifyingCoopConversion"),
+    "ITA-40-2D": cand(cf("taxpayerIsCorporation"), cf("propIsBondOrDebenture")),
+    "ITA-40-2E1": cand(cnot(cf("obligationIsExcludedPropForFaSurplus")), cf("threePartiesRelatedUnder80_2j")),
+    "ITA-40-2E2": cf("settlementIncludesOtherCommercialObligations"),
+    "ITA-40-2E3": call(
+        cf("computingFaExemptOrTaxableSurplus"),
+        cf("foreignAffiliateOfOtherTaxpayer"),
+        cf("obligationIsExcludedPropForFaSurplus"),
+    ),
+    "ITA-40-2F": cf("chanceOrRightInLotteryOrPoolBettingS205"),
+    "ITA-40-2H": cand(cf("taxpayerIsCorporation"), cf("controlledCorpControlledInYear")),
+    "ITA-40-2I": cf("prescribedCorpOrPlanShareOrSubstituted"),
+    "ITA-40-3": {"s53_2ExceedsCostPlus53_1": True},
+    "ITA-40-3.1": cand(cf("limitedPartnerOrAlwaysSpecifiedMember"), cnot(cf("feb22_1994ExcludedInterestApplies"))),
+    "ITA-40-3.11": cf("memberOfProfessionalPartnershipAtPeriodEnd"),
+    "ITA-40-3.12": cand(
+        cany(
+            cf("taxpayerIsCorporation"),
+            cand(cf("taxpayerIsIndividual"), cnot(cf("taxpayerIsTrust"))),
+            cf("taxpayerIsGraduatedRateEstate"),
+        ),
+        cf("electedInFiscalPeriodEndReturn"),
+    ),
+    "ITA-40-3.13": call(
+        {"eventDateAfter": 19940221},
+        cf("s40_3_13LoanPaymentOrIndebtednessOccurs"),
+        cf("partOfDescribedSeries40_3_13"),
+    ),
+    "ITA-40-3.131": cf("mainReasonAvoidS40_3_1"),
+    "ITA-40-3.14": cand(cf("s40_3_14ParasAToDMet"), {"yearsAfterTimeAtMost": 3}),
+    "ITA-40-3.15": cand(cf("businessOrPropHeldFromFeb22_1994"), cnot(cf("substantialCapitalContribOrDebtIncrease"))),
+    "ITA-40-3.16": cf("s40_3_16ParasAToDMet"),
+    "ITA-40-3.18": cand({"eventDateAfter": 19940222}, cf("s40_3_18SuccessionOrDocCaseMet")),
+    "ITA-40-3.21": cf("electedUnderS180_01_1"),
+    "ITA-40-3.3": call(
+        cnot(cf("dispInSuperficialLossParasCToG")),
+        {"daysFromDispAtMost": 30},
+        cf("substitutedPropOwnedAtWindowEnd"),
+    ),
+    "ITA-40-3.4": cf("s40_3_3Applies"),
+    "ITA-40-3.6": cand(cf("corpAffiliatedAfterDisp"), cnot(cf("distressPreferredOrExcludedProp"))),
+    "ITA-40-3.61": cf("s164_6ElectionCoversEstateLoss"),
+    "ITA-40-3.7": cand(cf("dispAfterCeasingCanadianResidency"), cf("dividendsReceivedWhileNonResidentAfterAcq")),
+    "ITA-40-4": cand({"eventYearAfter": 1971}, cf("dispToIndividualUnderS70_6Or73_1")),
+    "ITA-40-6": cf("ownedEnd1981AndContinuouslyFrom1982"),
+    "ITA-40-6.1": call(
+        cf("trustOwnedEnd2016AndContinuouslyFrom2017"),
+        cnot(cf("trustInPrincipalResSubparaC1_iii1")),
+        {"eventYearAfter": 2016},
+        cf("firstDispByTrustAfter2016"),
+    ),
+    "ITA-40-7": call(cf("acquiredInSatisfactionOfTrustCapitalInterest"), cf("s107_2Applies"), cnot(cf("s107_4Applies"))),
+    "ITA-40-9": call(cf("nonResidentPerson"), {"eventDateBefore": 19950427}, cf("s115ReadingTestsBCMet")),
+    "ITA-40-10": cf("fxDebtFluctuationAfterPriorS111_12Realization"),
+    "ITA-40-11": cf("s40_10Applies"),
+    "ITA-40-12": cand(cf("propInFlowThroughShareClass"), cf("subpara38_a1_iOr_iiiApplies")),
+    "ITA-40-13": cand(cf("propInClass14_1ForBusiness"), cf("s40_13ParasAToDMet")),
+    "ITA-40-14": cf("s40_13Applies"),
+    "ITA-40-15": call(cf("taxpayerIsIndividual"), cf("propInClass14_1ForBusiness"), cf("s40_15ParasAAndBMet")),
+    "ITA-40-16": cf("s40_15Applies"),
+    "ITA-42-1A": cor(cf("receivedOrReceivableBySpecifiedDate"), cf("receivedOrReceivableAfterSpecifiedDate")),
+    "ITA-42-1B": cor(cf("outlayPaidOrPayableBySpecifiedDate"), cf("outlayPaidOrPayableAfterSpecifiedDate")),
+    "ITA-43-2": cf("dispOfCovenantEasementUnder110_1_5Or118_1_12"),
+    "ITA-43-3": cand(cf("partDispSolelyFromTrustPaymentRight"), cf("preventedOnlyByDispDefParasHI")),
+    "ITA-44-1": call(
+        cor(
+            cand(cf("formerPropInS44_1ParaA"), {"s44ParaAWindowMet": True}),
+            cand(cf("formerPropInS44_1ParaB"), {"s44OtherWindowMet": True}),
+        ),
+        cnot(cf("formerPropIsCorpShare")),
+        cnot(cf("replacementDisposedBeforeFormerDisp")),
+        cf("electsS44_1InAcqYearReturn"),
+    ),
+    "ITA-44-1E": cf("s44_1ElectionInEffect"),
+    "ITA-44-1F": cand(cf("s44_1ElectionInEffect"), cf("afterDispOfFormerProp")),
+    "ITA-44-1.1": cand(cf("formerPropIsRealOrImmovable"), cf("s73_3And73_3_1AppliedWithChild")),
+    "ITA-44-3": cf("compensationDistributedToBeneficiaries"),
+    "ITA-44-6": cf("electsS44_6InAcqYearReturn"),
+    "ITA-44-7": cf("s44_7CaseAToCMet"),
+    "ITA-44.1-ABC": cnot(cf("s44_1_10ExcludesCorp")),
+    "ITA-44.1-EPA": cand(cf("agreementInWriting"), {"daysAfterReceiptAtMost": 60}),
+    "ITA-44.1-ESBCS": cand(cf("commonShareIssuedToIndividual"), {"carryingValueAtMost": 100000000}),
+    "ITA-44.1-QD": cand(cf("eachShareMeetsS44_1QdParasAToC"), cf("s44_1_9Applies")),
+    "ITA-44.1-RS": cand({"acqInDispOrFollowingYear": True}, cf("designatedInYearReturn44_1")),
+    "ITA-44.1-2": cf("individualMadeQualifyingDispInYear"),
+    "ITA-44.1-4": cand(cf("acquiredOnDeathOfSpouseOrParent"), cf("s44_1_4ParaAOrBMet")),
+    "ITA-44.1-5": cand(cf("acquiredOnMarriageOrClpSettlement"), cf("eligibleSmallBusShareAndS73_1Applied")),
+    "ITA-44.1-6": call(cf("newSharesSoleConsideration"), cf("listed44_1RolloverApplied"), {"proceedsEqualTotalAcb": True}),
+    "ITA-44.1-7": call(
+        cf("newSharesSoleConsideration"),
+        cf("listed44_1RolloverApplied"),
+        {"proceedsEqualTotalAcb": True},
+        cf("exchangedShareDispWasQualifyingDisp"),
+    ),
+    "ITA-44.1-8": cand({"monthsBeforeTimeAtMost": 36}, cf("acquiredForS44_1_8ReasonAToC")),
+    "ITA-44.1-9": cf("canadaActivityTest44_1_9Met"),
+    "ITA-44.1-10": cf("corpWithinS44_1_10ParasAToD"),
+    "ITA-44.1-12": cf("s44_1_12ParasABCMet"),
+}
+
+# Kernel-checked decide theorems covering all 89 lifted rules + numeric/date boundaries.
+COND_CASES = [
+    # ss. 38.1, 38.2
+    ("cond_cgd_38_1_a_true", "evalRuleCgDispCond rule_ITA_38_1_A { facts := [.propInFlowThroughShareClass, .listedRolloverApplies, .giftingArrOrS98_3OrNonArmLength] } = true"),
+    ("cond_cgd_38_1_a_false", "evalRuleCgDispCond rule_ITA_38_1_A { facts := [.propInFlowThroughShareClass, .listedRolloverApplies] } = false"),
+    ("cond_cgd_38_1_b_true", "evalRuleCgDispCond rule_ITA_38_1_B { facts := [.transferorReceivesTaxpayerShares, .sharesListedOrMutualFundCorp] } = true"),
+    ("cond_cgd_38_1_b_false", "evalRuleCgDispCond rule_ITA_38_1_B { facts := [.transferorReceivesTaxpayerShares] } = false"),
+    ("cond_cgd_38_2_true", "evalRuleCgDispCond rule_ITA_38_2 { facts := [.entitledToAdvantageOnGift, .giftOfS38_a1OrA2Property] } = true"),
+    ("cond_cgd_38_2_false", "evalRuleCgDispCond rule_ITA_38_2 { facts := [.entitledToAdvantageOnGift] } = false"),
+    # s. 39(2)-(13)
+    ("cond_cgd_39_2_post1971_true", "evalRuleCgDispCond rule_ITA_39_2 { eventYear := 1972, facts := [.fxFluctuationGainOrLoss] } = true"),
+    ("cond_cgd_39_2_1971_false", "evalRuleCgDispCond rule_ITA_39_2 { eventYear := 1971, facts := [.fxFluctuationGainOrLoss] } = false"),
+    ("cond_cgd_39_2_own_stock_false", "evalRuleCgDispCond rule_ITA_39_2 { eventYear := 2025, facts := [.fxFluctuationGainOrLoss, .ownCapitalStockTransaction] } = false"),
+    ("cond_cgd_39_2_01_true", "evalRuleCgDispCond rule_ITA_39_2_01 { facts := [.foreignCurrencyDebtObligation, .becameParkedObligation] } = true"),
+    ("cond_cgd_39_2_01_false", "evalRuleCgDispCond rule_ITA_39_2_01 { facts := [.foreignCurrencyDebtObligation] } = false"),
+    ("cond_cgd_39_2_02_true", "evalRuleCgDispCond rule_ITA_39_2_02 { facts := [.holderNonArmLengthOrSigInterestNow, .priorHolderArmLengthNoSigInterest, .mainPurposeAvoidS39_2] } = true"),
+    ("cond_cgd_39_2_02_false", "evalRuleCgDispCond rule_ITA_39_2_02 { facts := [.holderNonArmLengthOrSigInterestNow, .priorHolderArmLengthNoSigInterest] } = false"),
+    ("cond_cgd_39_2_1_true", "evalRuleCgDispCond rule_ITA_39_2_1 { facts := [.borrowingFromCreditorAffiliateOrPartnership, .loanRepaidInWholeOrPart] } = true"),
+    ("cond_cgd_39_2_1_false", "evalRuleCgDispCond rule_ITA_39_2_1 { facts := [.borrowingFromCreditorAffiliateOrPartnership] } = false"),
+    ("cond_cgd_39_2_3_2018_true", "evalRuleCgDispCond rule_ITA_39_2_3 { eventYear := 2018, facts := [.electionFiledJointlyByListedPersons] } = true"),
+    ("cond_cgd_39_2_3_2019_false", "evalRuleCgDispCond rule_ITA_39_2_3 { eventYear := 2019, facts := [.electionFiledJointlyByListedPersons] } = false"),
+    ("cond_cgd_39_2_3_zero_false", "evalRuleCgDispCond rule_ITA_39_2_3 { eventYear := 0, facts := [.electionFiledJointlyByListedPersons] } = false"),
+    ("cond_cgd_39_3a_true", "evalRuleCgDispCond rule_ITA_39_3A { eventYear := 2025, facts := [.taxpayerIssuedDebtObligation, .repurchasedInOpenMarketNormalManner] } = true"),
+    ("cond_cgd_39_3a_1971_false", "evalRuleCgDispCond rule_ITA_39_3A { eventYear := 1971, facts := [.taxpayerIssuedDebtObligation, .repurchasedInOpenMarketNormalManner] } = false"),
+    ("cond_cgd_39_3b_true", "evalRuleCgDispCond rule_ITA_39_3B { eventYear := 2025, facts := [.taxpayerIssuedDebtObligation, .repurchasedInOpenMarketNormalManner] } = true"),
+    ("cond_cgd_39_3b_false", "evalRuleCgDispCond rule_ITA_39_3B { eventYear := 2025, facts := [.taxpayerIssuedDebtObligation] } = false"),
+    ("cond_cgd_39_4_true", "evalRuleCgDispCond rule_ITA_39_4 { facts := [.disposedCanadianSecurityInYear, .electsPrescribedFormInReturn39_4] } = true"),
+    ("cond_cgd_39_4_false", "evalRuleCgDispCond rule_ITA_39_4 { facts := [.disposedCanadianSecurityInYear] } = false"),
+    ("cond_cgd_39_5_trader_true", "evalRuleCgDispCond rule_ITA_39_5 { facts := [.withinS39_5ParasABFG] } = true"),
+    ("cond_cgd_39_5_mfc_exempt_false", "evalRuleCgDispCond rule_ITA_39_5 { facts := [.isMutualFundCorpOrTrust, .withinS39_5ParasABFG] } = false"),
+    ("cond_cgd_39_7_true", "evalRuleCgDispCond rule_ITA_39_7 { facts := [.creditNotDeductedPrecedingYear] } = true"),
+    ("cond_cgd_39_7_false", "evalRuleCgDispCond rule_ITA_39_7 {} = false"),
+    ("cond_cgd_39_8_indiv_true", "evalRuleCgDispCond rule_ITA_39_8 { facts := [.creditNotDeductedPrecedingYear, .taxpayerIsIndividual] } = true"),
+    ("cond_cgd_39_8_corp_false", "evalRuleCgDispCond rule_ITA_39_8 { facts := [.creditNotDeductedPrecedingYear] } = false"),
+    ("cond_cgd_39_9_indiv_true", "evalRuleCgDispCond rule_ITA_39_9 { facts := [.taxpayerIsIndividual] } = true"),
+    ("cond_cgd_39_9_trust_false", "evalRuleCgDispCond rule_ITA_39_9 { facts := [.taxpayerIsIndividual, .taxpayerIsTrust] } = false"),
+    ("cond_cgd_39_10_trust_true", "evalRuleCgDispCond rule_ITA_39_10 { facts := [.taxpayerIsTrust] } = true"),
+    ("cond_cgd_39_10_false", "evalRuleCgDispCond rule_ITA_39_10 {} = false"),
+    ("cond_cgd_39_11_true", "evalRuleCgDispCond rule_ITA_39_11 { facts := [.badDebtDeductionS20_4_2PriorYear, .amountReceivedOnAccountOfDebt] } = true"),
+    ("cond_cgd_39_11_false", "evalRuleCgDispCond rule_ITA_39_11 { facts := [.badDebtDeductionS20_4_2PriorYear] } = false"),
+    ("cond_cgd_39_12_true", "evalRuleCgDispCond rule_ITA_39_12 { facts := [.paidUnderCorpDebtGuarantee, .paidToArmLengthPerson, .corpWasSbcAtBothParaCTimes] } = true"),
+    ("cond_cgd_39_12_false", "evalRuleCgDispCond rule_ITA_39_12 { facts := [.paidUnderCorpDebtGuarantee, .paidToArmLengthPerson] } = false"),
+    ("cond_cgd_39_13_true", "evalRuleCgDispCond rule_ITA_39_13 { facts := [.repaymentOfDescribedAssistanceAfterDisp] } = true"),
+    ("cond_cgd_39_13_false", "evalRuleCgDispCond rule_ITA_39_13 {} = false"),
+    # s. 39.1
+    ("cond_cgd_39_1_ecgb_2004_true", "evalRuleCgDispCond rule_ITA_39_1_1ECGB { eventYear := 2004 } = true"),
+    ("cond_cgd_39_1_ecgb_2005_false", "evalRuleCgDispCond rule_ITA_39_1_1ECGB { eventYear := 2005 } = false"),
+    ("cond_cgd_39_1_2_post_feb22_true", "evalRuleCgDispCond rule_ITA_39_1_2 { eventYyyymmdd := 19940223 } = true"),
+    ("cond_cgd_39_1_2_on_feb22_false", "evalRuleCgDispCond rule_ITA_39_1_2 { eventYyyymmdd := 19940222 } = false"),
+    ("cond_cgd_39_1_3_true", "evalRuleCgDispCond rule_ITA_39_1_3 { facts := [.s104_21DesignationByFlowThroughEntity] } = true"),
+    ("cond_cgd_39_1_3_false", "evalRuleCgDispCond rule_ITA_39_1_3 {} = false"),
+    ("cond_cgd_39_1_4_true", "evalRuleCgDispCond rule_ITA_39_1_4 { eventYyyymmdd := 19941231, facts := [.partnershipFiscalPeriodEndsInYear] } = true"),
+    ("cond_cgd_39_1_4_s97_2_excluded", "evalRuleCgDispCond rule_ITA_39_1_4 { eventYyyymmdd := 19941231, facts := [.partnershipFiscalPeriodEndsInYear, .acquiredByPartnershipAfterFeb22_1994Under97_2] } = false"),
+    ("cond_cgd_39_1_6_true", "evalRuleCgDispCond rule_ITA_39_1_6 { eventYyyymmdd := 19940223, facts := [.gainsFromPostFeb22_1994FteElectionOrAlloc] } = true"),
+    ("cond_cgd_39_1_6_false", "evalRuleCgDispCond rule_ITA_39_1_6 { eventYyyymmdd := 19940222, facts := [.gainsFromPostFeb22_1994FteElectionOrAlloc] } = false"),
+    ("cond_cgd_39_1_7_true", "evalRuleCgDispCond rule_ITA_39_1_7 { facts := [.ceasesToBeMemberShareholderOrBeneficiary] } = true"),
+    ("cond_cgd_39_1_7_false", "evalRuleCgDispCond rule_ITA_39_1_7 {} = false"),
+    # s. 40(1.01)-(2)
+    ("cond_cgd_40_1_01_true", "evalRuleCgDispCond rule_ITA_40_1_01 { facts := [.giftOfNonQualifyingSecurityToQualifiedDonee, .claimInPrescribedFormWithReturn] } = true"),
+    ("cond_cgd_40_1_01_excepted_false", "evalRuleCgDispCond rule_ITA_40_1_01 { facts := [.giftOfNonQualifyingSecurityToQualifiedDonee, .claimInPrescribedFormWithReturn, .exceptedGift] } = false"),
+    ("cond_cgd_40_1_2_true", "evalRuleCgDispCond rule_ITA_40_1_2 { facts := [.dispOfCdnResidentCorpSharesToCorp, .s84_1_2_31Or2_32ConditionsMet] } = true"),
+    ("cond_cgd_40_1_2_false", "evalRuleCgDispCond rule_ITA_40_1_2 { facts := [.dispOfCdnResidentCorpSharesToCorp] } = false"),
+    ("cond_cgd_40_1_3_true", "evalRuleCgDispCond rule_ITA_40_1_3 { facts := [.dispUnderQualifyingBusinessTransfer] } = true"),
+    ("cond_cgd_40_1_3_false", "evalRuleCgDispCond rule_ITA_40_1_3 {} = false"),
+    ("cond_cgd_40_1_4_true", "evalRuleCgDispCond rule_ITA_40_1_4 { facts := [.dispUnderQualifyingCoopConversion] } = true"),
+    ("cond_cgd_40_1_4_false", "evalRuleCgDispCond rule_ITA_40_1_4 {} = false"),
+    ("cond_cgd_40_2d_true", "evalRuleCgDispCond rule_ITA_40_2D { facts := [.taxpayerIsCorporation, .propIsBondOrDebenture] } = true"),
+    ("cond_cgd_40_2d_false", "evalRuleCgDispCond rule_ITA_40_2D { facts := [.propIsBondOrDebenture] } = false"),
+    ("cond_cgd_40_2e1_true", "evalRuleCgDispCond rule_ITA_40_2E1 { facts := [.threePartiesRelatedUnder80_2j] } = true"),
+    ("cond_cgd_40_2e1_excluded_false", "evalRuleCgDispCond rule_ITA_40_2E1 { facts := [.threePartiesRelatedUnder80_2j, .obligationIsExcludedPropForFaSurplus] } = false"),
+    ("cond_cgd_40_2e2_true", "evalRuleCgDispCond rule_ITA_40_2E2 { facts := [.settlementIncludesOtherCommercialObligations] } = true"),
+    ("cond_cgd_40_2e2_false", "evalRuleCgDispCond rule_ITA_40_2E2 {} = false"),
+    ("cond_cgd_40_2e3_true", "evalRuleCgDispCond rule_ITA_40_2E3 { facts := [.computingFaExemptOrTaxableSurplus, .foreignAffiliateOfOtherTaxpayer, .obligationIsExcludedPropForFaSurplus] } = true"),
+    ("cond_cgd_40_2e3_false", "evalRuleCgDispCond rule_ITA_40_2E3 { facts := [.computingFaExemptOrTaxableSurplus, .foreignAffiliateOfOtherTaxpayer] } = false"),
+    ("cond_cgd_40_2f_true", "evalRuleCgDispCond rule_ITA_40_2F { facts := [.chanceOrRightInLotteryOrPoolBettingS205] } = true"),
+    ("cond_cgd_40_2f_false", "evalRuleCgDispCond rule_ITA_40_2F {} = false"),
+    ("cond_cgd_40_2h_true", "evalRuleCgDispCond rule_ITA_40_2H { facts := [.taxpayerIsCorporation, .controlledCorpControlledInYear] } = true"),
+    ("cond_cgd_40_2h_false", "evalRuleCgDispCond rule_ITA_40_2H { facts := [.controlledCorpControlledInYear] } = false"),
+    ("cond_cgd_40_2i_true", "evalRuleCgDispCond rule_ITA_40_2I { facts := [.prescribedCorpOrPlanShareOrSubstituted] } = true"),
+    ("cond_cgd_40_2i_false", "evalRuleCgDispCond rule_ITA_40_2I {} = false"),
+    # s. 40(3)-(16)
+    ("cond_cgd_40_3_negative_acb_true", "evalRuleCgDispCond rule_ITA_40_3 { costPlus53_1Cents := 1000, s53_2DeductionsCents := 1001 } = true"),
+    ("cond_cgd_40_3_equal_false", "evalRuleCgDispCond rule_ITA_40_3 { costPlus53_1Cents := 1000, s53_2DeductionsCents := 1000 } = false"),
+    ("cond_cgd_40_3_1_true", "evalRuleCgDispCond rule_ITA_40_3_1 { facts := [.limitedPartnerOrAlwaysSpecifiedMember] } = true"),
+    ("cond_cgd_40_3_1_excluded_false", "evalRuleCgDispCond rule_ITA_40_3_1 { facts := [.limitedPartnerOrAlwaysSpecifiedMember, .feb22_1994ExcludedInterestApplies] } = false"),
+    ("cond_cgd_40_3_11_true", "evalRuleCgDispCond rule_ITA_40_3_11 { facts := [.memberOfProfessionalPartnershipAtPeriodEnd] } = true"),
+    ("cond_cgd_40_3_11_false", "evalRuleCgDispCond rule_ITA_40_3_11 {} = false"),
+    ("cond_cgd_40_3_12_gre_true", "evalRuleCgDispCond rule_ITA_40_3_12 { facts := [.taxpayerIsGraduatedRateEstate, .electedInFiscalPeriodEndReturn] } = true"),
+    ("cond_cgd_40_3_12_non_gre_trust_false", "evalRuleCgDispCond rule_ITA_40_3_12 { facts := [.taxpayerIsIndividual, .taxpayerIsTrust, .electedInFiscalPeriodEndReturn] } = false"),
+    ("cond_cgd_40_3_13_post_feb21_true", "evalRuleCgDispCond rule_ITA_40_3_13 { eventYyyymmdd := 19940222, facts := [.s40_3_13LoanPaymentOrIndebtednessOccurs, .partOfDescribedSeries40_3_13] } = true"),
+    ("cond_cgd_40_3_13_on_feb21_false", "evalRuleCgDispCond rule_ITA_40_3_13 { eventYyyymmdd := 19940221, facts := [.s40_3_13LoanPaymentOrIndebtednessOccurs, .partOfDescribedSeries40_3_13] } = false"),
+    ("cond_cgd_40_3_131_true", "evalRuleCgDispCond rule_ITA_40_3_131 { facts := [.mainReasonAvoidS40_3_1] } = true"),
+    ("cond_cgd_40_3_131_false", "evalRuleCgDispCond rule_ITA_40_3_131 {} = false"),
+    ("cond_cgd_40_3_14_yr3_true", "evalRuleCgDispCond rule_ITA_40_3_14 { yearsAfterTime := 3, facts := [.s40_3_14ParasAToDMet] } = true"),
+    ("cond_cgd_40_3_14_yr4_false", "evalRuleCgDispCond rule_ITA_40_3_14 { yearsAfterTime := 4, facts := [.s40_3_14ParasAToDMet] } = false"),
+    ("cond_cgd_40_3_15_true", "evalRuleCgDispCond rule_ITA_40_3_15 { facts := [.businessOrPropHeldFromFeb22_1994] } = true"),
+    ("cond_cgd_40_3_15_contrib_false", "evalRuleCgDispCond rule_ITA_40_3_15 { facts := [.businessOrPropHeldFromFeb22_1994, .substantialCapitalContribOrDebtIncrease] } = false"),
+    ("cond_cgd_40_3_16_true", "evalRuleCgDispCond rule_ITA_40_3_16 { facts := [.s40_3_16ParasAToDMet] } = true"),
+    ("cond_cgd_40_3_16_false", "evalRuleCgDispCond rule_ITA_40_3_16 {} = false"),
+    ("cond_cgd_40_3_18_true", "evalRuleCgDispCond rule_ITA_40_3_18 { eventYyyymmdd := 19940223, facts := [.s40_3_18SuccessionOrDocCaseMet] } = true"),
+    ("cond_cgd_40_3_18_false", "evalRuleCgDispCond rule_ITA_40_3_18 { eventYyyymmdd := 19940222, facts := [.s40_3_18SuccessionOrDocCaseMet] } = false"),
+    ("cond_cgd_40_3_21_true", "evalRuleCgDispCond rule_ITA_40_3_21 { facts := [.electedUnderS180_01_1] } = true"),
+    ("cond_cgd_40_3_21_false", "evalRuleCgDispCond rule_ITA_40_3_21 {} = false"),
+    ("cond_cgd_40_3_3_day30_true", "evalRuleCgDispCond rule_ITA_40_3_3 { daysFromDisposition := 30, facts := [.substitutedPropOwnedAtWindowEnd] } = true"),
+    ("cond_cgd_40_3_3_day31_false", "evalRuleCgDispCond rule_ITA_40_3_3 { daysFromDisposition := 31, facts := [.substitutedPropOwnedAtWindowEnd] } = false"),
+    ("cond_cgd_40_3_3_carveout_false", "evalRuleCgDispCond rule_ITA_40_3_3 { daysFromDisposition := 10, facts := [.substitutedPropOwnedAtWindowEnd, .dispInSuperficialLossParasCToG] } = false"),
+    ("cond_cgd_40_3_4_true", "evalRuleCgDispCond rule_ITA_40_3_4 { facts := [.s40_3_3Applies] } = true"),
+    ("cond_cgd_40_3_4_false", "evalRuleCgDispCond rule_ITA_40_3_4 {} = false"),
+    ("cond_cgd_40_3_6_true", "evalRuleCgDispCond rule_ITA_40_3_6 { facts := [.corpAffiliatedAfterDisp] } = true"),
+    ("cond_cgd_40_3_6_distress_false", "evalRuleCgDispCond rule_ITA_40_3_6 { facts := [.corpAffiliatedAfterDisp, .distressPreferredOrExcludedProp] } = false"),
+    ("cond_cgd_40_3_61_true", "evalRuleCgDispCond rule_ITA_40_3_61 { facts := [.s164_6ElectionCoversEstateLoss] } = true"),
+    ("cond_cgd_40_3_61_false", "evalRuleCgDispCond rule_ITA_40_3_61 {} = false"),
+    ("cond_cgd_40_3_7_true", "evalRuleCgDispCond rule_ITA_40_3_7 { facts := [.dispAfterCeasingCanadianResidency, .dividendsReceivedWhileNonResidentAfterAcq] } = true"),
+    ("cond_cgd_40_3_7_false", "evalRuleCgDispCond rule_ITA_40_3_7 { facts := [.dispAfterCeasingCanadianResidency] } = false"),
+    ("cond_cgd_40_4_true", "evalRuleCgDispCond rule_ITA_40_4 { eventYear := 2025, facts := [.dispToIndividualUnderS70_6Or73_1] } = true"),
+    ("cond_cgd_40_4_1971_false", "evalRuleCgDispCond rule_ITA_40_4 { eventYear := 1971, facts := [.dispToIndividualUnderS70_6Or73_1] } = false"),
+    ("cond_cgd_40_6_true", "evalRuleCgDispCond rule_ITA_40_6 { facts := [.ownedEnd1981AndContinuouslyFrom1982] } = true"),
+    ("cond_cgd_40_6_false", "evalRuleCgDispCond rule_ITA_40_6 {} = false"),
+    ("cond_cgd_40_6_1_2017_true", "evalRuleCgDispCond rule_ITA_40_6_1 { eventYear := 2017, facts := [.trustOwnedEnd2016AndContinuouslyFrom2017, .firstDispByTrustAfter2016] } = true"),
+    ("cond_cgd_40_6_1_2016_false", "evalRuleCgDispCond rule_ITA_40_6_1 { eventYear := 2016, facts := [.trustOwnedEnd2016AndContinuouslyFrom2017, .firstDispByTrustAfter2016] } = false"),
+    ("cond_cgd_40_7_true", "evalRuleCgDispCond rule_ITA_40_7 { facts := [.acquiredInSatisfactionOfTrustCapitalInterest, .s107_2Applies] } = true"),
+    ("cond_cgd_40_7_s107_4_false", "evalRuleCgDispCond rule_ITA_40_7 { facts := [.acquiredInSatisfactionOfTrustCapitalInterest, .s107_2Applies, .s107_4Applies] } = false"),
+    ("cond_cgd_40_9_pre_apr27_1995_true", "evalRuleCgDispCond rule_ITA_40_9 { eventYyyymmdd := 19950426, facts := [.nonResidentPerson, .s115ReadingTestsBCMet] } = true"),
+    ("cond_cgd_40_9_on_apr27_1995_false", "evalRuleCgDispCond rule_ITA_40_9 { eventYyyymmdd := 19950427, facts := [.nonResidentPerson, .s115ReadingTestsBCMet] } = false"),
+    ("cond_cgd_40_10_true", "evalRuleCgDispCond rule_ITA_40_10 { facts := [.fxDebtFluctuationAfterPriorS111_12Realization] } = true"),
+    ("cond_cgd_40_10_false", "evalRuleCgDispCond rule_ITA_40_10 {} = false"),
+    ("cond_cgd_40_11_true", "evalRuleCgDispCond rule_ITA_40_11 { facts := [.s40_10Applies] } = true"),
+    ("cond_cgd_40_11_false", "evalRuleCgDispCond rule_ITA_40_11 {} = false"),
+    ("cond_cgd_40_12_true", "evalRuleCgDispCond rule_ITA_40_12 { facts := [.propInFlowThroughShareClass, .subpara38_a1_iOr_iiiApplies] } = true"),
+    ("cond_cgd_40_12_false", "evalRuleCgDispCond rule_ITA_40_12 { facts := [.propInFlowThroughShareClass] } = false"),
+    ("cond_cgd_40_13_true", "evalRuleCgDispCond rule_ITA_40_13 { facts := [.propInClass14_1ForBusiness, .s40_13ParasAToDMet] } = true"),
+    ("cond_cgd_40_13_false", "evalRuleCgDispCond rule_ITA_40_13 { facts := [.propInClass14_1ForBusiness] } = false"),
+    ("cond_cgd_40_14_true", "evalRuleCgDispCond rule_ITA_40_14 { facts := [.s40_13Applies] } = true"),
+    ("cond_cgd_40_14_false", "evalRuleCgDispCond rule_ITA_40_14 {} = false"),
+    ("cond_cgd_40_15_true", "evalRuleCgDispCond rule_ITA_40_15 { facts := [.taxpayerIsIndividual, .propInClass14_1ForBusiness, .s40_15ParasAAndBMet] } = true"),
+    ("cond_cgd_40_15_false", "evalRuleCgDispCond rule_ITA_40_15 { facts := [.propInClass14_1ForBusiness, .s40_15ParasAAndBMet] } = false"),
+    ("cond_cgd_40_16_true", "evalRuleCgDispCond rule_ITA_40_16 { facts := [.s40_15Applies] } = true"),
+    ("cond_cgd_40_16_false", "evalRuleCgDispCond rule_ITA_40_16 {} = false"),
+    # ss. 42, 43
+    ("cond_cgd_42_1a_by_date_true", "evalRuleCgDispCond rule_ITA_42_1A { facts := [.receivedOrReceivableBySpecifiedDate] } = true"),
+    ("cond_cgd_42_1a_after_date_true", "evalRuleCgDispCond rule_ITA_42_1A { facts := [.receivedOrReceivableAfterSpecifiedDate] } = true"),
+    ("cond_cgd_42_1a_false", "evalRuleCgDispCond rule_ITA_42_1A {} = false"),
+    ("cond_cgd_42_1b_by_date_true", "evalRuleCgDispCond rule_ITA_42_1B { facts := [.outlayPaidOrPayableBySpecifiedDate] } = true"),
+    ("cond_cgd_42_1b_after_date_true", "evalRuleCgDispCond rule_ITA_42_1B { facts := [.outlayPaidOrPayableAfterSpecifiedDate] } = true"),
+    ("cond_cgd_42_1b_false", "evalRuleCgDispCond rule_ITA_42_1B {} = false"),
+    ("cond_cgd_43_2_true", "evalRuleCgDispCond rule_ITA_43_2 { facts := [.dispOfCovenantEasementUnder110_1_5Or118_1_12] } = true"),
+    ("cond_cgd_43_2_false", "evalRuleCgDispCond rule_ITA_43_2 {} = false"),
+    ("cond_cgd_43_3_true", "evalRuleCgDispCond rule_ITA_43_3 { facts := [.partDispSolelyFromTrustPaymentRight, .preventedOnlyByDispDefParasHI] } = true"),
+    ("cond_cgd_43_3_false", "evalRuleCgDispCond rule_ITA_43_3 { facts := [.partDispSolelyFromTrustPaymentRight] } = false"),
+    # s. 44
+    ("cond_cgd_44_1_para_a_24m_true", "evalRuleCgDispCond rule_ITA_44_1 { monthsAfterInitialYearEnd := 24, taxYearsAfterInitialYear := 3, facts := [.formerPropInS44_1ParaA, .electsS44_1InAcqYearReturn] } = true"),
+    ("cond_cgd_44_1_para_a_late_false", "evalRuleCgDispCond rule_ITA_44_1 { monthsAfterInitialYearEnd := 25, taxYearsAfterInitialYear := 3, facts := [.formerPropInS44_1ParaA, .electsS44_1InAcqYearReturn] } = false"),
+    ("cond_cgd_44_1_para_b_12m_true", "evalRuleCgDispCond rule_ITA_44_1 { monthsAfterInitialYearEnd := 12, taxYearsAfterInitialYear := 2, facts := [.formerPropInS44_1ParaB, .electsS44_1InAcqYearReturn] } = true"),
+    ("cond_cgd_44_1_share_excluded_false", "evalRuleCgDispCond rule_ITA_44_1 { monthsAfterInitialYearEnd := 6, taxYearsAfterInitialYear := 1, facts := [.formerPropInS44_1ParaB, .formerPropIsCorpShare, .electsS44_1InAcqYearReturn] } = false"),
+    ("cond_cgd_44_1e_true", "evalRuleCgDispCond rule_ITA_44_1E { facts := [.s44_1ElectionInEffect] } = true"),
+    ("cond_cgd_44_1e_false", "evalRuleCgDispCond rule_ITA_44_1E {} = false"),
+    ("cond_cgd_44_1f_true", "evalRuleCgDispCond rule_ITA_44_1F { facts := [.s44_1ElectionInEffect, .afterDispOfFormerProp] } = true"),
+    ("cond_cgd_44_1f_false", "evalRuleCgDispCond rule_ITA_44_1F { facts := [.s44_1ElectionInEffect] } = false"),
+    ("cond_cgd_44_1_1_true", "evalRuleCgDispCond rule_ITA_44_1_1 { facts := [.formerPropIsRealOrImmovable, .s73_3And73_3_1AppliedWithChild] } = true"),
+    ("cond_cgd_44_1_1_false", "evalRuleCgDispCond rule_ITA_44_1_1 { facts := [.formerPropIsRealOrImmovable] } = false"),
+    ("cond_cgd_44_3_true", "evalRuleCgDispCond rule_ITA_44_3 { facts := [.compensationDistributedToBeneficiaries] } = true"),
+    ("cond_cgd_44_3_false", "evalRuleCgDispCond rule_ITA_44_3 {} = false"),
+    ("cond_cgd_44_6_true", "evalRuleCgDispCond rule_ITA_44_6 { facts := [.electsS44_6InAcqYearReturn] } = true"),
+    ("cond_cgd_44_6_false", "evalRuleCgDispCond rule_ITA_44_6 {} = false"),
+    ("cond_cgd_44_7_true", "evalRuleCgDispCond rule_ITA_44_7 { facts := [.s44_7CaseAToCMet] } = true"),
+    ("cond_cgd_44_7_false", "evalRuleCgDispCond rule_ITA_44_7 {} = false"),
+    # s. 44.1
+    ("cond_cgd_44_1_abc_true", "evalRuleCgDispCond rule_ITA_44_1_ABC {} = true"),
+    ("cond_cgd_44_1_abc_excluded_false", "evalRuleCgDispCond rule_ITA_44_1_ABC { facts := [.s44_1_10ExcludesCorp] } = false"),
+    ("cond_cgd_44_1_epa_day60_true", "evalRuleCgDispCond rule_ITA_44_1_EPA { daysAfterReceipt := 60, facts := [.agreementInWriting] } = true"),
+    ("cond_cgd_44_1_epa_day61_false", "evalRuleCgDispCond rule_ITA_44_1_EPA { daysAfterReceipt := 61, facts := [.agreementInWriting] } = false"),
+    ("cond_cgd_44_1_esbcs_100m_true", "evalRuleCgDispCond rule_ITA_44_1_ESBCS { carryingValueBeforeDollars := 100000000, carryingValueAfterDollars := 100000000, facts := [.commonShareIssuedToIndividual] } = true"),
+    ("cond_cgd_44_1_esbcs_over100m_false", "evalRuleCgDispCond rule_ITA_44_1_ESBCS { carryingValueBeforeDollars := 100000000, carryingValueAfterDollars := 100000001, facts := [.commonShareIssuedToIndividual] } = false"),
+    ("cond_cgd_44_1_qd_true", "evalRuleCgDispCond rule_ITA_44_1_QD { facts := [.eachShareMeetsS44_1QdParasAToC, .s44_1_9Applies] } = true"),
+    ("cond_cgd_44_1_qd_false", "evalRuleCgDispCond rule_ITA_44_1_QD { facts := [.eachShareMeetsS44_1QdParasAToC] } = false"),
+    ("cond_cgd_44_1_rs_same_year_true", "evalRuleCgDispCond rule_ITA_44_1_RS { dispYear := 2025, acqYear := 2025, facts := [.designatedInYearReturn44_1] } = true"),
+    ("cond_cgd_44_1_rs_next_year_true", "evalRuleCgDispCond rule_ITA_44_1_RS { dispYear := 2025, acqYear := 2026, facts := [.designatedInYearReturn44_1] } = true"),
+    ("cond_cgd_44_1_rs_2_years_later_false", "evalRuleCgDispCond rule_ITA_44_1_RS { dispYear := 2025, acqYear := 2027, facts := [.designatedInYearReturn44_1] } = false"),
+    ("cond_cgd_44_1_2_true", "evalRuleCgDispCond rule_ITA_44_1_2 { facts := [.individualMadeQualifyingDispInYear] } = true"),
+    ("cond_cgd_44_1_2_false", "evalRuleCgDispCond rule_ITA_44_1_2 {} = false"),
+    ("cond_cgd_44_1_4_true", "evalRuleCgDispCond rule_ITA_44_1_4 { facts := [.acquiredOnDeathOfSpouseOrParent, .s44_1_4ParaAOrBMet] } = true"),
+    ("cond_cgd_44_1_4_false", "evalRuleCgDispCond rule_ITA_44_1_4 { facts := [.acquiredOnDeathOfSpouseOrParent] } = false"),
+    ("cond_cgd_44_1_5_true", "evalRuleCgDispCond rule_ITA_44_1_5 { facts := [.acquiredOnMarriageOrClpSettlement, .eligibleSmallBusShareAndS73_1Applied] } = true"),
+    ("cond_cgd_44_1_5_false", "evalRuleCgDispCond rule_ITA_44_1_5 { facts := [.acquiredOnMarriageOrClpSettlement] } = false"),
+    ("cond_cgd_44_1_6_equal_acb_true", "evalRuleCgDispCond rule_ITA_44_1_6 { proceedsCents := 50000, totalAcbCents := 50000, facts := [.newSharesSoleConsideration, .listed44_1RolloverApplied] } = true"),
+    ("cond_cgd_44_1_6_unequal_acb_false", "evalRuleCgDispCond rule_ITA_44_1_6 { proceedsCents := 60000, totalAcbCents := 50000, facts := [.newSharesSoleConsideration, .listed44_1RolloverApplied] } = false"),
+    ("cond_cgd_44_1_7_true", "evalRuleCgDispCond rule_ITA_44_1_7 { proceedsCents := 50000, totalAcbCents := 50000, facts := [.newSharesSoleConsideration, .listed44_1RolloverApplied, .exchangedShareDispWasQualifyingDisp] } = true"),
+    ("cond_cgd_44_1_7_not_qd_false", "evalRuleCgDispCond rule_ITA_44_1_7 { proceedsCents := 50000, totalAcbCents := 50000, facts := [.newSharesSoleConsideration, .listed44_1RolloverApplied] } = false"),
+    ("cond_cgd_44_1_8_m36_true", "evalRuleCgDispCond rule_ITA_44_1_8 { monthsBeforeParticularTime := 36, facts := [.acquiredForS44_1_8ReasonAToC] } = true"),
+    ("cond_cgd_44_1_8_m37_false", "evalRuleCgDispCond rule_ITA_44_1_8 { monthsBeforeParticularTime := 37, facts := [.acquiredForS44_1_8ReasonAToC] } = false"),
+    ("cond_cgd_44_1_9_true", "evalRuleCgDispCond rule_ITA_44_1_9 { facts := [.canadaActivityTest44_1_9Met] } = true"),
+    ("cond_cgd_44_1_9_false", "evalRuleCgDispCond rule_ITA_44_1_9 {} = false"),
+    ("cond_cgd_44_1_10_true", "evalRuleCgDispCond rule_ITA_44_1_10 { facts := [.corpWithinS44_1_10ParasAToD] } = true"),
+    ("cond_cgd_44_1_10_false", "evalRuleCgDispCond rule_ITA_44_1_10 {} = false"),
+    ("cond_cgd_44_1_12_true", "evalRuleCgDispCond rule_ITA_44_1_12 { facts := [.s44_1_12ParasABCMet] } = true"),
+    ("cond_cgd_44_1_12_false", "evalRuleCgDispCond rule_ITA_44_1_12 {} = false"),
+]
+
+
+def render_cgd_cond(c):
+    (k, v), = c.items()
+    if k == "hasFact":
+        return f"CgDispCond.hasFact .{v}"
+    if k in ("eventYearAfter", "eventYearBefore", "eventDateAfter", "eventDateBefore",
+             "yearsAfterTimeAtMost", "daysFromDispAtMost", "daysAfterReceiptAtMost",
+             "carryingValueAtMost", "monthsBeforeTimeAtMost"):
+        return f"CgDispCond.{k} {v}"
+    if k in ("s44ParaAWindowMet", "s44OtherWindowMet", "acqInDispOrFollowingYear",
+             "s53_2ExceedsCostPlus53_1", "proceedsEqualTotalAcb"):
+        return f"CgDispCond.{k}"
+    if k == "not":
+        return f"CgDispCond.not ({render_cgd_cond(v)})"
+    a, b = v
+    return f"CgDispCond.{k} ({render_cgd_cond(a)}) ({render_cgd_cond(b)})"
+
+
+def check_cgd_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cgDispCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "hasFact":
+        if v not in CGD_FACTS:
+            failures.append(f"{rid}: unknown CgDispFact {v!r}")
+    elif k in ("eventYearAfter", "eventYearBefore", "eventDateAfter", "eventDateBefore",
+               "yearsAfterTimeAtMost", "daysFromDispAtMost", "daysAfterReceiptAtMost",
+               "carryingValueAtMost", "monthsBeforeTimeAtMost"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad numeric bound for {k}: {v!r}")
+    elif k in ("s44ParaAWindowMet", "s44OtherWindowMet", "acqInDispOrFollowingYear",
+               "s53_2ExceedsCostPlus53_1", "proceedsEqualTotalAcb"):
+        if v is not True:
+            failures.append(f"{rid}: {k} must be True, got {v!r}")
+    elif k == "not":
+        check_cgd_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_cgd_cond(v[0], rid, failures)
+        check_cgd_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cgDispCond node {k!r}")
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
@@ -2048,7 +2610,11 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("cgDispCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    cgDispCond := some ({render_cgd_cond(r['cgDispCond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -2070,6 +2636,13 @@ def render(rules, labels, definition_ids, combos, path):
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     for name, stmt in INTERACTIONS:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(
+        "theorem all_conditional_rules_lifted : "
+        "rules.all (fun r => r.conditions.isEmpty || r.cgDispCond.isSome) = true := by decide"
+    )
+    for name, stmt in COND_CASES:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
@@ -2125,6 +2698,12 @@ def main():
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+        cc = CGD_CONDS.get(r["id"])
+        r["cgDispCond"] = cc
+        if cc is not None:
+            check_cgd_cond(cc, r["id"], failures)
+        elif r["conditions"]:
+            failures.append(f"{r['id']}: conditional rule missing cgDispCond")
     for rid, target, kind in COMBOS:
         if not any(r["id"] == rid and any(o["target"] == target and o["kind"] == kind for o in r["overrides"]) for r in rules):
             failures.append(f"combo {rid} -> {target} ({kind}): no such edge")
@@ -2140,12 +2719,14 @@ def main():
         f.write("\n")
     edges = [o for r in rules for o in r["overrides"]]
     resolved = sum(1 for o in edges if o["targetEncoded"])
+    lifted = sum(1 for r in rules if r.get("cgDispCond") is not None)
     print(
         f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
-        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems"
+        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems, "
+        f"{lifted} lifted conditions ({len(COND_CASES)} cond cases + coverage theorem)"
     )
-    print("all quote, override-words and section checks pass")
+    print("all quote, override-words, section, and cgDispCond checks pass")
 
 
 if __name__ == "__main__":

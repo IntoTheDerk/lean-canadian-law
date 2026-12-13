@@ -1030,15 +1030,16 @@ def rule_DIV_89_1_1 : Rule :=
     sectionLabel := "89",
     kind := .duty,
     actor := "corporation becoming a CCPC",
-    statement := "Where after March 31, 1977 a corporation that was previously a private corporation controlled directly or indirectly by non-resident persons becomes a CCPC (other than by a change in shareholder residence), its capital dividend account immediately before that time shall be deducted in computing its capital dividend account at and after that time.",
-    conditions := [],
+    statement := "Where after March 31, 1977 a corporation that was previously a private corporation controlled directly or indirectly in any manner whatever by one or more non-resident persons becomes a CCPC (other than by a change in shareholder residence), its capital dividend account immediately before that time shall be deducted in computing its capital dividend account at and after that time.",
+    conditions := ["particular time is after March 31, 1977", "corporation was, at a previous time, a private corporation controlled directly or indirectly in any manner whatever by one or more non-resident persons", "corporation becomes a Canadian-controlled private corporation at the particular time", "carve-out: does not apply where the corporation becomes a CCPC by reason of a change in the residence of one or more of its shareholders"],
     overrides := [
       { kind := .exception, target := "89(1)", targetEncoded := true, words := "there shall be deducted the amount of the corporation’s capital dividend account immediately before the particular time", note := "grinds pre-existing CDA to nil upon non-resident-controlled private corporation becoming a CCPC" },
     ],
     quote := "in computing the corporation’s capital dividend account at and after the particular time there shall be deducted the amount of the corporation’s capital dividend account immediately before the particular time.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-PRIV-CORP", "DIV-248-NONRES", "DIV-248-CCPC", "DIV-89-1-CDA", "DIV-248-SHAREHOLDER"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-PRIV-CORP", "DIV-248-NONRES", "DIV-248-CCPC", "DIV-89-1-CDA", "DIV-248-SHAREHOLDER"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.dateGt 19770331) (ItaDivCond.fact .previouslyNonResidentControlledPrivateCorpInAnyManner)) (ItaDivCond.and (ItaDivCond.fact .becomesCcpcAtParticularTime) (ItaDivCond.not (ItaDivCond.fact .becameCcpcByShareholderResidenceChange)))) }
 
 def rule_DIV_89_1_2 : Rule :=
   { id := "DIV-89-1.2",
@@ -1047,14 +1048,15 @@ def rule_DIV_89_1_2 : Rule :=
     kind := .duty,
     actor := "corporation ceasing to be Part I tax-exempt",
     statement := "Where after November 26, 1987 a corporation ceases to be exempt from tax under Part I on its taxable income, its capital dividend account (computed without reference to s. 89(1.2)) immediately after that time shall be deducted in computing its capital dividend account at and after that time.",
-    conditions := [],
+    conditions := ["particular time is after November 26, 1987", "corporation ceases at the particular time to be exempt from tax under Part I on its taxable income"],
     overrides := [
       { kind := .exception, target := "89(1)", targetEncoded := true, words := "there shall be deducted the amount of the corporation’s capital dividend account", note := "grinds pre-existing CDA to nil when a corporation ceases to be exempt from Part I tax" },
     ],
     quote := "in computing the corporation’s capital dividend account at and after the particular time there shall be deducted the amount of the corporation’s capital dividend account (computed without reference to this subsection) immediately after the particular time.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-TAXABLE-INC", "DIV-89-1-CDA"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-TAXABLE-INC", "DIV-89-1-CDA"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.dateGt 19871126) (ItaDivCond.fact .ceasesToBePartITaxExempt)) }
 
 def rule_DIV_89_2A : Rule :=
   { id := "DIV-89-2A",
@@ -1220,12 +1222,13 @@ def rule_DIV_89_9A : Rule :=
     kind := .duty,
     actor := "non-CCPC new corporation after amalgamation",
     statement := "If a resident corporation that is neither a CCPC nor a deposit insurance corporation is formed by an amalgamation or merger involving at least one taxable Canadian corporation, there shall be included in its LRIP at any time in its first taxation year, for each predecessor that was neither a CCPC nor a DIC in its last taxation year, that predecessor's LRIP at the end of that year.",
-    conditions := [],
+    conditions := ["new corporation is resident in Canada and is neither a Canadian-controlled private corporation nor a deposit insurance corporation", "new corporation is formed as a result of the amalgamation or merger of two or more corporations, one or more of which is a taxable Canadian corporation", "predecessor corporation was, in its taxation year that ended immediately before the amalgamation, neither a Canadian-controlled private corporation nor a deposit insurance corporation"],
     overrides := [],
     quote := "there shall be included in computing the new corporation’s low rate income pool at any time in its first taxation year the total of all amounts each of which is",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-TCC", "DIV-89-1-LRIP"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-TCC", "DIV-89-1-LRIP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .isResidentInCanada) (ItaDivCond.not (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp))) (ItaDivCond.fact .formedByAmalgamationWithTaxableCanadianCorp)) (ItaDivCond.fact .predecessorWasNonCcpcNonDicInPreAmalgamationYear)) }
 
 def rule_DIV_89_9B : Rule :=
   { id := "DIV-89-9B",
@@ -1249,12 +1252,13 @@ def rule_DIV_89_10A : Rule :=
     kind := .duty,
     actor := "non-CCPC parent after winding-up",
     statement := "If in a particular taxation year a non-CCPC/non-DIC parent receives all or substantially all of a subsidiary's assets distributed on a dissolution or winding-up in the particular taxation year, and the subsidiary was neither a CCPC nor a DIC in its last taxation year, there shall be included in the parent's LRIP at any time in the particular taxation year at or after the end of the subsidiary's last year the subsidiary's LRIP immediately before the end of that taxation year.",
-    conditions := [],
+    conditions := ["in a particular taxation year, parent corporation is neither a Canadian-controlled private corporation nor a deposit insurance corporation", "in the particular taxation year, all or substantially all of the subsidiary's assets were distributed to the parent on a dissolution or winding-up of the subsidiary", "subsidiary was, in its last taxation year (during which its assets were distributed on the winding-up), neither a Canadian-controlled private corporation nor a deposit insurance corporation"],
     overrides := [],
     quote := "there shall be included in computing the parent’s low rate income pool at any time in the particular taxation year that is at or after the end of the subsidiary’s taxation year",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-LRIP"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-LRIP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.not (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp)) (ItaDivCond.fact .substantiallyAllSubsidiaryAssetsDistributedOnWindingUp)) (ItaDivCond.not (ItaDivCond.fact .subsidiaryWasCcpcOrDicInLastYear))) }
 
 def rule_DIV_89_10B : Rule :=
   { id := "DIV-89-10B",
@@ -1278,7 +1282,7 @@ def rule_DIV_89_11 : Rule :=
     kind := .permission,
     actor := "corporation",
     statement := "Subject to subsection 89(12), a corporation that files an election in prescribed form with the Minister on or before its filing-due date for a particular taxation year is deemed, for the purposes described in paragraph (d) of the definition 'Canadian-controlled private corporation' in subsection 125(7), not to be a CCPC at any time in or after that taxation year.",
-    conditions := [],
+    conditions := ["corporation files with the Minister an election in prescribed form to have subsection 89(11) apply", "election is filed on or before the corporation's filing-due date for the particular taxation year", "subject to subsection 89(12) (revocation) and subsection 89(13) (consent required for subsequent election after revocation)"],
     overrides := [
       { kind := .subjectTo, target := "89(12)", targetEncoded := true, words := "Subject to subsection (12),", note := "yields to revocation of the non-CCPC election under s. 89(12)" },
       { kind := .deeming, target := "125(7)", targetEncoded := false, words := "is deemed for the purposes described in paragraph (d) of the definition Canadian-controlled private corporation in subsection 125(7) not to be a Canadian-controlled private corporation", note := "elective non-CCPC status for eligible dividend / GRIP-LRIP rules" },
@@ -1286,7 +1290,8 @@ def rule_DIV_89_11 : Rule :=
     quote := "Subject to subsection (12), a corporation that files with the Minister on or before its filing-due date for a particular taxation year an election in prescribed form to have this subsection apply is deemed for the purposes described in paragraph (d) of the definition Canadian-controlled private corporation in subsection 125(7) not to be a Canadian-controlled private corporation at any time in or after the particular taxation year.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER", "DIV-248-FILING-DUE", "DIV-248-PRESCRIBED", "DIV-248-CCPC"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER", "DIV-248-FILING-DUE", "DIV-248-PRESCRIBED", "DIV-248-CCPC"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .filedS89_11ElectionInPrescribedForm) (ItaDivCond.fact .filedOnOrBeforeFilingDueDateForYear)) }
 
 def rule_DIV_89_12 : Rule :=
   { id := "DIV-89-12",
@@ -1295,14 +1300,15 @@ def rule_DIV_89_12 : Rule :=
     kind := .permission,
     actor := "corporation",
     statement := "If a corporation files with the Minister on or before its filing-due date for a particular taxation year a notice in prescribed form revoking a s. 89(11) election as of the end of that year, the election ceases to apply at the end of that particular taxation year.",
-    conditions := [],
+    conditions := ["corporation has an election described in subsection 89(11)", "corporation files with the Minister, on or before its filing-due date for a particular taxation year, a notice in prescribed form revoking the election as of the end of the particular taxation year"],
     overrides := [
       { kind := .exception, target := "89(11)", targetEncoded := true, words := "the election ceases to apply to the corporation at the end of the particular taxation year.", note := "terminates a prior s. 89(11) non-CCPC election" },
     ],
     quote := "If a corporation files with the Minister on or before its filing-due date for a particular taxation year a notice in prescribed form revoking, as of the end of the particular taxation year, an election described in subsection (11), the election ceases to apply to the corporation at the end of the particular taxation year.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER", "DIV-248-FILING-DUE", "DIV-248-PRESCRIBED"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER", "DIV-248-FILING-DUE", "DIV-248-PRESCRIBED"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .hasS89_11Election) (ItaDivCond.fact .filedS89_12RevocationNoticeInPrescribedFormOnOrBeforeFilingDueDate)) }
 
 def rule_DIV_89_13 : Rule :=
   { id := "DIV-89-13",
@@ -1311,7 +1317,7 @@ def rule_DIV_89_13 : Rule :=
     kind := .applicationGate,
     actor := "Minister and corporation",
     statement := "If a corporation has revoked an election under subsection 89(12), any subsequent election under subsection 89(11) or subsequent revocation under subsection 89(12) is invalid unless (a) the Minister consents in writing and (b) the corporation complies with any conditions imposed by the Minister.",
-    conditions := [],
+    conditions := ["corporation has previously revoked an election under subsection 89(12)", "subsequent election under subsection 89(11) or subsequent revocation under subsection 89(12) is invalid unless (a) the Minister consents in writing to the subsequent election or subsequent revocation, and (b) the corporation complies with any conditions imposed by the Minister"],
     overrides := [
       { kind := .exception, target := "89(11)", targetEncoded := true, words := "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", note := "gates repeat non-CCPC elections behind Ministerial written consent" },
       { kind := .exception, target := "89(12)", targetEncoded := true, words := "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", note := "gates repeat revocations behind Ministerial written consent" },
@@ -1319,7 +1325,8 @@ def rule_DIV_89_13 : Rule :=
     quote := "If a corporation has, under subsection (12), revoked an election, any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .previouslyRevokedS89_11ElectionUnderS89_12) (ItaDivCond.or (ItaDivCond.not (ItaDivCond.fact .ministerConsentedInWritingToSubsequentS89_11Or12)) (ItaDivCond.not (ItaDivCond.fact .corporationCompliedWithMinisterialConditions)))) }
 
 def rule_DIV_89_14 : Rule :=
   { id := "DIV-89-14",
@@ -1328,12 +1335,13 @@ def rule_DIV_89_14 : Rule :=
     kind := .permission,
     actor := "corporation",
     statement := "A corporation designates a portion of a dividend it pays at any time to be an eligible dividend by notifying in writing at that time each person or partnership to whom the dividend is paid that the portion of the dividend is an eligible dividend.",
-    conditions := [],
+    conditions := ["corporation pays a dividend at a particular time", "corporation notifies in writing at that time each person or partnership to whom the dividend is paid that the portion of the dividend is an eligible dividend"],
     overrides := [],
     quote := "A corporation designates a portion of a dividend it pays at any time to be an eligible dividend by notifying in writing at that time each person or partnership to whom the dividend is paid that the portion of the dividend is an eligible dividend.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-89-1-ELIG-DIV", "DIV-248-PERSON"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-89-1-ELIG-DIV", "DIV-248-PERSON"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .corporationPaysDividendAtParticularTime) (ItaDivCond.fact .notifiedEachRecipientInWritingAtPaymentTime)) }
 
 def rule_DIV_89_14_1 : Rule :=
   { id := "DIV-89-14.1",
@@ -1342,14 +1350,15 @@ def rule_DIV_89_14_1 : Rule :=
     kind := .power,
     actor := "Minister",
     statement := "If in the Minister's opinion it would be just and equitable to permit a s. 89(14) eligible dividend designation to be made before the day that is three years after the day on which the designation was required to be made, the designation is deemed to have been made at the time it was required to be made.",
-    conditions := [],
+    conditions := ["in the opinion of the Minister, the circumstances are such that it would be just and equitable to permit the subsection 89(14) designation", "designation is made before the day that is three years after the day on which the designation was required to be made"],
     overrides := [
       { kind := .deeming, target := "89(14)", targetEncoded := false, words := "the designation is deemed to have been made at the time the designation was required to be made.", note := "retroactively validates a late s. 89(14) eligible dividend designation within 3 years" },
     ],
     quote := "If, in the opinion of the Minister, the circumstances are such that it would be just and equitable to permit a designation under subsection (14) to be made before the day that is three years after the day on which the designation was required to be made, the designation is deemed to have been made at the time the designation was required to be made.",
     formula := none,
     amounts := [("lateDesignationWindowYears", ⟨3, 1⟩)],
-    defLinks := ["DIV-248-MINISTER"] }
+    defLinks := ["DIV-248-MINISTER"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .ministerConsidersJustAndEquitable) (ItaDivCond.fact .s89_14DesignationMadeBefore3YearsAfterRequiredDay)) }
 
 def rule_DIV_89_14_2 : Rule :=
   { id := "DIV-89-14.2",
@@ -1358,14 +1367,15 @@ def rule_DIV_89_14_2 : Rule :=
     kind := .power,
     actor := "Minister",
     statement := "If, as a consequence of subparagraph (a)(iii) of the definition 'eligible refundable dividend tax on hand' in subsection 129(4), in the Minister's opinion it would be just and equitable to permit a s. 89(14) designation before the day that is six years after the required day, the designation is deemed to have been made at the required time.",
-    conditions := [],
+    conditions := ["consequence of the application of subparagraph (a)(iii) of the definition 'eligible refundable dividend tax on hand' in subsection 129(4)", "in the opinion of the Minister, the circumstances are such that it would be just and equitable to permit the subsection 89(14) designation", "designation is made before the day that is six years after the day on which the designation was required to be made"],
     overrides := [
       { kind := .deeming, target := "89(14)", targetEncoded := false, words := "the designation is deemed to have been made at the time the designation was required to be made.", note := "extended 6-year late designation window for transitional 2019 ERDTOH dividends" },
     ],
     quote := "If, as a consequence of the application of subparagraph (a)(iii) of the definition eligible refundable dividend tax on hand in subsection 129(4), in the opinion of the Minister, the circumstances are such that it would be just and equitable to permit a designation under subsection (14) to be made before the day that is six years after the day on which the designation was required to be made, the designation is deemed to have been made at the time the designation was required to be made.",
     formula := none,
     amounts := [("transitionalLateDesignationWindowYears", ⟨6, 1⟩)],
-    defLinks := ["DIV-129-4-ERDTOH", "DIV-248-MINISTER"] }
+    defLinks := ["DIV-129-4-ERDTOH", "DIV-248-MINISTER"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .consequenceOfS129_4ErdtohSubparaAiii) (ItaDivCond.fact .ministerConsidersJustAndEquitable)) (ItaDivCond.fact .s89_14DesignationMadeBefore6YearsAfterRequiredDay)) }
 
 def rule_DIV_89_15 : Rule :=
   { id := "DIV-89-15",
@@ -1452,12 +1462,13 @@ def rule_DIV_82_1C : Rule :=
     kind := .duty,
     actor := "taxpayer",
     statement := "In computing income for a taxation year, a taxpayer shall include (without gross-up) all taxable dividends received in the year from corporations resident in Canada under dividend rental arrangements of the taxpayer.",
-    conditions := [],
+    conditions := ["taxpayer receives a taxable dividend in the taxation year from a corporation resident in Canada", "dividend is received under a dividend rental arrangement of the taxpayer", "subject to subsection 82(1.1) (share acquired before receipt time and after April 1989)"],
     overrides := [],
     quote := "all taxable dividends received by the taxpayer in the taxation year, from corporations resident in Canada, under dividend rental arrangements of the taxpayer;",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-248-DRA"] }
+    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-248-DRA"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .receivedTaxableDividendFromResidentCorp) (ItaDivCond.fact .receivedUnderTaxpayerDividendRentalArrangement)) }
 
 def rule_DIV_82_1D : Rule :=
   { id := "DIV-82-1D",
@@ -1466,12 +1477,13 @@ def rule_DIV_82_1D : Rule :=
     kind := .duty,
     actor := "taxpayer",
     statement := "In computing income for a taxation year, a taxpayer shall include (without gross-up) all taxable dividends (other than those in paragraph (c)) received in the year from corporations resident in Canada that are not taxable Canadian corporations.",
-    conditions := [],
+    conditions := ["taxpayer receives a taxable dividend in the taxation year from a corporation resident in Canada that is not a taxable Canadian corporation", "carve-out: excludes taxable dividends described in paragraph 82(1)(c)"],
     overrides := [],
     quote := "all taxable dividends (other than taxable dividends described in paragraph (c)) received by the taxpayer in the taxation year from corporations resident in Canada that are not taxable Canadian corporations;",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-89-1-TCC"] }
+    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-89-1-TCC"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .receivedTaxableDividendFromNonTccResidentCorp) (ItaDivCond.not (ItaDivCond.fact .receivedUnderTaxpayerDividendRentalArrangement))) }
 
 def rule_DIV_82_1E : Rule :=
   { id := "DIV-82-1E",
@@ -1480,12 +1492,13 @@ def rule_DIV_82_1E : Rule :=
     kind := .duty,
     actor := "trust",
     statement := "If the taxpayer is a trust, it shall include (without gross-up) all or part of any taxable dividend (other than in paras (c) or (d)) received in the year on a share of a taxable Canadian corporation that can reasonably be considered included in computing the income of a beneficiary who was non-resident at the end of the taxation year.",
-    conditions := [],
+    conditions := ["taxpayer is a trust", "taxable dividend (other than a taxable dividend described in paragraph 82(1)(c) or (d)) was received by the trust in the taxation year on a share of the capital stock of a taxable Canadian corporation", "all or part of the dividend can reasonably be considered to have been included in computing the income of a beneficiary under the trust who was non-resident at the end of the taxation year"],
     overrides := [],
     quote := "if the taxpayer is a trust, all amounts each of which is all or part of a taxable dividend (other than a taxable dividend described in paragraph (c) or (d)) that was received by the trust in the taxation year on a share of the capital stock of a taxable Canadian corporation and that can reasonably be considered to have been included in computing the income of a beneficiary under the trust who was non-resident at the end of the taxation year.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-89-1-TCC", "DIV-248-NONRES"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-89-1-TCC", "DIV-248-NONRES"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .taxpayerIsTrust) (ItaDivCond.not (ItaDivCond.fact .excludedUnderS82_1cOrD))) (ItaDivCond.and (ItaDivCond.fact .receivedTaxableDividendOnTccShare) (ItaDivCond.fact .reasonablyIncludedInIncomeOfYearEndNonResidentBeneficiary))) }
 
 def rule_DIV_82_1_1 : Rule :=
   { id := "DIV-82-1.1",
@@ -1493,15 +1506,16 @@ def rule_DIV_82_1_1 : Rule :=
     sectionLabel := "82",
     kind := .applicationGate,
     actor := "the Act",
-    statement := "An amount is included in paragraph 82(1)(c) in respect of a taxable dividend received as part of a dividend rental arrangement only if the dividend was received on a share acquired before that time and after April, 1989.",
-    conditions := [],
+    statement := "An amount is included in paragraph 82(1)(c) in respect of a taxable dividend received at any time as part of a dividend rental arrangement only if the dividend was received on a share acquired before that time and after April, 1989.",
+    conditions := ["taxable dividend received at any time as part of a dividend rental arrangement", "share on which the dividend was received was acquired before that time and after April, 1989"],
     overrides := [
       { kind := .exception, target := "82(1)(c)", targetEncoded := true, words := "only if that dividend was received on a share acquired before that time and after April, 1989.", note := "gates paragraph 82(1)(c) to shares acquired after April 1989" },
     ],
     quote := "An amount shall be included in the amounts described in paragraph (1)(c) in respect of a taxable dividend received at any time as part of a dividend rental arrangement only if that dividend was received on a share acquired before that time and after April, 1989.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-DRA", "DIV-248-SHARE"] }
+    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-DRA", "DIV-248-SHARE"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .receivedUnderTaxpayerDividendRentalArrangement) (ItaDivCond.fact .shareAcquiredBeforeDividendTimeAndAfterApril1989)) }
 
 def rule_DIV_82_2 : Rule :=
   { id := "DIV-82-2",
@@ -1579,14 +1593,15 @@ def rule_DIV_83_1 : Rule :=
     kind := .exemption,
     actor := "shareholder of public corporation",
     statement := "Where a public corporation pays a qualifying dividend on a series of tax-deferred preferred shares outstanding on March 31, 1977: (a) no part is included in any shareholder's income under Subdivision h, and (b) in computing the adjusted cost base of any tax-deferred preferred share owned by the shareholder, there shall be deducted an amount as provided by subparagraph 53(2)(a)(i).",
-    conditions := [],
+    conditions := ["qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the corporation's capital stock", "the series of tax-deferred preferred shares was outstanding on March 31, 1977", "for paragraph (b) adjusted cost base deduction: the tax-deferred preferred share of the corporation is owned by the shareholder"],
     overrides := [
       { kind := .exception, target := "82(1)(a)", targetEncoded := true, words := "no part of the qualifying dividend shall be included in computing the income of any shareholder of the corporation by virtue of this Subdivision;", note := "excludes grandfathered tax-deferred preferred share qualifying dividends from Subdivision h income inclusion" },
     ],
     quote := "Where a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation that were outstanding on March 31, 1977, the following rules apply:",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-83-6", "DIV-89-1-PUB-CORP", "DIV-248-SHAREHOLDER", "DIV-248-SHARE", "DIV-248-ACB"] }
+    defLinks := ["DIV-83-6", "DIV-89-1-PUB-CORP", "DIV-248-SHAREHOLDER", "DIV-248-SHARE", "DIV-248-ACB"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .qualifyingDividendPaidByPublicCorpOnTaxDeferredPrefShares) (ItaDivCond.fact .taxDeferredPrefShareSeriesOutstandingOn19770331)) }
 
 def rule_DIV_83_2A : Rule :=
   { id := "DIV-83-2A",
@@ -1611,14 +1626,15 @@ def rule_DIV_83_2B : Rule :=
     kind := .exemption,
     actor := "shareholder of private corporation",
     statement := "Where a private corporation makes a valid subsection 83(2) capital dividend election, no part of the dividend shall be included in computing the income of any shareholder of the corporation.",
-    conditions := [],
+    conditions := ["dividend becomes payable at a particular time after 1971 by a private corporation to shareholders of any class of shares of its capital stock", "corporation elects in respect of the full amount of the dividend in prescribed manner and prescribed form", "election is made at or before the earlier of the particular time and the first day on which any part of the dividend was paid"],
     overrides := [
       { kind := .exception, target := "82(1)(a)", targetEncoded := true, words := "no part of the dividend shall be included in computing the income of any shareholder of the corporation.", note := "exempts a s. 83(2) elected capital dividend from shareholder income inclusion" },
     ],
     quote := "no part of the dividend shall be included in computing the income of any shareholder of the corporation.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHAREHOLDER", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHAREHOLDER", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.yearGt 1971) (ItaDivCond.fact .dividendPayableByPrivateCorpToShareClass)) (ItaDivCond.fact .electedFullDividendInPrescribedMannerFormTimely)) }
 
 def rule_DIV_83_2_1 : Rule :=
   { id := "DIV-83-2.1",
@@ -1663,14 +1679,15 @@ def rule_DIV_83_2_3 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "Subsection 83(2.1) does not apply to a s. 83(2) dividend where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount included in the corporation's CDA under paragraph (d) (life insurance proceeds).",
-    conditions := [],
+    conditions := ["dividend is paid on a share of the capital stock of a corporation and an election is made under subsection 83(2) in respect of the dividend", "it is reasonable to consider that the purpose of paying the dividend was to distribute an amount received by the corporation and included in its capital dividend account under paragraph (d) of the definition 'capital dividend account' in subsection 89(1)"],
     overrides := [
       { kind := .exception, target := "83(2.1)", targetEncoded := true, words := "Subsection 83(2.1) does not apply", note := "carves out life-insurance CDA distributions from s. 83(2.1)" },
     ],
     quote := "Subsection 83(2.1) does not apply in respect of a dividend, in respect of which an election is made under subsection 83(2), paid on a share of the capital stock of a corporation where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount that was received by the corporation and included in computing its capital dividend account by reason of paragraph (d) of the definition capital dividend account in subsection 89(1).",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-89-1-CDA"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-89-1-CDA"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .electedUnderS83_2OnDividendPaidOnCorpShare) (ItaDivCond.fact .purposeWasToDistributeS89_1CdaParaDLifeInsuranceAmount)) }
 
 def rule_DIV_83_2_4 : Rule :=
   { id := "DIV-83-2.4",
@@ -1696,7 +1713,7 @@ def rule_DIV_83_3 : Rule :=
     kind := .permission,
     actor := "corporation",
     statement := "Where after 1974 a dividend became payable and s. 83(1) or (2) would have applied except that the election was not filed on time, the election is deemed made on time (at the earlier of the payable time or first payment day) if (a) made in prescribed manner and form, (b) an estimate of the s. 83(4) penalty is paid when making the election, and (c) the directors or legally entitled administrators authorized the election beforehand.",
-    conditions := [],
+    conditions := ["dividend became payable at a particular time after 1974 by a corporation to shareholders of any class of shares of its capital stock", "subsection 83(1) or 83(2) would have applied to the dividend except that the election was not made on or before the required day", "(a) the election is made in prescribed manner and prescribed form", "(b) an estimate of the penalty in respect of that election is paid by the corporation when the election is made", "(c) the directors or other persons legally entitled to administer the affairs of the corporation authorized the election before it is made"],
     overrides := [
       { kind := .exception, target := "83(1)", targetEncoded := true, words := "would have applied to the dividend except that the election referred to therein was not made", note := "counterfactual condition referencing s. 83(1) late elections" },
       { kind := .exception, target := "83(2)(a)", targetEncoded := true, words := "would have applied to the dividend except that the election referred to therein was not made", note := "counterfactual condition referencing s. 83(2) late elections" },
@@ -1706,7 +1723,8 @@ def rule_DIV_83_3 : Rule :=
     quote := "the election shall be deemed to have been made at the particular time or on the first day on which any part of the dividend was paid, whichever is the earlier, if",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-CORPORATION", "DIV-248-SHAREHOLDER", "DIV-248-SHARE", "DIV-248-PRESCRIBED"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-CORPORATION", "DIV-248-SHAREHOLDER", "DIV-248-SHARE", "DIV-248-PRESCRIBED"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.yearGt 1974) (ItaDivCond.fact .s83_1Or2WouldApplyButForLateElection)) (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .lateS83_3ElectionMadeInPrescribedMannerForm) (ItaDivCond.fact .estimatedPenaltyPaidWhenLateElectionMade)) (ItaDivCond.fact .directorsOrAdministratorsAuthorizedBeforeElection))) }
 
 def rule_DIV_83_3_1A : Rule :=
   { id := "DIV-83-3.1A",
@@ -1715,12 +1733,13 @@ def rule_DIV_83_3_1A : Rule :=
     kind := .power,
     actor := "Minister",
     statement := "The Minister may at any time, by written request served personally or by registered mail, request that a taxpayer make a late election referred to in subsection 83(3).",
-    conditions := [],
+    conditions := ["request relates to an election referred to in subsection 83(3)", "Minister makes a written request served personally or by registered mail on the taxpayer"],
     overrides := [],
     quote := "The Minister may at any time, by written request served personally or by registered mail, request that an election referred to in subsection 83(3) be made by a taxpayer,",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-MINISTER", "DIV-248-TAXPAYER"] }
+    defLinks := ["DIV-248-MINISTER", "DIV-248-TAXPAYER"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .relatesToS83_3LateElection) (ItaDivCond.fact .writtenRequestServedPersonallyOrByRegisteredMail)) }
 
 def rule_DIV_83_3_1B : Rule :=
   { id := "DIV-83-3.1B",
@@ -1729,14 +1748,15 @@ def rule_DIV_83_3_1B : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "Where a taxpayer served with a Ministerial request under subsection 83(3.1) does not comply within 90 days of service, subsection 83(3) does not apply to such an election made by the taxpayer.",
-    conditions := [],
+    conditions := ["request relates to an election referred to in subsection 83(3)", "written Ministerial request under subsection 83(3.1) was served personally or by registered mail on the taxpayer", "taxpayer does not comply with the request within 90 days of service on the taxpayer"],
     overrides := [
       { kind := .exception, target := "83(3)", targetEncoded := true, words := "subsection 83(3) does not apply to such an election made by the taxpayer.", note := "bars late-filed s. 83(3) election if taxpayer fails to comply within 90 days of Ministerial request" },
     ],
     quote := "where the taxpayer on whom such a request is served does not comply therewith within 90 days of service thereof on the taxpayer, subsection 83(3) does not apply to such an election made by the taxpayer.",
     formula := none,
     amounts := [("ministerRequestComplianceDays", ⟨90, 1⟩)],
-    defLinks := ["DIV-248-TAXPAYER"] }
+    defLinks := ["DIV-248-TAXPAYER"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .relatesToS83_3LateElection) (ItaDivCond.fact .writtenRequestServedPersonallyOrByRegisteredMail)) (ItaDivCond.fact .taxpayerDidNotComplyWithin90DaysOfService)) }
 
 def rule_DIV_83_4 : Rule :=
   { id := "DIV-83-4",
@@ -1838,7 +1858,7 @@ def rule_DIV_184_3 : Rule :=
     kind := .permission,
     actor := "corporation",
     statement := "If a corporation would otherwise owe Part III tax under subsection 184(2) on an excessive election and elects in prescribed manner within 90 days after sending of the notice of assessment, (a) the valid capital dividend portion is deemed a separate dividend at the particular time, (b) any identified part of the excess is deemed a separate dividend immediately after for re-election, (c) the remaining excess is deemed a separate taxable dividend, and (d) shareholders are deemed not to have received the original dividend and instead to have received pro-rata portions of the separate dividends (with Part XIII deemed paid on the election day).",
-    conditions := [],
+    conditions := ["corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection 184(2) on an original dividend payable at a particular time", "corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for the Part III tax", "paragraph (b) requires the corporation to identify the part of the excess in its election (and separately elect for all-Act purposes)"],
     overrides := [
       { kind := .exception, target := "184(2)", targetEncoded := true, words := "would, but for this subsection, be required to pay a tax under this Part", note := "eliminates Part III tax by recharacterizing excessive CDA election as separate taxable dividend" },
       { kind := .deeming, target := "83(2)(a)", targetEncoded := false, words := "is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at the particular time;", note := "splits valid capital dividend portion into separate dividend" },
@@ -1850,7 +1870,8 @@ def rule_DIV_184_3 : Rule :=
     quote := "If, in respect of an original dividend payable at a particular time, a corporation would, but for this subsection, be required to pay a tax under this Part in respect of an excess referred to in subsection (2), and the corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment in respect of the tax that would otherwise be payable under this Part, the following rules apply:",
     formula := none,
     amounts := [("partIIIElectionWindowDays", ⟨90, 1⟩)],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-CORPORATION", "DIV-248-PRESCRIBED", "DIV-248-ASSESSMENT", "DIV-248-CAP-DIV", "DIV-89-1-TAXABLE-DIV", "DIV-248-PERSON", "DIV-248-SHARE"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-CORPORATION", "DIV-248-PRESCRIBED", "DIV-248-ASSESSMENT", "DIV-248-CAP-DIV", "DIV-89-1-TAXABLE-DIV", "DIV-248-PERSON", "DIV-248-SHARE"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .wouldOwePartIIITaxOnS184_2Excess) (ItaDivCond.fact .electedPrescribedMannerWithin90DaysOfAssessmentNotice)) }
 
 def rule_DIV_184_4 : Rule :=
   { id := "DIV-184-4",
@@ -1859,14 +1880,15 @@ def rule_DIV_184_4 : Rule :=
     kind := .applicationGate,
     actor := "corporation and shareholders",
     statement := "A subsection 184(3) election is valid only if (a) made with the concurrence of the corporation and all shareholders who received or were entitled to receive all or any portion of the original dividend and whose addresses were known to the corporation, and (b) either (i) made on or before 30 months after the day the original dividend became payable, or (ii) each shareholder who received or was entitled to receive any portion concurs with the election.",
-    conditions := [],
+    conditions := ["(a) election under subsection 184(3) is made with the concurrence of the corporation and all its shareholders (i) who received or were entitled to receive all or any portion of the original dividend and (ii) whose addresses were known to the corporation", "(b) either (i) the election is made on or before the day that is 30 months after the day on which the original dividend became payable, or (ii) each shareholder described in subparagraph (a)(i) concurs with the election"],
     overrides := [
       { kind := .exception, target := "184(3)", targetEncoded := true, words := "An election under subsection (3) is valid only if", note := "gates s. 184(3) election on shareholder concurrence and 30-month / full-concurrence condition" },
     ],
     quote := "An election under subsection (3) is valid only if",
     formula := none,
     amounts := [("partIIIConcurrenceMonths", ⟨30, 1⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-SHAREHOLDER", "DIV-248-DIVIDEND"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-SHAREHOLDER", "DIV-248-DIVIDEND"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .concurrenceOfCorpAndAllKnownAddressEntitledShareholders) (ItaDivCond.or (ItaDivCond.fact .electedOnOrBefore30MonthsAfterOriginalDividendPayable) (ItaDivCond.fact .s184_3ElectionWithAllShareholderConcurrence))) }
 
 def rule_DIV_184_4B : Rule :=
   { id := "DIV-184-4B",
@@ -1892,7 +1914,7 @@ def rule_DIV_184_5 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "If every person deemed by subsection 184(3) to have received a dividend at a particular time is at that time wholly exempt from Part I tax on taxable income, (a) subsection 184(4) does not apply and (b) the election is valid only if made within 30 months after the original dividend became payable.",
-    conditions := [],
+    conditions := ["each person deemed by subsection 184(3) to have received a dividend at a particular time in respect of a subsection 184(3) election is also, at that particular time, a person all of whose taxable income is exempt from tax under Part I", "for paragraph (b) validity: the subsection 184(3) election is made on or before the day that is 30 months after the day on which the original dividend became payable"],
     overrides := [
       { kind := .exception, target := "184(4)", targetEncoded := true, words := "subsection (4) does not apply to the election;", note := "dispenses with shareholder concurrence when all recipient shareholders are Part I tax-exempt" },
       { kind := .exception, target := "184(3)", targetEncoded := true, words := "the election is valid only if it is made on or before the day that is 30 months after the day on which the original dividend became payable.", note := "retains 30-month deadline for tax-exempt-shareholder elections" },
@@ -1900,7 +1922,8 @@ def rule_DIV_184_5 : Rule :=
     quote := "subsection (4) does not apply to the election; and (b) the election is valid only if it is made on or before the day that is 30 months after the day on which the original dividend became payable.",
     formula := none,
     amounts := [("taxExemptElectionWindowMonths", ⟨30, 1⟩)],
-    defLinks := ["DIV-248-PERSON", "DIV-248-DIVIDEND", "DIV-248-TAXABLE-INC"] }
+    defLinks := ["DIV-248-PERSON", "DIV-248-DIVIDEND", "DIV-248-TAXABLE-INC"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .allS184_3DeemedRecipientsPartITaxExemptAtTime) (ItaDivCond.fact .electedOnOrBefore30MonthsAfterOriginalDividendPayable)) }
 
 def rule_DIV_185_1_1 : Rule :=
   { id := "DIV-185.1-1",
@@ -1924,7 +1947,7 @@ def rule_DIV_185_1_2 : Rule :=
     kind := .permission,
     actor := "corporation",
     statement := "For an excessive eligible dividend designation not described in paragraph 185.1(1)(b), if the corporation elects in prescribed manner within 90 days after sending of the Part III.1 notice of assessment: (a) notwithstanding the s. 89(1) definition 'eligible dividend', the original dividend is deemed to be the amount, if any, by which it exceeds the claimed amount (not exceeding the EEDD), (b) the claimed amount is deemed a separate non-eligible taxable dividend paid immediately before, and (c)-(d) each shareholder is deemed not to have received the original dividend and instead to have received pro-rata portions of the reduced eligible dividend and separate non-eligible taxable dividend.",
-    conditions := [],
+    conditions := ["carve-out: excessive eligible dividend designation is not one described in paragraph 185.1(1)(b) (30% artificial/avoidance designation)", "corporation would, without reference to subsection 185.1(2), be required to pay tax under subsection 185.1(1) in respect of an eligible dividend paid at a particular time", "corporation elects in prescribed manner on or before 90 days after the day of sending the notice of assessment for that tax", "extent limit (subparagraph (a)(ii)): amount claimed in the election may not exceed the excessive eligible dividend designation determined without reference to subsection 185.1(2)"],
     overrides := [
       { kind := .exception, target := "185.1(1)", targetEncoded := true, words := "if this Act were read without reference to this subsection, be required to pay a tax under subsection (1),", note := "eliminates Part III.1 20% tax (not available for para (1)(b) 30% anti-avoidance designations)" },
       { kind := .notwithstanding, target := "89(1)", targetEncoded := true, words := "notwithstanding the definition eligible dividend in subsection 89(1),", note := "overrides eligible dividend amount to split off excess" },
@@ -1934,7 +1957,8 @@ def rule_DIV_185_1_2 : Rule :=
     quote := "If, in respect of an excessive eligible dividend designation that is not described in paragraph (1)(b) and that is made by a corporation in respect of an eligible dividend (in this subsection and subsection (3) referred to as the “original dividend”) paid by it at a particular time, the corporation would, if this Act were read without reference to this subsection, be required to pay a tax under subsection (1), and it elects in prescribed manner on or before the day that is 90 days after the day of sending the notice of assessment in respect of that tax that would otherwise be payable under subsection (1), the following rules apply:",
     formula := none,
     amounts := [("partIII1ElectionWindowDays", ⟨90, 1⟩)],
-    defLinks := ["DIV-89-1-EEDD-A", "DIV-89-1-EEDD-B", "DIV-248-CORPORATION", "DIV-89-1-ELIG-DIV", "DIV-248-PRESCRIBED", "DIV-248-ASSESSMENT", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHAREHOLDER", "DIV-248-SHARE"] }
+    defLinks := ["DIV-89-1-EEDD-A", "DIV-89-1-EEDD-B", "DIV-248-CORPORATION", "DIV-89-1-ELIG-DIV", "DIV-248-PRESCRIBED", "DIV-248-ASSESSMENT", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHAREHOLDER", "DIV-248-SHARE"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .madeExcessiveEligibleDividendDesignation) (ItaDivCond.not (ItaDivCond.fact .eeddDescribedInS185_1_1b))) (ItaDivCond.fact .electedPrescribedMannerWithin90DaysOfPartIII1Notice)) }
 
 def rule_DIV_185_1_3 : Rule :=
   { id := "DIV-185.1-3",
@@ -1943,14 +1967,15 @@ def rule_DIV_185_1_3 : Rule :=
     kind := .applicationGate,
     actor := "corporation and shareholders",
     statement := "A subsection 185.1(2) election is valid only if (a) made with the concurrence of the corporation and all shareholders who received or were entitled to receive all or any portion of the original dividend and whose addresses were known to the corporation, and (b) either (i) made on or before 30 months after the day the original dividend was paid, or (ii) each shareholder who received or was entitled to receive any portion concurs with the election.",
-    conditions := [],
+    conditions := ["(a) election under subsection 185.1(2) is made with the concurrence of the corporation and all its shareholders (i) who received or were entitled to receive all or any portion of the original dividend and (ii) whose addresses were known to the corporation", "(b) either (i) the election is made on or before the day that is 30 months after the day on which the original dividend was paid, or (ii) each shareholder described in subparagraph (a)(i) concurs with the election"],
     overrides := [
       { kind := .exception, target := "185.1(2)", targetEncoded := true, words := "An election under subsection (2) in respect of an original dividend is valid only if", note := "gates s. 185.1(2) election on shareholder concurrence and 30-month / full-concurrence condition" },
     ],
     quote := "An election under subsection (2) in respect of an original dividend is valid only if",
     formula := none,
     amounts := [("partIII1ConcurrenceMonths", ⟨30, 1⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-SHAREHOLDER", "DIV-248-DIVIDEND"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-SHAREHOLDER", "DIV-248-DIVIDEND"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .concurrenceOfCorpAndAllKnownAddressEntitledShareholders) (ItaDivCond.or (ItaDivCond.fact .electedOnOrBefore30MonthsAfterOriginalDividendPaid) (ItaDivCond.fact .s185_1_2ElectionWithAllShareholderConcurrence))) }
 
 def rule_DIV_185_1_3B : Rule :=
   { id := "DIV-185.1-3B",
@@ -1976,7 +2001,7 @@ def rule_DIV_185_1_4 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "If every shareholder deemed by subsection 185.1(2) to have received a dividend at a particular time is wholly exempt from Part I tax on taxable income at that time, (a) subsection 185.1(3) does not apply and (b) the election is valid only if made within 30 months after the original dividend was paid.",
-    conditions := [],
+    conditions := ["each shareholder deemed by subsection 185.1(2) to have received a dividend at a particular time in respect of a subsection 185.1(2) election is also, at that particular time, a person all of whose taxable income is exempt from tax under Part I", "for paragraph (b) validity: the subsection 185.1(2) election is made on or before the day that is 30 months after the day on which the original dividend was paid"],
     overrides := [
       { kind := .exception, target := "185.1(3)", targetEncoded := true, words := "subsection (3) does not apply to the election;", note := "dispenses with shareholder concurrence when all recipient shareholders are Part I tax-exempt" },
       { kind := .exception, target := "185.1(2)", targetEncoded := true, words := "the election is valid only if it is made on or before the day that is 30 months after the day on which the original dividend was paid.", note := "retains 30-month deadline for tax-exempt-shareholder elections" },
@@ -1984,7 +2009,8 @@ def rule_DIV_185_1_4 : Rule :=
     quote := "subsection (3) does not apply to the election; and (b) the election is valid only if it is made on or before the day that is 30 months after the day on which the original dividend was paid.",
     formula := none,
     amounts := [("taxExemptPartIII1WindowMonths", ⟨30, 1⟩)],
-    defLinks := ["DIV-248-SHAREHOLDER", "DIV-248-DIVIDEND", "DIV-248-PERSON", "DIV-248-TAXABLE-INC"] }
+    defLinks := ["DIV-248-SHAREHOLDER", "DIV-248-DIVIDEND", "DIV-248-PERSON", "DIV-248-TAXABLE-INC"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .allS185_1_2DeemedRecipientsPartITaxExemptAtTime) (ItaDivCond.fact .electedOnOrBefore30MonthsAfterOriginalDividendPaid)) }
 
 def rule_DIV_112_1 : Rule :=
   { id := "DIV-112-1",
@@ -1993,12 +2019,13 @@ def rule_DIV_112_1 : Rule :=
     kind := .permission,
     actor := "corporation receiving taxable dividend",
     statement := "Where a corporation in a taxation year receives a taxable dividend from (a) a taxable Canadian corporation or (b) a corporation resident in Canada (other than an NRO investment corporation or Part I tax-exempt corporation) controlled by it, an amount equal to the dividend may be deducted from the receiving corporation's income in computing its taxable income.",
-    conditions := [],
+    conditions := ["corporation receives a taxable dividend in a taxation year", "(a) payer is a taxable Canadian corporation, OR (b) payer is a corporation resident in Canada (other than a non-resident-owned investment corporation or a corporation exempt from Part I tax) controlled by the receiving corporation"],
     overrides := [],
     quote := "an amount equal to the dividend may be deducted from the income of the receiving corporation for the year for the purpose of computing its taxable income.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-89-1-TCC", "DIV-248-NRO", "DIV-248-TAXABLE-INC", "DIV-112-6B"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-89-1-TCC", "DIV-248-NRO", "DIV-248-TAXABLE-INC", "DIV-112-6B"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .corpReceivesTaxableDividendInYear) (ItaDivCond.or (ItaDivCond.fact .payerIsTaxableCanadianCorp) (ItaDivCond.and (ItaDivCond.fact .payerIsResidentCorpControlledByRecipient) (ItaDivCond.not (ItaDivCond.fact .payerIsNroOrPartITaxExemptCorp))))) }
 
 def rule_DIV_112_2 : Rule :=
   { id := "DIV-112-2",
@@ -2022,7 +2049,7 @@ def rule_DIV_112_2_01 : Rule :=
     kind := .prohibition,
     actor := "financial institution",
     statement := "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if (a) the corporation is a financial institution at any time in the year and (b) the share is (or would if held by the corporation be) a mark-to-market property of the corporation for the year.",
-    conditions := [],
+    conditions := ["dividend is received on a share by a corporation", "(a) corporation is a financial institution at any time in the taxation year", "(b) share is a mark-to-market property of the corporation for the year, or would be a mark-to-market property of the corporation for the year if held at any time in the year by the corporation"],
     overrides := [
       { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(1) deduction to financial institutions on mark-to-market shares" },
       { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(2) deduction to financial institutions on mark-to-market shares" },
@@ -2030,7 +2057,8 @@ def rule_DIV_112_2_01 : Rule :=
     quote := "No deduction may be made under subsection (1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-112-6C"] }
+    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-112-6C"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .isFinancialInstitutionAtAnyTimeInYear) (ItaDivCond.fact .shareIsOrWouldBeMarkToMarketPropertyForYear)) }
 
 def rule_DIV_112_2_02 : Rule :=
   { id := "DIV-112-2.02",
@@ -2056,14 +2084,15 @@ def rule_DIV_112_2_03 : Rule :=
     kind := .applicationGate,
     actor := "insurance corporation",
     statement := "Subsection 112(2.01) does not apply to a dividend received by an insurance corporation if (a) received on a non-tracking share (or designated under s. 104(19) on a mutual fund trust unit) held in connection with an insurance contract entered into, issued or acquired in the ordinary course of its insurance business, and (b) identified in its Part I return for the year.",
-    conditions := [],
+    conditions := ["dividend is received by an insurance corporation in a taxation year", "(a)(i) received on a share (other than a tracking share described in subparagraph 112(2.02)(a)(i)) held in connection with an insurance contract entered into, issued or acquired in the ordinary course of an insurance business of the corporation, OR (a)(ii) deemed received via a mutual fund trust designation under subsection 104(19) on a unit held in connection with such an insurance contract", "(b) dividend is identified in the corporation's return of income under Part I for the year"],
     overrides := [
       { kind := .exception, target := "112(2.01)", targetEncoded := true, words := "Subsection (2.01) does not apply to a dividend received by an insurance corporation", note := "exempts identified ordinary-course insurance-contract shares from s. 112(2.01)" },
     ],
     quote := "Subsection (2.01) does not apply to a dividend received by an insurance corporation in a taxation year that is",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-INS-CORP", "DIV-248-SHARE", "DIV-248-MFT", "DIV-248-BUSINESS"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-INS-CORP", "DIV-248-SHARE", "DIV-248-MFT", "DIV-248-BUSINESS"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .recipientIsInsuranceCorpInYear) (ItaDivCond.or (ItaDivCond.and (ItaDivCond.fact .shareHeldForOrdinaryCourseInsuranceContract) (ItaDivCond.not (ItaDivCond.fact .shareIsS112_2_02TrackingShare))) (ItaDivCond.fact .deemedReceivedViaMftS104_19OnOrdinaryCourseInsuranceUnit))) (ItaDivCond.fact .dividendIdentifiedInPartIReturnForYear)) }
 
 def rule_DIV_112_2_1 : Rule :=
   { id := "DIV-112-2.1",
@@ -2072,7 +2101,7 @@ def rule_DIV_112_2_1 : Rule :=
     kind := .prohibition,
     actor := "specified financial institution",
     statement := "No deduction may be made under subsection 112(1) or (2) in computing the taxable income of a specified financial institution for a dividend received on a term preferred share (unless acquired outside the ordinary course of business); if a restricted financial institution receives a dividend from a mutual fund or investment corporation after it elected under s. 131(10), the share is deemed a term preferred share acquired in the ordinary course of business.",
-    conditions := [],
+    conditions := ["recipient is a specified financial institution", "share was, at the time the dividend was received, a term preferred share (or deemed an ordinary-course term preferred share where a restricted financial institution receives a dividend from a mutual fund corporation or investment corporation after its subsection 131(10) election)", "carve-out: excludes a dividend on a share of a corporation's capital stock that was not acquired in the ordinary course of the business carried on by the institution"],
     overrides := [
       { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2)", note := "denies s. 112(1) deduction to SFIs on ordinary-course term preferred shares" },
       { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2)", note := "denies s. 112(2) deduction to SFIs on ordinary-course term preferred shares" },
@@ -2081,7 +2110,8 @@ def rule_DIV_112_2_1 : Rule :=
     quote := "No deduction may be made under subsection (1) or (2) in computing the taxable income of a specified financial institution in respect of a dividend received by it on a share that was, at the time the dividend was received, a term preferred share,",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-SFI", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-BUSINESS", "DIV-248-RFI", "DIV-248-MFC", "DIV-248-INV-CORP"] }
+    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-SFI", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-BUSINESS", "DIV-248-RFI", "DIV-248-MFC", "DIV-248-INV-CORP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .recipientIsSpecifiedFinancialInstitution) (ItaDivCond.or (ItaDivCond.and (ItaDivCond.fact .shareIsTermPreferredShareAtReceipt) (ItaDivCond.not (ItaDivCond.fact .shareNotAcquiredInOrdinaryCourseOfBusiness))) (ItaDivCond.fact .rfiDividendFromMfcOrIcAfterS131_10Election))) }
 
 def rule_DIV_112_2_2 : Rule :=
   { id := "DIV-112-2.2",
@@ -2108,14 +2138,15 @@ def rule_DIV_112_2_21 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "Subsection 112(2.2) does not apply to a dividend received on (a) a financial-difficulty share in para (e) of 'term preferred share', (b) a grandfathered, pre-Dec 16, 1987 taxable preferred, or prescribed share, (c) a taxable preferred share issued after December 15, 1987 of a class listed on a designated stock exchange where all guarantee agreements were given by the issuer and/or persons related (otherwise than because of a s. 251(5)(b) right) to the issuer unless at the time the dividend is paid dividends on >10% of guaranteed shares are paid to the corporation/specified persons, or (d) a non-ordinary-course share/guarantee where at the time the dividend is paid the issuer is related (otherwise than because of a s. 251(5)(b) right) to both recipient and guarantor.",
-    conditions := [],
+    conditions := ["(a) share is at receipt time a financial-difficulty share described in paragraph (e) of 'term preferred share' in subsection 248(1); OR", "(b) share is a grandfathered share, a taxable preferred share issued before December 16, 1987, or a prescribed share; OR", "(c) share is a taxable preferred share issued after December 15, 1987 of a class listed on a designated stock exchange where all guarantee agreements were given by the issuer and/or persons related (otherwise than via paragraph 251(5)(b)) to the issuer — carve-out: unless at dividend payment time dividends on more than 10% of the guaranteed issued and outstanding shares are paid to the particular corporation or to it and specified persons; OR", "(d) (i) share was not acquired by the particular corporation in the ordinary course of its business, (ii) guarantee agreement was not given in the ordinary course of the guarantor's business, and (iii) at dividend payment time, issuer is related (otherwise than via paragraph 251(5)(b)) to both the particular corporation and the guarantor"],
     overrides := [
       { kind := .exception, target := "112(2.2)", targetEncoded := true, words := "Subsection (2.2) does not apply to a dividend received by a particular corporation", note := "safe harbours from the guaranteed-share denial in s. 112(2.2)" },
     ],
     quote := "Subsection (2.2) does not apply to a dividend received by a particular corporation on",
     formula := none,
     amounts := [("listedGuaranteedShareThresholdPct", ⟨10, 100⟩)],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-CORPORATION", "DIV-248-SHARE", "DIV-248-PRESCRIBED", "DIV-248-DSE", "DIV-248-BUSINESS"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-CORPORATION", "DIV-248-SHARE", "DIV-248-PRESCRIBED", "DIV-248-DSE", "DIV-248-BUSINESS"],
+    itaDivCond := some (ItaDivCond.or (ItaDivCond.or (ItaDivCond.fact .shareIsS248_1TermPreferredParaE) (ItaDivCond.fact .shareIsGrandfatheredPre19871216OrPrescribed)) (ItaDivCond.or (ItaDivCond.and (ItaDivCond.fact .listedPost19871215ShareGuaranteedByIssuerOrRelated) (ItaDivCond.not (ItaDivCond.fact .moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified))) (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .shareNotAcquiredInOrdinaryCourseOfBusiness) (ItaDivCond.fact .guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness)) (ItaDivCond.fact .issuerRelatedAtPaymentToBothCorpAndGuarantor)))) }
 
 def rule_DIV_112_2_22 : Rule :=
   { id := "DIV-112-2.22",
@@ -2139,8 +2170,8 @@ def rule_DIV_112_2_3 : Rule :=
     sectionLabel := "112",
     kind := .prohibition,
     actor := "corporation under dividend rental arrangement",
-    statement := "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a corporation's taxable income in respect of a dividend received on a share where there is a dividend rental arrangement of the corporation, a partnership of which it is directly or indirectly a member, or a trust under which it is a beneficiary.",
-    conditions := [],
+    statement := "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a particular corporation's taxable income in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which the particular corporation is directly or indirectly a member, or a trust under which the particular corporation is a beneficiary.",
+    conditions := ["dividend is received on a share of the capital stock of a corporation", "there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which the particular corporation is directly or indirectly a member, or a trust under which the particular corporation is a beneficiary"],
     overrides := [
       { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(1) deduction on dividend rental arrangement shares" },
       { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(2) deduction on dividend rental arrangement shares" },
@@ -2148,7 +2179,8 @@ def rule_DIV_112_2_3 : Rule :=
     quote := "No deduction may be made under subsection (1) or (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-DRA", "DIV-248-TRUST"] }
+    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-DRA", "DIV-248-TRUST"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .dividendReceivedOnShareOfCorpCapitalStock) (ItaDivCond.or (ItaDivCond.fact .dividendRentalArrangementOfParticularCorpInRespectOfShare) (ItaDivCond.or (ItaDivCond.fact .dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare) (ItaDivCond.fact .dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare)))) }
 
 def rule_DIV_112_2_4 : Rule :=
   { id := "DIV-112-2.4",
@@ -2175,15 +2207,16 @@ def rule_DIV_112_2_5 : Rule :=
     sectionLabel := "112",
     kind := .applicationGate,
     actor := "the Act",
-    statement := "Subsection 112(2.4) applies only where the share was issued or acquired as part of a transaction or series that enabled any corporation to earn investment income (or substituted income) at lower total tax than if that investment income were its only income across all years with no ss. 127(5)/127.2(1) deductions.",
-    conditions := [],
+    statement := "Subsection 112(2.4) applies only in respect of a dividend received on a share (EN: 'a dividend on a share'; FR: 'un dividende reçu sur une action') where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income (or any income substituted therefor) and, as a result, the amount of the corporation's taxes payable under the Act for a taxation year is less than the amount that its taxes payable under the Act would be for the year if that investment income were the only income of the corporation for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1) in computing its taxes payable under the Act.",
+    conditions := ["dividend received on a share (EN: 'a dividend on a share'; FR: 'un dividende reçu sur une action')", "having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income (or any income substituted therefor)", "as a result, the amount of the corporation's taxes payable under the Act for a taxation year is less than the amount that its taxes payable under the Act would be for the year if that investment income were the only income of the corporation for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1) in computing its taxes payable under the Act"],
     overrides := [
       { kind := .exception, target := "112(2.4)", targetEncoded := true, words := "Subsection 112(2.4) applies only in respect of a dividend on a share where,", note := "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions" },
     ],
     quote := "Subsection 112(2.4) applies only in respect of a dividend on a share where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income,",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .dividendReceivedOnShare) (ItaDivCond.and (ItaDivCond.fact .shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome) (ItaDivCond.fact .singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2))) }
 
 def rule_DIV_112_2_6_EXEMPT : Rule :=
   { id := "DIV-112-2.6-EXEMPT",
@@ -2320,7 +2353,7 @@ def rule_DIV_112_3_01 : Rule :=
     kind := .exemption,
     actor := "taxpayer disposing of capital property share",
     statement := "A qualified dividend is excluded from subparagraph 112(3)(a)(i) or paragraph 112(3)(b) if the taxpayer establishes that (a) it was received when the taxpayer and non-arm's-length persons did not own in total more than 5% of any class of issued shares of the payer, and (b) the taxpayer owned the share throughout the 365-day period ending immediately before the disposition.",
-    conditions := [],
+    conditions := ["dividend is a qualified dividend (within subsection 112(6))", "(a) taxpayer establishes that the dividend was received when the taxpayer and non-arm's-length persons did not own in total more than 5% of the issued shares of any class of the payer corporation's capital stock", "(b) taxpayer establishes that the dividend was received on a share that the taxpayer owned throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(3)(a)", targetEncoded := true, words := "shall not be included in the total determined under subparagraph (3)(a)(i) or paragraph (3)(b)", note := "5%/365-day safe harbour excluding qualified dividends from s. 112(3)(a)" },
       { kind := .exception, target := "112(3)(b)", targetEncoded := true, words := "shall not be included in the total determined under subparagraph (3)(a)(i) or paragraph (3)(b)", note := "5%/365-day safe harbour excluding qualified dividends from s. 112(3)(b)" },
@@ -2328,7 +2361,8 @@ def rule_DIV_112_3_01 : Rule :=
     quote := "A qualified dividend shall not be included in the total determined under subparagraph (3)(a)(i) or paragraph (3)(b) if the taxpayer establishes that",
     formula := none,
     amounts := [("maxOwnershipPct", ⟨5, 100⟩), ("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .dividendIsQualifiedDividend) (ItaDivCond.and (ItaDivCond.fact .taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt) (ItaDivCond.fact .taxpayerOwnedShare365DaysBeforeDisposition))) }
 
 def rule_DIV_112_3_1 : Rule :=
   { id := "DIV-112-3.1",
@@ -2355,14 +2389,15 @@ def rule_DIV_112_3_11 : Rule :=
     kind := .exemption,
     actor := "member of partnership",
     statement := "A qualified dividend is excluded from subparagraph 112(3.1)(a)(i) or paragraph 112(3.1)(b) or (c) if the taxpayer establishes that (a) the partnership, taxpayer and non-arm's-length persons held <=5% of any class of issued shares of the payer when received, and (b) the partnership held the share throughout the 365-day period ending immediately before disposition.",
-    conditions := [],
+    conditions := ["dividend is a qualified dividend (within subsection 112(6))", "(a) taxpayer establishes that the dividend was received when the particular partnership, the taxpayer, and persons not dealing at arm's length with the taxpayer did not hold in total more than 5% of the issued shares of any class of the payer corporation's capital stock", "(b) taxpayer establishes that the dividend was received on a share that the particular partnership held throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(3.1)", targetEncoded := true, words := "shall not be included in the total determined under subparagraph (3.1)(a)(i) or paragraph (3.1)(b) or (c)", note := "5%/365-day safe harbour for partnership share stop-loss" },
     ],
     quote := "A qualified dividend shall not be included in the total determined under subparagraph (3.1)(a)(i) or paragraph (3.1)(b) or (c) if the taxpayer establishes that",
     formula := none,
     amounts := [("maxOwnershipPct", ⟨5, 100⟩), ("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .dividendIsQualifiedDividend) (ItaDivCond.and (ItaDivCond.fact .partnershipTaxpayerAndNonArmsLengthHeldLe5PctAtReceipt) (ItaDivCond.fact .partnershipHeldShare365DaysBeforeDisposition))) }
 
 def rule_DIV_112_3_12 : Rule :=
   { id := "DIV-112-3.12",
@@ -2371,14 +2406,15 @@ def rule_DIV_112_3_12 : Rule :=
     kind := .exemption,
     actor := "trust member of partnership",
     statement := "A taxable dividend received on a share and designated under s. 104(19) by a trust to a partnership or trust beneficiary is excluded from paragraph 112(3.1)(c) where the trust establishes it was received by an individual (other than a trust).",
-    conditions := [],
+    conditions := ["taxable dividend received on a share is designated under subsection 104(19) by a particular trust in respect of a beneficiary that was a partnership or trust", "particular trust establishes that the dividend was received by an individual (other than a trust)"],
     overrides := [
       { kind := .exception, target := "112(3.1)", targetEncoded := true, words := "shall not be included in the total determined under paragraph 112(3.1)(c)", note := "excludes dividends traced through to an individual beneficiary" },
     ],
     quote := "A taxable dividend received on a share and designated under subsection 104(19) by a particular trust in respect of a beneficiary that was a partnership or trust shall not be included in the total determined under paragraph 112(3.1)(c) where the particular trust establishes that the dividend was received by an individual (other than a trust).",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-248-TRUST", "DIV-248-INDIVIDUAL"] }
+    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-248-TRUST", "DIV-248-INDIVIDUAL"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .taxableDividendDesignatedUnderS104_19ToPartnershipOrTrust) (ItaDivCond.fact .trustEstablishesDividendReceivedByNonTrustIndividual)) }
 
 def rule_DIV_112_3_2 : Rule :=
   { id := "DIV-112-3.2",
@@ -2424,7 +2460,7 @@ def rule_DIV_112_3_31 : Rule :=
     kind := .exemption,
     actor := "trust",
     statement := "A qualified dividend received by a trust is excluded from subparagraph 112(3.2)(a)(i), (3.2)(b)(ii) or (3.3)(a)(i) if the trust establishes continuous 365-day trust ownership ending immediately before disposition and that when received: (a)(i) for a dividend designated under s. 104(19) or (20), the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary did not own >5% of any class of issued shares of the payer; or (a)(ii) in any other case, the trust and persons not dealing at arm's length with the trust did not own >5% of any class.",
-    conditions := [],
+    conditions := ["dividend is a qualified dividend received by a trust (FR notes s. 112(3.2)(b) applies to the extent it is a life insurance capital dividend)", "(a)(i) if designated by the trust under subsection 104(19) or 104(20) to a beneficiary, the trust establishes that when received, the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary did not own in total more than 5% of the issued shares of any class of the payer's capital stock; OR (a)(ii) in any other case, the trust and persons not dealing at arm's length with the trust did not own in total more than 5%", "(b) trust establishes that the dividend was received on a share owned by the trust throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(3.2)", targetEncoded := true, words := "shall not be included under subparagraph (3.2)(a)(i) or (b)(ii) or (3.3)(a)(i)", note := "5%/365-day safe harbour for trust capital/LICD stop-loss" },
       { kind := .exception, target := "112(3.3)", targetEncoded := true, words := "shall not be included under subparagraph (3.2)(a)(i) or (b)(ii) or (3.3)(a)(i)", note := "5%/365-day safe harbour for post-s. 104(4) trust stop-loss" },
@@ -2432,7 +2468,8 @@ def rule_DIV_112_3_31 : Rule :=
     quote := "A qualified dividend received by a trust shall not be included under subparagraph (3.2)(a)(i) or (b)(ii) or (3.3)(a)(i) if the trust establishes that the dividend",
     formula := none,
     amounts := [("maxOwnershipPct", ⟨5, 100⟩), ("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-112-6.1", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-112-6.1", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .dividendIsQualifiedDividend) (ItaDivCond.fact .trustOwnedShare365DaysBeforeDisposition)) (ItaDivCond.or (ItaDivCond.and (ItaDivCond.fact .designatedUnderS104_19Or20ToBeneficiary) (ItaDivCond.fact .trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt)) (ItaDivCond.and (ItaDivCond.not (ItaDivCond.fact .designatedUnderS104_19Or20ToBeneficiary)) (ItaDivCond.fact .trustAndTrustNalOwnedLe5PctAtReceipt)))) }
 
 def rule_DIV_112_3_32 : Rule :=
   { id := "DIV-112-3.32",
@@ -2441,7 +2478,7 @@ def rule_DIV_112_3_32 : Rule :=
     kind := .exemption,
     actor := "trust",
     statement := "A qualified taxable dividend designated under s. 104(19) by a trust to a corporate, partnership or trust beneficiary is excluded from paragraph 112(3.2)(b) or (3.3)(b) if the trust establishes it was received by an individual (other than a trust) OR met the <=5% ownership and 365-day holding conditions.",
-    conditions := [],
+    conditions := ["dividend is a qualified taxable dividend received on the share and designated under subsection 104(19) by the trust in respect of a corporate, partnership, or trust beneficiary", "trust establishes either that the dividend was received by an individual (other than a trust), OR both: (a) when received, the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary did not own in total more than 5% of the issued shares of any class of the payer's capital stock, and (b) the trust owned the share throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(3.2)", targetEncoded := true, words := "shall not be included under paragraph (3.2)(b) or (3.3)(b)", note := "individual look-through and 5%/365-day safe harbour for s. 112(3.2)(b)" },
       { kind := .exception, target := "112(3.3)", targetEncoded := true, words := "shall not be included under paragraph (3.2)(b) or (3.3)(b)", note := "individual look-through and 5%/365-day safe harbour for s. 112(3.3)(b)" },
@@ -2449,7 +2486,8 @@ def rule_DIV_112_3_32 : Rule :=
     quote := "A qualified dividend that is a taxable dividend received on the share and that is designated under subsection 104(19) by the trust in respect of a beneficiary that was a corporation, partnership or trust, shall not be included under paragraph (3.2)(b) or (3.3)(b) if the trust establishes",
     formula := none,
     amounts := [("maxOwnershipPct", ⟨5, 100⟩), ("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-112-6.1", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-248-TRUST", "DIV-248-CORPORATION", "DIV-248-INDIVIDUAL"] }
+    defLinks := ["DIV-112-6.1", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-248-TRUST", "DIV-248-CORPORATION", "DIV-248-INDIVIDUAL"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .qualifiedTaxableDividendDesignatedUnderS104_19ToCorpPartnershipOrTrust) (ItaDivCond.or (ItaDivCond.fact .trustEstablishesDividendReceivedByNonTrustIndividual) (ItaDivCond.and (ItaDivCond.fact .trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt) (ItaDivCond.fact .trustOwnedShare365DaysBeforeDisposition)))) }
 
 def rule_DIV_112_4 : Rule :=
   { id := "DIV-112-4",
@@ -2477,14 +2515,15 @@ def rule_DIV_112_4_01 : Rule :=
     kind := .exemption,
     actor := "taxpayer disposing of non-capital-property share",
     statement := "A qualified dividend is excluded from paragraph 112(4)(a), (b) or (c) if the taxpayer establishes <=5% aggregate ownership when received and continuous 365-day ownership ending immediately before disposition.",
-    conditions := [],
+    conditions := ["dividend is a qualified dividend (within subsection 112(6))", "(a) taxpayer establishes that the dividend was received when the taxpayer and non-arm's-length persons did not own in total more than 5% of the issued shares of any class of the payer corporation's capital stock", "(b) taxpayer establishes that the dividend was received on a share owned by the taxpayer throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(4)", targetEncoded := true, words := "shall not be included in the total determined under paragraph (4)(a), (b) or (c)", note := "5%/365-day safe harbour for s. 112(4) non-capital share stop-loss" },
     ],
     quote := "A qualified dividend shall not be included in the total determined under paragraph (4)(a), (b) or (c) if the taxpayer establishes that",
     formula := none,
     amounts := [("maxOwnershipPct", ⟨5, 100⟩), ("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .dividendIsQualifiedDividend) (ItaDivCond.and (ItaDivCond.fact .taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt) (ItaDivCond.fact .taxpayerOwnedShare365DaysBeforeDisposition))) }
 
 def rule_DIV_112_4_1 : Rule :=
   { id := "DIV-112-4.1",
@@ -2509,14 +2548,15 @@ def rule_DIV_112_4_11 : Rule :=
     kind := .exemption,
     actor := "shareholder holding shares as inventory",
     statement := "A qualified dividend is excluded from paragraph 112(4.1)(a), (b) or (c) if the shareholder establishes <=5% aggregate ownership when received and continuous 365-day holding ending at the valuation time.",
-    conditions := [],
+    conditions := ["dividend is a qualified dividend (within subsection 112(6))", "(a) shareholder establishes that the dividend was received while the shareholder and non-arm's-length persons did not hold in total more than 5% of the issued shares of any class of the payer corporation's capital stock", "(b) shareholder establishes that the dividend was received on a share held by the shareholder throughout the 365-day period ending at the subsection 112(4.1) valuation time"],
     overrides := [
       { kind := .exception, target := "112(4.1)", targetEncoded := true, words := "shall not be included in the total determined under paragraph (4.1)(a), (b) or (c)", note := "5%/365-day safe harbour for inventory FMV dividend add-back" },
     ],
     quote := "A qualified dividend shall not be included in the total determined under paragraph (4.1)(a), (b) or (c) if the shareholder establishes that",
     formula := none,
     amounts := [("maxOwnershipPct", ⟨5, 100⟩), ("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-112-6.1", "DIV-248-SHAREHOLDER", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-112-6.1", "DIV-248-SHAREHOLDER", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .dividendIsQualifiedDividend) (ItaDivCond.and (ItaDivCond.fact .shareholderAndNonArmsLengthHeldLe5PctAtReceipt) (ItaDivCond.fact .shareholderHeldShare365DaysEndingAtS112_4_1Time))) }
 
 def rule_DIV_112_4_2 : Rule :=
   { id := "DIV-112-4.2",
@@ -2543,14 +2583,15 @@ def rule_DIV_112_4_21 : Rule :=
     kind := .exemption,
     actor := "trust",
     statement := "A qualified dividend is excluded from paragraph 112(4.2)(a) if the taxpayer establishes <=5% trust/non-arm's-length ownership when received and continuous 365-day trust ownership ending immediately before disposition.",
-    conditions := [],
+    conditions := ["dividend is a qualified dividend (within subsection 112(6))", "(a) taxpayer establishes that the dividend was received when the trust and persons not dealing at arm's length with the trust did not own in total more than 5% of the issued shares of any class of the payer corporation's capital stock", "(b) taxpayer establishes that the dividend was received on a share owned by the trust throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(4.2)", targetEncoded := true, words := "shall not be included in the total determined under paragraph (4.2)(a)", note := "5%/365-day safe harbour for s. 112(4.2)(a)" },
     ],
     quote := "A qualified dividend shall not be included in the total determined under paragraph (4.2)(a) if the taxpayer establishes that",
     formula := none,
     amounts := [("maxOwnershipPct", ⟨5, 100⟩), ("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .dividendIsQualifiedDividend) (ItaDivCond.and (ItaDivCond.fact .trustAndTrustNalOwnedLe5PctAtReceipt) (ItaDivCond.fact .trustOwnedShare365DaysBeforeDisposition))) }
 
 def rule_DIV_112_4_22 : Rule :=
   { id := "DIV-112-4.22",
@@ -2559,14 +2600,15 @@ def rule_DIV_112_4_22 : Rule :=
     kind := .exemption,
     actor := "trust",
     statement := "A qualified dividend is excluded from paragraph 112(4.2)(b) if the taxpayer establishes <=5% trust/beneficiary/non-arm's-length ownership when received and continuous 365-day trust ownership ending immediately before disposition.",
-    conditions := [],
+    conditions := ["dividend is a qualified dividend (within subsection 112(6))", "(a) taxpayer establishes that the dividend was received when the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary did not own in total more than 5% of the issued shares of any class of the payer corporation's capital stock", "(b) taxpayer establishes that the dividend was received on a share owned by the trust throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(4.2)", targetEncoded := true, words := "shall not be included in the total determined under paragraph (4.2)(b)", note := "5%/365-day safe harbour for s. 112(4.2)(b)" },
     ],
     quote := "A qualified dividend shall not be included in the total determined under paragraph (4.2)(b) if the taxpayer establishes that",
     formula := none,
     amounts := [("maxOwnershipPct", ⟨5, 100⟩), ("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-112-6.1", "DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .dividendIsQualifiedDividend) (ItaDivCond.and (ItaDivCond.fact .trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt) (ItaDivCond.fact .trustOwnedShare365DaysBeforeDisposition))) }
 
 def rule_DIV_112_5 : Rule :=
   { id := "DIV-112-5",
@@ -2575,12 +2617,13 @@ def rule_DIV_112_5 : Rule :=
     kind := .applicationGate,
     actor := "financial institution",
     statement := "Subsection 112(5.2) applies to a share disposition in a taxation year where (a) the taxpayer is a financial institution, (b) the share is mark-to-market property, and (c) the taxpayer received either a dividend while holding >5% (with non-arm's-length persons) of any class or a s. 84(3) deemed redemption dividend.",
-    conditions := [],
+    conditions := ["(a) taxpayer is a financial institution in the taxation year", "(b) share is a mark-to-market property for the taxation year", "(c) taxpayer received (i) a dividend on the share when the taxpayer and non-arm's-length persons held in total more than 5% of the issued shares of any class of the payer's capital stock, or (ii) a dividend on the share under subsection 84(3)"],
     overrides := [],
     quote := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year where",
     formula := none,
     amounts := [("ownershipTriggerPct", ⟨5, 100⟩)],
-    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-112-6C", "DIV-248-DIVIDEND", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-112-6C", "DIV-248-DIVIDEND", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .isFinancialInstitutionInYear) (ItaDivCond.fact .shareIsMarkToMarketPropertyForYear)) (ItaDivCond.or (ItaDivCond.fact .receivedDividendWhenHoldingGt5PctWithNal) (ItaDivCond.fact .receivedDividendUnderS84_3))) }
 
 def rule_DIV_112_5_1 : Rule :=
   { id := "DIV-112-5.1",
@@ -2589,12 +2632,13 @@ def rule_DIV_112_5_1 : Rule :=
     kind := .applicationGate,
     actor := "financial institution",
     statement := "Subsection 112(5.2) applies to an actual share disposition where the taxpayer did not hold the share throughout the preceding 365-day period and the share was mark-to-market property of the taxpayer in a post-October 1994 taxation year in which it was a financial institution.",
-    conditions := [],
+    conditions := ["(a) disposition of the share is an actual disposition", "(b) taxpayer did not hold the share throughout the 365-day period ending immediately before the disposition", "(c) share was a mark-to-market property of the taxpayer for a taxation year beginning after October 1994 in which the taxpayer was a financial institution"],
     overrides := [],
     quote := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year where (a) the disposition is an actual disposition;",
     formula := none,
     amounts := [("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-112-6C"] }
+    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-112-6C"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .actualShareDisposition) (ItaDivCond.not (ItaDivCond.fact .taxpayerHeldShare365DaysBeforeDisposition))) (ItaDivCond.and (ItaDivCond.fact .taxYearBeginsAfterOctober1994) (ItaDivCond.and (ItaDivCond.fact .isFinancialInstitutionInYear) (ItaDivCond.fact .shareIsMarkToMarketPropertyForYear)))) }
 
 def rule_DIV_112_5_2 : Rule :=
   { id := "DIV-112-5.2",
@@ -2621,14 +2665,15 @@ def rule_DIV_112_5_21 : Rule :=
     kind := .exemption,
     actor := "taxpayer disposing of MTM share",
     statement := "A dividend (other than a s. 84(3) deemed dividend) is excluded from subparagraph (b)(ii) of B in subsection 112(5.2) unless (a) received while holding >5% (with non-arm's-length persons) of any class, or (b) the share was not held throughout the preceding 365-day period.",
-    conditions := [],
+    conditions := ["carve-out: does not apply to a dividend received under subsection 84(3)", "unless (a) received when taxpayer and non-arm's-length persons held in total more than 5% of the issued shares of any class of the payer corporation's capital stock, or (b) share was not held by taxpayer throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(5.2)", targetEncoded := true, words := "shall not be included in the total determined under subparagraph (b)(ii) of the description of B in subsection (5.2) unless", note := "excludes non-84(3) dividends meeting <=5% and 365-day holding from s. 112(5.2)" },
     ],
     quote := "A dividend, other than a dividend received under subsection 84(3), shall not be included in the total determined under subparagraph (b)(ii) of the description of B in subsection (5.2) unless",
     formula := none,
     amounts := [("ownershipTriggerPct", ⟨5, 100⟩), ("holdingPeriodDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.not (ItaDivCond.fact .receivedDividendUnderS84_3)) (ItaDivCond.and (ItaDivCond.not (ItaDivCond.fact .receivedDividendWhenHoldingGt5PctWithNal)) (ItaDivCond.fact .taxpayerHeldShare365DaysBeforeDisposition))) }
 
 def rule_DIV_112_5_3 : Rule :=
   { id := "DIV-112-5.3",
@@ -2637,14 +2682,15 @@ def rule_DIV_112_5_3 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "For determining the cost of a share on a deemed reacquisition after a deemed disposition, proceeds of disposition are determined without regard to subsection 112(5.2).",
-    conditions := [],
+    conditions := ["for the purpose of determining the cost of a share to a taxpayer", "on a deemed reacquisition of the share after a deemed disposition of the share"],
     overrides := [
       { kind := .exception, target := "112(5.2)", targetEncoded := true, words := "shall be determined without regard to subsection 112(5.2).", note := "prevents s. 112(5.2) proceeds increase from stepping up reacquisition cost" },
     ],
     quote := "For the purpose of determining the cost of a share to a taxpayer on a deemed reacquisition of the share after a deemed disposition of the share, the taxpayer’s proceeds of disposition shall be determined without regard to subsection 112(5.2).",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER"] }
+    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER"],
+    itaDivCond := some (ItaDivCond.fact .determiningCostOnDeemedReacquisitionAfterDeemedDisposition) }
 
 def rule_DIV_112_5_4 : Rule :=
   { id := "DIV-112-5.4",
@@ -2670,7 +2716,7 @@ def rule_DIV_112_5_5 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "Subsections 112(3) to (4) and (4.2) do not apply to a share disposition in a post-October 1994 taxation year where (a) the share is mark-to-market property of a financial institution, or (b) subsection 112(5.2) applies.",
-    conditions := [],
+    conditions := ["disposition of the share occurs in a taxation year that begins after October 1994", "(a) share is a mark-to-market property for the year and taxpayer is a financial institution in the year, OR (b) subsection 112(5.2) applies to the disposition"],
     overrides := [
       { kind := .exception, target := "112(3)(a)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields general stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(3)(b)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields corporate stop-loss rules to MTM regime" },
@@ -2683,7 +2729,8 @@ def rule_DIV_112_5_5 : Rule :=
     quote := "Subsections 112(3) to 112(4) and 112(4.2) do not apply to the disposition of a share by a taxpayer in a taxation year that begins after October 1994 where",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-112-6C"] }
+    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-112-6C"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .taxYearBeginsAfterOctober1994) (ItaDivCond.or (ItaDivCond.and (ItaDivCond.fact .shareIsMarkToMarketPropertyForYear) (ItaDivCond.fact .isFinancialInstitutionInYear)) (ItaDivCond.fact .s112_5_2AppliesToDisposition))) }
 
 def rule_DIV_112_5_6 : Rule :=
   { id := "DIV-112-5.6",
@@ -2692,7 +2739,7 @@ def rule_DIV_112_5_6 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "In applying subsections 112(3) to (4) and (4.2), the 365-day holding-period exceptions (ss. 112(3.01)(b), (3.11)(b), (3.2)(a)(ii)(C)(I), (3.3)(a)(ii)(C)(I), (3.31)(b), (3.32)(b), (4.01)(b), (4.21)(b), (4.22)(b)) are disregarded where (a) the disposition occurs under s. 142.5(2) in a taxation year including October 31, 1994 or under s. 142.6(1)(b) after October 30, 1994, or (b) the share was MTM property of a financial institution in a taxation year beginning after October 1994.",
-    conditions := [],
+    conditions := ["(a) disposition occurs (i) because of subsection 142.5(2) in a taxation year that includes October 31, 1994, or (ii) because of paragraph 142.6(1)(b) after October 30, 1994; OR", "(b) share was a mark-to-market property of the taxpayer for a taxation year that begins after October 1994 in which the taxpayer was a financial institution"],
     overrides := [
       { kind := .exception, target := "112(3.01)", targetEncoded := true, words := "paragraphs 112(3.01)(b) and 112(3.11)(b), subclauses 112(3.2)(a)(ii)(C)(I) and 112(3.3)(a)(ii)(C)(I) and paragraphs 112(3.31)(b), 112(3.32)(b), 112(4.01)(b), 112(4.21)(b) and 112(4.22)(b)", note := "suspends 365-day holding condition on transition/former MTM shares (s. 112(3.01)(b))" },
       { kind := .exception, target := "112(3.11)", targetEncoded := true, words := "paragraphs 112(3.01)(b) and 112(3.11)(b), subclauses 112(3.2)(a)(ii)(C)(I) and 112(3.3)(a)(ii)(C)(I) and paragraphs 112(3.31)(b), 112(3.32)(b), 112(4.01)(b), 112(4.21)(b) and 112(4.22)(b)", note := "suspends 365-day holding condition for partnership shares (s. 112(3.11)(b))" },
@@ -2707,7 +2754,8 @@ def rule_DIV_112_5_6 : Rule :=
     quote := "In determining whether any of subsections 112(3) to 112(4) and 112(4.2) apply to reduce a loss of a taxpayer from the disposition of a share, this Act shall be read without reference to paragraphs 112(3.01)(b) and 112(3.11)(b),",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-112-6C"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-SHARE", "DIV-112-6C"],
+    itaDivCond := some (ItaDivCond.or (ItaDivCond.or (ItaDivCond.fact .dispositionUnderS142_5_2InYearIncluding19941031) (ItaDivCond.fact .dispositionUnderS142_6_1bAfter19941030)) (ItaDivCond.and (ItaDivCond.fact .taxYearBeginsAfterOctober1994) (ItaDivCond.and (ItaDivCond.fact .shareIsMarkToMarketPropertyForYear) (ItaDivCond.fact .isFinancialInstitutionInYear)))) }
 
 def rule_DIV_112_6A : Rule :=
   { id := "DIV-112-6A",
@@ -2820,14 +2868,15 @@ def rule_DIV_112_9 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "Subsection 112(8) does not apply to a property under a synthetic disposition arrangement if the taxpayer owned the property throughout the 365-day period (determined without reference to s. 112(9)) ending immediately before the synthetic disposition period.",
-    conditions := [],
+    conditions := ["property is owned by a taxpayer in respect of a synthetic disposition arrangement", "taxpayer owned the property throughout the 365-day period (determined without reference to subsection 112(9)) ending immediately before the synthetic disposition period of the arrangement"],
     overrides := [
       { kind := .exception, target := "112(8)", targetEncoded := true, words := "Subsection (8) does not apply", note := "preserves 365-day holding status already achieved before entering the synthetic disposition arrangement" },
     ],
     quote := "Subsection (8) does not apply in respect of a property owned by a taxpayer in respect of a synthetic disposition arrangement if the taxpayer owned the property throughout the 365-day period (determined without reference to this subsection) that ended immediately before the synthetic disposition period of the arrangement.",
     formula := none,
     amounts := [("priorOwnershipSafeHarbourDays", ⟨365, 1⟩)],
-    defLinks := ["DIV-248-PROPERTY", "DIV-248-TAXPAYER", "DIV-248-SDA", "DIV-248-SDP"] }
+    defLinks := ["DIV-248-PROPERTY", "DIV-248-TAXPAYER", "DIV-248-SDA", "DIV-248-SDP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .propertyOwnedInRespectOfSyntheticDispositionArrangement) (ItaDivCond.fact .ownedProperty365DaysBeforeSyntheticDispositionPeriod)) }
 
 def rule_DIV_112_9_1 : Rule :=
   { id := "DIV-112-9.1",
@@ -2836,14 +2885,15 @@ def rule_DIV_112_9_1 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "Subsection 112(8) does not apply for paragraph 112(5.21)(b) in respect of a dividend received on a share referred to in paragraph (a) of B in s. 112(5.2) during a synthetic disposition period.",
-    conditions := [],
+    conditions := ["applies only for the purpose of paragraph 112(5.21)(b)", "dividend is received on a share referred to in paragraph (a) of the description of B in subsection 112(5.2)", "dividend is received during a synthetic disposition period of a synthetic disposition arrangement in respect of that share"],
     overrides := [
       { kind := .exception, target := "112(8)", targetEncoded := true, words := "Subsection (8) does not apply for the purpose of paragraph (5.21)(b)", note := "narrow exception to s. 112(8) for s. 84(3) MTM dividends" },
     ],
     quote := "Subsection (8) does not apply for the purpose of paragraph (5.21)(b) in respect of a dividend received on a share, referred to in paragraph (a) of the description of B in subsection (5.2), during a synthetic disposition period of a synthetic disposition arrangement in respect of that share.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-SDP", "DIV-248-SDA"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-SDP", "DIV-248-SDA"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .forPurposeOfS112_5_21b) (ItaDivCond.and (ItaDivCond.fact .dividendOnS112_5_2ParaB_aShare) (ItaDivCond.fact .receivedDuringSyntheticDispositionPeriod))) }
 
 def rule_DIV_112_10 : Rule :=
   { id := "DIV-112-10",
@@ -2873,7 +2923,7 @@ def rule_DIV_112_11 : Rule :=
     kind := .duty,
     actor := "taxpayer holding non-capital partnership interest",
     statement := "In computing the cost of a non-capital-property partnership interest, there is to be deducted the taxpayer's share of any partnership loss from the disposition by the partnership (or another partnership of which it is directly or indirectly a member) of a corporate share in a fiscal period including that time or a prior fiscal period, computed without reference to subsections 112(3.1), (4) and (5.2), to the extent not previously deducted under s. 112(11).",
-    conditions := [],
+    conditions := ["partnership interest is property (other than capital property) of the taxpayer", "partnership (or another partnership of which it is directly or indirectly a member) realized a loss from the disposition of a corporate share in a fiscal period including that time or a prior fiscal period", "extent limit: only to the extent that the taxpayer's share of the partnership loss has not previously reduced the taxpayer's cost of the partnership interest under subsection 112(11)"],
     overrides := [
       { kind := .exception, target := "112(3.1)", targetEncoded := true, words := "computed without reference to subsections (3.1), (4) and (5.2)", note := "counterfactual disregarding s. 112(3.1) in computing partnership share loss" },
       { kind := .exception, target := "112(4)", targetEncoded := true, words := "computed without reference to subsections (3.1), (4) and (5.2)", note := "counterfactual disregarding s. 112(4) in computing partnership share loss" },
@@ -2882,7 +2932,8 @@ def rule_DIV_112_11 : Rule :=
     quote := "In computing the cost to a taxpayer, at any time, of an interest in a partnership that is property (other than capital property) of the taxpayer, there is to be deducted an amount equal to the total of all amounts each of which is the taxpayer’s share of any loss of the partnership from the disposition by the partnership,",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-PROPERTY", "DIV-248-CAP-PROP", "DIV-248-SHARE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-PROPERTY", "DIV-248-CAP-PROP", "DIV-248-SHARE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .partnershipInterestIsNonCapitalProperty) (ItaDivCond.and (ItaDivCond.fact .partnershipRealizedCorporateShareLossInCurrentOrPriorPeriod) (ItaDivCond.fact .lossNotPreviouslyReducedPartnershipInterestCost))) }
 
 def rule_DIV_112_12 : Rule :=
   { id := "DIV-112-12",
@@ -2909,12 +2960,13 @@ def rule_DIV_112_13 : Rule :=
     kind := .duty,
     actor := "transferee acquiring partnership interest",
     statement := "For subsection 112(11), if a transferee acquires a partnership interest from a transferor, there is to be added to the transferee's cost the total amounts deducted from the transferor's cost under s. 112(11) (other than amounts to which s. 112(3.1) would apply).",
-    conditions := [],
+    conditions := ["for the purposes of subsection 112(11)", "transferee acquires an interest in a partnership at any time from a transferor", "carve-out: excludes any amount to which subsection 112(3.1) would apply"],
     overrides := [],
     quote := "in computing the cost of the partnership interest to the transferee there is to be added an amount equal to the total of all amounts each of which is an amount deducted from the transferor’s cost of the partnership interest because of subsection (11), other than an amount to which subsection (3.1) would apply.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER"] }
+    defLinks := ["DIV-248-TAXPAYER"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .transfereeAcquiresPartnershipInterestFromTransferor) (ItaDivCond.fact .transferorHadS112_11CostDeductionNotSubjectToS112_3_1)) }
 
 def rule_DIV_129_1A : Rule :=
   { id := "DIV-129-1A",
@@ -2938,14 +2990,15 @@ def rule_DIV_129_1B : Rule :=
     kind := .duty,
     actor := "Minister",
     statement := "Where a corporation's Part I return is filed within 3 years after year-end, the Minister shall with all due dispatch make the dividend refund after sending the notice of assessment if the corporation applies in writing within the period within which the Minister would be allowed (i) under subsection 152(4) (read without reference to paragraph 152(4)(a)) to assess Part I tax for the year, or (ii) under subsection 152(4.31) to assess Part IV tax for the year if the Minister has assessed the corporation's Part IV tax for the year under subsection 152(4.31).",
-    conditions := [],
+    conditions := ["corporation's Part I return of income for the taxation year is filed within 3 years after the end of the year", "notice of assessment for the year has been sent", "corporation made a written application for the dividend refund within the period in which the Minister would be allowed (i) under subsection 152(4) (read without paragraph 152(4)(a)) to assess Part I tax for the year, or (ii) under subsection 152(4.31) to assess Part IV tax for the year where the Minister has assessed Part IV tax under subsection 152(4.31)"],
     overrides := [
       { kind := .exception, target := "152(4)", targetEncoded := false, words := "if that subsection were read without reference to paragraph 152(4)(a)", note := "counterfactual reading s. 152(4) without para (a) to include all non-para-(a) assessment periods" },
     ],
     quote := "shall, with all due dispatch, make the dividend refund after sending the notice of assessment if an application for it has been made in writing by the corporation within the period within which the Minister would be allowed",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-MINISTER", "DIV-248-ASSESSMENT", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-MINISTER", "DIV-248-ASSESSMENT", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.yearsAfterYearEndLe 3) (ItaDivCond.fact .paidTaxableDividendsWhilePrivateOrS186_5)) (ItaDivCond.fact .writtenApplicationMadeWithinS152_4Or4_31Period)) }
 
 def rule_DIV_129_1_1 : Rule :=
   { id := "DIV-129-1.1",
@@ -2954,14 +3007,15 @@ def rule_DIV_129_1_1 : Rule :=
     kind := .prohibition,
     actor := "private corporation computing dividend refund",
     statement := "In determining a corporation's dividend refund for a post-1977 taxation year, no amount may be included under clause 129(1)(a)(i)(A), subclause (1)(a)(ii)(A)(I) or sub-subclause (1)(a)(ii)(B)(I)1 for a taxable dividend paid to a shareholder that was (a) a corporation controlling the payer (within s. 186(2)) when paid and (b) bankrupt at any time during the payer's taxation year.",
-    conditions := [],
+    conditions := ["taxation year of the particular corporation ends after 1977", "(a) shareholder was a corporation that controlled (within the meaning of subsection 186(2)) the particular corporation at the time the dividend was paid", "(b) shareholder was a bankrupt at any time during that taxation year of the particular corporation"],
     overrides := [
       { kind := .exception, target := "129(1)(a)", targetEncoded := true, words := "no amount may be included under clause (1)(a)(i)(A), subclause (1)(a)(ii)(A)(I) or sub-subclause (1)(a)(ii)(B)(I)1", note := "excludes dividends paid to a bankrupt controlling corporation from generating a dividend refund" },
     ],
     quote := "no amount may be included under clause (1)(a)(i)(A), subclause (1)(a)(ii)(A)(I) or sub-subclause (1)(a)(ii)(B)(I)1 in respect of a taxable dividend paid to a shareholder that",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHAREHOLDER", "DIV-186-2", "DIV-248-BANKRUPT"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHAREHOLDER", "DIV-186-2", "DIV-248-BANKRUPT"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.yearGt 1977) (ItaDivCond.and (ItaDivCond.fact .shareholderControlledCorpUnderS186_2AtDividendTime) (ItaDivCond.fact .controllingShareholderWasBankruptInCorpTaxYear))) }
 
 def rule_DIV_129_1_2 : Rule :=
   { id := "DIV-129-1.2",
@@ -2986,7 +3040,7 @@ def rule_DIV_129_2 : Rule :=
     kind := .power,
     actor := "Minister",
     statement := "Instead of making a subsection 129(1) dividend refund, where the corporation is liable or about to become liable to make any payment under the Act, the Minister may apply the refundable amount to that other liability and notify the corporation.",
-    conditions := [],
+    conditions := ["corporation is otherwise entitled to a dividend refund under subsection 129(1)", "corporation is liable or about to become liable to make any payment under the Act"],
     overrides := [
       { kind := .exception, target := "129(1)(a)", targetEncoded := true, words := "Instead of making a refund that might otherwise be made under subsection 129(1),", note := "permits Ministerial set-off of dividend refund against other ITA liabilities" },
       { kind := .exception, target := "129(1)(b)", targetEncoded := true, words := "Instead of making a refund that might otherwise be made under subsection 129(1),", note := "permits Ministerial set-off in lieu of direct refund" },
@@ -2994,7 +3048,8 @@ def rule_DIV_129_2 : Rule :=
     quote := "Instead of making a refund that might otherwise be made under subsection 129(1), the Minister may, where the corporation is liable or about to become liable to make any payment under this Act, apply the amount that would otherwise be refundable to that other liability and notify the corporation of that action.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-MINISTER", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-MINISTER", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .entitledToS129_1DividendRefund) (ItaDivCond.fact .liableOrAboutToBecomeLiableUnderAct)) }
 
 def rule_DIV_129_2_1 : Rule :=
   { id := "DIV-129-2.1",
@@ -3003,12 +3058,13 @@ def rule_DIV_129_2_1 : Rule :=
     kind := .duty,
     actor := "Minister",
     statement := "Where a dividend refund is paid to or applied to a liability of a corporation, the Minister shall pay or apply interest at the prescribed rate from the later of (a) 120 days after year-end and (b) 30 days after the Part I return was filed under s. 150 (unless filed on or before the filing-due date), until payment or application.",
-    conditions := [],
+    conditions := ["dividend refund for a taxation year is paid to, or applied to a liability of, a corporation", "interest-period start carve-out (paragraph (b)): the 30-day post-filing date applies unless the Part I return was filed on or before its filing-due date"],
     overrides := [],
     quote := "the Minister shall pay or apply interest on the refund at the prescribed rate for the period beginning on the day that is the later of",
     formula := none,
     amounts := [("postYearEndInterestStartDays", ⟨120, 1⟩), ("postFilingInterestStartDays", ⟨30, 1⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER", "DIV-248-PRESCRIBED"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER", "DIV-248-PRESCRIBED"],
+    itaDivCond := some (ItaDivCond.fact .dividendRefundPaidOrAppliedToLiability) }
 
 def rule_DIV_129_2_2A : Rule :=
   { id := "DIV-129-2.2A",
@@ -3034,12 +3090,13 @@ def rule_DIV_129_2_2B : Rule :=
     kind := .power,
     actor := "Minister",
     statement := "Where an amount payable arises under paragraph 129(2.2)(a), the Minister may at any time assess the corporation in respect of the amount payable, and Divisions I and J apply with necessary modifications as though the assessment had been made under section 152.",
-    conditions := [],
+    conditions := ["interest was paid or applied under subsection 129(2.1) and the dividend refund is subsequently determined to be lower, creating an amount payable under paragraph 129(2.2)(a)", "Divisions I and J apply only where the Minister makes an assessment in respect of the amount payable"],
     overrides := [],
     quote := "the Minister may at any time assess the corporation in respect of the amount payable",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-MINISTER", "DIV-248-CORPORATION", "DIV-248-ASSESSMENT"] }
+    defLinks := ["DIV-248-MINISTER", "DIV-248-CORPORATION", "DIV-248-ASSESSMENT"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .interestPaidOrAppliedUnderS129_2_1) (ItaDivCond.fact .dividendRefundSubsequentlyDeterminedLower)) }
 
 def rule_DIV_129_3_1 : Rule :=
   { id := "DIV-129-3.1",
@@ -3158,14 +3215,15 @@ def rule_DIV_129_4_1 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "Subsection 129(4.2) applies to a corporation's taxation year if (a) it has Part IV tax payable, (b) it claimed non-capital or farm losses under paragraph 186(1)(c) or (d), and (c) absent those loss claims it would have positive additions to both ERDTOH paragraph (a) and NERDTOH paragraph (b).",
-    conditions := [],
+    conditions := ["(a) particular corporation has an amount of tax payable for the year under Part IV", "(b) particular corporation has claimed amounts under paragraph 186(1)(c) or (d) in respect of the year", "(c) particular corporation would, in the absence of paragraphs 186(1)(c) and (d), have an amount determined at year-end under both paragraph (a) of 'eligible refundable dividend tax on hand' and paragraph (b) of 'non-eligible refundable dividend tax on hand' in subsection 129(4)"],
     overrides := [
       { kind := .exception, target := "186(1)", targetEncoded := true, words := "in the absence of paragraphs 186(1)(c) and (d),", note := "counterfactual test disregarding s. 186(1)(c)-(d) loss claims to detect mixed ERDTOH/NERDTOH Part IV tax" },
     ],
     quote := "Subsection (4.2) applies in respect of a particular taxation year of a particular corporation if the following conditions are met:",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-ERDTOH", "DIV-129-4-NERDTOH"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-ERDTOH", "DIV-129-4-NERDTOH"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .hasPartIVTaxPayableForYear) (ItaDivCond.fact .claimedLossesUnderS186_1cOrD)) (ItaDivCond.fact .wouldHaveBothErdtohParaAAndNerdtohParaBAbsentS186_1cOrD)) }
 
 def rule_DIV_129_4_2 : Rule :=
   { id := "DIV-129-4.2",
@@ -3239,12 +3297,13 @@ def rule_DIV_129_5_1 : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "Subsection 129(5) applies with necessary modifications for paragraph 87(2)(aa) to a predecessor corporation with RDTOH at the end of its pre-amalgamation taxation year where the amalgamated corporation's first year is subject to the ERDTOH regime.",
-    conditions := [],
+    conditions := ["applies for the purpose of applying paragraph 87(2)(aa) in respect of a corporation", "(a) corporation is a predecessor corporation (within subsection 87(1)) in respect of an amalgamation (within subsection 87(1))", "(b) corporation has an amount of refundable dividend tax on hand at the end of its taxation year ending because of paragraph 87(2)(a)", "(c) first taxation year of the new corporation (within subsection 87(1)) is a taxation year to which the definition 'eligible refundable dividend tax on hand' in subsection 129(4) applies"],
     overrides := [],
     quote := "Subsection (5) applies with such modifications as are necessary for the purpose of applying paragraph 87(2)(aa) in respect of a corporation if",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-ERDTOH"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-ERDTOH"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .isPredecessorCorpInS87_1Amalgamation) (ItaDivCond.fact .hasRdtohAtEndOfS87_2aYear)) (ItaDivCond.fact .newCorpFirstYearSubjectToS129_4Erdtoh)) }
 
 def rule_DIV_129_6A : Rule :=
   { id := "DIV-129-6A",
@@ -3252,15 +3311,16 @@ def rule_DIV_129_6A : Rule :=
     sectionLabel := "129",
     kind := .prohibition,
     actor := "recipient corporation associated with payer",
-    statement := "Where an amount paid or payable by an associated corporation would otherwise be Canadian-source property income of a recipient corporation, for subsection 129(4): (i) no portion deductible in computing the associated corporation's active business income in Canada shall be included in the recipient's property income, and (ii) no related outlay or expense shall be deducted from property income.",
-    conditions := [],
+    statement := "Where an amount paid or payable by an associated corporation with which the recipient corporation was associated in a particular taxation year commencing after 1972 would otherwise be Canadian-source property income of the recipient corporation, for subsection 129(4): (i) no portion deductible in computing the associated corporation's active business income in Canada shall be included in the recipient's property income, and (ii) no deduction shall be made in respect of any outlay or expense to the extent that it may reasonably be regarded as having been made or incurred by the recipient corporation for the purpose of gaining or producing the deductible portion.",
+    conditions := ["recipient corporation was associated with the payer corporation in a particular taxation year commencing after 1972", "particular amount paid or payable by the associated corporation would otherwise be included in computing the recipient corporation's Canadian-source property income for the particular year", "extent limit (subparagraph (a)(ii)): outlay or expense deduction is disallowed only to the extent that it may reasonably be regarded as made or incurred by the recipient corporation for the purpose of gaining or producing the deductible portion"],
     overrides := [
       { kind := .exception, target := "129(4)", targetEncoded := true, words := "there shall not be included any portion (in this subsection referred to as the “deductible portion”)", note := "removes inter-associated active-business-deductible rent/interest/royalties from recipient's AII" },
     ],
     quote := "there shall not be included any portion (in this subsection referred to as the “deductible portion”) of the particular amount that was or may be deductible in computing the income of the associated corporation for any taxation year from an active business carried on by it in Canada,",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-PROPERTY", "DIV-248-ACTIVE-BUS"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-PROPERTY", "DIV-248-ACTIVE-BUS"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .associatedInTaxationYearCommencingAfter1972) (ItaDivCond.fact .amountWouldOtherwiseBeCanadianPropertyIncome)) }
 
 def rule_DIV_129_6B : Rule :=
   { id := "DIV-129-6B",
@@ -3455,15 +3515,16 @@ def rule_DIV_186_1_EXEMPT : Rule :=
     sectionLabel := "186.1",
     kind := .exemption,
     actor := "exempt corporation",
-    statement := "No tax is payable under Part IV for a taxation year by a corporation (a) that was a bankrupt at any time in the year, or (b) that was throughout the year a bank, trustee corporation, insurance corporation, prescribed LSVCC, prescribed investment contract corporation, NRO investment corporation, or registered securities dealer member/participating organization of a Canadian designated stock exchange.",
-    conditions := [],
+    statement := "No tax is payable under Part IV for a taxation year by a corporation (a) that was a bankrupt at any time in the year, or (b) that was throughout the year a bank, a corporation licensed or otherwise authorized under Canadian or provincial law to carry on in Canada the business of offering to the public its services as a trustee, an insurance corporation, a prescribed LSVCC, a prescribed investment contract corporation, an NRO investment corporation, or a registered securities dealer member/participating organization of a Canadian designated stock exchange.",
+    conditions := ["(a) corporation was a bankrupt at any time in the taxation year; OR", "(b) corporation was throughout the taxation year (i) a bank, (ii) a corporation licensed or otherwise authorized under Canadian or provincial law to carry on in Canada the business of offering to the public its services as a trustee, (iii) an insurance corporation, (iv) a prescribed labour-sponsored venture capital corporation, (v) a prescribed investment contract corporation, (vi) a non-resident-owned investment corporation, or (vii) a registered securities dealer that was throughout the year a member or participating organization of a designated stock exchange in Canada"],
     overrides := [
       { kind := .exception, target := "186(1)", targetEncoded := true, words := "No tax is payable under this Part for a taxation year by a corporation", note := "exempts bankrupts and enumerated financial/prescribed corporations from Part IV tax" },
     ],
     quote := "No tax is payable under this Part for a taxation year by a corporation",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-BANKRUPT", "DIV-248-INS-CORP", "DIV-248-PRESCRIBED", "DIV-248-NRO", "DIV-248-DSE"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-BANKRUPT", "DIV-248-INS-CORP", "DIV-248-PRESCRIBED", "DIV-248-NRO", "DIV-248-DSE"],
+    itaDivCond := some (ItaDivCond.or (ItaDivCond.fact .corpWasBankruptAtAnyTimeInYear) (ItaDivCond.fact .corpWasEnumeratedFinancialOrPrescribedInstitutionThroughoutYear)) }
 
 def rule_DIV_186_2_EXEMPT : Rule :=
   { id := "DIV-186.2-EXEMPT",
@@ -3488,12 +3549,13 @@ def rule_DIV_187_1 : Rule :=
     kind := .duty,
     actor := "corporation liable for Part IV tax",
     statement := "Every corporation liable to pay Part IV tax for a taxation year on a dividend received in the year shall file a Part IV return in prescribed form on or before its Part I return filing-due date.",
-    conditions := [],
+    conditions := ["corporation is liable to pay tax under Part IV for the taxation year in respect of a dividend received by it in the year", "deadline: return must be filed on or before the day on or before which the corporation is required to file its Part I return of income for the year"],
     overrides := [],
     quote := "Every corporation that is liable to pay tax under this Part for a taxation year in respect of a dividend received by it in the year shall, on or before the day on or before which it is required to file its return of income under Part I for the year, file a return for the year under this Part in prescribed form.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-PRESCRIBED"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-PRESCRIBED"],
+    itaDivCond := some (ItaDivCond.fact .liableForPartIVTaxOnDividendReceivedInYear) }
 
 def rule_DIV_187_2 : Rule :=
   { id := "DIV-187-2",
@@ -3502,12 +3564,13 @@ def rule_DIV_187_2 : Rule :=
     kind := .duty,
     actor := "corporation failing to pay Part IV tax on time",
     statement := "Where a corporation liable for Part IV tax fails to pay all or part on or before the required payment day, it shall pay interest to the Receiver General at the prescribed rate from the required day to the day of payment.",
-    conditions := [],
+    conditions := ["corporation is liable to pay tax under Part IV", "corporation failed to pay all or any part of that tax on or before the day on or before which the tax was required to be paid"],
     overrides := [],
     quote := "it shall pay to the Receiver General interest at the prescribed rate on the amount that it failed to pay computed from the day on or before which the tax was required to be paid to the day of payment.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-PRESCRIBED"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-PRESCRIBED"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .liableForPartIVTax) (ItaDivCond.fact .failedToPayPartIVTaxByRequiredDay)) }
 
 def rule_DIV_187_3 : Rule :=
   { id := "DIV-187-3",
@@ -3864,6 +3927,170 @@ theorem cond_div_186_1_pos_1 : evalRuleItaDivCond rule_DIV_186_1 { facts := [.is
 theorem cond_div_186_1_neg_1 : evalRuleItaDivCond rule_DIV_186_1 {} = false := by decide
 theorem cond_div_186_1_1_pos_1 : evalRuleItaDivCond rule_DIV_186_1_1 { facts := [.partIV1TaxPayableOnAssessableDividend] } = true := by decide
 theorem cond_div_186_1_1_neg_1 : evalRuleItaDivCond rule_DIV_186_1_1 {} = false := by decide
+theorem cond_div_89_1_1_pos_1 : evalRuleItaDivCond rule_DIV_89_1_1 { facts := [.previouslyNonResidentControlledPrivateCorpInAnyManner, .becomesCcpcAtParticularTime], dateYmd := 19770401 } = true := by decide
+theorem cond_div_89_1_1_neg_1 : evalRuleItaDivCond rule_DIV_89_1_1 { facts := [.previouslyNonResidentControlledPrivateCorpInAnyManner, .becomesCcpcAtParticularTime], dateYmd := 19770331 } = false := by decide
+theorem cond_div_89_1_1_neg_2 : evalRuleItaDivCond rule_DIV_89_1_1 { facts := [.previouslyNonResidentControlledPrivateCorpInAnyManner, .becomesCcpcAtParticularTime, .becameCcpcByShareholderResidenceChange], dateYmd := 19770401 } = false := by decide
+theorem cond_div_89_1_2_pos_1 : evalRuleItaDivCond rule_DIV_89_1_2 { facts := [.ceasesToBePartITaxExempt], dateYmd := 19871127 } = true := by decide
+theorem cond_div_89_1_2_neg_1 : evalRuleItaDivCond rule_DIV_89_1_2 { facts := [.ceasesToBePartITaxExempt], dateYmd := 19871126 } = false := by decide
+theorem cond_div_89_1_2_neg_2 : evalRuleItaDivCond rule_DIV_89_1_2 { dateYmd := 19871127 } = false := by decide
+theorem cond_div_89_9a_pos_1 : evalRuleItaDivCond rule_DIV_89_9A { facts := [.isResidentInCanada, .formedByAmalgamationWithTaxableCanadianCorp, .predecessorWasNonCcpcNonDicInPreAmalgamationYear] } = true := by decide
+theorem cond_div_89_9a_neg_1 : evalRuleItaDivCond rule_DIV_89_9A { facts := [.isResidentInCanada, .isCcpcOrDepositInsuranceCorp, .formedByAmalgamationWithTaxableCanadianCorp, .predecessorWasNonCcpcNonDicInPreAmalgamationYear] } = false := by decide
+theorem cond_div_89_9a_neg_2 : evalRuleItaDivCond rule_DIV_89_9A { facts := [.isResidentInCanada, .formedByAmalgamationWithTaxableCanadianCorp] } = false := by decide
+theorem cond_div_89_10a_pos_1 : evalRuleItaDivCond rule_DIV_89_10A { facts := [.substantiallyAllSubsidiaryAssetsDistributedOnWindingUp] } = true := by decide
+theorem cond_div_89_10a_neg_1 : evalRuleItaDivCond rule_DIV_89_10A {} = false := by decide
+theorem cond_div_89_10a_neg_2 : evalRuleItaDivCond rule_DIV_89_10A { facts := [.substantiallyAllSubsidiaryAssetsDistributedOnWindingUp, .subsidiaryWasCcpcOrDicInLastYear] } = false := by decide
+theorem cond_div_89_10a_neg_3 : evalRuleItaDivCond rule_DIV_89_10A { facts := [.isCcpcOrDepositInsuranceCorp, .substantiallyAllSubsidiaryAssetsDistributedOnWindingUp] } = false := by decide
+theorem cond_div_89_11_pos_1 : evalRuleItaDivCond rule_DIV_89_11 { facts := [.filedS89_11ElectionInPrescribedForm, .filedOnOrBeforeFilingDueDateForYear] } = true := by decide
+theorem cond_div_89_11_neg_1 : evalRuleItaDivCond rule_DIV_89_11 { facts := [.filedS89_11ElectionInPrescribedForm] } = false := by decide
+theorem cond_div_89_11_neg_2 : evalRuleItaDivCond rule_DIV_89_11 { facts := [.filedOnOrBeforeFilingDueDateForYear] } = false := by decide
+theorem cond_div_89_12_pos_1 : evalRuleItaDivCond rule_DIV_89_12 { facts := [.hasS89_11Election, .filedS89_12RevocationNoticeInPrescribedFormOnOrBeforeFilingDueDate] } = true := by decide
+theorem cond_div_89_12_neg_1 : evalRuleItaDivCond rule_DIV_89_12 { facts := [.hasS89_11Election] } = false := by decide
+theorem cond_div_89_13_pos_1 : evalRuleItaDivCond rule_DIV_89_13 { facts := [.previouslyRevokedS89_11ElectionUnderS89_12] } = true := by decide
+theorem cond_div_89_13_pos_2 : evalRuleItaDivCond rule_DIV_89_13 { facts := [.previouslyRevokedS89_11ElectionUnderS89_12, .ministerConsentedInWritingToSubsequentS89_11Or12] } = true := by decide
+theorem cond_div_89_13_neg_1 : evalRuleItaDivCond rule_DIV_89_13 {} = false := by decide
+theorem cond_div_89_13_neg_2 : evalRuleItaDivCond rule_DIV_89_13 { facts := [.previouslyRevokedS89_11ElectionUnderS89_12, .ministerConsentedInWritingToSubsequentS89_11Or12, .corporationCompliedWithMinisterialConditions] } = false := by decide
+theorem cond_div_89_14_pos_1 : evalRuleItaDivCond rule_DIV_89_14 { facts := [.corporationPaysDividendAtParticularTime, .notifiedEachRecipientInWritingAtPaymentTime] } = true := by decide
+theorem cond_div_89_14_neg_1 : evalRuleItaDivCond rule_DIV_89_14 { facts := [.corporationPaysDividendAtParticularTime] } = false := by decide
+theorem cond_div_89_14_1_pos_1 : evalRuleItaDivCond rule_DIV_89_14_1 { facts := [.ministerConsidersJustAndEquitable, .s89_14DesignationMadeBefore3YearsAfterRequiredDay] } = true := by decide
+theorem cond_div_89_14_1_neg_1 : evalRuleItaDivCond rule_DIV_89_14_1 { facts := [.ministerConsidersJustAndEquitable] } = false := by decide
+theorem cond_div_89_14_2_pos_1 : evalRuleItaDivCond rule_DIV_89_14_2 { facts := [.consequenceOfS129_4ErdtohSubparaAiii, .ministerConsidersJustAndEquitable, .s89_14DesignationMadeBefore6YearsAfterRequiredDay] } = true := by decide
+theorem cond_div_89_14_2_neg_1 : evalRuleItaDivCond rule_DIV_89_14_2 { facts := [.ministerConsidersJustAndEquitable, .s89_14DesignationMadeBefore6YearsAfterRequiredDay] } = false := by decide
+theorem cond_div_82_1c_pos_1 : evalRuleItaDivCond rule_DIV_82_1C { facts := [.receivedTaxableDividendFromResidentCorp, .receivedUnderTaxpayerDividendRentalArrangement] } = true := by decide
+theorem cond_div_82_1c_neg_1 : evalRuleItaDivCond rule_DIV_82_1C { facts := [.receivedTaxableDividendFromResidentCorp] } = false := by decide
+theorem cond_div_82_1d_pos_1 : evalRuleItaDivCond rule_DIV_82_1D { facts := [.receivedTaxableDividendFromNonTccResidentCorp] } = true := by decide
+theorem cond_div_82_1d_neg_1 : evalRuleItaDivCond rule_DIV_82_1D {} = false := by decide
+theorem cond_div_82_1d_neg_2 : evalRuleItaDivCond rule_DIV_82_1D { facts := [.receivedTaxableDividendFromNonTccResidentCorp, .receivedUnderTaxpayerDividendRentalArrangement] } = false := by decide
+theorem cond_div_82_1e_pos_1 : evalRuleItaDivCond rule_DIV_82_1E { facts := [.taxpayerIsTrust, .receivedTaxableDividendOnTccShare, .reasonablyIncludedInIncomeOfYearEndNonResidentBeneficiary] } = true := by decide
+theorem cond_div_82_1e_neg_1 : evalRuleItaDivCond rule_DIV_82_1E { facts := [.taxpayerIsTrust, .excludedUnderS82_1cOrD, .receivedTaxableDividendOnTccShare, .reasonablyIncludedInIncomeOfYearEndNonResidentBeneficiary] } = false := by decide
+theorem cond_div_82_1e_neg_2 : evalRuleItaDivCond rule_DIV_82_1E { facts := [.taxpayerIsTrust, .receivedTaxableDividendOnTccShare] } = false := by decide
+theorem cond_div_82_1_1_pos_1 : evalRuleItaDivCond rule_DIV_82_1_1 { facts := [.receivedUnderTaxpayerDividendRentalArrangement, .shareAcquiredBeforeDividendTimeAndAfterApril1989] } = true := by decide
+theorem cond_div_82_1_1_neg_1 : evalRuleItaDivCond rule_DIV_82_1_1 { facts := [.receivedUnderTaxpayerDividendRentalArrangement] } = false := by decide
+theorem cond_div_83_1_pos_1 : evalRuleItaDivCond rule_DIV_83_1 { facts := [.qualifyingDividendPaidByPublicCorpOnTaxDeferredPrefShares, .taxDeferredPrefShareSeriesOutstandingOn19770331] } = true := by decide
+theorem cond_div_83_1_neg_1 : evalRuleItaDivCond rule_DIV_83_1 { facts := [.qualifyingDividendPaidByPublicCorpOnTaxDeferredPrefShares] } = false := by decide
+theorem cond_div_83_2b_pos_1 : evalRuleItaDivCond rule_DIV_83_2B { facts := [.dividendPayableByPrivateCorpToShareClass, .electedFullDividendInPrescribedMannerFormTimely], year := 1972 } = true := by decide
+theorem cond_div_83_2b_neg_1 : evalRuleItaDivCond rule_DIV_83_2B { facts := [.dividendPayableByPrivateCorpToShareClass, .electedFullDividendInPrescribedMannerFormTimely], year := 1971 } = false := by decide
+theorem cond_div_83_2b_neg_2 : evalRuleItaDivCond rule_DIV_83_2B { facts := [.dividendPayableByPrivateCorpToShareClass], year := 1972 } = false := by decide
+theorem cond_div_83_2_3_pos_1 : evalRuleItaDivCond rule_DIV_83_2_3 { facts := [.electedUnderS83_2OnDividendPaidOnCorpShare, .purposeWasToDistributeS89_1CdaParaDLifeInsuranceAmount] } = true := by decide
+theorem cond_div_83_2_3_neg_1 : evalRuleItaDivCond rule_DIV_83_2_3 { facts := [.electedUnderS83_2OnDividendPaidOnCorpShare] } = false := by decide
+theorem cond_div_83_3_pos_1 : evalRuleItaDivCond rule_DIV_83_3 { facts := [.s83_1Or2WouldApplyButForLateElection, .lateS83_3ElectionMadeInPrescribedMannerForm, .estimatedPenaltyPaidWhenLateElectionMade, .directorsOrAdministratorsAuthorizedBeforeElection], year := 1975 } = true := by decide
+theorem cond_div_83_3_neg_1 : evalRuleItaDivCond rule_DIV_83_3 { facts := [.s83_1Or2WouldApplyButForLateElection, .lateS83_3ElectionMadeInPrescribedMannerForm, .estimatedPenaltyPaidWhenLateElectionMade, .directorsOrAdministratorsAuthorizedBeforeElection], year := 1974 } = false := by decide
+theorem cond_div_83_3_neg_2 : evalRuleItaDivCond rule_DIV_83_3 { facts := [.s83_1Or2WouldApplyButForLateElection, .lateS83_3ElectionMadeInPrescribedMannerForm, .estimatedPenaltyPaidWhenLateElectionMade], year := 1975 } = false := by decide
+theorem cond_div_83_3_1a_pos_1 : evalRuleItaDivCond rule_DIV_83_3_1A { facts := [.relatesToS83_3LateElection, .writtenRequestServedPersonallyOrByRegisteredMail] } = true := by decide
+theorem cond_div_83_3_1a_neg_1 : evalRuleItaDivCond rule_DIV_83_3_1A { facts := [.relatesToS83_3LateElection] } = false := by decide
+theorem cond_div_83_3_1b_pos_1 : evalRuleItaDivCond rule_DIV_83_3_1B { facts := [.relatesToS83_3LateElection, .writtenRequestServedPersonallyOrByRegisteredMail, .taxpayerDidNotComplyWithin90DaysOfService] } = true := by decide
+theorem cond_div_83_3_1b_neg_1 : evalRuleItaDivCond rule_DIV_83_3_1B { facts := [.writtenRequestServedPersonallyOrByRegisteredMail] } = false := by decide
+theorem cond_div_83_3_1b_neg_2 : evalRuleItaDivCond rule_DIV_83_3_1B { facts := [.writtenRequestServedPersonallyOrByRegisteredMail, .taxpayerDidNotComplyWithin90DaysOfService] } = false := by decide
+theorem cond_div_184_3_pos_1 : evalRuleItaDivCond rule_DIV_184_3 { facts := [.wouldOwePartIIITaxOnS184_2Excess, .electedPrescribedMannerWithin90DaysOfAssessmentNotice] } = true := by decide
+theorem cond_div_184_3_neg_1 : evalRuleItaDivCond rule_DIV_184_3 { facts := [.wouldOwePartIIITaxOnS184_2Excess] } = false := by decide
+theorem cond_div_184_4_pos_1 : evalRuleItaDivCond rule_DIV_184_4 { facts := [.concurrenceOfCorpAndAllKnownAddressEntitledShareholders, .electedOnOrBefore30MonthsAfterOriginalDividendPayable] } = true := by decide
+theorem cond_div_184_4_pos_2 : evalRuleItaDivCond rule_DIV_184_4 { facts := [.concurrenceOfCorpAndAllKnownAddressEntitledShareholders, .s184_3ElectionWithAllShareholderConcurrence] } = true := by decide
+theorem cond_div_184_4_neg_1 : evalRuleItaDivCond rule_DIV_184_4 { facts := [.concurrenceOfCorpAndAllKnownAddressEntitledShareholders] } = false := by decide
+theorem cond_div_184_5_pos_1 : evalRuleItaDivCond rule_DIV_184_5 { facts := [.allS184_3DeemedRecipientsPartITaxExemptAtTime, .electedOnOrBefore30MonthsAfterOriginalDividendPayable] } = true := by decide
+theorem cond_div_184_5_neg_1 : evalRuleItaDivCond rule_DIV_184_5 { facts := [.allS184_3DeemedRecipientsPartITaxExemptAtTime] } = false := by decide
+theorem cond_div_185_1_2_pos_1 : evalRuleItaDivCond rule_DIV_185_1_2 { facts := [.madeExcessiveEligibleDividendDesignation, .electedPrescribedMannerWithin90DaysOfPartIII1Notice] } = true := by decide
+theorem cond_div_185_1_2_neg_1 : evalRuleItaDivCond rule_DIV_185_1_2 { facts := [.madeExcessiveEligibleDividendDesignation, .eeddDescribedInS185_1_1b, .electedPrescribedMannerWithin90DaysOfPartIII1Notice] } = false := by decide
+theorem cond_div_185_1_2_neg_2 : evalRuleItaDivCond rule_DIV_185_1_2 { facts := [.madeExcessiveEligibleDividendDesignation] } = false := by decide
+theorem cond_div_185_1_3_pos_1 : evalRuleItaDivCond rule_DIV_185_1_3 { facts := [.concurrenceOfCorpAndAllKnownAddressEntitledShareholders, .electedOnOrBefore30MonthsAfterOriginalDividendPaid] } = true := by decide
+theorem cond_div_185_1_3_pos_2 : evalRuleItaDivCond rule_DIV_185_1_3 { facts := [.concurrenceOfCorpAndAllKnownAddressEntitledShareholders, .s185_1_2ElectionWithAllShareholderConcurrence] } = true := by decide
+theorem cond_div_185_1_3_neg_1 : evalRuleItaDivCond rule_DIV_185_1_3 { facts := [.concurrenceOfCorpAndAllKnownAddressEntitledShareholders] } = false := by decide
+theorem cond_div_185_1_4_pos_1 : evalRuleItaDivCond rule_DIV_185_1_4 { facts := [.allS185_1_2DeemedRecipientsPartITaxExemptAtTime, .electedOnOrBefore30MonthsAfterOriginalDividendPaid] } = true := by decide
+theorem cond_div_185_1_4_neg_1 : evalRuleItaDivCond rule_DIV_185_1_4 { facts := [.allS185_1_2DeemedRecipientsPartITaxExemptAtTime] } = false := by decide
+theorem cond_div_112_1_pos_1 : evalRuleItaDivCond rule_DIV_112_1 { facts := [.corpReceivesTaxableDividendInYear, .payerIsTaxableCanadianCorp] } = true := by decide
+theorem cond_div_112_1_pos_2 : evalRuleItaDivCond rule_DIV_112_1 { facts := [.corpReceivesTaxableDividendInYear, .payerIsResidentCorpControlledByRecipient] } = true := by decide
+theorem cond_div_112_1_neg_1 : evalRuleItaDivCond rule_DIV_112_1 { facts := [.corpReceivesTaxableDividendInYear, .payerIsResidentCorpControlledByRecipient, .payerIsNroOrPartITaxExemptCorp] } = false := by decide
+theorem cond_div_112_1_neg_2 : evalRuleItaDivCond rule_DIV_112_1 { facts := [.corpReceivesTaxableDividendInYear] } = false := by decide
+theorem cond_div_112_2_01_pos_1 : evalRuleItaDivCond rule_DIV_112_2_01 { facts := [.isFinancialInstitutionAtAnyTimeInYear, .shareIsOrWouldBeMarkToMarketPropertyForYear] } = true := by decide
+theorem cond_div_112_2_01_neg_1 : evalRuleItaDivCond rule_DIV_112_2_01 { facts := [.isFinancialInstitutionAtAnyTimeInYear] } = false := by decide
+theorem cond_div_112_2_03_pos_1 : evalRuleItaDivCond rule_DIV_112_2_03 { facts := [.recipientIsInsuranceCorpInYear, .shareHeldForOrdinaryCourseInsuranceContract, .dividendIdentifiedInPartIReturnForYear] } = true := by decide
+theorem cond_div_112_2_03_pos_2 : evalRuleItaDivCond rule_DIV_112_2_03 { facts := [.recipientIsInsuranceCorpInYear, .deemedReceivedViaMftS104_19OnOrdinaryCourseInsuranceUnit, .dividendIdentifiedInPartIReturnForYear] } = true := by decide
+theorem cond_div_112_2_03_neg_1 : evalRuleItaDivCond rule_DIV_112_2_03 { facts := [.recipientIsInsuranceCorpInYear, .shareHeldForOrdinaryCourseInsuranceContract, .shareIsS112_2_02TrackingShare, .dividendIdentifiedInPartIReturnForYear] } = false := by decide
+theorem cond_div_112_2_03_neg_2 : evalRuleItaDivCond rule_DIV_112_2_03 { facts := [.recipientIsInsuranceCorpInYear, .shareHeldForOrdinaryCourseInsuranceContract] } = false := by decide
+theorem cond_div_112_2_1_pos_1 : evalRuleItaDivCond rule_DIV_112_2_1 { facts := [.recipientIsSpecifiedFinancialInstitution, .shareIsTermPreferredShareAtReceipt] } = true := by decide
+theorem cond_div_112_2_1_pos_2 : evalRuleItaDivCond rule_DIV_112_2_1 { facts := [.recipientIsSpecifiedFinancialInstitution, .rfiDividendFromMfcOrIcAfterS131_10Election] } = true := by decide
+theorem cond_div_112_2_1_neg_1 : evalRuleItaDivCond rule_DIV_112_2_1 { facts := [.recipientIsSpecifiedFinancialInstitution, .shareIsTermPreferredShareAtReceipt, .shareNotAcquiredInOrdinaryCourseOfBusiness] } = false := by decide
+theorem cond_div_112_2_21_pos_1 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.shareIsS248_1TermPreferredParaE] } = true := by decide
+theorem cond_div_112_2_21_pos_2 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.listedPost19871215ShareGuaranteedByIssuerOrRelated] } = true := by decide
+theorem cond_div_112_2_21_pos_3 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.shareNotAcquiredInOrdinaryCourseOfBusiness, .guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness, .issuerRelatedAtPaymentToBothCorpAndGuarantor] } = true := by decide
+theorem cond_div_112_2_21_neg_1 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.listedPost19871215ShareGuaranteedByIssuerOrRelated, .moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified] } = false := by decide
+theorem cond_div_112_2_21_neg_2 : evalRuleItaDivCond rule_DIV_112_2_21 {} = false := by decide
+theorem cond_div_112_2_3_pos_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfParticularCorpInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_pos_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_pos_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_neg_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock] } = false := by decide
+theorem cond_div_112_2_3_neg_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfParticularCorpInRespectOfShare] } = false := by decide
+theorem cond_div_112_2_5_pos_1 : evalRuleItaDivCond rule_DIV_112_2_5 { facts := [.dividendReceivedOnShare, .shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome, .singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2] } = true := by decide
+theorem cond_div_112_2_5_neg_1 : evalRuleItaDivCond rule_DIV_112_2_5 { facts := [.dividendReceivedOnShare, .shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome] } = false := by decide
+theorem cond_div_112_3_01_pos_1 : evalRuleItaDivCond rule_DIV_112_3_01 { facts := [.dividendIsQualifiedDividend, .taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt, .taxpayerOwnedShare365DaysBeforeDisposition] } = true := by decide
+theorem cond_div_112_3_01_neg_1 : evalRuleItaDivCond rule_DIV_112_3_01 { facts := [.dividendIsQualifiedDividend, .taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt] } = false := by decide
+theorem cond_div_112_3_11_pos_1 : evalRuleItaDivCond rule_DIV_112_3_11 { facts := [.dividendIsQualifiedDividend, .partnershipTaxpayerAndNonArmsLengthHeldLe5PctAtReceipt, .partnershipHeldShare365DaysBeforeDisposition] } = true := by decide
+theorem cond_div_112_3_11_neg_1 : evalRuleItaDivCond rule_DIV_112_3_11 { facts := [.dividendIsQualifiedDividend, .partnershipTaxpayerAndNonArmsLengthHeldLe5PctAtReceipt] } = false := by decide
+theorem cond_div_112_3_12_pos_1 : evalRuleItaDivCond rule_DIV_112_3_12 { facts := [.taxableDividendDesignatedUnderS104_19ToPartnershipOrTrust, .trustEstablishesDividendReceivedByNonTrustIndividual] } = true := by decide
+theorem cond_div_112_3_12_neg_1 : evalRuleItaDivCond rule_DIV_112_3_12 { facts := [.taxableDividendDesignatedUnderS104_19ToPartnershipOrTrust] } = false := by decide
+theorem cond_div_112_3_31_pos_1 : evalRuleItaDivCond rule_DIV_112_3_31 { facts := [.dividendIsQualifiedDividend, .trustOwnedShare365DaysBeforeDisposition, .designatedUnderS104_19Or20ToBeneficiary, .trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt] } = true := by decide
+theorem cond_div_112_3_31_pos_2 : evalRuleItaDivCond rule_DIV_112_3_31 { facts := [.dividendIsQualifiedDividend, .trustOwnedShare365DaysBeforeDisposition, .trustAndTrustNalOwnedLe5PctAtReceipt] } = true := by decide
+theorem cond_div_112_3_31_neg_1 : evalRuleItaDivCond rule_DIV_112_3_31 { facts := [.dividendIsQualifiedDividend, .trustOwnedShare365DaysBeforeDisposition, .designatedUnderS104_19Or20ToBeneficiary, .trustAndTrustNalOwnedLe5PctAtReceipt] } = false := by decide
+theorem cond_div_112_3_32_pos_1 : evalRuleItaDivCond rule_DIV_112_3_32 { facts := [.qualifiedTaxableDividendDesignatedUnderS104_19ToCorpPartnershipOrTrust, .trustEstablishesDividendReceivedByNonTrustIndividual] } = true := by decide
+theorem cond_div_112_3_32_pos_2 : evalRuleItaDivCond rule_DIV_112_3_32 { facts := [.qualifiedTaxableDividendDesignatedUnderS104_19ToCorpPartnershipOrTrust, .trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt, .trustOwnedShare365DaysBeforeDisposition] } = true := by decide
+theorem cond_div_112_3_32_neg_1 : evalRuleItaDivCond rule_DIV_112_3_32 { facts := [.qualifiedTaxableDividendDesignatedUnderS104_19ToCorpPartnershipOrTrust, .trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt] } = false := by decide
+theorem cond_div_112_4_01_pos_1 : evalRuleItaDivCond rule_DIV_112_4_01 { facts := [.dividendIsQualifiedDividend, .taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt, .taxpayerOwnedShare365DaysBeforeDisposition] } = true := by decide
+theorem cond_div_112_4_01_neg_1 : evalRuleItaDivCond rule_DIV_112_4_01 { facts := [.dividendIsQualifiedDividend, .taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt] } = false := by decide
+theorem cond_div_112_4_11_pos_1 : evalRuleItaDivCond rule_DIV_112_4_11 { facts := [.dividendIsQualifiedDividend, .shareholderAndNonArmsLengthHeldLe5PctAtReceipt, .shareholderHeldShare365DaysEndingAtS112_4_1Time] } = true := by decide
+theorem cond_div_112_4_11_neg_1 : evalRuleItaDivCond rule_DIV_112_4_11 { facts := [.dividendIsQualifiedDividend, .shareholderAndNonArmsLengthHeldLe5PctAtReceipt] } = false := by decide
+theorem cond_div_112_4_21_pos_1 : evalRuleItaDivCond rule_DIV_112_4_21 { facts := [.dividendIsQualifiedDividend, .trustAndTrustNalOwnedLe5PctAtReceipt, .trustOwnedShare365DaysBeforeDisposition] } = true := by decide
+theorem cond_div_112_4_21_neg_1 : evalRuleItaDivCond rule_DIV_112_4_21 { facts := [.dividendIsQualifiedDividend, .trustAndTrustNalOwnedLe5PctAtReceipt] } = false := by decide
+theorem cond_div_112_4_22_pos_1 : evalRuleItaDivCond rule_DIV_112_4_22 { facts := [.dividendIsQualifiedDividend, .trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt, .trustOwnedShare365DaysBeforeDisposition] } = true := by decide
+theorem cond_div_112_4_22_neg_1 : evalRuleItaDivCond rule_DIV_112_4_22 { facts := [.dividendIsQualifiedDividend, .trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt] } = false := by decide
+theorem cond_div_112_5_pos_1 : evalRuleItaDivCond rule_DIV_112_5 { facts := [.isFinancialInstitutionInYear, .shareIsMarkToMarketPropertyForYear, .receivedDividendWhenHoldingGt5PctWithNal] } = true := by decide
+theorem cond_div_112_5_pos_2 : evalRuleItaDivCond rule_DIV_112_5 { facts := [.isFinancialInstitutionInYear, .shareIsMarkToMarketPropertyForYear, .receivedDividendUnderS84_3] } = true := by decide
+theorem cond_div_112_5_neg_1 : evalRuleItaDivCond rule_DIV_112_5 { facts := [.isFinancialInstitutionInYear, .shareIsMarkToMarketPropertyForYear] } = false := by decide
+theorem cond_div_112_5_1_pos_1 : evalRuleItaDivCond rule_DIV_112_5_1 { facts := [.actualShareDisposition, .taxYearBeginsAfterOctober1994, .isFinancialInstitutionInYear, .shareIsMarkToMarketPropertyForYear] } = true := by decide
+theorem cond_div_112_5_1_neg_1 : evalRuleItaDivCond rule_DIV_112_5_1 { facts := [.actualShareDisposition, .taxpayerHeldShare365DaysBeforeDisposition, .taxYearBeginsAfterOctober1994, .isFinancialInstitutionInYear, .shareIsMarkToMarketPropertyForYear] } = false := by decide
+theorem cond_div_112_5_21_pos_1 : evalRuleItaDivCond rule_DIV_112_5_21 { facts := [.taxpayerHeldShare365DaysBeforeDisposition] } = true := by decide
+theorem cond_div_112_5_21_neg_1 : evalRuleItaDivCond rule_DIV_112_5_21 { facts := [.receivedDividendUnderS84_3, .taxpayerHeldShare365DaysBeforeDisposition] } = false := by decide
+theorem cond_div_112_5_21_neg_2 : evalRuleItaDivCond rule_DIV_112_5_21 { facts := [.receivedDividendWhenHoldingGt5PctWithNal, .taxpayerHeldShare365DaysBeforeDisposition] } = false := by decide
+theorem cond_div_112_5_21_neg_3 : evalRuleItaDivCond rule_DIV_112_5_21 {} = false := by decide
+theorem cond_div_112_5_3_pos_1 : evalRuleItaDivCond rule_DIV_112_5_3 { facts := [.determiningCostOnDeemedReacquisitionAfterDeemedDisposition] } = true := by decide
+theorem cond_div_112_5_3_neg_1 : evalRuleItaDivCond rule_DIV_112_5_3 {} = false := by decide
+theorem cond_div_112_5_5_pos_1 : evalRuleItaDivCond rule_DIV_112_5_5 { facts := [.taxYearBeginsAfterOctober1994, .shareIsMarkToMarketPropertyForYear, .isFinancialInstitutionInYear] } = true := by decide
+theorem cond_div_112_5_5_pos_2 : evalRuleItaDivCond rule_DIV_112_5_5 { facts := [.taxYearBeginsAfterOctober1994, .s112_5_2AppliesToDisposition] } = true := by decide
+theorem cond_div_112_5_5_neg_1 : evalRuleItaDivCond rule_DIV_112_5_5 { facts := [.shareIsMarkToMarketPropertyForYear, .isFinancialInstitutionInYear] } = false := by decide
+theorem cond_div_112_5_6_pos_1 : evalRuleItaDivCond rule_DIV_112_5_6 { facts := [.dispositionUnderS142_5_2InYearIncluding19941031] } = true := by decide
+theorem cond_div_112_5_6_pos_2 : evalRuleItaDivCond rule_DIV_112_5_6 { facts := [.dispositionUnderS142_6_1bAfter19941030] } = true := by decide
+theorem cond_div_112_5_6_pos_3 : evalRuleItaDivCond rule_DIV_112_5_6 { facts := [.taxYearBeginsAfterOctober1994, .shareIsMarkToMarketPropertyForYear, .isFinancialInstitutionInYear] } = true := by decide
+theorem cond_div_112_5_6_neg_1 : evalRuleItaDivCond rule_DIV_112_5_6 { facts := [.shareIsMarkToMarketPropertyForYear, .isFinancialInstitutionInYear] } = false := by decide
+theorem cond_div_112_9_pos_1 : evalRuleItaDivCond rule_DIV_112_9 { facts := [.propertyOwnedInRespectOfSyntheticDispositionArrangement, .ownedProperty365DaysBeforeSyntheticDispositionPeriod] } = true := by decide
+theorem cond_div_112_9_neg_1 : evalRuleItaDivCond rule_DIV_112_9 { facts := [.propertyOwnedInRespectOfSyntheticDispositionArrangement] } = false := by decide
+theorem cond_div_112_9_1_pos_1 : evalRuleItaDivCond rule_DIV_112_9_1 { facts := [.forPurposeOfS112_5_21b, .dividendOnS112_5_2ParaB_aShare, .receivedDuringSyntheticDispositionPeriod] } = true := by decide
+theorem cond_div_112_9_1_neg_1 : evalRuleItaDivCond rule_DIV_112_9_1 { facts := [.forPurposeOfS112_5_21b, .dividendOnS112_5_2ParaB_aShare] } = false := by decide
+theorem cond_div_112_11_pos_1 : evalRuleItaDivCond rule_DIV_112_11 { facts := [.partnershipInterestIsNonCapitalProperty, .partnershipRealizedCorporateShareLossInCurrentOrPriorPeriod, .lossNotPreviouslyReducedPartnershipInterestCost] } = true := by decide
+theorem cond_div_112_11_neg_1 : evalRuleItaDivCond rule_DIV_112_11 { facts := [.partnershipInterestIsNonCapitalProperty, .partnershipRealizedCorporateShareLossInCurrentOrPriorPeriod] } = false := by decide
+theorem cond_div_112_13_pos_1 : evalRuleItaDivCond rule_DIV_112_13 { facts := [.transfereeAcquiresPartnershipInterestFromTransferor, .transferorHadS112_11CostDeductionNotSubjectToS112_3_1] } = true := by decide
+theorem cond_div_112_13_neg_1 : evalRuleItaDivCond rule_DIV_112_13 { facts := [.transfereeAcquiresPartnershipInterestFromTransferor] } = false := by decide
+theorem cond_div_129_1b_pos_1 : evalRuleItaDivCond rule_DIV_129_1B { facts := [.paidTaxableDividendsWhilePrivateOrS186_5, .writtenApplicationMadeWithinS152_4Or4_31Period], yearsAfterYearEnd := 3 } = true := by decide
+theorem cond_div_129_1b_neg_1 : evalRuleItaDivCond rule_DIV_129_1B { facts := [.paidTaxableDividendsWhilePrivateOrS186_5, .writtenApplicationMadeWithinS152_4Or4_31Period], yearsAfterYearEnd := 4 } = false := by decide
+theorem cond_div_129_1b_neg_2 : evalRuleItaDivCond rule_DIV_129_1B { facts := [.paidTaxableDividendsWhilePrivateOrS186_5], yearsAfterYearEnd := 3 } = false := by decide
+theorem cond_div_129_1_1_pos_1 : evalRuleItaDivCond rule_DIV_129_1_1 { facts := [.shareholderControlledCorpUnderS186_2AtDividendTime, .controllingShareholderWasBankruptInCorpTaxYear], year := 1978 } = true := by decide
+theorem cond_div_129_1_1_neg_1 : evalRuleItaDivCond rule_DIV_129_1_1 { facts := [.shareholderControlledCorpUnderS186_2AtDividendTime, .controllingShareholderWasBankruptInCorpTaxYear], year := 1977 } = false := by decide
+theorem cond_div_129_1_1_neg_2 : evalRuleItaDivCond rule_DIV_129_1_1 { facts := [.shareholderControlledCorpUnderS186_2AtDividendTime], year := 1978 } = false := by decide
+theorem cond_div_129_2_pos_1 : evalRuleItaDivCond rule_DIV_129_2 { facts := [.entitledToS129_1DividendRefund, .liableOrAboutToBecomeLiableUnderAct] } = true := by decide
+theorem cond_div_129_2_neg_1 : evalRuleItaDivCond rule_DIV_129_2 { facts := [.entitledToS129_1DividendRefund] } = false := by decide
+theorem cond_div_129_2_1_pos_1 : evalRuleItaDivCond rule_DIV_129_2_1 { facts := [.dividendRefundPaidOrAppliedToLiability] } = true := by decide
+theorem cond_div_129_2_1_neg_1 : evalRuleItaDivCond rule_DIV_129_2_1 {} = false := by decide
+theorem cond_div_129_2_2b_pos_1 : evalRuleItaDivCond rule_DIV_129_2_2B { facts := [.interestPaidOrAppliedUnderS129_2_1, .dividendRefundSubsequentlyDeterminedLower] } = true := by decide
+theorem cond_div_129_2_2b_neg_1 : evalRuleItaDivCond rule_DIV_129_2_2B { facts := [.interestPaidOrAppliedUnderS129_2_1] } = false := by decide
+theorem cond_div_129_4_1_pos_1 : evalRuleItaDivCond rule_DIV_129_4_1 { facts := [.hasPartIVTaxPayableForYear, .claimedLossesUnderS186_1cOrD, .wouldHaveBothErdtohParaAAndNerdtohParaBAbsentS186_1cOrD] } = true := by decide
+theorem cond_div_129_4_1_neg_1 : evalRuleItaDivCond rule_DIV_129_4_1 { facts := [.hasPartIVTaxPayableForYear, .claimedLossesUnderS186_1cOrD] } = false := by decide
+theorem cond_div_129_5_1_pos_1 : evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear, .newCorpFirstYearSubjectToS129_4Erdtoh] } = true := by decide
+theorem cond_div_129_5_1_neg_1 : evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear] } = false := by decide
+theorem cond_div_129_6a_pos_1 : evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972, .amountWouldOtherwiseBeCanadianPropertyIncome] } = true := by decide
+theorem cond_div_129_6a_neg_1 : evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972] } = false := by decide
+theorem cond_div_186_1_exempt_pos_1 : evalRuleItaDivCond rule_DIV_186_1_EXEMPT { facts := [.corpWasBankruptAtAnyTimeInYear] } = true := by decide
+theorem cond_div_186_1_exempt_pos_2 : evalRuleItaDivCond rule_DIV_186_1_EXEMPT { facts := [.corpWasEnumeratedFinancialOrPrescribedInstitutionThroughoutYear] } = true := by decide
+theorem cond_div_186_1_exempt_neg_1 : evalRuleItaDivCond rule_DIV_186_1_EXEMPT {} = false := by decide
+theorem cond_div_187_1_pos_1 : evalRuleItaDivCond rule_DIV_187_1 { facts := [.liableForPartIVTaxOnDividendReceivedInYear] } = true := by decide
+theorem cond_div_187_1_neg_1 : evalRuleItaDivCond rule_DIV_187_1 {} = false := by decide
+theorem cond_div_187_2_pos_1 : evalRuleItaDivCond rule_DIV_187_2 { facts := [.liableForPartIVTax, .failedToPayPartIVTaxByRequiredDay] } = true := by decide
+theorem cond_div_187_2_neg_1 : evalRuleItaDivCond rule_DIV_187_2 { facts := [.liableForPartIVTax] } = false := by decide
 
 end CaLaw.Rules.DividendsIntegration
 

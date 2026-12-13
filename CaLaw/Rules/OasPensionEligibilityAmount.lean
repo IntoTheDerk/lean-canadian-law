@@ -2,7 +2,7 @@
 -- Old Age Security Act (O-9): rules block oas-pension-eligibility-amount,
 -- The pension: eligibility, residence, amount and deferral (Part I ss. 3-7.1,
 -- closed over the live s. 2 and s. 2.1(1) definitions they use; s. 2.2 repealed).
--- Design Plan v2 marked debt: cond := none (prose-encoded stage; 92 prose conditions across 36 rules).
+-- Design Plan v2 stage: logic-lifted under Lift claim #959: all 92 prose conditions across 36 rules carry typed oasPensionCond values; the prose stays in conditions.
 import CaLaw.Rules
 
 set_option maxRecDepth 8192
@@ -98,7 +98,8 @@ def rule_OASP_2_FIRST_ADJ_Q : Rule :=
     quote := "first adjustment quarter , in relation to a payment quarter, means, (a) if the payment quarter commences on the first day of April in a payment period, the period of three months commencing on the first day of November immediately before that first day of April,",
     formula := none,
     amounts := [("adjustment_quarter_months", ⟨3, 1⟩)],
-    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PAYMENT-PERIOD"] }
+    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PAYMENT-PERIOD"],
+    oasPensionCond := some (.paymentQuarterIsSpecified) }
 
 def rule_OASP_2_MINISTER : Rule :=
   { id := "OASP-2-MINISTER",
@@ -126,7 +127,8 @@ def rule_OASP_2_PAYMENT_PERIOD : Rule :=
     quote := "payment period , in relation to a month, means (a) the fiscal year that includes the month, where the month is before April, 1998, (b) the period that begins on April 1, 1998 and ends on June 30, 1999, where that period includes the month, and (c) the period after June 30, 1999 that begins on July 1 of one year and ends on June 30 of the next year, where that period includes the month;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    oasPensionCond := some (.or (.or (.yyyymmBefore 199804) (.yyyymmInRange 199804 199907)) (.yyyymmAfter 199906)) }
 
 def rule_OASP_2_PAYMENT_QUARTER : Rule :=
   { id := "OASP-2-PAYMENT-QUARTER",
@@ -196,7 +198,8 @@ def rule_OASP_2_SECOND_ADJ_Q : Rule :=
     quote := "second adjustment quarter , in relation to a payment quarter, means, (a) if the payment quarter commences on the first day of April in a payment period, the period of three months commencing on the first day of August immediately before that first day of April,",
     formula := none,
     amounts := [("adjustment_quarter_months", ⟨3, 1⟩)],
-    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PAYMENT-PERIOD"] }
+    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PAYMENT-PERIOD"],
+    oasPensionCond := some (.paymentQuarterIsSpecified) }
 
 def rule_OASP_2_SUPPLEMENT : Rule :=
   { id := "OASP-2-SUPPLEMENT",
@@ -224,7 +227,8 @@ def rule_OASP_2_1_1 : Rule :=
     quote := "In this Act, a reference to the amount of a full monthly pension means the amount of a full monthly pension, as it is calculated in accordance with section 7, that has not been increased under subsection 7.1(1) or (2).",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-PENSION", "OASP-7-1", "OASP-7-2", "OASP-7-3", "OASP-7-5"] }
+    defLinks := ["OASP-2-PENSION", "OASP-7-1", "OASP-7-2", "OASP-7-3", "OASP-7-5"],
+    oasPensionCond := some (.and (.hasFact .fullPensionCalculatedUnderSection7) (.hasFact .fullAmountExcludesS7_1DeferralIncrease)) }
 
 def rule_OASP_3_1A : Rule :=
   { id := "OASP-3-1A",
@@ -241,7 +245,8 @@ def rule_OASP_3_1A : Rule :=
     quote := "Subject to this Act and the regulations, a full monthly pension may be paid to (a) every person who was a pensioner on July 1, 1977;",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-PENSION", "OASP-2-PENSIONER"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-PENSIONER"],
+    oasPensionCond := some (.hasFact .wasPensionerOn19770701) }
 
 def rule_OASP_3_1B : Rule :=
   { id := "OASP-3-1B",
@@ -258,7 +263,8 @@ def rule_OASP_3_1B : Rule :=
     quote := "(b) every person who (i) on July 1, 1977 was not a pensioner but had attained twenty-five years of age and resided in Canada or, if that person did not reside in Canada, had resided in Canada for any period after attaining eighteen years of age or possessed a valid immigration visa, (ii) has attained sixty-five years of age, and (iii) has resided in Canada for the ten years immediately preceding the day on which that person’s application is approved or, if that person has not so resided, has, after attaining eighteen years of age, been present in Canada prior to those ten years for an aggregate period at least equal to three times the aggregate periods of absence from Canada during those ten years, and has resided in Canada for at least one year immediately preceding the day on which that person’s application is approved;",
     formula := none,
     amounts := [("qualifying_age_1977_years", ⟨25, 1⟩), ("min_residence_age_years", ⟨18, 1⟩), ("pension_age_years", ⟨65, 1⟩), ("preceding_residence_years", ⟨10, 1⟩), ("presence_to_absence_multiplier", ⟨3, 1⟩), ("min_final_residence_years", ⟨1, 1⟩)],
-    defLinks := ["OASP-2-PENSION", "OASP-2-PENSIONER", "OASP-2-APPLICATION"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-PENSIONER", "OASP-2-APPLICATION"],
+    oasPensionCond := some (.and (.and (.and (.and (.not (.hasFact .wasPensionerOn19770701)) (.ageOn19770701AtLeast 25)) (.or (.or (.hasFact .residedInCanadaOn19770701) (.hasFact .residedInCanadaAfter18Before19770701)) (.hasFact .heldValidImmigrationVisaOn19770701))) (.ageAtLeast 65)) (.or (.hasFact .residedInCanada10YearsPrecedingApproval) (.and (.presenceAtLeast3xAbsence) (.hasFact .residedInCanada1YearPrecedingApproval)))) }
 
 def rule_OASP_3_1C : Rule :=
   { id := "OASP-3-1C",
@@ -275,7 +281,8 @@ def rule_OASP_3_1C : Rule :=
     quote := "(c) every person who (i) was not a pensioner on July 1, 1977, (ii) has attained sixty-five years of age, and (iii) has resided in Canada after attaining eighteen years of age and prior to the day on which that person’s application is approved for an aggregate period of at least forty years.",
     formula := none,
     amounts := [("pension_age_years", ⟨65, 1⟩), ("min_residence_age_years", ⟨18, 1⟩), ("full_pension_residence_years", ⟨40, 1⟩)],
-    defLinks := ["OASP-2-PENSION", "OASP-2-PENSIONER", "OASP-2-APPLICATION"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-PENSIONER", "OASP-2-APPLICATION"],
+    oasPensionCond := some (.and (.and (.not (.hasFact .wasPensionerOn19770701)) (.ageAtLeast 65)) (.canadaResYearsAtLeast 40)) }
 
 def rule_OASP_3_2 : Rule :=
   { id := "OASP-3-2",
@@ -292,7 +299,8 @@ def rule_OASP_3_2 : Rule :=
     quote := "Subject to this Act and the regulations, a partial monthly pension may be paid for any month in a payment quarter to every person who is not eligible for a full monthly pension under subsection (1) and (a) has attained sixty-five years of age; and (b) has resided in Canada after attaining eighteen years of age and prior to the day on which that person’s application is approved for an aggregate period of at least ten years but less than forty years and, where that aggregate period is less than twenty years, was resident in Canada on the day preceding the day on which that person’s application is approved.",
     formula := none,
     amounts := [("pension_age_years", ⟨65, 1⟩), ("min_residence_age_years", ⟨18, 1⟩), ("min_partial_residence_years", ⟨10, 1⟩), ("portable_residence_years", ⟨20, 1⟩), ("max_partial_residence_exclusive_years", ⟨40, 1⟩)],
-    defLinks := ["OASP-2-PENSION", "OASP-2-PAYMENT-QUARTER", "OASP-2-APPLICATION"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-PAYMENT-QUARTER", "OASP-2-APPLICATION"],
+    oasPensionCond := some (.and (.and (.and (.and (.not (.hasFact .eligibleForFullPensionUnderS3_1)) (.ageAtLeast 65)) (.canadaResYearsAtLeast 10)) (.canadaResYearsBelow 40)) (.residenceDayBeforeApprovalGate)) }
 
 def rule_OASP_3_3 : Rule :=
   { id := "OASP-3-3",
@@ -308,7 +316,8 @@ def rule_OASP_3_3 : Rule :=
     quote := "Subject to subsection 7.1(3), the amount of a partial monthly pension, for any month, shall bear the same relation to the amount of the full monthly pension for that month as the aggregate period that the applicant has resided in Canada after attaining 18 years of age and before the day on which the application is approved, determined in accordance with subsection (4), bears to 40 years.",
     formula := some (Expr.mul (Expr.rate ⟨1, 40⟩ (Expr.var "yearsResidedRounded")) (Expr.var "fullMonthlyPension")),
     amounts := [("min_residence_age_years", ⟨18, 1⟩), ("partial_pension_denominator_years", ⟨40, 1⟩), ("partial_pension_unit_fraction", ⟨1, 40⟩)],
-    defLinks := ["OASP-2-PENSION", "OASP-2.1-1", "OASP-2-APPLICANT", "OASP-2-APPLICATION", "OASP-3-4"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2.1-1", "OASP-2-APPLICANT", "OASP-2-APPLICATION", "OASP-3-4"],
+    oasPensionCond := some (.and (.hasFact .yearsResidedRoundedPerS3_4) (.hasFact .fullMonthlyPensionUnderS7Per2_1_1)) }
 
 def rule_OASP_3_4 : Rule :=
   { id := "OASP-3-4",
@@ -322,7 +331,8 @@ def rule_OASP_3_4 : Rule :=
     quote := "For the purpose of calculating the amount of a partial monthly pension under subsection (3), the aggregate period described in that subsection shall be rounded to the lower multiple of a year when it is not a multiple of a year.",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-PENSION"] }
+    defLinks := ["OASP-2-PENSION"],
+    oasPensionCond := some (.and (.hasFact .calculatingPartialPensionUnderS3_3) (.residenceAggregateNotWholeYears)) }
 
 def rule_OASP_3_5 : Rule :=
   { id := "OASP-3-5",
@@ -336,7 +346,8 @@ def rule_OASP_3_5 : Rule :=
     quote := "Once a person’s application for a partial monthly pension has been approved, the amount of monthly pension payable to that person under this Part may not be increased on the basis of subsequent periods of residence in Canada.",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-APPLICATION", "OASP-2-PENSION"] }
+    defLinks := ["OASP-2-APPLICATION", "OASP-2-PENSION"],
+    oasPensionCond := some (.and (.hasFact .partialPensionApplicationApproved) (.hasFact .increaseBasedOnPostApprovalResidence)) }
 
 def rule_OASP_4_1 : Rule :=
   { id := "OASP-4-1",
@@ -354,7 +365,8 @@ def rule_OASP_4_1 : Rule :=
     quote := "A person who was not a pensioner on July 1, 1977 is eligible for a pension under this Part only if (a) on the day preceding the day on which that person’s application is approved that person is a Canadian citizen or, if not, is legally resident in Canada; or (b) on the day preceding the day that person ceased to reside in Canada that person was a Canadian citizen or, if not, was legally resident in Canada.",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-PENSIONER", "OASP-2-PENSION", "OASP-2-APPLICATION"] }
+    defLinks := ["OASP-2-PENSIONER", "OASP-2-PENSION", "OASP-2-APPLICATION"],
+    oasPensionCond := some (.and (.not (.hasFact .wasPensionerOn19770701)) (.or (.or (.hasFact .citizenOnDayPrecedingApproval) (.hasFact .legallyResidentInCanadaOnDayPrecedingApproval)) (.or (.hasFact .citizenOnDayPrecedingCeasingResidence) (.hasFact .legallyResidentInCanadaOnDayPrecedingCeasingResidence)))) }
 
 def rule_OASP_4_2 : Rule :=
   { id := "OASP-4-2",
@@ -368,7 +380,8 @@ def rule_OASP_4_2 : Rule :=
     quote := "The Governor in Council may make regulations respecting the meaning of legal residence for the purposes of subsection (1).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    oasPensionCond := some (.hasFact .regulationsMadeForS4_1Purposes) }
 
 def rule_OASP_4_d1 : Rule :=
   { id := "OASP-4.1",
@@ -385,7 +398,8 @@ def rule_OASP_4_d1 : Rule :=
     quote := "If the Minister intends to waive the requirement for an application in respect of a person under subsection 5(4) and the information available to the Minister under this Act with respect to that person includes the prescribed information, the person is presumed, in the absence of evidence to the contrary, to have met the requirements of (a) subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b); or (b) paragraph 4(1)(a) or (b).",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-MINISTER", "OASP-2-APPLICATION", "OASP-2-PRESCRIBED"] }
+    defLinks := ["OASP-2-MINISTER", "OASP-2-APPLICATION", "OASP-2-PRESCRIBED"],
+    oasPensionCond := some (.and (.and (.hasFact .ministerIntendsToWaiveApplicationUnderS5_4) (.hasFact .availableInfoIncludesPrescribedInfo)) (.hasFact .noEvidenceToTheContrary)) }
 
 def rule_OASP_5_1A : Rule :=
   { id := "OASP-5-1A",
@@ -399,7 +413,8 @@ def rule_OASP_5_1A : Rule :=
     quote := "No pension may be paid to any person unless that person is qualified under subsection 3(1) or (2), an application therefor has been made by or on behalf of that person and the application has been approved,",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION"],
+    oasPensionCond := some (.or (.or (.not (.hasFact .qualifiedUnderS3_1OrS3_2)) (.not (.hasFact .applicationMadeOrDeemedOrWaived))) (.not (.hasFact .applicationApproved))) }
 
 def rule_OASP_5_1B : Rule :=
   { id := "OASP-5-1B",
@@ -415,7 +430,8 @@ def rule_OASP_5_1B : Rule :=
     quote := "except as provided in this Act, no pension may be paid to any person in respect of any period prior to the day on which that person’s application is approved.",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION"],
+    oasPensionCond := some (.and (.periodBeforeApprovalDay) (.not (.hasFact .statutoryExceptionAuthorizesPriorPayment))) }
 
 def rule_OASP_5_2 : Rule :=
   { id := "OASP-5-2",
@@ -432,7 +448,8 @@ def rule_OASP_5_2 : Rule :=
     quote := "Where an allowance ceases to be payable to a person by reason of that person having reached sixty-five years of age, the Minister may deem an application under subsection (1) to have been made by that person and approved, on the day on which the person reached that age.",
     formula := none,
     amounts := [("qualifying_age_years", ⟨65, 1⟩)],
-    defLinks := ["OASP-2-ALLOWANCE", "OASP-2-MINISTER", "OASP-2-APPLICATION"] }
+    defLinks := ["OASP-2-ALLOWANCE", "OASP-2-MINISTER", "OASP-2-APPLICATION"],
+    oasPensionCond := some (.and (.hasFact .allowanceCeasedPayableUnderPartIII) (.hasFact .cessationByReasonOfAttaining65)) }
 
 def rule_OASP_5_3 : Rule :=
   { id := "OASP-5-3",
@@ -446,7 +463,8 @@ def rule_OASP_5_3 : Rule :=
     quote := "No pension may be paid in respect of a period of incarceration — exclusive of the first month of that period — to a person who is subject to a sentence of imprisonment (a) that is to be served in a penitentiary by virtue of any Act of Parliament; or (b) that exceeds 90 days and is to be served in a prison, as defined in subsection 2(1) of the Prisons and Reformatories Act , if the government of the province in which the prison is located has entered into an agreement under section 41 of the Department of Employment and Social Development Act .",
     formula := none,
     amounts := [("excluded_initial_months", ⟨1, 1⟩), ("provincial_prison_min_days", ⟨90, 1⟩)],
-    defLinks := ["OASP-2-PENSION"] }
+    defLinks := ["OASP-2-PENSION"],
+    oasPensionCond := some (.and (.incarcerationMonthBeyondFirst) (.or (.hasFact .federalPenitentiarySentence) (.and (.prisonSentenceDaysAbove 90) (.hasFact .provincialAgreementUnderDesdaS41)))) }
 
 def rule_OASP_5_4 : Rule :=
   { id := "OASP-5-4",
@@ -462,7 +480,8 @@ def rule_OASP_5_4 : Rule :=
     quote := "The Minister may, on the day on which a person attains 65 years of age, waive the requirement referred to in subsection (1) for an application if the Minister is satisfied, based on information that is available to him or her under this Act, that the person is qualified under subsection 3(1) or (2) for the payment of a pension.",
     formula := none,
     amounts := [("qualifying_age_years", ⟨65, 1⟩)],
-    defLinks := ["OASP-2-MINISTER", "OASP-2-APPLICATION", "OASP-2-PENSION"] }
+    defLinks := ["OASP-2-MINISTER", "OASP-2-APPLICATION", "OASP-2-PENSION"],
+    oasPensionCond := some (.and (.hasFact .waiverExercisedOnDayAttains65) (.hasFact .ministerSatisfiedOnDayAttains65OfQualification)) }
 
 def rule_OASP_5_5 : Rule :=
   { id := "OASP-5-5",
@@ -476,7 +495,8 @@ def rule_OASP_5_5 : Rule :=
     quote := "If the Minister intends to waive the requirement for an application in respect of a person, the Minister shall notify the person in writing of that intention and provide them with the information on which the Minister intends to rely to approve the payment of a pension.",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-MINISTER", "OASP-2-APPLICATION", "OASP-2-PENSION"] }
+    defLinks := ["OASP-2-MINISTER", "OASP-2-APPLICATION", "OASP-2-PENSION"],
+    oasPensionCond := some (.hasFact .ministerIntendsToWaiveApplicationUnderS5_4) }
 
 def rule_OASP_5_6 : Rule :=
   { id := "OASP-5-6",
@@ -490,7 +510,8 @@ def rule_OASP_5_6 : Rule :=
     quote := "The person shall, before the day on which they attain 65 years of age, file with the Minister a statement in which the person corrects any inaccuracies in the information provided by the Minister under subsection (5).",
     formula := none,
     amounts := [("qualifying_age_years", ⟨65, 1⟩)],
-    defLinks := ["OASP-2-MINISTER"] }
+    defLinks := ["OASP-2-MINISTER"],
+    oasPensionCond := some (.and (.hasFact .beforeDayAttains65) (.hasFact .inaccuraciesInMinisterInfoUnderS5_5)) }
 
 def rule_OASP_5_7 : Rule :=
   { id := "OASP-5-7",
@@ -504,7 +525,8 @@ def rule_OASP_5_7 : Rule :=
     quote := "The person may, before the day on which they attain 65 years of age, decline a waiver of the requirement for an application by notifying the Minister in writing of their decision to do so.",
     formula := none,
     amounts := [("qualifying_age_years", ⟨65, 1⟩)],
-    defLinks := ["OASP-2-APPLICATION", "OASP-2-MINISTER"] }
+    defLinks := ["OASP-2-APPLICATION", "OASP-2-MINISTER"],
+    oasPensionCond := some (.and (.hasFact .beforeDayAttains65) (.hasFact .personDeclinesWaiverInWriting)) }
 
 def rule_OASP_5_8 : Rule :=
   { id := "OASP-5-8",
@@ -520,7 +542,8 @@ def rule_OASP_5_8 : Rule :=
     quote := "Even if the requirement for an application is intended to be waived in respect of a person under subsection (4), the Minister may, before the day on which the person attains 65 years of age, require that the person make an application for payment of a pension and, in that case, the Minister shall notify the person in writing of that requirement.",
     formula := none,
     amounts := [("qualifying_age_years", ⟨65, 1⟩)],
-    defLinks := ["OASP-2-APPLICATION", "OASP-2-MINISTER", "OASP-2-PENSION"] }
+    defLinks := ["OASP-2-APPLICATION", "OASP-2-MINISTER", "OASP-2-PENSION"],
+    oasPensionCond := some (.hasFact .beforeDayAttains65) }
 
 def rule_OASP_5_1_1 : Rule :=
   { id := "OASP-5.1-1",
@@ -534,7 +557,8 @@ def rule_OASP_5_1_1 : Rule :=
     quote := "An applicant may withdraw an application for a pension by giving a written notice of their withdrawal to the Minister at any time before payment of the pension commences.",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-APPLICANT", "OASP-2-APPLICATION", "OASP-2-PENSION", "OASP-2-MINISTER"] }
+    defLinks := ["OASP-2-APPLICANT", "OASP-2-APPLICATION", "OASP-2-PENSION", "OASP-2-MINISTER"],
+    oasPensionCond := some (.and (.hasFact .writtenWithdrawalNoticeGivenToMinister) (.hasFact .beforePensionPaymentCommences)) }
 
 def rule_OASP_5_1_2 : Rule :=
   { id := "OASP-5.1-2",
@@ -548,7 +572,8 @@ def rule_OASP_5_1_2 : Rule :=
     quote := "If an application for a pension is withdrawn under subsection (1), the withdrawn application shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension.",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-APPLICATION", "OASP-2-PENSION", "OASP-2-APPLICANT"] }
+    defLinks := ["OASP-2-APPLICATION", "OASP-2-PENSION", "OASP-2-APPLICANT"],
+    oasPensionCond := some (.and (.and (.hasFact .applicationWithdrawnUnderS5_1_1) (.hasFact .proposedUseAfterWithdrawal)) (.hasFact .useIsEligibilityDetermination)) }
 
 def rule_OASP_6 : Rule :=
   { id := "OASP-6",
@@ -564,7 +589,8 @@ def rule_OASP_6 : Rule :=
     quote := "Subject to the conditions specified in the regulations, the Minister is entitled, for the purpose of ascertaining the age of any pensioner or any applicant for a pension, to obtain from Statistics Canada, on request, any information respecting the age of a pensioner or applicant that is contained in the returns of any census taken more than thirty years before the date of the request.",
     formula := none,
     amounts := [("min_census_age_years", ⟨30, 1⟩)],
-    defLinks := ["OASP-2-MINISTER", "OASP-2-PENSIONER", "OASP-2-APPLICANT", "OASP-2-PENSION"] }
+    defLinks := ["OASP-2-MINISTER", "OASP-2-PENSIONER", "OASP-2-APPLICANT", "OASP-2-PENSION"],
+    oasPensionCond := some (.and (.and (.hasFact .requestToAscertainAgeOfPensionerOrApplicant) (.yearsSinceCensusAbove 30)) (.hasFact .oasRegulationConditionsSatisfied)) }
 
 def rule_OASP_7_1 : Rule :=
   { id := "OASP-7-1",
@@ -578,7 +604,8 @@ def rule_OASP_7_1 : Rule :=
     quote := "The amount of the full monthly pension that may be paid to any person for a month in the payment quarter commencing on January 1, 1985 is two hundred and seventy-three dollars and eighty cents.",
     formula := some (Expr.lit ⟨27380, 100⟩),
     amounts := [("base_full_pension_1985_dollars", ⟨27380, 100⟩)],
-    defLinks := ["OASP-2-PENSION", "OASP-2-PAYMENT-QUARTER"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-PAYMENT-QUARTER"],
+    oasPensionCond := some (.paymentQuarterStartEq 19850101) }
 
 def rule_OASP_7_2 : Rule :=
   { id := "OASP-7-2",
@@ -592,7 +619,8 @@ def rule_OASP_7_2 : Rule :=
     quote := "Where a full monthly pension has been authorized to be paid to a person, the amount of the pension shall be adjusted quarterly, in such manner as may be prescribed by regulation, so that the amount that may be paid to that person for a month in any payment quarter commencing after March 31, 1985 is the amount obtained by multiplying (a) the amount of the pension that might have been paid to that person for a month in the three month period immediately before that payment quarter by (b) the ratio that the Consumer Price Index for the first adjustment quarter that relates to that payment quarter bears to the Consumer Price Index for the second adjustment quarter that relates to that payment quarter.",
     formula := some (Expr.mul (Expr.var "prevFullPension") (Expr.var "cpiRatio")),
     amounts := [("preceding_period_months", ⟨3, 1⟩)],
-    defLinks := ["OASP-2-PENSION", "OASP-2-PRESCRIBED", "OASP-2-PAYMENT-QUARTER", "OASP-2-CPI", "OASP-2-FIRST-ADJ-Q", "OASP-2-SECOND-ADJ-Q", "OASP-7-1"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-PRESCRIBED", "OASP-2-PAYMENT-QUARTER", "OASP-2-CPI", "OASP-2-FIRST-ADJ-Q", "OASP-2-SECOND-ADJ-Q", "OASP-7-1"],
+    oasPensionCond := some (.and (.and (.paymentQuarterStartAfter 19850331) (.hasFact .adjustmentInPrescribedManner)) (.hasFact .cpiRatioIsFirstToSecondAdjustmentQuarter)) }
 
 def rule_OASP_7_3 : Rule :=
   { id := "OASP-7-3",
@@ -626,7 +654,8 @@ def rule_OASP_7_4 : Rule :=
     quote := "Where, in relation to any payment quarter, the Consumer Price Index for the first adjustment quarter is lower than the Consumer Price Index for the second adjustment quarter, (a) no pension adjustment shall be made pursuant to subsection (2) in respect of that payment quarter; and (b) no pension adjustment shall be made pursuant to that subsection in respect of any subsequent payment quarter until, in relation to a subsequent payment quarter, the Consumer Price Index for the first adjustment quarter that relates to that subsequent payment quarter is higher than the Consumer Price Index for the second adjustment quarter that relates to the payment quarter referred to in paragraph (a), in which case the second adjustment quarter that relates to the payment quarter referred to in that paragraph shall be deemed to be the second adjustment quarter that relates to that subsequent payment quarter.",
     formula := none,
     amounts := [],
-    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-CPI", "OASP-2-FIRST-ADJ-Q", "OASP-2-SECOND-ADJ-Q", "OASP-2-PENSION"] }
+    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-CPI", "OASP-2-FIRST-ADJ-Q", "OASP-2-SECOND-ADJ-Q", "OASP-2-PENSION"],
+    oasPensionCond := some (.or (.cpiFirstBelowSecond) (.and (.cpiDropBaselineSet) (.not (.cpiRecoveryAboveDropBaseline)))) }
 
 def rule_OASP_7_5 : Rule :=
   { id := "OASP-7-5",
@@ -640,7 +669,8 @@ def rule_OASP_7_5 : Rule :=
     quote := "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4), is increased by 10%.",
     formula := some (Expr.add (Expr.var "fullPensionBase") (Expr.rate ⟨10, 100⟩ (Expr.var "fullPensionBase"))),
     amounts := [("age_75_threshold_years", ⟨75, 1⟩), ("age_75_increase_rate", ⟨10, 100⟩)],
-    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PENSION", "OASP-7-1", "OASP-7-2", "OASP-7-3"] }
+    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PENSION", "OASP-7-1", "OASP-7-2", "OASP-7-3"],
+    oasPensionCond := some (.and (.and (.paymentQuarterStartAtLeast 20220701) (.monthAfterAttained75Month)) (.hasFact .fullPensionBaseCalculatedUnderS7_1To4)) }
 
 def rule_OASP_7_1_1 : Rule :=
   { id := "OASP-7.1-1",
@@ -654,7 +684,8 @@ def rule_OASP_7_1_1 : Rule :=
     quote := "If a person applies for their pension after they become qualified to receive a full monthly pension, the amount of that pension, as it is calculated in accordance with subsections 7(1) to (4), is increased by 0.6% for each month in the period that begins in the month after the month in which the person becomes qualified for that pension and that ends in the month in which the person’s application is approved.",
     formula := some (Expr.add (Expr.var "fullPensionBase") (Expr.mul (Expr.rate ⟨6, 1000⟩ (Expr.var "fullPensionBase")) (Expr.var "deferralMonths"))),
     amounts := [("monthly_deferral_rate", ⟨6, 1000⟩)],
-    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION", "OASP-7-1", "OASP-7-2", "OASP-7-3"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION", "OASP-7-1", "OASP-7-2", "OASP-7-3"],
+    oasPensionCond := some (.and (.and (.hasFact .appliesAfterQualifiedForFullPension) (.hasFact .fullPensionBaseUnderS7_1To4ExcludingS7_5)) (.hasFact .deferralMonthsCountedPerS7_1_4)) }
 
 def rule_OASP_7_1_2 : Rule :=
   { id := "OASP-7.1-2",
@@ -670,7 +701,8 @@ def rule_OASP_7_1_2 : Rule :=
     quote := "If a person applies for their pension after they become qualified to receive a partial monthly pension, the amount of that pension, as it is calculated in accordance with subsection 3(3) without regard to subsection 7(5), at the time that they become qualified for that pension, is increased by 0.6% for each month in the period that begins in the month after that time and that ends in the month in which the person’s application is approved.",
     formula := some (Expr.add (Expr.var "partialPensionAtQual") (Expr.mul (Expr.rate ⟨6, 1000⟩ (Expr.var "partialPensionAtQual")) (Expr.var "deferralMonths"))),
     amounts := [("monthly_deferral_rate", ⟨6, 1000⟩)],
-    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION", "OASP-3-3"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION", "OASP-3-3"],
+    oasPensionCond := some (.and (.and (.hasFact .appliesAfterQualifiedForPartialPension) (.hasFact .partialPensionAtQualUnderS3_3ExcludingS7_5)) (.hasFact .deferralMonthsCountedPerS7_1_4)) }
 
 def rule_OASP_7_1_3 : Rule :=
   { id := "OASP-7.1-3",
@@ -684,7 +716,8 @@ def rule_OASP_7_1_3 : Rule :=
     quote := "A person who is qualified to receive a monthly pension shall, unless they decide otherwise, receive the greatest of the following amounts: (a) the amount of the full monthly pension as it is increased under subsection (1), if the person is qualified to receive a full monthly pension, (b) the amount of the partial monthly pension as it is increased under subsection (2), and (c) the amount of the partial monthly pension as it is calculated under subsection 3(3) at the time that the person’s application is approved.",
     formula := some (Expr.greater (Expr.var "deferredFull") (Expr.greater (Expr.var "deferredPartial") (Expr.var "approvalPartial"))),
     amounts := [],
-    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION", "OASP-7.1-1", "OASP-7.1-2", "OASP-3-3"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-APPLICATION", "OASP-7.1-1", "OASP-7.1-2", "OASP-3-3"],
+    oasPensionCond := some (.and (.hasFact .qualifiedToReceiveMonthlyPension) (.not (.hasFact .personDecidesOtherwise))) }
 
 def rule_OASP_7_1_4 : Rule :=
   { id := "OASP-7.1-4",
@@ -701,7 +734,8 @@ def rule_OASP_7_1_4 : Rule :=
     quote := "Despite subsections (1) and (2), the amount of a pension is not increased for any month (a) before July 2013; (b) after the month in which the person attains 70 years of age; or (c) in which the person’s pension would not be paid by virtue of subsection 5(3), or would be suspended under subsection 9(1) or (3), if the person were a pensioner.",
     formula := none,
     amounts := [("deferral_max_age_years", ⟨70, 1⟩)],
-    defLinks := ["OASP-2-PENSION", "OASP-2-PENSIONER"] }
+    defLinks := ["OASP-2-PENSION", "OASP-2-PENSIONER"],
+    oasPensionCond := some (.or (.or (.yyyymmBefore 201307) (.monthAfterAttained70Month)) (.hasFact .monthWouldBeUnpaidOrSuspendedIfPensioner)) }
 
 def rule_OASP_7_1_5 : Rule :=
   { id := "OASP-7.1-5",
@@ -715,7 +749,8 @@ def rule_OASP_7_1_5 : Rule :=
     quote := "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is increased under subsection (1), is increased by 10%.",
     formula := some (Expr.add (Expr.var "deferredFull") (Expr.rate ⟨10, 100⟩ (Expr.var "deferredFull"))),
     amounts := [("age_75_threshold_years", ⟨75, 1⟩), ("age_75_increase_rate", ⟨10, 100⟩)],
-    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PENSION", "OASP-7.1-1"] }
+    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PENSION", "OASP-7.1-1"],
+    oasPensionCond := some (.and (.and (.paymentQuarterStartAtLeast 20220701) (.monthAfterAttained75Month)) (.hasFact .deferredFullUnderS7_1_1)) }
 
 def rule_OASP_7_1_6 : Rule :=
   { id := "OASP-7.1-6",
@@ -729,7 +764,8 @@ def rule_OASP_7_1_6 : Rule :=
     quote := "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the partial monthly pension, as it is increased under subsection (2), is increased by 10%.",
     formula := some (Expr.add (Expr.var "deferredPartial") (Expr.rate ⟨10, 100⟩ (Expr.var "deferredPartial"))),
     amounts := [("age_75_threshold_years", ⟨75, 1⟩), ("age_75_increase_rate", ⟨10, 100⟩)],
-    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PENSION", "OASP-7.1-2"] }
+    defLinks := ["OASP-2-PAYMENT-QUARTER", "OASP-2-PENSION", "OASP-7.1-2"],
+    oasPensionCond := some (.and (.and (.paymentQuarterStartAtLeast 20220701) (.monthAfterAttained75Month)) (.hasFact .deferredPartialUnderS7_1_2)) }
 
 def rules : List Rule := [rule_OASP_2_ALLOWANCE, rule_OASP_2_APPLICANT, rule_OASP_2_APPLICATION, rule_OASP_2_BENEFIT, rule_OASP_2_CPI, rule_OASP_2_FIRST_ADJ_Q, rule_OASP_2_MINISTER, rule_OASP_2_PAYMENT_PERIOD, rule_OASP_2_PAYMENT_QUARTER, rule_OASP_2_PENSION, rule_OASP_2_PENSIONER, rule_OASP_2_PRESCRIBED, rule_OASP_2_SECOND_ADJ_Q, rule_OASP_2_SUPPLEMENT, rule_OASP_2_1_1, rule_OASP_3_1A, rule_OASP_3_1B, rule_OASP_3_1C, rule_OASP_3_2, rule_OASP_3_3, rule_OASP_3_4, rule_OASP_3_5, rule_OASP_4_1, rule_OASP_4_2, rule_OASP_4_d1, rule_OASP_5_1A, rule_OASP_5_1B, rule_OASP_5_2, rule_OASP_5_3, rule_OASP_5_4, rule_OASP_5_5, rule_OASP_5_6, rule_OASP_5_7, rule_OASP_5_8, rule_OASP_5_1_1, rule_OASP_5_1_2, rule_OASP_6, rule_OASP_7_1, rule_OASP_7_2, rule_OASP_7_3, rule_OASP_7_4, rule_OASP_7_5, rule_OASP_7_1_1, rule_OASP_7_1_2, rule_OASP_7_1_3, rule_OASP_7_1_4, rule_OASP_7_1_5, rule_OASP_7_1_6]
 
@@ -864,6 +900,300 @@ theorem combo_partial_defer_60mo_age75_composes : amountEq (age75DeferredPartial
 theorem combo_crossover_13yr_approval_wins : amountEq (greatestPension (d 0) (deferredPartialPension (partialMonthlyPension (d 13) (d 700)) (d 60)) (partialMonthlyPension (d 18) (d 700))) (partialMonthlyPension (d 18) (d 700)) = true := by decide
 theorem combo_crossover_14yr_deferral_wins : amountEq (greatestPension (d 0) (deferredPartialPension (partialMonthlyPension (d 14) (d 700)) (d 60)) (partialMonthlyPension (d 19) (d 700))) (deferredPartialPension (partialMonthlyPension (d 14) (d 700)) (d 60)) = true := by decide
 theorem combo_mid_deferral_37yr_to_40yr_branch_b_wins : amountEq (greatestPension (deferredFullPension (d 700) (d 24)) (deferredPartialPension (partialMonthlyPension (d 37) (d 700)) (d 60)) (d 700)) ⟨4403, 5⟩ = true := by decide
+
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.oasPensionCond.isSome) = true := by decide
+
+theorem cond_oasp_2_faq_april_applies :
+    evalRuleOasPensionCond rule_OASP_2_FIRST_ADJ_Q { paymentQuarter := .april } = true := by decide
+theorem cond_oasp_2_faq_unspec_fails :
+    evalRuleOasPensionCond rule_OASP_2_FIRST_ADJ_Q { paymentQuarter := .unspecified } = false := by decide
+theorem cond_oasp_2_saq_april_applies :
+    evalRuleOasPensionCond rule_OASP_2_SECOND_ADJ_Q { paymentQuarter := .april } = true := by decide
+theorem cond_oasp_2_saq_unspec_fails :
+    evalRuleOasPensionCond rule_OASP_2_SECOND_ADJ_Q { paymentQuarter := .unspecified } = false := by decide
+theorem cond_oasp_2_faq_january_applies :
+    evalRuleOasPensionCond rule_OASP_2_FIRST_ADJ_Q { paymentQuarter := .january } = true := by decide
+theorem cond_oasp_2_saq_october_applies :
+    evalRuleOasPensionCond rule_OASP_2_SECOND_ADJ_Q { paymentQuarter := .october } = true := by decide
+theorem cond_oasp_2_pp_mar1998_applies :
+    evalRuleOasPensionCond rule_OASP_2_PAYMENT_PERIOD { yyyymm := 199803 } = true := by decide
+theorem cond_oasp_2_pp_apr1998_applies :
+    evalRuleOasPensionCond rule_OASP_2_PAYMENT_PERIOD { yyyymm := 199804 } = true := by decide
+theorem cond_oasp_2_pp_jun1999_applies :
+    evalRuleOasPensionCond rule_OASP_2_PAYMENT_PERIOD { yyyymm := 199906 } = true := by decide
+theorem cond_oasp_2_pp_jul1999_applies :
+    evalRuleOasPensionCond rule_OASP_2_PAYMENT_PERIOD { yyyymm := 199907 } = true := by decide
+theorem cond_oasp_2_pp_zero_fails :
+    evalRuleOasPensionCond rule_OASP_2_PAYMENT_PERIOD { yyyymm := 0 } = false := by decide
+theorem cond_oasp_2_1_1_applies :
+    evalRuleOasPensionCond rule_OASP_2_1_1 { facts := [.fullPensionCalculatedUnderSection7, .fullAmountExcludesS7_1DeferralIncrease] } = true := by decide
+theorem cond_oasp_2_1_1_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_2_1_1 { facts := [.fullAmountExcludesS7_1DeferralIncrease] } = false := by decide
+theorem cond_oasp_2_1_1_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_2_1_1 { facts := [.fullPensionCalculatedUnderSection7] } = false := by decide
+theorem cond_oasp_3_1a_applies :
+    evalRuleOasPensionCond rule_OASP_3_1A { facts := [.wasPensionerOn19770701] } = true := by decide
+theorem cond_oasp_3_1a_missing_fails :
+    evalRuleOasPensionCond rule_OASP_3_1A { facts := [] } = false := by decide
+theorem cond_oasp_3_1b_applies :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 25, facts := [.residedInCanadaOn19770701, .residedInCanada10YearsPrecedingApproval] } = true := by decide
+theorem cond_oasp_3_1b_pensioner1977_fails :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 25, facts := [.wasPensionerOn19770701, .residedInCanadaOn19770701, .residedInCanada10YearsPrecedingApproval] } = false := by decide
+theorem cond_oasp_3_1b_age24_in_1977_fails :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 24, facts := [.residedInCanadaOn19770701, .residedInCanada10YearsPrecedingApproval] } = false := by decide
+theorem cond_oasp_3_1b_visa_limb_applies :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 25, facts := [.heldValidImmigrationVisaOn19770701, .residedInCanada10YearsPrecedingApproval] } = true := by decide
+theorem cond_oasp_3_1b_prior_residence_limb_applies :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 25, facts := [.residedInCanadaAfter18Before19770701, .residedInCanada10YearsPrecedingApproval] } = true := by decide
+theorem cond_oasp_3_1b_no_1977_limb_fails :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 25, facts := [.residedInCanada10YearsPrecedingApproval] } = false := by decide
+theorem cond_oasp_3_1b_age64_fails :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 64, ageYearsOn19770701 := 25, facts := [.residedInCanadaOn19770701, .residedInCanada10YearsPrecedingApproval] } = false := by decide
+theorem cond_oasp_3_1b_three_for_one_applies :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 25, presenceYearsBeforeFinal10 := 6, absenceYearsDuringFinal10 := 2, facts := [.residedInCanadaOn19770701, .residedInCanada1YearPrecedingApproval] } = true := by decide
+theorem cond_oasp_3_1b_three_for_one_short_fails :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 25, presenceYearsBeforeFinal10 := 5, absenceYearsDuringFinal10 := 2, facts := [.residedInCanadaOn19770701, .residedInCanada1YearPrecedingApproval] } = false := by decide
+theorem cond_oasp_3_1b_three_for_one_no_final_year_fails :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 25, presenceYearsBeforeFinal10 := 6, absenceYearsDuringFinal10 := 2, facts := [.residedInCanadaOn19770701] } = false := by decide
+theorem cond_oasp_3_1b_no_residence_limb_fails :
+    evalRuleOasPensionCond rule_OASP_3_1B { ageYears := 65, ageYearsOn19770701 := 25, facts := [.residedInCanadaOn19770701] } = false := by decide
+theorem cond_oasp_3_1c_applies :
+    evalRuleOasPensionCond rule_OASP_3_1C { ageYears := 65, canadaResYearsAfter18 := 40 } = true := by decide
+theorem cond_oasp_3_1c_39y_fails :
+    evalRuleOasPensionCond rule_OASP_3_1C { ageYears := 65, canadaResYearsAfter18 := 39 } = false := by decide
+theorem cond_oasp_3_1c_age64_fails :
+    evalRuleOasPensionCond rule_OASP_3_1C { ageYears := 64, canadaResYearsAfter18 := 40 } = false := by decide
+theorem cond_oasp_3_1c_pensioner1977_fails :
+    evalRuleOasPensionCond rule_OASP_3_1C { ageYears := 65, canadaResYearsAfter18 := 40, facts := [.wasPensionerOn19770701] } = false := by decide
+theorem cond_oasp_3_2_15y_resident_applies :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 65, canadaResYearsAfter18 := 15, facts := [.residentInCanadaOnDayPrecedingApproval] } = true := by decide
+theorem cond_oasp_3_2_25y_applies :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 65, canadaResYearsAfter18 := 25 } = true := by decide
+theorem cond_oasp_3_2_15y_not_resident_fails :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 65, canadaResYearsAfter18 := 15 } = false := by decide
+theorem cond_oasp_3_2_9y_fails :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 65, canadaResYearsAfter18 := 9, facts := [.residentInCanadaOnDayPrecedingApproval] } = false := by decide
+theorem cond_oasp_3_2_40y_fails :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 65, canadaResYearsAfter18 := 40 } = false := by decide
+theorem cond_oasp_3_2_full_eligible_fails :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 65, canadaResYearsAfter18 := 15, facts := [.eligibleForFullPensionUnderS3_1, .residentInCanadaOnDayPrecedingApproval] } = false := by decide
+theorem cond_oasp_3_2_age64_fails :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 64, canadaResYearsAfter18 := 15, facts := [.residentInCanadaOnDayPrecedingApproval] } = false := by decide
+theorem cond_oasp_3_2_10y_resident_applies :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 65, canadaResYearsAfter18 := 10, facts := [.residentInCanadaOnDayPrecedingApproval] } = true := by decide
+theorem cond_oasp_3_2_20y_no_residence_needed_applies :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 65, canadaResYearsAfter18 := 20 } = true := by decide
+theorem cond_oasp_3_2_39y_applies :
+    evalRuleOasPensionCond rule_OASP_3_2 { ageYears := 65, canadaResYearsAfter18 := 39 } = true := by decide
+theorem cond_oasp_3_3_applies :
+    evalRuleOasPensionCond rule_OASP_3_3 { facts := [.yearsResidedRoundedPerS3_4, .fullMonthlyPensionUnderS7Per2_1_1] } = true := by decide
+theorem cond_oasp_3_3_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_3_3 { facts := [.fullMonthlyPensionUnderS7Per2_1_1] } = false := by decide
+theorem cond_oasp_3_3_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_3_3 { facts := [.yearsResidedRoundedPerS3_4] } = false := by decide
+theorem cond_oasp_3_4_applies :
+    evalRuleOasPensionCond rule_OASP_3_4 { canadaResAggregateMonths := 250, facts := [.calculatingPartialPensionUnderS3_3] } = true := by decide
+theorem cond_oasp_3_4_whole_years_fails :
+    evalRuleOasPensionCond rule_OASP_3_4 { canadaResAggregateMonths := 240, facts := [.calculatingPartialPensionUnderS3_3] } = false := by decide
+theorem cond_oasp_3_4_no_purpose_fails :
+    evalRuleOasPensionCond rule_OASP_3_4 { canadaResAggregateMonths := 250 } = false := by decide
+theorem cond_oasp_3_5_applies :
+    evalRuleOasPensionCond rule_OASP_3_5 { facts := [.partialPensionApplicationApproved, .increaseBasedOnPostApprovalResidence] } = true := by decide
+theorem cond_oasp_3_5_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_3_5 { facts := [.increaseBasedOnPostApprovalResidence] } = false := by decide
+theorem cond_oasp_3_5_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_3_5 { facts := [.partialPensionApplicationApproved] } = false := by decide
+theorem cond_oasp_4_1_a_citizen_applies :
+    evalRuleOasPensionCond rule_OASP_4_1 { facts := [.citizenOnDayPrecedingApproval] } = true := by decide
+theorem cond_oasp_4_1_a_resident_applies :
+    evalRuleOasPensionCond rule_OASP_4_1 { facts := [.legallyResidentInCanadaOnDayPrecedingApproval] } = true := by decide
+theorem cond_oasp_4_1_b_citizen_applies :
+    evalRuleOasPensionCond rule_OASP_4_1 { facts := [.citizenOnDayPrecedingCeasingResidence] } = true := by decide
+theorem cond_oasp_4_1_b_resident_applies :
+    evalRuleOasPensionCond rule_OASP_4_1 { facts := [.legallyResidentInCanadaOnDayPrecedingCeasingResidence] } = true := by decide
+theorem cond_oasp_4_1_none_fails :
+    evalRuleOasPensionCond rule_OASP_4_1 { facts := [] } = false := by decide
+theorem cond_oasp_4_1_pensioner1977_fails :
+    evalRuleOasPensionCond rule_OASP_4_1 { facts := [.wasPensionerOn19770701, .citizenOnDayPrecedingApproval] } = false := by decide
+theorem cond_oasp_4_2_applies :
+    evalRuleOasPensionCond rule_OASP_4_2 { facts := [.regulationsMadeForS4_1Purposes] } = true := by decide
+theorem cond_oasp_4_2_missing_fails :
+    evalRuleOasPensionCond rule_OASP_4_2 { facts := [] } = false := by decide
+theorem cond_oasp_4_1_presumption_applies :
+    evalRuleOasPensionCond rule_OASP_4_d1 { facts := [.ministerIntendsToWaiveApplicationUnderS5_4, .availableInfoIncludesPrescribedInfo, .noEvidenceToTheContrary] } = true := by decide
+theorem cond_oasp_4_1_presumption_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_4_d1 { facts := [.availableInfoIncludesPrescribedInfo, .noEvidenceToTheContrary] } = false := by decide
+theorem cond_oasp_4_1_presumption_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_4_d1 { facts := [.ministerIntendsToWaiveApplicationUnderS5_4, .noEvidenceToTheContrary] } = false := by decide
+theorem cond_oasp_4_1_presumption_no_3_fails :
+    evalRuleOasPensionCond rule_OASP_4_d1 { facts := [.ministerIntendsToWaiveApplicationUnderS5_4, .availableInfoIncludesPrescribedInfo] } = false := by decide
+theorem cond_oasp_5_1a_all_met_no_trigger :
+    evalRuleOasPensionCond rule_OASP_5_1A { facts := [.qualifiedUnderS3_1OrS3_2, .applicationMadeOrDeemedOrWaived, .applicationApproved] } = false := by decide
+theorem cond_oasp_5_1a_not_qualified_triggers :
+    evalRuleOasPensionCond rule_OASP_5_1A { facts := [.applicationMadeOrDeemedOrWaived, .applicationApproved] } = true := by decide
+theorem cond_oasp_5_1a_no_application_triggers :
+    evalRuleOasPensionCond rule_OASP_5_1A { facts := [.qualifiedUnderS3_1OrS3_2, .applicationApproved] } = true := by decide
+theorem cond_oasp_5_1a_not_approved_triggers :
+    evalRuleOasPensionCond rule_OASP_5_1A { facts := [.qualifiedUnderS3_1OrS3_2, .applicationMadeOrDeemedOrWaived] } = true := by decide
+theorem cond_oasp_5_1b_applies :
+    evalRuleOasPensionCond rule_OASP_5_1B { periodYyyymmdd := 20200101, approvalYyyymmdd := 20200201 } = true := by decide
+theorem cond_oasp_5_1b_exception_fails :
+    evalRuleOasPensionCond rule_OASP_5_1B { periodYyyymmdd := 20200101, approvalYyyymmdd := 20200201, facts := [.statutoryExceptionAuthorizesPriorPayment] } = false := by decide
+theorem cond_oasp_5_1b_after_approval_fails :
+    evalRuleOasPensionCond rule_OASP_5_1B { periodYyyymmdd := 20200301, approvalYyyymmdd := 20200201 } = false := by decide
+theorem cond_oasp_5_1b_approval_day_fails :
+    evalRuleOasPensionCond rule_OASP_5_1B { periodYyyymmdd := 20200201, approvalYyyymmdd := 20200201 } = false := by decide
+theorem cond_oasp_5_2_applies :
+    evalRuleOasPensionCond rule_OASP_5_2 { facts := [.allowanceCeasedPayableUnderPartIII, .cessationByReasonOfAttaining65] } = true := by decide
+theorem cond_oasp_5_2_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_5_2 { facts := [.cessationByReasonOfAttaining65] } = false := by decide
+theorem cond_oasp_5_2_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_5_2 { facts := [.allowanceCeasedPayableUnderPartIII] } = false := by decide
+theorem cond_oasp_5_3_federal_applies :
+    evalRuleOasPensionCond rule_OASP_5_3 { incarcerationPeriodMonth := 2, facts := [.federalPenitentiarySentence] } = true := by decide
+theorem cond_oasp_5_3_first_month_fails :
+    evalRuleOasPensionCond rule_OASP_5_3 { incarcerationPeriodMonth := 1, facts := [.federalPenitentiarySentence] } = false := by decide
+theorem cond_oasp_5_3_provincial_applies :
+    evalRuleOasPensionCond rule_OASP_5_3 { incarcerationPeriodMonth := 3, prisonSentenceDays := 91, facts := [.provincialAgreementUnderDesdaS41] } = true := by decide
+theorem cond_oasp_5_3_90_days_fails :
+    evalRuleOasPensionCond rule_OASP_5_3 { incarcerationPeriodMonth := 3, prisonSentenceDays := 90, facts := [.provincialAgreementUnderDesdaS41] } = false := by decide
+theorem cond_oasp_5_3_no_agreement_fails :
+    evalRuleOasPensionCond rule_OASP_5_3 { incarcerationPeriodMonth := 3, prisonSentenceDays := 120 } = false := by decide
+theorem cond_oasp_5_3_no_sentence_fails :
+    evalRuleOasPensionCond rule_OASP_5_3 { incarcerationPeriodMonth := 2 } = false := by decide
+theorem cond_oasp_5_4_applies :
+    evalRuleOasPensionCond rule_OASP_5_4 { facts := [.waiverExercisedOnDayAttains65, .ministerSatisfiedOnDayAttains65OfQualification] } = true := by decide
+theorem cond_oasp_5_4_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_5_4 { facts := [.ministerSatisfiedOnDayAttains65OfQualification] } = false := by decide
+theorem cond_oasp_5_4_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_5_4 { facts := [.waiverExercisedOnDayAttains65] } = false := by decide
+theorem cond_oasp_5_5_applies :
+    evalRuleOasPensionCond rule_OASP_5_5 { facts := [.ministerIntendsToWaiveApplicationUnderS5_4] } = true := by decide
+theorem cond_oasp_5_5_missing_fails :
+    evalRuleOasPensionCond rule_OASP_5_5 { facts := [] } = false := by decide
+theorem cond_oasp_5_6_applies :
+    evalRuleOasPensionCond rule_OASP_5_6 { facts := [.beforeDayAttains65, .inaccuraciesInMinisterInfoUnderS5_5] } = true := by decide
+theorem cond_oasp_5_6_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_5_6 { facts := [.inaccuraciesInMinisterInfoUnderS5_5] } = false := by decide
+theorem cond_oasp_5_6_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_5_6 { facts := [.beforeDayAttains65] } = false := by decide
+theorem cond_oasp_5_7_applies :
+    evalRuleOasPensionCond rule_OASP_5_7 { facts := [.beforeDayAttains65, .personDeclinesWaiverInWriting] } = true := by decide
+theorem cond_oasp_5_7_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_5_7 { facts := [.personDeclinesWaiverInWriting] } = false := by decide
+theorem cond_oasp_5_7_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_5_7 { facts := [.beforeDayAttains65] } = false := by decide
+theorem cond_oasp_5_8_applies :
+    evalRuleOasPensionCond rule_OASP_5_8 { facts := [.beforeDayAttains65] } = true := by decide
+theorem cond_oasp_5_8_missing_fails :
+    evalRuleOasPensionCond rule_OASP_5_8 { facts := [] } = false := by decide
+theorem cond_oasp_5_1_1_applies :
+    evalRuleOasPensionCond rule_OASP_5_1_1 { facts := [.writtenWithdrawalNoticeGivenToMinister, .beforePensionPaymentCommences] } = true := by decide
+theorem cond_oasp_5_1_1_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_5_1_1 { facts := [.beforePensionPaymentCommences] } = false := by decide
+theorem cond_oasp_5_1_1_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_5_1_1 { facts := [.writtenWithdrawalNoticeGivenToMinister] } = false := by decide
+theorem cond_oasp_5_1_2_applies :
+    evalRuleOasPensionCond rule_OASP_5_1_2 { facts := [.applicationWithdrawnUnderS5_1_1, .proposedUseAfterWithdrawal, .useIsEligibilityDetermination] } = true := by decide
+theorem cond_oasp_5_1_2_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_5_1_2 { facts := [.proposedUseAfterWithdrawal, .useIsEligibilityDetermination] } = false := by decide
+theorem cond_oasp_5_1_2_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_5_1_2 { facts := [.applicationWithdrawnUnderS5_1_1, .useIsEligibilityDetermination] } = false := by decide
+theorem cond_oasp_5_1_2_no_3_fails :
+    evalRuleOasPensionCond rule_OASP_5_1_2 { facts := [.applicationWithdrawnUnderS5_1_1, .proposedUseAfterWithdrawal] } = false := by decide
+theorem cond_oasp_6_applies :
+    evalRuleOasPensionCond rule_OASP_6 { yearsSinceCensus := 31, facts := [.requestToAscertainAgeOfPensionerOrApplicant, .oasRegulationConditionsSatisfied] } = true := by decide
+theorem cond_oasp_6_30y_fails :
+    evalRuleOasPensionCond rule_OASP_6 { yearsSinceCensus := 30, facts := [.requestToAscertainAgeOfPensionerOrApplicant, .oasRegulationConditionsSatisfied] } = false := by decide
+theorem cond_oasp_6_no_purpose_fails :
+    evalRuleOasPensionCond rule_OASP_6 { yearsSinceCensus := 31, facts := [.oasRegulationConditionsSatisfied] } = false := by decide
+theorem cond_oasp_6_no_regs_fails :
+    evalRuleOasPensionCond rule_OASP_6 { yearsSinceCensus := 31, facts := [.requestToAscertainAgeOfPensionerOrApplicant] } = false := by decide
+theorem cond_oasp_7_1_applies :
+    evalRuleOasPensionCond rule_OASP_7_1 { paymentQuarterStartYyyymmdd := 19850101 } = true := by decide
+theorem cond_oasp_7_1_next_quarter_fails :
+    evalRuleOasPensionCond rule_OASP_7_1 { paymentQuarterStartYyyymmdd := 19850401 } = false := by decide
+theorem cond_oasp_7_1_unset_fails :
+    evalRuleOasPensionCond rule_OASP_7_1 { paymentQuarterStartYyyymmdd := 0 } = false := by decide
+theorem cond_oasp_7_2_applies :
+    evalRuleOasPensionCond rule_OASP_7_2 { paymentQuarterStartYyyymmdd := 19850701, facts := [.adjustmentInPrescribedManner, .cpiRatioIsFirstToSecondAdjustmentQuarter] } = true := by decide
+theorem cond_oasp_7_2_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_7_2 { paymentQuarterStartYyyymmdd := 19850701, facts := [.cpiRatioIsFirstToSecondAdjustmentQuarter] } = false := by decide
+theorem cond_oasp_7_2_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_7_2 { paymentQuarterStartYyyymmdd := 19850701, facts := [.adjustmentInPrescribedManner] } = false := by decide
+theorem cond_oasp_7_2_jan1985_quarter_fails :
+    evalRuleOasPensionCond rule_OASP_7_2 { paymentQuarterStartYyyymmdd := 19850101, facts := [.adjustmentInPrescribedManner, .cpiRatioIsFirstToSecondAdjustmentQuarter] } = false := by decide
+theorem cond_oasp_7_4_drop_applies :
+    evalRuleOasPensionCond rule_OASP_7_4 { cpiFirstAdjQuarterMilli := 100000, cpiSecondAdjQuarterMilli := 101000 } = true := by decide
+theorem cond_oasp_7_4_rise_fails :
+    evalRuleOasPensionCond rule_OASP_7_4 { cpiFirstAdjQuarterMilli := 101000, cpiSecondAdjQuarterMilli := 100000 } = false := by decide
+theorem cond_oasp_7_4_equal_fails :
+    evalRuleOasPensionCond rule_OASP_7_4 { cpiFirstAdjQuarterMilli := 100000, cpiSecondAdjQuarterMilli := 100000 } = false := by decide
+theorem cond_oasp_7_4_unset_fails :
+    evalRuleOasPensionCond rule_OASP_7_4 {} = false := by decide
+theorem cond_oasp_7_4_frozen_quarter_applies :
+    evalRuleOasPensionCond rule_OASP_7_4 { cpiFirstAdjQuarterMilli := 100900, cpiSecondAdjQuarterMilli := 100800, cpiDropQuarterSecondAdjQuarterMilli := 101000 } = true := by decide
+theorem cond_oasp_7_4_recovery_quarter_fails :
+    evalRuleOasPensionCond rule_OASP_7_4 { cpiFirstAdjQuarterMilli := 101500, cpiSecondAdjQuarterMilli := 101200, cpiDropQuarterSecondAdjQuarterMilli := 101000 } = false := by decide
+theorem cond_oasp_7_5_applies :
+    evalRuleOasPensionCond rule_OASP_7_5 { paymentQuarterStartYyyymmdd := 20220701, yyyymm := 202502, attained75Yyyymm := 202501, facts := [.fullPensionBaseCalculatedUnderS7_1To4] } = true := by decide
+theorem cond_oasp_7_5_attainment_month_fails :
+    evalRuleOasPensionCond rule_OASP_7_5 { paymentQuarterStartYyyymmdd := 20220701, yyyymm := 202501, attained75Yyyymm := 202501, facts := [.fullPensionBaseCalculatedUnderS7_1To4] } = false := by decide
+theorem cond_oasp_7_5_early_quarter_fails :
+    evalRuleOasPensionCond rule_OASP_7_5 { paymentQuarterStartYyyymmdd := 20220401, yyyymm := 202502, attained75Yyyymm := 202501, facts := [.fullPensionBaseCalculatedUnderS7_1To4] } = false := by decide
+theorem cond_oasp_7_5_no_base_fails :
+    evalRuleOasPensionCond rule_OASP_7_5 { paymentQuarterStartYyyymmdd := 20220701, yyyymm := 202502, attained75Yyyymm := 202501 } = false := by decide
+theorem cond_oasp_7_1_1_applies :
+    evalRuleOasPensionCond rule_OASP_7_1_1 { facts := [.appliesAfterQualifiedForFullPension, .fullPensionBaseUnderS7_1To4ExcludingS7_5, .deferralMonthsCountedPerS7_1_4] } = true := by decide
+theorem cond_oasp_7_1_1_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_1 { facts := [.fullPensionBaseUnderS7_1To4ExcludingS7_5, .deferralMonthsCountedPerS7_1_4] } = false := by decide
+theorem cond_oasp_7_1_1_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_1 { facts := [.appliesAfterQualifiedForFullPension, .deferralMonthsCountedPerS7_1_4] } = false := by decide
+theorem cond_oasp_7_1_1_no_3_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_1 { facts := [.appliesAfterQualifiedForFullPension, .fullPensionBaseUnderS7_1To4ExcludingS7_5] } = false := by decide
+theorem cond_oasp_7_1_2_applies :
+    evalRuleOasPensionCond rule_OASP_7_1_2 { facts := [.appliesAfterQualifiedForPartialPension, .partialPensionAtQualUnderS3_3ExcludingS7_5, .deferralMonthsCountedPerS7_1_4] } = true := by decide
+theorem cond_oasp_7_1_2_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_2 { facts := [.partialPensionAtQualUnderS3_3ExcludingS7_5, .deferralMonthsCountedPerS7_1_4] } = false := by decide
+theorem cond_oasp_7_1_2_no_2_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_2 { facts := [.appliesAfterQualifiedForPartialPension, .deferralMonthsCountedPerS7_1_4] } = false := by decide
+theorem cond_oasp_7_1_2_no_3_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_2 { facts := [.appliesAfterQualifiedForPartialPension, .partialPensionAtQualUnderS3_3ExcludingS7_5] } = false := by decide
+theorem cond_oasp_7_1_3_applies :
+    evalRuleOasPensionCond rule_OASP_7_1_3 { facts := [.qualifiedToReceiveMonthlyPension] } = true := by decide
+theorem cond_oasp_7_1_3_decides_otherwise_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_3 { facts := [.qualifiedToReceiveMonthlyPension, .personDecidesOtherwise] } = false := by decide
+theorem cond_oasp_7_1_3_not_qualified_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_3 { facts := [] } = false := by decide
+theorem cond_oasp_7_1_4_before_jul2013_applies :
+    evalRuleOasPensionCond rule_OASP_7_1_4 { yyyymm := 201306 } = true := by decide
+theorem cond_oasp_7_1_4_after_70_applies :
+    evalRuleOasPensionCond rule_OASP_7_1_4 { yyyymm := 202002, attained70Yyyymm := 202001 } = true := by decide
+theorem cond_oasp_7_1_4_unpaid_month_applies :
+    evalRuleOasPensionCond rule_OASP_7_1_4 { yyyymm := 202501, facts := [.monthWouldBeUnpaidOrSuspendedIfPensioner] } = true := by decide
+theorem cond_oasp_7_1_4_ordinary_month_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_4 { yyyymm := 202501 } = false := by decide
+theorem cond_oasp_7_1_4_jul2013_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_4 { yyyymm := 201307 } = false := by decide
+theorem cond_oasp_7_1_4_attainment_month_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_4 { yyyymm := 202001, attained70Yyyymm := 202001 } = false := by decide
+theorem cond_oasp_7_1_5_applies :
+    evalRuleOasPensionCond rule_OASP_7_1_5 { paymentQuarterStartYyyymmdd := 20220701, yyyymm := 202502, attained75Yyyymm := 202501, facts := [.deferredFullUnderS7_1_1] } = true := by decide
+theorem cond_oasp_7_1_5_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_5 { paymentQuarterStartYyyymmdd := 20220701, yyyymm := 202502, attained75Yyyymm := 202501, facts := [] } = false := by decide
+theorem cond_oasp_7_1_5_attainment_month_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_5 { paymentQuarterStartYyyymmdd := 20220701, yyyymm := 202501, attained75Yyyymm := 202501, facts := [.deferredFullUnderS7_1_1] } = false := by decide
+theorem cond_oasp_7_1_5_early_quarter_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_5 { paymentQuarterStartYyyymmdd := 20220401, yyyymm := 202502, attained75Yyyymm := 202501, facts := [.deferredFullUnderS7_1_1] } = false := by decide
+theorem cond_oasp_7_1_6_applies :
+    evalRuleOasPensionCond rule_OASP_7_1_6 { paymentQuarterStartYyyymmdd := 20220701, yyyymm := 202502, attained75Yyyymm := 202501, facts := [.deferredPartialUnderS7_1_2] } = true := by decide
+theorem cond_oasp_7_1_6_no_1_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_6 { paymentQuarterStartYyyymmdd := 20220701, yyyymm := 202502, attained75Yyyymm := 202501, facts := [] } = false := by decide
+theorem cond_oasp_7_1_6_attainment_month_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_6 { paymentQuarterStartYyyymmdd := 20220701, yyyymm := 202501, attained75Yyyymm := 202501, facts := [.deferredPartialUnderS7_1_2] } = false := by decide
+theorem cond_oasp_7_1_6_early_quarter_fails :
+    evalRuleOasPensionCond rule_OASP_7_1_6 { paymentQuarterStartYyyymmdd := 20220401, yyyymm := 202502, attained75Yyyymm := 202501, facts := [.deferredPartialUnderS7_1_2] } = false := by decide
 
 end CaLaw.Rules.OasPensionEligibilityAmount
 

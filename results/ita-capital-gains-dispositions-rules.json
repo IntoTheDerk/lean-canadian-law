@@ -24,7 +24,24 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "propInFlowThroughShareClass"
+      },
+      {
+       "hasFact": "listedRolloverApplies"
+      }
+     ]
+    },
+    {
+     "hasFact": "giftingArrOrS98_3OrNonArmLength"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-38.1-B",
@@ -49,7 +66,17 @@
   "quote": "if the transferor receives particular shares of the capital stock of the taxpayer as consideration for the acquired property and those particular shares are listed on a designated stock exchange or are shares of a mutual fund corporation, then for the purposes of this section and subsection 40(12)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "transferorReceivesTaxpayerShares"
+    },
+    {
+     "hasFact": "sharesListedOrMutualFundCorp"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-38.2",
@@ -66,7 +93,17 @@
   "quote": "If a taxpayer is entitled to an amount of an advantage in respect of a gift of property described in paragraph 38(a.1) or (a.2), (a) those paragraphs apply only to that proportion of the taxpayer’s capital gain in respect of the gift that the eligible amount of the gift is of the taxpayer’s proceeds of disposition in respect of the gift; and (b) paragraph 38(a) applies to the extent that the taxpayer’s capital gain in respect of the gift exceeds the amount of the capital gain to which paragraph 38(a.1) or (a.2) applies.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "entitledToAdvantageOnGift"
+    },
+    {
+     "hasFact": "giftOfS38_a1OrA2Property"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-2",
@@ -100,7 +137,35 @@
   "quote": "the amount of the gain (to the extent of the amount of that gain that would not, if section 3 were read in the manner described in paragraph (1)(a), be included in computing the taxpayer’s income for the year or any other taxation year), if any, is deemed to be a capital gain of the taxpayer for the year from the disposition of currency other than Canadian currency",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "eventYearAfter": 1971
+        },
+        {
+         "hasFact": "fxFluctuationGainOrLoss"
+        }
+       ]
+      },
+      {
+       "not": {
+        "hasFact": "s39_1Or1_1WouldApply"
+       }
+      }
+     ]
+    },
+    {
+     "not": {
+      "hasFact": "ownCapitalStockTransaction"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-2.01",
@@ -127,7 +192,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-39-2.02"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "foreignCurrencyDebtObligation"
+    },
+    {
+     "hasFact": "becameParkedObligation"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-2.02",
@@ -145,7 +220,24 @@
   "quote": "a debt obligation owing by a debtor is a parked obligation at a particular time if (a) both (i) at that time, the holder of the debt obligation does not deal at arm’s length with the debtor or, if the debtor is a corporation, has a significant interest in the debtor, and (ii) at any previous time, a person who held the debt obligation dealt at arm’s length with the debtor and, where the debtor is a corporation, did not have a significant interest in the debtor; and (b) it can reasonably be considered that one of the main purposes of the transaction or event or series of transactions or events that resulted in the debt obligation meeting the condition in subparagraph (a)(i) is to avoid the application of subsection (2).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "holderNonArmLengthOrSigInterestNow"
+      },
+      {
+       "hasFact": "priorHolderArmLengthNoSigInterest"
+      }
+     ]
+    },
+    {
+     "hasFact": "mainPurposeAvoidS39_2"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-2.03",
@@ -159,7 +251,8 @@
   "quote": "For the purposes of subsections (2.01) and (2.02), (a) paragraph 80(2)(j) applies for the purpose of determining whether two persons are related to each other or whether any person is controlled by any other person; and (b) paragraph 80.01(2)(b) applies for the purpose of determining whether a person has a significant interest in a corporation.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-39-2.1",
@@ -179,7 +272,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-39-2.2"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "borrowingFromCreditorAffiliateOrPartnership"
+    },
+    {
+     "hasFact": "loanRepaidInWholeOrPart"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-2.2",
@@ -193,7 +296,8 @@
   "quote": "For purposes of subsections (2.1) and (2.3), qualifying entity means (a) in the case of a borrowing party that is a corporation, (i) the borrowing party,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-39-2.3",
@@ -227,7 +331,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-39-2.2"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "eventYearBefore": 2019
+    },
+    {
+     "hasFact": "electionFiledJointlyByListedPersons"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-3A",
@@ -262,7 +376,24 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "taxpayerIssuedDebtObligation"
+      },
+      {
+       "hasFact": "repurchasedInOpenMarketNormalManner"
+      }
+     ]
+    },
+    {
+     "eventYearAfter": 1971
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-3B",
@@ -303,7 +434,24 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "taxpayerIssuedDebtObligation"
+      },
+      {
+       "hasFact": "repurchasedInOpenMarketNormalManner"
+      }
+     ]
+    },
+    {
+     "eventYearAfter": 1971
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-4",
@@ -344,7 +492,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-39-6"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "disposedCanadianSecurityInYear"
+    },
+    {
+     "hasFact": "electsPrescribedFormInReturn39_4"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-4.1",
@@ -375,7 +533,8 @@
   "amounts": [],
   "defLinks": [
    "ITA-39-6"
-  ]
+  ],
+  "cgDispCond": null
  },
  {
   "id": "ITA-39-5",
@@ -402,7 +561,19 @@
   "amounts": [],
   "defLinks": [
    "ITA-39-6"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "not": {
+      "hasFact": "isMutualFundCorpOrTrust"
+     }
+    },
+    {
+     "hasFact": "withinS39_5ParasABFG"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-6",
@@ -416,7 +587,8 @@
   "quote": "For the purposes of this section, Canadian security means a security (other than a prescribed security) that is a share of the capital stock of a corporation resident in Canada, a unit of a mutual fund trust or a bond, debenture, bill, note, mortgage, hypothecary claim or similar obligation issued by a person resident in Canada.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-39-7",
@@ -440,7 +612,10 @@
   "quote": "The amount of any unused share-purchase tax credit of a taxpayer for a particular taxation year, to the extent that it was not deducted from the taxpayer’s tax otherwise payable under this Part for the immediately preceding taxation year, shall be deemed to be a capital loss of the taxpayer from a disposition of property for the year immediately following the particular taxation year.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "creditNotDeductedPrecedingYear"
+  }
  },
  {
   "id": "ITA-39-8",
@@ -478,7 +653,17 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "creditNotDeductedPrecedingYear"
+    },
+    {
+     "hasFact": "taxpayerIsIndividual"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-9",
@@ -527,7 +712,19 @@
     3
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "taxpayerIsIndividual"
+    },
+    {
+     "not": {
+      "hasFact": "taxpayerIsTrust"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-10",
@@ -576,7 +773,10 @@
     3
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "taxpayerIsTrust"
+  }
  },
  {
   "id": "ITA-39-11",
@@ -621,7 +821,17 @@
     2
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "badDebtDeductionS20_4_2PriorYear"
+    },
+    {
+     "hasFact": "amountReceivedOnAccountOfDebt"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-12",
@@ -653,7 +863,24 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "paidUnderCorpDebtGuarantee"
+      },
+      {
+       "hasFact": "paidToArmLengthPerson"
+      }
+     ]
+    },
+    {
+     "hasFact": "corpWasSbcAtBothParaCTimes"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-13",
@@ -684,7 +911,10 @@
   "quote": "shall be deemed to be a capital loss of the taxpayer for the year from the disposition of property by the taxpayer in the year and, for the purpose of section 110.6, that property shall be deemed to have been disposed of by the taxpayer in the year.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "repaymentOfDescribedAssistanceAfterDisp"
+  }
  },
  {
   "id": "ITA-39.1-1ECGB",
@@ -726,7 +956,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-39.1-1FTE"
-  ]
+  ],
+  "cgDispCond": {
+   "eventYearBefore": 2005
+  }
  },
  {
   "id": "ITA-39.1-1FTE",
@@ -740,7 +973,8 @@
   "quote": "flow-through entity means (a) an investment corporation, (b) a mortgage investment corporation, (c) a mutual fund corporation, (d) a mutual fund trust, (e) a partnership,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-39.1-2",
@@ -776,7 +1010,10 @@
   "defLinks": [
    "ITA-39.1-1ECGB",
    "ITA-39.1-1FTE"
-  ]
+  ],
+  "cgDispCond": {
+   "eventDateAfter": 19940222
+  }
  },
  {
   "id": "ITA-39.1-3",
@@ -809,7 +1046,10 @@
   "defLinks": [
    "ITA-39.1-1ECGB",
    "ITA-39.1-1FTE"
-  ]
+  ],
+  "cgDispCond": {
+   "hasFact": "s104_21DesignationByFlowThroughEntity"
+  }
  },
  {
   "id": "ITA-39.1-4",
@@ -849,7 +1089,26 @@
   ],
   "defLinks": [
    "ITA-39.1-1ECGB"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "not": {
+        "hasFact": "acquiredByPartnershipAfterFeb22_1994Under97_2"
+       }
+      },
+      {
+       "eventDateAfter": 19940222
+      }
+     ]
+    },
+    {
+     "hasFact": "partnershipFiscalPeriodEndsInYear"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39.1-6",
@@ -869,7 +1128,17 @@
   "defLinks": [
    "ITA-39.1-1ECGB",
    "ITA-39.1-1FTE"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "eventDateAfter": 19940222
+    },
+    {
+     "hasFact": "gainsFromPostFeb22_1994FteElectionOrAlloc"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39.1-7",
@@ -903,7 +1172,10 @@
   "defLinks": [
    "ITA-39.1-1ECGB",
    "ITA-39.1-1FTE"
-  ]
+  ],
+  "cgDispCond": {
+   "hasFact": "ceasesToBeMemberShareholderOrBeneficiary"
+  }
  },
  {
   "id": "ITA-40-1.01",
@@ -936,7 +1208,35 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "giftOfNonQualifyingSecurityToQualifiedDonee"
+        },
+        {
+         "not": {
+          "hasFact": "exceptedGift"
+         }
+        }
+       ]
+      },
+      {
+       "hasFact": "claimInPrescribedFormWithReturn"
+      }
+     ]
+    },
+    {
+     "not": {
+      "hasFact": "deemedGiftUnderS118_1_13BeforeYearEnd"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-1.2",
@@ -972,7 +1272,17 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "dispOfCdnResidentCorpSharesToCorp"
+    },
+    {
+     "hasFact": "s84_1_2_31Or2_32ConditionsMet"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-1.3",
@@ -1007,7 +1317,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "dispUnderQualifyingBusinessTransfer"
+  }
  },
  {
   "id": "ITA-40-1.4",
@@ -1042,7 +1355,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "dispUnderQualifyingCoopConversion"
+  }
  },
  {
   "id": "ITA-40-2D",
@@ -1067,7 +1383,17 @@
   "quote": "where the taxpayer is a corporation, its loss for a taxation year from the disposition of a bond or debenture is its loss therefrom for the year otherwise determined, less the total of such amounts received by it as, on account or in lieu of payment of, or in satisfaction of interest thereon as were, by virtue of paragraph 81(1)(m), not included in computing its income",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "taxpayerIsCorporation"
+    },
+    {
+     "hasFact": "propIsBondOrDebenture"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-2E1",
@@ -1092,7 +1418,19 @@
   "quote": "a particular taxpayer’s loss, if any, from the disposition at any time to a particular person or partnership of an obligation",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "not": {
+      "hasFact": "obligationIsExcludedPropForFaSurplus"
+     }
+    },
+    {
+     "hasFact": "threePartiesRelatedUnder80_2j"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-2E2",
@@ -1140,7 +1478,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "settlementIncludesOtherCommercialObligations"
+  }
  },
  {
   "id": "ITA-40-2E3",
@@ -1166,7 +1507,24 @@
   "quote": "paragraph (e.2) does not apply, for the purposes of computing the exempt surplus or exempt deficit and taxable surplus or taxable deficit of the taxpayer in respect of another taxpayer, where the taxpayer or, if the taxpayer is a partnership, a member of the taxpayer is a foreign affiliate of the other taxpayer, to the particular commercial obligation if the particular commercial obligation is, or would be, if the taxpayer were a foreign affiliate of the other taxpayer, excluded property (within the meaning assigned by subsection 95(1)) of the taxpayer",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "computingFaExemptOrTaxableSurplus"
+      },
+      {
+       "hasFact": "foreignAffiliateOfOtherTaxpayer"
+      }
+     ]
+    },
+    {
+     "hasFact": "obligationIsExcludedPropForFaSurplus"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-2F",
@@ -1191,7 +1549,10 @@
   "quote": "a taxpayer’s gain or loss from the disposition of (i) a chance to win a prize or bet, or (ii) a right to receive an amount as a prize or as winnings on a bet, in connection with a lottery scheme or a pool system of betting referred to in section 205 of the Criminal Code is nil",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "chanceOrRightInLotteryOrPoolBettingS205"
+  }
  },
  {
   "id": "ITA-40-2H",
@@ -1216,7 +1577,17 @@
   "quote": "where the taxpayer is a corporation, its loss otherwise determined from the disposition at any time in a taxation year of shares of the capital stock of a corporation (in this paragraph referred to as the “controlled corporation”) that was controlled, directly or indirectly in any manner whatever, by it at any time in the year, is its loss therefrom otherwise determined less the amount, if any, by which",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "taxpayerIsCorporation"
+    },
+    {
+     "hasFact": "controlledCorpControlledInYear"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-2I",
@@ -1263,7 +1634,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "prescribedCorpOrPlanShareOrSubstituted"
+  }
  },
  {
   "id": "ITA-40-3",
@@ -1325,7 +1699,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "s53_2ExceedsCostPlus53_1": true
+  }
  },
  {
   "id": "ITA-40-3.1",
@@ -1361,7 +1738,19 @@
    "ITA-40-3.11",
    "ITA-40-3.14",
    "ITA-40-3.15"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "limitedPartnerOrAlwaysSpecifiedMember"
+    },
+    {
+     "not": {
+      "hasFact": "feb22_1994ExcludedInterestApplies"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-3.11",
@@ -1409,7 +1798,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-40-3.111"
-  ]
+  ],
+  "cgDispCond": {
+   "hasFact": "memberOfProfessionalPartnershipAtPeriodEnd"
+  }
  },
  {
   "id": "ITA-40-3.111",
@@ -1423,7 +1815,8 @@
   "quote": "In this section, professional partnership means a partnership through which one or more persons carry on the practice of a profession that is governed or regulated under a law of Canada or a province.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-40-3.12",
@@ -1471,7 +1864,40 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "hasFact": "taxpayerIsCorporation"
+        },
+        {
+         "and": [
+          {
+           "hasFact": "taxpayerIsIndividual"
+          },
+          {
+           "not": {
+            "hasFact": "taxpayerIsTrust"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "hasFact": "taxpayerIsGraduatedRateEstate"
+      }
+     ]
+    },
+    {
+     "hasFact": "electedInFiscalPeriodEndReturn"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-3.13",
@@ -1497,7 +1923,24 @@
   "quote": "the contribution of capital shall be deemed not to have been made.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "eventDateAfter": 19940221
+      },
+      {
+       "hasFact": "s40_3_13LoanPaymentOrIndebtednessOccurs"
+      }
+     ]
+    },
+    {
+     "hasFact": "partOfDescribedSeries40_3_13"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-3.131",
@@ -1521,7 +1964,10 @@
   "quote": "Where it can reasonably be considered that one of the main reasons that a member of a partnership was not a specified member of the partnership at all times since becoming a member of the partnership is to avoid the application of subsection 40(3.1) to the member’s interest in the partnership, the member is deemed for the purpose of that subsection to have been a specified member of the partnership at all times since becoming a member of the partnership.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "mainReasonAvoidS40_3_1"
+  }
  },
  {
   "id": "ITA-40-3.14",
@@ -1543,7 +1989,17 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "s40_3_14ParasAToDMet"
+    },
+    {
+     "yearsAfterTimeAtMost": 3
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-3.15",
@@ -1560,7 +2016,19 @@
   "quote": "For the purpose of subsection 40(3.1), an excluded interest in a partnership at any time means an interest in a partnership that actively carries on a business that was carried on by it throughout the period beginning February 22, 1994 and ending at that time, or that earns income from a property that was owned by it throughout that period, unless in that period there was a substantial contribution of capital to the partnership or a substantial increase in the indebtedness of the partnership.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "businessOrPropHeldFromFeb22_1994"
+    },
+    {
+     "not": {
+      "hasFact": "substantialCapitalContribOrDebtIncrease"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-3.16",
@@ -1578,7 +2046,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-40-3.15"
-  ]
+  ],
+  "cgDispCond": {
+   "hasFact": "s40_3_16ParasAToDMet"
+  }
  },
  {
   "id": "ITA-40-3.17",
@@ -1603,7 +2074,8 @@
   "defLinks": [
    "ITA-40-3.15",
    "ITA-40-3.16"
-  ]
+  ],
+  "cgDispCond": null
  },
  {
   "id": "ITA-40-3.18",
@@ -1630,7 +2102,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-40-3.15"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "eventDateAfter": 19940222
+    },
+    {
+     "hasFact": "s40_3_18SuccessionOrDocCaseMet"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-3.19",
@@ -1655,7 +2137,8 @@
   "defLinks": [
    "ITA-40-3",
    "ITA-40-3.1"
-  ]
+  ],
+  "cgDispCond": null
  },
  {
   "id": "ITA-40-3.2",
@@ -1679,7 +2162,8 @@
   "amounts": [],
   "defLinks": [
    "ITA-40-3.1"
-  ]
+  ],
+  "cgDispCond": null
  },
  {
   "id": "ITA-40-3.21",
@@ -1703,7 +2187,10 @@
   "quote": "If, in respect of a taxation year, a taxpayer has made an election under subsection 180.01(1), the amount deemed to be a capital gain under paragraph 180.01(2)(b) is deemed to be a gain from the disposition of property for the taxation year.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "electedUnderS180_01_1"
+  }
  },
  {
   "id": "ITA-40-3.3",
@@ -1740,7 +2227,26 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "not": {
+        "hasFact": "dispInSuperficialLossParasCToG"
+       }
+      },
+      {
+       "daysFromDispAtMost": 30
+      }
+     ]
+    },
+    {
+     "hasFact": "substitutedPropOwnedAtWindowEnd"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-3.4",
@@ -1789,7 +2295,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "s40_3_3Applies"
+  }
  },
  {
   "id": "ITA-40-3.5",
@@ -1839,7 +2348,8 @@
   "quote": "For the purposes of subsections 40(3.3) and 40(3.4), (a) right to acquire a property (other than a right, as security only, derived from a mortgage, hypothec, agreement for sale or similar obligation) is deemed to be a property that is identical to the property; (b) a share of the capital stock of a corporation that is acquired in exchange for another share in a transaction is deemed to be a property that is identical to the other share if",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-40-3.6",
@@ -1864,7 +2374,19 @@
   "quote": "the taxpayer’s loss, if any, from the disposition is deemed to be nil; and (b) in computing the adjusted cost base to the taxpayer after that time of a share of a class of the capital stock of the corporation owned by the taxpayer immediately after the disposition, there shall be added the proportion of the amount of the taxpayer’s loss from the disposition (determined without reference to paragraph 40(2)(g) and this subsection) that",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "corpAffiliatedAfterDisp"
+    },
+    {
+     "not": {
+      "hasFact": "distressPreferredOrExcludedProp"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-3.61",
@@ -1895,7 +2417,10 @@
   "quote": "subsections (3.4) and (3.6) apply to the estate in respect of the loss only to the extent that the amount of the loss exceeds the portion of the loss to which the election applies.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "s164_6ElectionCoversEstateLoss"
+  }
  },
  {
   "id": "ITA-40-3.7",
@@ -1927,7 +2452,17 @@
   "quote": "the individual is deemed to be a corporation in respect of dividends received by the individual, or deemed under Part XIII to have been paid to the individual, at a particular time that is after the time at which the individual last acquired the property and at which the individual was non-resident",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "dispAfterCeasingCanadianResidency"
+    },
+    {
+     "hasFact": "dividendsReceivedWhileNonResidentAfterAcq"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-4",
@@ -1965,7 +2500,17 @@
   "quote": "the individual shall be deemed to have owned the property throughout the period during which the taxpayer owned it; (b) the property shall be deemed to have been the individual’s principal residence",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "eventYearAfter": 1971
+    },
+    {
+     "hasFact": "dispToIndividualUnderS70_6Or73_1"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-6",
@@ -1990,7 +2535,10 @@
   "quote": "Subject to subsection (6.1), if a property was owned by a taxpayer, whether jointly with another person or otherwise, at the end of 1981 and continuously from the beginning of 1982 until disposed of by the taxpayer, the amount of the gain determined under paragraph (2)(b) in respect of the disposition shall not exceed the amount, if any, by which the total of",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "ownedEnd1981AndContinuouslyFrom1982"
+  }
  },
  {
   "id": "ITA-40-6.1",
@@ -2032,7 +2580,33 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "trustOwnedEnd2016AndContinuouslyFrom2017"
+        },
+        {
+         "not": {
+          "hasFact": "trustInPrincipalResSubparaC1_iii1"
+         }
+        }
+       ]
+      },
+      {
+       "eventYearAfter": 2016
+      }
+     ]
+    },
+    {
+     "hasFact": "firstDispByTrustAfter2016"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-7",
@@ -2057,7 +2631,26 @@
   "quote": "Where property has been acquired by a taxpayer in satisfaction of all or any part of the taxpayer’s capital interest in a trust, in circumstances to which subsection 107(2) applies and subsection 107(4) does not apply, for the purposes of paragraph 40(2)(b) and the definition principal residence in section 54 the taxpayer shall be deemed to have owned the property continuously since the trust last acquired it.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "acquiredInSatisfactionOfTrustCapitalInterest"
+      },
+      {
+       "hasFact": "s107_2Applies"
+      }
+     ]
+    },
+    {
+     "not": {
+      "hasFact": "s107_4Applies"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-7.1",
@@ -2071,7 +2664,8 @@
   "quote": "in determining, for the purposes of paragraph 40(2)(b) and subsections 40(4) to 40(7), the day on which the property was last acquired or reacquired by the taxpayer and the period throughout which the property was owned by the taxpayer this Act shall be read without reference to subsection 110.6(19).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-40-8",
@@ -2085,7 +2679,8 @@
   "quote": "The definitions in subsection 70(10) apply to this section.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-40-9",
@@ -2120,7 +2715,24 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "nonResidentPerson"
+      },
+      {
+       "eventDateBefore": 19950427
+      }
+     ]
+    },
+    {
+     "hasFact": "s115ReadingTestsBCMet"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-10",
@@ -2145,7 +2757,10 @@
   "quote": "Subsection (11) applies in computing at any particular time a taxpayer’s gain or loss (in this subsection and subsection (11) referred to as the “new gain” or “new loss”, as the case may be), in respect of any part (which in this subsection and subsection (11) is referred to as the “relevant part” and which may for greater certainty be the whole) of a foreign currency debt of the taxpayer, arising from a fluctuation in the value of the currency of the foreign currency debt (other than, for greater certainty, a gain or a capital loss that arises because of the application of subsection 111(12)), if at any time before the particular time the taxpayer realized a capital loss or gain in respect of the foreign currency debt because of subsection 111(12).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "fxDebtFluctuationAfterPriorS111_12Realization"
+  }
  },
  {
   "id": "ITA-40-11",
@@ -2177,7 +2792,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "s40_10Applies"
+  }
  },
  {
   "id": "ITA-40-12",
@@ -2211,7 +2829,17 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "propInFlowThroughShareClass"
+    },
+    {
+     "hasFact": "subpara38_a1_iOr_iiiApplies"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-13",
@@ -2236,7 +2864,17 @@
   "quote": "Subsection (14) applies in respect of a disposition by a taxpayer of a property that is included in Class 14.1 of Schedule II to the Income Tax Regulations in respect of a business of the taxpayer if (a) the property was an eligible capital property of the taxpayer immediately before January 1, 2017; (b) the amount determined for Q in the definition cumulative eligible capital in subsection 14(5) in respect of the business immediately before January 1, 2017 is greater than nil; (c) the amount determined for B in that definition in respect of the business immediately before January 1, 2017 is nil; and (d) no amount is included in the taxpayer’s income for a taxation year because of paragraph 13(38)(d).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "propInClass14_1ForBusiness"
+    },
+    {
+     "hasFact": "s40_13ParasAToDMet"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-14",
@@ -2273,7 +2911,10 @@
     3
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "s40_13Applies"
+  }
  },
  {
   "id": "ITA-40-15",
@@ -2298,7 +2939,24 @@
   "quote": "Subsection (16) applies in respect of a disposition by an individual of a property that is included in Class 14.1 of Schedule II to the Income Tax Regulations in respect of a business of the individual if (a) the property was an eligible capital property of the individual immediately before January 1, 2017; and (b) the individual’s exempt gains balance in respect of the business is greater than nil for the taxation year that includes January 1, 2017.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "taxpayerIsIndividual"
+      },
+      {
+       "hasFact": "propInClass14_1ForBusiness"
+      }
+     ]
+    },
+    {
+     "hasFact": "s40_15ParasAAndBMet"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-16",
@@ -2331,7 +2989,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "s40_15Applies"
+  }
  },
  {
   "id": "ITA-42-1DEF",
@@ -2347,7 +3008,8 @@
   "amounts": [],
   "defLinks": [
    "ITA-42-2"
-  ]
+  ],
+  "cgDispCond": null
  },
  {
   "id": "ITA-42-1A",
@@ -2381,7 +3043,17 @@
   "defLinks": [
    "ITA-42-1DEF",
    "ITA-42-2"
-  ]
+  ],
+  "cgDispCond": {
+   "or": [
+    {
+     "hasFact": "receivedOrReceivableBySpecifiedDate"
+    },
+    {
+     "hasFact": "receivedOrReceivableAfterSpecifiedDate"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-42-1B",
@@ -2415,7 +3087,17 @@
   "defLinks": [
    "ITA-42-1DEF",
    "ITA-42-2"
-  ]
+  ],
+  "cgDispCond": {
+   "or": [
+    {
+     "hasFact": "outlayPaidOrPayableBySpecifiedDate"
+    },
+    {
+     "hasFact": "outlayPaidOrPayableAfterSpecifiedDate"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-42-2",
@@ -2429,7 +3111,8 @@
   "quote": "In subsection (1), specified date means, (a) if the vendor is a partnership, the last day of the vendor’s fiscal period in which the vendor disposed of the subject property; and (b) in any other case, the vendor’s filing-due date for the vendor’s taxation year in which the vendor disposed of the subject property.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-43-1",
@@ -2443,7 +3126,8 @@
   "quote": "For the purpose of computing a taxpayer’s gain or loss for a taxation year from the disposition of part of a property, the adjusted cost base to the taxpayer, immediately before the disposition, of that part is the portion of the adjusted cost base to the taxpayer at that time of the whole property that can reasonably be regarded as attributable to that part.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-43-2",
@@ -2476,7 +3160,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "dispOfCovenantEasementUnder110_1_5Or118_1_12"
+  }
  },
  {
   "id": "ITA-43-3",
@@ -2501,7 +3188,17 @@
   "quote": "Notwithstanding subsection (1), where part of a capital interest of a taxpayer in a trust would, but for paragraph (h) or (i) of the definition disposition in subsection 248(1), be disposed of solely because of the satisfaction of a right to enforce payment of an amount by the trust, no part of the adjusted cost base to the taxpayer of the taxpayer’s capital interest in the trust shall be allocated to that part of the capital interest.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "partDispSolelyFromTrustPaymentRight"
+    },
+    {
+     "hasFact": "preventedOnlyByDispDefParasHI"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44-1",
@@ -2542,7 +3239,56 @@
   ],
   "defLinks": [
    "ITA-44-5"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "or": [
+          {
+           "and": [
+            {
+             "hasFact": "formerPropInS44_1ParaA"
+            },
+            {
+             "s44ParaAWindowMet": true
+            }
+           ]
+          },
+          {
+           "and": [
+            {
+             "hasFact": "formerPropInS44_1ParaB"
+            },
+            {
+             "s44OtherWindowMet": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "not": {
+          "hasFact": "formerPropIsCorpShare"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "hasFact": "replacementDisposedBeforeFormerDisp"
+       }
+      }
+     ]
+    },
+    {
+     "hasFact": "electsS44_1InAcqYearReturn"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44-1E",
@@ -2607,7 +3353,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-44-1"
-  ]
+  ],
+  "cgDispCond": {
+   "hasFact": "s44_1ElectionInEffect"
+  }
  },
  {
   "id": "ITA-44-1F",
@@ -2651,7 +3400,17 @@
   "defLinks": [
    "ITA-44-1",
    "ITA-44-1E"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "s44_1ElectionInEffect"
+    },
+    {
+     "hasFact": "afterDispOfFormerProp"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44-1.01",
@@ -2665,7 +3424,8 @@
   "quote": "For the purposes of paragraphs (1)(c) and (d), the period beginning on March 15, 2020 and ending on March 12, 2022 is not to be counted.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44-1.1",
@@ -2701,7 +3461,17 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "formerPropIsRealOrImmovable"
+    },
+    {
+     "hasFact": "s73_3And73_3_1AppliedWithChild"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44-2",
@@ -2736,7 +3506,8 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44-3",
@@ -2760,7 +3531,10 @@
   "quote": "Subsection 70(3) does not apply to compensation referred to in paragraph (b), (c) or (d) of the definition proceeds of disposition in subsection 13(21) or paragraph (b), (c) or (d) of the definition proceeds of disposition in section 54 that has been transferred or distributed to beneficiaries or other persons beneficially interested in an estate or trust.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "compensationDistributedToBeneficiaries"
+  }
  },
  {
   "id": "ITA-44-4",
@@ -2789,7 +3563,8 @@
   "quote": "Where a former property of a taxpayer was a depreciable property of the taxpayer (a) if the taxpayer has elected in respect of that property under subsection 44(1), the taxpayer shall be deemed to have elected in respect thereof under subsection 13(4); and (b) if the taxpayer has elected in respect of that property under subsection 13(4), the taxpayer shall be deemed to have elected in respect thereof under subsection 44(1).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44-5",
@@ -2803,7 +3578,8 @@
   "quote": "For the purposes of this section, a particular capital property of a taxpayer is a replacement property for a former property of the taxpayer, if (a) it is reasonable to conclude that the property was acquired by the taxpayer to replace the former property;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44-6",
@@ -2827,7 +3603,10 @@
   "quote": "shall, to the extent that the taxpayer so elects in the taxpayer’s return of income under this Part for the year in which the taxpayer acquired a replacement property for the former business property, be deemed not to be proceeds of disposition of that part and to be proceeds of disposition of the other part.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "electsS44_6InAcqYearReturn"
+  }
  },
  {
   "id": "ITA-44-7",
@@ -2851,7 +3630,10 @@
   "quote": "Subparagraph 44(1)(e)(iii) does not apply to permit a taxpayer to claim any amount under that subparagraph in computing a gain for a taxation year where (a) the taxpayer, at the end of the year or at any time in the immediately following year, was not resident in Canada or was exempt from tax under any provision of this Part;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "hasFact": "s44_7CaseAToCMet"
+  }
  },
  {
   "id": "ITA-44-8",
@@ -2865,7 +3647,8 @@
   "quote": "The definitions in subsection 70(10) apply to this section.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44.1-ACBR",
@@ -2892,7 +3675,8 @@
    "ITA-44.1-PD",
    "ITA-44.1-QD",
    "ITA-44.1-RS"
-  ]
+  ],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44.1-ABC",
@@ -2916,7 +3700,12 @@
   "quote": "active business corporation at any time means, subject to subsection (10), a corporation that is, at that time, a taxable Canadian corporation all or substantially all of the fair market value of the assets of which at that time is attributable to assets of the corporation that are (a) assets used principally in an active business carried on by the corporation or by an active business corporation that is related to the corporation;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "not": {
+    "hasFact": "s44_1_10ExcludesCorp"
+   }
+  }
  },
  {
   "id": "ITA-44.1-CV",
@@ -2938,7 +3727,8 @@
   "quote": "carrying value of the assets of a corporation at any time means the amount at which the assets of the corporation would be valued for the purpose of the corporation’s balance sheet as of that time if that balance sheet were prepared in accordance with generally accepted accounting principles used in Canada at that time, except that an asset of a corporation that is a share or debt issued by a related corporation is deemed to have a carrying value of nil.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44.1-EPA",
@@ -2963,7 +3753,17 @@
   ],
   "defLinks": [
    "ITA-44.1-ESBCS"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "agreementInWriting"
+    },
+    {
+     "daysAfterReceiptAtMost": 60
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44.1-ESBCS",
@@ -2988,7 +3788,17 @@
   ],
   "defLinks": [
    "ITA-44.1-CV"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "commonShareIssuedToIndividual"
+    },
+    {
+     "carryingValueAtMost": 100000000
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44.1-PD",
@@ -3014,7 +3824,8 @@
   "defLinks": [
    "ITA-44.1-QD",
    "ITA-44.1-RS"
-  ]
+  ],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44.1-QD",
@@ -3048,7 +3859,17 @@
   "defLinks": [
    "ITA-44.1-ESBCS",
    "ITA-44.1-ABC"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "eachShareMeetsS44_1QdParasAToC"
+    },
+    {
+     "hasFact": "s44_1_9Applies"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44.1-RS",
@@ -3068,7 +3889,17 @@
   "defLinks": [
    "ITA-44.1-QD",
    "ITA-44.1-ESBCS"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "acqInDispOrFollowingYear": true
+    },
+    {
+     "hasFact": "designatedInYearReturn44_1"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44.1-2",
@@ -3119,7 +3950,10 @@
    "ITA-44.1-PD",
    "ITA-44.1-RS",
    "ITA-44.1-ACBR"
-  ]
+  ],
+  "cgDispCond": {
+   "hasFact": "individualMadeQualifyingDispInYear"
+  }
  },
  {
   "id": "ITA-44.1-3",
@@ -3143,7 +3977,8 @@
   "amounts": [],
   "defLinks": [
    "ITA-44.1-EPA"
-  ]
+  ],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44.1-4",
@@ -3170,7 +4005,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-44.1-ESBCS"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "acquiredOnDeathOfSpouseOrParent"
+    },
+    {
+     "hasFact": "s44_1_4ParaAOrBMet"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44.1-5",
@@ -3197,7 +4042,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-44.1-ESBCS"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "hasFact": "acquiredOnMarriageOrClpSettlement"
+    },
+    {
+     "hasFact": "eligibleSmallBusShareAndS73_1Applied"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44.1-6",
@@ -3225,7 +4080,24 @@
   "amounts": [],
   "defLinks": [
    "ITA-44.1-ESBCS"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "newSharesSoleConsideration"
+      },
+      {
+       "hasFact": "listed44_1RolloverApplied"
+      }
+     ]
+    },
+    {
+     "proceedsEqualTotalAcb": true
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44.1-7",
@@ -3255,7 +4127,31 @@
    "ITA-44.1-ESBCS",
    "ITA-44.1-ABC",
    "ITA-44.1-QD"
-  ]
+  ],
+  "cgDispCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "newSharesSoleConsideration"
+        },
+        {
+         "hasFact": "listed44_1RolloverApplied"
+        }
+       ]
+      },
+      {
+       "proceedsEqualTotalAcb": true
+      }
+     ]
+    },
+    {
+     "hasFact": "exchangedShareDispWasQualifyingDisp"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44.1-8",
@@ -3286,7 +4182,17 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": {
+   "and": [
+    {
+     "monthsBeforeTimeAtMost": 36
+    },
+    {
+     "hasFact": "acquiredForS44_1_8ReasonAToC"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-44.1-9",
@@ -3319,7 +4225,10 @@
   "defLinks": [
    "ITA-44.1-ABC",
    "ITA-44.1-QD"
-  ]
+  ],
+  "cgDispCond": {
+   "hasFact": "canadaActivityTest44_1_9Met"
+  }
  },
  {
   "id": "ITA-44.1-10",
@@ -3351,7 +4260,10 @@
   ],
   "defLinks": [
    "ITA-44.1-ABC"
-  ]
+  ],
+  "cgDispCond": {
+   "hasFact": "corpWithinS44_1_10ParasAToD"
+  }
  },
  {
   "id": "ITA-44.1-11",
@@ -3367,7 +4279,8 @@
   "amounts": [],
   "defLinks": [
    "ITA-44.1-ESBCS"
-  ]
+  ],
+  "cgDispCond": null
  },
  {
   "id": "ITA-44.1-12",
@@ -3393,7 +4306,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-44.1-PD"
-  ]
+  ],
+  "cgDispCond": {
+   "hasFact": "s44_1_12ParasABCMet"
+  }
  },
  {
   "id": "ITA-44.1-13",
@@ -3415,6 +4331,7 @@
   "quote": "For the purpose of this section, an individual is deemed to dispose of shares that are identical properties in the order in which the individual acquired them.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cgDispCond": null
  }
 ]

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Drafter: Anthropic Claude (Muse Spark)
+# Reader: Anthropic Claude (Muse Spark, same-family second reading of the lifted fields)
 """Rules layer: Old Age Security Act (O-9), block oas-pension-eligibility-amount:
 The pension: eligibility, residence, amount and deferral — Part I in part
 (ss. 3, 4, 4.1, 5, 5.1, 6, 7, 7.1), closed over the live definitions in
@@ -9,14 +11,16 @@ decision on claim issue #756 (Statement hash: stmt-cbe338fd) and
 docs/block-sizing.md; ss. 8-9.3 are registered as unclaimed sibling
 sub-block oas-pension-payment.
 
-Design Plan v2 status (stage: prose-encoded):
-- All 48 rules carry cond := none (default); OAS domain structures
-  (calendar-day age attainment, aggregate post-18 residence, payment
-  quarters, incarceration/waiver lifecycle) do not yet exist in
-  CaLaw/Rules.lean, and block PRs do not modify the core or invent string
-  atoms.
-- 92 prose conditions across 36 rules are explicitly carried as marked
-  prose-condition debt, ready for a future Lift claim.
+Design Plan v2 status (stage: logic-lifted, Lift claim #959):
+- The 36 conditional rules carry typed `oasPensionCond` values over
+  the per-Act `OasPensionFact` / `OasPensionCase` / `OasPensionCond`
+  vocabulary in CaLaw/Rules.lean (zero string atoms), produced by
+  the OAS_PENSION_COND table in this tool; the 12 rules with no
+  conditions keep the default none.
+- The 92 prose conditions stay in `conditions` unchanged. The slice
+  kernel-proves all_conditional_rules_lifted and the cond_oasp_*
+  decide theorems, which decide each lifted condition both ways
+  where the statute makes it matter.
 
 This tool is the checker and renderer, in the pattern of
 tools/rules_oas-gis.py and tools/rules_ita-capital-gains-acb.py:
@@ -1118,6 +1122,640 @@ def check_expr(e, rid, failures):
         failures.append(f"{rid}: unknown formula node {k!r}")
 
 
+# =====================================================================
+# Lift (claim #959): typed OasPensionCond predicates for all 36
+# conditional rules. Each entry mirrors the rule's prose conditions
+# entry by entry; the prose stays in `conditions` unchanged.
+# =====================================================================
+def _PF(name): return ("hasFact", name)
+def _PAND(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("and", res, x)
+    return res
+def _POR(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("or", res, x)
+    return res
+def _PNOT(x): return ("not", x)
+
+OAS_PENSION_COND = {
+    # s. 2 definitions: the adjustment-quarter limbs key on a specified
+    # payment quarter (the oas-gis precedent for the same definitions).
+    # The typed value carries applicability only: each definition's
+    # content is a mapping from the payment quarter to a commencement
+    # month, which a condition predicate cannot return, so the mapping
+    # itself stays in the statement prose, as the lift pull request
+    # records.
+    "OASP-2-FIRST-ADJ-Q": ("paymentQuarterIsSpecified",),
+    "OASP-2-SECOND-ADJ-Q": ("paymentQuarterIsSpecified",),
+    # s. 2 payment period: (a) before April 1998, (b) the transitional
+    # April 1, 1998 to June 30, 1999 period, (c) after June 30, 1999.
+    "OASP-2-PAYMENT-PERIOD": _POR(
+        ("yyyymmBefore", 199804),
+        ("yyyymmInRange", 199804, 199907),
+        ("yyyymmAfter", 199906)),
+    # s. 2.1(1): calculated under s. 7, excluding s. 7.1 increases.
+    "OASP-2.1-1": _PAND(
+        _PF("fullPensionCalculatedUnderSection7"),
+        _PF("fullAmountExcludesS7_1DeferralIncrease")),
+    # s. 3(1)(a): pensioner on July 1, 1977.
+    "OASP-3-1A": _PF("wasPensionerOn19770701"),
+    # s. 3(1)(b): not a pensioner on July 1, 1977 and age 25 then, with
+    # one of the three 1977 residence/visa limbs; age 65; and either the
+    # 10-years-immediately-preceding limb or the 3-for-1 presence limb
+    # with 1 year immediately preceding approval.
+    "OASP-3-1B": _PAND(
+        _PAND(
+            _PNOT(_PF("wasPensionerOn19770701")),
+            ("ageOn19770701AtLeast", 25)),
+        _POR(
+            _PF("residedInCanadaOn19770701"),
+            _PF("residedInCanadaAfter18Before19770701"),
+            _PF("heldValidImmigrationVisaOn19770701")),
+        ("ageAtLeast", 65),
+        _POR(
+            _PF("residedInCanada10YearsPrecedingApproval"),
+            _PAND(
+                ("presenceAtLeast3xAbsence",),
+                _PF("residedInCanada1YearPrecedingApproval")))),
+    # s. 3(1)(c): not a pensioner on July 1, 1977; age 65; 40 aggregate
+    # years of residence after age 18.
+    "OASP-3-1C": _PAND(
+        _PNOT(_PF("wasPensionerOn19770701")),
+        ("ageAtLeast", 65),
+        ("canadaResYearsAtLeast", 40)),
+    # s. 3(2): not eligible for a full pension; age 65; aggregate
+    # residence at least 10 and under 40 years; the under-20 limb needs
+    # residence in Canada on the day preceding approval.
+    "OASP-3-2": _PAND(
+        _PNOT(_PF("eligibleForFullPensionUnderS3_1")),
+        ("ageAtLeast", 65),
+        ("canadaResYearsAtLeast", 10),
+        ("canadaResYearsBelow", 40),
+        ("residenceDayBeforeApprovalGate",)),
+    # s. 3(3): the two formula inputs, as defined.
+    "OASP-3-3": _PAND(
+        _PF("yearsResidedRoundedPerS3_4"),
+        _PF("fullMonthlyPensionUnderS7Per2_1_1")),
+    # s. 3(4): for the s. 3(3) calculation, when the aggregate is not an
+    # exact multiple of a year.
+    "OASP-3-4": _PAND(
+        _PF("calculatingPartialPensionUnderS3_3"),
+        ("residenceAggregateNotWholeYears",)),
+    # s. 3(5): partial pension approved, and the increase rests on
+    # post-approval residence.
+    "OASP-3-5": _PAND(
+        _PF("partialPensionApplicationApproved"),
+        _PF("increaseBasedOnPostApprovalResidence")),
+    # s. 4(1): the gate binds only non-pensioners of July 1, 1977, and
+    # is met by citizenship or legal residence on either keyed day.
+    "OASP-4-1": _PAND(
+        _PNOT(_PF("wasPensionerOn19770701")),
+        _POR(
+            _POR(
+                _PF("citizenOnDayPrecedingApproval"),
+                _PF("legallyResidentInCanadaOnDayPrecedingApproval")),
+            _POR(
+                _PF("citizenOnDayPrecedingCeasingResidence"),
+                _PF("legallyResidentInCanadaOnDayPrecedingCeasingResidence")))),
+    # s. 4(2): regulations made for the purposes of s. 4(1).
+    "OASP-4-2": _PF("regulationsMadeForS4_1Purposes"),
+    # s. 4.1: intended waiver, prescribed information available, and no
+    # evidence to the contrary.
+    "OASP-4.1": _PAND(
+        _PF("ministerIntendsToWaiveApplicationUnderS5_4"),
+        _PF("availableInfoIncludesPrescribedInfo"),
+        _PF("noEvidenceToTheContrary")),
+    # s. 5(1) first limb: the prohibition triggers when any of the
+    # three cumulative prerequisites is not met (negation polarity).
+    "OASP-5-1A": _POR(
+        _PNOT(_PF("qualifiedUnderS3_1OrS3_2")),
+        _PNOT(_PF("applicationMadeOrDeemedOrWaived")),
+        _PNOT(_PF("applicationApproved"))),
+    # s. 5(1) second limb: a period before the approval day, with no
+    # statutory exception authorizing payment for it.
+    "OASP-5-1B": _PAND(
+        ("periodBeforeApprovalDay",),
+        _PNOT(_PF("statutoryExceptionAuthorizesPriorPayment"))),
+    # s. 5(2): a Part III allowance ceased because the person reached 65.
+    "OASP-5-2": _PAND(
+        _PF("allowanceCeasedPayableUnderPartIII"),
+        _PF("cessationByReasonOfAttaining65")),
+    # s. 5(3): beyond the first month of incarceration, and either a
+    # federal penitentiary sentence or a provincial sentence over
+    # 90 days where the DESDA s. 41 agreement is in place.
+    "OASP-5-3": _PAND(
+        ("incarcerationMonthBeyondFirst",),
+        _POR(
+            _PF("federalPenitentiarySentence"),
+            _PAND(
+                ("prisonSentenceDaysAbove", 90),
+                _PF("provincialAgreementUnderDesdaS41")))),
+    # s. 5(4): waiver and satisfaction both on the day the person
+    # attains 65 (the shared EN/FR meaning recorded in the statement).
+    "OASP-5-4": _PAND(
+        _PF("waiverExercisedOnDayAttains65"),
+        _PF("ministerSatisfiedOnDayAttains65OfQualification")),
+    # s. 5(5): the Minister intends to waive under s. 5(4).
+    "OASP-5-5": _PF("ministerIntendsToWaiveApplicationUnderS5_4"),
+    # s. 5(6): before age 65, and inaccuracies in the s. 5(5) information.
+    "OASP-5-6": _PAND(
+        _PF("beforeDayAttains65"),
+        _PF("inaccuraciesInMinisterInfoUnderS5_5")),
+    # s. 5(7): before age 65, and written notice declining the waiver.
+    "OASP-5-7": _PAND(
+        _PF("beforeDayAttains65"),
+        _PF("personDeclinesWaiverInWriting")),
+    # s. 5(8): the power's timing condition is exercise before age 65.
+    # Entry 2 of the prose (the Minister must then notify the person in
+    # writing) is the consequent duty on exercise, the rule's effect,
+    # not a condition on it; it stays in the statement prose, on the
+    # same accounting as s. 7(4) entry (a) below.
+    "OASP-5-8": _PF("beforeDayAttains65"),
+    # s. 5.1(1): written withdrawal notice, before payment commences.
+    "OASP-5.1-1": _PAND(
+        _PF("writtenWithdrawalNoticeGivenToMinister"),
+        _PF("beforePensionPaymentCommences")),
+    # s. 5.1(2): withdrawn under s. 5.1(1), the time is after the
+    # withdrawal, and the use is an eligibility determination.
+    "OASP-5.1-2": _PAND(
+        _PF("applicationWithdrawnUnderS5_1_1"),
+        _PF("proposedUseAfterWithdrawal"),
+        _PF("useIsEligibilityDetermination")),
+    # s. 6: age-ascertainment purpose, census more than 30 years before
+    # the request, and the regulatory conditions satisfied.
+    "OASP-6": _PAND(
+        _PF("requestToAscertainAgeOfPensionerOrApplicant"),
+        ("yearsSinceCensusAbove", 30),
+        _PF("oasRegulationConditionsSatisfied")),
+    # s. 7(1): a month in the payment quarter commencing Jan 1, 1985.
+    "OASP-7-1": ("paymentQuarterStartEq", 19850101),
+    # s. 7(2): a payment quarter commencing after Mar 31, 1985, adjusted
+    # in the prescribed manner on the first-to-second quarter CPI ratio.
+    "OASP-7-2": _PAND(
+        ("paymentQuarterStartAfter", 19850331),
+        _PF("adjustmentInPrescribedManner"),
+        _PF("cpiRatioIsFirstToSecondAdjustmentQuarter")),
+    # s. 7(4): the freeze regime. A quarter is under the freeze when it
+    # is itself a drop quarter (first adjustment quarter CPI strictly
+    # below the second), or when an earlier drop quarter's baseline is
+    # on record and this quarter is not yet the recovery quarter (its
+    # first adjustment quarter CPI not strictly above the baseline).
+    # Entry (a) of the prose (no adjustment for the drop quarter) is
+    # the gate's effect and stays in the statement prose; entry (b)'s
+    # recovery test is the second disjunct here, and its baseline
+    # deeming is the effect that follows when the test is met.
+    "OASP-7-4": _POR(
+        ("cpiFirstBelowSecond",),
+        _PAND(
+            ("cpiDropBaselineSet",),
+            _PNOT(("cpiRecoveryAboveDropBaseline",)))),
+    # s. 7(5): quarter commencing on or after Jul 1, 2022; month after
+    # the month the person attains 75; base under ss. 7(1) to (4).
+    "OASP-7-5": _PAND(
+        ("paymentQuarterStartAtLeast", 20220701),
+        ("monthAfterAttained75Month",),
+        _PF("fullPensionBaseCalculatedUnderS7_1To4")),
+    # s. 7.1(1): applied after qualifying for a full pension; base under
+    # ss. 7(1) to (4) excluding s. 7(5); deferral months per s. 7.1(4).
+    "OASP-7.1-1": _PAND(
+        _PF("appliesAfterQualifiedForFullPension"),
+        _PF("fullPensionBaseUnderS7_1To4ExcludingS7_5"),
+        _PF("deferralMonthsCountedPerS7_1_4")),
+    # s. 7.1(2): applied after qualifying for a partial pension; the
+    # s. 3(3) amount at qualification excluding s. 7(5); deferral
+    # months per s. 7.1(4).
+    "OASP-7.1-2": _PAND(
+        _PF("appliesAfterQualifiedForPartialPension"),
+        _PF("partialPensionAtQualUnderS3_3ExcludingS7_5"),
+        _PF("deferralMonthsCountedPerS7_1_4")),
+    # s. 7.1(3): qualified for a monthly pension, and the person does
+    # not decide otherwise. Entry (c) of the prose (paragraph (a) counts
+    # only for full-pension qualifiers, with deferredFull = 0 otherwise)
+    # is the convention that sets the typed formula's deferredFull
+    # input: an obligation on whoever supplies the formula's inputs,
+    # recorded in the statement prose, not a condition on the duty.
+    "OASP-7.1-3": _PAND(
+        _PF("qualifiedToReceiveMonthlyPension"),
+        _PNOT(_PF("personDecidesOtherwise"))),
+    # s. 7.1(4): no increase for a month that is (a) before July 2013,
+    # (b) after the month the person attains 70, or (c) a month that
+    # would be unpaid or suspended if the person were a pensioner.
+    "OASP-7.1-4": _POR(
+        ("yyyymmBefore", 201307),
+        ("monthAfterAttained70Month",),
+        _PF("monthWouldBeUnpaidOrSuspendedIfPensioner")),
+    # s. 7.1(5): as s. 7(5), on the s. 7.1(1) deferred full pension.
+    "OASP-7.1-5": _PAND(
+        ("paymentQuarterStartAtLeast", 20220701),
+        ("monthAfterAttained75Month",),
+        _PF("deferredFullUnderS7_1_1")),
+    # s. 7.1(6): as s. 7(5), on the s. 7.1(2) deferred partial pension.
+    "OASP-7.1-6": _PAND(
+        ("paymentQuarterStartAtLeast", 20220701),
+        ("monthAfterAttained75Month",),
+        _PF("deferredPartialUnderS7_1_2")),
+}
+
+
+_OASP_NULLARY = (
+    "paymentQuarterIsSpecified", "presenceAtLeast3xAbsence",
+    "residenceAggregateNotWholeYears", "residenceDayBeforeApprovalGate",
+    "monthAfterAttained70Month", "monthAfterAttained75Month",
+    "periodBeforeApprovalDay", "incarcerationMonthBeyondFirst",
+    "cpiFirstBelowSecond", "cpiDropBaselineSet",
+    "cpiRecoveryAboveDropBaseline",
+)
+
+
+def render_oas_pension_cond(node):
+    op = node[0]
+    if op == "hasFact":
+        return f".hasFact .{node[1]}"
+    if op in _OASP_NULLARY:
+        return f".{op}"
+    if op == "yyyymmInRange":
+        return f".yyyymmInRange {node[1]} {node[2]}"
+    if op == "not":
+        return f".not ({render_oas_pension_cond(node[1])})"
+    if op in ("and", "or"):
+        return f".{op} ({render_oas_pension_cond(node[1])}) ({render_oas_pension_cond(node[2])})"
+    return f".{op} {node[1]}"
+
+
+def oas_pension_cond_to_json(node):
+    op = node[0]
+    if op == "hasFact":
+        return {"op": "hasFact", "fact": node[1]}
+    if op in _OASP_NULLARY:
+        return {"op": op}
+    if op == "yyyymmInRange":
+        return {"op": "yyyymmInRange", "lo": node[1], "hi": node[2]}
+    if op == "not":
+        return {"op": "not", "arg": oas_pension_cond_to_json(node[1])}
+    if op in ("and", "or"):
+        return {"op": op, "left": oas_pension_cond_to_json(node[1]),
+                "right": oas_pension_cond_to_json(node[2])}
+    return {"op": op, "value": node[1]}
+
+
+def _fmt_oasp_case(**kwargs):
+    parts = []
+    if "paymentQuarter" in kwargs:
+        parts.append(f"paymentQuarter := .{kwargs['paymentQuarter']}")
+    for k in [
+        "paymentQuarterStartYyyymmdd", "yyyymm", "ageYears",
+        "ageYearsOn19770701", "canadaResYearsAfter18",
+        "canadaResAggregateMonths", "presenceYearsBeforeFinal10",
+        "absenceYearsDuringFinal10", "attained70Yyyymm",
+        "attained75Yyyymm", "periodYyyymmdd", "approvalYyyymmdd",
+        "incarcerationPeriodMonth", "prisonSentenceDays",
+        "yearsSinceCensus", "cpiFirstAdjQuarterMilli",
+        "cpiSecondAdjQuarterMilli", "cpiDropQuarterSecondAdjQuarterMilli",
+    ]:
+        if k in kwargs:
+            parts.append(f"{k} := {kwargs[k]}")
+    facts = kwargs.get("facts")
+    if facts is not None:
+        fs = ", ".join(f".{x}" for x in facts)
+        parts.append(f"facts := [{fs}]")
+    return "{}" if not parts else "{ " + ", ".join(parts) + " }"
+
+
+def build_oas_pension_theorems():
+    thms = []
+
+    def add(suffix, rid, cstr, expected):
+        thms.append((f"cond_oasp_{suffix}", lean_name(rid), cstr,
+                     "true" if expected else "false"))
+
+    def add_single(tag, rid, fact):
+        add(f"{tag}_applies", rid, _fmt_oasp_case(facts=[fact]), True)
+        add(f"{tag}_missing_fails", rid, _fmt_oasp_case(facts=[]), False)
+
+    def add_and(tag, rid, facts, **kw):
+        add(f"{tag}_applies", rid, _fmt_oasp_case(facts=facts, **kw), True)
+        for i in range(len(facts)):
+            add(f"{tag}_no_{i + 1}_fails", rid,
+                _fmt_oasp_case(facts=[x for j, x in enumerate(facts) if j != i], **kw),
+                False)
+
+    # s. 2: adjustment quarters key on a specified payment quarter.
+    for tag, rid in [("2_faq", "OASP-2-FIRST-ADJ-Q"),
+                     ("2_saq", "OASP-2-SECOND-ADJ-Q")]:
+        add(f"{tag}_april_applies", rid, _fmt_oasp_case(paymentQuarter="april"), True)
+        add(f"{tag}_unspec_fails", rid, _fmt_oasp_case(paymentQuarter="unspecified"), False)
+    add("2_faq_january_applies", "OASP-2-FIRST-ADJ-Q", _fmt_oasp_case(paymentQuarter="january"), True)
+    add("2_saq_october_applies", "OASP-2-SECOND-ADJ-Q", _fmt_oasp_case(paymentQuarter="october"), True)
+
+    # s. 2: payment period seams at April 1998 and July 1999.
+    add("2_pp_mar1998_applies", "OASP-2-PAYMENT-PERIOD", _fmt_oasp_case(yyyymm=199803), True)
+    add("2_pp_apr1998_applies", "OASP-2-PAYMENT-PERIOD", _fmt_oasp_case(yyyymm=199804), True)
+    add("2_pp_jun1999_applies", "OASP-2-PAYMENT-PERIOD", _fmt_oasp_case(yyyymm=199906), True)
+    add("2_pp_jul1999_applies", "OASP-2-PAYMENT-PERIOD", _fmt_oasp_case(yyyymm=199907), True)
+    add("2_pp_zero_fails", "OASP-2-PAYMENT-PERIOD", _fmt_oasp_case(yyyymm=0), False)
+
+    add_and("2_1_1", "OASP-2.1-1",
+            ["fullPensionCalculatedUnderSection7",
+             "fullAmountExcludesS7_1DeferralIncrease"])
+
+    add_single("3_1a", "OASP-3-1A", "wasPensionerOn19770701")
+
+    # s. 3(1)(b): the full path, then each limb decided the other way.
+    b_facts = ["residedInCanadaOn19770701", "residedInCanada10YearsPrecedingApproval"]
+    add("3_1b_applies", "OASP-3-1B",
+        _fmt_oasp_case(facts=b_facts, ageYearsOn19770701=25, ageYears=65), True)
+    add("3_1b_pensioner1977_fails", "OASP-3-1B",
+        _fmt_oasp_case(facts=["wasPensionerOn19770701"] + b_facts,
+                       ageYearsOn19770701=25, ageYears=65), False)
+    add("3_1b_age24_in_1977_fails", "OASP-3-1B",
+        _fmt_oasp_case(facts=b_facts, ageYearsOn19770701=24, ageYears=65), False)
+    add("3_1b_visa_limb_applies", "OASP-3-1B",
+        _fmt_oasp_case(facts=["heldValidImmigrationVisaOn19770701",
+                              "residedInCanada10YearsPrecedingApproval"],
+                       ageYearsOn19770701=25, ageYears=65), True)
+    add("3_1b_prior_residence_limb_applies", "OASP-3-1B",
+        _fmt_oasp_case(facts=["residedInCanadaAfter18Before19770701",
+                              "residedInCanada10YearsPrecedingApproval"],
+                       ageYearsOn19770701=25, ageYears=65), True)
+    add("3_1b_no_1977_limb_fails", "OASP-3-1B",
+        _fmt_oasp_case(facts=["residedInCanada10YearsPrecedingApproval"],
+                       ageYearsOn19770701=25, ageYears=65), False)
+    add("3_1b_age64_fails", "OASP-3-1B",
+        _fmt_oasp_case(facts=b_facts, ageYearsOn19770701=25, ageYears=64), False)
+    add("3_1b_three_for_one_applies", "OASP-3-1B",
+        _fmt_oasp_case(facts=["residedInCanadaOn19770701",
+                              "residedInCanada1YearPrecedingApproval"],
+                       ageYearsOn19770701=25, ageYears=65,
+                       presenceYearsBeforeFinal10=6, absenceYearsDuringFinal10=2), True)
+    add("3_1b_three_for_one_short_fails", "OASP-3-1B",
+        _fmt_oasp_case(facts=["residedInCanadaOn19770701",
+                              "residedInCanada1YearPrecedingApproval"],
+                       ageYearsOn19770701=25, ageYears=65,
+                       presenceYearsBeforeFinal10=5, absenceYearsDuringFinal10=2), False)
+    add("3_1b_three_for_one_no_final_year_fails", "OASP-3-1B",
+        _fmt_oasp_case(facts=["residedInCanadaOn19770701"],
+                       ageYearsOn19770701=25, ageYears=65,
+                       presenceYearsBeforeFinal10=6, absenceYearsDuringFinal10=2), False)
+    add("3_1b_no_residence_limb_fails", "OASP-3-1B",
+        _fmt_oasp_case(facts=["residedInCanadaOn19770701"],
+                       ageYearsOn19770701=25, ageYears=65), False)
+
+    # s. 3(1)(c): 40 aggregate years at age 65, for non-1977 pensioners.
+    add("3_1c_applies", "OASP-3-1C", _fmt_oasp_case(ageYears=65, canadaResYearsAfter18=40), True)
+    add("3_1c_39y_fails", "OASP-3-1C", _fmt_oasp_case(ageYears=65, canadaResYearsAfter18=39), False)
+    add("3_1c_age64_fails", "OASP-3-1C", _fmt_oasp_case(ageYears=64, canadaResYearsAfter18=40), False)
+    add("3_1c_pensioner1977_fails", "OASP-3-1C",
+        _fmt_oasp_case(facts=["wasPensionerOn19770701"], ageYears=65, canadaResYearsAfter18=40), False)
+
+    # s. 3(2): the 10-to-40 window and the under-20 residence gate.
+    add("3_2_15y_resident_applies", "OASP-3-2",
+        _fmt_oasp_case(facts=["residentInCanadaOnDayPrecedingApproval"],
+                       ageYears=65, canadaResYearsAfter18=15), True)
+    add("3_2_25y_applies", "OASP-3-2",
+        _fmt_oasp_case(ageYears=65, canadaResYearsAfter18=25), True)
+    add("3_2_15y_not_resident_fails", "OASP-3-2",
+        _fmt_oasp_case(ageYears=65, canadaResYearsAfter18=15), False)
+    add("3_2_9y_fails", "OASP-3-2",
+        _fmt_oasp_case(facts=["residentInCanadaOnDayPrecedingApproval"],
+                       ageYears=65, canadaResYearsAfter18=9), False)
+    add("3_2_40y_fails", "OASP-3-2",
+        _fmt_oasp_case(ageYears=65, canadaResYearsAfter18=40), False)
+    add("3_2_full_eligible_fails", "OASP-3-2",
+        _fmt_oasp_case(facts=["eligibleForFullPensionUnderS3_1",
+                              "residentInCanadaOnDayPrecedingApproval"],
+                       ageYears=65, canadaResYearsAfter18=15), False)
+    add("3_2_age64_fails", "OASP-3-2",
+        _fmt_oasp_case(facts=["residentInCanadaOnDayPrecedingApproval"],
+                       ageYears=64, canadaResYearsAfter18=15), False)
+    # The window's own edges: exactly 10 years counts, exactly 20 years
+    # lifts the day-before-approval residence requirement, 39 counts.
+    add("3_2_10y_resident_applies", "OASP-3-2",
+        _fmt_oasp_case(facts=["residentInCanadaOnDayPrecedingApproval"],
+                       ageYears=65, canadaResYearsAfter18=10), True)
+    add("3_2_20y_no_residence_needed_applies", "OASP-3-2",
+        _fmt_oasp_case(ageYears=65, canadaResYearsAfter18=20), True)
+    add("3_2_39y_applies", "OASP-3-2",
+        _fmt_oasp_case(ageYears=65, canadaResYearsAfter18=39), True)
+
+    add_and("3_3", "OASP-3-3",
+            ["yearsResidedRoundedPerS3_4", "fullMonthlyPensionUnderS7Per2_1_1"])
+
+    # s. 3(4): rounding bites only on a non-whole-year aggregate.
+    add("3_4_applies", "OASP-3-4",
+        _fmt_oasp_case(facts=["calculatingPartialPensionUnderS3_3"],
+                       canadaResAggregateMonths=250), True)
+    add("3_4_whole_years_fails", "OASP-3-4",
+        _fmt_oasp_case(facts=["calculatingPartialPensionUnderS3_3"],
+                       canadaResAggregateMonths=240), False)
+    add("3_4_no_purpose_fails", "OASP-3-4",
+        _fmt_oasp_case(canadaResAggregateMonths=250), False)
+
+    add_and("3_5", "OASP-3-5",
+            ["partialPensionApplicationApproved",
+             "increaseBasedOnPostApprovalResidence"])
+
+    # s. 4(1): each citizenship/legal-residence limb, and the carve-out.
+    add("4_1_a_citizen_applies", "OASP-4-1",
+        _fmt_oasp_case(facts=["citizenOnDayPrecedingApproval"]), True)
+    add("4_1_a_resident_applies", "OASP-4-1",
+        _fmt_oasp_case(facts=["legallyResidentInCanadaOnDayPrecedingApproval"]), True)
+    add("4_1_b_citizen_applies", "OASP-4-1",
+        _fmt_oasp_case(facts=["citizenOnDayPrecedingCeasingResidence"]), True)
+    add("4_1_b_resident_applies", "OASP-4-1",
+        _fmt_oasp_case(facts=["legallyResidentInCanadaOnDayPrecedingCeasingResidence"]), True)
+    add("4_1_none_fails", "OASP-4-1", _fmt_oasp_case(facts=[]), False)
+    add("4_1_pensioner1977_fails", "OASP-4-1",
+        _fmt_oasp_case(facts=["wasPensionerOn19770701",
+                              "citizenOnDayPrecedingApproval"]), False)
+
+    add_single("4_2", "OASP-4-2", "regulationsMadeForS4_1Purposes")
+
+    add_and("4_1_presumption", "OASP-4.1",
+            ["ministerIntendsToWaiveApplicationUnderS5_4",
+             "availableInfoIncludesPrescribedInfo",
+             "noEvidenceToTheContrary"])
+
+    # s. 5(1) first limb: the prohibition triggers exactly when a
+    # prerequisite is missing.
+    all_pre = ["qualifiedUnderS3_1OrS3_2", "applicationMadeOrDeemedOrWaived",
+               "applicationApproved"]
+    add("5_1a_all_met_no_trigger", "OASP-5-1A", _fmt_oasp_case(facts=all_pre), False)
+    add("5_1a_not_qualified_triggers", "OASP-5-1A",
+        _fmt_oasp_case(facts=["applicationMadeOrDeemedOrWaived", "applicationApproved"]), True)
+    add("5_1a_no_application_triggers", "OASP-5-1A",
+        _fmt_oasp_case(facts=["qualifiedUnderS3_1OrS3_2", "applicationApproved"]), True)
+    add("5_1a_not_approved_triggers", "OASP-5-1A",
+        _fmt_oasp_case(facts=["qualifiedUnderS3_1OrS3_2",
+                              "applicationMadeOrDeemedOrWaived"]), True)
+
+    # s. 5(1) second limb: a period strictly before the approval day.
+    add("5_1b_applies", "OASP-5-1B",
+        _fmt_oasp_case(periodYyyymmdd=20200101, approvalYyyymmdd=20200201), True)
+    add("5_1b_exception_fails", "OASP-5-1B",
+        _fmt_oasp_case(facts=["statutoryExceptionAuthorizesPriorPayment"],
+                       periodYyyymmdd=20200101, approvalYyyymmdd=20200201), False)
+    add("5_1b_after_approval_fails", "OASP-5-1B",
+        _fmt_oasp_case(periodYyyymmdd=20200301, approvalYyyymmdd=20200201), False)
+    add("5_1b_approval_day_fails", "OASP-5-1B",
+        _fmt_oasp_case(periodYyyymmdd=20200201, approvalYyyymmdd=20200201), False)
+
+    add_and("5_2", "OASP-5-2",
+            ["allowanceCeasedPayableUnderPartIII", "cessationByReasonOfAttaining65"])
+
+    # s. 5(3): first month excluded; 90 days is not "exceeding 90 days".
+    add("5_3_federal_applies", "OASP-5-3",
+        _fmt_oasp_case(facts=["federalPenitentiarySentence"], incarcerationPeriodMonth=2), True)
+    add("5_3_first_month_fails", "OASP-5-3",
+        _fmt_oasp_case(facts=["federalPenitentiarySentence"], incarcerationPeriodMonth=1), False)
+    add("5_3_provincial_applies", "OASP-5-3",
+        _fmt_oasp_case(facts=["provincialAgreementUnderDesdaS41"],
+                       incarcerationPeriodMonth=3, prisonSentenceDays=91), True)
+    add("5_3_90_days_fails", "OASP-5-3",
+        _fmt_oasp_case(facts=["provincialAgreementUnderDesdaS41"],
+                       incarcerationPeriodMonth=3, prisonSentenceDays=90), False)
+    add("5_3_no_agreement_fails", "OASP-5-3",
+        _fmt_oasp_case(incarcerationPeriodMonth=3, prisonSentenceDays=120), False)
+    add("5_3_no_sentence_fails", "OASP-5-3",
+        _fmt_oasp_case(incarcerationPeriodMonth=2), False)
+
+    add_and("5_4", "OASP-5-4",
+            ["waiverExercisedOnDayAttains65",
+             "ministerSatisfiedOnDayAttains65OfQualification"])
+
+    add_single("5_5", "OASP-5-5", "ministerIntendsToWaiveApplicationUnderS5_4")
+
+    add_and("5_6", "OASP-5-6",
+            ["beforeDayAttains65", "inaccuraciesInMinisterInfoUnderS5_5"])
+    add_and("5_7", "OASP-5-7",
+            ["beforeDayAttains65", "personDeclinesWaiverInWriting"])
+    add_single("5_8", "OASP-5-8", "beforeDayAttains65")
+
+    add_and("5_1_1", "OASP-5.1-1",
+            ["writtenWithdrawalNoticeGivenToMinister",
+             "beforePensionPaymentCommences"])
+    add_and("5_1_2", "OASP-5.1-2",
+            ["applicationWithdrawnUnderS5_1_1", "proposedUseAfterWithdrawal",
+             "useIsEligibilityDetermination"])
+
+    # s. 6: more than 30 years means 31, not 30.
+    s6_facts = ["requestToAscertainAgeOfPensionerOrApplicant",
+                "oasRegulationConditionsSatisfied"]
+    add("6_applies", "OASP-6", _fmt_oasp_case(facts=s6_facts, yearsSinceCensus=31), True)
+    add("6_30y_fails", "OASP-6", _fmt_oasp_case(facts=s6_facts, yearsSinceCensus=30), False)
+    add("6_no_purpose_fails", "OASP-6",
+        _fmt_oasp_case(facts=["oasRegulationConditionsSatisfied"], yearsSinceCensus=31), False)
+    add("6_no_regs_fails", "OASP-6",
+        _fmt_oasp_case(facts=["requestToAscertainAgeOfPensionerOrApplicant"],
+                       yearsSinceCensus=31), False)
+
+    # s. 7(1): only the quarter commencing January 1, 1985.
+    add("7_1_applies", "OASP-7-1", _fmt_oasp_case(paymentQuarterStartYyyymmdd=19850101), True)
+    add("7_1_next_quarter_fails", "OASP-7-1", _fmt_oasp_case(paymentQuarterStartYyyymmdd=19850401), False)
+    add("7_1_unset_fails", "OASP-7-1", _fmt_oasp_case(paymentQuarterStartYyyymmdd=0), False)
+
+    add_and("7_2", "OASP-7-2",
+            ["adjustmentInPrescribedManner",
+             "cpiRatioIsFirstToSecondAdjustmentQuarter"],
+            paymentQuarterStartYyyymmdd=19850701)
+    add("7_2_jan1985_quarter_fails", "OASP-7-2",
+        _fmt_oasp_case(facts=["adjustmentInPrescribedManner",
+                              "cpiRatioIsFirstToSecondAdjustmentQuarter"],
+                       paymentQuarterStartYyyymmdd=19850101), False)
+
+    # s. 7(4): strictly lower first-quarter CPI triggers the gate.
+    add("7_4_drop_applies", "OASP-7-4",
+        _fmt_oasp_case(cpiFirstAdjQuarterMilli=100000, cpiSecondAdjQuarterMilli=101000), True)
+    add("7_4_rise_fails", "OASP-7-4",
+        _fmt_oasp_case(cpiFirstAdjQuarterMilli=101000, cpiSecondAdjQuarterMilli=100000), False)
+    add("7_4_equal_fails", "OASP-7-4",
+        _fmt_oasp_case(cpiFirstAdjQuarterMilli=100000, cpiSecondAdjQuarterMilli=100000), False)
+    add("7_4_unset_fails", "OASP-7-4", _fmt_oasp_case(), False)
+    # A later quarter stays frozen while its first CPI is not above the
+    # drop quarter's second-quarter CPI, and the freeze lifts in the
+    # recovery quarter, whose first CPI is strictly above that baseline.
+    add("7_4_frozen_quarter_applies", "OASP-7-4",
+        _fmt_oasp_case(cpiFirstAdjQuarterMilli=100900, cpiSecondAdjQuarterMilli=100800,
+                       cpiDropQuarterSecondAdjQuarterMilli=101000), True)
+    add("7_4_recovery_quarter_fails", "OASP-7-4",
+        _fmt_oasp_case(cpiFirstAdjQuarterMilli=101500, cpiSecondAdjQuarterMilli=101200,
+                       cpiDropQuarterSecondAdjQuarterMilli=101000), False)
+
+    # s. 7(5): the age-75 increase starts the month after the
+    # attainment month, in quarters from July 1, 2022.
+    add("7_5_applies", "OASP-7-5",
+        _fmt_oasp_case(facts=["fullPensionBaseCalculatedUnderS7_1To4"],
+                       paymentQuarterStartYyyymmdd=20220701,
+                       attained75Yyyymm=202501, yyyymm=202502), True)
+    add("7_5_attainment_month_fails", "OASP-7-5",
+        _fmt_oasp_case(facts=["fullPensionBaseCalculatedUnderS7_1To4"],
+                       paymentQuarterStartYyyymmdd=20220701,
+                       attained75Yyyymm=202501, yyyymm=202501), False)
+    add("7_5_early_quarter_fails", "OASP-7-5",
+        _fmt_oasp_case(facts=["fullPensionBaseCalculatedUnderS7_1To4"],
+                       paymentQuarterStartYyyymmdd=20220401,
+                       attained75Yyyymm=202501, yyyymm=202502), False)
+    add("7_5_no_base_fails", "OASP-7-5",
+        _fmt_oasp_case(paymentQuarterStartYyyymmdd=20220701,
+                       attained75Yyyymm=202501, yyyymm=202502), False)
+
+    add_and("7_1_1", "OASP-7.1-1",
+            ["appliesAfterQualifiedForFullPension",
+             "fullPensionBaseUnderS7_1To4ExcludingS7_5",
+             "deferralMonthsCountedPerS7_1_4"])
+    add_and("7_1_2", "OASP-7.1-2",
+            ["appliesAfterQualifiedForPartialPension",
+             "partialPensionAtQualUnderS3_3ExcludingS7_5",
+             "deferralMonthsCountedPerS7_1_4"])
+
+    # s. 7.1(3): qualified, and no contrary decision by the person.
+    add("7_1_3_applies", "OASP-7.1-3",
+        _fmt_oasp_case(facts=["qualifiedToReceiveMonthlyPension"]), True)
+    add("7_1_3_decides_otherwise_fails", "OASP-7.1-3",
+        _fmt_oasp_case(facts=["qualifiedToReceiveMonthlyPension",
+                              "personDecidesOtherwise"]), False)
+    add("7_1_3_not_qualified_fails", "OASP-7.1-3", _fmt_oasp_case(facts=[]), False)
+
+    # s. 7.1(4): each exclusion limb, then an ordinary month.
+    add("7_1_4_before_jul2013_applies", "OASP-7.1-4", _fmt_oasp_case(yyyymm=201306), True)
+    add("7_1_4_after_70_applies", "OASP-7.1-4",
+        _fmt_oasp_case(attained70Yyyymm=202001, yyyymm=202002), True)
+    add("7_1_4_unpaid_month_applies", "OASP-7.1-4",
+        _fmt_oasp_case(facts=["monthWouldBeUnpaidOrSuspendedIfPensioner"],
+                       yyyymm=202501), True)
+    add("7_1_4_ordinary_month_fails", "OASP-7.1-4", _fmt_oasp_case(yyyymm=202501), False)
+    add("7_1_4_jul2013_fails", "OASP-7.1-4", _fmt_oasp_case(yyyymm=201307), False)
+    add("7_1_4_attainment_month_fails", "OASP-7.1-4",
+        _fmt_oasp_case(attained70Yyyymm=202001, yyyymm=202001), False)
+
+    add_and("7_1_5", "OASP-7.1-5", ["deferredFullUnderS7_1_1"],
+            paymentQuarterStartYyyymmdd=20220701,
+            attained75Yyyymm=202501, yyyymm=202502)
+    add("7_1_5_attainment_month_fails", "OASP-7.1-5",
+        _fmt_oasp_case(facts=["deferredFullUnderS7_1_1"],
+                       paymentQuarterStartYyyymmdd=20220701,
+                       attained75Yyyymm=202501, yyyymm=202501), False)
+    add("7_1_5_early_quarter_fails", "OASP-7.1-5",
+        _fmt_oasp_case(facts=["deferredFullUnderS7_1_1"],
+                       paymentQuarterStartYyyymmdd=20220401,
+                       attained75Yyyymm=202501, yyyymm=202502), False)
+    add_and("7_1_6", "OASP-7.1-6", ["deferredPartialUnderS7_1_2"],
+            paymentQuarterStartYyyymmdd=20220701,
+            attained75Yyyymm=202501, yyyymm=202502)
+    add("7_1_6_attainment_month_fails", "OASP-7.1-6",
+        _fmt_oasp_case(facts=["deferredPartialUnderS7_1_2"],
+                       paymentQuarterStartYyyymmdd=20220701,
+                       attained75Yyyymm=202501, yyyymm=202501), False)
+    add("7_1_6_early_quarter_fails", "OASP-7.1-6",
+        _fmt_oasp_case(facts=["deferredPartialUnderS7_1_2"],
+                       paymentQuarterStartYyyymmdd=20220401,
+                       attained75Yyyymm=202501, yyyymm=202502), False)
+
+    return thms
+
+
 def render(rules, labels, definition_ids, combos, path):
     prose_conds = sum(len(r["conditions"]) for r in rules)
     rules_with_conds = sum(1 for r in rules if r["conditions"])
@@ -1126,7 +1764,7 @@ def render(rules, labels, definition_ids, combos, path):
         "-- Old Age Security Act (O-9): rules block oas-pension-eligibility-amount,",
         "-- The pension: eligibility, residence, amount and deferral (Part I ss. 3-7.1,",
         "-- closed over the live s. 2 and s. 2.1(1) definitions they use; s. 2.2 repealed).",
-        f"-- Design Plan v2 marked debt: cond := none (prose-encoded stage; {prose_conds} prose conditions across {rules_with_conds} rules).",
+        f"-- Design Plan v2 stage: logic-lifted under Lift claim #959: all {prose_conds} prose conditions across {rules_with_conds} rules carry typed oasPensionCond values; the prose stays in conditions.",
         "import CaLaw.Rules",
         "",
         "set_option maxRecDepth 8192",
@@ -1175,7 +1813,12 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        pc = OAS_PENSION_COND.get(r["id"])
+        if pc is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    oasPensionCond := some ({render_oas_pension_cond(pc)}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1198,6 +1841,15 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines += [
+        "",
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty || r.oasPensionCond.isSome) = true := by decide",
+        "",
+    ]
+    for tname, rname, cstr, exp in build_oas_pension_theorems():
+        lines.append(f"theorem {tname} :")
+        lines.append(f"    evalRuleOasPensionCond {rname} {cstr} = {exp} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -1270,6 +1922,13 @@ def main():
         sys.exit(1)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, COMBOS, SLICE)
+    cond_ids = {r["id"] for r in rules if r["conditions"]}
+    if set(OAS_PENSION_COND.keys()) != cond_ids:
+        print("OAS_PENSION_COND MISMATCH:", set(OAS_PENSION_COND.keys()) ^ cond_ids)
+        sys.exit(1)
+    for r in rules:
+        if r["id"] in OAS_PENSION_COND:
+            r["oasPensionCond"] = oas_pension_cond_to_json(OAS_PENSION_COND[r["id"]])
     with open(EXPORT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
         f.write("\n")
@@ -1283,7 +1942,8 @@ def main():
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
         f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems, "
         f"{len(GOLDEN)} golden theorems, {len(INTERACTIONS)} interaction theorems "
-        f"({prose_conds} prose conditions across {rules_with_conds} rules)"
+        f"({prose_conds} prose conditions across {rules_with_conds} rules, "
+        f"all lifted to typed oasPensionCond values under claim #959)"
     )
     print("all quote, override-words and section checks pass")
 

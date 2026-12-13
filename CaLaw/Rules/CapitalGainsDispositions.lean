@@ -26,7 +26,8 @@ def rule_ITA_38_1_A : Rule :=
     quote := "there shall be added, at the time of the transfer, to the taxpayer’s exemption threshold in respect of the flow-through share class of property, and deducted from the transferor’s exemption threshold in respect of the flow-through share class of property, the amount determined by the formula A × B where A is the amount by which the transferor’s exemption threshold in respect of the flow-through share class of property immediately before that time exceeds the capital gain, if any, of the transferor as a result of the transfer, and B is the proportion that the fair market value of the acquired property immediately before the transfer is of the fair market value of all property of the transferor immediately before the transfer that is included in the flow-through share class of property",
     formula := some (Expr.mul (Expr.var "excessThreshold") (Expr.var "fmvRatio")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .propInFlowThroughShareClass) (CgDispCond.hasFact .listedRolloverApplies)) (CgDispCond.hasFact .giftingArrOrS98_3OrNonArmLength)) }
 
 def rule_ITA_38_1_B : Rule :=
   { id := "ITA-38.1-B",
@@ -42,7 +43,8 @@ def rule_ITA_38_1_B : Rule :=
     quote := "if the transferor receives particular shares of the capital stock of the taxpayer as consideration for the acquired property and those particular shares are listed on a designated stock exchange or are shares of a mutual fund corporation, then for the purposes of this section and subsection 40(12)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .transferorReceivesTaxpayerShares) (CgDispCond.hasFact .sharesListedOrMutualFundCorp)) }
 
 def rule_ITA_38_2 : Rule :=
   { id := "ITA-38.2",
@@ -56,7 +58,8 @@ def rule_ITA_38_2 : Rule :=
     quote := "If a taxpayer is entitled to an amount of an advantage in respect of a gift of property described in paragraph 38(a.1) or (a.2), (a) those paragraphs apply only to that proportion of the taxpayer’s capital gain in respect of the gift that the eligible amount of the gift is of the taxpayer’s proceeds of disposition in respect of the gift; and (b) paragraph 38(a) applies to the extent that the taxpayer’s capital gain in respect of the gift exceeds the amount of the capital gain to which paragraph 38(a.1) or (a.2) applies.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .entitledToAdvantageOnGift) (CgDispCond.hasFact .giftOfS38_a1OrA2Property)) }
 
 def rule_ITA_39_2 : Rule :=
   { id := "ITA-39-2",
@@ -73,7 +76,8 @@ def rule_ITA_39_2 : Rule :=
     quote := "the amount of the gain (to the extent of the amount of that gain that would not, if section 3 were read in the manner described in paragraph (1)(a), be included in computing the taxpayer’s income for the year or any other taxation year), if any, is deemed to be a capital gain of the taxpayer for the year from the disposition of currency other than Canadian currency",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.and (CgDispCond.eventYearAfter 1971) (CgDispCond.hasFact .fxFluctuationGainOrLoss)) (CgDispCond.not (CgDispCond.hasFact .s39_1Or1_1WouldApply))) (CgDispCond.not (CgDispCond.hasFact .ownCapitalStockTransaction))) }
 
 def rule_ITA_39_2_01 : Rule :=
   { id := "ITA-39-2.01",
@@ -89,7 +93,8 @@ def rule_ITA_39_2_01 : Rule :=
     quote := "if a debt obligation owing by a taxpayer (referred to in this subsection and subsections (2.02) and (2.03) as the debtor ) is denominated in a foreign currency and the debt obligation has become a parked obligation at a particular time, the debtor is deemed at that time to have made the gain, if any, that the debtor otherwise would have made if it had paid an amount at the particular time in satisfaction of the debt obligation equal to",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-39-2.02"] }
+    defLinks := ["ITA-39-2.02"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .foreignCurrencyDebtObligation) (CgDispCond.hasFact .becameParkedObligation)) }
 
 def rule_ITA_39_2_02 : Rule :=
   { id := "ITA-39-2.02",
@@ -103,7 +108,8 @@ def rule_ITA_39_2_02 : Rule :=
     quote := "a debt obligation owing by a debtor is a parked obligation at a particular time if (a) both (i) at that time, the holder of the debt obligation does not deal at arm’s length with the debtor or, if the debtor is a corporation, has a significant interest in the debtor, and (ii) at any previous time, a person who held the debt obligation dealt at arm’s length with the debtor and, where the debtor is a corporation, did not have a significant interest in the debtor; and (b) it can reasonably be considered that one of the main purposes of the transaction or event or series of transactions or events that resulted in the debt obligation meeting the condition in subparagraph (a)(i) is to avoid the application of subsection (2).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .holderNonArmLengthOrSigInterestNow) (CgDispCond.hasFact .priorHolderArmLengthNoSigInterest)) (CgDispCond.hasFact .mainPurposeAvoidS39_2)) }
 
 def rule_ITA_39_2_03 : Rule :=
   { id := "ITA-39-2.03",
@@ -131,7 +137,8 @@ def rule_ITA_39_2_1 : Rule :=
     quote := "then the amount of the borrowing party’s capital gain or capital loss determined, in the absence of this subsection, under subsection (2) in respect of the repayment, is to be reduced",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-39-2.2"] }
+    defLinks := ["ITA-39-2.2"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .borrowingFromCreditorAffiliateOrPartnership) (CgDispCond.hasFact .loanRepaidInWholeOrPart)) }
 
 def rule_ITA_39_2_2 : Rule :=
   { id := "ITA-39-2.2",
@@ -162,7 +169,8 @@ def rule_ITA_39_2_3 : Rule :=
     quote := "Subsection (2.1) and paragraph 95(2)(g.04) do not apply in respect of a repayment, in whole or in part, of a loan or indebtedness if an election has been filed with the Minister before 2019 jointly by",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-39-2.2"] }
+    defLinks := ["ITA-39-2.2"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.eventYearBefore 2019) (CgDispCond.hasFact .electionFiledJointlyByListedPersons)) }
 
 def rule_ITA_39_3A : Rule :=
   { id := "ITA-39-3A",
@@ -178,7 +186,8 @@ def rule_ITA_39_3A : Rule :=
     quote := "the amount, if any, by which the amount for which the obligation was issued by the taxpayer exceeds the purchase price paid or agreed to be paid by the taxpayer for the obligation shall be deemed to be a capital gain of the taxpayer for the taxation year from the disposition of a capital property",
     formula := some (Expr.excess (Expr.var "issuedAmount") (Expr.var "purchasePrice")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .taxpayerIssuedDebtObligation) (CgDispCond.hasFact .repurchasedInOpenMarketNormalManner)) (CgDispCond.eventYearAfter 1971)) }
 
 def rule_ITA_39_3B : Rule :=
   { id := "ITA-39-3B",
@@ -194,7 +203,8 @@ def rule_ITA_39_3B : Rule :=
     quote := "the amount, if any, by which the purchase price paid or agreed to be paid by the taxpayer for the obligation exceeds the greater of the principal amount of the obligation and the amount for which it was issued by the taxpayer shall be deemed to be a capital loss of the taxpayer for the taxation year from the disposition of a capital property, to the extent that the amount determined under paragraph 39(3)(a) or 39(3)(b) would not, if section 3 were read in the manner described in paragraph 39(1)(a) and this Act were read without reference to subsections 80(12) and 80(13), be included or be deductible, as the case may be, in computing the taxpayer’s income for the year or any other taxation year.",
     formula := some (Expr.excess (Expr.var "purchasePrice") (Expr.greater (Expr.var "principalAmount") (Expr.var "issuedAmount"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .taxpayerIssuedDebtObligation) (CgDispCond.hasFact .repurchasedInOpenMarketNormalManner)) (CgDispCond.eventYearAfter 1971)) }
 
 def rule_ITA_39_4 : Rule :=
   { id := "ITA-39-4",
@@ -212,7 +222,8 @@ def rule_ITA_39_4 : Rule :=
     quote := "Except as provided in subsection 39(5), where a Canadian security has been disposed of by a taxpayer in a taxation year and the taxpayer so elects in prescribed form in the taxpayer’s return of income under this Part for that year,",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-39-6"] }
+    defLinks := ["ITA-39-6"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .disposedCanadianSecurityInYear) (CgDispCond.hasFact .electsPrescribedFormInReturn39_4)) }
 
 def rule_ITA_39_4_1 : Rule :=
   { id := "ITA-39-4.1",
@@ -245,7 +256,8 @@ def rule_ITA_39_5 : Rule :=
     quote := "An election under subsection 39(4) does not apply to a disposition of a Canadian security by a taxpayer (other than a mutual fund corporation or a mutual fund trust) who at the time of the disposition is",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-39-6"] }
+    defLinks := ["ITA-39-6"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.not (CgDispCond.hasFact .isMutualFundCorpOrTrust)) (CgDispCond.hasFact .withinS39_5ParasABFG)) }
 
 def rule_ITA_39_6 : Rule :=
   { id := "ITA-39-6",
@@ -275,7 +287,8 @@ def rule_ITA_39_7 : Rule :=
     quote := "The amount of any unused share-purchase tax credit of a taxpayer for a particular taxation year, to the extent that it was not deducted from the taxpayer’s tax otherwise payable under this Part for the immediately preceding taxation year, shall be deemed to be a capital loss of the taxpayer from a disposition of property for the year immediately following the particular taxation year.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .creditNotDeductedPrecedingYear) }
 
 def rule_ITA_39_8 : Rule :=
   { id := "ITA-39-8",
@@ -291,7 +304,8 @@ def rule_ITA_39_8 : Rule :=
     quote := "The amount of any unused scientific research and experimental development tax credit of a taxpayer for a particular taxation year, to the extent that it was not deducted from the taxpayer’s tax otherwise payable under this Part for the immediately preceding taxation year, shall be deemed to be a capital loss of the taxpayer from a disposition of property for the year immediately following the particular taxation year, except that where the taxpayer is an individual the capital loss shall be deemed to be 147% of that amount.",
     formula := some (Expr.rate ⟨147, 100⟩ (Expr.var "unusedCredit")),
     amounts := [("individual_rate_percent", ⟨147, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .creditNotDeductedPrecedingYear) (CgDispCond.hasFact .taxpayerIsIndividual)) }
 
 def rule_ITA_39_9 : Rule :=
   { id := "ITA-39-9",
@@ -305,7 +319,8 @@ def rule_ITA_39_9 : Rule :=
     quote := "In computing the business investment loss of a taxpayer who is an individual (other than a trust) for a taxation year from the disposition of a particular property, there shall be deducted an amount equal to the lesser of (a) the amount that would be the taxpayer’s business investment loss for the year from the disposition of that particular property if paragraph 39(1)(c) were read without reference to subparagraph 39(1)(c)(viii), and (b) the amount, if any, by which the total of",
     formula := some (Expr.lesser (Expr.var "bilBeforeDeduction") (Expr.excess (Expr.var "creditsGross") (Expr.var "priorDeductions"))),
     amounts := [("lifetime_deduction_multiple", ⟨2, 1⟩), ("transition_multiple_3_2", ⟨3, 2⟩), ("transition_multiple_4_3", ⟨4, 3⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .taxpayerIsIndividual) (CgDispCond.not (CgDispCond.hasFact .taxpayerIsTrust))) }
 
 def rule_ITA_39_10 : Rule :=
   { id := "ITA-39-10",
@@ -319,7 +334,8 @@ def rule_ITA_39_10 : Rule :=
     quote := "In computing the business investment loss of a trust for a taxation year from the disposition of a particular property, there shall be deducted an amount equal to the lesser of (a) the amount that would be the trust’s business investment loss for the year from the disposition of that particular property if paragraph 39(1)(c) were read without reference to subparagraph 39(1)(c)(viii), and (b) the amount, if any, by which the total of",
     formula := some (Expr.lesser (Expr.var "bilBeforeDeduction") (Expr.excess (Expr.var "creditsGross") (Expr.var "priorDeductions"))),
     amounts := [("lifetime_deduction_multiple", ⟨2, 1⟩), ("transition_multiple_3_2", ⟨3, 2⟩), ("transition_multiple_4_3", ⟨4, 3⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .taxpayerIsTrust) }
 
 def rule_ITA_39_11 : Rule :=
   { id := "ITA-39-11",
@@ -335,7 +351,8 @@ def rule_ITA_39_11 : Rule :=
     quote := "the amount, if any, by which 1/2 of the recovered amount exceeds the amount determined under paragraph 12(1)(i.1) in respect of the recovered amount is deemed to be a taxable capital gain of the taxpayer from a disposition of capital property in the year.",
     formula := some (Expr.excess (Expr.rate ⟨1, 2⟩ (Expr.var "recoveredAmount")) (Expr.var "amt121")),
     amounts := [("fraction", ⟨1, 2⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .badDebtDeductionS20_4_2PriorYear) (CgDispCond.hasFact .amountReceivedOnAccountOfDebt)) }
 
 def rule_ITA_39_12 : Rule :=
   { id := "ITA-39-12",
@@ -351,7 +368,8 @@ def rule_ITA_39_12 : Rule :=
     quote := "that part of the amount that is owing to the taxpayer by the corporation shall be deemed to be a debt owing to the taxpayer by a small business corporation.",
     formula := none,
     amounts := [("lookback_months", ⟨12, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .paidUnderCorpDebtGuarantee) (CgDispCond.hasFact .paidToArmLengthPerson)) (CgDispCond.hasFact .corpWasSbcAtBothParaCTimes)) }
 
 def rule_ITA_39_13 : Rule :=
   { id := "ITA-39-13",
@@ -368,7 +386,8 @@ def rule_ITA_39_13 : Rule :=
     quote := "shall be deemed to be a capital loss of the taxpayer for the year from the disposition of property by the taxpayer in the year and, for the purpose of section 110.6, that property shall be deemed to have been disposed of by the taxpayer in the year.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .repaymentOfDescribedAssistanceAfterDisp) }
 
 def rule_ITA_39_1_1ECGB : Rule :=
   { id := "ITA-39.1-1ECGB",
@@ -382,7 +401,8 @@ def rule_ITA_39_1_1ECGB : Rule :=
     quote := "exempt capital gains balance of an individual for a taxation year that ends before 2005 in respect of a flow-through entity means the amount determined by the formula A - B - C - F where A is",
     formula := some (Expr.sub (Expr.sub (Expr.sub (Expr.var "aAmt") (Expr.var "bAmt")) (Expr.var "cAmt")) (Expr.var "fAmt")),
     amounts := [],
-    defLinks := ["ITA-39.1-1FTE"] }
+    defLinks := ["ITA-39.1-1FTE"],
+    cgDispCond := some (CgDispCond.eventYearBefore 2005) }
 
 def rule_ITA_39_1_1FTE : Rule :=
   { id := "ITA-39.1-1FTE",
@@ -410,7 +430,8 @@ def rule_ITA_39_1_2 : Rule :=
     quote := "the individual’s capital gain, if any, otherwise determined for a taxation year from the disposition shall be reduced by such amount as the individual claims, not exceeding the amount determined by the formula A - B - C where A is the exempt capital gains balance of the individual for the year in respect of the entity, B is",
     formula := some (Expr.excess (Expr.excess (Expr.var "ecgb") (Expr.var "bAmt")) (Expr.var "cReductions")),
     amounts := [],
-    defLinks := ["ITA-39.1-1ECGB", "ITA-39.1-1FTE"] }
+    defLinks := ["ITA-39.1-1ECGB", "ITA-39.1-1FTE"],
+    cgDispCond := some (CgDispCond.eventDateAfter 19940222) }
 
 def rule_ITA_39_1_3 : Rule :=
   { id := "ITA-39.1-3",
@@ -424,7 +445,8 @@ def rule_ITA_39_1_3 : Rule :=
     quote := "The taxable capital gain otherwise determined under subsection 104(21) of an individual for a taxation year as a result of a designation made under that subsection by a flow-through entity shall be reduced by such amount as the individual claims, not exceeding 1/2 of the individual’s exempt capital gains balance for the year in respect of the entity.",
     formula := some (Expr.rate ⟨1, 2⟩ (Expr.var "ecgb")),
     amounts := [("fraction", ⟨1, 2⟩)],
-    defLinks := ["ITA-39.1-1ECGB", "ITA-39.1-1FTE"] }
+    defLinks := ["ITA-39.1-1ECGB", "ITA-39.1-1FTE"],
+    cgDispCond := some (CgDispCond.hasFact .s104_21DesignationByFlowThroughEntity) }
 
 def rule_ITA_39_1_4 : Rule :=
   { id := "ITA-39.1-4",
@@ -438,7 +460,8 @@ def rule_ITA_39_1_4 : Rule :=
     quote := "shall be reduced by such amount as the individual claims, not exceeding the amount determined by the formula A - B where A is 1/2 of the individual’s exempt capital gains balance for the year in respect of the partnership, and B is the total of amounts claimed by the individual under this subsection in respect of other taxable capital gains of the partnership for that fiscal period.",
     formula := some (Expr.excess (Expr.rate ⟨1, 2⟩ (Expr.var "ecgb")) (Expr.var "priorClaims")),
     amounts := [("fraction", ⟨1, 2⟩)],
-    defLinks := ["ITA-39.1-1ECGB"] }
+    defLinks := ["ITA-39.1-1ECGB"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.not (CgDispCond.hasFact .acquiredByPartnershipAfterFeb22_1994Under97_2)) (CgDispCond.eventDateAfter 19940222)) (CgDispCond.hasFact .partnershipFiscalPeriodEndsInYear)) }
 
 def rule_ITA_39_1_6 : Rule :=
   { id := "ITA-39.1-6",
@@ -452,7 +475,8 @@ def rule_ITA_39_1_6 : Rule :=
     quote := "The total capital gains otherwise determined under subsection 130.1(4) or 131(1), subsections 138.1(3) and 138.1(4) or subsection 144(4), as the case may be, of an individual for a taxation year as a result of one or more elections, allocations or designations made after February 22, 1994 by a flow-through entity shall be reduced by such amount as the individual claims, not exceeding the individual’s exempt capital gains balance for the year in respect of the entity.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-39.1-1ECGB", "ITA-39.1-1FTE"] }
+    defLinks := ["ITA-39.1-1ECGB", "ITA-39.1-1FTE"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.eventDateAfter 19940222) (CgDispCond.hasFact .gainsFromPostFeb22_1994FteElectionOrAlloc)) }
 
 def rule_ITA_39_1_7 : Rule :=
   { id := "ITA-39.1-7",
@@ -469,7 +493,8 @@ def rule_ITA_39_1_7 : Rule :=
     quote := "Notwithstanding subsection 39.1(1), where at any time an individual ceases to be a member or shareholder of, or a beneficiary under, a flow-through entity, the exempt capital gains balance of the individual in respect of the entity for each taxation year that begins after that time is deemed to be nil.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-39.1-1ECGB", "ITA-39.1-1FTE"] }
+    defLinks := ["ITA-39.1-1ECGB", "ITA-39.1-1FTE"],
+    cgDispCond := some (CgDispCond.hasFact .ceasesToBeMemberShareholderOrBeneficiary) }
 
 def rule_ITA_40_1_01 : Rule :=
   { id := "ITA-40-1.01",
@@ -483,7 +508,8 @@ def rule_ITA_40_1_01 : Rule :=
     quote := "A taxpayer’s gain for a particular taxation year from a disposition of a non-qualifying security of the taxpayer (as defined in subsection 118.1(18)) that is the making of a gift (other than an excepted gift, within the meaning assigned by subsection 118.1(19)) to a qualified donee (as defined in subsection 149.1(1)) is the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "gainBase") (Expr.var "claimAmount")),
     amounts := [("lookback_months", ⟨60, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .giftOfNonQualifyingSecurityToQualifiedDonee) (CgDispCond.not (CgDispCond.hasFact .exceptedGift))) (CgDispCond.hasFact .claimInPrescribedFormWithReturn)) (CgDispCond.not (CgDispCond.hasFact .deemedGiftUnderS118_1_13BeforeYearEnd))) }
 
 def rule_ITA_40_1_2 : Rule :=
   { id := "ITA-40-1.2",
@@ -499,7 +525,8 @@ def rule_ITA_40_1_2 : Rule :=
     quote := "In computing the amount that a taxpayer may claim under subparagraph (1)(a)(iii) on a disposition of shares of the capital stock of a corporation resident in Canada to another corporation, that subparagraph is to be read as if the references to “1/5” and “4” were references to “1/10” and “9” respectively, if the conditions set out in subsection 84.1(2.31) or (2.32) are satisfied in respect of the disposition.",
     formula := none,
     amounts := [("reserve_fraction_num", ⟨1, 10⟩), ("reserve_years", ⟨9, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .dispOfCdnResidentCorpSharesToCorp) (CgDispCond.hasFact .s84_1_2_31Or2_32ConditionsMet)) }
 
 def rule_ITA_40_1_3 : Rule :=
   { id := "ITA-40-1.3",
@@ -515,7 +542,8 @@ def rule_ITA_40_1_3 : Rule :=
     quote := "In computing the amount that a taxpayer may claim under subparagraph (1)(a)(iii) in computing the taxpayer’s gain from the disposition of a share of the capital stock of a corporation, that subparagraph is to be read as if the references in that subparagraph to “1/5” and “4” were references to “1/10” and “9” respectively, if the shares were disposed of by the taxpayer under a qualifying business transfer.",
     formula := none,
     amounts := [("reserve_fraction_num", ⟨1, 10⟩), ("reserve_years", ⟨9, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .dispUnderQualifyingBusinessTransfer) }
 
 def rule_ITA_40_1_4 : Rule :=
   { id := "ITA-40-1.4",
@@ -531,7 +559,8 @@ def rule_ITA_40_1_4 : Rule :=
     quote := "In computing the amount that a taxpayer may claim under subparagraph (1)(a)(iii) in computing the taxpayer’s gain from the disposition of a share of the capital stock of a corporation, that subparagraph is to be read as if the references in that subparagraph to “1/5” and “4” were references to “1/10” and “9” respectively, if the shares were disposed of by the taxpayer under a qualifying cooperative conversion.",
     formula := none,
     amounts := [("reserve_fraction_num", ⟨1, 10⟩), ("reserve_years", ⟨9, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .dispUnderQualifyingCoopConversion) }
 
 def rule_ITA_40_2D : Rule :=
   { id := "ITA-40-2D",
@@ -547,7 +576,8 @@ def rule_ITA_40_2D : Rule :=
     quote := "where the taxpayer is a corporation, its loss for a taxation year from the disposition of a bond or debenture is its loss therefrom for the year otherwise determined, less the total of such amounts received by it as, on account or in lieu of payment of, or in satisfaction of interest thereon as were, by virtue of paragraph 81(1)(m), not included in computing its income",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .taxpayerIsCorporation) (CgDispCond.hasFact .propIsBondOrDebenture)) }
 
 def rule_ITA_40_2E1 : Rule :=
   { id := "ITA-40-2E1",
@@ -563,7 +593,8 @@ def rule_ITA_40_2E1 : Rule :=
     quote := "a particular taxpayer’s loss, if any, from the disposition at any time to a particular person or partnership of an obligation",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.not (CgDispCond.hasFact .obligationIsExcludedPropForFaSurplus)) (CgDispCond.hasFact .threePartiesRelatedUnder80_2j)) }
 
 def rule_ITA_40_2E2 : Rule :=
   { id := "ITA-40-2E2",
@@ -581,7 +612,8 @@ def rule_ITA_40_2E2 : Rule :=
     quote := "subject to paragraph (e.3), a taxpayer’s loss on the settlement or extinguishment of a particular commercial obligation (in this paragraph having the meaning assigned by subsection 80(1)) issued by a person or partnership and payable to the taxpayer is deemed to be the amount determined by the following formula if any part of the consideration given by the person or partnership for the settlement or extinguishment of the particular obligation consists of one or more other commercial obligations issued by the person or partnership to the taxpayer: A × (B - C)/B where A is the amount, if any, that would be the taxpayer’s loss from the disposition of the particular obligation if this Act were read without reference to this paragraph, B is the total fair market value of all the consideration given by the person or partnership for the settlement or extinguishment of the particular obligation, and C is the total fair market value of the other obligations",
     formula := some (Expr.mul (Expr.var "lossBase") (Expr.var "bcRatio")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .settlementIncludesOtherCommercialObligations) }
 
 def rule_ITA_40_2E3 : Rule :=
   { id := "ITA-40-2E3",
@@ -597,7 +629,8 @@ def rule_ITA_40_2E3 : Rule :=
     quote := "paragraph (e.2) does not apply, for the purposes of computing the exempt surplus or exempt deficit and taxable surplus or taxable deficit of the taxpayer in respect of another taxpayer, where the taxpayer or, if the taxpayer is a partnership, a member of the taxpayer is a foreign affiliate of the other taxpayer, to the particular commercial obligation if the particular commercial obligation is, or would be, if the taxpayer were a foreign affiliate of the other taxpayer, excluded property (within the meaning assigned by subsection 95(1)) of the taxpayer",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .computingFaExemptOrTaxableSurplus) (CgDispCond.hasFact .foreignAffiliateOfOtherTaxpayer)) (CgDispCond.hasFact .obligationIsExcludedPropForFaSurplus)) }
 
 def rule_ITA_40_2F : Rule :=
   { id := "ITA-40-2F",
@@ -613,7 +646,8 @@ def rule_ITA_40_2F : Rule :=
     quote := "a taxpayer’s gain or loss from the disposition of (i) a chance to win a prize or bet, or (ii) a right to receive an amount as a prize or as winnings on a bet, in connection with a lottery scheme or a pool system of betting referred to in section 205 of the Criminal Code is nil",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .chanceOrRightInLotteryOrPoolBettingS205) }
 
 def rule_ITA_40_2H : Rule :=
   { id := "ITA-40-2H",
@@ -629,7 +663,8 @@ def rule_ITA_40_2H : Rule :=
     quote := "where the taxpayer is a corporation, its loss otherwise determined from the disposition at any time in a taxation year of shares of the capital stock of a corporation (in this paragraph referred to as the “controlled corporation”) that was controlled, directly or indirectly in any manner whatever, by it at any time in the year, is its loss therefrom otherwise determined less the amount, if any, by which",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .taxpayerIsCorporation) (CgDispCond.hasFact .controlledCorpControlledInYear)) }
 
 def rule_ITA_40_2I : Rule :=
   { id := "ITA-40-2I",
@@ -646,7 +681,8 @@ def rule_ITA_40_2I : Rule :=
     quote := "the taxpayer’s loss from the disposition thereof shall be deemed to be the amount, if any, by which (i) the loss otherwise determined exceeds (ii) the amount, if any, by which (A) the amount of prescribed assistance that the taxpayer (or a person with whom the taxpayer was not dealing at arm’s length) received or is entitled to receive in respect of the share exceeds (B) the total of all amounts determined under subparagraph 40(2)(i)(i) in respect of any disposition of the share or of the property substituted for the share before the particular time by the taxpayer or by a person with whom the taxpayer was not dealing at arm’s length.",
     formula := some (Expr.excess (Expr.var "lossOtherwise") (Expr.excess (Expr.var "assistance") (Expr.var "priorAmounts"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .prescribedCorpOrPlanShareOrSubstituted) }
 
 def rule_ITA_40_3 : Rule :=
   { id := "ITA-40-3",
@@ -665,7 +701,8 @@ def rule_ITA_40_3 : Rule :=
     quote := "the total of all amounts required by subsection 53(2) (except paragraph 53(2)(c)) to be deducted in computing the adjusted cost base to a taxpayer of any property at any time in a taxation year exceeds (b) the total of (i) the cost to the taxpayer of the property determined for the purpose of computing the adjusted cost base to the taxpayer of that property at that time, and (ii) all amounts required by subsection 53(1) to be added to the cost to the taxpayer of the property in computing the adjusted cost base to the taxpayer of that property at that time, the following rules apply: (c) subject to paragraph 93(1)(b), the amount of the excess is deemed to be a gain of the taxpayer for the year from a disposition at that time of the property",
     formula := some (Expr.excess (Expr.var "deductions532") (Expr.add (Expr.var "cost") (Expr.var "additions531"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.s53_2ExceedsCostPlus53_1) }
 
 def rule_ITA_40_3_1 : Rule :=
   { id := "ITA-40-3.1",
@@ -682,7 +719,8 @@ def rule_ITA_40_3_1 : Rule :=
     quote := "the amount determined under subsection 40(3.11) is deemed to be a gain from the disposition, at the end of the fiscal period, of the member’s interest in the partnership; and (b) for the purposes of subsection 2(3), section 110.6, subsections 116(6) and (6.1) and section 150, the interest is deemed to have been disposed of by the member at that time.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-40-3.11", "ITA-40-3.14", "ITA-40-3.15"] }
+    defLinks := ["ITA-40-3.11", "ITA-40-3.14", "ITA-40-3.15"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .limitedPartnerOrAlwaysSpecifiedMember) (CgDispCond.not (CgDispCond.hasFact .feb22_1994ExcludedInterestApplies))) }
 
 def rule_ITA_40_3_11 : Rule :=
   { id := "ITA-40-3.11",
@@ -696,7 +734,8 @@ def rule_ITA_40_3_11 : Rule :=
     quote := "the amount determined at any time under this subsection in respect of a member’s interest in a partnership is the amount determined by the formula A - B where A is the total of (a) all amounts required by subsection 53(2) to be deducted in computing the adjusted cost base to the member of the interest in the partnership at that time, and (b) if the member is a member of a professional partnership, and that time is the end of the fiscal period of the partnership, the amount referred to in subparagraph 53(2)(c)(i) in respect of the taxpayer for that fiscal period; and B is the total of",
     formula := some (Expr.excess (Expr.add (Expr.var "deductions532") (Expr.var "profAmt532")) (Expr.add (Expr.add (Expr.var "cost") (Expr.var "additions531")) (Expr.var "profAmt531"))),
     amounts := [],
-    defLinks := ["ITA-40-3.111"] }
+    defLinks := ["ITA-40-3.111"],
+    cgDispCond := some (CgDispCond.hasFact .memberOfProfessionalPartnershipAtPeriodEnd) }
 
 def rule_ITA_40_3_111 : Rule :=
   { id := "ITA-40-3.111",
@@ -726,7 +765,8 @@ def rule_ITA_40_3_12 : Rule :=
     quote := "the taxpayer is deemed to have a loss from the disposition at that time of the member’s interest in the partnership equal to the amount that the taxpayer elects in the taxpayer’s return of income under this Part for the taxation year that includes that time, not exceeding the lesser of (a) the amount, if any, by which (i) the total of all amounts each of which was an amount deemed by subsection 40(3.1) to be a gain of the taxpayer from a disposition of the interest before that time exceeds (ii) the total of all amounts each of which was an amount deemed by this subsection to be a loss of the taxpayer from a disposition of the interest before that time, and (b) the adjusted cost base to the taxpayer of the interest at that time.",
     formula := some (Expr.lesser (Expr.var "electedAmount") (Expr.lesser (Expr.excess (Expr.var "priorGains31") (Expr.var "priorLosses312")) (Expr.var "acbInterest"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.or (CgDispCond.or (CgDispCond.hasFact .taxpayerIsCorporation) (CgDispCond.and (CgDispCond.hasFact .taxpayerIsIndividual) (CgDispCond.not (CgDispCond.hasFact .taxpayerIsTrust)))) (CgDispCond.hasFact .taxpayerIsGraduatedRateEstate)) (CgDispCond.hasFact .electedInFiscalPeriodEndReturn)) }
 
 def rule_ITA_40_3_13 : Rule :=
   { id := "ITA-40-3.13",
@@ -742,7 +782,8 @@ def rule_ITA_40_3_13 : Rule :=
     quote := "the contribution of capital shall be deemed not to have been made.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.eventDateAfter 19940221) (CgDispCond.hasFact .s40_3_13LoanPaymentOrIndebtednessOccurs)) (CgDispCond.hasFact .partOfDescribedSeries40_3_13)) }
 
 def rule_ITA_40_3_131 : Rule :=
   { id := "ITA-40-3.131",
@@ -758,7 +799,8 @@ def rule_ITA_40_3_131 : Rule :=
     quote := "Where it can reasonably be considered that one of the main reasons that a member of a partnership was not a specified member of the partnership at all times since becoming a member of the partnership is to avoid the application of subsection 40(3.1) to the member’s interest in the partnership, the member is deemed for the purpose of that subsection to have been a specified member of the partnership at all times since becoming a member of the partnership.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .mainReasonAvoidS40_3_1) }
 
 def rule_ITA_40_3_14 : Rule :=
   { id := "ITA-40-3.14",
@@ -772,7 +814,8 @@ def rule_ITA_40_3_14 : Rule :=
     quote := "For the purpose of subsection 40(3.1), a member of a partnership at a particular time is a limited partner of the partnership at that time if, at that time or within 3 years after that time,",
     formula := none,
     amounts := [("lookahead_years", ⟨3, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .s40_3_14ParasAToDMet) (CgDispCond.yearsAfterTimeAtMost 3)) }
 
 def rule_ITA_40_3_15 : Rule :=
   { id := "ITA-40-3.15",
@@ -786,7 +829,8 @@ def rule_ITA_40_3_15 : Rule :=
     quote := "For the purpose of subsection 40(3.1), an excluded interest in a partnership at any time means an interest in a partnership that actively carries on a business that was carried on by it throughout the period beginning February 22, 1994 and ending at that time, or that earns income from a property that was owned by it throughout that period, unless in that period there was a substantial contribution of capital to the partnership or a substantial increase in the indebtedness of the partnership.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .businessOrPropHeldFromFeb22_1994) (CgDispCond.not (CgDispCond.hasFact .substantialCapitalContribOrDebtIncrease))) }
 
 def rule_ITA_40_3_16 : Rule :=
   { id := "ITA-40-3.16",
@@ -800,7 +844,8 @@ def rule_ITA_40_3_16 : Rule :=
     quote := "For the purpose of subsection 40(3.15), an amount will be considered not to be substantial where",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-40-3.15"] }
+    defLinks := ["ITA-40-3.15"],
+    cgDispCond := some (CgDispCond.hasFact .s40_3_16ParasAToDMet) }
 
 def rule_ITA_40_3_17 : Rule :=
   { id := "ITA-40-3.17",
@@ -832,7 +877,8 @@ def rule_ITA_40_3_18 : Rule :=
     quote := "For the purpose of subsection 40(3.1), a member of a partnership who acquired an interest in the partnership after February 22, 1994 shall be deemed to have held the interest on February 22, 1994 where the member acquired the interest",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-40-3.15"] }
+    defLinks := ["ITA-40-3.15"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.eventDateAfter 19940222) (CgDispCond.hasFact .s40_3_18SuccessionOrDocCaseMet)) }
 
 def rule_ITA_40_3_19 : Rule :=
   { id := "ITA-40-3.19",
@@ -880,7 +926,8 @@ def rule_ITA_40_3_21 : Rule :=
     quote := "If, in respect of a taxation year, a taxpayer has made an election under subsection 180.01(1), the amount deemed to be a capital gain under paragraph 180.01(2)(b) is deemed to be a gain from the disposition of property for the taxation year.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .electedUnderS180_01_1) }
 
 def rule_ITA_40_3_3 : Rule :=
   { id := "ITA-40-3.3",
@@ -896,7 +943,8 @@ def rule_ITA_40_3_3 : Rule :=
     quote := "Subsection 40(3.4) applies when (a) a corporation, trust or partnership (in this subsection and subsection (3.4) referred to as the “transferor”) disposes of a particular capital property",
     formula := none,
     amounts := [("window_days_before", ⟨30, 1⟩), ("window_days_after", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.not (CgDispCond.hasFact .dispInSuperficialLossParasCToG)) (CgDispCond.daysFromDispAtMost 30)) (CgDispCond.hasFact .substitutedPropOwnedAtWindowEnd)) }
 
 def rule_ITA_40_3_4 : Rule :=
   { id := "ITA-40-3.4",
@@ -914,7 +962,8 @@ def rule_ITA_40_3_4 : Rule :=
     quote := "If this subsection applies because of subsection 40(3.3) to a disposition of a particular property, (a) the transferor’s loss, if any, from the disposition is deemed to be nil, and (b) the amount of the transferor’s loss, if any, from the disposition (determined without reference to paragraph 40(2)(g) and this subsection) is deemed to be a loss of the transferor from a disposition of the particular property at the time that is immediately before the first time, after the disposition,",
     formula := none,
     amounts := [("clear_period_days", ⟨30, 1⟩), ("lookback_days", ⟨31, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .s40_3_3Applies) }
 
 def rule_ITA_40_3_5 : Rule :=
   { id := "ITA-40-3.5",
@@ -950,7 +999,8 @@ def rule_ITA_40_3_6 : Rule :=
     quote := "the taxpayer’s loss, if any, from the disposition is deemed to be nil; and (b) in computing the adjusted cost base to the taxpayer after that time of a share of a class of the capital stock of the corporation owned by the taxpayer immediately after the disposition, there shall be added the proportion of the amount of the taxpayer’s loss from the disposition (determined without reference to paragraph 40(2)(g) and this subsection) that",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .corpAffiliatedAfterDisp) (CgDispCond.not (CgDispCond.hasFact .distressPreferredOrExcludedProp))) }
 
 def rule_ITA_40_3_61 : Rule :=
   { id := "ITA-40-3.61",
@@ -967,7 +1017,8 @@ def rule_ITA_40_3_61 : Rule :=
     quote := "subsections (3.4) and (3.6) apply to the estate in respect of the loss only to the extent that the amount of the loss exceeds the portion of the loss to which the election applies.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .s164_6ElectionCoversEstateLoss) }
 
 def rule_ITA_40_3_7 : Rule :=
   { id := "ITA-40-3.7",
@@ -984,7 +1035,8 @@ def rule_ITA_40_3_7 : Rule :=
     quote := "the individual is deemed to be a corporation in respect of dividends received by the individual, or deemed under Part XIII to have been paid to the individual, at a particular time that is after the time at which the individual last acquired the property and at which the individual was non-resident",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .dispAfterCeasingCanadianResidency) (CgDispCond.hasFact .dividendsReceivedWhileNonResidentAfterAcq)) }
 
 def rule_ITA_40_4 : Rule :=
   { id := "ITA-40-4",
@@ -1002,7 +1054,8 @@ def rule_ITA_40_4 : Rule :=
     quote := "the individual shall be deemed to have owned the property throughout the period during which the taxpayer owned it; (b) the property shall be deemed to have been the individual’s principal residence",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.eventYearAfter 1971) (CgDispCond.hasFact .dispToIndividualUnderS70_6Or73_1)) }
 
 def rule_ITA_40_6 : Rule :=
   { id := "ITA-40-6",
@@ -1018,7 +1071,8 @@ def rule_ITA_40_6 : Rule :=
     quote := "Subject to subsection (6.1), if a property was owned by a taxpayer, whether jointly with another person or otherwise, at the end of 1981 and continuously from the beginning of 1982 until disposed of by the taxpayer, the amount of the gain determined under paragraph (2)(b) in respect of the disposition shall not exceed the amount, if any, by which the total of",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .ownedEnd1981AndContinuouslyFrom1982) }
 
 def rule_ITA_40_6_1 : Rule :=
   { id := "ITA-40-6.1",
@@ -1034,7 +1088,8 @@ def rule_ITA_40_6_1 : Rule :=
     quote := "the trust’s gain determined under paragraph (2)(b) in respect of the disposition is the amount, if any, determined by the formula A + B − C where A is the trust’s gain calculated in accordance with paragraph (2)(b) on the assumption that",
     formula := some (Expr.excess (Expr.add (Expr.var "gainA") (Expr.var "gainB")) (Expr.var "excessC")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .trustOwnedEnd2016AndContinuouslyFrom2017) (CgDispCond.not (CgDispCond.hasFact .trustInPrincipalResSubparaC1_iii1))) (CgDispCond.eventYearAfter 2016)) (CgDispCond.hasFact .firstDispByTrustAfter2016)) }
 
 def rule_ITA_40_7 : Rule :=
   { id := "ITA-40-7",
@@ -1050,7 +1105,8 @@ def rule_ITA_40_7 : Rule :=
     quote := "Where property has been acquired by a taxpayer in satisfaction of all or any part of the taxpayer’s capital interest in a trust, in circumstances to which subsection 107(2) applies and subsection 107(4) does not apply, for the purposes of paragraph 40(2)(b) and the definition principal residence in section 54 the taxpayer shall be deemed to have owned the property continuously since the trust last acquired it.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .acquiredInSatisfactionOfTrustCapitalInterest) (CgDispCond.hasFact .s107_2Applies)) (CgDispCond.not (CgDispCond.hasFact .s107_4Applies))) }
 
 def rule_ITA_40_7_1 : Rule :=
   { id := "ITA-40-7.1",
@@ -1094,7 +1150,8 @@ def rule_ITA_40_9 : Rule :=
     quote := "the person’s gain or loss from the disposition is deemed to be the amount determined by the formula A × B/C where A is the amount of the gain or loss determined without reference to this subsection; B is the number of calendar months in the period that begins with May 1995 and ends with the calendar month that includes the time of the disposition; and C is the number of calendar months in the period that begins with the calendar month in which the person last acquired the property and ends with the calendar month that includes the time of the disposition.",
     formula := some (Expr.mul (Expr.var "gainLossBase") (Expr.var "monthRatio")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .nonResidentPerson) (CgDispCond.eventDateBefore 19950427)) (CgDispCond.hasFact .s115ReadingTestsBCMet)) }
 
 def rule_ITA_40_10 : Rule :=
   { id := "ITA-40-10",
@@ -1110,7 +1167,8 @@ def rule_ITA_40_10 : Rule :=
     quote := "Subsection (11) applies in computing at any particular time a taxpayer’s gain or loss (in this subsection and subsection (11) referred to as the “new gain” or “new loss”, as the case may be), in respect of any part (which in this subsection and subsection (11) is referred to as the “relevant part” and which may for greater certainty be the whole) of a foreign currency debt of the taxpayer, arising from a fluctuation in the value of the currency of the foreign currency debt (other than, for greater certainty, a gain or a capital loss that arises because of the application of subsection 111(12)), if at any time before the particular time the taxpayer realized a capital loss or gain in respect of the foreign currency debt because of subsection 111(12).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .fxDebtFluctuationAfterPriorS111_12Realization) }
 
 def rule_ITA_40_11 : Rule :=
   { id := "ITA-40-11",
@@ -1124,7 +1182,8 @@ def rule_ITA_40_11 : Rule :=
     quote := "If this subsection applies, the new gain is the positive amount, or the new loss is the negative amount, as the case may be, determined by the formula A + B – C where A is",
     formula := some (Expr.sub (Expr.add (Expr.var "signedA") (Expr.var "lossesB")) (Expr.var "gainsC")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .s40_10Applies) }
 
 def rule_ITA_40_12 : Rule :=
   { id := "ITA-40-12",
@@ -1140,7 +1199,8 @@ def rule_ITA_40_12 : Rule :=
     quote := "If at any time a taxpayer disposes of one or more capital properties that are included in a flow-through share class of property and subparagraph 38(a.1)(i) or (iii) applies to the disposition (in this subsection referred to as the “actual disposition”), then the taxpayer is deemed to have a capital gain from a disposition at that time of another capital property equal to the lesser of (a) the taxpayer’s exemption threshold at that time in respect of the flow-through share class of property, and (b) the total of all amounts each of which is a capital gain from the actual disposition (for greater certainty, calculated without reference to this subsection).",
     formula := some (Expr.lesser (Expr.var "exemptionThreshold") (Expr.var "totalActualGains")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .propInFlowThroughShareClass) (CgDispCond.hasFact .subpara38_a1_iOr_iiiApplies)) }
 
 def rule_ITA_40_13 : Rule :=
   { id := "ITA-40-13",
@@ -1156,7 +1216,8 @@ def rule_ITA_40_13 : Rule :=
     quote := "Subsection (14) applies in respect of a disposition by a taxpayer of a property that is included in Class 14.1 of Schedule II to the Income Tax Regulations in respect of a business of the taxpayer if (a) the property was an eligible capital property of the taxpayer immediately before January 1, 2017; (b) the amount determined for Q in the definition cumulative eligible capital in subsection 14(5) in respect of the business immediately before January 1, 2017 is greater than nil; (c) the amount determined for B in that definition in respect of the business immediately before January 1, 2017 is nil; and (d) no amount is included in the taxpayer’s income for a taxation year because of paragraph 13(38)(d).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .propInClass14_1ForBusiness) (CgDispCond.hasFact .s40_13ParasAToDMet)) }
 
 def rule_ITA_40_14 : Rule :=
   { id := "ITA-40-14",
@@ -1170,7 +1231,8 @@ def rule_ITA_40_14 : Rule :=
     quote := "the taxpayer’s capital gain from the disposition is to be reduced by such amount as the taxpayer claims, not exceeding the amount by which (a) 2/3 of the amount determined for Q in the definition cumulative eligible capital in subsection 14(5) in respect of the business immediately before 2017 exceeds (b) the total of all amounts each of which is an amount claimed under this subsection in respect of another disposition at or before that time.",
     formula := some (Expr.excess (Expr.rate ⟨2, 3⟩ (Expr.var "qAmount")) (Expr.var "priorClaims")),
     amounts := [("fraction_num", ⟨2, 3⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .s40_13Applies) }
 
 def rule_ITA_40_15 : Rule :=
   { id := "ITA-40-15",
@@ -1186,7 +1248,8 @@ def rule_ITA_40_15 : Rule :=
     quote := "Subsection (16) applies in respect of a disposition by an individual of a property that is included in Class 14.1 of Schedule II to the Income Tax Regulations in respect of a business of the individual if (a) the property was an eligible capital property of the individual immediately before January 1, 2017; and (b) the individual’s exempt gains balance in respect of the business is greater than nil for the taxation year that includes January 1, 2017.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .taxpayerIsIndividual) (CgDispCond.hasFact .propInClass14_1ForBusiness)) (CgDispCond.hasFact .s40_15ParasAAndBMet)) }
 
 def rule_ITA_40_16 : Rule :=
   { id := "ITA-40-16",
@@ -1200,7 +1263,8 @@ def rule_ITA_40_16 : Rule :=
     quote := "the individual’s capital gain from the disposition is to be reduced by such amount as the individual claims, not exceeding the amount by which (a) twice the amount of the individual’s exempt gains balance in respect of the business for the taxation year that includes January 1, 2017 exceeds (b) the total of",
     formula := some (Expr.excess (Expr.mul (Expr.lit ⟨2, 1⟩) (Expr.var "exemptBalance")) (Expr.var "totalD")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .s40_15Applies) }
 
 def rule_ITA_42_1DEF : Rule :=
   { id := "ITA-42-1DEF",
@@ -1231,7 +1295,8 @@ def rule_ITA_42_1A : Rule :=
     quote := "if it is received or receivable on or before the specified date, is deemed to be received as consideration for the disposition by the vendor of the subject property (and not to be an amount received or receivable by the vendor as consideration for the obligation) and is to be included in computing the vendor’s proceeds of disposition of the subject property for the taxation year or fiscal period in which the disposition occurred, and (ii) in any other case, is deemed to be a capital gain of the vendor from the disposition of a property by the vendor that occurs at the earlier of the time when the amount is received or becomes receivable",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-42-1DEF", "ITA-42-2"] }
+    defLinks := ["ITA-42-1DEF", "ITA-42-2"],
+    cgDispCond := some (CgDispCond.or (CgDispCond.hasFact .receivedOrReceivableBySpecifiedDate) (CgDispCond.hasFact .receivedOrReceivableAfterSpecifiedDate)) }
 
 def rule_ITA_42_1B : Rule :=
   { id := "ITA-42-1B",
@@ -1248,7 +1313,8 @@ def rule_ITA_42_1B : Rule :=
     quote := "if it is paid or payable on or before the specified date, is deemed to reduce the consideration for the disposition by the vendor of the subject property (and not to be an outlay or expense paid or payable by the vendor under the obligation) and is to be deducted in computing the vendor’s proceeds of disposition of the subject property for the taxation year or fiscal period in which the disposition occurred, and (ii) in any other case, is deemed to be a capital loss of the vendor from the disposition of a property by the vendor that occurs at the earlier of the time when the outlay or expense is paid or becomes payable.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-42-1DEF", "ITA-42-2"] }
+    defLinks := ["ITA-42-1DEF", "ITA-42-2"],
+    cgDispCond := some (CgDispCond.or (CgDispCond.hasFact .outlayPaidOrPayableBySpecifiedDate) (CgDispCond.hasFact .outlayPaidOrPayableAfterSpecifiedDate)) }
 
 def rule_ITA_42_2 : Rule :=
   { id := "ITA-42-2",
@@ -1292,7 +1358,8 @@ def rule_ITA_43_2 : Rule :=
     quote := "the portion of the adjusted cost base to the taxpayer of the land immediately before the disposition that can reasonably be regarded as attributable to the covenant, easement or servitude, as the case may be, is deemed to be equal to the amount determined by the formula A × B/C where A is the adjusted cost base to the taxpayer of the land immediately before the disposition, B is the amount determined under subsection 110.1(5) or 118.1(12) in respect of the disposition, and C is the fair market value of the land immediately before the disposition; and (b) for greater certainty, the cost to the taxpayer of the land shall be reduced at the time of the disposition by the amount determined under paragraph (a).",
     formula := some (Expr.mul (Expr.var "landAcb") (Expr.var "bcRatio")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .dispOfCovenantEasementUnder110_1_5Or118_1_12) }
 
 def rule_ITA_43_3 : Rule :=
   { id := "ITA-43-3",
@@ -1308,7 +1375,8 @@ def rule_ITA_43_3 : Rule :=
     quote := "Notwithstanding subsection (1), where part of a capital interest of a taxpayer in a trust would, but for paragraph (h) or (i) of the definition disposition in subsection 248(1), be disposed of solely because of the satisfaction of a right to enforce payment of an amount by the trust, no part of the adjusted cost base to the taxpayer of the taxpayer’s capital interest in the trust shall be allocated to that part of the capital interest.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .partDispSolelyFromTrustPaymentRight) (CgDispCond.hasFact .preventedOnlyByDispDefParasHI)) }
 
 def rule_ITA_44_1 : Rule :=
   { id := "ITA-44-1",
@@ -1324,7 +1392,8 @@ def rule_ITA_44_1 : Rule :=
     quote := "notwithstanding subsection 40(1), if the taxpayer so elects under this subsection in the taxpayer’s return of income for the year in which the taxpayer acquired the replacement property,",
     formula := none,
     amounts := [("window_a_months", ⟨24, 1⟩), ("window_d_months", ⟨12, 1⟩)],
-    defLinks := ["ITA-44-5"] }
+    defLinks := ["ITA-44-5"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.and (CgDispCond.or (CgDispCond.and (CgDispCond.hasFact .formerPropInS44_1ParaA) (CgDispCond.s44ParaAWindowMet)) (CgDispCond.and (CgDispCond.hasFact .formerPropInS44_1ParaB) (CgDispCond.s44OtherWindowMet))) (CgDispCond.not (CgDispCond.hasFact .formerPropIsCorpShare))) (CgDispCond.not (CgDispCond.hasFact .replacementDisposedBeforeFormerDisp))) (CgDispCond.hasFact .electsS44_1InAcqYearReturn)) }
 
 def rule_ITA_44_1E : Rule :=
   { id := "ITA-44-1E",
@@ -1341,7 +1410,8 @@ def rule_ITA_44_1E : Rule :=
     quote := "the gain for a particular taxation year from the disposition of the taxpayer’s former property shall be deemed to be the amount, if any, by which (i) where the particular year is the initial year, the lesser of (A) the amount, if any, by which the proceeds of disposition of the former property exceed",
     formula := some (Expr.excess (Expr.lesser (Expr.excess (Expr.var "proceeds") (Expr.var "acbOutlays")) (Expr.excess (Expr.var "proceeds") (Expr.var "replacementTotal"))) (Expr.var "reserveClaimed")),
     amounts := [],
-    defLinks := ["ITA-44-1"] }
+    defLinks := ["ITA-44-1"],
+    cgDispCond := some (CgDispCond.hasFact .s44_1ElectionInEffect) }
 
 def rule_ITA_44_1F : Rule :=
   { id := "ITA-44-1F",
@@ -1357,7 +1427,8 @@ def rule_ITA_44_1F : Rule :=
     quote := "the cost to the taxpayer or, in the case of depreciable property, the capital cost to the taxpayer, of the taxpayer’s replacement property at any time after the time the taxpayer disposed of the taxpayer’s former property, shall be deemed to be (i) the cost to the taxpayer or, in the case of depreciable property, the capital cost to the taxpayer of the taxpayer’s replacement property otherwise determined, minus (ii) the amount, if any, by which the amount determined under clause 44(1)(e)(i)(A) exceeds the amount determined under clause 44(1)(e)(i)(B).",
     formula := some (Expr.sub (Expr.var "replacementCost") (Expr.excess (Expr.var "clauseA") (Expr.var "clauseB"))),
     amounts := [],
-    defLinks := ["ITA-44-1", "ITA-44-1E"] }
+    defLinks := ["ITA-44-1", "ITA-44-1E"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .s44_1ElectionInEffect) (CgDispCond.hasFact .afterDispOfFormerProp)) }
 
 def rule_ITA_44_1_01 : Rule :=
   { id := "ITA-44-1.01",
@@ -1387,7 +1458,8 @@ def rule_ITA_44_1_1 : Rule :=
     quote := "In computing the amount that a taxpayer may claim under subparagraph (1)(e)(iii) in computing the taxpayer’s gain from the disposition of a former property of the taxpayer, that subparagraph shall be read as if the references in that subparagraph to “1/5” and “4” were references to “1/10” and “9” respectively if that former property is real or immovable property in respect of the disposition of which, because of subsection 73(3), the rules in subsection 73(3.1) applied to the taxpayer and a child of the taxpayer.",
     formula := none,
     amounts := [("reserve_fraction_num", ⟨1, 10⟩), ("reserve_years", ⟨9, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .formerPropIsRealOrImmovable) (CgDispCond.hasFact .s73_3And73_3_1AppliedWithChild)) }
 
 def rule_ITA_44_2 : Rule :=
   { id := "ITA-44-2",
@@ -1420,7 +1492,8 @@ def rule_ITA_44_3 : Rule :=
     quote := "Subsection 70(3) does not apply to compensation referred to in paragraph (b), (c) or (d) of the definition proceeds of disposition in subsection 13(21) or paragraph (b), (c) or (d) of the definition proceeds of disposition in section 54 that has been transferred or distributed to beneficiaries or other persons beneficially interested in an estate or trust.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .compensationDistributedToBeneficiaries) }
 
 def rule_ITA_44_4 : Rule :=
   { id := "ITA-44-4",
@@ -1467,7 +1540,8 @@ def rule_ITA_44_6 : Rule :=
     quote := "shall, to the extent that the taxpayer so elects in the taxpayer’s return of income under this Part for the year in which the taxpayer acquired a replacement property for the former business property, be deemed not to be proceeds of disposition of that part and to be proceeds of disposition of the other part.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .electsS44_6InAcqYearReturn) }
 
 def rule_ITA_44_7 : Rule :=
   { id := "ITA-44-7",
@@ -1483,7 +1557,8 @@ def rule_ITA_44_7 : Rule :=
     quote := "Subparagraph 44(1)(e)(iii) does not apply to permit a taxpayer to claim any amount under that subparagraph in computing a gain for a taxation year where (a) the taxpayer, at the end of the year or at any time in the immediately following year, was not resident in Canada or was exempt from tax under any provision of this Part;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.hasFact .s44_7CaseAToCMet) }
 
 def rule_ITA_44_8 : Rule :=
   { id := "ITA-44-8",
@@ -1527,7 +1602,8 @@ def rule_ITA_44_1_ABC : Rule :=
     quote := "active business corporation at any time means, subject to subsection (10), a corporation that is, at that time, a taxable Canadian corporation all or substantially all of the fair market value of the assets of which at that time is attributable to assets of the corporation that are (a) assets used principally in an active business carried on by the corporation or by an active business corporation that is related to the corporation;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.not (CgDispCond.hasFact .s44_1_10ExcludesCorp)) }
 
 def rule_ITA_44_1_CV : Rule :=
   { id := "ITA-44.1-CV",
@@ -1557,7 +1633,8 @@ def rule_ITA_44_1_EPA : Rule :=
     quote := "eligible pooling arrangement in respect of an individual means an agreement in writing made between the individual and another person or partnership (which other person or partnership is referred to in this definition and subsection (3) as the “investment manager”) where the agreement provides for (a) the transfer of funds or other property by the individual to the investment manager for the purpose of making investments on behalf of the individual; (b) the purchase of eligible small business corporation shares with those funds, or the proceeds of a disposition of the other property, within 60 days after receipt of those funds or the other property by the investment manager;",
     formula := none,
     amounts := [("purchase_window_days", ⟨60, 1⟩)],
-    defLinks := ["ITA-44.1-ESBCS"] }
+    defLinks := ["ITA-44.1-ESBCS"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .agreementInWriting) (CgDispCond.daysAfterReceiptAtMost 60)) }
 
 def rule_ITA_44_1_ESBCS : Rule :=
   { id := "ITA-44.1-ESBCS",
@@ -1571,7 +1648,8 @@ def rule_ITA_44_1_ESBCS : Rule :=
     quote := "eligible small business corporation share of an individual means a common share issued by a corporation to the individual if (a) at the time the share was issued, the corporation was an eligible small business corporation; and (b) immediately before and after the share was issued, the total carrying value of the assets of the corporation and corporations related to it did not exceed $100,000,000.",
     formula := none,
     amounts := [("carrying_value_cap_dollars", ⟨100000000, 1⟩)],
-    defLinks := ["ITA-44.1-CV"] }
+    defLinks := ["ITA-44.1-CV"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .commonShareIssuedToIndividual) (CgDispCond.carryingValueAtMost 100000000)) }
 
 def rule_ITA_44_1_PD : Rule :=
   { id := "ITA-44.1-PD",
@@ -1601,7 +1679,8 @@ def rule_ITA_44_1_QD : Rule :=
     quote := "qualifying disposition of an individual (other than a trust) means, subject to subsection (9), a disposition of shares of the capital stock of a corporation where each such share disposed of was (a) an eligible small business corporation share of the individual; (b) throughout the period during which the individual owned the share, a share of an active business corporation; and (c) throughout the 185-day period that ended immediately before the disposition of the share, owned by the individual.",
     formula := none,
     amounts := [("holding_days", ⟨185, 1⟩)],
-    defLinks := ["ITA-44.1-ESBCS", "ITA-44.1-ABC"] }
+    defLinks := ["ITA-44.1-ESBCS", "ITA-44.1-ABC"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .eachShareMeetsS44_1QdParasAToC) (CgDispCond.hasFact .s44_1_9Applies)) }
 
 def rule_ITA_44_1_RS : Rule :=
   { id := "ITA-44.1-RS",
@@ -1615,7 +1694,8 @@ def rule_ITA_44_1_RS : Rule :=
     quote := "replacement share of an individual in respect of a qualifying disposition of the individual in a taxation year means an eligible small business corporation share of the individual that is (a) acquired by the individual in the year or in the following calendar year; and (b) designated by the individual in the individual’s return of income for the year to be a replacement share in respect of the qualifying disposition.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-44.1-QD", "ITA-44.1-ESBCS"] }
+    defLinks := ["ITA-44.1-QD", "ITA-44.1-ESBCS"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.acqInDispOrFollowingYear) (CgDispCond.hasFact .designatedInYearReturn44_1)) }
 
 def rule_ITA_44_1_2 : Rule :=
   { id := "ITA-44.1-2",
@@ -1632,7 +1712,8 @@ def rule_ITA_44_1_2 : Rule :=
     quote := "the individual’s capital gain for the year from the qualifying disposition is deemed to be the amount by which the individual’s capital gain for the year from the qualifying disposition, determined without reference to this section, exceeds the individual’s permitted deferral in respect of the qualifying disposition; (b) in computing the adjusted cost base to the individual of a replacement share of the individual in respect of the qualifying disposition at any time after its acquisition, there shall be deducted the amount of the ACB reduction of the individual in respect of the replacement share",
     formula := some (Expr.excess (Expr.var "capitalGain") (Expr.var "permittedDeferral")),
     amounts := [("tcp_window_months", ⟨60, 1⟩)],
-    defLinks := ["ITA-44.1-QD", "ITA-44.1-PD", "ITA-44.1-RS", "ITA-44.1-ACBR"] }
+    defLinks := ["ITA-44.1-QD", "ITA-44.1-PD", "ITA-44.1-RS", "ITA-44.1-ACBR"],
+    cgDispCond := some (CgDispCond.hasFact .individualMadeQualifyingDispInYear) }
 
 def rule_ITA_44_1_3 : Rule :=
   { id := "ITA-44.1-3",
@@ -1664,7 +1745,8 @@ def rule_ITA_44_1_4 : Rule :=
     quote := "a share of the capital stock of a corporation, acquired by an individual as a consequence of the death of a person who is the individual’s spouse, common-law partner or parent, is deemed to be a share that was acquired by the individual at the time it was acquired by that person and owned by the individual throughout the period that it was owned by that person, if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-44.1-ESBCS"] }
+    defLinks := ["ITA-44.1-ESBCS"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .acquiredOnDeathOfSpouseOrParent) (CgDispCond.hasFact .s44_1_4ParaAOrBMet)) }
 
 def rule_ITA_44_1_5 : Rule :=
   { id := "ITA-44.1-5",
@@ -1680,7 +1762,8 @@ def rule_ITA_44_1_5 : Rule :=
     quote := "a share of the capital stock of a corporation, acquired by an individual from a person who was the individual’s former spouse or common-law partner as a consequence of the settlement of rights arising out of their marriage or common-law partnership, is deemed to be a share that was acquired by the individual at the time it was acquired by that person and owned by the individual throughout the period that it was owned by that person if the share was an eligible small business share of the person and subsection 73(1) applied to the individual in respect of the share.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-44.1-ESBCS"] }
+    defLinks := ["ITA-44.1-ESBCS"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.hasFact .acquiredOnMarriageOrClpSettlement) (CgDispCond.hasFact .eligibleSmallBusShareAndS73_1Applied)) }
 
 def rule_ITA_44_1_6 : Rule :=
   { id := "ITA-44.1-6",
@@ -1696,7 +1779,8 @@ def rule_ITA_44_1_6 : Rule :=
     quote := "the new shares are deemed to have been owned by the individual throughout the period that the exchanged shares were owned by the individual if (a) section 51, paragraph 85(1)(h), subsection 85.1(1), section 86 or subsection 87(4) applied to the individual in respect of the new shares; and (b) the individual’s total proceeds of disposition of the exchanged shares was equal to the total of all amounts each of which was the individual’s adjusted cost base of an exchanged share immediately before the disposition.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-44.1-ESBCS"] }
+    defLinks := ["ITA-44.1-ESBCS"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .newSharesSoleConsideration) (CgDispCond.hasFact .listed44_1RolloverApplied)) (CgDispCond.proceedsEqualTotalAcb)) }
 
 def rule_ITA_44_1_7 : Rule :=
   { id := "ITA-44.1-7",
@@ -1712,7 +1796,8 @@ def rule_ITA_44_1_7 : Rule :=
     quote := "the new shares are deemed to be eligible small business corporation shares of the individual and shares of the capital stock of an active business corporation that were owned by the individual throughout the period that the exchanged shares were owned by the individual, if (a) section 51, paragraph 85(1)(h), subsection 85.1(1), section 86 or subsection 87(4) applied to the individual in respect of the new shares;",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-44.1-ESBCS", "ITA-44.1-ABC", "ITA-44.1-QD"] }
+    defLinks := ["ITA-44.1-ESBCS", "ITA-44.1-ABC", "ITA-44.1-QD"],
+    cgDispCond := some (CgDispCond.and (CgDispCond.and (CgDispCond.and (CgDispCond.hasFact .newSharesSoleConsideration) (CgDispCond.hasFact .listed44_1RolloverApplied)) (CgDispCond.proceedsEqualTotalAcb)) (CgDispCond.hasFact .exchangedShareDispWasQualifyingDisp)) }
 
 def rule_ITA_44_1_8 : Rule :=
   { id := "ITA-44.1-8",
@@ -1728,7 +1813,8 @@ def rule_ITA_44_1_8 : Rule :=
     quote := "a property held at any particular time by a corporation that would, if this Act were read without reference to this subsection, be considered to carry on an active business at that time, is deemed to be used or held by the corporation in the course of carrying on that active business if the property (or other property for which the property is substituted property) was acquired by the corporation, at any time in the 36-month period ending at the particular time, because the corporation",
     formula := none,
     amounts := [("lookback_months", ⟨36, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    cgDispCond := some (CgDispCond.and (CgDispCond.monthsBeforeTimeAtMost 36) (CgDispCond.hasFact .acquiredForS44_1_8ReasonAToC)) }
 
 def rule_ITA_44_1_9 : Rule :=
   { id := "ITA-44.1-9",
@@ -1744,7 +1830,8 @@ def rule_ITA_44_1_9 : Rule :=
     quote := "A disposition of a share of an active business corporation (in this subsection referred to as the “subject share”) by an individual that, but for this subsection, would be a qualifying disposition of the individual is deemed not to be a qualifying disposition of the individual unless the active business of the corporation referred to in paragraph (a) of the definition active business corporation in subsection (1) was carried on primarily in Canada",
     formula := none,
     amounts := [("canada_activity_days", ⟨730, 1⟩)],
-    defLinks := ["ITA-44.1-ABC", "ITA-44.1-QD"] }
+    defLinks := ["ITA-44.1-ABC", "ITA-44.1-QD"],
+    cgDispCond := some (CgDispCond.hasFact .canadaActivityTest44_1_9Met) }
 
 def rule_ITA_44_1_10 : Rule :=
   { id := "ITA-44.1-10",
@@ -1760,7 +1847,8 @@ def rule_ITA_44_1_10 : Rule :=
     quote := "For the purpose of this section, an eligible small business corporation and an active business corporation at any time do not include a corporation that is, at that time, (a) a professional corporation; (b) a specified financial institution; (c) a corporation the principal business of which is the leasing, rental, development or sale, or any combination of those activities, of real or immovable property owned by it; or (d) a corporation more than 50% of the fair market value of the property of which (net of debts incurred to acquire the property) is attributable to real or immovable property.",
     formula := none,
     amounts := [("real_property_percent", ⟨50, 1⟩)],
-    defLinks := ["ITA-44.1-ABC"] }
+    defLinks := ["ITA-44.1-ABC"],
+    cgDispCond := some (CgDispCond.hasFact .corpWithinS44_1_10ParasAToD) }
 
 def rule_ITA_44_1_11 : Rule :=
   { id := "ITA-44.1-11",
@@ -1790,7 +1878,8 @@ def rule_ITA_44_1_12 : Rule :=
     quote := "The permitted deferral of an individual in respect of a qualifying disposition of shares issued by a corporation (in this subsection referred to as “new shares”) is deemed to be nil where (a) the new shares (or shares for which the new shares are substituted property) were issued to the individual or a person related to the individual as part of a series of transactions or events in which",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-44.1-PD"] }
+    defLinks := ["ITA-44.1-PD"],
+    cgDispCond := some (CgDispCond.hasFact .s44_1_12ParasABCMet) }
 
 def rule_ITA_44_1_13 : Rule :=
   { id := "ITA-44.1-13",
@@ -1989,6 +2078,194 @@ theorem golden_fp12_reduction_cap_394 : amountEq (reductionCap394 (d 80000) (d 1
 
 theorem combo_deferred_gain_never_exceeds_gain : amountLe (deferredGain (d 120000) (d 90000)) (d 120000) = true := by decide
 theorem combo_replacement_gain_floored_at_zero : amountEq (replacementGain (d 500000) (d 300000) (d 450000) (d 60000)) (d 0) = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.cgDispCond.isSome) = true := by decide
+theorem cond_cgd_38_1_a_true : evalRuleCgDispCond rule_ITA_38_1_A { facts := [.propInFlowThroughShareClass, .listedRolloverApplies, .giftingArrOrS98_3OrNonArmLength] } = true := by decide
+theorem cond_cgd_38_1_a_false : evalRuleCgDispCond rule_ITA_38_1_A { facts := [.propInFlowThroughShareClass, .listedRolloverApplies] } = false := by decide
+theorem cond_cgd_38_1_b_true : evalRuleCgDispCond rule_ITA_38_1_B { facts := [.transferorReceivesTaxpayerShares, .sharesListedOrMutualFundCorp] } = true := by decide
+theorem cond_cgd_38_1_b_false : evalRuleCgDispCond rule_ITA_38_1_B { facts := [.transferorReceivesTaxpayerShares] } = false := by decide
+theorem cond_cgd_38_2_true : evalRuleCgDispCond rule_ITA_38_2 { facts := [.entitledToAdvantageOnGift, .giftOfS38_a1OrA2Property] } = true := by decide
+theorem cond_cgd_38_2_false : evalRuleCgDispCond rule_ITA_38_2 { facts := [.entitledToAdvantageOnGift] } = false := by decide
+theorem cond_cgd_39_2_post1971_true : evalRuleCgDispCond rule_ITA_39_2 { eventYear := 1972, facts := [.fxFluctuationGainOrLoss] } = true := by decide
+theorem cond_cgd_39_2_1971_false : evalRuleCgDispCond rule_ITA_39_2 { eventYear := 1971, facts := [.fxFluctuationGainOrLoss] } = false := by decide
+theorem cond_cgd_39_2_own_stock_false : evalRuleCgDispCond rule_ITA_39_2 { eventYear := 2025, facts := [.fxFluctuationGainOrLoss, .ownCapitalStockTransaction] } = false := by decide
+theorem cond_cgd_39_2_01_true : evalRuleCgDispCond rule_ITA_39_2_01 { facts := [.foreignCurrencyDebtObligation, .becameParkedObligation] } = true := by decide
+theorem cond_cgd_39_2_01_false : evalRuleCgDispCond rule_ITA_39_2_01 { facts := [.foreignCurrencyDebtObligation] } = false := by decide
+theorem cond_cgd_39_2_02_true : evalRuleCgDispCond rule_ITA_39_2_02 { facts := [.holderNonArmLengthOrSigInterestNow, .priorHolderArmLengthNoSigInterest, .mainPurposeAvoidS39_2] } = true := by decide
+theorem cond_cgd_39_2_02_false : evalRuleCgDispCond rule_ITA_39_2_02 { facts := [.holderNonArmLengthOrSigInterestNow, .priorHolderArmLengthNoSigInterest] } = false := by decide
+theorem cond_cgd_39_2_1_true : evalRuleCgDispCond rule_ITA_39_2_1 { facts := [.borrowingFromCreditorAffiliateOrPartnership, .loanRepaidInWholeOrPart] } = true := by decide
+theorem cond_cgd_39_2_1_false : evalRuleCgDispCond rule_ITA_39_2_1 { facts := [.borrowingFromCreditorAffiliateOrPartnership] } = false := by decide
+theorem cond_cgd_39_2_3_2018_true : evalRuleCgDispCond rule_ITA_39_2_3 { eventYear := 2018, facts := [.electionFiledJointlyByListedPersons] } = true := by decide
+theorem cond_cgd_39_2_3_2019_false : evalRuleCgDispCond rule_ITA_39_2_3 { eventYear := 2019, facts := [.electionFiledJointlyByListedPersons] } = false := by decide
+theorem cond_cgd_39_2_3_zero_false : evalRuleCgDispCond rule_ITA_39_2_3 { eventYear := 0, facts := [.electionFiledJointlyByListedPersons] } = false := by decide
+theorem cond_cgd_39_3a_true : evalRuleCgDispCond rule_ITA_39_3A { eventYear := 2025, facts := [.taxpayerIssuedDebtObligation, .repurchasedInOpenMarketNormalManner] } = true := by decide
+theorem cond_cgd_39_3a_1971_false : evalRuleCgDispCond rule_ITA_39_3A { eventYear := 1971, facts := [.taxpayerIssuedDebtObligation, .repurchasedInOpenMarketNormalManner] } = false := by decide
+theorem cond_cgd_39_3b_true : evalRuleCgDispCond rule_ITA_39_3B { eventYear := 2025, facts := [.taxpayerIssuedDebtObligation, .repurchasedInOpenMarketNormalManner] } = true := by decide
+theorem cond_cgd_39_3b_false : evalRuleCgDispCond rule_ITA_39_3B { eventYear := 2025, facts := [.taxpayerIssuedDebtObligation] } = false := by decide
+theorem cond_cgd_39_4_true : evalRuleCgDispCond rule_ITA_39_4 { facts := [.disposedCanadianSecurityInYear, .electsPrescribedFormInReturn39_4] } = true := by decide
+theorem cond_cgd_39_4_false : evalRuleCgDispCond rule_ITA_39_4 { facts := [.disposedCanadianSecurityInYear] } = false := by decide
+theorem cond_cgd_39_5_trader_true : evalRuleCgDispCond rule_ITA_39_5 { facts := [.withinS39_5ParasABFG] } = true := by decide
+theorem cond_cgd_39_5_mfc_exempt_false : evalRuleCgDispCond rule_ITA_39_5 { facts := [.isMutualFundCorpOrTrust, .withinS39_5ParasABFG] } = false := by decide
+theorem cond_cgd_39_7_true : evalRuleCgDispCond rule_ITA_39_7 { facts := [.creditNotDeductedPrecedingYear] } = true := by decide
+theorem cond_cgd_39_7_false : evalRuleCgDispCond rule_ITA_39_7 {} = false := by decide
+theorem cond_cgd_39_8_indiv_true : evalRuleCgDispCond rule_ITA_39_8 { facts := [.creditNotDeductedPrecedingYear, .taxpayerIsIndividual] } = true := by decide
+theorem cond_cgd_39_8_corp_false : evalRuleCgDispCond rule_ITA_39_8 { facts := [.creditNotDeductedPrecedingYear] } = false := by decide
+theorem cond_cgd_39_9_indiv_true : evalRuleCgDispCond rule_ITA_39_9 { facts := [.taxpayerIsIndividual] } = true := by decide
+theorem cond_cgd_39_9_trust_false : evalRuleCgDispCond rule_ITA_39_9 { facts := [.taxpayerIsIndividual, .taxpayerIsTrust] } = false := by decide
+theorem cond_cgd_39_10_trust_true : evalRuleCgDispCond rule_ITA_39_10 { facts := [.taxpayerIsTrust] } = true := by decide
+theorem cond_cgd_39_10_false : evalRuleCgDispCond rule_ITA_39_10 {} = false := by decide
+theorem cond_cgd_39_11_true : evalRuleCgDispCond rule_ITA_39_11 { facts := [.badDebtDeductionS20_4_2PriorYear, .amountReceivedOnAccountOfDebt] } = true := by decide
+theorem cond_cgd_39_11_false : evalRuleCgDispCond rule_ITA_39_11 { facts := [.badDebtDeductionS20_4_2PriorYear] } = false := by decide
+theorem cond_cgd_39_12_true : evalRuleCgDispCond rule_ITA_39_12 { facts := [.paidUnderCorpDebtGuarantee, .paidToArmLengthPerson, .corpWasSbcAtBothParaCTimes] } = true := by decide
+theorem cond_cgd_39_12_false : evalRuleCgDispCond rule_ITA_39_12 { facts := [.paidUnderCorpDebtGuarantee, .paidToArmLengthPerson] } = false := by decide
+theorem cond_cgd_39_13_true : evalRuleCgDispCond rule_ITA_39_13 { facts := [.repaymentOfDescribedAssistanceAfterDisp] } = true := by decide
+theorem cond_cgd_39_13_false : evalRuleCgDispCond rule_ITA_39_13 {} = false := by decide
+theorem cond_cgd_39_1_ecgb_2004_true : evalRuleCgDispCond rule_ITA_39_1_1ECGB { eventYear := 2004 } = true := by decide
+theorem cond_cgd_39_1_ecgb_2005_false : evalRuleCgDispCond rule_ITA_39_1_1ECGB { eventYear := 2005 } = false := by decide
+theorem cond_cgd_39_1_2_post_feb22_true : evalRuleCgDispCond rule_ITA_39_1_2 { eventYyyymmdd := 19940223 } = true := by decide
+theorem cond_cgd_39_1_2_on_feb22_false : evalRuleCgDispCond rule_ITA_39_1_2 { eventYyyymmdd := 19940222 } = false := by decide
+theorem cond_cgd_39_1_3_true : evalRuleCgDispCond rule_ITA_39_1_3 { facts := [.s104_21DesignationByFlowThroughEntity] } = true := by decide
+theorem cond_cgd_39_1_3_false : evalRuleCgDispCond rule_ITA_39_1_3 {} = false := by decide
+theorem cond_cgd_39_1_4_true : evalRuleCgDispCond rule_ITA_39_1_4 { eventYyyymmdd := 19941231, facts := [.partnershipFiscalPeriodEndsInYear] } = true := by decide
+theorem cond_cgd_39_1_4_s97_2_excluded : evalRuleCgDispCond rule_ITA_39_1_4 { eventYyyymmdd := 19941231, facts := [.partnershipFiscalPeriodEndsInYear, .acquiredByPartnershipAfterFeb22_1994Under97_2] } = false := by decide
+theorem cond_cgd_39_1_6_true : evalRuleCgDispCond rule_ITA_39_1_6 { eventYyyymmdd := 19940223, facts := [.gainsFromPostFeb22_1994FteElectionOrAlloc] } = true := by decide
+theorem cond_cgd_39_1_6_false : evalRuleCgDispCond rule_ITA_39_1_6 { eventYyyymmdd := 19940222, facts := [.gainsFromPostFeb22_1994FteElectionOrAlloc] } = false := by decide
+theorem cond_cgd_39_1_7_true : evalRuleCgDispCond rule_ITA_39_1_7 { facts := [.ceasesToBeMemberShareholderOrBeneficiary] } = true := by decide
+theorem cond_cgd_39_1_7_false : evalRuleCgDispCond rule_ITA_39_1_7 {} = false := by decide
+theorem cond_cgd_40_1_01_true : evalRuleCgDispCond rule_ITA_40_1_01 { facts := [.giftOfNonQualifyingSecurityToQualifiedDonee, .claimInPrescribedFormWithReturn] } = true := by decide
+theorem cond_cgd_40_1_01_excepted_false : evalRuleCgDispCond rule_ITA_40_1_01 { facts := [.giftOfNonQualifyingSecurityToQualifiedDonee, .claimInPrescribedFormWithReturn, .exceptedGift] } = false := by decide
+theorem cond_cgd_40_1_2_true : evalRuleCgDispCond rule_ITA_40_1_2 { facts := [.dispOfCdnResidentCorpSharesToCorp, .s84_1_2_31Or2_32ConditionsMet] } = true := by decide
+theorem cond_cgd_40_1_2_false : evalRuleCgDispCond rule_ITA_40_1_2 { facts := [.dispOfCdnResidentCorpSharesToCorp] } = false := by decide
+theorem cond_cgd_40_1_3_true : evalRuleCgDispCond rule_ITA_40_1_3 { facts := [.dispUnderQualifyingBusinessTransfer] } = true := by decide
+theorem cond_cgd_40_1_3_false : evalRuleCgDispCond rule_ITA_40_1_3 {} = false := by decide
+theorem cond_cgd_40_1_4_true : evalRuleCgDispCond rule_ITA_40_1_4 { facts := [.dispUnderQualifyingCoopConversion] } = true := by decide
+theorem cond_cgd_40_1_4_false : evalRuleCgDispCond rule_ITA_40_1_4 {} = false := by decide
+theorem cond_cgd_40_2d_true : evalRuleCgDispCond rule_ITA_40_2D { facts := [.taxpayerIsCorporation, .propIsBondOrDebenture] } = true := by decide
+theorem cond_cgd_40_2d_false : evalRuleCgDispCond rule_ITA_40_2D { facts := [.propIsBondOrDebenture] } = false := by decide
+theorem cond_cgd_40_2e1_true : evalRuleCgDispCond rule_ITA_40_2E1 { facts := [.threePartiesRelatedUnder80_2j] } = true := by decide
+theorem cond_cgd_40_2e1_excluded_false : evalRuleCgDispCond rule_ITA_40_2E1 { facts := [.threePartiesRelatedUnder80_2j, .obligationIsExcludedPropForFaSurplus] } = false := by decide
+theorem cond_cgd_40_2e2_true : evalRuleCgDispCond rule_ITA_40_2E2 { facts := [.settlementIncludesOtherCommercialObligations] } = true := by decide
+theorem cond_cgd_40_2e2_false : evalRuleCgDispCond rule_ITA_40_2E2 {} = false := by decide
+theorem cond_cgd_40_2e3_true : evalRuleCgDispCond rule_ITA_40_2E3 { facts := [.computingFaExemptOrTaxableSurplus, .foreignAffiliateOfOtherTaxpayer, .obligationIsExcludedPropForFaSurplus] } = true := by decide
+theorem cond_cgd_40_2e3_false : evalRuleCgDispCond rule_ITA_40_2E3 { facts := [.computingFaExemptOrTaxableSurplus, .foreignAffiliateOfOtherTaxpayer] } = false := by decide
+theorem cond_cgd_40_2f_true : evalRuleCgDispCond rule_ITA_40_2F { facts := [.chanceOrRightInLotteryOrPoolBettingS205] } = true := by decide
+theorem cond_cgd_40_2f_false : evalRuleCgDispCond rule_ITA_40_2F {} = false := by decide
+theorem cond_cgd_40_2h_true : evalRuleCgDispCond rule_ITA_40_2H { facts := [.taxpayerIsCorporation, .controlledCorpControlledInYear] } = true := by decide
+theorem cond_cgd_40_2h_false : evalRuleCgDispCond rule_ITA_40_2H { facts := [.controlledCorpControlledInYear] } = false := by decide
+theorem cond_cgd_40_2i_true : evalRuleCgDispCond rule_ITA_40_2I { facts := [.prescribedCorpOrPlanShareOrSubstituted] } = true := by decide
+theorem cond_cgd_40_2i_false : evalRuleCgDispCond rule_ITA_40_2I {} = false := by decide
+theorem cond_cgd_40_3_negative_acb_true : evalRuleCgDispCond rule_ITA_40_3 { costPlus53_1Cents := 1000, s53_2DeductionsCents := 1001 } = true := by decide
+theorem cond_cgd_40_3_equal_false : evalRuleCgDispCond rule_ITA_40_3 { costPlus53_1Cents := 1000, s53_2DeductionsCents := 1000 } = false := by decide
+theorem cond_cgd_40_3_1_true : evalRuleCgDispCond rule_ITA_40_3_1 { facts := [.limitedPartnerOrAlwaysSpecifiedMember] } = true := by decide
+theorem cond_cgd_40_3_1_excluded_false : evalRuleCgDispCond rule_ITA_40_3_1 { facts := [.limitedPartnerOrAlwaysSpecifiedMember, .feb22_1994ExcludedInterestApplies] } = false := by decide
+theorem cond_cgd_40_3_11_true : evalRuleCgDispCond rule_ITA_40_3_11 { facts := [.memberOfProfessionalPartnershipAtPeriodEnd] } = true := by decide
+theorem cond_cgd_40_3_11_false : evalRuleCgDispCond rule_ITA_40_3_11 {} = false := by decide
+theorem cond_cgd_40_3_12_gre_true : evalRuleCgDispCond rule_ITA_40_3_12 { facts := [.taxpayerIsGraduatedRateEstate, .electedInFiscalPeriodEndReturn] } = true := by decide
+theorem cond_cgd_40_3_12_non_gre_trust_false : evalRuleCgDispCond rule_ITA_40_3_12 { facts := [.taxpayerIsIndividual, .taxpayerIsTrust, .electedInFiscalPeriodEndReturn] } = false := by decide
+theorem cond_cgd_40_3_13_post_feb21_true : evalRuleCgDispCond rule_ITA_40_3_13 { eventYyyymmdd := 19940222, facts := [.s40_3_13LoanPaymentOrIndebtednessOccurs, .partOfDescribedSeries40_3_13] } = true := by decide
+theorem cond_cgd_40_3_13_on_feb21_false : evalRuleCgDispCond rule_ITA_40_3_13 { eventYyyymmdd := 19940221, facts := [.s40_3_13LoanPaymentOrIndebtednessOccurs, .partOfDescribedSeries40_3_13] } = false := by decide
+theorem cond_cgd_40_3_131_true : evalRuleCgDispCond rule_ITA_40_3_131 { facts := [.mainReasonAvoidS40_3_1] } = true := by decide
+theorem cond_cgd_40_3_131_false : evalRuleCgDispCond rule_ITA_40_3_131 {} = false := by decide
+theorem cond_cgd_40_3_14_yr3_true : evalRuleCgDispCond rule_ITA_40_3_14 { yearsAfterTime := 3, facts := [.s40_3_14ParasAToDMet] } = true := by decide
+theorem cond_cgd_40_3_14_yr4_false : evalRuleCgDispCond rule_ITA_40_3_14 { yearsAfterTime := 4, facts := [.s40_3_14ParasAToDMet] } = false := by decide
+theorem cond_cgd_40_3_15_true : evalRuleCgDispCond rule_ITA_40_3_15 { facts := [.businessOrPropHeldFromFeb22_1994] } = true := by decide
+theorem cond_cgd_40_3_15_contrib_false : evalRuleCgDispCond rule_ITA_40_3_15 { facts := [.businessOrPropHeldFromFeb22_1994, .substantialCapitalContribOrDebtIncrease] } = false := by decide
+theorem cond_cgd_40_3_16_true : evalRuleCgDispCond rule_ITA_40_3_16 { facts := [.s40_3_16ParasAToDMet] } = true := by decide
+theorem cond_cgd_40_3_16_false : evalRuleCgDispCond rule_ITA_40_3_16 {} = false := by decide
+theorem cond_cgd_40_3_18_true : evalRuleCgDispCond rule_ITA_40_3_18 { eventYyyymmdd := 19940223, facts := [.s40_3_18SuccessionOrDocCaseMet] } = true := by decide
+theorem cond_cgd_40_3_18_false : evalRuleCgDispCond rule_ITA_40_3_18 { eventYyyymmdd := 19940222, facts := [.s40_3_18SuccessionOrDocCaseMet] } = false := by decide
+theorem cond_cgd_40_3_21_true : evalRuleCgDispCond rule_ITA_40_3_21 { facts := [.electedUnderS180_01_1] } = true := by decide
+theorem cond_cgd_40_3_21_false : evalRuleCgDispCond rule_ITA_40_3_21 {} = false := by decide
+theorem cond_cgd_40_3_3_day30_true : evalRuleCgDispCond rule_ITA_40_3_3 { daysFromDisposition := 30, facts := [.substitutedPropOwnedAtWindowEnd] } = true := by decide
+theorem cond_cgd_40_3_3_day31_false : evalRuleCgDispCond rule_ITA_40_3_3 { daysFromDisposition := 31, facts := [.substitutedPropOwnedAtWindowEnd] } = false := by decide
+theorem cond_cgd_40_3_3_carveout_false : evalRuleCgDispCond rule_ITA_40_3_3 { daysFromDisposition := 10, facts := [.substitutedPropOwnedAtWindowEnd, .dispInSuperficialLossParasCToG] } = false := by decide
+theorem cond_cgd_40_3_4_true : evalRuleCgDispCond rule_ITA_40_3_4 { facts := [.s40_3_3Applies] } = true := by decide
+theorem cond_cgd_40_3_4_false : evalRuleCgDispCond rule_ITA_40_3_4 {} = false := by decide
+theorem cond_cgd_40_3_6_true : evalRuleCgDispCond rule_ITA_40_3_6 { facts := [.corpAffiliatedAfterDisp] } = true := by decide
+theorem cond_cgd_40_3_6_distress_false : evalRuleCgDispCond rule_ITA_40_3_6 { facts := [.corpAffiliatedAfterDisp, .distressPreferredOrExcludedProp] } = false := by decide
+theorem cond_cgd_40_3_61_true : evalRuleCgDispCond rule_ITA_40_3_61 { facts := [.s164_6ElectionCoversEstateLoss] } = true := by decide
+theorem cond_cgd_40_3_61_false : evalRuleCgDispCond rule_ITA_40_3_61 {} = false := by decide
+theorem cond_cgd_40_3_7_true : evalRuleCgDispCond rule_ITA_40_3_7 { facts := [.dispAfterCeasingCanadianResidency, .dividendsReceivedWhileNonResidentAfterAcq] } = true := by decide
+theorem cond_cgd_40_3_7_false : evalRuleCgDispCond rule_ITA_40_3_7 { facts := [.dispAfterCeasingCanadianResidency] } = false := by decide
+theorem cond_cgd_40_4_true : evalRuleCgDispCond rule_ITA_40_4 { eventYear := 2025, facts := [.dispToIndividualUnderS70_6Or73_1] } = true := by decide
+theorem cond_cgd_40_4_1971_false : evalRuleCgDispCond rule_ITA_40_4 { eventYear := 1971, facts := [.dispToIndividualUnderS70_6Or73_1] } = false := by decide
+theorem cond_cgd_40_6_true : evalRuleCgDispCond rule_ITA_40_6 { facts := [.ownedEnd1981AndContinuouslyFrom1982] } = true := by decide
+theorem cond_cgd_40_6_false : evalRuleCgDispCond rule_ITA_40_6 {} = false := by decide
+theorem cond_cgd_40_6_1_2017_true : evalRuleCgDispCond rule_ITA_40_6_1 { eventYear := 2017, facts := [.trustOwnedEnd2016AndContinuouslyFrom2017, .firstDispByTrustAfter2016] } = true := by decide
+theorem cond_cgd_40_6_1_2016_false : evalRuleCgDispCond rule_ITA_40_6_1 { eventYear := 2016, facts := [.trustOwnedEnd2016AndContinuouslyFrom2017, .firstDispByTrustAfter2016] } = false := by decide
+theorem cond_cgd_40_7_true : evalRuleCgDispCond rule_ITA_40_7 { facts := [.acquiredInSatisfactionOfTrustCapitalInterest, .s107_2Applies] } = true := by decide
+theorem cond_cgd_40_7_s107_4_false : evalRuleCgDispCond rule_ITA_40_7 { facts := [.acquiredInSatisfactionOfTrustCapitalInterest, .s107_2Applies, .s107_4Applies] } = false := by decide
+theorem cond_cgd_40_9_pre_apr27_1995_true : evalRuleCgDispCond rule_ITA_40_9 { eventYyyymmdd := 19950426, facts := [.nonResidentPerson, .s115ReadingTestsBCMet] } = true := by decide
+theorem cond_cgd_40_9_on_apr27_1995_false : evalRuleCgDispCond rule_ITA_40_9 { eventYyyymmdd := 19950427, facts := [.nonResidentPerson, .s115ReadingTestsBCMet] } = false := by decide
+theorem cond_cgd_40_10_true : evalRuleCgDispCond rule_ITA_40_10 { facts := [.fxDebtFluctuationAfterPriorS111_12Realization] } = true := by decide
+theorem cond_cgd_40_10_false : evalRuleCgDispCond rule_ITA_40_10 {} = false := by decide
+theorem cond_cgd_40_11_true : evalRuleCgDispCond rule_ITA_40_11 { facts := [.s40_10Applies] } = true := by decide
+theorem cond_cgd_40_11_false : evalRuleCgDispCond rule_ITA_40_11 {} = false := by decide
+theorem cond_cgd_40_12_true : evalRuleCgDispCond rule_ITA_40_12 { facts := [.propInFlowThroughShareClass, .subpara38_a1_iOr_iiiApplies] } = true := by decide
+theorem cond_cgd_40_12_false : evalRuleCgDispCond rule_ITA_40_12 { facts := [.propInFlowThroughShareClass] } = false := by decide
+theorem cond_cgd_40_13_true : evalRuleCgDispCond rule_ITA_40_13 { facts := [.propInClass14_1ForBusiness, .s40_13ParasAToDMet] } = true := by decide
+theorem cond_cgd_40_13_false : evalRuleCgDispCond rule_ITA_40_13 { facts := [.propInClass14_1ForBusiness] } = false := by decide
+theorem cond_cgd_40_14_true : evalRuleCgDispCond rule_ITA_40_14 { facts := [.s40_13Applies] } = true := by decide
+theorem cond_cgd_40_14_false : evalRuleCgDispCond rule_ITA_40_14 {} = false := by decide
+theorem cond_cgd_40_15_true : evalRuleCgDispCond rule_ITA_40_15 { facts := [.taxpayerIsIndividual, .propInClass14_1ForBusiness, .s40_15ParasAAndBMet] } = true := by decide
+theorem cond_cgd_40_15_false : evalRuleCgDispCond rule_ITA_40_15 { facts := [.propInClass14_1ForBusiness, .s40_15ParasAAndBMet] } = false := by decide
+theorem cond_cgd_40_16_true : evalRuleCgDispCond rule_ITA_40_16 { facts := [.s40_15Applies] } = true := by decide
+theorem cond_cgd_40_16_false : evalRuleCgDispCond rule_ITA_40_16 {} = false := by decide
+theorem cond_cgd_42_1a_by_date_true : evalRuleCgDispCond rule_ITA_42_1A { facts := [.receivedOrReceivableBySpecifiedDate] } = true := by decide
+theorem cond_cgd_42_1a_after_date_true : evalRuleCgDispCond rule_ITA_42_1A { facts := [.receivedOrReceivableAfterSpecifiedDate] } = true := by decide
+theorem cond_cgd_42_1a_false : evalRuleCgDispCond rule_ITA_42_1A {} = false := by decide
+theorem cond_cgd_42_1b_by_date_true : evalRuleCgDispCond rule_ITA_42_1B { facts := [.outlayPaidOrPayableBySpecifiedDate] } = true := by decide
+theorem cond_cgd_42_1b_after_date_true : evalRuleCgDispCond rule_ITA_42_1B { facts := [.outlayPaidOrPayableAfterSpecifiedDate] } = true := by decide
+theorem cond_cgd_42_1b_false : evalRuleCgDispCond rule_ITA_42_1B {} = false := by decide
+theorem cond_cgd_43_2_true : evalRuleCgDispCond rule_ITA_43_2 { facts := [.dispOfCovenantEasementUnder110_1_5Or118_1_12] } = true := by decide
+theorem cond_cgd_43_2_false : evalRuleCgDispCond rule_ITA_43_2 {} = false := by decide
+theorem cond_cgd_43_3_true : evalRuleCgDispCond rule_ITA_43_3 { facts := [.partDispSolelyFromTrustPaymentRight, .preventedOnlyByDispDefParasHI] } = true := by decide
+theorem cond_cgd_43_3_false : evalRuleCgDispCond rule_ITA_43_3 { facts := [.partDispSolelyFromTrustPaymentRight] } = false := by decide
+theorem cond_cgd_44_1_para_a_24m_true : evalRuleCgDispCond rule_ITA_44_1 { monthsAfterInitialYearEnd := 24, taxYearsAfterInitialYear := 3, facts := [.formerPropInS44_1ParaA, .electsS44_1InAcqYearReturn] } = true := by decide
+theorem cond_cgd_44_1_para_a_late_false : evalRuleCgDispCond rule_ITA_44_1 { monthsAfterInitialYearEnd := 25, taxYearsAfterInitialYear := 3, facts := [.formerPropInS44_1ParaA, .electsS44_1InAcqYearReturn] } = false := by decide
+theorem cond_cgd_44_1_para_b_12m_true : evalRuleCgDispCond rule_ITA_44_1 { monthsAfterInitialYearEnd := 12, taxYearsAfterInitialYear := 2, facts := [.formerPropInS44_1ParaB, .electsS44_1InAcqYearReturn] } = true := by decide
+theorem cond_cgd_44_1_share_excluded_false : evalRuleCgDispCond rule_ITA_44_1 { monthsAfterInitialYearEnd := 6, taxYearsAfterInitialYear := 1, facts := [.formerPropInS44_1ParaB, .formerPropIsCorpShare, .electsS44_1InAcqYearReturn] } = false := by decide
+theorem cond_cgd_44_1e_true : evalRuleCgDispCond rule_ITA_44_1E { facts := [.s44_1ElectionInEffect] } = true := by decide
+theorem cond_cgd_44_1e_false : evalRuleCgDispCond rule_ITA_44_1E {} = false := by decide
+theorem cond_cgd_44_1f_true : evalRuleCgDispCond rule_ITA_44_1F { facts := [.s44_1ElectionInEffect, .afterDispOfFormerProp] } = true := by decide
+theorem cond_cgd_44_1f_false : evalRuleCgDispCond rule_ITA_44_1F { facts := [.s44_1ElectionInEffect] } = false := by decide
+theorem cond_cgd_44_1_1_true : evalRuleCgDispCond rule_ITA_44_1_1 { facts := [.formerPropIsRealOrImmovable, .s73_3And73_3_1AppliedWithChild] } = true := by decide
+theorem cond_cgd_44_1_1_false : evalRuleCgDispCond rule_ITA_44_1_1 { facts := [.formerPropIsRealOrImmovable] } = false := by decide
+theorem cond_cgd_44_3_true : evalRuleCgDispCond rule_ITA_44_3 { facts := [.compensationDistributedToBeneficiaries] } = true := by decide
+theorem cond_cgd_44_3_false : evalRuleCgDispCond rule_ITA_44_3 {} = false := by decide
+theorem cond_cgd_44_6_true : evalRuleCgDispCond rule_ITA_44_6 { facts := [.electsS44_6InAcqYearReturn] } = true := by decide
+theorem cond_cgd_44_6_false : evalRuleCgDispCond rule_ITA_44_6 {} = false := by decide
+theorem cond_cgd_44_7_true : evalRuleCgDispCond rule_ITA_44_7 { facts := [.s44_7CaseAToCMet] } = true := by decide
+theorem cond_cgd_44_7_false : evalRuleCgDispCond rule_ITA_44_7 {} = false := by decide
+theorem cond_cgd_44_1_abc_true : evalRuleCgDispCond rule_ITA_44_1_ABC {} = true := by decide
+theorem cond_cgd_44_1_abc_excluded_false : evalRuleCgDispCond rule_ITA_44_1_ABC { facts := [.s44_1_10ExcludesCorp] } = false := by decide
+theorem cond_cgd_44_1_epa_day60_true : evalRuleCgDispCond rule_ITA_44_1_EPA { daysAfterReceipt := 60, facts := [.agreementInWriting] } = true := by decide
+theorem cond_cgd_44_1_epa_day61_false : evalRuleCgDispCond rule_ITA_44_1_EPA { daysAfterReceipt := 61, facts := [.agreementInWriting] } = false := by decide
+theorem cond_cgd_44_1_esbcs_100m_true : evalRuleCgDispCond rule_ITA_44_1_ESBCS { carryingValueBeforeDollars := 100000000, carryingValueAfterDollars := 100000000, facts := [.commonShareIssuedToIndividual] } = true := by decide
+theorem cond_cgd_44_1_esbcs_over100m_false : evalRuleCgDispCond rule_ITA_44_1_ESBCS { carryingValueBeforeDollars := 100000000, carryingValueAfterDollars := 100000001, facts := [.commonShareIssuedToIndividual] } = false := by decide
+theorem cond_cgd_44_1_qd_true : evalRuleCgDispCond rule_ITA_44_1_QD { facts := [.eachShareMeetsS44_1QdParasAToC, .s44_1_9Applies] } = true := by decide
+theorem cond_cgd_44_1_qd_false : evalRuleCgDispCond rule_ITA_44_1_QD { facts := [.eachShareMeetsS44_1QdParasAToC] } = false := by decide
+theorem cond_cgd_44_1_rs_same_year_true : evalRuleCgDispCond rule_ITA_44_1_RS { dispYear := 2025, acqYear := 2025, facts := [.designatedInYearReturn44_1] } = true := by decide
+theorem cond_cgd_44_1_rs_next_year_true : evalRuleCgDispCond rule_ITA_44_1_RS { dispYear := 2025, acqYear := 2026, facts := [.designatedInYearReturn44_1] } = true := by decide
+theorem cond_cgd_44_1_rs_2_years_later_false : evalRuleCgDispCond rule_ITA_44_1_RS { dispYear := 2025, acqYear := 2027, facts := [.designatedInYearReturn44_1] } = false := by decide
+theorem cond_cgd_44_1_2_true : evalRuleCgDispCond rule_ITA_44_1_2 { facts := [.individualMadeQualifyingDispInYear] } = true := by decide
+theorem cond_cgd_44_1_2_false : evalRuleCgDispCond rule_ITA_44_1_2 {} = false := by decide
+theorem cond_cgd_44_1_4_true : evalRuleCgDispCond rule_ITA_44_1_4 { facts := [.acquiredOnDeathOfSpouseOrParent, .s44_1_4ParaAOrBMet] } = true := by decide
+theorem cond_cgd_44_1_4_false : evalRuleCgDispCond rule_ITA_44_1_4 { facts := [.acquiredOnDeathOfSpouseOrParent] } = false := by decide
+theorem cond_cgd_44_1_5_true : evalRuleCgDispCond rule_ITA_44_1_5 { facts := [.acquiredOnMarriageOrClpSettlement, .eligibleSmallBusShareAndS73_1Applied] } = true := by decide
+theorem cond_cgd_44_1_5_false : evalRuleCgDispCond rule_ITA_44_1_5 { facts := [.acquiredOnMarriageOrClpSettlement] } = false := by decide
+theorem cond_cgd_44_1_6_equal_acb_true : evalRuleCgDispCond rule_ITA_44_1_6 { proceedsCents := 50000, totalAcbCents := 50000, facts := [.newSharesSoleConsideration, .listed44_1RolloverApplied] } = true := by decide
+theorem cond_cgd_44_1_6_unequal_acb_false : evalRuleCgDispCond rule_ITA_44_1_6 { proceedsCents := 60000, totalAcbCents := 50000, facts := [.newSharesSoleConsideration, .listed44_1RolloverApplied] } = false := by decide
+theorem cond_cgd_44_1_7_true : evalRuleCgDispCond rule_ITA_44_1_7 { proceedsCents := 50000, totalAcbCents := 50000, facts := [.newSharesSoleConsideration, .listed44_1RolloverApplied, .exchangedShareDispWasQualifyingDisp] } = true := by decide
+theorem cond_cgd_44_1_7_not_qd_false : evalRuleCgDispCond rule_ITA_44_1_7 { proceedsCents := 50000, totalAcbCents := 50000, facts := [.newSharesSoleConsideration, .listed44_1RolloverApplied] } = false := by decide
+theorem cond_cgd_44_1_8_m36_true : evalRuleCgDispCond rule_ITA_44_1_8 { monthsBeforeParticularTime := 36, facts := [.acquiredForS44_1_8ReasonAToC] } = true := by decide
+theorem cond_cgd_44_1_8_m37_false : evalRuleCgDispCond rule_ITA_44_1_8 { monthsBeforeParticularTime := 37, facts := [.acquiredForS44_1_8ReasonAToC] } = false := by decide
+theorem cond_cgd_44_1_9_true : evalRuleCgDispCond rule_ITA_44_1_9 { facts := [.canadaActivityTest44_1_9Met] } = true := by decide
+theorem cond_cgd_44_1_9_false : evalRuleCgDispCond rule_ITA_44_1_9 {} = false := by decide
+theorem cond_cgd_44_1_10_true : evalRuleCgDispCond rule_ITA_44_1_10 { facts := [.corpWithinS44_1_10ParasAToD] } = true := by decide
+theorem cond_cgd_44_1_10_false : evalRuleCgDispCond rule_ITA_44_1_10 {} = false := by decide
+theorem cond_cgd_44_1_12_true : evalRuleCgDispCond rule_ITA_44_1_12 { facts := [.s44_1_12ParasABCMet] } = true := by decide
+theorem cond_cgd_44_1_12_false : evalRuleCgDispCond rule_ITA_44_1_12 {} = false := by decide
 
 end CaLaw.Rules.CapitalGainsDispositions
 
