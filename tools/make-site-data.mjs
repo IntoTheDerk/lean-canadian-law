@@ -307,6 +307,17 @@ const liftClaims = (issues || []).filter(i => !i.pull_request && /^Lift:/i.test(
 }).filter(c => c.block && knownBlocks.has(c.block));
 const liftClaimByBlock = new Map();
 for (const lc of liftClaims) if (!liftClaimByBlock.has(lc.block)) liftClaimByBlock.set(lc.block, lc);
+// Open lift pull requests: an open pull request titled "Lift
+// <block-id>" (the lift pull requests drop the colon the claim
+// titles carry) holds its block even when no lift claim issue
+// stands open for it, so a lift already written and waiting in
+// review never reads unclaimed and cannot be claimed a second
+// time underneath its author.
+const liftPrByBlock = new Map();
+for (const p of open) {
+  if (!/^Lift[:\s]/i.test(p.title) || !p.block) continue;
+  if (!liftPrByBlock.has(p.block)) liftPrByBlock.set(p.block, p);
+}
 // Closed lift claims, for the lifter record below: merging a lift
 // closes its claim, so the person who lifted a block is found on the
 // closed claim, not the open one. Fetched with getAll like the open
@@ -446,28 +457,34 @@ for (const b of blocks) blockStages[b.id] = stageOf(b);
 // Lift state per block, for the Layer 3 cards: a block at a lifted
 // stage reports lifted even if a lift claim still stands open against
 // it; a block with an open lift claim reports claimed, with the
-// claimant and the issue; every other block is unclaimed. A lifted
-// entry also carries lifter and liftPr, the author and number of the
-// merged PR that closed the block's lift claim, both null when no
-// closing PR can be resolved. Every entry carries pr, the open pull
-// request filed under the block's lift claim, for the card's pull
-// request icon: null when no such pull request stands open (a
-// lifted block's pull request has merged, and liftPr names it).
+// claimant and the issue; a block with an open lift pull request
+// and no open claim reports claimed on the pull request alone, with
+// its author as the claimant; every other block is unclaimed. The
+// claimed state has no other source: a closed lift claim never
+// claims a block, so the count can only name work that stands open
+// right now. A lifted entry also carries lifter and liftPr, the
+// author and number of the merged PR that closed the block's lift
+// claim, both null when no closing PR can be resolved. Every entry
+// carries pr, the open pull request filed under the block's lift
+// claim, for the card's pull request icon: null when no such pull
+// request stands open (a lifted block's pull request has merged,
+// and liftPr names it).
 const liftedStage = s => s === "logic-lifted" || s === "bilingual-m3-verified";
 const blockLiftClaims = {};
 for (const b of blocks) {
   const lc = liftClaimByBlock.get(b.id) || null;
+  const lp = liftPrByBlock.get(b.id) || null;
   const lifted = liftedStage(stageOf(b));
   blockLiftClaims[b.id] = {
-    state: lifted ? "lifted" : lc ? "claimed" : "unclaimed",
-    claimant: lc ? lc.author : null,
-    issue: lc ? lc.number : null,
-    pr: lc ? openPrForClaim(lc.number) : null,
-    lastProgress: lc ? lc.lastProgress : null,
+    state: lifted ? "lifted" : lc || lp ? "claimed" : "unclaimed",
+    claimant: lc ? lc.author : lp ? lp.author : null,
+    issue: lc ? lc.number : lp ? lp.claimIssue : null,
+    pr: lc ? openPrForClaim(lc.number) : lp ? lp.number : null,
+    lastProgress: lc ? lc.lastProgress : lp ? lp.updatedAt : null,
     ...(lifted ? (lifterByBlock.get(b.id) || { lifter: null, liftPr: null }) : {}),
   };
 }
-const blocksLiftClaimed = blocks.filter(b => b.status === "done" && !liftedStage(stageOf(b)) && liftClaimByBlock.has(b.id)).length;
+const blocksLiftClaimed = blocks.filter(b => b.status === "done" && !liftedStage(stageOf(b)) && (liftClaimByBlock.has(b.id) || liftPrByBlock.has(b.id))).length;
 const stageCount = s => blocks.filter(b => stageOf(b) === s).length;
 const proofCount = layer => blocks.reduce((n, b) => n + (b.verifications || []).filter(v => v.layer === layer).length, 0);
 const federalPicture = {
