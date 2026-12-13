@@ -1040,8 +1040,10 @@ theorem golden_10_sbd_at_reduced_limit : amountEq (sbd ⟨19, 100⟩ (d 450000) 
 theorem golden_11_short_year : amountEq (blShortYear (d 500000) (d 182)) ⟨91000000, 365⟩ = true := by decide
 theorem golden_12_mp_deduction : amountEq (mpDeduction ⟨13, 100⟩ (d 600000) (d 450000) (d 800000) (d 10000) (d 2) (d 90000)) (d 19500) = true := by decide
 theorem golden_13_mp_elec : amountEq (mpElec ⟨13, 100⟩ (d 200000) (d 150000)) (d 6500) = true := by decide
+theorem golden_13_mp_elec_floor : amountEq (mpElec ⟨13, 100⟩ (d 100) (d 200)) (d 0) = true := by decide
 theorem golden_14_bl5a_lesser : amountEq (bl5a (d 300000) (d 200000)) (d 200000) = true := by decide
 theorem golden_15_assign_cap : amountEq (assignCap (d 80000) (d 30000)) (d 50000) = true := by decide
+theorem golden_15_assign_cap_floor : amountEq (assignCap (d 10) (d 11)) (d 0) = true := by decide
 
 theorem combo_sbd_capped_by_limit : amountEq (sbd ⟨19, 100⟩ (d 900000) (d 900000) (d 500000)) (d 95000) = true := by decide
 theorem combo_sbd_zero_when_amount_a_zero : amountEq (sbd ⟨19, 100⟩ (d 0) (d 700000) (d 500000)) (d 0) = true := by decide

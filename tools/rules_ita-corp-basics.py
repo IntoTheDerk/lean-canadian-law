@@ -653,10 +653,14 @@ GOLDEN = [
      "amountEq (mpDeduction ⟨13, 100⟩ (d 600000) (d 450000) (d 800000) (d 10000) (d 2) (d 90000)) (d 19500) = true"),
     ("golden_13_mp_elec",
      "amountEq (mpElec ⟨13, 100⟩ (d 200000) (d 150000)) (d 6500) = true"),
+    ("golden_13_mp_elec_floor",
+     "amountEq (mpElec ⟨13, 100⟩ (d 100) (d 200)) (d 0) = true"),
     ("golden_14_bl5a_lesser",
      "amountEq (bl5a (d 300000) (d 200000)) (d 200000) = true"),
     ("golden_15_assign_cap",
      "amountEq (assignCap (d 80000) (d 30000)) (d 50000) = true"),
+    ("golden_15_assign_cap_floor",
+     "amountEq (assignCap (d 10) (d 11)) (d 0) = true"),
 ]
 
 INTERACTIONS = [
