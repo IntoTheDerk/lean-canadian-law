@@ -168,7 +168,11 @@
   "defLinks": [
    "OASPAY-2-PENSION",
    "OASPAY-2-APPLICATION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "hasFact",
+   "fact": "applicationApproved"
+  }
  },
  {
   "id": "OASPAY-8-1B",
@@ -190,7 +194,24 @@
    "OASPAY-2-APPLICATION",
    "OASPAY-2-PENSION",
    "OASPAY-2-PRESCRIBED"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "applicationApprovedAfterLastDayOfReceiptMonth"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "earlierEffectiveDatePrescribedByRegulation"
+    }
+   },
+   "right": {
+    "op": "effectiveDateNotBeforeReceiptDay"
+   }
+  }
  },
  {
   "id": "OASPAY-8-2",
@@ -222,7 +243,31 @@
    "OASPAY-2-APPLICATION",
    "OASPAY-2-APPLICANT",
    "OASPAY-2-PRESCRIBED"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "hasAppliedToReceivePension"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "attained65BeforeApplicationReceived"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "earlierEffectiveDatePrescribedByRegulation"
+    }
+   },
+   "right": {
+    "op": "effectiveDateNotBeforeLaterFloor"
+   }
+  }
  },
  {
   "id": "OASPAY-8-2.1",
@@ -254,7 +299,32 @@
    "OASPAY-2-PENSION",
    "OASPAY-2-MINISTER",
    "OASPAY-2-RELEASE"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "describedInS5_3"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "applicationApprovedWhileIncarcerated"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "releasedFromIncarceration"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "notifiesMinisterInWritingBeforeOrAfterRelease"
+   }
+  }
  },
  {
   "id": "OASPAY-8-3",
@@ -300,7 +370,25 @@
   "defLinks": [
    "OASPAY-2-PENSIONER",
    "OASPAY-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "pensionerLeftCanada"
+    },
+    "right": {
+     "op": "monthsOutsideCanadaAtLeast",
+     "value": 6
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "pensionerContinuesAbsentFromCanada"
+   }
+  }
  },
  {
   "id": "OASPAY-9-1B",
@@ -320,7 +408,18 @@
   "defLinks": [
    "OASPAY-2-PENSIONER",
    "OASPAY-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "pensionSuspendedUnderS9_1"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "pensionerReturnsToCanada"
+   }
+  }
  },
  {
   "id": "OASPAY-9-2",
@@ -348,7 +447,32 @@
   "defLinks": [
    "OASPAY-2-PENSION",
    "OASPAY-2-PENSIONER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "pensionerLeftCanada"
+     },
+     "right": {
+      "op": "monthsOutsideCanadaAtLeast",
+      "value": 6
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "pensionerContinuesAbsentFromCanada"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "establishesResided20YearsAfter18WhenLeftCanada"
+   }
+  }
  },
  {
   "id": "OASPAY-9-3A",
@@ -368,7 +492,18 @@
   "defLinks": [
    "OASPAY-2-PENSIONER",
    "OASPAY-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "pensionerCeasesToResideInCanada"
+   },
+   "right": {
+    "op": "monthsSinceCeasedResidenceAtLeast",
+    "value": 6
+   }
+  }
  },
  {
   "id": "OASPAY-9-3B",
@@ -388,7 +523,18 @@
   "defLinks": [
    "OASPAY-2-PENSIONER",
    "OASPAY-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "pensionSuspendedUnderS9_3"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "pensionerResumesResidenceInCanada"
+   }
+  }
  },
  {
   "id": "OASPAY-9-4",
@@ -416,7 +562,25 @@
   "defLinks": [
    "OASPAY-2-PENSION",
    "OASPAY-2-PENSIONER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "pensionerCeasesToResideInCanada"
+    },
+    "right": {
+     "op": "monthsSinceCeasedResidenceAtLeast",
+     "value": 6
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "establishesResided20YearsAfter18WhenCeasedResidence"
+   }
+  }
  },
  {
   "id": "OASPAY-9-5A",
@@ -435,7 +599,11 @@
   "defLinks": [
    "OASPAY-2-PENSIONER",
    "OASPAY-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "hasFact",
+   "fact": "pensionerFailsToComplyWithActOrRegulations"
+  }
  },
  {
   "id": "OASPAY-9-5B",
@@ -455,7 +623,18 @@
   "defLinks": [
    "OASPAY-2-PENSIONER",
    "OASPAY-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "pensionSuspendedUnderS9_5"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "pensionerHasCompliedWithProvisions"
+   }
+  }
  },
  {
   "id": "OASPAY-9.1-1",
@@ -475,7 +654,11 @@
    "OASPAY-2-PENSIONER",
    "OASPAY-2-MINISTER",
    "OASPAY-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "hasFact",
+   "fact": "requestMadeToMinisterInWriting"
+  }
  },
  {
   "id": "OASPAY-9.1-2",
@@ -494,7 +677,11 @@
   "defLinks": [
    "OASPAY-2-PENSION",
    "OASPAY-2-MINISTER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "hasFact",
+   "fact": "ministerApprovesRequestUnderS9_1_1"
+  }
  },
  {
   "id": "OASPAY-9.1-3",
@@ -515,7 +702,18 @@
    "OASPAY-2-PENSIONER",
    "OASPAY-2-MINISTER",
    "OASPAY-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "pensionCeasedPayableUnderS9_1_2"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "requestMadeToMinisterInWriting"
+   }
+  }
  },
  {
   "id": "OASPAY-9.1-4",
@@ -536,7 +734,17 @@
    "OASPAY-2-PENSION",
    "OASPAY-2-MINISTER",
    "OASPAY-2-PENSIONER"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "ministerReceivedRequestUnderS9_1_3"
+   },
+   "right": {
+    "op": "paymentCommencesInLaterOfMonths"
+   }
+  }
  },
  {
   "id": "OASPAY-9.2-RESUME",
@@ -559,7 +767,25 @@
    "OASPAY-2-PENSIONER",
    "OASPAY-2-MINISTER",
    "OASPAY-2-RELEASE"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "pensionSuspendedByVirtueOfS5_3"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "releasedFromIncarceration"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "notifiesMinisterInWritingBeforeOrAfterRelease"
+   }
+  }
  },
  {
   "id": "OASPAY-9.3-1",
@@ -580,7 +806,18 @@
    "OASPAY-2-PENSIONER",
    "OASPAY-2-PRESCRIBED",
    "OASPAY-2-PENSION"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "pensionPaymentCommenced"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "cancellationRequestInPrescribedMannerAndTime"
+   }
+  }
  },
  {
   "id": "OASPAY-9.3-2-a",
@@ -611,7 +848,18 @@
    "OASPAY-2-SUPPLEMENT",
    "OASPAY-2-ALLOWANCE",
    "OASPAY-2-PRESCRIBED"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "cancellationRequestGranted"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "amountsRepaidWithinPrescribedTime"
+   }
+  }
  },
  {
   "id": "OASPAY-9.3-2-b",
@@ -641,6 +889,17 @@
    "OASPAY-2-SUPPLEMENT",
    "OASPAY-2-ALLOWANCE",
    "OASPAY-2-PRESCRIBED"
-  ]
+  ],
+  "oasPensionCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "cancellationRequestGranted"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "amountsRepaidWithinPrescribedTime"
+   }
+  }
  }
 ]

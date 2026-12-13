@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Drafter: Anthropic Claude (Claude Code, Opus 5.5)
-# Reader: Anthropic Claude (fresh same-family second reading; same
-# family as the drafter, so the reading stands as a second reading
-# and earns no cross-family credit)
+# Drafter: Anthropic Claude (Muse Spark)
+# Reader: Anthropic Claude (Muse Spark, same-family second reading
+# of the lifted fields; same family as the drafter, so the reading
+# stands as a second reading and earns no cross-family credit)
 """Rules block oas-pension-payment: Old Age Security Act (O-9), Part I
 in part, ss. 8 to 9.3: commencement and duration of the pension (s. 8),
 suspension where the pensioner leaves Canada or ceases to reside in
@@ -17,12 +17,27 @@ Remainder sub-block of the former block oas-pension (Part I, ss. 3 to
 oas-pension-eligibility-amount covers ss. 3 to 7.1.
 
 Statement hash: stmt-cbe338fd (the oas-pension brief hash, carried by
-the sibling from claim issue #756). Claim issue: #935.
+the sibling from claim issue #756). Claim issue: #935. Lift claim
+issue: #961 (this sub-block's own brief hash is stmt-fe249cb1).
 
-No provision computes an amount; no rule carries a typed formula. The
-two "later of" date choices (ss. 8(2), 9.1(4)) are recorded as
-conditions. Prose conditions in `conditions` are recorded as marked debt
-under Design Plan v2.
+No provision computes an amount; no rule carries a typed formula.
+
+Design Plan v2 status (stage: logic-lifted, Lift claim #961):
+- All 20 conditional rules carry typed `oasPensionCond` values over
+  the shared per-Act `OasPensionFact` / `OasPensionCase` /
+  `OasPensionCond` vocabulary in CaLaw/Rules.lean (zero string
+  atoms), produced by the OASPAY_COND table in this tool; the
+  vocabulary is extended additively for this block (the ss. 8 to 9.3
+  payment facts, the effective-date and month case fields, and the
+  five payment guards). The 11 rules with no conditions keep the
+  default none.
+- The 43 prose conditions stay in `conditions` unchanged. The two
+  "later of" choices (ss. 8(2), 9.1(4)) are typed as date and month
+  guards over case fields, not formulas (they choose a date or a
+  month, not an amount). The slice kernel-proves
+  all_conditional_rules_lifted and the cond_oaspay_* decide
+  theorems, which decide each lifted condition both ways where the
+  statute makes it matter.
 
 Marked gaps (definition closure): relied on by reference: the s. 5(3)
 incarceration rule (oas-pension-eligibility-amount, OASP-5-3). Named
@@ -708,6 +723,376 @@ GOLDEN = [
 ]
 
 
+# =====================================================================
+# Lift (claim #961): typed OasPensionCond predicates for all 20
+# conditional rules. Each entry mirrors the rule's prose conditions
+# entry by entry; the prose stays in `conditions` unchanged. The
+# vocabulary is the shared OAS one from the sibling lift (claim #959),
+# extended additively in CaLaw/Rules.lean for ss. 8 to 9.3.
+# =====================================================================
+def _PF(name): return ("hasFact", name)
+def _PAND(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("and", res, x)
+    return res
+
+
+# The s. 9(1) suspension condition set, carried whole by the s. 9(2)
+# exemption ("in the circumstances described in subsection (1)").
+_S9_1 = _PAND(
+    _PF("pensionerLeftCanada"),
+    ("monthsOutsideCanadaAtLeast", 6),
+    _PF("pensionerContinuesAbsentFromCanada"))
+
+# The s. 9(3) suspension condition set, carried whole by the s. 9(4)
+# exemption ("in the circumstances described in subsection (3)").
+_S9_3 = _PAND(
+    _PF("pensionerCeasesToResideInCanada"),
+    ("monthsSinceCeasedResidenceAtLeast", 6))
+
+OASPAY_COND = {
+    # s. 8(1): the application has been approved (the fact is shared
+    # with the sibling block's s. 5(1) prerequisite).
+    "OASPAY-8-1A": _PF("applicationApproved"),
+    # s. 8(1): approved after the month of receipt; the earlier date is
+    # prescribed; and it is not before the receipt day.
+    "OASPAY-8-1B": _PAND(
+        _PF("applicationApprovedAfterLastDayOfReceiptMonth"),
+        _PF("earlierEffectiveDatePrescribedByRegulation"),
+        ("effectiveDateNotBeforeReceiptDay",)),
+    # s. 8(2): applied; attained 65 before receipt; the earlier day is
+    # prescribed; and it is not before the later of one year before
+    # receipt and the day the applicant attained 65.
+    "OASPAY-8-2": _PAND(
+        _PF("hasAppliedToReceivePension"),
+        _PF("attained65BeforeApplicationReceived"),
+        _PF("earlierEffectiveDatePrescribedByRegulation"),
+        ("effectiveDateNotBeforeLaterFloor",)),
+    # s. 8(2.1): a s. 5(3) person; approved while incarcerated;
+    # released; and written notice to the Minister.
+    "OASPAY-8-2.1": _PAND(
+        _PF("describedInS5_3"),
+        _PF("applicationApprovedWhileIncarcerated"),
+        _PF("releasedFromIncarceration"),
+        _PF("notifiesMinisterInWritingBeforeOrAfterRelease")),
+    # s. 9(1): left Canada; six consecutive months outside Canada
+    # after becoming a pensioner; still absent.
+    "OASPAY-9-1A": _S9_1,
+    # s. 9(1): suspended under s. 9(1); the pensioner returns.
+    "OASPAY-9-1B": _PAND(
+        _PF("pensionSuspendedUnderS9_1"),
+        _PF("pensionerReturnsToCanada")),
+    # s. 9(2): the s. 9(1) circumstances, and 20 years of residence
+    # in Canada after age 18 established at the time of leaving.
+    "OASPAY-9-2": _PAND(
+        _S9_1,
+        _PF("establishesResided20YearsAfter18WhenLeftCanada")),
+    # s. 9(3): ceased to reside in Canada; six months have passed
+    # after the end of that month.
+    "OASPAY-9-3A": _S9_3,
+    # s. 9(3): suspended under s. 9(3); residence resumed.
+    "OASPAY-9-3B": _PAND(
+        _PF("pensionSuspendedUnderS9_3"),
+        _PF("pensionerResumesResidenceInCanada")),
+    # s. 9(4): the s. 9(3) circumstances, and 20 years of residence
+    # in Canada after age 18 established at the time of ceasing.
+    "OASPAY-9-4": _PAND(
+        _S9_3,
+        _PF("establishesResided20YearsAfter18WhenCeasedResidence")),
+    # s. 9(5): failure to comply with the Act or the regulations.
+    "OASPAY-9-5A": _PF("pensionerFailsToComplyWithActOrRegulations"),
+    # s. 9(5): suspended under s. 9(5); compliance restored.
+    "OASPAY-9-5B": _PAND(
+        _PF("pensionSuspendedUnderS9_5"),
+        _PF("pensionerHasCompliedWithProvisions")),
+    # s. 9.1(1): the request is made to the Minister in writing.
+    "OASPAY-9.1-1": _PF("requestMadeToMinisterInWriting"),
+    # s. 9.1(2): the Minister approves a s. 9.1(1) request.
+    "OASPAY-9.1-2": _PF("ministerApprovesRequestUnderS9_1_1"),
+    # s. 9.1(3): the pension ceased under s. 9.1(2); the request is
+    # made to the Minister in writing.
+    "OASPAY-9.1-3": _PAND(
+        _PF("pensionCeasedPayableUnderS9_1_2"),
+        _PF("requestMadeToMinisterInWriting")),
+    # s. 9.1(4): the Minister received a s. 9.1(3) request, and
+    # payment commences in the later of the month after receipt and
+    # the month the pensioner chose.
+    "OASPAY-9.1-4": _PAND(
+        _PF("ministerReceivedRequestUnderS9_1_3"),
+        ("paymentCommencesInLaterOfMonths",)),
+    # s. 9.2: suspended by virtue of s. 5(3); released; and written
+    # notice to the Minister.
+    "OASPAY-9.2-RESUME": _PAND(
+        _PF("pensionSuspendedByVirtueOfS5_3"),
+        _PF("releasedFromIncarceration"),
+        _PF("notifiesMinisterInWritingBeforeOrAfterRelease")),
+    # s. 9.3(1): payment has commenced; the request is in the
+    # prescribed manner and within the prescribed time.
+    "OASPAY-9.3-1": _PAND(
+        _PF("pensionPaymentCommenced"),
+        _PF("cancellationRequestInPrescribedMannerAndTime")),
+    # s. 9.3(2)(a): the request is granted; the amounts are repaid
+    # within the prescribed time.
+    "OASPAY-9.3-2-a": _PAND(
+        _PF("cancellationRequestGranted"),
+        _PF("amountsRepaidWithinPrescribedTime")),
+    # s. 9.3(2)(b): the same grant and repayment conditions.
+    "OASPAY-9.3-2-b": _PAND(
+        _PF("cancellationRequestGranted"),
+        _PF("amountsRepaidWithinPrescribedTime")),
+}
+
+
+_OASPAY_NULLARY = (
+    "effectiveDateNotBeforeReceiptDay", "effectiveDateNotBeforeLaterFloor",
+    "paymentCommencesInLaterOfMonths",
+)
+
+
+def render_oaspay_cond(node):
+    op = node[0]
+    if op == "hasFact":
+        return f".hasFact .{node[1]}"
+    if op in _OASPAY_NULLARY:
+        return f".{op}"
+    if op == "not":
+        return f".not ({render_oaspay_cond(node[1])})"
+    if op in ("and", "or"):
+        return f".{op} ({render_oaspay_cond(node[1])}) ({render_oaspay_cond(node[2])})"
+    return f".{op} {node[1]}"
+
+
+def oaspay_cond_to_json(node):
+    op = node[0]
+    if op == "hasFact":
+        return {"op": "hasFact", "fact": node[1]}
+    if op in _OASPAY_NULLARY:
+        return {"op": op}
+    if op == "not":
+        return {"op": "not", "arg": oaspay_cond_to_json(node[1])}
+    if op in ("and", "or"):
+        return {"op": op, "left": oaspay_cond_to_json(node[1]),
+                "right": oaspay_cond_to_json(node[2])}
+    return {"op": op, "value": node[1]}
+
+
+def lean_name(rid):
+    return "rule_" + rid.replace("-", "_").replace(".", "_")
+
+
+def _fmt_oaspay_case(**kwargs):
+    parts = []
+    for k in [
+        "effectiveDateYyyymmdd", "applicationReceivedYyyymmdd",
+        "oneYearBeforeReceiptYyyymmdd", "attained65Yyyymmdd",
+        "monthsOutsideCanadaAfterPensioner", "monthsSinceCeasedResidence",
+        "monthAfterReceiptYyyymm", "monthChosenByPensionerYyyymm",
+        "paymentCommencementYyyymm",
+    ]:
+        if k in kwargs:
+            parts.append(f"{k} := {kwargs[k]}")
+    facts = kwargs.get("facts")
+    if facts is not None:
+        fs = ", ".join(f".{x}" for x in facts)
+        parts.append(f"facts := [{fs}]")
+    return "{}" if not parts else "{ " + ", ".join(parts) + " }"
+
+
+def build_oaspay_theorems():
+    thms = []
+
+    def add(suffix, rid, cstr, expected):
+        thms.append((f"cond_oaspay_{suffix}", lean_name(rid), cstr,
+                     "true" if expected else "false"))
+
+    def add_single(tag, rid, fact):
+        add(f"{tag}_applies", rid, _fmt_oaspay_case(facts=[fact]), True)
+        add(f"{tag}_missing_fails", rid, _fmt_oaspay_case(facts=[]), False)
+
+    def add_and(tag, rid, facts, **kw):
+        add(f"{tag}_applies", rid, _fmt_oaspay_case(facts=facts, **kw), True)
+        for i in range(len(facts)):
+            add(f"{tag}_no_{i + 1}_fails", rid,
+                _fmt_oaspay_case(facts=[x for j, x in enumerate(facts) if j != i], **kw),
+                False)
+
+    # s. 8(1): payment commences once the application is approved.
+    add_single("8_1a", "OASPAY-8-1A", "applicationApproved")
+
+    # s. 8(1): the prescribed earlier date, bounded by the receipt day.
+    b_facts = ["applicationApprovedAfterLastDayOfReceiptMonth",
+               "earlierEffectiveDatePrescribedByRegulation"]
+    add_and("8_1b", "OASPAY-8-1B", b_facts,
+            effectiveDateYyyymmdd=20250315, applicationReceivedYyyymmdd=20250220)
+    add("8_1b_effective_before_receipt_fails", "OASPAY-8-1B",
+        _fmt_oaspay_case(facts=b_facts, effectiveDateYyyymmdd=20250219,
+                         applicationReceivedYyyymmdd=20250220), False)
+    add("8_1b_effective_on_receipt_applies", "OASPAY-8-1B",
+        _fmt_oaspay_case(facts=b_facts, effectiveDateYyyymmdd=20250220,
+                         applicationReceivedYyyymmdd=20250220), True)
+    add("8_1b_no_receipt_day_fails", "OASPAY-8-1B",
+        _fmt_oaspay_case(facts=b_facts, effectiveDateYyyymmdd=20250315,
+                         applicationReceivedYyyymmdd=0), False)
+
+    # s. 8(2): the later-of floor (one year before receipt, or the
+    # day the applicant attained 65, whichever is later).
+    t_facts = ["hasAppliedToReceivePension",
+               "attained65BeforeApplicationReceived",
+               "earlierEffectiveDatePrescribedByRegulation"]
+    add_and("8_2", "OASPAY-8-2", t_facts,
+            oneYearBeforeReceiptYyyymmdd=20190315,
+            attained65Yyyymmdd=20180620, effectiveDateYyyymmdd=20190315)
+    add("8_2_below_later_floor_fails", "OASPAY-8-2",
+        _fmt_oaspay_case(facts=t_facts, oneYearBeforeReceiptYyyymmdd=20190315,
+                         attained65Yyyymmdd=20180620,
+                         effectiveDateYyyymmdd=20190314), False)
+    add("8_2_attained65_floor_applies", "OASPAY-8-2",
+        _fmt_oaspay_case(facts=t_facts, oneYearBeforeReceiptYyyymmdd=20180101,
+                         attained65Yyyymmdd=20190601,
+                         effectiveDateYyyymmdd=20190601), True)
+    add("8_2_below_attained65_floor_fails", "OASPAY-8-2",
+        _fmt_oaspay_case(facts=t_facts, oneYearBeforeReceiptYyyymmdd=20180101,
+                         attained65Yyyymmdd=20190601,
+                         effectiveDateYyyymmdd=20190531), False)
+    add("8_2_no_floor_year_fails", "OASPAY-8-2",
+        _fmt_oaspay_case(facts=t_facts, oneYearBeforeReceiptYyyymmdd=0,
+                         attained65Yyyymmdd=20180620,
+                         effectiveDateYyyymmdd=20190315), False)
+    add("8_2_no_attained65_day_fails", "OASPAY-8-2",
+        _fmt_oaspay_case(facts=t_facts, oneYearBeforeReceiptYyyymmdd=20190315,
+                         attained65Yyyymmdd=0,
+                         effectiveDateYyyymmdd=20190315), False)
+
+    # s. 8(2.1): incarceration commencement needs all four limbs.
+    add_and("8_2_1", "OASPAY-8-2.1",
+            ["describedInS5_3", "applicationApprovedWhileIncarcerated",
+             "releasedFromIncarceration",
+             "notifiesMinisterInWritingBeforeOrAfterRelease"])
+
+    # s. 9(1): the six-month absence threshold, decided both ways.
+    a_facts = ["pensionerLeftCanada", "pensionerContinuesAbsentFromCanada"]
+    add("9_1a_applies", "OASPAY-9-1A",
+        _fmt_oaspay_case(facts=a_facts, monthsOutsideCanadaAfterPensioner=6), True)
+    add("9_1a_seven_months_applies", "OASPAY-9-1A",
+        _fmt_oaspay_case(facts=a_facts, monthsOutsideCanadaAfterPensioner=7), True)
+    add("9_1a_five_months_fails", "OASPAY-9-1A",
+        _fmt_oaspay_case(facts=a_facts, monthsOutsideCanadaAfterPensioner=5), False)
+    add("9_1a_no_leaving_fails", "OASPAY-9-1A",
+        _fmt_oaspay_case(facts=["pensionerContinuesAbsentFromCanada"],
+                         monthsOutsideCanadaAfterPensioner=6), False)
+    add("9_1a_no_continued_absence_fails", "OASPAY-9-1A",
+        _fmt_oaspay_case(facts=["pensionerLeftCanada"],
+                         monthsOutsideCanadaAfterPensioner=6), False)
+
+    add_and("9_1b", "OASPAY-9-1B",
+            ["pensionSuspendedUnderS9_1", "pensionerReturnsToCanada"])
+
+    # s. 9(2): the exemption needs the whole s. 9(1) set plus the
+    # 20-year residence establishment.
+    e_facts = a_facts + ["establishesResided20YearsAfter18WhenLeftCanada"]
+    add("9_2_applies", "OASPAY-9-2",
+        _fmt_oaspay_case(facts=e_facts, monthsOutsideCanadaAfterPensioner=6), True)
+    add("9_2_five_months_fails", "OASPAY-9-2",
+        _fmt_oaspay_case(facts=e_facts, monthsOutsideCanadaAfterPensioner=5), False)
+    add("9_2_no_twenty_years_fails", "OASPAY-9-2",
+        _fmt_oaspay_case(facts=a_facts, monthsOutsideCanadaAfterPensioner=6), False)
+    add("9_2_no_leaving_fails", "OASPAY-9-2",
+        _fmt_oaspay_case(facts=["pensionerContinuesAbsentFromCanada",
+                                "establishesResided20YearsAfter18WhenLeftCanada"],
+                         monthsOutsideCanadaAfterPensioner=6), False)
+    add("9_2_no_continued_absence_fails", "OASPAY-9-2",
+        _fmt_oaspay_case(facts=["pensionerLeftCanada",
+                                "establishesResided20YearsAfter18WhenLeftCanada"],
+                         monthsOutsideCanadaAfterPensioner=6), False)
+
+    # s. 9(3): the six-month non-residence threshold, both ways.
+    add("9_3a_applies", "OASPAY-9-3A",
+        _fmt_oaspay_case(facts=["pensionerCeasesToResideInCanada"],
+                         monthsSinceCeasedResidence=6), True)
+    add("9_3a_five_months_fails", "OASPAY-9-3A",
+        _fmt_oaspay_case(facts=["pensionerCeasesToResideInCanada"],
+                         monthsSinceCeasedResidence=5), False)
+    add("9_3a_no_ceasing_fails", "OASPAY-9-3A",
+        _fmt_oaspay_case(facts=[], monthsSinceCeasedResidence=6), False)
+
+    add_and("9_3b", "OASPAY-9-3B",
+            ["pensionSuspendedUnderS9_3", "pensionerResumesResidenceInCanada"])
+
+    # s. 9(4): the exemption needs the whole s. 9(3) set plus the
+    # 20-year residence establishment.
+    add("9_4_applies", "OASPAY-9-4",
+        _fmt_oaspay_case(facts=["pensionerCeasesToResideInCanada",
+                                "establishesResided20YearsAfter18WhenCeasedResidence"],
+                         monthsSinceCeasedResidence=6), True)
+    add("9_4_five_months_fails", "OASPAY-9-4",
+        _fmt_oaspay_case(facts=["pensionerCeasesToResideInCanada",
+                                "establishesResided20YearsAfter18WhenCeasedResidence"],
+                         monthsSinceCeasedResidence=5), False)
+    add("9_4_no_twenty_years_fails", "OASPAY-9-4",
+        _fmt_oaspay_case(facts=["pensionerCeasesToResideInCanada"],
+                         monthsSinceCeasedResidence=6), False)
+    add("9_4_no_ceasing_fails", "OASPAY-9-4",
+        _fmt_oaspay_case(facts=["establishesResided20YearsAfter18WhenCeasedResidence"],
+                         monthsSinceCeasedResidence=6), False)
+
+    add_single("9_5a", "OASPAY-9-5A",
+               "pensionerFailsToComplyWithActOrRegulations")
+    add_and("9_5b", "OASPAY-9-5B",
+            ["pensionSuspendedUnderS9_5", "pensionerHasCompliedWithProvisions"])
+
+    add_single("9_1_1", "OASPAY-9.1-1", "requestMadeToMinisterInWriting")
+    add_single("9_1_2", "OASPAY-9.1-2", "ministerApprovesRequestUnderS9_1_1")
+    add_and("9_1_3", "OASPAY-9.1-3",
+            ["pensionCeasedPayableUnderS9_1_2", "requestMadeToMinisterInWriting"])
+
+    # s. 9.1(4): commencement in the later of the two months, each
+    # limb later in turn, and an earlier month decided against.
+    r_fact = ["ministerReceivedRequestUnderS9_1_3"]
+    add("9_1_4_chosen_month_later_applies", "OASPAY-9.1-4",
+        _fmt_oaspay_case(facts=r_fact, monthAfterReceiptYyyymm=202503,
+                         monthChosenByPensionerYyyymm=202506,
+                         paymentCommencementYyyymm=202506), True)
+    add("9_1_4_receipt_month_later_applies", "OASPAY-9.1-4",
+        _fmt_oaspay_case(facts=r_fact, monthAfterReceiptYyyymm=202507,
+                         monthChosenByPensionerYyyymm=202506,
+                         paymentCommencementYyyymm=202507), True)
+    add("9_1_4_earlier_month_fails", "OASPAY-9.1-4",
+        _fmt_oaspay_case(facts=r_fact, monthAfterReceiptYyyymm=202503,
+                         monthChosenByPensionerYyyymm=202506,
+                         paymentCommencementYyyymm=202503), False)
+    add("9_1_4_no_request_fails", "OASPAY-9.1-4",
+        _fmt_oaspay_case(facts=[], monthAfterReceiptYyyymm=202503,
+                         monthChosenByPensionerYyyymm=202506,
+                         paymentCommencementYyyymm=202506), False)
+    add("9_1_4_no_chosen_month_fails", "OASPAY-9.1-4",
+        _fmt_oaspay_case(facts=r_fact, monthAfterReceiptYyyymm=202503,
+                         monthChosenByPensionerYyyymm=0,
+                         paymentCommencementYyyymm=202503), False)
+    add("9_1_4_after_later_month_fails", "OASPAY-9.1-4",
+        _fmt_oaspay_case(facts=r_fact, monthAfterReceiptYyyymm=202503,
+                         monthChosenByPensionerYyyymm=202506,
+                         paymentCommencementYyyymm=202507), False)
+    add("9_1_4_no_receipt_month_fails", "OASPAY-9.1-4",
+        _fmt_oaspay_case(facts=r_fact, monthAfterReceiptYyyymm=0,
+                         monthChosenByPensionerYyyymm=202506,
+                         paymentCommencementYyyymm=202506), False)
+
+    add_and("9_2_resume", "OASPAY-9.2-RESUME",
+            ["pensionSuspendedByVirtueOfS5_3", "releasedFromIncarceration",
+             "notifiesMinisterInWritingBeforeOrAfterRelease"])
+
+    add_and("9_3_1", "OASPAY-9.3-1",
+            ["pensionPaymentCommenced",
+             "cancellationRequestInPrescribedMannerAndTime"])
+    add_and("9_3_2a", "OASPAY-9.3-2-a",
+            ["cancellationRequestGranted", "amountsRepaidWithinPrescribedTime"])
+    add_and("9_3_2b", "OASPAY-9.3-2-b",
+            ["cancellationRequestGranted", "amountsRepaidWithinPrescribedTime"])
+
+    return thms
+
+
 def strip_tags(s):
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s)
@@ -734,6 +1119,8 @@ def lean_str(s):
 
 
 def render(rules, labels, definition_ids, path):
+    prose_conds = sum(len(r["conditions"]) for r in rules)
+    rules_with_conds = sum(1 for r in rules if r["conditions"])
     lines = []
     lines.append(
         "-- Generated by tools/rules_oas-pension-payment.py from its "
@@ -742,6 +1129,9 @@ def render(rules, labels, definition_ids, path):
     lines.append(
         "-- Old Age Security Act (O-9): rules block oas-pension-payment "
         "(ss. 8 to 9.3)."
+    )
+    lines.append(
+        f"-- Design Plan v2 stage: logic-lifted under Lift claim #961: all {prose_conds} prose conditions across {rules_with_conds} rules carry typed oasPensionCond values; the prose stays in conditions."
     )
     lines.append("import CaLaw.Rules")
     lines.append("")
@@ -796,7 +1186,12 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        pc = OASPAY_COND.get(r["id"])
+        if pc is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    oasPensionCond := some ({render_oaspay_cond(pc)}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -828,6 +1223,15 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append("theorem all_conditional_rules_lifted :")
+    lines.append(
+        "    rules.all (fun r => r.conditions.isEmpty || r.oasPensionCond.isSome) = true := by decide"
+    )
+    lines.append("")
+    for tname, rname, cstr, exp in build_oaspay_theorems():
+        lines.append(f"theorem {tname} :")
+        lines.append(f"    evalRuleOasPensionCond {rname} {cstr} = {exp} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.OasPensionPayment")
     lines.append("")
@@ -898,6 +1302,13 @@ def main():
                 )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
+    cond_ids = {r["id"] for r in rules if r["conditions"]}
+    if set(OASPAY_COND.keys()) != cond_ids:
+        print("OASPAY_COND MISMATCH:", set(OASPAY_COND.keys()) ^ cond_ids)
+        sys.exit(1)
+    for r in rules:
+        if r["id"] in OASPAY_COND:
+            r["oasPensionCond"] = oaspay_cond_to_json(OASPAY_COND[r["id"]])
     with open(JSON_OUT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
     total_edges = sum(len(r["overrides"]) for r in rules)
@@ -910,7 +1321,10 @@ def main():
         f"{total_edges} override edges ({encoded_edges} encoded, "
         f"{unencoded_edges} unencoded), "
         f"{sum(len(r['defLinks']) for r in rules)} definition links, "
-        f"rendered OasPensionPayment.lean"
+        f"rendered OasPensionPayment.lean "
+        f"({sum(len(r['conditions']) for r in rules)} prose conditions across "
+        f"{len(cond_ids)} rules, all lifted to typed oasPensionCond values "
+        f"under claim #961)"
     )
     if failures:
         print(f"\n{len(failures)} CHECK FAILURES:")

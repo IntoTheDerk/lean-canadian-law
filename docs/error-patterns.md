@@ -508,7 +508,46 @@ verify that phrases such as “at any time,” “at that time,” and “the pe
 that includes that time” retain the same temporal anchor throughout the
 calculation.
 
-### 34. A material bilingual payor divergence omitted from a rule
+### 34. A numeric eligibility threshold omitted from a typed rule's amounts
+
+A typed rule preserves the calculation operator but omits a numeric
+threshold that limits when the calculation applies, so the recorded rule
+can be applied without the statutory eligibility floor. Instance: Income
+Tax Act s. 125(5)(a) (`ITA-125-5A`, Finding #493): the formula correctly
+uses `lesser(blFirst, blPart)`, but `amounts` was empty despite the
+statutory requirement that association occur in “2 or more” taxation
+years. Pattern 32 covers missing structured applicability conditions;
+this pattern tracks the distinct numeric threshold missing from
+`amounts` while the typed arithmetic itself is intact. Check: no complete
+mechanical form. In a typed rule, the second reading checks numeric
+eligibility thresholds in the official text against `amounts` even when
+the same number is absent from the formula operands and the comparator
+matches.
+### 35. A closing carve-out omitted inside a "read-as" replacement provision
+
+A provision that directs another provision to be "read as" or replaced
+for a special case (`"shall be read as"` / `"est remplacé par ce qui
+suit"`) has its chapeau and replacement lead-in captured by `quote` and
+`overrides`, while a closing exception (`"except to the extent that..."`
+/ `"sauf dans la mesure où..."`) inside the substituted text is omitted
+from both `statement` and `conditions`, turning a conditional offset into
+an unconditional reduction. Instance: Income Tax Act `s. 111(2)(b)`
+(`ITA-111-2` in `ita-losses`, Finding #564, fixed in PR #571), where
+read-as subparagraph `111(1.1)(b)(iii)` offsets prior `ss. 110.6`,
+`110.61`, or `110.62` deductions `"except to the extent that, where the
+particular year is the year in which the taxpayer died,"` the
+immediately preceding year's subparagraph `(i)` amount exceeded its
+subparagraph `(ii)` amount (`"sauf dans la mesure où, l’année donnée
+étant l’année du décès du contribuable..."`), preventing the same
+exemption from reducing deductions in both years; `ITA-111-2` omitted
+the carve-out completely. Check: `tools/accounting.py` records zero
+findings when the rule already carries `exception` override edges for
+the read-as lead-in (`"shall be read as follows:"`), and `quote` checks
+only the anchored chapeau; second-reading checks must read every nested
+subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
+against both English and French XML for closing `"except to the extent"`
+(`"sauf dans la mesure où"`) carve-outs.
+### 36. A material bilingual payor divergence omitted from a rule
 
 A rule records one language's payors without noting that the
 other official language adds a payor or changes who may pay

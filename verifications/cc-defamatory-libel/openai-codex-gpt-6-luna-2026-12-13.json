@@ -1,0 +1,2258 @@
+{
+  "block": "cc-defamatory-libel",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-fc509f1b",
+  "layer": "second-reading",
+  "who": "independent lawyer agent (OpenAI Codex, gpt-6-luna; fresh isolated second reading)",
+  "model": "openai/codex (gpt-6-luna)",
+  "date": "2026-12-13",
+  "sourceVersion": "Criminal Code (C-46), Justice Canada XML held in src-data (lims:pit-date 2026-07-18), English and French.",
+  "packet": "Per-rule records from results/cc-defamatory-libel-rules.json; full provisions in src-data/laws-lois-xml/eng/acts/C-46.xml and src-data/laws-lois-xml/fra/lois/C-46.xml; field contract docs/rule-shape.md; error-pattern review docs/error-patterns.md. No golden case file exists for this block.",
+  "scope": "All 35 rules; all 8 fields per rule (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); 280 field verdicts; English/French comparison; operative phrase accounting and edge direction reviewed.",
+  "mechanical": [
+    "python3 tools/check_golden.py --committed-only: PASSED; every committed-file golden expectation reproduced (0 faults moved to the table class).",
+    "python3 tools/check_counts.py: PASSED; counts agree with recountable CSVs.",
+    "python3 tools/accounting.py --rules results/cc-defamatory-libel-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml: 35 rules, 0 unaccounted items.",
+    "python3 tools/comparators.py --rules results/cc-defamatory-libel-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml: 0 formula rules, 0 unaccounted items; no typed formulas, so not applicable.",
+    "Boundary suite: not applicable; the block has 0 typed formula rules.",
+    "PATH=\"$LEANLAWBAR_SHIMS_DIR:$PATH\" lake env lean CaLaw/Rules/DefamatoryLibel.lean: clean exit.",
+    "PATH=\"$LEANLAWBAR_SHIMS_DIR:$PATH\" lake build CaLaw: completed successfully (96 jobs)."
+  ],
+  "summary": {
+    "rulesTotal": 35,
+    "rulesAllOk": 16,
+    "fieldsTotal": 280,
+    "countsByVerdict": {
+      "ok": 261,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 19
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 35,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 35,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 35,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "conditions": {
+        "ok": 33,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "amounts": {
+        "ok": 35,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 35,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 18,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 17
+      },
+      "defLinks": {
+        "ok": 35,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "bilingualSummary": {
+      "versions-agree": 35,
+      "diverge-shared-meaning": 0,
+      "diverge-escalate": 0
+    },
+    "anchorFailures": 0,
+    "gapCallsTotal": 2,
+    "escalationsTotal": 2
+  },
+  "gapCalls": [
+    {
+      "what": "The legal boundaries of the expressly named gaps (including lawful justification or excuse, defamatory matter, fair comment, good faith, ill-will, public benefit, reasonable sufficiency, knowledge, intent, negligence, and reasonableness) remain outside this statutory-text review.",
+      "where": "Case law and other sources outside the pinned Criminal Code XML",
+      "fields": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "what": "The Charter status of s. 301 is not determined by this text-only review; the rule itself discloses this limit.",
+      "where": "Constitutional case law outside the packet",
+      "fields": [
+        "statement"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "question": "Does the CC-303-2 condition clearly mean that proof of either listed circumstance defeats the statutory deeming?",
+      "readingA": "The intended reading is that the deeming is displaced if either (a) or (b) is proved; the condition should make clear that neither alternative is proved before the deeming applies.",
+      "readingB": "The current phrase “it is not proved that A, or that B” can be parsed as requiring a different combination of proof failures.",
+      "basis": "The encoded condition says “it is not proved that the proprietor intended …, or that the proprietor continued …”; the provision says “unless it is proved that (a) he intended the general authority to include authority to insert defamatory matter in the newspaper; or (b) he continued to confer general authority after he knew that it had been exercised by the insertion of defamatory matter in the newspaper.”",
+      "turnsOn": "Whether the structured condition accurately represents the burden and alternatives in s. 303(2).",
+      "rules": [
+        "CC-303-2"
+      ]
+    },
+    {
+      "question": "Do the publication-defence provisions create formal exception edges to CC-299 although they do not cite s. 299 by number?",
+      "readingA": "Yes: CC-299 defines when a person “publishes a libel,” and the provisions’ no-deeming language qualifies when a person is deemed to publish a defamatory libel.",
+      "readingB": "The target is an interpretive link rather than one named in those provisions, so the edge should remain contestable unless the rule-shape permits that semantic mapping.",
+      "basis": "The edge-bearing provisions say “No person shall be deemed to publish a defamatory libel by reason only”; they do not expressly say “section 299.”",
+      "turnsOn": "Whether the 17 `exception` edges formally target the publication definition or only describe an explanatory relationship.",
+      "rules": [
+        "CC-303-3",
+        "CC-304-1",
+        "CC-305-a",
+        "CC-305-b",
+        "CC-306-a",
+        "CC-306-b",
+        "CC-306-c",
+        "CC-307-1",
+        "CC-308",
+        "CC-309",
+        "CC-310-a",
+        "CC-310-b",
+        "CC-311",
+        "CC-312",
+        "CC-313",
+        "CC-314",
+        "CC-315"
+      ]
+    }
+  ],
+  "guidanceNotes": [],
+  "notChecked": [
+    "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "disagreementsWithPriorRuns": "The registry on upstream/main records round-level counts only; its prior second-reading raw per-field verdict files are not committed. No field-level disagreement can therefore be verified. This run was completed before reading the prior aggregate summary; after comparison, the prior aggregate does not establish whether any of the present contestable calls were previously raised.",
+  "jurisdictionIntersections": "No CBCA or provincial Securities Act intersection identified; this is a Criminal Code block.",
+  "sourceBriefRetrieval": "https://law.nshipyard.com/b/cc-defamatory-libel/agent.txt returned HTTP 404 during this run; the repository brief docs/lawyer-agent.md governed.",
+  "verdicts": [
+    {
+      "rule": "CC-297",
+      "provision": "297",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "newspaper definition branches and 31-day threshold align in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition states newspaper’s two branches",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "actor is the Act’s defined term",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement tracks s.297 branches and interval",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions separate content/sale/publication branches",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "31-day maximum matches both branches",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula is used for a definition",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override phrase in s.297",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no external defined-term link needed",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-298-1",
+      "provision": "298(1)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition is the statutory term",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "actor correctly names the Act",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement includes publication, justification and both injury/insult routes",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain the two operative requirements",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no monetary or day amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "s.298(1) states no override",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "299 link reflects “matter published”",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-298-2",
+      "provision": "298(2)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition captures mode of expression",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "actor correctly names the Act",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement includes direct/insinuation/irony and both modes",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: explicit alternative forms are absent from conditions",
+          "anchor": "“may be expressed directly or by insinuation or irony (a) in words legibly marked on any substance; or (b) by any object signifying a defamatory libel otherwise than by words.”"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "link to 298(1) identifies defined subject",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-299",
+      "provision": "299",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition correctly encodes publishing",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "actor is the Act’s definitional subject",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures all three statutory acts and intent",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "condition covers alternatives and paragraph (c) intent",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no definition link needed",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-300",
+      "provision": "300",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "prohibition accurately classifies offence",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "every person matches statutory subject",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement includes knowledge, falsity and both penalty routes",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions separate publication and knowledge",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "five-year cap is in statement; amounts field unused",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "links to libel and publishing definitions",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-301",
+      "provision": "301",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "prohibition is apt for offence",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "every person matches text",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement includes publication and both penalty routes; Charter caveat disclosed",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "publication is the sole offence condition",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "two-year cap is in statement",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "links to libel and publishing definitions",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-302-1",
+      "provision": "302(1)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French offence/intent or punishment alternatives align."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "prohibition fits offence",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "every one is paraphrased as person",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement lists both intents and all four publication-related acts",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain intent alternatives and act alternatives",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "penalty is assigned to 302(3), not duplicated",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "links to libel and publishing definitions",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-302-2",
+      "provision": "302(2)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French offence/intent or punishment alternatives align."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "prohibition fits offence",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "every one is paraphrased as person",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures refusal and ensuing publication/threat",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions preserve refusal and causal result",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "penalty assigned to 302(3)",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "links to libel and publishing definitions",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-302-3",
+      "provision": "302(3)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French offence/intent or punishment alternatives align."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "penalty kind fits sentencing consequence",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "sentencing court is correct bearer",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement carries both sentencing classifications and maximum",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions identify either offence subsection",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "five-year cap is in statement",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no definition link needed",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-303-1",
+      "provision": "303(1)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits deeming rule",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "newspaper proprietor is the statutory actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures presumption and due-diligence proof exception",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions state insertion/publication and failure to prove exception",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge sits on deeming text and is unencoded",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "newspaper definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-303-2",
+      "provision": "303(2)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits deeming rule",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "proprietor/manager relationship is stated",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures general authority and both rebuttal paths",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: “not proved A, or B” is ambiguous against “unless it is proved that (a)…; or (b)…”.",
+          "anchor": "“unless it is proved that (a) he intended the general authority to include authority to insert defamatory matter in the newspaper; or (b) he continued to confer general authority after he knew that it had been exercised by the insertion of defamatory matter in the newspaper.”"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge identifies s.303(1) effect",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "newspaper definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-303-3",
+      "provision": "303(3)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits “No person shall be deemed”",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person selling the newspaper part is correct",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures sale, knowledge exception and only-ground limit",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions track sale, knowledge and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named in text",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "links to defamatory libel and newspaper terms",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-304-1",
+      "provision": "304(1)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits statutory no-deeming rule",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person selling is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement includes covered media, exclusion of newspaper and knowledge test",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions track medium, exclusion, knowledge and only-ground limit",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "links identify libel and newspaper concepts",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-304-2",
+      "provision": "304(2)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits employer deeming",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "employer is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures servant sale and employer knowledge exception",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions include employment, excluded newspaper and authorization knowledge alternatives",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge is attached to deeming provision",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "newspaper definition link supports exclusion",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-305-a",
+      "provision": "305(a)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person publishing in proceeding is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures proceeding before/under court authority",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "condition carries forum and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-305-b",
+      "provision": "305(b)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person publishing inquiry is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement lists statutory inquiry authorities",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "condition tracks authority and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-306-a",
+      "provision": "306(a)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person publishing petition matter is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures recipient bodies and petition limitation",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "condition retains body, petition and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-306-b",
+      "provision": "306(b)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person publishing paper is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures parliamentary authority and paper contents",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "condition retains authority and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-306-c",
+      "provision": "306(c)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person publishing extract is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures good faith, no ill-will and source papers",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "condition retains source, mental qualifiers and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-307-1",
+      "provision": "307(1)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person publishing report/comment is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures good faith, public information and proceedings/comment branches",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions preserve both publication routes and s.307(2) carve-out",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive; 307(2) carve-out accurately noted",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-307-2",
+      "provision": "307(2)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate captures when s.307 does not apply",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act is correct subject",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement accurately states special marriage/divorce evidence-report carve-out",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions preserve report subject and either trigger",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "exception edge correctly points from subsection to 307(1)",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no external term link required",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-308",
+      "provision": "308",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person publishing newspaper report is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement includes good faith, public meeting and all four statutory limits",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions separately retain all conjunctive requirements",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel and newspaper links are relevant",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-309",
+      "provision": "309",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person publishing matter is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement carries reasonable belief, truth, public interest and benefit",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain both belief/relevance elements and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-310-a",
+      "provision": "310(a)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person commenting is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures fair comment and public-affairs conduct",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain subject and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-310-b",
+      "provision": "310(b)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person commenting is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement lists published works/public communications and criticism limit",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain covered material, criticism and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-311",
+      "provision": "311",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person claiming protection is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement preserves proof burden, manner/time, public benefit and truth",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions correctly state both matters to be proved",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive; statement correctly notes no by-reason-only limit",
+          "anchor": "“No person shall be deemed to publish a defamatory libel where he proves”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-312",
+      "provision": "312",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person publishing is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures invitation/refutation alternatives and all three limits",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain alternatives, belief, relevance, sufficiency and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-313",
+      "provision": "313",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person answering inquiries is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures inquiry interest and four statutory qualifiers",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions preserve interest basis, good faith, belief, relevance, sufficiency and scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-314",
+      "provision": "314",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "information giver is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures recipient interest and reasonable conduct/relevance/truth branches",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions preserve belief, conduct, relevance, truth/ill-will and only-ground scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-315",
+      "provision": "315",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits no-deeming provision",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "person seeking redress is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures good faith, wrong/grievance, proper recipient and limits",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions preserve belief, relevance, sufficiency and scope",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "CONTESTABLE: 299 target is interpretive, not named",
+          "anchor": "“No person shall be deemed to publish a defamatory libel by reason only”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "libel definition link is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-316-1",
+      "provision": "316(1)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "permission fits “may adduce evidence”",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "accused alleged to publish is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures timing, evidence and protected legislative paper",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "condition captures allegation context",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "link to certificate evidentiary rule is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-316-2",
+      "provision": "316(2)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "duty fits mandatory court direction",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "court/judicial officers are correct actors",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures satisfaction, not-guilty verdict and discharge",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions include proceeding and satisfaction facts",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "link to certificate rule is apt",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-316-3",
+      "provision": "316(3)",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention disclosed for evidentiary rule",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act is correct subject",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures certificate issuer, content and conclusive effect",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "no additional condition is needed; statement states certificate requirements",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no term link required",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-317-JURY",
+      "provision": "317",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "permission fits jury verdict authority",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "jury sworn to try issue is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures general and special verdict authority",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain indictment and not-guilty plea",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "links identify libel and publishing concepts",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    },
+    {
+      "rule": "CC-317-JUDGE",
+      "provision": "317",
+      "bilingual": {
+        "status": "versions agree",
+        "note": "English and French operative meaning checked; no material divergence identified."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "prohibition fits “shall not be required or directed”",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "trial judge is correct actor",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "statement captures restriction and preserved discretion",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain indictment and plea context",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no formula",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override stated",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "links identify libel and publishing concepts",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked across all 35 encoded provisions; no operative divergence detected.",
+        "case law: not checked.",
+        "guidance divergence: not checked.",
+        "provisions outside the closure: not checked.",
+        "versions after the pinned date: not checked."
+      ]
+    }
+  ]
+}
