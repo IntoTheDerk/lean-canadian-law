@@ -2476,7 +2476,8 @@ def rule_RF_246_4 : Rule :=
     quote := "A listed financial institution that has made an election under this section may revoke the election, effective on the first day of a fiscal year of the financial institution, by filing in prescribed manner with the Minister a notice of revocation in prescribed form containing prescribed information not later than the day on which the revocation is to become effective or any later day that the Minister may allow.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-LFI", "RF-123-FISCAL-YEAR", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PRESCRIBED", "RF-123-MINISTER"] }
+    defLinks := ["RF-123-LFI", "RF-123-FISCAL-YEAR", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PRESCRIBED", "RF-123-MINISTER"],
+    etaRfCond := some (.and (.fact .hasMadeElectionUnderCurrentSection) (.and (.fact .revocationEffectiveOnFirstDayOfFiscalYear) (.fact .prescribedRevocationNoticeFiledByEffectiveDateOrLaterMinisterAllowed))) }
 
 def rule_RF_247_1 : Rule :=
   { id := "RF-247-1",
@@ -2519,7 +2520,8 @@ def rule_RF_247_3 : Rule :=
     quote := "A listed financial institution that has made an election under this section may revoke the election, effective on the first day of a fiscal year of the financial institution, by filing in prescribed manner with the Minister a notice of revocation in prescribed form containing prescribed information not later than the day on which the revocation is to become effective or any later day that the Minister may allow.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-LFI", "RF-123-FISCAL-YEAR", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PRESCRIBED", "RF-123-MINISTER"] }
+    defLinks := ["RF-123-LFI", "RF-123-FISCAL-YEAR", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PRESCRIBED", "RF-123-MINISTER"],
+    etaRfCond := some (.and (.fact .hasMadeElectionUnderCurrentSection) (.and (.fact .revocationEffectiveOnFirstDayOfFiscalYear) (.fact .prescribedRevocationNoticeFiledByEffectiveDateOrLaterMinisterAllowed))) }
 
 def rule_RF_248_1 : Rule :=
   { id := "RF-248-1",
@@ -3261,9 +3263,17 @@ theorem cond_etarf_245_2_neg_12 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { 
 theorem cond_etarf_246_2_pos_1 : (rule_RF_246_2.etaRfCond.map (evalEtaRfCond { facts := [.madeS248Election, .s248ElectionCeasesAtStartOfQuarterUnderS248_2b] })) = some true := by decide
 theorem cond_etarf_246_2_neg_1 : (rule_RF_246_2.etaRfCond.map (evalEtaRfCond { facts := [.madeS248Election] })) = some false := by decide
 theorem cond_etarf_246_2_neg_2 : (rule_RF_246_2.etaRfCond.map (evalEtaRfCond { facts := [.s248ElectionCeasesAtStartOfQuarterUnderS248_2b] })) = some false := by decide
+theorem cond_etarf_246_4_pos_1 : (rule_RF_246_4.etaRfCond.map (evalEtaRfCond { facts := [.hasMadeElectionUnderCurrentSection, .prescribedRevocationNoticeFiledByEffectiveDateOrLaterMinisterAllowed, .revocationEffectiveOnFirstDayOfFiscalYear] })) = some true := by decide
+theorem cond_etarf_246_4_neg_1 : (rule_RF_246_4.etaRfCond.map (evalEtaRfCond { facts := [.prescribedRevocationNoticeFiledByEffectiveDateOrLaterMinisterAllowed, .revocationEffectiveOnFirstDayOfFiscalYear] })) = some false := by decide
+theorem cond_etarf_246_4_neg_2 : (rule_RF_246_4.etaRfCond.map (evalEtaRfCond { facts := [.hasMadeElectionUnderCurrentSection, .revocationEffectiveOnFirstDayOfFiscalYear] })) = some false := by decide
+theorem cond_etarf_246_4_neg_3 : (rule_RF_246_4.etaRfCond.map (evalEtaRfCond { facts := [.hasMadeElectionUnderCurrentSection, .prescribedRevocationNoticeFiledByEffectiveDateOrLaterMinisterAllowed] })) = some false := by decide
 theorem cond_etarf_247_1_pos_1 : (rule_RF_247_1.etaRfCond.map (evalEtaRfCond { currThreshold := 6000000 })) = some true := by decide
 theorem cond_etarf_247_1_pos_2 : (rule_RF_247_1.etaRfCond.map (evalEtaRfCond { facts := [.isCharityOnFirstDayOfFiscalYear], currThreshold := 6000001 })) = some true := by decide
 theorem cond_etarf_247_1_neg_1 : (rule_RF_247_1.etaRfCond.map (evalEtaRfCond { currThreshold := 6000001 })) = some false := by decide
+theorem cond_etarf_247_3_pos_1 : (rule_RF_247_3.etaRfCond.map (evalEtaRfCond { facts := [.hasMadeElectionUnderCurrentSection, .prescribedRevocationNoticeFiledByEffectiveDateOrLaterMinisterAllowed, .revocationEffectiveOnFirstDayOfFiscalYear] })) = some true := by decide
+theorem cond_etarf_247_3_neg_1 : (rule_RF_247_3.etaRfCond.map (evalEtaRfCond { facts := [.prescribedRevocationNoticeFiledByEffectiveDateOrLaterMinisterAllowed, .revocationEffectiveOnFirstDayOfFiscalYear] })) = some false := by decide
+theorem cond_etarf_247_3_neg_2 : (rule_RF_247_3.etaRfCond.map (evalEtaRfCond { facts := [.hasMadeElectionUnderCurrentSection, .revocationEffectiveOnFirstDayOfFiscalYear] })) = some false := by decide
+theorem cond_etarf_247_3_neg_3 : (rule_RF_247_3.etaRfCond.map (evalEtaRfCond { facts := [.hasMadeElectionUnderCurrentSection, .prescribedRevocationNoticeFiledByEffectiveDateOrLaterMinisterAllowed] })) = some false := by decide
 theorem cond_etarf_248_1_pos_1 : (rule_RF_248_1.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant], currThreshold := 1500000 })) = some true := by decide
 theorem cond_etarf_248_1_pos_2 : (rule_RF_248_1.etaRfCond.map (evalEtaRfCond { facts := [.isCharityOnFirstDayOfFiscalYear, .isRegistrant], currThreshold := 1500001 })) = some true := by decide
 theorem cond_etarf_248_1_neg_1 : (rule_RF_248_1.etaRfCond.map (evalEtaRfCond { currThreshold := 1500000 })) = some false := by decide
