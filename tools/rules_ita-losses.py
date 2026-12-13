@@ -41,6 +41,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "src-data", "cache.json")
@@ -87,6 +88,24 @@ def R(
         "amounts": [list(a) for a in amounts],
         "defLinks": list(defLinks),
     }
+
+
+ITA_111_5_WORDS_A = (
+    "no amount in respect of the taxpayer’s non-capital loss, "
+    "restricted interest and financing expense or farm loss for a "
+    "taxation year that ended before that time is deductible by "
+    "the taxpayer for a taxation year that ends after that time"
+)
+ITA_111_5_WORDS_B = (
+    "no amount in respect of the taxpayer’s non-capital loss or "
+    "farm loss for a taxation year that ends after that time is "
+    "deductible by the taxpayer for a taxation year that ended "
+    "before that time"
+)
+ITA_111_5_EXPECTED_EXCEPTION_TARGETS = {
+    ITA_111_5_WORDS_A: ["111(1)(a)", "111(1)(a.1)", "111(1)(d)"],
+    ITA_111_5_WORDS_B: ["111(1)(a)", "111(1)(d)"],
+}
 
 
 DATA = [
@@ -584,28 +603,31 @@ DATA = [
             E(
                 "exception",
                 "111(1)(a)",
-                "no amount in respect of the taxpayer’s non-capital loss, "
-                "restricted interest and financing expense or farm loss for a "
-                "taxation year that ended before that time is deductible by "
-                "the taxpayer for a taxation year that ends after that time",
-                "Restricts non-capital, RIFE, and farm loss carryovers "
-                "across a loss restriction event.",
+                ITA_111_5_WORDS_A,
+                "Paragraph 111(5)(a): restricts pre-LRE non-capital, RIFE, "
+                "and farm loss carryforwards across a loss restriction event.",
             ),
             E(
                 "exception",
                 "111(1)(a.1)",
-                "no amount in respect of the taxpayer’s non-capital loss, "
-                "restricted interest and financing expense or farm loss for a "
-                "taxation year that ended before that time is deductible by "
-                "the taxpayer for a taxation year that ends after that time",
+                ITA_111_5_WORDS_A,
             ),
             E(
                 "exception",
                 "111(1)(d)",
-                "no amount in respect of the taxpayer’s non-capital loss, "
-                "restricted interest and financing expense or farm loss for a "
-                "taxation year that ended before that time is deductible by "
-                "the taxpayer for a taxation year that ends after that time",
+                ITA_111_5_WORDS_A,
+            ),
+            E(
+                "exception",
+                "111(1)(a)",
+                ITA_111_5_WORDS_B,
+                "Paragraph 111(5)(b): restricts post-LRE non-capital and farm "
+                "loss carrybacks (excluding RIFE) to pre-LRE years.",
+            ),
+            E(
+                "exception",
+                "111(1)(d)",
+                ITA_111_5_WORDS_B,
             ),
         ],
         defLinks=["ITA-111-8-NONCL", "ITA-111-8-FL", "ITA-251.2-2"],
@@ -1346,6 +1368,7 @@ COMBOS = [
     ("ITA-111-5-3", "111(5.5)", "subjectTo"),
     ("ITA-111-5-5", "111(4)", "exception"),
     ("ITA-251.2-3", "251.2(2)", "exception"),
+    ("ITA-111-5", "111(1)(d)", "exception"),
 ]
 
 
@@ -2170,6 +2193,30 @@ def render(rules, labels, definition_ids, path):
             f"theorem combo_edge_{i + 1} : edgeExists rules "
             f"{lean_str(rid)} {lean_str(target)} .{kind} = true := by decide"
         )
+    lines.append("")
+    lines.append("private def encodedExceptionTargetsForWords (r : Rule) (w : String) : List String :=")
+    lines.append("  (r.overrides.filter (fun o =>")
+    lines.append("    o.targetEncoded && o.kind == .exception && o.words == w)).map (fun o => o.target)")
+    lines.append("")
+    expected_total = sum(len(ts) for ts in ITA_111_5_EXPECTED_EXCEPTION_TARGETS.values())
+    group_checks = []
+    for words, targets in ITA_111_5_EXPECTED_EXCEPTION_TARGETS.items():
+        counts = " && ".join(
+            f"ts.count {lean_str(t)} == {n}"
+            for t, n in Counter(targets).items()
+        )
+        group_checks.append(
+            f"(let ts := encodedExceptionTargetsForWords rule_ITA_111_5 {lean_str(words)}; "
+            f"ts.length == {len(targets)} && {counts})"
+        )
+    lines.append("theorem ita_111_5_exception_edges_by_paragraph :")
+    lines.append(
+        "    ((rule_ITA_111_5.overrides.filter (fun o => "
+        f"o.targetEncoded && o.kind == .exception)).length == {expected_total}) &&"
+    )
+    for idx, chk in enumerate(group_checks):
+        suffix = " &&" if idx + 1 < len(group_checks) else " = true := by decide"
+        lines.append(f"    {chk}{suffix}")
     lines.append(EVALUATOR)
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
@@ -2231,6 +2278,25 @@ def main():
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    ita_111_5 = next((r for r in rules if r["id"] == "ITA-111-5"), None)
+    if ita_111_5 is None:
+        failures.append("ITA-111-5 missing from rules")
+    else:
+        grouped = {}
+        for o in ita_111_5["overrides"]:
+            if o["targetEncoded"] and o["kind"] == "exception":
+                grouped.setdefault(o["words"], []).append(o["target"])
+        expected_groups = {
+            w: sorted(ts)
+            for w, ts in ITA_111_5_EXPECTED_EXCEPTION_TARGETS.items()
+        }
+        actual_groups = {w: sorted(ts) for w, ts in grouped.items()}
+        if actual_groups != expected_groups:
+            failures.append(
+                "ITA-111-5 encoded exception edges grouped by words do not "
+                f"match expected target multisets: got {actual_groups!r}, "
+                f"expected {expected_groups!r}"
+            )
     cond_ids = {r["id"] for r in rules if r["conditions"]}
     if set(LOSS_CONDS.keys()) != cond_ids:
         failures.append(

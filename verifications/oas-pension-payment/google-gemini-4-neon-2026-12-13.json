@@ -1,0 +1,1131 @@
+{
+  "block": "oas-pension-payment",
+  "act": "Old Age Security Act (O-9)",
+  "layer": "cross-family-judge",
+  "judge": {
+    "handle": "@djennings016",
+    "model": "google/gemini-4-neon",
+    "family": "Google",
+    "drafter_family": "Anthropic (Claude Opus 5.5)",
+    "cross_family": true,
+    "blind": true,
+    "bilingual": true,
+    "date": "2026-12-13"
+  },
+  "source": {
+    "en": "src-data/laws-lois-xml/eng/acts/O-9.xml",
+    "fr": "src-data/laws-lois-xml/fra/lois/O-9.xml",
+    "lims_pit_date": "2025-10-01",
+    "lims_current_date": "2025-10-14"
+  },
+  "summary": {
+    "rules_total": 31,
+    "rules_all_ok": 25,
+    "fields_total": 248,
+    "field_verdicts": {
+      "ok": 242,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 6
+    },
+    "anchor_failures": 0,
+    "bilingual": {
+      "agree": 23,
+      "diverge-shared-meaning": 8,
+      "diverge-escalate": 0
+    }
+  },
+  "rules": [
+    {
+      "id": "OASPAY-2-PENSION",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "pension means a monthly pension authorized to be paid under Part I;",
+      "fr_anchor": "pension Pension mensuelle dont le paiement est autorisé sous le régime de la partie I.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-2-PENSIONER",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "pensioner means a person whose application for a pension has been approved;",
+      "fr_anchor": "pensionné Personne dont la demande de pension a été agréée.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-2-APPLICATION",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "application means an application for a benefit; (Version anglaise seulement)",
+      "fr_anchor": "Les définitions qui suivent s’appliquent à la présente loi.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English-only defined term (\"Version anglaise seulement\"); French uses \"demande\" in context (already noted by drafter).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-2-APPLICANT",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "applicant means a person who has applied, or is deemed to have applied, for a benefit, or with respect to whom an application for a benefit has been waived;",
+      "fr_anchor": "demandeur L’auteur d’une demande de prestation. Y est assimilée la personne dont la demande de prestation est réputée reçue ou celle qui est dispensée de présenter une telle demande.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-2-BENEFIT",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "benefit means a pension, supplement or allowance;",
+      "fr_anchor": "prestation Pension, supplément ou allocation.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-2-MINISTER",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "Minister means the Minister of Employment and Social Development;",
+      "fr_anchor": "ministre Le ministre de l’Emploi et du Développement social .",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-2-PRESCRIBED",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "prescribed means prescribed by the regulations; (Version anglaise seulement)",
+      "fr_anchor": "Les définitions qui suivent s’appliquent à la présente loi.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English-only defined term (\"Version anglaise seulement\"); French uses \"prévus par règlement\" / \"réglementaires\" in context (already noted by drafter).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-2-SUPPLEMENT",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "supplement means a monthly guaranteed income supplement authorized to be paid under Part II;",
+      "fr_anchor": "supplément Le supplément de revenu mensuel garanti prévu dans le cadre de la partie II.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-2-ALLOWANCE",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "allowance means the allowance authorized to be paid under Part III;",
+      "fr_anchor": "allocation L’allocation payable sous le régime de la partie III.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-2-RELEASE",
+      "provision": "2",
+      "section": "2",
+      "en_anchor": "release, in relation to a person who has been incarcerated, means release from custody on earned remission, at the expiry of a sentence, or on parole or statutory release that has not been terminated or revoked.",
+      "fr_anchor": "libération Libération conditionnelle ou d’office à laquelle il n’a pas été mis fin ou qui n’a pas été révoquée ou libération en raison d’une réduction de peine méritée ou de l’expiration d’une peine d’emprisonnement.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-8-1A",
+      "provision": "8(1)",
+      "section": "8",
+      "en_anchor": "Payment of pension to any person shall commence in the first month after the application therefor has been approved",
+      "fr_anchor": "Le premier versement de la pension se fait au cours du mois qui suit l’agrément de la demande présentée à cette fin",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-8-1B",
+      "provision": "8(1)",
+      "section": "8",
+      "en_anchor": "where an application is approved after the last day of the month in which it was received, the approval may be effective as of such earlier date, not prior to the day on which the application was received, as may be prescribed by regulation.",
+      "fr_anchor": "si celle-ci est agréée après le dernier jour du mois de sa réception, l’effet de l’agrément peut être rétroactif au jour — non antérieur à celui de la réception de la demande — fixé par règlement.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-8-2",
+      "provision": "8(2)",
+      "section": "8",
+      "en_anchor": "Notwithstanding subsection (1), where a person who has applied to receive a pension attained the age of sixty-five years before the day on which the application was received",
+      "fr_anchor": "Toutefois, si le demandeur a déjà atteint l’âge de soixante-cinq ans au moment de la réception de la demande",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment (\"Notwithstanding subsection (1)\" / \"Toutefois\").",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "Age-65 threshold and 1-year retroactivity cap are carried in prose conditions but omitted from amounts."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-8-2.1",
+      "provision": "8(2.1)",
+      "section": "8",
+      "en_anchor": "Despite subsection (1), if the application by a person described in subsection 5(3) is approved while that person is incarcerated, payment of their pension shall commence in respect of the month in which they are released but only after they notify the Minister in writing before or after their release.",
+      "fr_anchor": "Malgré le paragraphe (1), si la demande d’une personne visée au paragraphe 5(3) est agréée pendant qu’elle est incarcérée, le premier versement de la pension se fait à l’égard du mois pendant lequel elle est libérée, mais il ne peut se faire avant qu’elle n’avise le ministre par écrit de sa libération avant ou après celle-ci.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "French expressly specifies written notice \"de sa libération\" (of their release), which is implicit in English \"notify the Minister in writing before or after their release\".",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-8-3",
+      "provision": "8(3)",
+      "section": "8",
+      "en_anchor": "Subject to this Act, the pension shall continue to be paid during the lifetime of the pensioner and shall cease with the payment for the month in which the pensioner dies.",
+      "fr_anchor": "Sous réserve des autres dispositions de la présente loi, la pension est viagère, le dernier versement en étant effectué pour le mois du décès.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9-1A",
+      "provision": "9(1)",
+      "section": "9",
+      "en_anchor": "has remained outside Canada after becoming a pensioner for six consecutive months, exclusive of the month in which the pensioner left Canada, payment of the pension for any period the pensioner continues to be absent from Canada after those six months shall be suspended",
+      "fr_anchor": "Le service de la pension est suspendu après le sixième mois d’absence ininterrompue du Canada qui suit l’ouverture du droit à pension — le mois du départ n’étant pas compté",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment on 6-month continuous absence suspension.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "6-consecutive-month absence threshold is omitted from amounts."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9-1B",
+      "provision": "9(1)",
+      "section": "9",
+      "en_anchor": "but payment may be resumed with the month in which the pensioner returns to Canada.",
+      "fr_anchor": "et il ne peut reprendre que le mois où le pensionné revient au Canada.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English uses permissive phrasing (\"may be resumed with the month\"), while French uses restrictive phrasing (\"ne peut reprendre que le mois\"); shared meaning fixes the return month as the earliest resumption month.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9-2",
+      "provision": "9(2)",
+      "section": "9",
+      "en_anchor": "payment of the pension may be continued without suspension for any period the pensioner remains outside Canada if the pensioner establishes that at the time the pensioner left Canada the pensioner had resided in Canada for at least twenty years after attaining the age of eighteen years.",
+      "fr_anchor": "Malgré le paragraphe (1), il n’y a pas suspension du service de la pension si le pensionné justifie lors de son départ du pays d’au moins vingt années de résidence au Canada après l’âge de dix-huit ans.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English says \"may be continued without suspension\", whereas French is mandatory and opens with \"Malgré le paragraphe (1), il n’y a pas suspension\". Already flagged by the drafter.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "20-year residence threshold and age-18 floor are omitted from amounts."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9-3A",
+      "provision": "9(3)",
+      "section": "9",
+      "en_anchor": "Where a pensioner ceases to reside in Canada, whether before or after becoming a pensioner, payment of the pension shall be suspended six months after the end of the month in which the pensioner ceased to reside in Canada",
+      "fr_anchor": "La cessation de résidence au Canada, qu’elle survienne avant ou après l’ouverture du droit à pension, entraîne la suspension des versements après le sixième mois qui suit la fin du mois où elle est survenue.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "6-month post-cessation grace period is omitted from amounts."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9-3B",
+      "provision": "9(3)",
+      "section": "9",
+      "en_anchor": "but payment may be resumed with the month in which the pensioner resumes residence in Canada.",
+      "fr_anchor": "Dans tous les cas, les versements peuvent reprendre à compter du mois où le pensionné réside de nouveau au Canada.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9-4",
+      "provision": "9(4)",
+      "section": "9",
+      "en_anchor": "payment of the pension may be continued without suspension if the pensioner establishes that at the time the pensioner ceased to reside in Canada the pensioner had resided in Canada for at least twenty years after attaining the age of eighteen years.",
+      "fr_anchor": "Malgré le paragraphe (3), le service de la pension n’est pas suspendu si le pensionné qui cesse de résider au Canada justifie alors d’au moins vingt années de résidence après l’âge de dix-huit ans.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English says \"may be continued without suspension\", whereas French is mandatory (\"Malgré le paragraphe (3), le service de la pension n’est pas suspendu\"). Already flagged by the drafter.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "note": "20-year residence threshold and age-18 floor are omitted from amounts."
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9-5A",
+      "provision": "9(5)",
+      "section": "9",
+      "en_anchor": "Where a pensioner fails to comply with any of the provisions of this Act or the regulations, payment of the pension may be suspended",
+      "fr_anchor": "Le service de la pension peut aussi être suspendu en cas de manquement aux dispositions de la présente loi ou de ses règlements",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9-5B",
+      "provision": "9(5)",
+      "section": "9",
+      "en_anchor": "and where a pension is so suspended, payment may be resumed when the pensioner has complied with those provisions.",
+      "fr_anchor": "il ne peut alors reprendre qu’après observation, par le pensionné, de ces dispositions.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "English uses permissive phrasing (\"may be resumed when\"), while French uses restrictive phrasing (\"ne peut alors reprendre qu’après\"), mirroring s. 9(1).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9.1-1",
+      "provision": "9.1(1)",
+      "section": "9.1",
+      "en_anchor": "Any pensioner may make a request to the Minister in writing that their pension cease to be payable.",
+      "fr_anchor": "Tout pensionné peut présenter au ministre une demande écrite de cessation du service de la pension.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9.1-2",
+      "provision": "9.1(2)",
+      "section": "9.1",
+      "en_anchor": "A pension shall cease to be payable on the last day of the month in which the Minister approves a request under subsection (1).",
+      "fr_anchor": "Le service de la pension cesse le dernier jour du mois de l’agrément par le ministre de la demande de cessation.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9.1-3",
+      "provision": "9.1(3)",
+      "section": "9.1",
+      "en_anchor": "A pensioner whose pension has ceased to be payable under subsection (2) may make a request in writing to the Minister that their pension be reinstated.",
+      "fr_anchor": "Le pensionné dont le service de la pension a cessé en application du paragraphe (2) peut présenter au ministre une demande écrite de reprise du service.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9.1-4",
+      "provision": "9.1(4)",
+      "section": "9.1",
+      "en_anchor": "A pension shall be reinstated and payment shall commence in the month following the month in which the Minister receives a request under subsection (3) or in the month chosen by the pensioner in the request, whichever is later.",
+      "fr_anchor": "Le service de la pension reprend à compter du dernier en date des mois suivants :a)le mois suivant la réception de la demande de reprise par le ministre;b)le mois indiqué dans la demande par le pensionné.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "note": "Second condition states the commencement-month timing consequent (\"payment commences in ... whichever is later\") rather than a precondition to reinstatement."
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9.2-RESUME",
+      "provision": "9.2",
+      "section": "9.2",
+      "en_anchor": "Payment of a pension that is suspended by virtue of subsection 5(3) shall resume in respect of the month in which a pensioner is released but only after they notify the Minister in writing before or after their release.",
+      "fr_anchor": "Le service de la pension qui a été suspendu par l’effet du paragraphe 5(3) reprend à l’égard du mois pendant lequel le pensionné est libéré, mais il ne peut reprendre avant que celui-ci n’avise le ministre par écrit de sa libération avant ou après celle-ci.",
+      "bilingual": "diverge-shared-meaning",
+      "bilingual_note": "French expressly specifies written notice \"de sa libération\" (of their release), mirroring s. 8(2.1).",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9.3-1",
+      "provision": "9.3(1)",
+      "section": "9.3",
+      "en_anchor": "A pensioner may, in the prescribed manner and within the prescribed time after payment of a pension has commenced, request cancellation of that pension.",
+      "fr_anchor": "Durant la période et selon les modalités prévues par règlement, le pensionné peut, après le début du service de la pension, en demander l’annulation.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9.3-2-a",
+      "provision": "9.3(2)(a)",
+      "section": "9.3",
+      "en_anchor": "the application for that pension is deemed never to have been made",
+      "fr_anchor": "la demande de pension est réputée n’avoir jamais été présentée",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment (\"deemed\" / \"réputée\").",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "OASPAY-9.3-2-b",
+      "provision": "9.3(2)(b)",
+      "section": "9.3",
+      "en_anchor": "the pension is deemed for the purposes of this Act not to have been payable during the period in question.",
+      "fr_anchor": "la pension est, pour l’application de la présente loi, réputée ne pas avoir été à payer pendant la période en cause.",
+      "bilingual": "agree",
+      "bilingual_note": "Exact statutory alignment.",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    }
+  ]
+}

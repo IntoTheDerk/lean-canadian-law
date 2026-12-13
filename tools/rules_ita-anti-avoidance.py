@@ -1562,15 +1562,23 @@ DATA = [
       "an individual engaging in a back-to-back loan or transfer through a "
       "third party",
       "Where an individual lends or transfers property to another person and "
-      "that property (or substituted property) is lent or transferred by a "
-      "third party to or for a specified person (or the original transfer/loan "
-      "was on condition of such a third-party loan/transfer): (c) for "
-      "sections 74.1 to 74.4, the third party's loan or transfer is deemed "
-      "made by the individual to or for the specified person; and (d) for "
-      "subsection 74.5(1), consideration received by the third party is "
-      "deemed received by the individual.",
-      ["Back-to-back or conditional loan/transfer via a third party to or "
-       "for a specified person"],
+      "(a) that property (or substituted property) is lent or transferred by "
+      "a third party to or for a specified person, or (b) the original "
+      "transfer/loan was on condition that property be lent or transferred by "
+      "a third party to or for a specified person (the English says "
+      "'property' here, while the French says 'ce bien'; this wording "
+      "difference is recorded without resolving its legal effect), "
+      "(c) for sections 74.1 to 74.4, the third party's "
+      "loan or transfer is deemed made by the individual to or for the "
+      "specified person; and (d) for subsection 74.5(1), consideration "
+      "received by the third party is deemed received by the individual.",
+      ["Paragraph (a): the property lent or transferred by the individual, "
+       "or property substituted for it, is lent or transferred by a third "
+       "party directly or indirectly to or for the benefit of a specified "
+       "person; or paragraph (b): the individual lends or transfers property "
+       "to another person on condition that a third party lend or transfer "
+       "property directly or indirectly to or for the benefit of a specified "
+       "person"],
       "Where an individual has lent or transferred property (a) to another "
       "person and that property, or property substituted therefor, is lent or "
       "transferred by any person (in this subsection referred to as a “third "
