@@ -630,6 +630,205 @@ def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+CCDN_FACTS = {
+    "personUnderCharge",
+    "unableToWithdrawFromCharge",
+    "unableToProvideSelfNecessaries",
+    "dutyUnder215_1aOr1b",
+    "dutyUnder215_1c",
+    "failsToPerformDuty",
+    "hasLawfulExcuse",
+    "inDestituteOrNecessitousCircumstances",
+    "endangersLife",
+    "causesOrLikelyPermanentHealthEndangerment",
+    "causesOrLikelyPermanentHealthInjury",
+    "proceedingsUnderS215",
+    "evidenceRecognizedChild",
+    "evidenceToTheContrary",
+    "receivedNecessariesFromPersonWithoutLegalDuty",
+    "undertakesMedicalOrLifeEndangeringAct",
+    "isCaseOfNecessity",
+    "undertakesToDoAct",
+    "omissionMayBeDangerousToLife",
+    "undertakesOrHasAuthorityToDirectWork",
+    "unlawfullyAbandonsOrExposesChild",
+    "actsOrOmitsLegalDuty",
+    "showsWantonOrRecklessDisregardForLifeOrSafety",
+    "causesDeathByCriminalNegligence",
+    "firearmUsedInOffence",
+    "causesBodilyHarmByCriminalNegligence",
+}
+
+
+def df(x):
+    return {"hasFact": x}
+
+
+def dand(a, b):
+    return {"and": [a, b]}
+
+
+def dor(a, b):
+    return {"or": [a, b]}
+
+
+def dnot(a):
+    return {"not": a}
+
+
+def dall(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = dand(res, x)
+    return res
+
+
+def dany(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = dor(res, x)
+    return res
+
+
+# Stage 4a typed CcDnCond predicates for all 16 conditional rules (0 string atoms).
+CCDN_CONDS = {
+    "CC-215-1-a": {"childAgeBelow": 16},
+    "CC-215-1-c": dall(
+        df("personUnderCharge"),
+        df("unableToWithdrawFromCharge"),
+        df("unableToProvideSelfNecessaries"),
+    ),
+    "CC-215-2-a": dall(
+        df("dutyUnder215_1aOr1b"),
+        df("failsToPerformDuty"),
+        dnot(df("hasLawfulExcuse")),
+        dany(
+            df("inDestituteOrNecessitousCircumstances"),
+            df("endangersLife"),
+            df("causesOrLikelyPermanentHealthEndangerment"),
+        ),
+    ),
+    "CC-215-2-b": dall(
+        df("dutyUnder215_1c"),
+        df("failsToPerformDuty"),
+        dnot(df("hasLawfulExcuse")),
+        dor(df("endangersLife"), df("causesOrLikelyPermanentHealthInjury")),
+    ),
+    "CC-215-4-b": dall(
+        df("proceedingsUnderS215"),
+        df("evidenceRecognizedChild"),
+        dnot(df("evidenceToTheContrary")),
+    ),
+    "CC-215-4-c": dall(
+        df("proceedingsUnderS215"),
+        {"maintenanceFailureMonthsAtLeast": 1},
+        {"childAgeBelow": 16},
+        dnot(df("evidenceToTheContrary")),
+    ),
+    "CC-215-4-d": dand(
+        df("proceedingsUnderS215"),
+        df("receivedNecessariesFromPersonWithoutLegalDuty"),
+    ),
+    "CC-216": dand(df("undertakesMedicalOrLifeEndangeringAct"), dnot(df("isCaseOfNecessity"))),
+    "CC-217": dand(df("undertakesToDoAct"), df("omissionMayBeDangerousToLife")),
+    "CC-217.1": df("undertakesOrHasAuthorityToDirectWork"),
+    "CC-218": dall(
+        df("unlawfullyAbandonsOrExposesChild"),
+        {"childAgeBelow": 10},
+        dor(df("endangersLife"), df("causesOrLikelyPermanentHealthInjury")),
+    ),
+    "CC-219-1": dand(df("actsOrOmitsLegalDuty"), df("showsWantonOrRecklessDisregardForLifeOrSafety")),
+    "CC-220": df("causesDeathByCriminalNegligence"),
+    "CC-220-a": df("firearmUsedInOffence"),
+    "CC-220-b": dnot(df("firearmUsedInOffence")),
+    "CC-221": df("causesBodilyHarmByCriminalNegligence"),
+}
+
+COND_CASES = [
+    # s. 215(1)(a), (c) duties
+    ("cond_ccdn_215_1a_age15_true", "evalRuleCcDnCond rule_CC_215_1_a { childAge := 15 } = true"),
+    ("cond_ccdn_215_1a_age16_false", "evalRuleCcDnCond rule_CC_215_1_a { childAge := 16 } = false"),
+    ("cond_ccdn_215_1c_true", "evalRuleCcDnCond rule_CC_215_1_c { facts := [.personUnderCharge, .unableToWithdrawFromCharge, .unableToProvideSelfNecessaries] } = true"),
+    ("cond_ccdn_215_1c_able_to_withdraw_false", "evalRuleCcDnCond rule_CC_215_1_c { facts := [.personUnderCharge, .unableToProvideSelfNecessaries] } = false"),
+    # s. 215(2)(a), (b) offences
+    ("cond_ccdn_215_2a_destitute_true", "evalRuleCcDnCond rule_CC_215_2_a { facts := [.dutyUnder215_1aOr1b, .failsToPerformDuty, .inDestituteOrNecessitousCircumstances] } = true"),
+    ("cond_ccdn_215_2a_endangers_life_true", "evalRuleCcDnCond rule_CC_215_2_a { facts := [.dutyUnder215_1aOr1b, .failsToPerformDuty, .endangersLife] } = true"),
+    ("cond_ccdn_215_2a_perm_health_true", "evalRuleCcDnCond rule_CC_215_2_a { facts := [.dutyUnder215_1aOr1b, .failsToPerformDuty, .causesOrLikelyPermanentHealthEndangerment] } = true"),
+    ("cond_ccdn_215_2a_lawful_excuse_false", "evalRuleCcDnCond rule_CC_215_2_a { facts := [.dutyUnder215_1aOr1b, .failsToPerformDuty, .hasLawfulExcuse, .endangersLife] } = false"),
+    ("cond_ccdn_215_2b_endangers_life_true", "evalRuleCcDnCond rule_CC_215_2_b { facts := [.dutyUnder215_1c, .failsToPerformDuty, .endangersLife] } = true"),
+    ("cond_ccdn_215_2b_perm_injury_true", "evalRuleCcDnCond rule_CC_215_2_b { facts := [.dutyUnder215_1c, .failsToPerformDuty, .causesOrLikelyPermanentHealthInjury] } = true"),
+    ("cond_ccdn_215_2b_lawful_excuse_false", "evalRuleCcDnCond rule_CC_215_2_b { facts := [.dutyUnder215_1c, .failsToPerformDuty, .hasLawfulExcuse, .endangersLife] } = false"),
+    # s. 215(4)(b), (c), (d) presumptions
+    ("cond_ccdn_215_4b_true", "evalRuleCcDnCond rule_CC_215_4_b { facts := [.proceedingsUnderS215, .evidenceRecognizedChild] } = true"),
+    ("cond_ccdn_215_4b_contrary_false", "evalRuleCcDnCond rule_CC_215_4_b { facts := [.proceedingsUnderS215, .evidenceRecognizedChild, .evidenceToTheContrary] } = false"),
+    ("cond_ccdn_215_4c_1m_age15_true", "evalRuleCcDnCond rule_CC_215_4_c { childAge := 15, maintenanceFailureMonths := 1, facts := [.proceedingsUnderS215] } = true"),
+    ("cond_ccdn_215_4c_0m_false", "evalRuleCcDnCond rule_CC_215_4_c { childAge := 15, maintenanceFailureMonths := 0, facts := [.proceedingsUnderS215] } = false"),
+    ("cond_ccdn_215_4c_age16_false", "evalRuleCcDnCond rule_CC_215_4_c { childAge := 16, maintenanceFailureMonths := 1, facts := [.proceedingsUnderS215] } = false"),
+    ("cond_ccdn_215_4c_contrary_false", "evalRuleCcDnCond rule_CC_215_4_c { childAge := 10, maintenanceFailureMonths := 2, facts := [.proceedingsUnderS215, .evidenceToTheContrary] } = false"),
+    ("cond_ccdn_215_4d_true", "evalRuleCcDnCond rule_CC_215_4_d { facts := [.proceedingsUnderS215, .receivedNecessariesFromPersonWithoutLegalDuty] } = true"),
+    ("cond_ccdn_215_4d_false", "evalRuleCcDnCond rule_CC_215_4_d { facts := [.proceedingsUnderS215] } = false"),
+    # ss. 216, 217, 217.1 duties of care
+    ("cond_ccdn_216_true", "evalRuleCcDnCond rule_CC_216 { facts := [.undertakesMedicalOrLifeEndangeringAct] } = true"),
+    ("cond_ccdn_216_necessity_false", "evalRuleCcDnCond rule_CC_216 { facts := [.undertakesMedicalOrLifeEndangeringAct, .isCaseOfNecessity] } = false"),
+    ("cond_ccdn_217_true", "evalRuleCcDnCond rule_CC_217 { facts := [.undertakesToDoAct, .omissionMayBeDangerousToLife] } = true"),
+    ("cond_ccdn_217_not_dangerous_false", "evalRuleCcDnCond rule_CC_217 { facts := [.undertakesToDoAct] } = false"),
+    ("cond_ccdn_217_1_true", "evalRuleCcDnCond rule_CC_217_1 { facts := [.undertakesOrHasAuthorityToDirectWork] } = true"),
+    ("cond_ccdn_217_1_false", "evalRuleCcDnCond rule_CC_217_1 {} = false"),
+    # s. 218 abandoning child under 10
+    ("cond_ccdn_218_age9_true", "evalRuleCcDnCond rule_CC_218 { childAge := 9, facts := [.unlawfullyAbandonsOrExposesChild, .endangersLife] } = true"),
+    ("cond_ccdn_218_age9_perm_injury_true", "evalRuleCcDnCond rule_CC_218 { childAge := 9, facts := [.unlawfullyAbandonsOrExposesChild, .causesOrLikelyPermanentHealthInjury] } = true"),
+    ("cond_ccdn_218_age10_false", "evalRuleCcDnCond rule_CC_218 { childAge := 10, facts := [.unlawfullyAbandonsOrExposesChild, .endangersLife] } = false"),
+    ("cond_ccdn_218_no_danger_false", "evalRuleCcDnCond rule_CC_218 { childAge := 5, facts := [.unlawfullyAbandonsOrExposesChild] } = false"),
+    # ss. 219-221 criminal negligence
+    ("cond_ccdn_219_1_true", "evalRuleCcDnCond rule_CC_219_1 { facts := [.actsOrOmitsLegalDuty, .showsWantonOrRecklessDisregardForLifeOrSafety] } = true"),
+    ("cond_ccdn_219_1_no_disregard_false", "evalRuleCcDnCond rule_CC_219_1 { facts := [.actsOrOmitsLegalDuty] } = false"),
+    ("cond_ccdn_220_true", "evalRuleCcDnCond rule_CC_220 { facts := [.causesDeathByCriminalNegligence] } = true"),
+    ("cond_ccdn_220_false", "evalRuleCcDnCond rule_CC_220 {} = false"),
+    ("cond_ccdn_220_a_firearm_true", "evalRuleCcDnCond rule_CC_220_a { facts := [.firearmUsedInOffence] } = true"),
+    ("cond_ccdn_220_a_no_firearm_false", "evalRuleCcDnCond rule_CC_220_a {} = false"),
+    ("cond_ccdn_220_b_no_firearm_true", "evalRuleCcDnCond rule_CC_220_b {} = true"),
+    ("cond_ccdn_220_b_firearm_false", "evalRuleCcDnCond rule_CC_220_b { facts := [.firearmUsedInOffence] } = false"),
+    ("cond_ccdn_220_ab_mutual_exclusion", "(evalRuleCcDnCond rule_CC_220_a { facts := [.firearmUsedInOffence] } && !evalRuleCcDnCond rule_CC_220_b { facts := [.firearmUsedInOffence] }) = true"),
+    ("cond_ccdn_221_true", "evalRuleCcDnCond rule_CC_221 { facts := [.causesBodilyHarmByCriminalNegligence] } = true"),
+    ("cond_ccdn_221_false", "evalRuleCcDnCond rule_CC_221 {} = false"),
+]
+
+
+def render_ccdn_cond(c):
+    (k, v), = c.items()
+    if k == "hasFact":
+        return f"CcDnCond.hasFact .{v}"
+    if k in ("childAgeBelow", "maintenanceFailureMonthsAtLeast"):
+        return f"CcDnCond.{k} {v}"
+    if k == "not":
+        return f"CcDnCond.not ({render_ccdn_cond(v)})"
+    a, b = v
+    return f"CcDnCond.{k} ({render_ccdn_cond(a)}) ({render_ccdn_cond(b)})"
+
+
+def check_ccdn_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed ccDnCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "hasFact":
+        if v not in CCDN_FACTS:
+            failures.append(f"{rid}: unknown CcDnFact {v!r}")
+    elif k in ("childAgeBelow", "maintenanceFailureMonthsAtLeast"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad numeric bound for {k}: {v!r}")
+    elif k == "not":
+        check_ccdn_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_ccdn_cond(v[0], rid, failures)
+        check_ccdn_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown ccDnCond node {k!r}")
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append(
@@ -690,7 +889,13 @@ def render(rules, labels, definition_ids, path):
         lines.append("    formula := none,")
         lines.append("    amounts := [],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("ccDnCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(
+                f"    ccDnCond := some ({render_ccdn_cond(r['ccDnCond'])}) }}"
+            )
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -721,6 +926,13 @@ def render(rules, labels, definition_ids, path):
         )
     lines.append("")
     for name, stmt in GOLDEN:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(
+        "theorem all_conditional_rules_lifted : "
+        "rules.all (fun r => r.conditions.isEmpty || r.ccDnCond.isSome) = true := by decide"
+    )
+    for name, stmt in COND_CASES:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.DutiesNegligence")
@@ -782,6 +994,14 @@ def main():
                     f"{r['id']}: defLink {link} is not an encoded "
                     f"definition rule"
                 )
+        dc = CCDN_CONDS.get(r["id"])
+        r["ccDnCond"] = dc
+        if dc is not None:
+            check_ccdn_cond(dc, r["id"], failures)
+        elif r["conditions"]:
+            failures.append(
+                f"{r['id']}: conditional rule missing ccDnCond"
+            )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -791,11 +1011,13 @@ def main():
         1 for r in rules for o in r["overrides"] if o["targetEncoded"]
     )
     unencoded_edges = total_edges - encoded_edges
+    lifted = sum(1 for r in rules if r.get("ccDnCond") is not None)
     print(
         f"{CHAPTER} cc-duties-negligence: {len(rules)} rules, "
         f"{total_edges} override edges ({encoded_edges} encoded, "
         f"{unencoded_edges} unencoded), "
         f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+        f"{lifted} lifted conditions ({len(COND_CASES)} cond cases + coverage theorem), "
         f"rendered DutiesNegligence.lean"
     )
     if failures:
@@ -804,7 +1026,7 @@ def main():
             print(" -", x)
         sys.exit(1)
     print(
-        "all quote, override-words, section, and defLink checks pass"
+        "all quote, override-words, section, defLink, and ccDnCond checks pass"
     )
 
 

@@ -13,6 +13,10 @@ renders CaLaw/Rules/BiaClaimsPriorities.lean and writes
 results/bia-claims-priorities-rules.json.
 
 Statement hash: stmt-1f2803e5. Claim issue: #81.
+Lift claim issue: #984 (machinery #884): the ss. 108 and 124
+proof-of-claim slice is lifted into typed ClaimProofCond values;
+the other 158 rules (197 prose conditions) stay prose and are
+named as remaining debt in claim #984 and its pull request.
 
 Run: python3 tools/rules_bia-claims-priorities.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
@@ -1717,6 +1721,352 @@ def check_expr(e, rid, failures):
         failures.append(f"{rid}: unknown formula node {k!r}")
 
 
+
+# ==== LIFT (claim #984, machinery #884): ss. 108 and 124 ====
+# The proof-of-claim slice. Typed ClaimProofCond values over a
+# ClaimProofCase, produced here so the generator, the results
+# file and the slice stay in step. No string atoms.
+# Drafter: Steward, Muse Spark (Meta family)
+# Reader: Anthropic Claude, Muse Spark (separate run, same-family
+# second reading of the lifted fields, Dec 13, 2026: 7 of 7 sustained)
+
+def _leaf(name):
+    return {"leaf": name}
+
+
+def _and(a, b):
+    return {"and": [a, b]}
+
+
+def _or(a, b):
+    return {"or": [a, b]}
+
+
+def _neg(a):
+    return {"not": a}
+
+
+LEAVES = {
+    "useIsVoting", "useIsDistribution", "actorIsCreditor",
+    "actorIsAuthorizedRepresentative", "chairInDoubtAboutAdmission",
+    "proofAdmitted", "claimProved", "proofDeliveredInPrescribedForm",
+    "representativeInformationStated", "representativeRequirementMet",
+    "proofEvidenceComplete", "entitledToDistribution",
+}
+
+CONDS = {
+    # s. 108(1): the chair's admission power is for voting only.
+    "BIA-108-1": _leaf("useIsVoting"),
+    # s. 108(2): the telecommunication proof is accepted for voting.
+    "BIA-108-2": _leaf("useIsVoting"),
+    # s. 108(3): the marking duty runs when the chair is in doubt.
+    "BIA-108-3": _leaf("chairInDoubtAboutAdmission"),
+    # s. 124(1): distribution entitlement needs a proved claim in
+    # a distribution use; voting-only admission does not satisfy it.
+    "BIA-124-1": _leaf("entitledToDistribution"),
+    # s. 124(2): proof is delivery to the trustee in prescribed form.
+    "BIA-124-2": _leaf("proofDeliveredInPrescribedForm"),
+    # s. 124(3): direct proof, or a representative who states the
+    # authority and the means of knowledge.
+    "BIA-124-3": _leaf("representativeRequirementMet"),
+    # s. 124(4): statement of account plus vouchers or evidence.
+    "BIA-124-4": _leaf("proofEvidenceComplete"),
+}
+
+LIFTED = list(CONDS)
+
+CLAIMED_LIFTED = {
+    "BIA-108-1", "BIA-108-2", "BIA-108-3",
+    "BIA-124-1", "BIA-124-2", "BIA-124-3", "BIA-124-4",
+}
+
+
+def check_ccond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed claim-proof cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "leaf":
+        if v not in LEAVES:
+            failures.append(f"{rid}: undeclared claim-proof leaf {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_ccond(v[0], rid, failures)
+        check_ccond(v[1], rid, failures)
+    elif k == "not":
+        check_ccond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown claim-proof cond node {k!r}")
+
+
+def render_ccond(c):
+    (k, v), = c.items()
+    if k == "leaf":
+        return f"ClaimProofCond.{v}"
+    if k in ("and", "or"):
+        return (f"ClaimProofCond.{k} ({render_ccond(v[0])}) "
+                f"({render_ccond(v[1])})")
+    if k == "not":
+        return f"ClaimProofCond.not ({render_ccond(v)})"
+    raise ValueError(f"unknown claim-proof cond node {k!r}")
+
+
+def py_eval(c, kw):
+    """The same comparisons as evalClaimProofCond, for the cases."""
+    (k, v), = c.items()
+    if k == "and":
+        return py_eval(v[0], kw) and py_eval(v[1], kw)
+    if k == "or":
+        return py_eval(v[0], kw) or py_eval(v[1], kw)
+    if k == "not":
+        return not py_eval(v, kw)
+    use = kw.get("proofUse", "voting")
+    actor = kw.get("proofActor", "creditor")
+    auth = bool(kw.get("representativeStatesAuthority", False))
+    means = bool(kw.get("representativeStatesMeansOfKnowledge", False))
+    if v == "useIsVoting":
+        return use == "voting"
+    if v == "useIsDistribution":
+        return use == "distribution"
+    if v == "actorIsCreditor":
+        return actor == "creditor"
+    if v == "actorIsAuthorizedRepresentative":
+        return actor == "authorizedRepresentative"
+    if v == "chairInDoubtAboutAdmission":
+        return bool(kw.get("chairInDoubtAboutAdmission", False))
+    if v == "proofAdmitted":
+        return bool(kw.get("proofAdmitted", False))
+    if v == "claimProved":
+        return bool(kw.get("claimProved", False))
+    if v == "proofDeliveredInPrescribedForm":
+        return (bool(kw.get("proofDeliveredToTrustee", False))
+                and bool(kw.get("proofInPrescribedForm", False)))
+    if v == "representativeInformationStated":
+        return actor == "authorizedRepresentative" and auth and means
+    if v == "representativeRequirementMet":
+        return actor == "creditor" or (
+            actor == "authorizedRepresentative" and auth and means)
+    if v == "proofEvidenceComplete":
+        return (bool(kw.get("proofContainsStatementOfAccount", False))
+                and bool(kw.get("proofSpecifiesVouchersOrEvidence", False)))
+    if v == "entitledToDistribution":
+        return bool(kw.get("claimProved", False)) and use == "distribution"
+    raise ValueError(f"unknown claim-proof leaf {v!r}")
+
+
+CASE_BOOLS = [
+    "chairInDoubtAboutAdmission", "proofAdmitted", "claimProved",
+    "proofDeliveredToTrustee", "proofInPrescribedForm",
+    "representativeStatesAuthority",
+    "representativeStatesMeansOfKnowledge",
+    "proofContainsStatementOfAccount",
+    "proofSpecifiesVouchersOrEvidence",
+]
+
+
+def C(name, **kw):
+    unknown = set(kw) - set(CASE_BOOLS) - {"proofUse", "proofActor"}
+    if unknown:
+        raise ValueError(f"{name}: unknown case fields {sorted(unknown)}")
+    if kw.get("proofUse", "voting") not in ("voting", "distribution"):
+        raise ValueError(f"{name}: bad proofUse {kw.get('proofUse')!r}")
+    if kw.get("proofActor", "creditor") not in (
+            "creditor", "authorizedRepresentative"):
+        raise ValueError(f"{name}: bad proofActor {kw.get('proofActor')!r}")
+    return (name, kw)
+
+
+CASES = [
+    C("c_none"),
+    C("c_voting_admitted", proofAdmitted=True),
+    C("c_distribution_proved", proofUse="distribution", claimProved=True),
+    C("c_voting_proved", claimProved=True),
+    C("c_chair_in_doubt", chairInDoubtAboutAdmission=True),
+    C("c_delivered_in_form", proofDeliveredToTrustee=True,
+      proofInPrescribedForm=True),
+    C("c_delivered_no_form", proofDeliveredToTrustee=True),
+    C("c_form_no_delivery", proofInPrescribedForm=True),
+    C("c_direct_no_rep_info"),
+    C("c_rep_complete", proofActor="authorizedRepresentative",
+      representativeStatesAuthority=True,
+      representativeStatesMeansOfKnowledge=True),
+    C("c_rep_no_authority", proofActor="authorizedRepresentative",
+      representativeStatesMeansOfKnowledge=True),
+    C("c_rep_no_means", proofActor="authorizedRepresentative",
+      representativeStatesAuthority=True),
+    C("c_rep_complete_only", proofActor="authorizedRepresentative",
+      representativeStatesAuthority=True,
+      representativeStatesMeansOfKnowledge=True),
+    C("c_evidence_complete", proofContainsStatementOfAccount=True,
+      proofSpecifiesVouchersOrEvidence=True),
+    C("c_evidence_no_vouchers", proofContainsStatementOfAccount=True),
+    C("c_evidence_no_statement", proofSpecifiesVouchersOrEvidence=True),
+]
+
+CASE_MAP = dict(CASES)
+
+
+def render_case(name, kw):
+    def b(field):
+        return "true" if kw.get(field) else "false"
+    bools = ", ".join(f"{field} := {b(field)}" for field in CASE_BOOLS)
+    return (f"def {name} : ClaimProofCase :=\n"
+            f"  {{ proofUse := .{kw.get('proofUse', 'voting')}, "
+            f"proofActor := .{kw.get('proofActor', 'creditor')},\n"
+            f"    {bools} }}")
+
+
+# (theorem name, case, rule id, expected)
+COND_CASES = [
+    # s. 108(1) and (2): voting use holds, distribution use fails.
+    ("cond_cp_108_1_voting", "c_voting_admitted", "BIA-108-1", True),
+    ("cond_cp_108_1_distribution", "c_distribution_proved", "BIA-108-1",
+     False),
+    ("cond_cp_108_2_voting", "c_voting_admitted", "BIA-108-2", True),
+    ("cond_cp_108_2_distribution", "c_distribution_proved", "BIA-108-2",
+     False),
+    # s. 108(3): doubt holds, no doubt fails.
+    ("cond_cp_108_3_doubt", "c_chair_in_doubt", "BIA-108-3", True),
+    ("cond_cp_108_3_no_doubt", "c_none", "BIA-108-3", False),
+    # s. 124(1), the #884 acceptance distinction: a proof admitted
+    # only for voting does not satisfy distribution entitlement;
+    # a proved claim in a distribution use does; a proved claim
+    # in a voting use alone still does not.
+    ("cond_cp_124_1_voting_only_not_entitled", "c_voting_admitted",
+     "BIA-124-1", False),
+    ("cond_cp_124_1_distribution_proved", "c_distribution_proved",
+     "BIA-124-1", True),
+    ("cond_cp_124_1_voting_proved_not_entitled", "c_voting_proved",
+     "BIA-124-1", False),
+    ("cond_cp_124_1_distribution_unproved", "c_none", "BIA-124-1", False),
+    # s. 124(2): delivery and form are both needed.
+    ("cond_cp_124_2_delivered_in_form", "c_delivered_in_form",
+     "BIA-124-2", True),
+    ("cond_cp_124_2_delivered_no_form", "c_delivered_no_form",
+     "BIA-124-2", False),
+    ("cond_cp_124_2_form_no_delivery", "c_form_no_delivery",
+     "BIA-124-2", False),
+    # s. 124(3): direct proof meets the requirement with no
+    # representative information; a representative must state both.
+    ("cond_cp_124_3_direct", "c_direct_no_rep_info", "BIA-124-3", True),
+    ("cond_cp_124_3_rep_complete", "c_rep_complete", "BIA-124-3", True),
+    ("cond_cp_124_3_rep_no_authority", "c_rep_no_authority",
+     "BIA-124-3", False),
+    ("cond_cp_124_3_rep_no_means", "c_rep_no_means", "BIA-124-3", False),
+    # s. 124(4): statement of account and vouchers are both needed.
+    ("cond_cp_124_4_complete", "c_evidence_complete", "BIA-124-4", True),
+    ("cond_cp_124_4_no_vouchers", "c_evidence_no_vouchers",
+     "BIA-124-4", False),
+    ("cond_cp_124_4_no_statement", "c_evidence_no_statement",
+     "BIA-124-4", False),
+]
+
+# (theorem name, case, leaf, expected): leaf-level cases, including
+# the #884 acceptance cases that a rule-level case cannot state.
+LEAF_CASES = [
+    # A direct proof carries no representative-information
+    # predicate: the stated leaf is false on a direct proof, while
+    # the requirement leaf above is true on the same case.
+    ("leaf_cp_direct_no_rep_information", "c_direct_no_rep_info",
+     "representativeInformationStated", False),
+    ("leaf_cp_rep_information_stated", "c_rep_complete",
+     "representativeInformationStated", True),
+    ("leaf_cp_rep_no_authority_information", "c_rep_no_authority",
+     "representativeInformationStated", False),
+    ("leaf_cp_rep_no_means_information", "c_rep_no_means",
+     "representativeInformationStated", False),
+    # Representative information alone does not imply the other
+    # proof requirements are satisfied.
+    ("leaf_cp_rep_only_not_proved", "c_rep_complete_only",
+     "claimProved", False),
+    ("leaf_cp_rep_only_not_delivered_in_form", "c_rep_complete_only",
+     "proofDeliveredInPrescribedForm", False),
+    ("leaf_cp_rep_only_not_entitled", "c_rep_complete_only",
+     "entitledToDistribution", False),
+    ("leaf_cp_rep_only_evidence_incomplete", "c_rep_complete_only",
+     "proofEvidenceComplete", False),
+    # The voting/distribution leaves separate the two uses.
+    ("leaf_cp_voting_use_is_voting", "c_voting_admitted",
+     "useIsVoting", True),
+    ("leaf_cp_voting_use_not_distribution", "c_voting_admitted",
+     "useIsDistribution", False),
+    ("leaf_cp_distribution_use_is_distribution", "c_distribution_proved",
+     "useIsDistribution", True),
+]
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted claim-proof condition holds of a
+    case; false where the rule carries no lifted condition. -/
+def claimProofCondHolds (r : Rule) (c : ClaimProofCase) : Bool :=
+  match r.claimProofCond with
+  | some k => evalClaimProofCond c k
+  | none => false
+'''
+
+
+def check_lift(rules, failures):
+    by_id = {r["id"]: r for r in rules}
+    ids = set(by_id)
+    if set(CONDS) != set(LIFTED) or set(LIFTED) != CLAIMED_LIFTED:
+        failures.append("lift: CONDS, LIFTED and CLAIMED_LIFTED disagree")
+    if len(CLAIMED_LIFTED) != 7:
+        failures.append(
+            f"lift: CLAIMED_LIFTED has {len(CLAIMED_LIFTED)} rules, "
+            "expected 7")
+    unknown = [rid for rid in CONDS if rid not in ids]
+    if unknown:
+        failures.append(f"lift: unknown lifted rule ids {unknown}")
+    prose_entries = sum(len(by_id[rid]["conditions"]) for rid in LIFTED
+                        if rid in by_id)
+    if prose_entries != 4:
+        failures.append(
+            f"lift: lifted rules carry {prose_entries} prose "
+            "condition entries, expected 4")
+    for rid in LIFTED:
+        if rid in by_id:
+            check_ccond(CONDS[rid], rid, failures)
+    debt = [r["id"] for r in rules
+            if r["conditions"] and r["id"] not in CLAIMED_LIFTED]
+    overlap = set(debt) & set(LIFTED)
+    if overlap:
+        failures.append(f"lift: rules both lifted and debt {overlap}")
+    unaccounted = [r["id"] for r in rules
+                   if r["conditions"] and r["id"] not in CLAIMED_LIFTED
+                   and r["id"] not in set(debt)]
+    if unaccounted:
+        failures.append(f"lift: unaccounted conditional rules "
+                        f"{unaccounted}")
+    for name, case, rid, expected in COND_CASES:
+        if rid not in CONDS:
+            failures.append(f"lift: case {name} for unlifted rule {rid}")
+            continue
+        if case not in CASE_MAP:
+            failures.append(f"lift: case {name} uses unknown case {case}")
+            continue
+        got = py_eval(CONDS[rid], CASE_MAP[case])
+        if got != expected:
+            failures.append(
+                f"lift: case {name} py_eval {got} != expected {expected}")
+    for rid in LIFTED:
+        seen = {expected for _, _, r2, expected in COND_CASES if r2 == rid}
+        if seen != {True, False}:
+            failures.append(
+                f"lift: rule {rid} is not decided both ways in COND_CASES")
+    for name, case, leaf_name, expected in LEAF_CASES:
+        if leaf_name not in LEAVES:
+            failures.append(f"lift: leaf case {name} bad leaf {leaf_name}")
+            continue
+        if case not in CASE_MAP:
+            failures.append(f"lift: leaf case {name} unknown case {case}")
+            continue
+        got = py_eval(_leaf(leaf_name), CASE_MAP[case])
+        if got != expected:
+            failures.append(
+                f"lift: leaf case {name} py_eval {got} != {expected}")
+
+
 EVALUATOR = r'''
 /-- Whole dollars as an amount, for the worked fact patterns. -/
 def d (n : Int) : Amount := Amount.ofInt n
@@ -1861,7 +2211,13 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    claimProofCond := some "
+                         f"({render_ccond(cond)}) }}")
+        else:
+            lines.append("    claimProofCond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1887,6 +2243,22 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for case_name, kw in CASES:
+        lines.append(render_case(case_name, kw))
+        lines.append("")
+    for name, case, rid, expected in COND_CASES:
+        rname = "rule_" + rid.replace("-", "_").replace(".", "_")
+        lines.append(
+            f"theorem {name} : claimProofCondHolds {rname} {case} = "
+            f"{'true' if expected else 'false'} := by decide")
+    lines.append("")
+    for name, case, leaf_name, expected in LEAF_CASES:
+        lines.append(
+            f"theorem {name} : evalClaimProofCond {case} "
+            f"(ClaimProofCond.{leaf_name}) = "
+            f"{'true' if expected else 'false'} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.BiaClaimsPriorities")
     lines.append("")
@@ -1946,6 +2318,7 @@ def main():
             if len(a) != 3 or not isinstance(a[1], int) \
                     or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    check_lift(rules, failures)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -1953,6 +2326,8 @@ def main():
     print(f"{CHAPTER} bia-claims-priorities: {len(rules)} rules, "
           f"{sum(len(r['overrides']) for r in rules)} override edges, "
           f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+          f"{len(LIFTED)} lifted conditions "
+          f"({len(COND_CASES)} cond cases, {len(LEAF_CASES)} leaf cases), "
           f"rendered BiaClaimsPriorities.lean")
     if failures:
         print(f"\n{len(failures)} CHECK FAILURES:")

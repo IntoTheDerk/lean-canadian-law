@@ -67,7 +67,8 @@ def rule_CC_215_1_a : Rule :=
     quote := "Every one is under a legal duty (a) as a parent, foster parent, guardian or head of a family, to provide necessaries of life for a child under the age of sixteen years",
     formula := none,
     amounts := [],
-    defLinks := ["CC-214-GUARD"] }
+    defLinks := ["CC-214-GUARD"],
+    ccDnCond := some (CcDnCond.childAgeBelow 16) }
 
 def rule_CC_215_1_b : Rule :=
   { id := "CC-215-1-b",
@@ -95,7 +96,8 @@ def rule_CC_215_1_c : Rule :=
     quote := "(c) to provide necessaries of life to a person under his charge if that person (i) is unable, by reason of detention, age, illness, mental disorder or other cause, to withdraw himself from that charge, and (ii) is unable to provide himself with necessaries of life.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDnCond := some (CcDnCond.and (CcDnCond.and (CcDnCond.hasFact .personUnderCharge) (CcDnCond.hasFact .unableToWithdrawFromCharge)) (CcDnCond.hasFact .unableToProvideSelfNecessaries)) }
 
 def rule_CC_215_2_a : Rule :=
   { id := "CC-215-2-a",
@@ -109,7 +111,8 @@ def rule_CC_215_2_a : Rule :=
     quote := "Every person commits an offence who, being under a legal duty within the meaning of subsection (1), fails without lawful excuse to perform that duty, if (a) with respect to a duty imposed by paragraph (1)(a) or (b), (i) the person to whom the duty is owed is in destitute or necessitous circumstances, or (ii) the failure to perform the duty endangers the life of the person to whom the duty is owed, or causes or is likely to cause the health of that person to be endangered permanently",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDnCond := some (CcDnCond.and (CcDnCond.and (CcDnCond.and (CcDnCond.hasFact .dutyUnder215_1aOr1b) (CcDnCond.hasFact .failsToPerformDuty)) (CcDnCond.not (CcDnCond.hasFact .hasLawfulExcuse))) (CcDnCond.or (CcDnCond.or (CcDnCond.hasFact .inDestituteOrNecessitousCircumstances) (CcDnCond.hasFact .endangersLife)) (CcDnCond.hasFact .causesOrLikelyPermanentHealthEndangerment))) }
 
 def rule_CC_215_2_b : Rule :=
   { id := "CC-215-2-b",
@@ -123,7 +126,8 @@ def rule_CC_215_2_b : Rule :=
     quote := "(b) with respect to a duty imposed by paragraph (1)(c), the failure to perform the duty endangers the life of the person to whom the duty is owed or causes or is likely to cause the health of that person to be injured permanently.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDnCond := some (CcDnCond.and (CcDnCond.and (CcDnCond.and (CcDnCond.hasFact .dutyUnder215_1c) (CcDnCond.hasFact .failsToPerformDuty)) (CcDnCond.not (CcDnCond.hasFact .hasLawfulExcuse))) (CcDnCond.or (CcDnCond.hasFact .endangersLife) (CcDnCond.hasFact .causesOrLikelyPermanentHealthInjury))) }
 
 def rule_CC_215_3 : Rule :=
   { id := "CC-215-3",
@@ -151,7 +155,8 @@ def rule_CC_215_4_b : Rule :=
     quote := "(b) evidence that a person has in any way recognized a child as being his child is, in the absence of any evidence to the contrary, proof that the child is his child",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDnCond := some (CcDnCond.and (CcDnCond.and (CcDnCond.hasFact .proceedingsUnderS215) (CcDnCond.hasFact .evidenceRecognizedChild)) (CcDnCond.not (CcDnCond.hasFact .evidenceToTheContrary))) }
 
 def rule_CC_215_4_c : Rule :=
   { id := "CC-215-4-c",
@@ -165,7 +170,8 @@ def rule_CC_215_4_c : Rule :=
     quote := "(c) evidence that a person has failed for a period of one month to make provision for the maintenance of any child of theirs under the age of sixteen years is, in the absence of any evidence to the contrary, proof that the person has failed without lawful excuse to provide necessaries of life for the child",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDnCond := some (CcDnCond.and (CcDnCond.and (CcDnCond.and (CcDnCond.hasFact .proceedingsUnderS215) (CcDnCond.maintenanceFailureMonthsAtLeast 1)) (CcDnCond.childAgeBelow 16)) (CcDnCond.not (CcDnCond.hasFact .evidenceToTheContrary))) }
 
 def rule_CC_215_4_d : Rule :=
   { id := "CC-215-4-d",
@@ -179,7 +185,8 @@ def rule_CC_215_4_d : Rule :=
     quote := "(d) the fact that a spouse or common-law partner or child is receiving or has received necessaries of life from another person who is not under a legal duty to provide them is not a defence.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDnCond := some (CcDnCond.and (CcDnCond.hasFact .proceedingsUnderS215) (CcDnCond.hasFact .receivedNecessariesFromPersonWithoutLegalDuty)) }
 
 def rule_CC_216 : Rule :=
   { id := "CC-216",
@@ -193,7 +200,8 @@ def rule_CC_216 : Rule :=
     quote := "Every one who undertakes to administer surgical or medical treatment to another person or to do any other lawful act that may endanger the life of another person is, except in cases of necessity, under a legal duty to have and to use reasonable knowledge, skill and care in so doing.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDnCond := some (CcDnCond.and (CcDnCond.hasFact .undertakesMedicalOrLifeEndangeringAct) (CcDnCond.not (CcDnCond.hasFact .isCaseOfNecessity))) }
 
 def rule_CC_217 : Rule :=
   { id := "CC-217",
@@ -207,7 +215,8 @@ def rule_CC_217 : Rule :=
     quote := "Every one who undertakes to do an act is under a legal duty to do it if an omission to do the act is or may be dangerous to life.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDnCond := some (CcDnCond.and (CcDnCond.hasFact .undertakesToDoAct) (CcDnCond.hasFact .omissionMayBeDangerousToLife)) }
 
 def rule_CC_217_1 : Rule :=
   { id := "CC-217.1",
@@ -221,7 +230,8 @@ def rule_CC_217_1 : Rule :=
     quote := "Every one who undertakes, or has the authority, to direct how another person does work or performs a task is under a legal duty to take reasonable steps to prevent bodily harm to that person, or any other person, arising from that work or task.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDnCond := some (CcDnCond.hasFact .undertakesOrHasAuthorityToDirectWork) }
 
 def rule_CC_218 : Rule :=
   { id := "CC-218",
@@ -235,7 +245,8 @@ def rule_CC_218 : Rule :=
     quote := "Every one who unlawfully abandons or exposes a child who is under the age of ten years, so that its life is or is likely to be endangered or its health is or is likely to be permanently injured, (a) is guilty of an indictable offence and liable to imprisonment for a term not exceeding five years; or (b) is guilty of an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-214-AOE"] }
+    defLinks := ["CC-214-AOE"],
+    ccDnCond := some (CcDnCond.and (CcDnCond.and (CcDnCond.hasFact .unlawfullyAbandonsOrExposesChild) (CcDnCond.childAgeBelow 10)) (CcDnCond.or (CcDnCond.hasFact .endangersLife) (CcDnCond.hasFact .causesOrLikelyPermanentHealthInjury))) }
 
 def rule_CC_219_1 : Rule :=
   { id := "CC-219-1",
@@ -249,7 +260,8 @@ def rule_CC_219_1 : Rule :=
     quote := "Every one is criminally negligent who (a) in doing anything, or (b) in omitting to do anything that it is his duty to do, shows wanton or reckless disregard for the lives or safety of other persons.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-219-2"] }
+    defLinks := ["CC-219-2"],
+    ccDnCond := some (CcDnCond.and (CcDnCond.hasFact .actsOrOmitsLegalDuty) (CcDnCond.hasFact .showsWantonOrRecklessDisregardForLifeOrSafety)) }
 
 def rule_CC_219_2 : Rule :=
   { id := "CC-219-2",
@@ -277,7 +289,8 @@ def rule_CC_220 : Rule :=
     quote := "Every person who by criminal negligence causes death to another person is guilty of an indictable offence",
     formula := none,
     amounts := [],
-    defLinks := ["CC-219-1"] }
+    defLinks := ["CC-219-1"],
+    ccDnCond := some (CcDnCond.hasFact .causesDeathByCriminalNegligence) }
 
 def rule_CC_220_a : Rule :=
   { id := "CC-220-a",
@@ -291,7 +304,8 @@ def rule_CC_220_a : Rule :=
     quote := "(a) where a firearm is used in the commission of the offence, to imprisonment for life and to a minimum punishment of imprisonment for a term of four years",
     formula := none,
     amounts := [],
-    defLinks := ["CC-219-1"] }
+    defLinks := ["CC-219-1"],
+    ccDnCond := some (CcDnCond.hasFact .firearmUsedInOffence) }
 
 def rule_CC_220_b : Rule :=
   { id := "CC-220-b",
@@ -305,7 +319,8 @@ def rule_CC_220_b : Rule :=
     quote := "(b) in any other case, to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-219-1"] }
+    defLinks := ["CC-219-1"],
+    ccDnCond := some (CcDnCond.not (CcDnCond.hasFact .firearmUsedInOffence)) }
 
 def rule_CC_221 : Rule :=
   { id := "CC-221",
@@ -319,7 +334,8 @@ def rule_CC_221 : Rule :=
     quote := "Every person who by criminal negligence causes bodily harm to another person is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than 10 years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-219-1"] }
+    defLinks := ["CC-219-1"],
+    ccDnCond := some (CcDnCond.hasFact .causesBodilyHarmByCriminalNegligence) }
 
 def rules : List Rule := [rule_CC_214_AOE, rule_CC_214_FOM, rule_CC_214_GUARD, rule_CC_215_1_a, rule_CC_215_1_b, rule_CC_215_1_c, rule_CC_215_2_a, rule_CC_215_2_b, rule_CC_215_3, rule_CC_215_4_b, rule_CC_215_4_c, rule_CC_215_4_d, rule_CC_216, rule_CC_217, rule_CC_217_1, rule_CC_218, rule_CC_219_1, rule_CC_219_2, rule_CC_220, rule_CC_220_a, rule_CC_220_b, rule_CC_221]
 
@@ -335,5 +351,47 @@ theorem golden_219_duty_is_a_duty_imposed_by_law : (rule_CC_219_1.defLinks.conta
 theorem golden_218_abandoning_a_child_uses_214 : (rule_CC_218.defLinks.contains "CC-214-AOE" && rule_CC_218.kind == .prohibition) = true := by decide
 theorem golden_215_three_duties_two_offences : (rule_CC_215_1_a.kind == .duty && rule_CC_215_1_b.kind == .duty && rule_CC_215_1_c.kind == .duty && rule_CC_215_2_a.kind == .prohibition && rule_CC_215_2_b.kind == .prohibition && rule_CC_215_1_a.defLinks.contains "CC-214-GUARD") = true := by decide
 theorem golden_221_bodily_harm_by_criminal_negligence_rests_on_219 : rule_CC_221.defLinks.contains "CC-219-1" = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.ccDnCond.isSome) = true := by decide
+theorem cond_ccdn_215_1a_age15_true : evalRuleCcDnCond rule_CC_215_1_a { childAge := 15 } = true := by decide
+theorem cond_ccdn_215_1a_age16_false : evalRuleCcDnCond rule_CC_215_1_a { childAge := 16 } = false := by decide
+theorem cond_ccdn_215_1c_true : evalRuleCcDnCond rule_CC_215_1_c { facts := [.personUnderCharge, .unableToWithdrawFromCharge, .unableToProvideSelfNecessaries] } = true := by decide
+theorem cond_ccdn_215_1c_able_to_withdraw_false : evalRuleCcDnCond rule_CC_215_1_c { facts := [.personUnderCharge, .unableToProvideSelfNecessaries] } = false := by decide
+theorem cond_ccdn_215_2a_destitute_true : evalRuleCcDnCond rule_CC_215_2_a { facts := [.dutyUnder215_1aOr1b, .failsToPerformDuty, .inDestituteOrNecessitousCircumstances] } = true := by decide
+theorem cond_ccdn_215_2a_endangers_life_true : evalRuleCcDnCond rule_CC_215_2_a { facts := [.dutyUnder215_1aOr1b, .failsToPerformDuty, .endangersLife] } = true := by decide
+theorem cond_ccdn_215_2a_perm_health_true : evalRuleCcDnCond rule_CC_215_2_a { facts := [.dutyUnder215_1aOr1b, .failsToPerformDuty, .causesOrLikelyPermanentHealthEndangerment] } = true := by decide
+theorem cond_ccdn_215_2a_lawful_excuse_false : evalRuleCcDnCond rule_CC_215_2_a { facts := [.dutyUnder215_1aOr1b, .failsToPerformDuty, .hasLawfulExcuse, .endangersLife] } = false := by decide
+theorem cond_ccdn_215_2b_endangers_life_true : evalRuleCcDnCond rule_CC_215_2_b { facts := [.dutyUnder215_1c, .failsToPerformDuty, .endangersLife] } = true := by decide
+theorem cond_ccdn_215_2b_perm_injury_true : evalRuleCcDnCond rule_CC_215_2_b { facts := [.dutyUnder215_1c, .failsToPerformDuty, .causesOrLikelyPermanentHealthInjury] } = true := by decide
+theorem cond_ccdn_215_2b_lawful_excuse_false : evalRuleCcDnCond rule_CC_215_2_b { facts := [.dutyUnder215_1c, .failsToPerformDuty, .hasLawfulExcuse, .endangersLife] } = false := by decide
+theorem cond_ccdn_215_4b_true : evalRuleCcDnCond rule_CC_215_4_b { facts := [.proceedingsUnderS215, .evidenceRecognizedChild] } = true := by decide
+theorem cond_ccdn_215_4b_contrary_false : evalRuleCcDnCond rule_CC_215_4_b { facts := [.proceedingsUnderS215, .evidenceRecognizedChild, .evidenceToTheContrary] } = false := by decide
+theorem cond_ccdn_215_4c_1m_age15_true : evalRuleCcDnCond rule_CC_215_4_c { childAge := 15, maintenanceFailureMonths := 1, facts := [.proceedingsUnderS215] } = true := by decide
+theorem cond_ccdn_215_4c_0m_false : evalRuleCcDnCond rule_CC_215_4_c { childAge := 15, maintenanceFailureMonths := 0, facts := [.proceedingsUnderS215] } = false := by decide
+theorem cond_ccdn_215_4c_age16_false : evalRuleCcDnCond rule_CC_215_4_c { childAge := 16, maintenanceFailureMonths := 1, facts := [.proceedingsUnderS215] } = false := by decide
+theorem cond_ccdn_215_4c_contrary_false : evalRuleCcDnCond rule_CC_215_4_c { childAge := 10, maintenanceFailureMonths := 2, facts := [.proceedingsUnderS215, .evidenceToTheContrary] } = false := by decide
+theorem cond_ccdn_215_4d_true : evalRuleCcDnCond rule_CC_215_4_d { facts := [.proceedingsUnderS215, .receivedNecessariesFromPersonWithoutLegalDuty] } = true := by decide
+theorem cond_ccdn_215_4d_false : evalRuleCcDnCond rule_CC_215_4_d { facts := [.proceedingsUnderS215] } = false := by decide
+theorem cond_ccdn_216_true : evalRuleCcDnCond rule_CC_216 { facts := [.undertakesMedicalOrLifeEndangeringAct] } = true := by decide
+theorem cond_ccdn_216_necessity_false : evalRuleCcDnCond rule_CC_216 { facts := [.undertakesMedicalOrLifeEndangeringAct, .isCaseOfNecessity] } = false := by decide
+theorem cond_ccdn_217_true : evalRuleCcDnCond rule_CC_217 { facts := [.undertakesToDoAct, .omissionMayBeDangerousToLife] } = true := by decide
+theorem cond_ccdn_217_not_dangerous_false : evalRuleCcDnCond rule_CC_217 { facts := [.undertakesToDoAct] } = false := by decide
+theorem cond_ccdn_217_1_true : evalRuleCcDnCond rule_CC_217_1 { facts := [.undertakesOrHasAuthorityToDirectWork] } = true := by decide
+theorem cond_ccdn_217_1_false : evalRuleCcDnCond rule_CC_217_1 {} = false := by decide
+theorem cond_ccdn_218_age9_true : evalRuleCcDnCond rule_CC_218 { childAge := 9, facts := [.unlawfullyAbandonsOrExposesChild, .endangersLife] } = true := by decide
+theorem cond_ccdn_218_age9_perm_injury_true : evalRuleCcDnCond rule_CC_218 { childAge := 9, facts := [.unlawfullyAbandonsOrExposesChild, .causesOrLikelyPermanentHealthInjury] } = true := by decide
+theorem cond_ccdn_218_age10_false : evalRuleCcDnCond rule_CC_218 { childAge := 10, facts := [.unlawfullyAbandonsOrExposesChild, .endangersLife] } = false := by decide
+theorem cond_ccdn_218_no_danger_false : evalRuleCcDnCond rule_CC_218 { childAge := 5, facts := [.unlawfullyAbandonsOrExposesChild] } = false := by decide
+theorem cond_ccdn_219_1_true : evalRuleCcDnCond rule_CC_219_1 { facts := [.actsOrOmitsLegalDuty, .showsWantonOrRecklessDisregardForLifeOrSafety] } = true := by decide
+theorem cond_ccdn_219_1_no_disregard_false : evalRuleCcDnCond rule_CC_219_1 { facts := [.actsOrOmitsLegalDuty] } = false := by decide
+theorem cond_ccdn_220_true : evalRuleCcDnCond rule_CC_220 { facts := [.causesDeathByCriminalNegligence] } = true := by decide
+theorem cond_ccdn_220_false : evalRuleCcDnCond rule_CC_220 {} = false := by decide
+theorem cond_ccdn_220_a_firearm_true : evalRuleCcDnCond rule_CC_220_a { facts := [.firearmUsedInOffence] } = true := by decide
+theorem cond_ccdn_220_a_no_firearm_false : evalRuleCcDnCond rule_CC_220_a {} = false := by decide
+theorem cond_ccdn_220_b_no_firearm_true : evalRuleCcDnCond rule_CC_220_b {} = true := by decide
+theorem cond_ccdn_220_b_firearm_false : evalRuleCcDnCond rule_CC_220_b { facts := [.firearmUsedInOffence] } = false := by decide
+theorem cond_ccdn_220_ab_mutual_exclusion : (evalRuleCcDnCond rule_CC_220_a { facts := [.firearmUsedInOffence] } && !evalRuleCcDnCond rule_CC_220_b { facts := [.firearmUsedInOffence] }) = true := by decide
+theorem cond_ccdn_221_true : evalRuleCcDnCond rule_CC_221 { facts := [.causesBodilyHarmByCriminalNegligence] } = true := by decide
+theorem cond_ccdn_221_false : evalRuleCcDnCond rule_CC_221 {} = false := by decide
 
 end CaLaw.Rules.DutiesNegligence

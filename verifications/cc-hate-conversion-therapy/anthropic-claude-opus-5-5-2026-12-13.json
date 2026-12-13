@@ -1,0 +1,2041 @@
+{
+  "block": "cc-hate-conversion-therapy",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-fc509f1b",
+  "layer": "cross-family-judge",
+  "who": "independent lawyer agent, Anthropic Claude (claude-opus-5-5, Claude Code CLI); fresh isolated cross-family audit",
+  "model": "anthropic/claude-opus-5-5",
+  "date": "2026-12-13",
+  "sourceVersion": "Criminal Code (C-46), Justice Canada XML held in src-data (lims:pit-date 2026-07-18), English and French.",
+  "packet": "Rule data in tools/rules_cc-hate-conversion-therapy.py; full English and French text of Criminal Code ss. 318 to 320.104 from src-data/laws-lois-xml; field contract docs/rule-shape.md.",
+  "scope": "All 61 rules; all 8 fields per rule (kind, actor, statement, conditions, overrides, quote, amounts, defLinks); 488 field verdicts; English/French bilingual comparison.",
+  "mechanical": [
+    "python3 tools/rules_cc-hate-conversion-therapy.py: 61 rules, 28 override edges (25 encoded, 3 unencoded), 63 definition links; all quote, override-words, section, and defLink checks pass.",
+    "python3 tools/check_golden.py --committed-only: PASSED.",
+    "python3 tools/check_counts.py: PASSED.",
+    "python3 tools/accounting.py --rules results/cc-hate-conversion-therapy-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml: 61 rules, 2 unaccounted items (both on CC-319-4 for s. 320(8) court/judge; adjudicated false positives because s. 320(8) is scoped to ss. 320 and 320.1).",
+    "lake env lean CaLaw/Rules/HateConversionTherapy.lean: clean exit."
+  ],
+  "summary": {
+    "rulesTotal": 61,
+    "rulesAllOk": 52,
+    "fieldsTotal": 488,
+    "countsByVerdict": {
+      "ok": 479,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 9
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 61,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 61,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 59,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "conditions": {
+        "ok": 61,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 58,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "quote": {
+        "ok": 60,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "amounts": {
+        "ok": 58,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "defLinks": {
+        "ok": 61,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "bilingualSummary": {
+      "versions-agree": 55,
+      "diverge-shared-meaning": 6,
+      "diverge-escalate": 0
+    },
+    "anchorFailures": 0,
+    "gapCallsTotal": 2,
+    "escalationsTotal": 1
+  },
+  "gapCalls": [
+    {
+      "what": "Mental elements and open legal standards named as gaps (wilfully, knowingly, breach of the peace, private conversation, antisemitism, good faith, public interest, public benefit, reasonable grounds, balance of probabilities) live outside the statutory XML.",
+      "where": "Case law outside the pinned Criminal Code XML",
+      "fields": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "what": "s. 320.1001(5)(a)-(d) specifies no indictable maximum tier for an included offence whose indictable maximum is less than two years.",
+      "where": "Criminal Code s. 320.1001(5)",
+      "fields": [
+        "amounts",
+        "statement"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "question": "Should CC-319-6 target encoded provisions 319(1), 319(2), and 319(2.2) rather than unencoded \"section 319\"?",
+      "readingA": "Replace the single unencoded \"section 319\" edge with three encoded forGreaterCertainty edges targeting 319(1), 319(2), and 319(2.2), matching CC-320.1001-3.",
+      "readingB": "Keep \"section 319\" unencoded because the statutory text says \"for the purposes of this section\" rather than enumerating subsections.",
+      "basis": "s. 319(6): \"For greater certainty, the communication of a statement does not incite or promote hatred, for the purposes of this section, solely because it discredits, humiliates, hurts or offends.\"",
+      "turnsOn": "Whether whole-section clarification clauses whose operative targets are all in-slice should be expanded to encoded subsection edges.",
+      "rules": [
+        "CC-319-6"
+      ]
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "id": "CC-318-1",
+      "provision": "318(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-318-2",
+      "provision": "318(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-318-3",
+      "provision": "318(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-318-4",
+      "provision": "318(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-1",
+      "provision": "319(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-2",
+      "provision": "319(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-2.1",
+      "provision": "319(2.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-2.2",
+      "provision": "319(2.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "contestable",
+          "reason": "Quote contains \"a listed entity , as defined\" with a space before the comma (an XML tag-stripping artifact required by the substring checker, differing cosmetically from the printed statute).",
+          "anchor": "a listed entity , as defined in subsection 83.01(1);"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-2.3",
+      "provision": "319(2.3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-3-a",
+      "provision": "319(3)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-3-c",
+      "provision": "319(3)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-3-d",
+      "provision": "319(3)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-3.1-a",
+      "provision": "319(3.1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-3.1-c",
+      "provision": "319(3.1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-3.1-d",
+      "provision": "319(3.1)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-3.2-a",
+      "provision": "319(3.2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-3.2-b",
+      "provision": "319(3.2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-4",
+      "provision": "319(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-5",
+      "provision": "319(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-6",
+      "provision": "319(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The forGreaterCertainty edge targets \"section 319\" (targetEncoded=false), even though the clarified offences (319(1), 319(2), 319(2.2)) are encoded in this slice; inconsistent with CC-320.1001-3 which targets encoded 320.1001(1).",
+          "anchor": "For greater certainty, the communication of a statement does not incite or promote hatred, for the purposes of this section, solely because it discredits, humiliates, hurts or offends."
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-6.1",
+      "provision": "319(6.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-7-COMM",
+      "provision": "319(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-7-HATRED",
+      "provision": "319(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-7-HOL",
+      "provision": "319(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-7-IG",
+      "provision": "319(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-319-7-PUB",
+      "provision": "319(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Follows the open English definition (\"public place includes...\") without noting that the French text (\"endroit public : Tout lieu auquel...\") reads as closed.",
+          "anchor": "public place includes any place to which the public have access as of right or by invitation, express or implied;"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "diverge-shared-meaning",
+      "bilingualNote": "EN: \"public place includes\" (open) vs FR: \"Tout lieu auquel\" (closed)."
+    },
+    {
+      "id": "CC-319-7-STMT",
+      "provision": "319(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-1",
+      "provision": "320(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-2",
+      "provision": "320(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-3",
+      "provision": "320(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-4",
+      "provision": "320(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-5",
+      "provision": "320(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-6",
+      "provision": "320(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-7",
+      "provision": "320(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Consent edge targets only 320(1), whereas \"No proceeding under this section\" gates the entire s. 320 proceeding (and via s. 320.1(8), s. 320.1 proceedings as well).",
+          "anchor": "No proceeding under this section shall be instituted without the consent of the Attorney General."
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-8-COURT",
+      "provision": "320(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-8-GEN",
+      "provision": "320(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320-8-HP",
+      "provision": "320(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "diverge-shared-meaning",
+      "bilingualNote": "EN: \"would constitute an offence under section 319\" vs FR: \"constitue une infraction aux termes de l’article 319\"."
+    },
+    {
+      "id": "CC-320-8-JUDGE",
+      "provision": "320(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1-1",
+      "provision": "320.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "diverge-shared-meaning",
+      "bilingualNote": "EN: \"material that is ... computer data\" vs FR: \"contient des données informatiques\" (contains computer data)."
+    },
+    {
+      "id": "CC-320.1-2-A",
+      "provision": "320.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1-2-B",
+      "provision": "320.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1-3",
+      "provision": "320.1(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1-4",
+      "provision": "320.1(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1-5",
+      "provision": "320.1(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "diverge-shared-meaning",
+      "bilingualNote": "EN: \"is ... computer data\" vs FR: \"contient des données informatiques\"."
+    },
+    {
+      "id": "CC-320.1-6",
+      "provision": "320.1(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1-7",
+      "provision": "320.1(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "diverge-shared-meaning",
+      "bilingualNote": "EN: \"is ... computer data\" vs FR: \"contient des données informatiques\"."
+    },
+    {
+      "id": "CC-320.1-8",
+      "provision": "320.1(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Notes subsections 320(6) to (8) apply, but could state more explicitly that this incorporates the s. 320(7) Attorney General consent gate into s. 320.1 proceedings.",
+          "anchor": "Subsections 320(6) to (8) apply, with any modifications that the circumstances require, to this section."
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1-9",
+      "provision": "320.1(9)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1001-1",
+      "provision": "320.1001(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "diverge-shared-meaning",
+      "bilingualNote": "EN: \"the commission of the included offence is motivated by hatred\" (offence-motivated) vs FR: \"en étant motivé par de la haine\" (offender-motivated)."
+    },
+    {
+      "id": "CC-320.1001-2",
+      "provision": "320.1001(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1001-3",
+      "provision": "320.1001(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1001-4",
+      "provision": "320.1001(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1001-5-a",
+      "provision": "320.1001(5)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "Records the 5-year penalty cap and 2-year lower bound, but does not record the exclusive upper bound (\"less than five years\") as a separate amount entry, nor note that indictable included offences with a maximum under 2 years have no statutory tier.",
+          "anchor": "(a) five years, if the maximum term of imprisonment for the included offence is two years or more but less than five years;"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1001-5-b",
+      "provision": "320.1001(5)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "Records the 10-year penalty cap and 5-year lower bound, without a separate amount entry for the exclusive upper bound (\"less than 10 years\").",
+          "anchor": "(b) 10 years, if the maximum term of imprisonment for the included offence is five years or more but less than 10 years;"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1001-5-c",
+      "provision": "320.1001(5)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "Records the 14-year penalty cap and 10-year lower bound, without a separate amount entry for the exclusive upper bound (\"less than 14 years\").",
+          "anchor": "(c) 14 years, if the maximum term of imprisonment for the included offence is 10 years or more but less than 14 years; or"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1001-5-d",
+      "provision": "320.1001(5)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.1001-6",
+      "provision": "320.1001(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.101",
+      "provision": "320.101",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The forGreaterCertainty edge is a self-loop targeting 320.101; defensible because the carve-out narrows the definition itself, though targeting 320.102-320.104 is an alternative.",
+          "anchor": "For greater certainty, this definition does not include a practice, treatment or service that relates to the exploration or development of an integrated personal identity"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.102",
+      "provision": "320.102",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.103",
+      "provision": "320.103",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    },
+    {
+      "id": "CC-320.104",
+      "provision": "320.104",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "quote": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "versions-agree"
+    }
+  ]
+}

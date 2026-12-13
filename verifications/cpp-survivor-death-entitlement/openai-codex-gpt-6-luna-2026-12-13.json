@@ -1,0 +1,1507 @@
+{
+  "run": {
+    "block": "cpp-survivor-death-entitlement",
+    "role": "independent lawyer agent",
+    "modelFamilyVersion": "OpenAI Codex GPT-6 Luna",
+    "date": "2026-12-13",
+    "layer": "second-reading",
+    "sourceVersion": "Canada Pension Plan (C-8), LIMS pit-date 2026-10-31, lastAmendedDate 2026-10-31, current-date 2026-11-12; laws-lois-xml snapshot in this worktree; English and French",
+    "sourceFiles": [
+      "src-data/laws-lois-xml/eng/acts/C-8.xml",
+      "src-data/laws-lois-xml/fra/lois/C-8.xml"
+    ],
+    "packet": "results/cpp-survivor-death-entitlement-rules.json and targeted provision text in the listed official bilingual XML files",
+    "statementHash": "stmt-13410e81",
+    "mainRegistryDrafterFamily": "not recorded in main registry; therefore second-reading",
+    "mechanical": {
+      "golden": "PASS: python3 tools/check_golden.py --committed-only; all committed-file expectations reproduced, 0 faults",
+      "counts": "PASS: python3 tools/check_counts.py; counts.json agrees with all recountable CSVs",
+      "renderer": "PASS: python3 tools/rules_cpp-survivor-death-entitlement.py; 28 rules, quote/override-word/section/defLink/formula checks pass",
+      "accounting": "PASS: python3 tools/accounting.py --rules results/cpp-survivor-death-entitlement-rules.json --xml src-data/laws-lois-xml/eng/acts/C-8.xml; 28 rules, 0 unaccounted items",
+      "comparators": "NOT APPLICABLE: 0 typed formula rules; confirmed by tools/comparators.py against English C-8.xml and French lois/C-8.xml",
+      "boundary": "NOT APPLICABLE: no typed Expr formulas; block registry marks boundary not-applicable",
+      "lake": "PASS: PATH=\"$LEANLAWBAR_SHIMS_DIR:$PATH\" lake build CaLaw; 96 jobs, including CaLaw.Rules.CppSurvivorDeathEntitlement"
+    },
+    "scope": "All 28 rules and all eight fields per rule (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual statutory reading, operative phrases, edge direction, definitions, and available golden coverage."
+  },
+  "rules": [
+    {
+      "rule": "CPP-44-1-C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 44(1)(c) says the death benefit ‘shall be paid’; duty is apt."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister administers payment; the statutory payee is the estate or succession, as stated."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the deceased contributor, estate or succession, and minimum qualifying period; identifies omitted sibling benefits as partial coverage."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries death and base contributions for not less than the minimum qualifying period, with Part II and s. 60(1) noted."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph 44(1)(c) supplies no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation appears in this paragraph; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The ‘Subject to this Part’ chapeau is attached as a subjectTo edge and points to Part II."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the encoded minimum qualifying period rule in CPP-44-3; other status terms are not used here."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Section 42(1) contributor terminology and s. 60(1) application gate",
+          "where": "CPP-42-1 and cpp-retirement",
+          "limits": "actor, statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44-1-D",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 44(1)(d) directs that a survivor’s pension ‘shall be paid’; duty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister administers payment to the statutorily described survivor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the pre-2019 age/disability alternatives and the post-2018 entitlement wording, including no further age test after 2018."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the contributor’s death, minimum qualifying period, and separate before-2019 and after-2018 criteria."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph 44(1)(d) contains no amount calculation."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The paragraph sets eligibility, not an amount formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Subject to this Part’ is correctly represented as a subjectTo edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CPP-44-3 for minimum qualifying period; survivor status is expressly identified as an external s. 42 gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Survivor, survivor with dependent children, and disabled status; s. 60(1) application gate",
+          "where": "CPP s. 42(1) and cpp-retirement",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44-1-F",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection provides that an orphan’s benefit ‘shall be paid’; duty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister administers payment to each orphan, the statutory payee."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks each orphan of a deceased contributor and the minimum qualifying period; marks s. 44(1) as partially covered."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries death, orphan status, and the minimum qualifying period, subject to Part II."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The eligibility paragraph contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is enacted in this paragraph."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The ‘Subject to this Part’ limitation is correctly represented."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CPP-44-3; orphan status is named as an external s. 42 definition gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Orphan status, s. 60(1) application gate, and benefit amount",
+          "where": "CPP ss. 42(1), 60(1), and 59 (other blocks)",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection deems contribution status for named benefit paragraphs; definition is a suitable rule kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the deeming rule; no human decision-maker is designated."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the alternative one-third test (with the three-year minimum and post-65 exclusion) or ten years, and the partial-year counting rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition list preserves the purpose limitation and both alternative contribution tests, including ‘in no case for less than three years.’"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount is fixed by s. 44(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This status test is represented by BenefitCond; no typed Expr amount formula is claimed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge quotes the operative ‘is deemed’ phrase and targets the qualifying-period status."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition rule for contributory period, basic exemption, or base unadjusted pensionable earnings exists; those are called out as gaps rather than invented links."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Contributory period, basic exemption, base unadjusted pensionable earnings and contributor status definitions",
+          "where": "CPP s. 2 and s. 44(2), outside this block",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44p1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision expressly says the listed benefits ‘are not payable’; prohibition fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister’s satisfaction is the statutory decision trigger; the individual is the subject of the prohibition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the distinct survivor, death-benefit, and orphan branches, including the adult sentence and age 18 requirements for the orphan branch."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the Minister-informed-and-satisfied requirement, s. 71 entitlement context, and all three conjunctive orphan conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is set by subsection (1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount calculation is enacted here."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The ‘Despite section 44’ phrase is represented as notwithstanding edges to the three encoded benefit entitlements."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the two in-block murder and manslaughter definitions in subsections (6) and (7)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Section 71 death-benefit entitlement, Criminal Code murder/manslaughter meanings, and s. 42 benefit statuses",
+          "where": "CPP s. 71; Criminal Code ss. 231, 234 and related law; CPP s. 42",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44p1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The entitlement ‘shall be reinstated’ and recovered amounts ‘shall be repaid’; duty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister determines whether the stated reversal or procedural outcome is established; reinstatement and repayment attach to the entitlement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks reversal, withdrawal, qualifying stay, exhaustion of appeal rights, reinstatement, and repayment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves the alternative conviction outcomes and the separate requirement that all appeal rights be exhausted."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection requires repayment of amounts recovered but does not prescribe a numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is enacted."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears in subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the in-block definitions used for the conviction categories."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The ‘required time period’ for recommencing stayed proceedings",
+          "where": "CPP Regulations, not supplied in this packet",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44p1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister ‘may deem’ the foreign conviction; power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the express bearer of the power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves foreign court conviction and the counterfactual Canadian offence classification."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the foreign-court requirement and the would-have-constituted test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount calculation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge follows ‘may deem that conviction’ and targets the conviction’s legal character."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the in-block definitions for first/second degree murder and manslaughter."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Canadian offence classification, including Criminal Code meanings",
+          "where": "Criminal Code ss. 231 and related provisions outside the block",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44p1-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a deeming consequence: the recipient ‘shall be deemed not to have been entitled’; the rule shape treats it as a definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act attaches non-entitlement by operation of law; the Minister is separately charged with recovery."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves prior receipt, later ministerial information and satisfaction, non-entitlement, Crown debt, and recovery including pre-conviction payments."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both receipt of a covered benefit and the Minister’s later information and satisfaction are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The debt comprises amounts paid, without a fixed numerical amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is enacted."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge tracks the statutory ‘deemed not to have been entitled’ language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the two in-block offence definitions; s. 66 recovery/debt machinery is named as external."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Debt due to the Crown and recovery mechanics",
+          "where": "CPP s. 66, cpp-adjustments-admin",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44p1-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an application-scope provision clarifying temporal reach; applicationGate is apt."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act states the temporal scope; no individual decision-maker is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the conviction categories and the ‘before, on or after’ information timing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The information timing and covered conviction types are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount formula appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The forGreaterCertainty edge is attached to the scope provision and reaches the subsection rules it clarifies."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the in-block offence definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44p1-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (6) expressly defines first or second degree murder for s. 44.1."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This is an Act-level definition, not a Ministerial decision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the express cross-reference to Criminal Code s. 231."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The purpose limitation ‘for the purpose of this section’ is retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number or amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (6) contains no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The definition points outside the block to Criminal Code s. 231; the named gap is explicit."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning and scope of murder under Criminal Code s. 231",
+          "where": "Criminal Code s. 231",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44p1-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (7) defines manslaughter for s. 44.1."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the cross-reference to the Criminal Code without adding a limitation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Retains the ‘for the purpose of this section’ scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Criminal Code meaning is explicitly called out as external."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of manslaughter under the Criminal Code",
+          "where": "Criminal Code, outside this block",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44p1-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (8) states when the preceding disqualification does not apply; exception fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The exception attaches to the convicted individual meeting the probation-order condition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves conviction of manslaughter, release, prescribed conditions, and the specified Criminal Code probation order."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries each conjunctive element of the exception."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is present."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge points to the disqualification subsection and quotes ‘does not apply’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The prescribed probation terms are identified as a regulation/Criminal Code gap rather than silently supplied."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Conditions prescribed in a probation order under Criminal Code 731(1)(a)",
+          "where": "Criminal Code and applicable probation order",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-44p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection bars payment unless its exception is met; prohibition fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The individual is the subject of the statutory payment bar; the Minister administers entitlement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the 2025 effective date, s. 55.1(1)(b) division, death-time test, and new conjugal relationship of at least one continuous year."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the division and the alternative relationship at the time of death are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No benefit amount is calculated here."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is enacted."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding edge points to s. 44(1)(d), the provision expressly named in the opening words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used; the unadjusted pensionable earnings division is cross-referenced to s. 55.1."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Division mechanics and conjugal-partner definition",
+          "where": "CPP s. 55.1 and s. 2, outside this block",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative s. 63(1) is a conditional prohibition on payment during remarriage."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person whose spouse died and who remarries is the statutory subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the live s. 63(1) remarriage bar and the conditional identification of the spouse for a later application."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The operative text says ‘if following the death of his spouse of that or any subsequent remarriage a survivor’s pension would be payable to him if he applied’; the conditions list omits this trigger and instead lists the consequence ‘no survivor’s pension is payable to that person during the period of his remarriage.’"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The operative s. 63(1) sets no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states entitlement conditions, not an amount formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase occurs in the operative subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The repealed spouse-definition issue is named as a gap; no live in-block definition resolves it."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of spouse in the still-operative section 63 despite repeal of the general spouse definition",
+          "where": "CPP s. 2 legislative history and s. 63",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative subsection says the pension ‘shall be discontinued’; duty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister administers the discontinuance to the person receiving the pension."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks a pension being paid, remarriage, and discontinuance beginning the month following marriage."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both receipt of the pension and remarriage are present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is fixed in s. 63(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount formula is provided."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in the operative subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is relied upon."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of spouse under the repealed general definition",
+          "where": "CPP s. 2 legislative history",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-3",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The quoted greater-of permission is in the historical text under ‘Related Provisions’ (2016, c. 14, s. 63); the operative s. 63 has only subsections (1) and (2), so no current s. 63(3) permission exists at this consolidation. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The alleged actor and payee are drawn from a non-operative historical provision, not current C-8 s. 63(3). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Current s. 63 contains no greater-of survivor pension rule; the quoted rule is labelled under the XML’s ‘Related Provisions’ historical text. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The listed application and later-spouse death conditions belong to the historical, non-operative s. 63 replacement, not a current subsection. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "The compared pension amounts arise only in the non-operative historical text. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "Any greater-of operation derives from the historical provision, not the operative consolidated section. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "No operative s. 63(3) target exists in the current section. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "The amount rule link cannot make a non-operative provision a current entitlement rule. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "No operative s. 63(3) exists at the pinned consolidation; the quoted text appears in Related Provisions, marked ‘2016, c. 14, s. 63’",
+          "where": "C-8.xml RelatedOrNotInForce, not the operative Body/Section 63",
+          "limits": "all fields"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-4",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The purported subsection is found only in historical text under ‘Related Provisions’; operative s. 63 has no subsection (4). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The Act-level duty is not in force as current s. 63(4). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The pension revival on termination of remarriage is from the historical replacement text, not operative s. 63. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The two conditions describe the historical, non-operative subsection. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "No operative s. 63(4) provides this amount treatment. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "No operative formula or calculation appears in current s. 63(4), which does not exist. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The supposed limiting subsections (9) are outside the operative s. 63. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "A link to s. 63(9) cannot resolve a rule absent from the current section. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "No operative s. 63(4); the quoted text is historical Related Provisions text",
+          "where": "C-8.xml RelatedOrNotInForce vs Body/Section 63",
+          "limits": "all fields"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-5",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The deeming provision exists only in the historical replacement text under Related Provisions; current s. 63 has no subsection (5). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The Act-level deeming is not part of operative s. 63(5). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The ‘as though ... had not been discontinued’ rule is not enacted in the operative s. 63 at the pinned date. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "These conditions attach to the historical, non-operative provision. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "No current s. 63(5) amount rule exists. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "The computation premise comes only from historical text. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The asserted s. 63(10) exception is not part of operative section 63. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "The non-operative subsection cannot support a current in-block link. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "No operative s. 63(5); quoted deeming appears in historical Related Provisions text",
+          "where": "C-8.xml RelatedOrNotInForce",
+          "limits": "all fields"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-6",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The one-pension rule appears only in the historical replacement text; current s. 63 has no subsection (6). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The Minister is not the operative bearer of a current s. 63(6) rule because none exists. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The concurrent federal/provincial pension comparison is not in operative C-8 s. 63. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The concurrent-pension condition belongs to historical text, not the live section. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "The greatest-or-greater comparison is not operative s. 63 law at this version. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "The comparison is supplied only by a historical subsection. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "No operative s. 63(6) edge exists. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "The provincial-plan cross-reference does not cure the non-operative source mismatch. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "No operative s. 63(6); quoted text is in Related Provisions",
+          "where": "C-8.xml RelatedOrNotInForce",
+          "limits": "all fields"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-7",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The death-within-one-year bar is in historical replacement text only; operative s. 63 has no subsection (7). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "No current s. 63(7) assigns this Ministerial satisfaction role. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The health-expectation bar is not part of the operative section at this consolidation. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The marriage/death and Minister-satisfaction conditions belong to non-operative historical text. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "No amount applies to a non-operative subsection. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "No formula is enacted in current s. 63(7), which is absent. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The asserted s. 63(7.1) exception is absent from operative section 63. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "No live subsection definition/link supports the historical rule. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "No operative s. 63(7); quoted one-year marriage bar appears under Related Provisions",
+          "where": "C-8.xml RelatedOrNotInForce",
+          "limits": "all fields"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-7-1",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The cohabitation exception appears as historical subsection (7.1); no operative s. 63(7.1) exists. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The Act-level exception does not operate as current s. 63 law. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The one-year aggregate test is from non-operative historical text. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The two cohabitation periods are not current conditions under s. 63. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "No amount field is applicable to the absent subsection. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "No current formula or exception exists at s. 63(7.1). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The exception edge targets a historical s. 63(7), not an operative rule. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "No current definition link can support the historical provision. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "No operative s. 63(7.1); quoted exception appears in Related Provisions",
+          "where": "C-8.xml RelatedOrNotInForce",
+          "limits": "all fields"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-8",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This transition rule appears only in historical text; current s. 63 has no subsection (8). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "No current s. 63(8) application gate exists. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The pending-application limitation is not operative law in s. 63 at the pinned date. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The pending application condition belongs to the historical replacement text. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "No amount rule is enacted in current s. 63(8). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "No formula applies to the absent subsection. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "This cannot narrow an operative s. 63(3), which is absent. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "No live s. 63(3) exists to resolve as a target. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "No operative s. 63(8); text is identified as historical in Related Provisions",
+          "where": "C-8.xml RelatedOrNotInForce",
+          "limits": "all fields"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-9",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This transition rule appears only in historical text; current s. 63 has no subsection (9). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "No current s. 63(9) application gate exists. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The marriage-termination timing limit is not operative s. 63 text. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The pre-commencement marriage condition belongs to the historical version only. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "No amount rule exists in current s. 63(9). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "No computation is enacted in the absent subsection. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The purported edge to subsection (4) addresses historical text, not a live subsection. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "No operative subsection (4) target exists in s. 63. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "No operative s. 63(9); quoted text appears under Related Provisions",
+          "where": "C-8.xml RelatedOrNotInForce",
+          "limits": "all fields"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63-10",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This transition rule appears only in historical text; current s. 63 has no subsection (10). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "No current s. 63(10) application gate exists. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The s. 63.1 exception to the amount deeming is not operative s. 63(10) law at this consolidation. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The stated condition relies on a historical subsection (5). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "No amount rule is enacted in current s. 63(10). Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "The exception to computation is present only in historical text. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "There is no live subsection (5) to which this edge can apply. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "The historical target is not an operative in-block rule. Source anchor: the official XML places the words under “Related Provisions” and labels them “2016, c. 14, s. 63”; operative Body/Section 63 contains only subsections (1) and (2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "No operative s. 63(10); quoted text is historical Related Provisions text",
+          "where": "C-8.xml RelatedOrNotInForce",
+          "limits": "all fields"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63p1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 63.1(1) states that specified earlier subsections ‘do not apply’; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act sets this temporal application rule for a person who remarries."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the remarriage after s. 63.1 comes into force and the exclusion of s. 63(1) and (2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The post-commencement remarriage trigger is present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edges point to the two provisions expressly excluded by ‘do not apply’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63p1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The person ‘may’ make an application; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person or a prescribed representative is the express applicant."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves both prior-bar/discontinuance alternatives, the no-current-payment requirement, writing, and prescribed representative."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries timing, prior s. 63 event, current payment status, and written application."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection references s. 63(1) and (2) as antecedent triggers without asserting an override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The prescribed representative is correctly identified as a regulations gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Who may apply on the person’s behalf",
+          "where": "Canada Pension Plan Regulations",
+          "limits": "actor, statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63p1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection says a pension ‘is payable’ on approval; the Act directly fixes the resulting entitlement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act fixes payment to the applicant after the Minister’s approval."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves approval and the later of commencement month or the eleventh month preceding receipt."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Ministerial approval of a subsection (2) application is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection fixes months of entitlement, not a dollar amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount formula is specified; the amount is separately addressed in s. 63.1(4)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The application rule is linked by provision reference; no missing in-block definition is apparent."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Commencement date of s. 63.1, if needed for applying the later-of test",
+          "where": "Coming-into-force instrument",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-63p1-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This subsection directs how the basic monthly amount ‘shall be calculated’; calculation rule is apt."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act governs the calculation; no discretionary decision-maker is identified."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves s. 58 calculation and both counterfactuals for prior non-entitlement and discontinued payment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule applies when a pension becomes payable under s. 63.1."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amount is computed under s. 58, which is explicitly outside this entitlement block."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is asserted; s. 58’s amount algebra belongs to cpp-survivor-death-amounts."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both deeming edges quote their own statutory ‘as though’ clauses and point to the antecedent s. 63 events."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The amount calculation is routed to s. 58 as a named external block/gap, not duplicated."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Basic monthly amount under s. 58",
+          "where": "cpp-survivor-death-amounts",
+          "limits": "statement, amounts, formula, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "aggregate": {
+    "fieldsJudged": 224,
+    "counts": {
+      "ok": 151,
+      "wrong": 73,
+      "missing": 0,
+      "contestable": 0
+    },
+    "findings": [
+      {
+        "field": "conditions",
+        "rule": "CPP-63-1",
+        "class": "omitted statutory condition; Pattern 32",
+        "anchor": "‘if following the death of his spouse of that or any subsequent remarriage a survivor’s pension would be payable to him if he applied for such a pension’"
+      },
+      {
+        "field": "rule validity and all represented fields",
+        "rules": "CPP-63-3 through CPP-63-10",
+        "class": "historical / non-operative provision encoded as operative",
+        "anchor": "The official XML labels this text ‘Related Provisions’ and identifies it as ‘2016, c. 14, s. 63’; the operative Body/Section 63 contains only subsections (1) and (2)."
+      }
+    ],
+    "bilingual": "English and French texts read for each operative provision; the relevant operative phrases agree in meaning. The additional historical section 63 replacement text is likewise marked as Related Provisions in the XML and is not treated as current operative law.",
+    "priorDisagreements": [
+      "CPP-63-1 conditions: this run agrees with the independent reader’s finding; no earlier filed run exists for this block."
+    ],
+    "independentReading": "A separate blind reading found the CPP-63-1 conditions omission and no other clear field defect. This run independently agrees. It did not identify the historical/non-operative status of CPP-63(3)-(10); those additional findings are based on the official XML structural placement and operative Section 63 text.",
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ]
+  }
+}
