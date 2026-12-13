@@ -1,0 +1,2209 @@
+{
+  "block": "csfa-repayment",
+  "statementHash": "stmt-76d3d9af",
+  "run": {
+    "agentRole": "independent lawyer agent",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna",
+    "date": "2026-12-12",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": false,
+    "drafter": "Cursor Grok 4.7 (xAI), recorded in docs/rules-blocks.json on upstream/main",
+    "sourceVersion": "laws-lois-xml snapshot 855cdfc; S-22.7 EN/FR lims:pit-date 2026-03-26",
+    "packetPath": "verifications/csfa-repayment/openai-codex-2026-12-12-packets.json"
+  },
+  "mechanical": {
+    "blockChecker": "39 rules, 22 defined terms, 4 override edges (0 resolved inside block, 4 marked unencoded); quote, override-words and section checks pass",
+    "golden": "check_golden.py --committed-only passed",
+    "counts": "check_counts.py passed",
+    "accounting": "39 rules, 0 unaccounted items",
+    "comparators": "0 formula rules, 0 unaccounted items",
+    "boundary": "not applicable: no typed formulas",
+    "lakeBuild": "lake build CaLaw succeeded (89 jobs)",
+    "targetedLean": "lake env lean CaLaw/Rules/CsfaRepayment.lean succeeded",
+    "forbiddenTokens": "clean"
+  },
+  "summary": {
+    "rulesTotal": 39,
+    "fieldsTotal": 312,
+    "countsByVerdict": {
+      "ok": 299,
+      "wrong": 5,
+      "missing": 0,
+      "contestable": 8
+    },
+    "findings": [
+      "wrong: CSFA-D-FT-STUDENT.statement; usage list omits 8(2) and 20.1(2) (pattern 23 branch/list omission)",
+      "wrong: CSFA-7-1.1.kind; saving kind is unavailable under rule-shape; encode as exception edge on preserving provision (pattern 14)",
+      "wrong: CSFA-9-2.conditions; omits the statutory borrower class referred to in 15(1)(k.2), and adds a tautological condition",
+      "wrong: CSFA-9.2-2.kind; applicationGate kind is unavailable; encode as definition of gated rule's reach (pattern 13)",
+      "wrong: CSFA-9.2-2.overrides; no subjectTo edge to the gated 9.2(1) rule",
+      "contestable: CSFA-D-MINISTER.statement; EN/French formulations differ in how designation is described",
+      "contestable: CSFA-D-PRESCRIBED.statement; English local defined term has no direct French definition in s. 2(1)",
+      "contestable: CSFA-8-1.conditions and CSFA-8-2.conditions; terminal-day meaning of until/jusqu'au is unclear at the boundary",
+      "contestable: CSFA-9.1.actor and CSFA-9.1.statement; EN institution duty versus FR Minister right of access"
+    ],
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 33,
+      "divergeSharedMeaning": 3,
+      "divergeEscalate": 3
+    },
+    "escalationsTotal": 3
+  },
+  "verdicts": [
+    {
+      "rule": "CSFA-D-MINISTER",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN: \"may be designated by the Governor in Council as the Minister\"; FR: \"chargé par le gouverneur en conseil de l'application de la présente loi\". Whether the French phrase conveys designation as Minister or only responsibility for administering the Act needs adjudication."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 2(1) defines Minister."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English text says \"may be designated ... as the Minister\"; French says \"chargé ... de l'application de la présente loi\", a potentially different criterion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two conditions track the English definition's Privy Council membership and Governor in Council designation."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No linked definition is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the French description of the Minister impose the same criterion as the English designation?",
+          "readingA": "Designation as Minister is required; EN says \"designated ... as the Minister\".",
+          "readingB": "The member is charged with applying the Act; FR says \"chargé ... de l'application\".",
+          "whatTurnsOnIt": "The definition's qualifying condition."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-LENDER",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions define the lender by financial-institution/corporate status and an agreement with the Minister under section 5."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines lender."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks financial institution or other corporation, agreement with Minister, and section 5."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two alternatives and agreement requirement are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister is linked to CSFA-D-MINISTER."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Bank Act financial-institution meaning and section 5 agreement",
+          "where": "Bank Act and CSFA s. 5",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-PRESCRIBED",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN defines prescribed in s. 2(1); the French s. 2(1) contains no corresponding standalone definition. French operative provisions instead use formulations such as \"conditions réglementaires\"."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The English text defines prescribed."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English definition says \"prescribed by the Minister\" for forms and otherwise \"prescribed by the regulations\"; the French counterpart has no local defined term in s. 2(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions reproduce the English form/information split."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister is linked to CSFA-D-MINISTER."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "French version's treatment of English defined term prescribed",
+          "where": "French Act s. 2(1) and French provisions using réglementaire formulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the English definition have a functional French counterpart with the same form/information distinction?",
+          "readingA": "The definition is English-specific and is correctly scoped to that text.",
+          "readingB": "The French regulations formulations may carry an equivalent rule without defining the term.",
+          "whatTurnsOnIt": "Bilingual scope of the defined term."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-BORROWER",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign borrower/emprunteur meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States only the Act's assigning words and names the regulatory gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assigned meaning and absent regulatory text are accurately identified."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of borrower/emprunteur",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-STUDENT-LOAN",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign student loan/prêt d'études meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States only the Act's assigning words and names the regulatory gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assigned meaning and absent regulatory text are accurately identified."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of student loan/prêt d'études",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-FT-STUDENT",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The term is assigned a meaning by regulations in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The use list says only ss. 8(1) and 20.1(1), but s. 8(2) says \"whether a part-time or full-time student\" and s. 20.1(2) repeats that phrase; those subsections also use this defined term."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assigning condition and regulatory gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of full-time student/étudiant à temps plein",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-PT-STUDENT",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The term is assigned a meaning by regulations in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Use list identifies ss. 7(2), 8(2), and 20.1(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assigning condition and regulatory gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of part-time student/étudiant à temps partiel",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-LOAN-YEAR",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign loan year/année de prêt meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The assigning words and use in subsection 2(3) are accurately stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment is identified."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of loan year/année de prêt",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-FAMILY-PHYSICIAN",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign family physician/médecin de famille meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(a) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of family physician/médecin de famille",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-NURSE",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign nurse/infirmier meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(b) and distinguishes nurse from nurse practitioner."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of nurse/infirmier",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-NURSE-PRACTITIONER",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign nurse practitioner/infirmier praticien meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(c) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of nurse practitioner/infirmier praticien",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-ECE",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign early childhood educator/éducateur de la petite enfance meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(d) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of early childhood educator/éducateur de la petite enfance",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-DENTIST",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign dentist/dentiste meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(e) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of dentist/dentiste",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-DENTAL-HYGIENIST",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign dental hygienist/hygiéniste dentaire meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(f) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of dental hygienist/hygiéniste dentaire",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-PHARMACIST",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign pharmacist/pharmacien meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(g) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of pharmacist/pharmacien",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-MIDWIFE",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign midwife/sage-femme meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(h) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of midwife/sage-femme",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-TEACHER",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign teacher/enseignant meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(i) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of teacher/enseignant",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-SOCIAL-WORKER",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign social worker/travailleur social meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(j) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of social worker/travailleur social",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-PSYCHOLOGIST",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign psychologist/psychologue meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(k) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of psychologist/psychologue",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-PSW",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign personal support worker/préposé aux services de soutien à la personne meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(l) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of personal support worker/préposé aux services de soutien à la personne",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-PHYSIOTHERAPIST",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign physiotherapist/physiothérapeute meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies s. 9.2(1)(m) as a use."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of physiotherapist/physiothérapeute",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-D-URRC",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions assign underserved rural or remote community/collectivité rurale ou éloignée mal desservie meaning to regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Act assigns a defined term to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the assignment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies its use in s. 9.2(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory assignment and gap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other block definition is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of underserved rural or remote community/collectivité rurale ou éloignée mal desservie",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-2-3",
+      "provision": "2(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions apply prior Canada Student Loans Act meanings to uses respecting earlier loan years."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a meaning/scope provision, carried as definition under the documented convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the prior-loan-year scope and names the external statute gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the prior-year trigger and borrowed meanings are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No edge is needed to encode the meaning rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Loan year links to CSFA-D-LOAN-YEAR."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Canada Student Loans Act meanings for the prior loan years",
+          "where": "Canada Student Loans Act",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-7-1",
+      "provision": "7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions state student loans bear no interest from April 1, 2023."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exemption captures the no-interest relief."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The borrower on a student loan is the affected class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the April 1, 2023 start and no-interest result; identifies adjacent saving."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Beginning on April 1, 2023 is represented as the temporal trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Saving is separately carried by s. 7(1.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower and student loan links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-7-1.1",
+      "provision": "7(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions preserve liability for interest accrued before April 1, 2023."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The kind \"saving\" is not available under docs/rule-shape.md; it says a saving is an exception override edge on the preserving provision. The statute says \"nothing in this section relieves a borrower from liability\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The borrower liable for pre-April 2023 accrued interest is the preserved subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the preserved pre-April 1, 2023 liability."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The before-date accrual and borrower liability are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge quotes the saving words and names the preserved liability; forGreaterCertainty also records the lead-in."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower and student loan links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-7-2",
+      "provision": "7(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions prohibit fees for study periods and prescribed post-study intervals, with full-time and part-time branches."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches \"No fee of any kind may be charged\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Any person who would charge the fee is the prohibited actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the in-study period and distinct six-month post-study periods for each student type."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The full-time and part-time branches and their different cessation tests are retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, student loan, full-time and part-time student links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-8-1",
+      "provision": "8(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says no amount is required to be paid \"until the last day\"; FR says payment \"peut être différé jusqu’au dernier jour\". Both defer payment to the stated endpoint, but endpoint inclusivity is contestable."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exemption models the statutory deferral of required payment."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Borrower on the prescribed full-time student loan is the subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes subject-to regulations, principal/interest, prescribed loan, full-time study, and seventh-month endpoint."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text says \"until the last day of the seventh month\" / \"jusqu’au dernier jour du septième mois\"; it is unclear whether an amount can become due on that date, while the encoded condition permits relief through that date."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "SubjectTo edge quotes the regulatory qualification and names the unencoded regulations."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, loan, full-time student, and prescribed links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory terms/qualifying loan prescription under s. 15(1)(j)",
+          "where": "CSFA Regulations and s. 15(1)(j)",
+          "fieldsLimited": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Is the endpoint day itself still protected from payment?",
+          "readingA": "Yes: the endpoint is included by the condition 'not later than' the last day.",
+          "readingB": "No: 'until' / 'jusqu’à' can mark the moment relief ends, permitting payment on that day.",
+          "whatTurnsOnIt": "Last permissible day of payment deferral."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-8-2",
+      "provision": "8(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN no-payment-until and FR may-defer-until formulations agree on a deferral to the seventh-month endpoint; terminal-day effect is contestable."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exemption models the statutory deferral."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Borrower on a part-time student loan is the subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes regulation qualification, principal/interest, part-time loan, and either-type student cessation."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text says \"until the last day of the seventh month\" / \"jusqu’au dernier jour du septième mois\"; endpoint inclusivity is unresolved by the text alone."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "SubjectTo edge quotes the regulatory qualification and names the unencoded regulations."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, loan, part-time and full-time student links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning/conditions",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Is the endpoint day itself still protected from payment?",
+          "readingA": "Yes: no payment is required through that date.",
+          "readingB": "No: the last day is when the deferral ends.",
+          "whatTurnsOnIt": "Last permissible day of payment deferral."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-9-1",
+      "provision": "9(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions authorize an interest-payment agreement for borrowers referred to in regulations under 15(1)(k.2). The marginal-note label is not operative text."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is authorized to enter into agreements."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks lender/province agreement and the referred borrowers; correctly treats reservist wording as marginal note only."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both agreement counterparties and the regulated borrower class are captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, lender, borrower links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulation referring borrowers under 15(1)(k.2)",
+          "where": "CSFA Regulations and s. 15(1)(k.2)",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-9-2",
+      "provision": "9(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions say the Minister may pay interest on behalf of the borrowers if there is no agreement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Minister's authority to pay is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States absence of agreement and payment on behalf of the prior subsection's borrowers."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The rule substitutes the tautology \"the interest is interest the Minister may pay\" for the statutory referenced class: \"those borrowers\" in s. 9(2) are the borrowers referred to in a regulation under s. 15(1)(k.2), stated in s. 9(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This is a condition in s. 9(2), not an override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister and borrower links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulated borrower class referred from s. 9(1)",
+          "where": "s. 15(1)(k.2) regulations",
+          "fieldsLimited": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-9.1",
+      "provision": "9.1",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN imposes that information \"shall ... be made available to the Minister\"; FR says \"le ministre a droit ... d’avoir accès\". The English duty and French access right may align in result but differ in the legal bearer and character of the obligation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "English says information \"shall ... be made available to the Minister\" while French says \"le ministre a droit ... d’avoir accès\"; the single duty classification does not unambiguously represent both versions."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "EN makes controlled information be made available by the institution; FR says \"le ministre a droit ... d’avoir accès\", making the Minister the express rights-holder."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN says \"shall, on request, be made available to the Minister\"; FR states \"le ministre a droit, sur demande, d’avoir accès\". The encoding follows the English duty and its assertion that the requester is unspecified, while French specifies the Minister's right."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The condition says the text does not name who requests, while FR expressly says the Minister has a right of access \"sur demande\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister is linked; external Privacy Act terms are named gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Privacy Act s. 3 definitions and regulations under s. 15(1)(k.1)-(k.3)",
+          "where": "Privacy Act and CSFA Regulations",
+          "fieldsLimited": [
+            "actor",
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Do the English institution-side duty and French Minister-side right of access have the same legal meaning?",
+          "readingA": "The provision imposes an institution duty on request; EN uses \"shall ... be made available\".",
+          "readingB": "The Minister holds a right of access on request; FR says \"le ministre a droit ... d’avoir accès\".",
+          "whatTurnsOnIt": "Kind, actor, and requester condition."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-9.2-1",
+      "provision": "9.2(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions authorize the Minister to forgive/waive an amount for the listed professions in an underserved rural/remote community, subject to prescribed conditions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Minister's discretionary authority is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States prescribed conditions, beginning work in the community, all listed professions, and that the amount is not fixed here."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The loan, prescribed conditions, work location, and all thirteen occupations are covered."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No measure or amount of forgiveness is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, borrower, student loan, prescribed, community, and all occupation links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed conditions and regulatory definitions",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        },
+        {
+          "what": "Forgiveness amount",
+          "where": "Regulations/Ministerial implementation outside s. 9.2(1)",
+          "fieldsLimited": [
+            "amounts"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-9.2-2",
+      "provision": "9.2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions say the forgiveness takes effect on the prescribed day."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "ApplicationGate is not one of the rule-shape kinds. The contract says a gate is carried as a definition of the gated rule's reach; the text says \"The forgiveness takes effect on the prescribed day\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act specifies the effect date; it is not an actor-specific power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the effective day and names that it is prescribed by regulations."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The granted forgiveness and prescribed effective day are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Rule-shape requires a gate edge from the gate provision to the gated rule; s. 9.2(2) says \"The forgiveness takes effect\" under subsection 9.2(1), but the rule has no subjectTo edge to CSFA-9.2-1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prescribed is linked to CSFA-D-PRESCRIBED."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed effective day",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-9.2-3",
+      "provision": "9.2(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions authorize the Minister to agree with a lender to purchase the loan for subsection (1) purposes."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is authorized to contract with a lender."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures purpose, counterparty and loan purchase."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Agreement purpose, lender, and loan made by lender appear."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, lender, and student loan links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-9.3-A",
+      "provision": "9.3(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions suspend interest for the same closed period and loan class."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "No-interest relief is an exemption."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Borrower on the prescribed student loan is the affected class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both dates, interest relief, and prescribed-loan limit are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Closed date range and prescribed loan class are present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, loan and prescribed links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Loan prescription under s. 15(1)(j)",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-9.3-B",
+      "provision": "9.3(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says no principal/interest amount is required to be paid; FR says payment may be deferred. Both point to a suspension of required payment during the same period."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The no-payment rule is modeled as an exemption."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Borrower on the prescribed student loan is the affected class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes the specified principal and interest amounts, date range, and prescribed loan class."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Date range and payment subject are retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantified amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, loan, and prescribed links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Loan prescription under s. 15(1)(j)",
+          "where": "CSFA Regulations",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-9.4",
+      "provision": "9.4",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions suspend interest for April 1, 2021 through March 31, 2023."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "No-interest relief is an exemption."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Borrower on a student loan is the affected class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both endpoints and no-interest treatment are exact."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The closed historical interval is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower and student loan links are present."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-20.1-1",
+      "provision": "20.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions cover borrowers who stopped full-time study in the prior six months and keep the same historic loan paragraph/date interval."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Interest relief is an exemption."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The qualified borrower is the affected class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the six-month lookback, historical 7(1)(a), November 1, 2019 version, and interest-free period."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger and period endpoint are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, loan, and full-time student links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Historical s. 7(1)(a) text and BIA 2019 s. 325 commencement date",
+          "where": "S-22.7 historical consolidation and BIA 2019",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "CSFA-20.1-2",
+      "provision": "20.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions cover cessation of part-time or full-time study within the six-month lookback and retain the same historic 7(1)(b) loan/date interval."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Interest relief is an exemption."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The qualified borrower is the affected class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the six-month lookback, historical 7(1)(b), November 1, 2019 version, and period endpoint."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both student types and the trigger/period are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, loan, part-time and full-time student links are present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Historical s. 7(1)(b) text and BIA 2019 s. 325 commencement date",
+          "where": "S-22.7 historical consolidation and BIA 2019",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    }
+  ],
+  "priorRunDisagreements": [
+    "CSFA-7-1.1.kind: this run finds wrong; the prior cross-family run described the kind as contestable.",
+    "CSFA-8-1.conditions and CSFA-8-2.conditions: this run records contestable endpoint scope; one prior cross-family run treated conditions as ok and another treated the inclusive endpoint as contestable.",
+    "CSFA-9.2-2.kind/overrides: this run finds the unsupported gate kind wrong and missing gate edge; prior runs called kind contestable and did not agree on edge status."
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "packetNotes": "Each packet contains full official EN and FR text for the host section, the rule record, linked definition records, block override neighbourhood, golden-case lookup (none for this block), and docs/error-patterns.md.",
+  "notCheckedMenu": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ]
+}

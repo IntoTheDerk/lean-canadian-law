@@ -83,8 +83,7 @@ you took before going further.
    edit generated files, and new machinery needs a proposal).
 2. ROADMAP.md (where your block sits and why).
 3. docs/rule-shape.md (the encoding contract; follow it exactly,
-   including its marked-gap conventions and its two known missing
-   rule kinds).
+   including its marked-gap conventions and the nine rule kinds).
 4. docs/rules-blocks.json (the block registry; find your block's
    entry, its scope, and its status).
 5. docs/design-plan.md and the Changelog entry of Dec 10, 2026
@@ -191,10 +190,10 @@ closure that the block itself defines.
   target is outside the block stays unencoded and says so; a
   provision only partly encoded says what is missing in its
   statement. Nothing is silently dropped.
-- If the block needs machinery the spec says does not exist
-  (the application-gate or saving rule kinds, a typed formula
-  field, structured thresholds), STOP. Do not improvise a
-  representation. Write the one-page proposal CONTRIBUTING.md
+- Use the existing `applicationGate` and `saving` rule kinds and
+  the typed `formula` and `amounts` fields where they apply.
+  If the block needs machinery the spec does not provide, STOP.
+  Write the one-page proposal CONTRIBUTING.md
   describes, post it as an issue, note it on your claim issue,
   and report to the human: the block is waiting on a machinery
   decision.

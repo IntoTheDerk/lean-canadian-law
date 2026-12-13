@@ -38,7 +38,9 @@ the question at pull request time.
 
 ## The record
 
-Each rule is a `CaLaw.Rules.Rule` with exactly these fields:
+Each `CaLaw.Rules.Rule` has these core fields. The record also
+has defaulted fields for formulas, amounts, definition links and
+typed conditions.
 
 - **id**: unique in the slice. Form: the Act prefix (`ITA` or
   `CC`), a hyphen, the provision designation flattened with
@@ -52,7 +54,7 @@ Each rule is a `CaLaw.Rules.Rule` with exactly these fields:
 - **sectionLabel**: the provision's section label in the
   structural layer, for example `"18"`. The kernel checks the
   section exists (`sectionsExist`).
-- **kind**: one of the seven kinds below.
+- **kind**: one of the nine rule kinds below.
 - **actor**: who bears the norm, in plain words ("a taxpayer
   computing income from a business or property", "the Minister").
   Definition rules carry `"the Act"`.
@@ -72,9 +74,11 @@ Each rule is a `CaLaw.Rules.Rule` with exactly these fields:
   that do not cross a marginal note: marginal notes interleave in
   the text layer and are not part of the provision.
 
-## The seven kinds
+## The nine rule kinds
 
-`RuleKind` in CaLaw/Rules.lean:
+[`RuleKind`](../CaLaw/Rules.lean) has the seven pilot kinds and
+two added in stage 1. The rule's kind describes what the
+provision does. Each override edge has its own `OverrideKind`.
 
 - **duty**: someone must do something (pay the tax, s. 2(1); keep
   records, s. 230(1)).
@@ -94,29 +98,23 @@ Each rule is a `CaLaw.Rules.Rule` with exactly these fields:
 - **exemption**: a class is taken out of a charge or a duty
   (s. 241(3), taking proceedings out of the confidentiality
   prohibitions).
+- **applicationGate**: the provision fixes when another rule
+  applies. For example, `DIV-83-2.2` gates the application of
+  subsection 83(2.1). Its `exception` edge points to that
+  subsection. A gate can also have a `subjectTo` edge, as in
+  the pilot's `ITA-245-4`. Choose the edge from the operative
+  words. The pilot used `definition` for that gate before
+  `applicationGate` existed.
+- **saving**: the provision preserves a right, power, status or
+  liability that another rule would otherwise affect. For
+  example, `BIA-68-16-S` preserves a court power. The rule has
+  kind `saving` and carries an `exception` edge naming the
+  preserved power as its target. Record the saving in the edge
+  note. The pilot's `CC-9` illustrates the edge convention.
 
-### Two kinds that do not exist yet
-
-The pilot's record names the strain plainly, and the fix is a
-proposal, not an improvisation:
-
-- **Application gate**: a provision that fixes when another rule
-  applies (the GAAR gate, s. 245(4)). Until a proposal adds the
-  kind, a gate is carried as a **definition** of the gated rule's
-  reach, with the strain recorded in the statement (the pilot's
-  ITA-245-4 is the worked example), and its edge to the gated
-  rule is a `subjectTo` override edge sitting on the gate
-  provision, where the gating words appear. Carrying a gate as an
-  **exemption** is an error: it invents an exempt class. The
-  pilot's first pass made it and the second reading caught it.
-- **Saving**: a provision that preserves a right, a power, or a
-  liability from the effect of another rule. Until a proposal
-  adds the kind, a saving is recorded as an **exception**
-  override edge on the preserving provision, whose target is the
-  thing preserved (a power, a right), with a note saying it is a
-  saving (the pilot's CC-9 contempt edge is the worked example).
-  Carrying a saving as a condition is an error: the pilot's first
-  pass made it and the second reading caught it.
+See [error patterns 13 and 14](error-patterns.md) for the checks
+against misclassifying a gate as an exemption or treating a
+saving as a condition.
 
 ## Override edges
 
@@ -279,9 +277,10 @@ ways, all visible in the published slice:
    chapeau is encoded; the listed amounts are not" (ITA-8-1,
    ITA-20-1); "the penalty amount is set by subsection (1.1),
    which is not encoded" (ITA-163-1).
-3. A provision carried under a convention (computation,
-   purpose, or gate carried as **definition**) with the strain
-   recorded in the statement or the edge note.
+3. A provision carried under a convention, with the strain
+   recorded in the statement or the edge note. For example,
+   the pilot carried a gate as a **definition**. New rules use
+   **applicationGate** for that case.
 
 Meaning that lives outside the statute book (a mental element
 fixed by case law, an amount set by ministerial publication) is
