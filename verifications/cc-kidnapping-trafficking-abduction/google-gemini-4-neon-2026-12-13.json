@@ -1,0 +1,2143 @@
+{
+  "block": "cc-kidnapping-trafficking-abduction",
+  "act": "Criminal Code (C-46)",
+  "layer": "cross-family-judge",
+  "layerNote": "The block's registry entry on main explicitly records 'same-family: Anthropic Claude (claude-opus-5-5) in Claude Code' (and generator header '# Drafter: Anthropic Claude (Claude Code, Opus 5.5)'); this judge is Google Gemini 4 Neon (different family), clearing the block's first cross-family verification.",
+  "who": "@muzammilrahimi (Google Gemini 4 Neon, independent blind bilingual cross-family judge)",
+  "model": "google/gemini-4-neon",
+  "date": "2026-12-13",
+  "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+  "scope": "40 of 40 rules, 320 of 320 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 40 rules (checkout d876e6a).",
+  "summary": {
+    "rulesJudged": 40,
+    "rulesAllOk": 18,
+    "fieldsJudged": 320,
+    "ok": 294,
+    "wrong": 0,
+    "missing": 17,
+    "contestable": 9,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 31,
+      "divergeSharedMeaning": 5,
+      "divergeEscalate": 4
+    },
+    "gaps": 10,
+    "escalations": 4
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date (lims:pit-date 2026-07-18)"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cc-kidnapping-trafficking-abduction-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 1,
+      "summary": "CC-279-1.1-a.2 [defLinks/D1] defined term 'guardian' is used in the provision text but its definition (CC-280-2) is not linked",
+      "unaccounted": [
+        "CC-279.01-3 [overrides/T1] trigger 'in the absence of' in the provision text is not covered by any override edge's words: ... habitually in the company of a person who is exploited is, in the absence of evidence to the contrary, proof that the person exercises cont...",
+        "CC-284 [defLinks/D1] defined term 'guardian' is used in the provision text but its definition (CC-280-2) is not linked",
+        "accounting: 40 rules, 3 unaccounted items"
+      ]
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py",
+      "exit": 0,
+      "summary": "design-rules: 76 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-279-1",
+      "provision": "279(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French versions agree on all elements of kidnapping and the three intent paragraphs (a)-(c); 'out of Canada' and 'à l’étranger' are standard Canadian legislative equivalents.",
+        "frenchAnchor": "Commet une infraction quiconque enlève une personne dans l’intention : a) soit de la faire séquestrer ou emprisonner contre son gré; b) soit de la faire illégalement envoyer ou transporter à l’étranger, contre son gré; c) soit de la détenir en vue de rançon ou de service, contre son gré."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the criminal offence of kidnapping.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every person' / 'quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all three intent branches, cross-references s. 279(1.1), and marks case-law and prose-condition gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the kidnapping actus reus and the disjunctive specific intents in paragraphs (a), (b), and (c).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 279(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No statutory calculation in s. 279(1).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 279(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition rule defines a term used in s. 279(1).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279-1.1-a",
+      "provision": "279(1.1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French agree on both firearm/criminal-organization triggers, indictable mode, life imprisonment, and the 5-year / 7-year minimums; 'second or subsequent offence' and 'en cas de récidive' are both governed by s. 279(1.2).",
+        "frenchAnchor": "a) s’il y a usage d’une arme à feu à autorisation restreinte ou d’une arme à feu prohibée lors de la perpétration de l’infraction, ou s’il y a usage d’une arme à feu lors de la perpétration de l’infraction et que celle-ci est perpétrée au profit ou sous la direction d’une organisation criminelle ou en association avec elle, de l’emprisonnement à perpétuité, la peine minimale étant : (i) de cinq ans, dans le cas d’une première infraction, (ii) de sept ans, en cas de récidive;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Pure punishment tier establishing liability to life imprisonment and mandatory minimums.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The statutory chapeau addresses the offender ('Every person who commits an offence under subsection (1) is guilty ... and liable'), not the sentencing court (contrast s. 279(1.21), which expressly names 'the court').",
+          "anchor": "Every person who commits an offence under subsection (1) is guilty of an indictable offence and liable"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the triggers, life maximum, 5-year/7-year minimums, external definitions relied on, and prose-condition debt.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory tiering conditions in subparagraphs (i) and (ii) that distinguish the 5-year minimum ('in the case of a first offence') from the 7-year minimum ('in the case of a second or subsequent offence').",
+          "anchor": "(i) in the case of a first offence, five years, and (ii) in the case of a second or subsequent offence, seven years;"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures both numeric mandatory minimums (5 years and 7 years); life imprisonment is non-numeric.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 279(1.1)(a).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links to in-block rules CC-279-1.2 and CC-279-1.3 governing second or subsequent offences.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279-1.1-a.1",
+      "provision": "279(1.1)(a.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match exactly on any other firearm-use kidnapping case, life imprisonment, and the 4-year minimum.",
+        "frenchAnchor": "a.1) dans les autres cas où il y a usage d’une arme à feu lors de la perpétration de l’infraction, de l’emprisonnement à perpétuité, la peine minimale étant de quatre ans;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Punishment tier for other firearm-use kidnapping offences.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The statutory chapeau subject is the offender ('Every person who commits an offence under subsection (1)'), not the sentencing court.",
+          "anchor": "Every person who commits an offence under subsection (1) is guilty of an indictable offence and liable"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the residual firearm tier, life imprisonment, and 4-year minimum.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the s. 279(1) offence, firearm use, and exclusion of paragraph (a).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures the 4-year mandatory minimum; life imprisonment is non-numeric.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; 'in any other case' is a residual paragraph branch.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies; 'firearm' is defined outside the block in s. 2.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279-1.1-a.2",
+      "provision": "279(1.1)(a.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French agree on victim age under 16, life imprisonment, 5-year minimum, and the carve-out for a parent ('le père, la mère'), guardian, or person with lawful care or charge; French makes explicit ('auquel cas il n’y a pas de peine minimale') what English conveys with 'unless'.",
+        "frenchAnchor": "a.2) si la personne visée aux alinéas (1)a), b) ou c) est âgée de moins de seize ans, de l’emprisonnement à perpétuité, la peine minimale étant de cinq ans, sauf si le père, la mère, le tuteur ou une personne ayant la garde ou la charge légale de la personne visée par l’un de ces alinéas commet l’infraction, auquel cas il n’y a pas de peine minimale;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Punishment tier for kidnapping a person under 16.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The statutory chapeau subject is the offender ('Every person who commits an offence under subsection (1)'), not the sentencing court.",
+          "anchor": "Every person who commits an offence under subsection (1) is guilty of an indictable offence and liable"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the under-16 tier, parent/guardian carve-out, unaddressed interaction with paragraphs (a) and (a.1), and scope limit of s. 280(2).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the s. 279(1) offence, under-16 victim requirement, and the internal carve-out for parent/guardian/lawful care or charge.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Captures the 5-year minimum term but omits the statutory victim age threshold of 16 years ('under 16 years of age').",
+          "anchor": "if the person referred to in paragraph (1)(a), (b) or (c) is under 16 years of age"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'unless' clause is an internal carve-out within paragraph (a.2), properly placed in conditions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly empty because s. 280(2)'s definition of 'guardian' applies only to ss. 280 to 283.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279-1.1-b",
+      "provision": "279(1.1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match exactly on the residual kidnapping punishment of life imprisonment.",
+        "frenchAnchor": "b) dans les autres cas, de l’emprisonnement à perpétuité."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Residual punishment tier.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The statutory chapeau subject is the offender ('Every person who commits an offence under subsection (1)'), not the sentencing court.",
+          "anchor": "Every person who commits an offence under subsection (1) is guilty of an indictable offence and liable"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the residual indictable life imprisonment punishment with no minimum.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures s. 279(1) commission and non-application of paragraphs (a), (a.1), and (a.2).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Life imprisonment is non-numeric.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279-1.2",
+      "provision": "279(1.2)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "At exactly 10 years (excluding time in custody), the English exclusion ('if 10 years have elapsed', >= 10 years) excludes the prior conviction (avoiding the 7-year minimum), whereas the French ('précédant de plus de dix ans', > 10 years) still counts it. Under R. v. Daoust, the two comparators directly conflict on a penal mandatory minimum and require escalation.",
+        "frenchAnchor": "Toutefois, il n’est pas tenu compte des condamnations précédant de plus de dix ans la condamnation à l’égard de laquelle la peine doit être déterminée, compte non tenu du temps passé sous garde."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/qualification rule defining earlier offences for s. 279(1.1)(a), properly typed as definition per rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes paragraphs (a)-(c), the 10-year lapse excluding time in custody, and transparently flags the English/French boundary divergence.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The second condition commits to the English boundary ('10 years have not elapsed', i.e. < 10 years) over the French boundary ('précédant de plus de dix ans', under which an earlier conviction at exactly 10 years still counts); while defensible under penal strict construction, the bilingual conflict is unresolved.",
+          "anchor": "Toutefois, il n’est pas tenu compte des condamnations précédant de plus de dix ans la condamnation à l’égard de laquelle la peine doit être déterminée, compte non tenu du temps passé sous garde."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately captures the 10-year lookback threshold.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed arithmetic formula; prose conditions marked debt.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly records the deeming edge ('that offence is to be considered as an earlier offence') with targetEncoded = false.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits in-block definition rule CC-279-1.3, which is expressly enacted 'For the purposes of subsection (1.2)' to govern what counts as an earlier conviction (sequence of convictions only).",
+          "anchor": "(1.3) For the purposes of subsection (1.2), the only question to be considered is the sequence of convictions"
+        }
+      }
+    },
+    {
+      "rule": "CC-279-1.21",
+      "provision": "279(1.21)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English ('shall take into account the age and vulnerability') and French ('prend en considération l’âge et le degré de vulnérabilité') impose the same mandatory sentencing duty.",
+        "frenchAnchor": "Le tribunal qui inflige une peine en application de l’alinéa (1.1)a.2) prend en considération l’âge et le degré de vulnérabilité de la victime."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory sentencing duty ('shall take into account').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the court' / 'Le tribunal' imposing a sentence under s. 279(1.1)(a.2).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states the duty.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the triggering sentencing context under s. 279(1.1)(a.2).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279-1.3",
+      "provision": "279(1.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match completely on considering only the sequence of convictions and disregarding the sequence of commission of offences.",
+        "frenchAnchor": "Pour l’application du paragraphe (1.2), il est tenu compte de l’ordre des déclarations de culpabilité et non de l’ordre de perpétration des infractions, ni du fait qu’une infraction a été commise avant ou après une déclaration de culpabilité."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Interpretive/scope rule clarifying how s. 279(1.2) operates, carried as definition per rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures the entire provision.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No further factual conditions beyond the scope qualifier in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording in the operative text of either version.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used here.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279-2",
+      "provision": "279(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match on all elements of forcible confinement, hybrid prosecution mode, and the 10-year indictable maximum.",
+        "frenchAnchor": "Quiconque, sans autorisation légitime, séquestre, emprisonne ou saisit de force une autre personne est coupable : a) soit d’un acte criminel et passible d’un emprisonnement maximal de dix ans; b) soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the hybrid criminal offence of forcible confinement.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the offence, both prosecution modes, 10-year maximum, case-law gaps, and prose-condition debt.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the conduct verbs and absence of lawful authority.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the statutory 10-year maximum term of imprisonment on indictment.",
+          "anchor": "liable to imprisonment for a term not exceeding ten years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.01-1-a",
+      "provision": "279.01(1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match on all trafficking conduct verbs, exploitative purpose, aggravating acts (kidnapping, aggravated assault, aggravated sexual assault, causing death), life imprisonment, and the 5-year minimum.",
+        "frenchAnchor": "Quiconque recrute, transporte, transfère, reçoit, détient, cache ou héberge une personne, ou exerce un contrôle, une direction ou une influence sur les mouvements d’une personne, en vue de l’exploiter ou de faciliter son exploitation commet une infraction passible, sur déclaration de culpabilité par voie de mise en accusation : a) s’il enlève la personne, se livre à des voies de fait graves ou à une agression sexuelle grave sur elle ou cause sa mort lors de la perpétration de l’infraction, d’un emprisonnement à perpétuité, la peine minimale étant de cinq ans;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the aggravated trafficking in persons offence and its punishment tier.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every person' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all conduct, purpose, aggravating acts, life max, 5-year minimum, external references, and gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all three cumulative statutory elements completely.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures the 5-year mandatory minimum; life imprisonment is non-numeric.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links to both in-block definitions of exploitation (CC-279.04-1 and CC-279.04-3).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.01-1-b",
+      "provision": "279.01(1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match on the non-aggravated trafficking punishment of up to 14 years imprisonment with a 4-year minimum.",
+        "frenchAnchor": "b) dans les autres cas, d’un emprisonnement maximal de quatorze ans, la peine minimale étant de quatre ans."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the non-aggravated trafficking in persons offence branch.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every person' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the residual indictable trafficking tier with 14-year max and 4-year min.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trafficking conduct, exploitative purpose, and non-application of paragraph (a).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Captures the 4-year minimum term but omits the statutory 14-year maximum term of imprisonment in the same paragraph.",
+          "anchor": "to imprisonment for a term of not more than 14 years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links to CC-279.04-1 and CC-279.04-3.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.01-2",
+      "provision": "279.01(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French agree that consent to the activity forming the subject-matter of a s. 279.01(1) charge is invalid; French omits an explicit reference to subsection (1) because it is the sole offence in s. 279.01.",
+        "frenchAnchor": "Ne constitue pas un consentement valable le consentement aux actes à l’origine de l’accusation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Subsection (2) does not define 'consent'; it bars/invalidates the consent defence for charges under s. 279.01(1), functioning as an applicationGate (or prohibition) rather than a definition, and no convention strain is recorded per rule-shape.md.",
+          "anchor": "No consent to the activity that forms the subject-matter of a charge under subsection (1) is valid."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Consistent with the chosen definition/statute-level rule framing.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the rule and notes the case-law gap on consent.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Scope to charges under s. 279.01(1) is carried in the statement, consistent with other statute-level rules in the block.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override words (such as 'notwithstanding' or 'except') appear in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term appears in s. 279.01(2).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.01-3",
+      "provision": "279.01(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French agree completely on the rebuttable evidentiary presumption applying to ss. 279.01(1) and 279.011(1).",
+        "frenchAnchor": "Pour l’application du paragraphe (1) et du paragraphe 279.011(1), la preuve qu’une personne qui n’est pas exploitée vit avec une personne exploitée ou se trouve habituellement en sa compagnie constitue, sauf preuve contraire, la preuve qu’elle exerce un contrôle, une direction ou une influence sur les mouvements de cette personne en vue de l’exploiter ou de faciliter son exploitation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory deeming/presumption rule carried as definition per rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the presumption, its scope across ss. 279.01(1) and 279.011(1), and prose-condition debt.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the foundational living-with/habitual-company evidence and the absence of evidence to the contrary.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Per rule-shape.md, a provision that directs one thing be treated as another (here, treating cohabitation/habitual company as proof of control/direction/influence for the purpose of exploitation, absent contrary evidence) requires a deeming override edge with targetEncoded = false.",
+          "anchor": "is, in the absence of evidence to the contrary, proof that the person exercises control, direction or influence over the movements of that person for the purpose of exploiting them or facilitating their exploitation."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links to CC-279.04-1 and CC-279.04-3 for 'exploited'/'exploiting'/'exploitation'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.011-1-a",
+      "provision": "279.011(1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French agree on all conduct verbs, victim age under 18, exploitative purpose, aggravating acts, life imprisonment, and the 6-year minimum.",
+        "frenchAnchor": "Quiconque recrute, transporte, transfère, reçoit, détient, cache ou héberge une personne âgée de moins de dix-huit ans, ou exerce un contrôle, une direction ou une influence sur les mouvements d’une telle personne, en vue de l’exploiter ou de faciliter son exploitation commet une infraction passible, sur déclaration de culpabilité par voie de mise en accusation : a) d’un emprisonnement à perpétuité, la peine minimale étant de six ans, s’il enlève la personne, se livre à des voies de fait graves ou une agression sexuelle grave sur elle ou cause sa mort lors de la perpétration de l’infraction;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the aggravated child-trafficking offence and punishment tier.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every person' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all elements, life max, 6-year minimum, external references, and gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures conduct targeting a person under 18, exploitative purpose, and aggravating acts.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Captures the 6-year mandatory minimum but omits the statutory victim age threshold of 18 years ('under the age of eighteen years').",
+          "anchor": "a person under the age of eighteen years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links to CC-279.04-1 and CC-279.04-3.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.011-1-b",
+      "provision": "279.011(1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match on the residual child-trafficking punishment of up to 14 years imprisonment with a 5-year minimum.",
+        "frenchAnchor": "b) dans les autres cas, d’un emprisonnement maximal de quatorze ans, la peine minimale étant de cinq ans."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the non-aggravated child-trafficking offence branch.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every person' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the residual tier with 14-year max and 5-year min.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures conduct targeting a person under 18, exploitative purpose, and non-application of paragraph (a).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Captures the 5-year minimum term but omits both the statutory 14-year maximum term of imprisonment and the 18-year victim age threshold.",
+          "anchor": "to imprisonment for a term of not more than fourteen years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links to CC-279.04-1 and CC-279.04-3.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.011-2",
+      "provision": "279.011(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French agree that consent to the activity forming the subject-matter of a s. 279.011(1) charge is invalid; French omits an explicit reference to subsection (1) because it is the sole offence in s. 279.011.",
+        "frenchAnchor": "Ne constitue pas un consentement valable le consentement aux actes à l’origine de l’accusation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Subsection (2) bars/invalidates the consent defence for charges under s. 279.011(1) rather than defining 'consent', functioning as an applicationGate (or prohibition) with no convention strain recorded per rule-shape.md.",
+          "anchor": "No consent to the activity that forms the subject-matter of a charge under subsection (1) is valid."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Consistent with the chosen definition/statute-level rule framing.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the rule and notes the case-law gap on consent.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Scope to charges under s. 279.011(1) is carried in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override words appear in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term appears in s. 279.011(2).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.02-1",
+      "provision": "279.02(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English ('receives a financial or other material benefit') and French ('bénéficie d’un avantage matériel, notamment pécuniaire') are idiomatic Canadian legislative equivalents; knowledge, predicate offence s. 279.01(1), hybrid mode, and 10-year max match.",
+        "frenchAnchor": "Quiconque bénéficie d’un avantage matériel, notamment pécuniaire, qu’il sait provenir ou avoir été obtenu, directement ou indirectement, de la perpétration de l’infraction visée au paragraphe 279.01(1) est coupable : a) soit d’un acte criminel passible d’un emprisonnement maximal de dix ans; b) soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the hybrid material-benefit trafficking offence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every person' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states conduct, knowledge, predicate offence, hybrid punishment, gaps, and prose-condition debt.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures receipt of benefit and knowledge of direct or indirect derivation from a s. 279.01(1) offence.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the statutory 10-year maximum term of imprisonment on indictment.",
+          "anchor": "liable to imprisonment for a term of not more than 10 years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not directly use 'exploits'; relies on s. 279.01(1) by reference, which links to CC-279.04-1 and CC-279.04-3.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.02-2",
+      "provision": "279.02(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French agree on all elements, predicate offence s. 279.011(1), indictable-only mode, 14-year maximum, and 2-year minimum.",
+        "frenchAnchor": "Quiconque bénéficie d’un avantage matériel, notamment pécuniaire, qu’il sait provenir ou avoir été obtenu, directement ou indirectement de la perpétration de l’infraction visée au paragraphe 279.011(1) commet une infraction passible, sur déclaration de culpabilité par voie de mise en accusation, d’un emprisonnement maximal de quatorze ans, la peine minimale étant de deux ans."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the indictable child-trafficking material-benefit offence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Everyone' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states elements, 14-year max, 2-year min, gaps, and prose-condition debt.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures receipt of benefit and knowledge of direct or indirect derivation from a s. 279.011(1) offence.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Captures the 2-year mandatory minimum but omits the statutory 14-year maximum term of imprisonment.",
+          "anchor": "liable to imprisonment for a term of not more than 14 years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not directly use 'exploits'; relies on s. 279.011(1) by reference.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.03-1",
+      "provision": "279.03(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English limits the offence to travel, identity, or immigration documents belonging to or establishing the identity/status of 'another person', whereas French reads 'd’une personne' without excluding the accused's own documents. Under R. v. Daoust, the narrower English reading ('another person') is the shared meaning, aligned with legislative purpose and penal strict construction.",
+        "frenchAnchor": "tout document de voyage d’une personne ou tout document pouvant établir ou censé établir l’identité ou le statut d’immigrant d’une personne"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the hybrid document-withholding/destroying trafficking offence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every person' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the offence, hybrid punishment, gaps, prose debt, and notes the French 'd’une personne' divergence.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both conduct and purpose elements and properly adopts the Daoust narrower shared meaning ('another person').",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the statutory 5-year maximum term of imprisonment on indictment.",
+          "anchor": "liable to imprisonment for a term of not more than five years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not directly use 'exploits'; relies on s. 279.01(1) by reference.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.03-2",
+      "provision": "279.03(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same divergence as s. 279.03(1): English requires the document to belong to or concern 'another person', while French reads 'd’une personne'. Under R. v. Daoust, the narrower English meaning ('another person') is the shared meaning.",
+        "frenchAnchor": "tout document de voyage d’une personne ou tout document pouvant établir ou censé établir l’identité ou le statut d’immigrant d’une personne"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the indictable child-trafficking document-withholding/destroying offence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Everyone' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states elements, 10-year max, 1-year min, gaps, prose debt, and notes the French 'd’une personne' divergence.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures conduct and purpose elements and properly adopts the Daoust narrower shared meaning ('another person').",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Captures the 1-year mandatory minimum but omits the statutory 10-year maximum term of imprisonment.",
+          "anchor": "liable to imprisonment for a term of not more than 10 years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not directly use 'exploits'; relies on s. 279.011(1) by reference.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.04-1",
+      "provision": "279.04(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'if they failed to provide, or offer to provide, the labour or service' covers passive failure/omission and repeats 'offer to provide', whereas FR 'qu’un refus de sa part' refers more narrowly to a refusal on the victim's part and FR 'mettrait en danger' renders EN 'would be threatened'. Under R. v. Daoust, the shared meaning covers refusal/non-compliance creating a reasonable belief of danger to safety.",
+        "frenchAnchor": "qu’un refus de sa part mettrait en danger sa sécurité ou celle d’une personne qu’elle connaît."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition of exploitation.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 279.04(1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the statutory conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-279.04-4.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.04-2",
+      "provision": "279.04(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR present indicative 'le tribunal tient compte' conveys the mandatory duty in EN 'the Court must consider' (as amended 2026, c. 19, s. 35); para (c) 'abus de pouvoir ou de confiance' idiomatically renders 'abused a position of trust, power or authority' and para (d) 'comportement autoritaire ou contrôlant' renders 'controlling or directive behaviour'.",
+        "frenchAnchor": "Pour déterminer si un accusé exploite un plaignant au titre du paragraphe (1), le tribunal tient compte du contexte, notamment de la nature de la relation entre l’accusé et le plaignant et, s’il y en a preuve, des faits suivants :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the court.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the Court' / 'le tribunal'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 279.04(2).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the context and evidentiary trigger.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links in-block exploitation definition.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.04-3",
+      "provision": "279.04(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align on exploitation by causing organ or tissue removal through deception, force, threat of force, or other coercion ('un organe ou des tissus' idiomatically matches 'an organ or tissue').",
+        "frenchAnchor": "Pour l’application des articles 279.01 à 279.03, une personne en exploite une autre si elle l’amène, par la tromperie ou la menace ou l’usage de la force ou de toute autre forme de contrainte, à se faire prélever un organe ou des tissus."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition of organ/tissue exploitation.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 279.04(3).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures deception/force/threat/coercion causing organ or tissue removal.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional in-block definition required.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.04-4",
+      "provision": "279.04(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Exact equivalence: 'for greater certainty' / 'Il est entendu que' and 'includes their psychological safety' / 'vise également sa sécurité psychologique'.",
+        "frenchAnchor": "Il est entendu que, pour l’application du présent article, la sécurité d’une personne vise également sa sécurité psychologique."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Clarifying definition of safety.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 279.04(4).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional scope clarification.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "forGreaterCertainty edge targeting 279.04(1) is present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition needed.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.1-1",
+      "provision": "279.1(1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Multi-directional divergence on core elements of hostage taking (life imprisonment): (1) EN narrows the target of inducement to 'any person, other than the hostage', whereas FR 'une personne' omits 'other than the hostage'; (2) FR omits 'or cause to be committed' ('à faire ou à omettre de faire quelque chose'); (3) in para (b), FR uses 'menace de causer la mort de cette autre personne ou de la blesser' (active voice, omitting EN 'utters, conveys or causes any person to receive a threat' and passive 'will be caused', and using 'blesser' instead of the s. 2 defined term 'lésions corporelles' for EN 'bodily harm'). Because EN is narrower on element (1) while FR is narrower on elements (2) and (3), escalate under R. v. Daoust Step 2.",
+        "frenchAnchor": "dans l’intention d’amener une personne, ou un groupe de personnes, un État ou une organisation internationale ou intergouvernementale à faire ou à omettre de faire quelque chose comme condition, expresse ou implicite, de la libération de l’otage"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition of taking a person hostage.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 279.1(1) and notes bilingual discrepancies.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures actus reus and intent conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.1-2-a",
+      "provision": "279.1(2)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the indictable offence, firearm/criminal-organization triggers, life maximum, and 5-year/7-year minimum punishments ('en cas de récidive' corresponding to 'in the case of a second or subsequent offence').",
+        "frenchAnchor": "Quiconque commet une prise d’otage est coupable d’un acte criminel passible : a) s’il y a usage d’une arme à feu à autorisation restreinte ou d’une arme à feu prohibée lors de la perpétration de l’infraction"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence and punishment tier in one sentence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 279.1(2)(a).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures firearm/criminal-organization triggers.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 5-year and 7-year minimums.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-279.1-1, CC-279.1-2.1, CC-279.1-2.2.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.1-2-a.1",
+      "provision": "279.1(2)(a.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Exact match on residual firearm tier: life imprisonment and 4-year minimum punishment.",
+        "frenchAnchor": "a.1) dans les autres cas où il y a usage d’une arme à feu lors de la perpétration de l’infraction, de l’emprisonnement à perpétuité, la peine minimale étant de quatre ans;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence and punishment tier.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 279.1(2)(a.1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures residual firearm-use conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 4-year minimum.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-279.1-1.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.1-2-b",
+      "provision": "279.1(2)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Exact match on residual hostage-taking tier: imprisonment for life with no minimum punishment.",
+        "frenchAnchor": "b) dans les autres cas, de l’emprisonnement à perpétuité."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Residual hostage-taking offence tier.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 279.1(2)(b).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures residual conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Life imprisonment is non-numeric.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-279.1-1.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-279.1-2.1",
+      "provision": "279.1(2.1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Direct boundary conflict on the 10-year lookback for mandatory-minimum recidivism: EN 'if 10 years have elapsed' excludes an earlier conviction at >= 10 years, whereas FR 'précédant de plus de dix ans' excludes only convictions > 10 years earlier. At exactly 10 years (excluding time in custody), EN excludes the earlier offence (5-year minimum) while FR counts it (7-year minimum). Escalate under R. v. Daoust Step 2 / strict construction of penal statutes.",
+        "frenchAnchor": "Toutefois, il n’est pas tenu compte des condamnations précédant de plus de dix ans la condamnation à l’égard de laquelle la peine doit être déterminée, compte non tenu du temps passé sous garde."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/qualification definition rule.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 279.1(2.1) and notes the bilingual divergence.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures predicate convictions and 10-year lapse.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures the 10-year lookback.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge present with targetEncoded = false.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Missing in-block definition link to CC-279.1-2.2 (s. 279.1(2.2)), which explicitly governs s. 279.1(2.1) by defining how 'earlier' convictions are determined (sequence of convictions only).",
+          "anchor": "For the purposes of subsection (2.1), the only question to be considered is the sequence of convictions"
+        }
+      }
+    },
+    {
+      "rule": "CC-279.1-2.2",
+      "provision": "279.1(2.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align on considering only the sequence of convictions, not the sequence of commission of offences or whether an offence occurred before or after a conviction.",
+        "frenchAnchor": "Pour l’application du paragraphe (2.1), il est tenu compte de l’ordre des déclarations de culpabilité et non de l’ordre de perpétration des infractions, ni du fait qu’une infraction a été commise avant ou après une déclaration de culpabilité."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Interpretive definition rule.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 279.1(2.2).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional scope rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-280-1",
+      "provision": "280(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on every element and penalty ('son père ou de sa mère' is the established Criminal Code French equivalent of 'the parent').",
+        "frenchAnchor": "Quiconque, sans autorisation légitime, enlève ou fait enlever une personne âgée de moins de seize ans, de la possession et contre la volonté de son père ou de sa mère, d’un tuteur ou de toute autre personne qui en a la garde ou la charge légale"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Hybrid criminal offence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every person' / 'Quiconque'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 280(1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all elements of s. 280(1).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omitted statutory numeric thresholds from amounts: victim age cutoff of 16 years ('under the age of 16 years') and maximum indictable imprisonment of 5 years ('not more than five years'), even though this block populates amounts for minimum terms and the 10-year lapse.",
+          "anchor": "under the age of 16 years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-280-2.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-280-2",
+      "provision": "280(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align on the inclusive definition of guardian/tuteur for ss. 280 to 283 ('la garde ou la surveillance' idiomatically renders 'custody or control' in Criminal Code child-care provisions).",
+        "frenchAnchor": "Au présent article et aux articles 281 à 283, tuteur s’entend notamment de toute personne qui en droit ou de fait a la garde ou la surveillance d’une autre personne."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition of guardian.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 280(2).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-281",
+      "provision": "281",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires that the accused 'unlawfully takes, entices away, conceals, detains, receives or harbours', whereas FR omits any equivalent of 'unlawfully'. Under R. v. Daoust, the narrower EN version requiring unlawful conduct is the shared meaning of the offence, which the encoded rule properly follows.",
+        "frenchAnchor": "enlève, entraîne, retient, reçoit, cache ou héberge cette personne avec l’intention de priver de la possession de celle-ci"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Hybrid criminal offence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches non-parent/guardian offender.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 281 and notes FR omission of 'unlawfully'.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all elements of s. 281.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omitted statutory numeric thresholds from amounts: victim age cutoff of 14 years ('under the age of 14 years') and maximum indictable imprisonment of 10 years ('not more than 10 years').",
+          "anchor": "under the age of 14 years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-280-2.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-282-1",
+      "provision": "282(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align on parental/guardian abduction under age 14 in contravention of a Canadian custody or parenting order and the hybrid penalty (max 10 years indictable).",
+        "frenchAnchor": "enlève, entraîne, retient, reçoit, cache ou héberge cet enfant en contravention avec une ordonnance de garde ou une ordonnance parentale rendue par un tribunal au Canada"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Hybrid criminal offence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches parent/guardian/person with lawful care or charge.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 282(1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all elements of s. 282(1).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omitted statutory numeric thresholds from amounts: victim age cutoff of 14 years ('under the age of 14 years') and maximum indictable imprisonment of 10 years ('not exceeding ten years').",
+          "anchor": "under the age of 14 years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-280-2.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-282-2",
+      "provision": "282(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Exact match on conviction for s. 283 when a s. 282(1) count fails solely because the accused did not believe a valid custody or parenting order existed.",
+        "frenchAnchor": "l’accusé peut cependant être reconnu coupable de l’infraction prévue à l’article 283 s’il y a preuve de cette dernière."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power of court to convict of s. 283.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the court trying a s. 282(1) count.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 282(2).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the acquittal-on-order-belief trigger and proof of s. 283.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-283-1",
+      "provision": "283(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on parental/guardian abduction under age 14 regardless of whether a s. 282(1) order exists, and on the hybrid penalty (max 10 years indictable).",
+        "frenchAnchor": "qu’il y ait ou non une ordonnance visée au paragraphe 282(1) à l’égard de cet enfant, dans l’intention de priver de la possession de celui-ci"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Hybrid criminal offence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches parent/guardian/person with lawful care or charge.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 283(1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all elements of s. 283(1).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omitted statutory numeric thresholds from amounts: victim age cutoff of 14 years ('under the age of 14 years') and maximum indictable imprisonment of 10 years ('not exceeding ten years').",
+          "anchor": "under the age of 14 years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-280-2.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-283-2",
+      "provision": "283(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Exact match on requirement of Attorney General (or instructed counsel) consent before commencing proceedings under s. 283(1).",
+        "frenchAnchor": "Aucune poursuite ne peut être engagée en vertu du paragraphe (1) sans le consentement du procureur général ou d’un avocat qu’il mandate à cette fin."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Procedural prerequisite/duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches prosecutor/person commencing proceedings.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 283(2).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures AG consent requirement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General is external (s. 2).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-284",
+      "provision": "284",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Two divergences: (1) EN extends valid consent to any 'other person having the lawful possession, care or charge', whereas FR ('l’autre personne qui avait la garde ou la charge légale') omits 'lawful possession', creating a narrower defence (broader liability) in FR that requires R. v. Daoust Step 2 / strict penal construction resolution; (2) EN says 'any young person' (undefined), whereas FR specifies 'la personne âgée de moins de quatorze ans en question' (aligning with the under-14 scope of ss. 281-283).",
+        "frenchAnchor": "le père, la mère, le tuteur ou l’autre personne qui avait la garde ou la charge légale de la personne âgée de moins de quatorze ans en question a consenti aux actes reprochés."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory defence / exemption.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches accused charged under ss. 281-283.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 284 and notes FR differences.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures ss. 281-283 scope and consent element.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in EN.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edges targeting 281, 282(1), 283(1) present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly empty because s. 280(2) applies only to ss. 280-283.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-285",
+      "provision": "285",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Three textual divergences: (1) EN enumerates 'the taking, enticing away, concealing, detaining, receiving or harbouring', omitting 'causes to be taken' from s. 280(1), whereas FR 'les actes reprochés' covers all actus reus verbs in ss. 280-283 including 'fait enlever'; (2) EN 'danger of imminent harm' vs FR 'un danger imminent' (omits 'harm'); (3) EN 'was escaping from danger of imminent harm' vs FR 'fuyait pour se protéger d’un tel danger' (adds purposive 'pour se protéger'). Both versions share the core imminent-danger defence and identically limit 'if the court is satisfied' / 'si le tribunal est convaincu' to the first branch.",
+        "frenchAnchor": "si le tribunal est convaincu que les actes reprochés étaient nécessaires pour protéger la jeune personne en question d’un danger imminent ou si l’accusé fuyait pour se protéger d’un tel danger."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory defence / exemption.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches accused charged under ss. 280-283.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 285.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both imminent-harm branches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edges targeting 280(1), 281, 282(1), 283(1) present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-286",
+      "provision": "286",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match in barring any defence based on the young person consenting to or suggesting the accused's conduct/acts in proceedings under ss. 280 to 283.",
+        "frenchAnchor": "Dans les procédures portant sur une infraction visée aux articles 280 à 283, ne constitue pas une défense le fait que la jeune personne a consenti aux actes posés par l’accusé ou les a suggérés."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Section 286 bars a defence in criminal proceedings under ss. 280-283 rather than defining a term, computation, purpose, or scope; 'prohibition' (something may not happen, cf. CC s. 9 in docs/rule-shape.md) fits better than 'definition'.",
+          "anchor": "it is not a defence to any charge"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches chosen statute-level framing.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 286.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions is empty despite the express applicability scope ('In proceedings in respect of an offence under sections 280 to 283') and the excluded defence fact ('that a young person consented to or suggested any conduct of the accused'), unlike CC-284 and CC-285 which encode the ss. 280-283 proceeding trigger in conditions.",
+          "anchor": "In proceedings in respect of an offence under sections 280 to 283"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition applies.",
+          "anchor": ""
+        }
+      }
+    }
+  ],
+  "gaps": [
+    "Systematic omission of maximum imprisonment terms from `amounts` across ss. 279(2) (10 years), 279.01(1)(b) (14 years), 279.011(1)(b) (14 years), 279.02(1) (10 years), 279.02(2) (14 years), 279.03(1) (5 years), and 279.03(2) (10 years), even while mandatory minimums are encoded in `amounts` on the same provisions.",
+    "Systematic omission of statutory victim age thresholds from `amounts` in s. 279(1.1)(a.2) (under 16 years) and s. 279.011(1)(a)-(b) (under 18 years).",
+    "Missing deeming override edge on CC-279.01-3 for the statutory rebuttable presumption in s. 279.01(3).",
+    "Missing defLink from CC-279-1.2 to in-block interpretive rule CC-279-1.3 (which expressly governs s. 279(1.2)).",
+    "External Criminal Code definitions relied on by ss. 279-279.03 without in-block definition rules: s. 2 ('every one'/'person', 'firearm', 'criminal organization'), s. 84(1) ('restricted firearm', 'prohibited firearm'), s. 467.1(1) ('criminal organization'), s. 268 ('aggravated assault'), s. 273 ('aggravated sexual assault'), and the predicate offences referenced in s. 279(1.2)(b)-(c) (ss. 85(1)-(2), 220, 236, 239, 244, 244.2, 272, 273, 344, 346).",
+    "Systematic omission in amounts across CC-280-1, CC-281, CC-282-1, and CC-283-1: victim age cutoffs (16 years in s. 280(1); 14 years in ss. 281, 282(1), 283(1)) and maximum indictable imprisonment terms (5 years in s. 280(1); 10 years in ss. 281, 282(1), 283(1)) are left out of the structured amounts field even though minimum terms and the 10-year recidivism lapse are populated.",
+    "CC-279.1-2.1 omits in-block definition link CC-279.1-2.2 (s. 279.1(2.2)), which directly governs how earlier convictions are sequenced for s. 279.1(2.1).",
+    "External statutory definitions relied on by reference outside this slice: bodily harm, firearm, criminal organization, Attorney General (s. 2); restricted firearm, prohibited firearm (s. 84(1)); listed predicate offences in s. 279.1(2.1)(b)-(c) (ss. 85(1)/(2), 220, 236, 239, 244, 244.2, 272, 273, 344, 346); custody order and parenting order under federal/provincial family law (ss. 282-283).",
+    "Undefined statutory and case-law terms in ss. 279.04, 279.1, and 280-286: labour or a service, organ or tissue (s. 279.04); confines, imprisons, forcibly seizes, detains (s. 279.1(1)); lawful authority, possession, lawful care or charge, unlawfully, imminent harm, young person (undefined in Part VIII EN text for ss. 284-286), and guardian in s. 284 (outside s. 280(2)'s express scope of ss. 280 to 283).",
+    "Prose conditions across rules 20..39 remain marked debt under Design Plan v2 (pending typed Cond predicates)."
+  ],
+  "escalations": [
+    {
+      "rule": "CC-279-1.2",
+      "field": "conditions",
+      "readingA": "English text ('if 10 years have elapsed', >= 10 years excluding custody time) excludes a prior conviction at exactly 10 years, sparing the offender the 7-year mandatory minimum (aligned with strict construction of penal statutes).",
+      "readingB": "French text ('précédant de plus de dix ans', > 10 years excluding custody time) still counts a prior conviction at exactly 10 years as an earlier offence triggering the 7-year minimum."
+    },
+    {
+      "rule": "CC-279.1-1",
+      "field": "statement",
+      "readingA": "English text of s. 279.1(1): narrows the target of inducement to 'any person, other than the hostage', includes 'or cause to be committed', covers 'utters, conveys or causes any person to receive a threat' with passive 'will be caused', and uses defined term 'bodily harm'.",
+      "readingB": "French text of s. 279.1(1): omits 'other than the hostage' ('une personne'), omits 'or cause to be committed' and 'causes any person to receive a threat', uses active 'menace de causer la mort ... ou de la blesser' instead of 'lésions corporelles'."
+    },
+    {
+      "rule": "CC-279.1-2.1",
+      "field": "conditions",
+      "readingA": "English text ('if 10 years have elapsed', >= 10 years excluding custody time) excludes a prior conviction at exactly 10 years (5-year mandatory minimum).",
+      "readingB": "French text ('précédant de plus de dix ans', > 10 years excluding custody time) still counts a prior conviction at exactly 10 years as an earlier offence (7-year mandatory minimum)."
+    },
+    {
+      "rule": "CC-284",
+      "field": "statement",
+      "readingA": "English text of s. 284 extends valid consent to any 'other person having the lawful possession, care or charge' of 'any young person'.",
+      "readingB": "French text of s. 284 ('l’autre personne qui avait la garde ou la charge légale de la personne âgée de moins de quatorze ans en question') omits 'lawful possession' (narrower defence / broader liability) and specifies age under 14."
+    }
+  ]
+}

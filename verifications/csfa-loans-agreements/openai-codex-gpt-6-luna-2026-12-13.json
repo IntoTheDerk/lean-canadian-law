@@ -1,0 +1,3223 @@
+{
+  "header": {
+    "block": "csfa-loans-agreements",
+    "agentRole": "Independent lawyer agent; second-reading under the main-registry rule because the drafter model family is not explicitly recorded there.",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-13",
+    "statementHash": "stmt-0845483a",
+    "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), official EN/FR Justice Canada XML, source commit 37bd482b1bbcff2da542853f6b14c7cf5b6f836f; lims:pit-date 2026-03-26, lastAmendedDate 2026-03-26, current-date 2026-03-31.",
+    "upstreamCommit": "2b69ab5f7f90e10e4f2bbbe7d0eef7ba342f451c",
+    "packetPath": "results/csfa-loans-agreements-rules.json; src-data/laws-lois-xml/eng/acts/S-22.7.xml; src-data/laws-lois-xml/fra/lois/S-22.7.xml; CaLaw/Rules/CsfaLoansAgreements.lean; docs/error-patterns.md.",
+    "rulesSha256": "7639ed00ad8ace2527a8574a9c611ac8b37354da0cbe42864cc2941a584e2aec",
+    "xmlSha256": {
+      "en": "054743466a7c1ce97dd33421ae8cc8be9404b9d7e4e5f22c0dc41e9160537279",
+      "fr": "3220a8050918700f88e7fd3e2d23082e81f804ce65822ce79bf131365285b580"
+    },
+    "packet": "For each rule: encoded record, full official EN/FR provision, linked definition and override neighbourhood, relevant golden/combination theorems, and docs/error-patterns.md. Source paths and hashes are recorded below."
+  },
+  "mechanical": {
+    "lakeBuild": {
+      "status": "passed",
+      "command": "\"$LEANLAWBAR_LAKE_SHIM\" build CaLaw",
+      "evidence": "Build completed successfully (86 jobs), including CaLaw.Rules.CsfaLoansAgreements."
+    },
+    "golden": {
+      "status": "passed",
+      "command": "python3 tools/check_golden.py --committed-only",
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "status": "passed",
+      "command": "python3 tools/check_counts.py",
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "comparators": "not applicable; no typed formulas",
+    "boundary": "not applicable; no typed formulas",
+    "cache": "source XML and src-data/cache.json existed; no fetch/parse needed."
+  },
+  "accounting": {
+    "status": "11 unaccounted items reported; no accounting vars file exists; output is attached without re-deciding.",
+    "command": "python3 tools/accounting.py --rules results/csfa-loans-agreements-rules.json --xml src-data/laws-lois-xml/eng/acts/S-22.7.xml",
+    "summary": "accounting: 46 rules, 11 unaccounted items",
+    "items": [
+      "CSFA-3-1A: D1 Minister definition-link flag.",
+      "CSFA-5: T1 subject-to regulations flag.",
+      "CSFA-5: two deemed-trigger flags.",
+      "CSFA-5: D1 qualifying-student link flag.",
+      "CSFA-5A: two deemed-trigger flags.",
+      "CSFA-5B: one deemed-trigger flag.",
+      "CSFA-6.1-2: T1 subject-to approval flag.",
+      "CSFA-D-SERVICE-PROVIDER: D1 Minister definition-link flag.",
+      "CSFA-6.2-2: D1 business-day link flag."
+    ]
+  },
+  "aggregate": {
+    "scope": {
+      "rules": 46,
+      "fields": 368
+    },
+    "fieldVerdicts": {
+      "ok": 347,
+      "contestable": 6,
+      "wrong": 10,
+      "missing": 5
+    },
+    "fieldCounts": {
+      "kind": {
+        "ok": 46
+      },
+      "actor": {
+        "ok": 45,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 35,
+        "contestable": 3,
+        "wrong": 8
+      },
+      "conditions": {
+        "ok": 39,
+        "contestable": 2,
+        "missing": 4,
+        "wrong": 1
+      },
+      "amounts": {
+        "ok": 46
+      },
+      "formula": {
+        "ok": 46
+      },
+      "overrides": {
+        "ok": 45,
+        "missing": 1
+      },
+      "defLinks": {
+        "ok": 45,
+        "wrong": 1
+      }
+    },
+    "notChecked": [
+      "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+      "case law: not included in the packet or reviewed.",
+      "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+      "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+      "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+    ],
+    "disagreements": [
+      {
+        "rule": "CSFA-D-DESIGNATED-INSTITUTION",
+        "field": "statement",
+        "earlier": "ok",
+        "thisRun": "contestable",
+        "note": "Independent re-read; the current rule’s reason and bilingual record give the basis."
+      },
+      {
+        "rule": "CSFA-D-DESIGNATED-INSTITUTION",
+        "field": "conditions",
+        "earlier": "ok",
+        "thisRun": "contestable",
+        "note": "Independent re-read; the current rule’s reason and bilingual record give the basis."
+      },
+      {
+        "rule": "CSFA-D-QUALIFYING-STUDENT",
+        "field": "statement",
+        "earlier": "ok",
+        "thisRun": "contestable",
+        "note": "Independent re-read; the current rule’s reason and bilingual record give the basis."
+      },
+      {
+        "rule": "CSFA-D-QUALIFYING-STUDENT",
+        "field": "conditions",
+        "earlier": "ok",
+        "thisRun": "contestable",
+        "note": "Independent re-read; the current rule’s reason and bilingual record give the basis."
+      },
+      {
+        "rule": "CSFA-4-1",
+        "field": "statement",
+        "earlier": "ok",
+        "thisRun": "contestable",
+        "note": "Independent re-read; the current rule’s reason and bilingual record give the basis."
+      },
+      {
+        "rule": "CSFA-6.2-1",
+        "field": "statement",
+        "earlier": "ok",
+        "thisRun": "wrong",
+        "note": "Independent re-read; the current rule’s reason and bilingual record give the basis."
+      },
+      {
+        "rule": "CSFA-6.2-2",
+        "field": "defLinks",
+        "earlier": "missing",
+        "thisRun": "wrong",
+        "note": "Independent re-read; the current rule’s reason and bilingual record give the basis."
+      },
+      {
+        "rule": "CSFA-6.31",
+        "field": "statement",
+        "earlier": "ok",
+        "thisRun": "wrong",
+        "note": "Independent re-read; the current rule’s reason and bilingual record give the basis."
+      },
+      {
+        "rule": "CSFA-6.31",
+        "field": "conditions",
+        "earlier": "ok",
+        "thisRun": "missing",
+        "note": "Independent re-read; the current rule’s reason and bilingual record give the basis."
+      }
+    ],
+    "corporateSecuritiesIntersection": "No direct CBCA or provincial Securities Act issue appears in the ss. 2–6.5 block."
+  },
+  "rules": [
+    {
+      "rule": "CSFA-D-APPROPRIATE-AUTHORITY",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the term."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks ‘appropriate authority designated for the province pursuant to subsection 3(1).’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves the province-specific designation under subsection 3(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree in substance"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘in respect of a province’ and ‘designated for the province pursuant to subsection 3(1)’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-DESIGNATED-INSTITUTION",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the term."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "English says ‘and includes a specified educational institution within the meaning of the Canada Student Loans Act’; French says ‘agréé conformément au paragraphe 3(1) ou au sens de la Loi fédérale sur les prêts aux étudiants.’ Whether that category is an inclusion or an alternative route is contestable."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions follow English inclusion wording; French ‘ou’ presents the Canada Student Loans Act category as an alternative."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The other Act meaning is external and identified as a gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning and scope of the Canada Student Loans Act institution category",
+          "where": "Canada Student Loans Act, outside this block",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Is the Canada Student Loans Act institution category included or an alternative route?",
+          "readingA": "English ‘and includes’ reads as an inclusion.",
+          "readingB": "French ‘ou’ reads as an alternative.",
+          "whatTurnsOnIt": "Which institutions qualify as designated educational institutions."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "diverge-contestable",
+        "reason": "versions diverge; shared meaning contestable"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘designated pursuant to subsection 3(1)’",
+          "field": "statement, conditions"
+        },
+        {
+          "phrase": "‘and includes a specified educational institution within the meaning of the Canada Student Loans Act’ / ‘ou au sens de la Loi fédérale sur les prêts aux étudiants’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-LENDER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the term."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both classes: ‘a financial institution within the meaning of the Bank Act or other corporation that is a party to an agreement with the Minister entered into under section 5.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves the alternative entity classes and section 5 agreement condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister link is encoded; Bank Act meaning identified as external."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of ‘financial institution’",
+          "where": "Bank Act, outside this block",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree in substance (‘other corporation’ / ‘autre personne morale’)"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘a financial institution within the meaning of the Bank Act or other corporation’",
+          "field": "statement, conditions"
+        },
+        {
+          "phrase": "‘party to an agreement with the Minister entered into under section 5’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-MINISTER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the term."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks ‘such member of the Queen’s Privy Council for Canada as may be designated by the Governor in Council.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves membership and Governor in Council designation."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree on operative role; French describes the member as charged with administering the Act"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘member of the Queen’s Privy Council for Canada’",
+          "field": "statement, conditions"
+        },
+        {
+          "phrase": "‘designated by the Governor in Council as the Minister for the purposes of this Act’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-PRESCRIBED",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the term."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both branches: forms/information by Minister; other cases by regulations. Records the English-only status."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves the form branch and the residual branch."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister link encoded; regulations identified as external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory prescriptions determining substantive application",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "english-only",
+        "reason": "English-only; source marks ‘Version anglaise seulement’ and French subsection has no counterpart term"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘in the case of a form or the information to be given on a form, means prescribed by the Minister’",
+          "field": "statement, conditions"
+        },
+        {
+          "phrase": "‘in any other case, means prescribed by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-QUALIFYING-STUDENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the term."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "English (c) says ‘intends to attend a designated educational institution as a full-time student or part-time student’; French says ‘a l’intention de suivre, à temps plein ou partiel, les cours d’un tel établissement.’ Student status versus course attendance is contestable in the shared meaning."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Follows English student-status wording, while French describes attending the institution’s courses full- or part-time."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to designated institution, full-time/part-time student, period of studies and post-secondary level are encoded; external statutory meanings are gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Indian registration and meanings of permanent resident and protected person",
+          "where": "Indian Act and Immigration and Refugee Protection Act",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does (c) require intent to attend as a full/part-time student, or to attend the institution’s courses full/part-time?",
+          "readingA": "English: ‘attend a designated educational institution as a full-time student or part-time student.’",
+          "readingB": "French: ‘suivre, à temps plein ou partiel, les cours d’un tel établissement.’",
+          "whatTurnsOnIt": "Scope of the intent-to-attend qualification."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "diverge-contestable",
+        "reason": "versions diverge at paragraph (c); shared meaning contestable"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "(a) citizenship, Indian registration, permanent resident, or protected person",
+          "field": "statement, conditions"
+        },
+        {
+          "phrase": "(b) ‘qualified for enrolment or is enrolled’ for a post-secondary study period",
+          "field": "statement, conditions"
+        },
+        {
+          "phrase": "(c) intent to attend ‘if it is financially possible’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-BORROWER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records ‘borrower’ having ‘the meanings assigned by the regulations’ and identifies absent regulatory text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of borrower",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘emprunteur’ and assigns meaning by regulation"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘borrower’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-CONSOLIDATED-AGREEMENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records ‘consolidated student loan agreement’ having ‘the meanings assigned by the regulations.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of consolidated student loan agreement",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘contrat de prêt consolidé’"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘consolidated student loan agreement’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-COURSE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records ‘course’ having ‘the meanings assigned by the regulations.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of course",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘cours’"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘course’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-FINANCIAL-ASSISTANCE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The rule says this term is used throughout ss. 3–6.5, but s. 3(1) states “the Minister may, by order, designate for a province” and does not use the term; the statement itself says “Used by sections 3 to 6.5 throughout.”",
+          "anchor": "“the Minister may, by order, designate for a province” / “Used by sections 3 to 6.5 throughout.”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of financial assistance",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘aide financière’"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘financial assistance’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-FT-STUDENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records ‘full-time student’ having ‘the meanings assigned by the regulations.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of full-time student",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘étudiant à temps plein’"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘full-time student’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-LOAN-YEAR",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records ‘loan year’ having ‘the meanings assigned by the regulations.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of loan year",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘année de prêt’"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘loan year’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-PT-STUDENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records ‘part-time student’ having ‘the meanings assigned by the regulations.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of part-time student",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘étudiant à temps partiel’"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘part-time student’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-PERIOD-OF-STUDIES",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records ‘period of studies’ having ‘the meanings assigned by the regulations.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of period of studies",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘période d’études’"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘period of studies’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-POST-SECONDARY-LEVEL",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records ‘post-secondary school level’ having ‘the meanings assigned by the regulations.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of post-secondary school level",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘niveau postsecondaire’"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘post-secondary school level’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-PROGRAM-OF-STUDIES",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition by regulatory reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns the meaning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records ‘program of studies’ having ‘the meanings assigned by the regulations.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory assignment and limitation stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts stated or required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation stated or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override in subsection 2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Meaning assigned externally; no intra-block link required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definition of program of studies",
+          "where": "Regulations",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "versions agree; French includes ‘programme d’études’"
+      },
+      "operativePhrases": [
+        {
+          "phrase": "‘program of studies’ … ‘have the meanings assigned by the regulations’",
+          "field": "statement, conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-STUDENT-LOAN",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A term is assigned a regulatory meaning."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision defines terms used in the Act."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The note says use throughout ss. 4–6.5, but s. 4(1) says “The Minister may enter into an agreement with an appropriate authority” and does not use “student loan”; the statement itself says “Used by sections 4 to 6.5 throughout.”",
+          "anchor": "“The Minister may enter into an agreement with an appropriate authority” / “Used by sections 4 to 6.5 throughout.”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory source is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition is referenced."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of student loan",
+          "where": "Regulations",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree on assignment to regulations."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "student loan ... have the meanings assigned by the regulations",
+          "field": "statement; conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-STUDENT-LOAN-AGREEMENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A term is assigned a regulatory meaning."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision defines terms used in the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The text assigns the meaning of student loan agreement to the regulations."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory source is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition is referenced."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory meaning of student loan agreement",
+          "where": "Regulations",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree on assignment to regulations."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "student loan agreement ... have the meanings assigned by the regulations",
+          "field": "statement; conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision assigns meanings."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule addresses words and expressions used in the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Meanings are assigned by the Canada Student Loans Act for identified prior loan years."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prior-loan-year limit is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cross-reference assigns meanings, not an override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The loan-year link is encoded."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meanings assigned by the Canada Student Loans Act",
+          "where": "Canada Student Loans Act",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "when used in respect of a loan year before the loan year in which this section comes into force",
+          "field": "conditions"
+        },
+        {
+          "phrase": "meanings assigned to them by the Canada Student Loans Act",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This scope/interpretation rule is carried under the definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The interpretation rule applies across the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both electronic-form permission and interpretive inclusion are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition is referenced."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "may be in electronic form; includes a document in electronic form",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-3-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is authorized to designate authorities by order."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the designation power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The encoded authority and institution designation powers cover the shared scope."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No further condition attaches to the Minister's designation power."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authority, institution, Minister, course, and level terms are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "diverge-shared-meaning",
+        "reason": "Versions agree in scope. EN: \"(b) an appropriate authority, which authority may designate as designated educational institutions any institutions of learning outside Canada that offer courses at a post-secondary school level, or any class of such institutions.\" FR: \"la même autorité, ou une autre autorité compétente, pour l’agrément de tels établissements situés à l’extérieur du Canada.\" English leaves identity unspecified; French confirms same or another authority may act."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "For the purposes of this Act, the Minister may, by order, designate for a province",
+          "field": "statement"
+        },
+        {
+          "phrase": "paragraphs (a) and (b) institution designation powers",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-3-1A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision authorizes an authority to designate institutions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "An appropriate authority holds the designation power."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement gives every authority designated under s. 3(1) power over institutions inside and outside Canada. Paragraphs (a) and (b) attach those powers to separate designation branches; French confirms the outside-Canada authority may be the same or another authority.",
+          "anchor": "“(a) ... institutions of learning in Canada” / “(b) ... institutions of learning outside Canada”"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The rule omits the link between the authority’s designation branch and its geographic reach.",
+          "anchor": "“(a) ... institutions of learning in Canada” and “(b) ... institutions of learning outside Canada”"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authority, institution, course, and level terms are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "may designate as designated educational institutions",
+          "field": "statement"
+        },
+        {
+          "phrase": "offer courses at a post-secondary school level",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-3-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision authorizes revocation and exclusion."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "An appropriate authority holds these powers."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement includes revocation of both designation classes and exclusion of a named institution from a class designation."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The class-designation limitation on excluding a named institution appears only in the statement, not in conditions.",
+          "anchor": "“in the case of a designation of a class, may exclude any named institution”"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authority and institution terms are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Designations under the Canada Student Loans Act",
+          "where": "Canada Student Loans Act",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "may revoke any designation made by it under subsection (1), and any designation made ... under the Canada Student Loans Act",
+          "field": "statement"
+        },
+        {
+          "phrase": "in the case of a designation of a class, may exclude any named institution",
+          "field": "statement; conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-4-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision authorizes agreements."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the agreement power."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN says ‘the government of the province’; FR says ‘la province.’ Whether these identify the same agreement party is contestable."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The agreement concerns authority functions under the Act or regulations."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Appropriate authority and Minister are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does ‘la province’ identify the province itself or its government as additional agreement party?",
+          "readingA": "EN expressly identifies the government of the province.",
+          "readingB": "FR says the province.",
+          "whatTurns": "Who may be party to the agreement."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "diverge-contestable",
+        "reason": "Divergent party wording. EN: \"with an appropriate authority and the government of the province for which the authority was designated\"; FR: \"avec celle-ci et la province pour laquelle elle a été désignée\". The shared meaning of province versus provincial government is contestable."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "with an appropriate authority and the government of the province",
+          "field": "statement"
+        },
+        {
+          "phrase": "respecting the exercise or performance of any of the authority’s powers, duties or functions",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-4-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision authorizes directives."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the directive power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The directive power and binding effect are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Directives concern the authority's functions under the Act or regulations."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authority and Minister terms are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "may give directives; such directives are binding",
+          "field": "statement"
+        },
+        {
+          "phrase": "respecting the exercise or performance of any of its powers, duties or functions",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-4-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Application gate is valid under the current convention; this provision fixes the reach of the directives rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision states when the Statutory Instruments Act does not apply."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The disapplication for directives under subsection (2) is captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition limits the provision to directives under subsection (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge names the outside Act and quotes the disapplication words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition is referenced."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Statutory Instruments Act provisions and application",
+          "where": "Statutory Instruments Act",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "The Statutory Instruments Act does not apply in respect of directives given under subsection (2)",
+          "field": "statement; conditions; overrides"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision authorizes agreements."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the agreement power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The agreement may concern student loans or other financial assistance; the list is non-exhaustive."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Appropriateness and Finance Minister concurrence are both stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Lender, Minister, student loan, and financial assistance are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "if the Minister considers it appropriate",
+          "field": "conditions"
+        },
+        {
+          "phrase": "with the concurrence of the Minister of Finance",
+          "field": "conditions"
+        },
+        {
+          "phrase": "without limiting the generality of the foregoing",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-5A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph lists matters an agreement may provide for."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister may pay the lender under the agreement."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The summary broadens the statutory interest periods and narrows the insolvency-loss category; the detailed conditions carry the limits but the statement omits the pre-April 1, 2023 and clauses (C)–(D) qualifications.",
+          "anchor": "“(C) is granted a consolidation order under Part X of that Act, or (D) is granted relief under a provincial law relating to the orderly payment of debts”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The categories and their period, delinquency, error, and insolvency qualifications are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is prescribed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Relevant encoded terms, including student and agreement terms, are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Referenced regulations and ss. 7, 10, 11, and 15",
+          "where": "Act provisions and regulations",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree on payment categories and qualifications."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "all or a portion",
+          "field": "statement"
+        },
+        {
+          "phrase": "categories (i) to (ix) and their limits",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-5B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph lists a matter an agreement may provide for."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The agreement concerns payments to the lender by the Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Audits and adjustments concerning those payments are included."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Lender and Minister are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "audits and adjustments in respect of payments made to the lender by the Minister",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-5C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph describes matters an agreement may provide for."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The paragraph governs what the Minister and lender may agree to, while performance of a term falls on the lender; either agreement parties or lender alone could be treated as the bearer of the permission.",
+          "anchor": "“such an agreement may ... provide for ... the circumstances in which the lender is ... required”"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement says s. 12 is encoded in the sibling block, but the main registry records csfa-loans-certificates-limits as unclaimed. The s. 12 maximum remains an external gap.",
+          "anchor": "“Section 12 is encoded in block csfa-loans-certificates-limits.”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulatory qualification and not-exceeding cap are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears; section 12 determines the maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation is specified."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph 5(c) is “subject to the regulations,” but this rule has no subjectTo edge to the unencoded regulations.",
+          "anchor": "“subject to the regulations, the circumstances in which the lender is”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Lender, qualifying student, and financial assistance are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulations prescribing circumstances and section 12 maximum",
+          "where": "Regulations and section 12",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should the actor be the agreement parties who may include the term, or the lender who must perform it?",
+          "readingA": "The agreement power is held by the Minister and lender: “such an agreement may ... provide for”.",
+          "readingB": "The term imposes performance on the lender: “the lender is ... required to provide financial assistance”.",
+          "whatTurnsOn": "Whether the actor field names the bearers of the agreement-making permission or the duty created by the agreed term."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "diverge-shared-meaning",
+        "reason": "EN says “not exceeding the maximum amount”; FR says “jusqu’à concurrence du plafond ou du montant maximal.” Both express the same upper limit; no comparator direction changes."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "subject to the regulations",
+          "field": "conditions"
+        },
+        {
+          "phrase": "on application; required to provide financial assistance",
+          "field": "statement"
+        },
+        {
+          "phrase": "in an amount not exceeding the maximum amount determined in accordance with section 12",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-5E",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph lists a matter an agreement may provide for."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Borrowers repay student loans under the agreement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Income-contingent repayment is accurately stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower and student-loan terms are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "repayment of student loans by borrowers or classes of borrowers on an income-contingent basis",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-5F",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph 5(f) sets out matters an agreement may address, supporting permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister and lender are parties to the section 5 agreement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures included provisions, amendments, and amendment conditions and consequences."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraph 5(f) states no additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, lender, and student loan definitions are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "the provisions to be included in an agreement between a borrower and the lender relating to a student loan; the making of amendments to the agreement; and the conditions and consequences of making an amendment",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-5G",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph 5(g) authorizes agreement terms about procedures."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister and lender are parties to the section 5 agreement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures procedures the lender follows in making, collecting, or otherwise dealing with a student loan."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Lender and student loan definitions are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "the procedures to be followed by the lender in making, collecting or otherwise dealing with a student loan",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-5H",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph 5(h) authorizes agreement terms about reports."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister and lender are parties to the section 5 agreement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures reports to the Minister respecting student loans."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister and student loan definitions are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "the making of reports to the Minister respecting student loans",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-5I",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph 5(i) authorizes agreement terms concerning obligations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister and lender are parties to the section 5 agreement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures terms and conditions respecting the parties’ obligations."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister and lender definitions are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "the terms and conditions respecting the obligations of the Minister and the lender under the agreement",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 6 imposes a payment duty: ‘the Minister shall pay’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision places the duty on the Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures payment to a lender under a section 5 agreement of amounts payable under it."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The full limiting phrase is carried in the statement and the corresponding override or named regulatory gap; no statutory condition is lost."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Subject to this Act and the regulations’ correctly points to external law."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Lender and Minister definitions are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Applicable Act provisions and regulations that bound the payment duty.",
+          "whereItLives": "This Act and its regulations.",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "Subject to this Act and the regulations",
+          "field": "overrides; conditions should also carry limitation"
+        },
+        {
+          "phrase": "shall pay to a lender, in accordance with any agreement entered into under section 5, any amount that is payable by the Minister to the lender under the agreement",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 6.1(1) confers authority to enter agreements."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names the Minister and persons authorized by Ministerial order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the agreement power and its purpose of making a student loan."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The full limiting phrase is carried in the statement and the corresponding override or named regulatory gap; no statutory condition is lost."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Subject to subsection (2)’ correctly points from subsection (1) to subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, qualifying student, and student loan definitions are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "Subject to subsection (2)",
+          "field": "overrides; conditions should also carry limitation"
+        },
+        {
+          "phrase": "the Minister, or any person authorized by order of the Minister to act on the Minister’s behalf, may enter into an agreement with any qualifying student for the purpose of making a student loan",
+          "field": "actor; statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The approval prerequisite fixes the reach of the agreement power, fitting applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act imposes the approval requirement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures Governor in Council approval and the recommendation and concurrence requirements."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The financial-impact condition is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No separate override is stated in subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister definition is linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "terms and conditions ... that could have a financial impact on Her Majesty in right of Canada",
+          "field": "statement; conditions"
+        },
+        {
+          "phrase": "subject to approval by the Governor in Council, on the recommendation of the Minister with the concurrence of the Minister of Finance",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-D-SERVICE-PROVIDER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 6.2(1) defines ‘service provider’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement confines the term to s. 6.2, but the definition has no such scope words; s. 14(6) uses service providers under this Act.",
+          "anchor": "s. 14(6): “to lenders, service providers or financial institutions under this Act”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both elements of the definition appear in conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Standalone definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "any corporation incorporated under the laws of Canada or a province and carrying on business in Canada",
+          "field": "statement; conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6.2-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 6.2(1) grants the Minister agreement-making authority."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names the Minister."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The English chapeau covers assistance provided by the Minister generally; the French limits it to assistance granted to qualifying students. The rule notes this difference but does not narrow its operative statement to the shared scope.",
+          "anchor": "EN “other forms of financial assistance provided by the Minister”; FR “aide financière qu’il octroie aux étudiants admissibles”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All seven listed matters, including paragraph (g) compensation, are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Service provider, Minister, student loan, and financial assistance definitions are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "diverge-shared-meaning",
+        "reason": "EN says “financial assistance provided by the Minister”; FR says “aide financière qu’il octroie aux étudiants admissibles.” The shared scope is assistance the Minister provides to qualifying students, which the operative statement does not encode."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "The Minister may enter into an agreement with any corporation ... (a ‘service provider’)",
+          "field": "statement"
+        },
+        {
+          "phrase": "respecting the administration of student loans made, or other forms of financial assistance provided, by the Minister",
+          "field": "statement"
+        },
+        {
+          "phrase": "paragraphs (a) to (g), including payment of compensation",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6.2-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 6.2(2) requires remittance of specified public money."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The service provider bears the obligation."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures electronic collection or receipt, remittance to the Receiver General, and deposit in the specified account."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The list omits that the service provider must have entered an agreement under subsection (1); the statement carries this limitation but conditions does not.",
+          "anchor": "“by a service provider that has entered into an agreement under subsection (1)”"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The numerical time/date limit is a temporal condition carried in prose; this field tracks statutory monetary amounts, and the block has no numeric amount formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The deadline is prose, not a typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Despite section 3 of the Receipt and Deposit of Public Money Regulations, 1997’ correctly identifies an external override."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "The provision uses “business day,” defined in s. 6.2(3), but lacks that link. The CSFA-D-STUDENT-LOAN link is surplus: the only loan term is “guaranteed student loan,” defined by the Canada Student Loans Act.",
+          "anchor": "“within two business days” and “guaranteed student loan as defined in subsection 2(1) of the Canada Student Loans Act”"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Effect of the displaced deposit rule.",
+          "whereItLives": "Receipt and Deposit of Public Money Regulations, 1997, section 3.",
+          "whichRuleFieldsItLimits": [
+            "overrides",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "the portion of the following money that is public money and is collected or received electronically",
+          "field": "statement; conditions"
+        },
+        {
+          "phrase": "shall be paid to the credit of the Receiver General",
+          "field": "statement"
+        },
+        {
+          "phrase": "within two business days after the day of collection or receipt",
+          "field": "conditions; amounts"
+        },
+        {
+          "phrase": "Despite section 3 of the Receipt and Deposit of Public Money Regulations, 1997",
+          "field": "overrides"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6.2-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 6.2(3) defines ‘business day’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately excludes Saturdays and holidays."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Standalone definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "a day other than a Saturday or a holiday",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6.3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 6.3 confers agreement-making authority."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures agreement with a financial institution for student-loan disbursement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The full limiting phrase is carried in the statement and the corresponding override or named regulatory gap; no statutory condition is lost."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Despite subsection 41(1) of the Financial Administration Act’ is correctly identified as an external override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The regulations are an external definition source, named as a gap in the statement; defLinks points to encoded definitions in this block."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of financial institution applicable to section 6.3.",
+          "whereItLives": "Regulations under the Act.",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        },
+        {
+          "what": "The displaced rule and interaction with subsection 41(1).",
+          "whereItLives": "Financial Administration Act, subsection 41(1).",
+          "whichRuleFieldsItLimits": [
+            "overrides",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "Despite subsection 41(1) of the Financial Administration Act",
+          "field": "overrides"
+        },
+        {
+          "phrase": "any financial institution, as defined in the regulations",
+          "field": "statement; conditions; definition gap"
+        },
+        {
+          "phrase": "with respect to the disbursement of student loans",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6.31",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 6.31 imposes a duty to deny assistance: ‘The Minister shall deny’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly named."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement presents the denial duty without the applicable transition. Related provision 2026, c. 3, s. 575(1) delays application until August 1, 2029 for a defined cohort.",
+          "anchor": "“Section 6.31 ... applies as of August 1, 2029”"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The transition cohort is omitted: registration in the loan year beginning Aug. 1, 2025, receipt of assistance for that program in that or an earlier year, and continuation at the same institution. French further says the same program must continue.",
+          "anchor": "“is registered in a program of studies during the loan year beginning on August 1, 2025” and “continues that program of studies at the same designated educational institution”"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The numerical time/date limit is a temporal condition carried in prose; this field tracks statutory monetary amounts, and the block has no numeric amount formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 6.31 contains no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The referenced student, institution, assistance, course, and level terms are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Delayed application to the specified cohort, including the August 1, 2029 start date and registration, assistance, and continuation criteria.",
+          "where": "2026, c. 3, s. 575(1), related provision.",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the bilingual transition require continuation in the same program as well as at the same institution?",
+          "readingA": "EN s. 575(1)(c): “continues that program of studies at the same designated educational institution.”",
+          "readingB": "FR s. 575(1): “poursuivent leurs études dans le même programme et dans le même établissement agréé.”",
+          "whatTurnsOn": "The precise cohort to which the delayed date applies."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "diverge-contestable",
+        "reason": "Sections 6.31 agree, but the related transitional text diverges: EN says “continues that program of studies at the same designated educational institution”; FR adds “dans le même programme.” The relationship of this qualifier to the transitional cohort is escalated."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "The Minister shall deny the provision of financial assistance",
+          "field": "statement; kind"
+        },
+        {
+          "phrase": "outside Canada that is private and for-profit and offers courses at a post-secondary school level",
+          "field": "conditions"
+        },
+        {
+          "phrase": "applies as of August 1, 2029",
+          "field": "statement; conditions; amounts (related provision 2026, c. 3, s. 575(1))"
+        },
+        {
+          "phrase": "registered ... during the loan year beginning on August 1, 2025; ... receives financial assistance ...; and continues that program ... at the same ... institution",
+          "field": "conditions; amounts (related provision 2026, c. 3, s. 575(1))"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6.4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 6.4 grants discretion: ‘may suspend or deny’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures suspension or denial, the compelling-reasons threshold, and both listed risks."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the Minister’s satisfaction threshold and both grounds."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, qualifying student, designated institution, and financial assistance definitions are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "may suspend or deny ... to all those who are qualifying students in relation to a designated educational institution",
+          "field": "statement"
+        },
+        {
+          "phrase": "if the Minister is satisfied that there are compelling reasons to believe",
+          "field": "statement; conditions"
+        },
+        {
+          "phrase": "facilitate ... an offence ...; or expose ... to significant financial risk",
+          "field": "statement; conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-6.5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 6.5 confers discretion: ‘the Minister may do the same’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures provincial prior action, class-based response, threshold, and all three grounds."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition paraphrase omits that ground (a) concerns an offence committed by qualifying students or designated educational institutions under federal legislation; the statement has the full limitation but conditions does not.",
+          "anchor": "“facilitate the commission by the qualifying students or designated educational institutions of an offence under this Act or any other Act of Parliament”"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, qualifying student, institution, assistance, and program definitions are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+        "case law: not included in the packet or reviewed.",
+        "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+        "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in findings.",
+        "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
+      ],
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "Versions agree."
+      },
+      "operativePhrases": [
+        {
+          "phrase": "If a province has suspended or denied the provision of financial assistance in relation to a class",
+          "field": "statement; conditions"
+        },
+        {
+          "phrase": "the Minister may do the same in relation to that class",
+          "field": "statement"
+        },
+        {
+          "phrase": "if the Minister is satisfied that there are compelling reasons to believe",
+          "field": "statement; conditions"
+        },
+        {
+          "phrase": "facilitate ... an offence; constitute a risk to the integrity ...; or expose ... to financial risk",
+          "field": "statement; conditions"
+        }
+      ]
+    }
+  ]
+}

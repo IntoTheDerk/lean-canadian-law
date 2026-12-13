@@ -804,36 +804,70 @@
     }
   },
   {
-    "id": "ITA-218.3-2",
-    "provision": "218.3(2)",
+    "id": "ITA-218.3-2A",
+    "provision": "218.3(2)(a)",
     "section": "218.3",
-    "kind": "duty",
-    "actor": "a non-resident investor holding a Canadian property mutual fund investment (and its payer)",
-    "statement": "Part XIII.2 tax: where a payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (defined in s. 218.3(1), named gap), (a) the investor is deemed (other than for s. 150) to dispose of an identical TCP with nil ACB for proceeds equal to the distribution, (b) the investor is liable for 15% tax on the resulting gain (for greater certainty under s. 40), and (c) the payer shall, notwithstanding any agreement or law to the contrary, withhold 15%, remit immediately, and submit a prescribed statement. Typed formula computes 15% x assessableDistribution (prose conditions marked debt).",
+    "kind": "definition",
+    "actor": "the Act",
+    "statement": "Part XIII.2 deemed disposition: if at any time a payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (terms defined in s. 218.3(1)), the investor is deemed for the purposes of the Act (other than section 150) to have disposed at that time, for proceeds equal to the assessable distribution, of a property that is taxable Canadian property with nil adjusted cost base immediately before that time and otherwise identical to the investment (prose conditions marked debt).",
     "conditions": [
-      "Payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment"
+      "Payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment"
     ],
     "overrides": [
       {
         "kind": "deeming",
-        "target": "assessable distribution, as proceeds of disposition of nil-ACB TCP (other than for s. 150)",
+        "target": "non-resident investor, as having disposed of a nil-ACB taxable Canadian property otherwise identical to the investment, for proceeds equal to the assessable distribution",
         "targetEncoded": false,
         "words": "is deemed for the purposes of this Act, other than section 150, to have disposed at that time",
-        "note": "Deems a capital gain equal to the assessable distribution."
+        "note": "Deems a disposition of a notional nil-ACB taxable Canadian property otherwise identical to the investment for proceeds equal to the assessable distribution."
       },
+      {
+        "kind": "exception",
+        "target": "150",
+        "targetEncoded": false,
+        "words": "other than section 150",
+        "note": "Excludes section 150 from the purposes of the paragraph 218.3(2)(a) deeming (outside this block)."
+      }
+    ],
+    "quote": "the non-resident investor is deemed for the purposes of this Act, other than section 150, to have disposed at that time, for proceeds equal to the amount of the assessable distribution, of a property (i) that is a taxable Canadian property the adjusted cost base of which to the non-resident investor immediately before that time is nil, and (ii) that is in all other respects identical to the Canadian property mutual fund investment",
+    "formula": null,
+    "amounts": [],
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "payeeIsNonResidentInvestor"
+            },
+            {
+              "fact": "holdsCanadianPropertyMutualFundInvestment"
+            }
+          ]
+        },
+        {
+          "fact": "paidAssessableDistribution"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ITA-218.3-2B",
+    "provision": "218.3(2)(b)",
+    "section": "218.3",
+    "kind": "duty",
+    "actor": "a non-resident investor holding a Canadian property mutual fund investment receiving an assessable distribution",
+    "statement": "Part XIII.2 investor tax liability: where a payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (terms defined in s. 218.3(1)), the investor is liable to pay an income tax of 15% on the amount of any gain (for greater certainty as determined under section 40) from the paragraph 218.3(2)(a) deemed disposition. Typed formula computes 15% x gain (prose conditions marked debt).",
+    "conditions": [
+      "Payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment"
+    ],
+    "overrides": [
       {
         "kind": "forGreaterCertainty",
-        "target": "section 40 gain determination",
+        "target": "40",
         "targetEncoded": false,
         "words": "for greater certainty as determined under section 40",
-        "note": "Confirms gain is computed under section 40."
-      },
-      {
-        "kind": "notwithstanding",
-        "target": "any agreement or law to the contrary",
-        "targetEncoded": false,
-        "words": "notwithstanding any agreement or law to the contrary",
-        "note": "Part XIII.2 15% withholding duty overrides private contracts and contrary laws."
+        "note": "Confirms the gain from the deemed disposition is determined under section 40 (outside this block)."
       }
     ],
     "quote": "the non-resident investor is liable to pay an income tax of 15% on the amount of any gain (for greater certainty as determined under section 40) from the disposition; and",
@@ -841,17 +875,168 @@
       "rate": [
         "15/100",
         {
-          "var": "assessableDistribution"
+          "var": "gain"
         }
       ]
     },
     "amounts": [
       [
-        "15% Part XIII.2 tax and withholding rate",
+        "15% Part XIII.2 tax rate on s. 40 gain",
         15,
         100
       ]
     ],
+    "defLinks": [
+      "ITA-218.3-2A"
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "payeeIsNonResidentInvestor"
+            },
+            {
+              "fact": "holdsCanadianPropertyMutualFundInvestment"
+            }
+          ]
+        },
+        {
+          "fact": "paidAssessableDistribution"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ITA-218.3-2C",
+    "provision": "218.3(2)(c)(i)",
+    "section": "218.3",
+    "kind": "duty",
+    "actor": "a payer paying or crediting an assessable distribution to a non-resident investor",
+    "statement": "Part XIII.2 withholding duty: where a payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (terms defined in s. 218.3(1)), the payer shall, notwithstanding any agreement or law to the contrary, deduct or withhold 15% from the amount paid or credited (prose conditions marked debt).",
+    "conditions": [
+      "Payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment"
+    ],
+    "overrides": [
+      {
+        "kind": "notwithstanding",
+        "target": "any agreement or law to the contrary",
+        "targetEncoded": false,
+        "words": "notwithstanding any agreement or law to the contrary",
+        "note": "Part XIII.2 withholding duty overrides private contracts and contrary laws."
+      }
+    ],
+    "quote": "the payer shall, notwithstanding any agreement or law to the contrary, (i) deduct or withhold 15% from the amount paid or credited",
+    "formula": {
+      "rate": [
+        "15/100",
+        {
+          "var": "amountPaidOrCredited"
+        }
+      ]
+    },
+    "amounts": [
+      [
+        "15% Part XIII.2 withholding rate",
+        15,
+        100
+      ]
+    ],
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "payeeIsNonResidentInvestor"
+            },
+            {
+              "fact": "holdsCanadianPropertyMutualFundInvestment"
+            }
+          ]
+        },
+        {
+          "fact": "paidAssessableDistribution"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ITA-218.3-2D",
+    "provision": "218.3(2)(c)(ii)",
+    "section": "218.3",
+    "kind": "duty",
+    "actor": "a payer paying or crediting an assessable distribution to a non-resident investor",
+    "statement": "Part XIII.2 remittance duty: where a payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment, the payer shall, notwithstanding any agreement or law to the contrary, immediately remit the 15% amount withheld to the Receiver General on behalf of the investor on account of the tax (prose conditions marked debt).",
+    "conditions": [
+      "Payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment"
+    ],
+    "overrides": [
+      {
+        "kind": "notwithstanding",
+        "target": "any agreement or law to the contrary",
+        "targetEncoded": false,
+        "words": "notwithstanding any agreement or law to the contrary",
+        "note": "Part XIII.2 remittance duty overrides private contracts and contrary laws."
+      }
+    ],
+    "quote": "immediately remit that amount to the Receiver General on behalf of the non-resident investor on account of the tax",
+    "formula": {
+      "rate": [
+        "15/100",
+        {
+          "var": "amountPaidOrCredited"
+        }
+      ]
+    },
+    "amounts": [
+      [
+        "15% Part XIII.2 amount immediately remitted",
+        15,
+        100
+      ]
+    ],
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "payeeIsNonResidentInvestor"
+            },
+            {
+              "fact": "holdsCanadianPropertyMutualFundInvestment"
+            }
+          ]
+        },
+        {
+          "fact": "paidAssessableDistribution"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ITA-218.3-2E",
+    "provision": "218.3(2)(c)(iii)",
+    "section": "218.3",
+    "kind": "duty",
+    "actor": "a payer paying or crediting an assessable distribution to a non-resident investor",
+    "statement": "Part XIII.2 reporting duty: where a payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment, the payer shall, notwithstanding any agreement or law to the contrary, submit with the remittance a statement in prescribed form (prose conditions marked debt).",
+    "conditions": [
+      "Payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment"
+    ],
+    "overrides": [
+      {
+        "kind": "notwithstanding",
+        "target": "any agreement or law to the contrary",
+        "targetEncoded": false,
+        "words": "notwithstanding any agreement or law to the contrary",
+        "note": "Part XIII.2 reporting duty overrides private contracts and contrary laws."
+      }
+    ],
+    "quote": "submit with the remittance a statement in prescribed form",
+    "formula": null,
+    "amounts": [],
     "defLinks": [],
     "intlCond": {
       "and": [

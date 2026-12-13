@@ -42,7 +42,7 @@
 // One more section is derived from the claim issues, not the
 // registry:
 // - blockClaims: a map from block ID to the block's Layer 2 claim
-//   state, each {state, claimant, issue, pr}. state is done when
+//   state, each {state, claimant, issue, pr, lastProgress}. state is done when
 //   the registry marks the block done, claimed when an open claim
 //   issue names the block, and unclaimed otherwise; claimant and
 //   issue name that claim and its author; pr is the open pull
@@ -216,6 +216,37 @@ for (const comment of await getAll(`${issuesUrl}/comments?per_page=100`)) {
   commentsByIssue.get(key).push(comment);
 }
 const commentsFor = number => commentsByIssue.get(`${issuesUrl}/${number}`) || [];
+// Last recorded progress on a claim, for the claim clock on the site.
+// The claim lease (CONTRIBUTING) renews for 48 hours from each
+// recorded progress event: a commit on the linked work, a rising
+// rules count, a filed check. On the claim issue itself, those
+// events arrive as comments by the claim's holder reporting the
+// work, and as activity on the open pull request filed under the
+// claim. So lastProgress is the latest of: the dates of the holder's
+// own comments on the claim issue, and the last update date of the
+// holder's open pull request under the claim. Every value traces to
+// a GitHub timestamp already fetched above (the shared issue
+// comment feed, the open pull request list); nothing is estimated.
+// What does not count, on purpose: the claim filing itself (that is
+// createdAt, already the clock's base), comments by anyone else,
+// and Steward's comments. A Steward decision or feedback post is
+// the maintainer starting or judging work, not the holder's
+// progress; counting it would renew a lease the holder let lapse,
+// and a waitlist or question comment by another contributor is not
+// the holder's work either. Null when the holder has recorded no
+// progress since filing, so the site falls back to the filing and
+// registry dates it already uses.
+const lastProgressFor = (issueNumber, holder, prUpdatedAt) => {
+  let last = null;
+  for (const c of commentsFor(issueNumber)) {
+    if (!c.user || c.user.login !== holder || !c.created_at) continue;
+    const d = c.created_at.slice(0, 10);
+    if (!last || d > last) last = d;
+  }
+  if (prUpdatedAt && (!last || prUpdatedAt > last)) last = prUpdatedAt;
+  return last;
+};
+const prUpdatedAtForClaim = (n, holder) => { const ps = open.filter(p => p.claimIssue === n && p.author === holder); return ps.length ? ps.map(p => p.updatedAt).sort().slice(-1)[0] : null; };
 
 const open = [];
 for (const pr of openPrs) {
@@ -235,7 +266,7 @@ const mergedRecent = (closedPrs || []).filter(p => p.merged_at).slice(0, 10).map
 const issues = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=open&per_page=100`);
 const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
-  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, pr: openPrForClaim(i.number) };
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, pr: openPrForClaim(i.number), lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login)) };
 }).filter(c => c.block);
 // Layer 2 block claim states, derived from the open block claim
 // issues above the same way the Layer 3 lift states further down
@@ -262,6 +293,7 @@ for (const b of blocks) {
     claimant: c ? c.author : null,
     issue: c ? c.number : null,
     pr: c ? c.pr : null,
+    lastProgress: c ? c.lastProgress : null,
   };
 }
 // Lift claims, recognized the same way as block claims: the lift
@@ -271,10 +303,21 @@ for (const b of blocks) {
 // open lift claim naming a block holds it, as with block claims.
 const liftClaims = (issues || []).filter(i => !i.pull_request && /^Lift:/i.test(i.title)).map(i => {
   const m = i.title.match(/Lift:\s*`?([a-z0-9-]+)`?\s*$/i);
-  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login)) };
 }).filter(c => c.block && knownBlocks.has(c.block));
 const liftClaimByBlock = new Map();
 for (const lc of liftClaims) if (!liftClaimByBlock.has(lc.block)) liftClaimByBlock.set(lc.block, lc);
+// Open lift pull requests: an open pull request titled "Lift
+// <block-id>" (the lift pull requests drop the colon the claim
+// titles carry) holds its block even when no lift claim issue
+// stands open for it, so a lift already written and waiting in
+// review never reads unclaimed and cannot be claimed a second
+// time underneath its author.
+const liftPrByBlock = new Map();
+for (const p of open) {
+  if (!/^Lift[:\s]/i.test(p.title) || !p.block) continue;
+  if (!liftPrByBlock.has(p.block)) liftPrByBlock.set(p.block, p);
+}
 // Closed lift claims, for the lifter record below: merging a lift
 // closes its claim, so the person who lifted a block is found on the
 // closed claim, not the open one. Fetched with getAll like the open
@@ -406,34 +449,42 @@ blocksSummary.unclaimed = blocksSummary.total - blocksSummary.done - blocksSumma
 // lift claim state comes from the open lift claim issues above, the
 // same source the block claims come from.
 let stageOverlay = {};
-try { stageOverlay = readJson("tools/federal-picture.json").blockStages || {}; } catch { /* no overlay file: every block is prose-encoded */ }
+let layer1Closure = null;
+try { const ov = readJson("tools/federal-picture.json"); stageOverlay = ov.blockStages || {}; layer1Closure = ov.layer1Closure || null; } catch { /* no overlay file: every block is prose-encoded */ }
 const stageOf = b => stageOverlay[b.id] || "prose-encoded";
 const blockStages = {};
 for (const b of blocks) blockStages[b.id] = stageOf(b);
 // Lift state per block, for the Layer 3 cards: a block at a lifted
 // stage reports lifted even if a lift claim still stands open against
 // it; a block with an open lift claim reports claimed, with the
-// claimant and the issue; every other block is unclaimed. A lifted
-// entry also carries lifter and liftPr, the author and number of the
-// merged PR that closed the block's lift claim, both null when no
-// closing PR can be resolved. Every entry carries pr, the open pull
-// request filed under the block's lift claim, for the card's pull
-// request icon: null when no such pull request stands open (a
-// lifted block's pull request has merged, and liftPr names it).
+// claimant and the issue; a block with an open lift pull request
+// and no open claim reports claimed on the pull request alone, with
+// its author as the claimant; every other block is unclaimed. The
+// claimed state has no other source: a closed lift claim never
+// claims a block, so the count can only name work that stands open
+// right now. A lifted entry also carries lifter and liftPr, the
+// author and number of the merged PR that closed the block's lift
+// claim, both null when no closing PR can be resolved. Every entry
+// carries pr, the open pull request filed under the block's lift
+// claim, for the card's pull request icon: null when no such pull
+// request stands open (a lifted block's pull request has merged,
+// and liftPr names it).
 const liftedStage = s => s === "logic-lifted" || s === "bilingual-m3-verified";
 const blockLiftClaims = {};
 for (const b of blocks) {
   const lc = liftClaimByBlock.get(b.id) || null;
+  const lp = liftPrByBlock.get(b.id) || null;
   const lifted = liftedStage(stageOf(b));
   blockLiftClaims[b.id] = {
-    state: lifted ? "lifted" : lc ? "claimed" : "unclaimed",
-    claimant: lc ? lc.author : null,
-    issue: lc ? lc.number : null,
-    pr: lc ? openPrForClaim(lc.number) : null,
+    state: lifted ? "lifted" : lc || lp ? "claimed" : "unclaimed",
+    claimant: lc ? lc.author : lp ? lp.author : null,
+    issue: lc ? lc.number : lp ? lp.claimIssue : null,
+    pr: lc ? openPrForClaim(lc.number) : lp ? lp.number : null,
+    lastProgress: lc ? lc.lastProgress : lp ? lp.updatedAt : null,
     ...(lifted ? (lifterByBlock.get(b.id) || { lifter: null, liftPr: null }) : {}),
   };
 }
-const blocksLiftClaimed = blocks.filter(b => b.status === "done" && !liftedStage(stageOf(b)) && liftClaimByBlock.has(b.id)).length;
+const blocksLiftClaimed = blocks.filter(b => b.status === "done" && !liftedStage(stageOf(b)) && (liftClaimByBlock.has(b.id) || liftPrByBlock.has(b.id))).length;
 const stageCount = s => blocks.filter(b => stageOf(b) === s).length;
 const proofCount = layer => blocks.reduce((n, b) => n + (b.verifications || []).filter(v => v.layer === layer).length, 0);
 const federalPicture = {
@@ -442,12 +493,26 @@ const federalPicture = {
   layers: {
     structural: {
       sections: fc.sections,
-      tablesResolved: (fc.tableRefs?.total ?? 0) - (fc.tableRefs?.unresolved ?? 0),
+      // The Layer 1 closure overlay in tools/federal-picture.json
+      // carries the confirmed Stage 5 / Stage 5C closure counts under
+      // the wider federal scope (tables resolve in the instrument
+      // they name; definitions defined anywhere in federal law in the
+      // same language, exact, folded, or prose form). Without it, the
+      // counts fall back to the original scopes in results/counts.json.
+      tablesResolved: layer1Closure?.tablesResolved ?? ((fc.tableRefs?.total ?? 0) - (fc.tableRefs?.unresolved ?? 0)),
       tablesTotal: fc.tableRefs?.total ?? 0,
       // A definition is closed when the term is defined somewhere in
       // its Act family, the F2 family scope in results/counts.json.
-      definitionsClosed: fc.defRefs - (fc.defRefsFamily?.scope_family?.faults ?? fc.faults?.defRefs ?? 0),
-      definitionsTotal: fc.defRefs,
+      definitionsClosed: layer1Closure?.definitionsClosed ?? (fc.defRefs - (fc.defRefsFamily?.scope_family?.faults ?? fc.faults?.defRefs ?? 0)),
+      // Richardson's ruling, Dec 13, 2026: the references with no
+      // federal definition (definitionsOpen in the overlay) were
+      // never closable inside federal scope, so they do not sit in
+      // the bar's total. With the overlay, the federal-scope total
+      // is the closed count itself, and the open count rides on its
+      // own field for its own line on the page. Without the overlay,
+      // the total stays the raw counts file total.
+      definitionsTotal: layer1Closure ? layer1Closure.definitionsClosed : fc.defRefs,
+      ...(layer1Closure ? { definitionsNoFederal: layer1Closure.definitionsOpen ?? 0 } : {}),
       duplicatesFederal: fc.faults?.duplicates ?? 0,
       danglingRefs: (fc.faults?.internal ?? 0) + (fc.faults?.externalBreakdown?.notInIndex ?? 0),
       refsToTombstones: fc.refsToTombstones ?? 0,
@@ -537,7 +602,7 @@ const closedClaimIssues = (closedIssuesForLifts || []).filter(i => !i.pull_reque
 const claimHistory = {};
 for (const b of blocks) claimHistory[b.id] = [];
 for (const c of claims) {
-  if (claimHistory[c.block]) claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: null, state: "held", pr: null, reason: null });
+  if (claimHistory[c.block]) claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: null, state: "held", pr: null, reason: null, lastProgress: c.lastProgress });
 }
 for (const c of closedClaimIssues) {
   let state = "closed", pr = null, reason = null;
