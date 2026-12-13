@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Drafter: Anthropic Claude (Claude Code, Opus 5.5)
-# Reader: Anthropic Claude (fresh same-family second reading; same
-# family as the drafter, so the reading stands as a second reading
-# and earns no cross-family credit)
+# Drafter: Anthropic Claude, Muse Spark
+# Reader: Anthropic Claude, Muse Spark (same-family second reading
+# of the lifted fields; same family as the drafter, so the reading
+# stands as a second reading and earns no cross-family credit)
 """Rules block cc-sexual-commodification: Criminal Code (C-46), Part
 VIII, ss. 286.1 to 286.5: obtaining sexual services for consideration,
 its minimum-fine tiers, the under-18 offence and subsequent offences
@@ -886,6 +886,268 @@ def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+CCSC_FACTS = {
+    "obtainsSexualServicesForConsideration",
+    "communicatesToObtainSexualServicesForConsideration",
+    "prosecutedByIndictment",
+    "prosecutedBySummaryConviction",
+    "inPublicPlaceOrOpenToPublicView",
+    "placeIsOrNextToProtectedPlace",
+    "caseUnder286_1_1_a_i",
+    "earlierConviction286_1_2",
+    "earlierConvictionFormer212_4",
+    "receivesMaterialBenefit",
+    "knowsBenefitDerivedFrom286_1_1",
+    "knowsBenefitDerivedFrom286_1_2",
+    "evidenceLivesWithOrHabituallyInCompanyOfProvider",
+    "evidenceToTheContrary",
+    "benefitInLegitimateLivingArrangement",
+    "benefitFromLegalOrMoralObligation",
+    "benefitForServiceOrGoodOfferedToGeneralPublicOnSameTerms",
+    "benefitForServiceOrGoodNotOfferedToGeneralPublic",
+    "counselledOrEncouragedProvider",
+    "benefitProportionateToValue",
+    "commitsOffence286_2_1Or2",
+    "usedOrThreatenedViolenceIntimidationCoercion",
+    "abusedPositionOfTrustPowerAuthority",
+    "providedIntoxicatingSubstanceToAidProvider",
+    "engagedInConduct286_3Offence",
+    "benefitInCommercialEnterprise",
+    "convictedOf286_2Offence",
+    "procuresPersonToOfferSexualServices",
+    "facilitates286_1_1ByRecruitingHoldingOrControl",
+    "facilitates286_1_2ByRecruitingHoldingOrControl",
+    "knowinglyAdvertisesSexualServicesOffer",
+    "benefitDerivedFromOwnSexualServices",
+    "advertisementRelatesToOwnSexualServices",
+    "prosecutedAsPartyNotPrincipal",
+    "offenceRelatesToOwnSexualServices",
+}
+
+
+def sf(x):
+    return {"hasFact": x}
+
+
+def sand(a, b):
+    return {"and": [a, b]}
+
+
+def sor(a, b):
+    return {"or": [a, b]}
+
+
+def snot(a):
+    return {"not": a}
+
+
+def sall(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = sand(res, x)
+    return res
+
+
+def sany(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = sor(res, x)
+    return res
+
+
+OBTAINS = sor(
+    sf("obtainsSexualServicesForConsideration"),
+    sf("communicatesToObtainSexualServicesForConsideration"),
+)
+
+# Stage 4a typed CcScCond predicates for all 22 conditional rules
+# (Lift claim #1047; 0 string atoms). The prose conditions stay in
+# `conditions` alongside, unchanged.
+CCSC_CONDS = {
+    "CC-286.1-1": OBTAINS,
+    "CC-286.1-1-a-i": sall(
+        sf("prosecutedByIndictment"),
+        sf("inPublicPlaceOrOpenToPublicView"),
+        sf("placeIsOrNextToProtectedPlace"),
+    ),
+    "CC-286.1-1-a-ii": sand(
+        sf("prosecutedByIndictment"), snot(sf("caseUnder286_1_1_a_i"))
+    ),
+    "CC-286.1-1-b-i": sand(
+        sf("prosecutedBySummaryConviction"), sf("caseUnder286_1_1_a_i")
+    ),
+    "CC-286.1-1-b-ii": sand(
+        sf("prosecutedBySummaryConviction"),
+        snot(sf("caseUnder286_1_1_a_i")),
+    ),
+    "CC-286.1-2": sand(OBTAINS, {"providerAgeBelow": 18}),
+    "CC-286.1-3": sor(
+        sf("earlierConviction286_1_2"), sf("earlierConvictionFormer212_4")
+    ),
+    "CC-286.2-1": sand(
+        sf("receivesMaterialBenefit"), sf("knowsBenefitDerivedFrom286_1_1")
+    ),
+    "CC-286.2-2": sand(
+        sf("receivesMaterialBenefit"), sf("knowsBenefitDerivedFrom286_1_2")
+    ),
+    "CC-286.2-3": sand(
+        sf("evidenceLivesWithOrHabituallyInCompanyOfProvider"),
+        snot(sf("evidenceToTheContrary")),
+    ),
+    "CC-286.2-4-a": sf("benefitInLegitimateLivingArrangement"),
+    "CC-286.2-4-b": sf("benefitFromLegalOrMoralObligation"),
+    "CC-286.2-4-c": sf(
+        "benefitForServiceOrGoodOfferedToGeneralPublicOnSameTerms"
+    ),
+    "CC-286.2-4-d": sall(
+        sf("benefitForServiceOrGoodNotOfferedToGeneralPublic"),
+        snot(sf("counselledOrEncouragedProvider")),
+        sf("benefitProportionateToValue"),
+    ),
+    "CC-286.2-5": sand(
+        sf("commitsOffence286_2_1Or2"),
+        sany(
+            sf("usedOrThreatenedViolenceIntimidationCoercion"),
+            sf("abusedPositionOfTrustPowerAuthority"),
+            sf("providedIntoxicatingSubstanceToAidProvider"),
+            sf("engagedInConduct286_3Offence"),
+            sf("benefitInCommercialEnterprise"),
+        ),
+    ),
+    "CC-286.2-6": sand(
+        sf("convictedOf286_2Offence"), sf("benefitInCommercialEnterprise")
+    ),
+    "CC-286.3-1": sor(
+        sf("procuresPersonToOfferSexualServices"),
+        sf("facilitates286_1_1ByRecruitingHoldingOrControl"),
+    ),
+    "CC-286.3-2": sand(
+        sor(
+            sf("procuresPersonToOfferSexualServices"),
+            sf("facilitates286_1_2ByRecruitingHoldingOrControl"),
+        ),
+        {"providerAgeBelow": 18},
+    ),
+    "CC-286.4": sf("knowinglyAdvertisesSexualServicesOffer"),
+    "CC-286.5-1-a": sf("benefitDerivedFromOwnSexualServices"),
+    "CC-286.5-1-b": sf("advertisementRelatesToOwnSexualServices"),
+    "CC-286.5-2": sand(
+        sf("prosecutedAsPartyNotPrincipal"),
+        sf("offenceRelatesToOwnSexualServices"),
+    ),
+}
+
+COND_CASES = [
+    # s. 286.1(1) obtaining offence: either limb, neither limb fails
+    ("cond_ccsc_286_1_1_obtains_true", "evalRuleCcScCond rule_CC_286_1_1 { facts := [.obtainsSexualServicesForConsideration] } = true"),
+    ("cond_ccsc_286_1_1_communicates_true", "evalRuleCcScCond rule_CC_286_1_1 { facts := [.communicatesToObtainSexualServicesForConsideration] } = true"),
+    ("cond_ccsc_286_1_1_neither_false", "evalRuleCcScCond rule_CC_286_1_1 {} = false"),
+    # s. 286.1(1)(a)(i) indictable tier next to a protected place
+    ("cond_ccsc_286_1_1_a_i_true", "evalRuleCcScCond rule_CC_286_1_1_a_i { facts := [.prosecutedByIndictment, .inPublicPlaceOrOpenToPublicView, .placeIsOrNextToProtectedPlace] } = true"),
+    ("cond_ccsc_286_1_1_a_i_summary_false", "evalRuleCcScCond rule_CC_286_1_1_a_i { facts := [.prosecutedBySummaryConviction, .inPublicPlaceOrOpenToPublicView, .placeIsOrNextToProtectedPlace] } = false"),
+    ("cond_ccsc_286_1_1_a_i_not_protected_false", "evalRuleCcScCond rule_CC_286_1_1_a_i { facts := [.prosecutedByIndictment, .inPublicPlaceOrOpenToPublicView] } = false"),
+    # s. 286.1(1)(a)(ii) indictable residual tier
+    ("cond_ccsc_286_1_1_a_ii_true", "evalRuleCcScCond rule_CC_286_1_1_a_ii { facts := [.prosecutedByIndictment] } = true"),
+    ("cond_ccsc_286_1_1_a_ii_a_i_case_false", "evalRuleCcScCond rule_CC_286_1_1_a_ii { facts := [.prosecutedByIndictment, .caseUnder286_1_1_a_i] } = false"),
+    # s. 286.1(1)(b)(i) summary tier for the (a)(i) case
+    ("cond_ccsc_286_1_1_b_i_true", "evalRuleCcScCond rule_CC_286_1_1_b_i { facts := [.prosecutedBySummaryConviction, .caseUnder286_1_1_a_i] } = true"),
+    ("cond_ccsc_286_1_1_b_i_indictment_false", "evalRuleCcScCond rule_CC_286_1_1_b_i { facts := [.prosecutedByIndictment, .caseUnder286_1_1_a_i] } = false"),
+    # s. 286.1(1)(b)(ii) summary residual tier
+    ("cond_ccsc_286_1_1_b_ii_true", "evalRuleCcScCond rule_CC_286_1_1_b_ii { facts := [.prosecutedBySummaryConviction] } = true"),
+    ("cond_ccsc_286_1_1_b_ii_a_i_case_false", "evalRuleCcScCond rule_CC_286_1_1_b_ii { facts := [.prosecutedBySummaryConviction, .caseUnder286_1_1_a_i] } = false"),
+    # s. 286.1(2) under-18 offence: age boundary 17/18
+    ("cond_ccsc_286_1_2_age17_true", "evalRuleCcScCond rule_CC_286_1_2 { providerAge := 17, facts := [.obtainsSexualServicesForConsideration] } = true"),
+    ("cond_ccsc_286_1_2_age18_false", "evalRuleCcScCond rule_CC_286_1_2 { providerAge := 18, facts := [.obtainsSexualServicesForConsideration] } = false"),
+    ("cond_ccsc_286_1_2_age17_no_obtaining_false", "evalRuleCcScCond rule_CC_286_1_2 { providerAge := 17 } = false"),
+    # s. 286.1(3) earlier offence: either earlier conviction, neither fails
+    ("cond_ccsc_286_1_3_286_1_2_true", "evalRuleCcScCond rule_CC_286_1_3 { facts := [.earlierConviction286_1_2] } = true"),
+    ("cond_ccsc_286_1_3_former212_4_true", "evalRuleCcScCond rule_CC_286_1_3 { facts := [.earlierConvictionFormer212_4] } = true"),
+    ("cond_ccsc_286_1_3_neither_false", "evalRuleCcScCond rule_CC_286_1_3 {} = false"),
+    # s. 286.2(1), (2) material benefit offences
+    ("cond_ccsc_286_2_1_true", "evalRuleCcScCond rule_CC_286_2_1 { facts := [.receivesMaterialBenefit, .knowsBenefitDerivedFrom286_1_1] } = true"),
+    ("cond_ccsc_286_2_1_no_knowledge_false", "evalRuleCcScCond rule_CC_286_2_1 { facts := [.receivesMaterialBenefit] } = false"),
+    ("cond_ccsc_286_2_2_true", "evalRuleCcScCond rule_CC_286_2_2 { facts := [.receivesMaterialBenefit, .knowsBenefitDerivedFrom286_1_2] } = true"),
+    ("cond_ccsc_286_2_2_no_benefit_false", "evalRuleCcScCond rule_CC_286_2_2 { facts := [.knowsBenefitDerivedFrom286_1_2] } = false"),
+    # s. 286.2(3) presumption
+    ("cond_ccsc_286_2_3_true", "evalRuleCcScCond rule_CC_286_2_3 { facts := [.evidenceLivesWithOrHabituallyInCompanyOfProvider] } = true"),
+    ("cond_ccsc_286_2_3_contrary_false", "evalRuleCcScCond rule_CC_286_2_3 { facts := [.evidenceLivesWithOrHabituallyInCompanyOfProvider, .evidenceToTheContrary] } = false"),
+    ("cond_ccsc_286_2_3_no_evidence_false", "evalRuleCcScCond rule_CC_286_2_3 {} = false"),
+    # s. 286.2(4)(a)-(c) exceptions
+    ("cond_ccsc_286_2_4_a_true", "evalRuleCcScCond rule_CC_286_2_4_a { facts := [.benefitInLegitimateLivingArrangement] } = true"),
+    ("cond_ccsc_286_2_4_a_false", "evalRuleCcScCond rule_CC_286_2_4_a {} = false"),
+    ("cond_ccsc_286_2_4_b_true", "evalRuleCcScCond rule_CC_286_2_4_b { facts := [.benefitFromLegalOrMoralObligation] } = true"),
+    ("cond_ccsc_286_2_4_b_false", "evalRuleCcScCond rule_CC_286_2_4_b {} = false"),
+    ("cond_ccsc_286_2_4_c_true", "evalRuleCcScCond rule_CC_286_2_4_c { facts := [.benefitForServiceOrGoodOfferedToGeneralPublicOnSameTerms] } = true"),
+    ("cond_ccsc_286_2_4_c_false", "evalRuleCcScCond rule_CC_286_2_4_c {} = false"),
+    # s. 286.2(4)(d) exception: no counselling, proportionate benefit
+    ("cond_ccsc_286_2_4_d_true", "evalRuleCcScCond rule_CC_286_2_4_d { facts := [.benefitForServiceOrGoodNotOfferedToGeneralPublic, .benefitProportionateToValue] } = true"),
+    ("cond_ccsc_286_2_4_d_counselled_false", "evalRuleCcScCond rule_CC_286_2_4_d { facts := [.benefitForServiceOrGoodNotOfferedToGeneralPublic, .counselledOrEncouragedProvider, .benefitProportionateToValue] } = false"),
+    ("cond_ccsc_286_2_4_d_disproportionate_false", "evalRuleCcScCond rule_CC_286_2_4_d { facts := [.benefitForServiceOrGoodNotOfferedToGeneralPublic] } = false"),
+    # s. 286.2(5) no-exception rule: offence plus any disqualifying conduct
+    ("cond_ccsc_286_2_5_violence_true", "evalRuleCcScCond rule_CC_286_2_5 { facts := [.commitsOffence286_2_1Or2, .usedOrThreatenedViolenceIntimidationCoercion] } = true"),
+    ("cond_ccsc_286_2_5_commercial_true", "evalRuleCcScCond rule_CC_286_2_5 { facts := [.commitsOffence286_2_1Or2, .benefitInCommercialEnterprise] } = true"),
+    ("cond_ccsc_286_2_5_no_conduct_false", "evalRuleCcScCond rule_CC_286_2_5 { facts := [.commitsOffence286_2_1Or2] } = false"),
+    ("cond_ccsc_286_2_5_no_offence_false", "evalRuleCcScCond rule_CC_286_2_5 { facts := [.usedOrThreatenedViolenceIntimidationCoercion] } = false"),
+    # s. 286.2(6) aggravating factor
+    ("cond_ccsc_286_2_6_true", "evalRuleCcScCond rule_CC_286_2_6 { facts := [.convictedOf286_2Offence, .benefitInCommercialEnterprise] } = true"),
+    ("cond_ccsc_286_2_6_no_commercial_false", "evalRuleCcScCond rule_CC_286_2_6 { facts := [.convictedOf286_2Offence] } = false"),
+    # s. 286.3(1) procuring: either limb, neither fails
+    ("cond_ccsc_286_3_1_procures_true", "evalRuleCcScCond rule_CC_286_3_1 { facts := [.procuresPersonToOfferSexualServices] } = true"),
+    ("cond_ccsc_286_3_1_facilitates_true", "evalRuleCcScCond rule_CC_286_3_1 { facts := [.facilitates286_1_1ByRecruitingHoldingOrControl] } = true"),
+    ("cond_ccsc_286_3_1_neither_false", "evalRuleCcScCond rule_CC_286_3_1 {} = false"),
+    # s. 286.3(2) procuring under 18: age boundary 17/18
+    ("cond_ccsc_286_3_2_age17_true", "evalRuleCcScCond rule_CC_286_3_2 { providerAge := 17, facts := [.procuresPersonToOfferSexualServices] } = true"),
+    ("cond_ccsc_286_3_2_age18_false", "evalRuleCcScCond rule_CC_286_3_2 { providerAge := 18, facts := [.procuresPersonToOfferSexualServices] } = false"),
+    ("cond_ccsc_286_3_2_age17_facilitates_true", "evalRuleCcScCond rule_CC_286_3_2 { providerAge := 17, facts := [.facilitates286_1_2ByRecruitingHoldingOrControl] } = true"),
+    # s. 286.4 advertising
+    ("cond_ccsc_286_4_true", "evalRuleCcScCond rule_CC_286_4 { facts := [.knowinglyAdvertisesSexualServicesOffer] } = true"),
+    ("cond_ccsc_286_4_false", "evalRuleCcScCond rule_CC_286_4 {} = false"),
+    # s. 286.5(1) immunities for one's own sexual services
+    ("cond_ccsc_286_5_1_a_true", "evalRuleCcScCond rule_CC_286_5_1_a { facts := [.benefitDerivedFromOwnSexualServices] } = true"),
+    ("cond_ccsc_286_5_1_a_false", "evalRuleCcScCond rule_CC_286_5_1_a {} = false"),
+    ("cond_ccsc_286_5_1_b_true", "evalRuleCcScCond rule_CC_286_5_1_b { facts := [.advertisementRelatesToOwnSexualServices] } = true"),
+    ("cond_ccsc_286_5_1_b_false", "evalRuleCcScCond rule_CC_286_5_1_b {} = false"),
+    # s. 286.5(2) party-liability immunity for one's own services
+    ("cond_ccsc_286_5_2_true", "evalRuleCcScCond rule_CC_286_5_2 { facts := [.prosecutedAsPartyNotPrincipal, .offenceRelatesToOwnSexualServices] } = true"),
+    ("cond_ccsc_286_5_2_principal_false", "evalRuleCcScCond rule_CC_286_5_2 { facts := [.offenceRelatesToOwnSexualServices] } = false"),
+]
+
+
+def render_ccsc_cond(c):
+    (k, v), = c.items()
+    if k == "hasFact":
+        return f"CcScCond.hasFact .{v}"
+    if k == "providerAgeBelow":
+        return f"CcScCond.{k} {v}"
+    if k == "not":
+        return f"CcScCond.not ({render_ccsc_cond(v)})"
+    a, b = v
+    return f"CcScCond.{k} ({render_ccsc_cond(a)}) ({render_ccsc_cond(b)})"
+
+
+def check_ccsc_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed ccScCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "hasFact":
+        if v not in CCSC_FACTS:
+            failures.append(f"{rid}: unknown CcScFact {v!r}")
+    elif k == "providerAgeBelow":
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad numeric bound for {k}: {v!r}")
+    elif k == "not":
+        check_ccsc_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_ccsc_cond(v[0], rid, failures)
+        check_ccsc_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown ccScCond node {k!r}")
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append(
@@ -949,7 +1211,13 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("ccScCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(
+                f"    ccScCond := some ({render_ccsc_cond(r['ccScCond'])}) }}"
+            )
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -980,6 +1248,13 @@ def render(rules, labels, definition_ids, path):
         )
     lines.append("")
     for name, stmt in GOLDEN:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(
+        "theorem all_conditional_rules_lifted : "
+        "rules.all (fun r => r.conditions.isEmpty || r.ccScCond.isSome) = true := by decide"
+    )
+    for name, stmt in COND_CASES:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.SexualCommodification")
@@ -1049,6 +1324,14 @@ def main():
                     f"{r['id']}: amount {a[0]!r} ({a[1]}/{a[2]}) is not "
                     f"printed in the quote"
                 )
+        sc = CCSC_CONDS.get(r["id"])
+        r["ccScCond"] = sc
+        if sc is not None:
+            check_ccsc_cond(sc, r["id"], failures)
+        elif r["conditions"]:
+            failures.append(
+                f"{r['id']}: conditional rule missing ccScCond"
+            )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -1058,11 +1341,13 @@ def main():
         1 for r in rules for o in r["overrides"] if o["targetEncoded"]
     )
     unencoded_edges = total_edges - encoded_edges
+    lifted = sum(1 for r in rules if r.get("ccScCond") is not None)
     print(
         f"{CHAPTER} cc-sexual-commodification: {len(rules)} rules, "
         f"{total_edges} override edges ({encoded_edges} encoded, "
         f"{unencoded_edges} unencoded), "
         f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+        f"{lifted} lifted conditions ({len(COND_CASES)} cond cases + coverage theorem), "
         f"rendered SexualCommodification.lean"
     )
     if failures:
@@ -1071,7 +1356,7 @@ def main():
             print(" -", x)
         sys.exit(1)
     print(
-        "all quote, override-words, section, and defLink checks pass"
+        "all quote, override-words, section, defLink, and ccScCond checks pass"
     )
 
 

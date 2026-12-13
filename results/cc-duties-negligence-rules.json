@@ -11,7 +11,8 @@
   "quote": "abandon or expose includes (a) a wilful omission to take charge of a child by a person who is under a legal duty to do so, and (b) dealing with a child in a manner that is likely to leave that child exposed to risk without protection;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": null
  },
  {
   "id": "CC-214-FOM",
@@ -25,7 +26,8 @@
   "quote": "form of marriage includes a ceremony of marriage that is recognized as valid (a) by the law of the place where it was celebrated, or (b) by the law of the place where an accused is tried, notwithstanding that it is not recognized as valid by the law of the place where it was celebrated;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": null
  },
  {
   "id": "CC-214-GUARD",
@@ -39,7 +41,8 @@
   "quote": "guardian includes a person who has in law or in fact the custody or control of a child.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": null
  },
  {
   "id": "CC-215-1-a",
@@ -57,7 +60,10 @@
   "amounts": [],
   "defLinks": [
    "CC-214-GUARD"
-  ]
+  ],
+  "ccDnCond": {
+   "childAgeBelow": 16
+  }
  },
  {
   "id": "CC-215-1-b",
@@ -71,7 +77,8 @@
   "quote": "(b) to provide necessaries of life to their spouse or common-law partner",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": null
  },
  {
   "id": "CC-215-1-c",
@@ -89,7 +96,24 @@
   "quote": "(c) to provide necessaries of life to a person under his charge if that person (i) is unable, by reason of detention, age, illness, mental disorder or other cause, to withdraw himself from that charge, and (ii) is unable to provide himself with necessaries of life.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "personUnderCharge"
+      },
+      {
+       "hasFact": "unableToWithdrawFromCharge"
+      }
+     ]
+    },
+    {
+     "hasFact": "unableToProvideSelfNecessaries"
+    }
+   ]
+  }
  },
  {
   "id": "CC-215-2-a",
@@ -107,7 +131,47 @@
   "quote": "Every person commits an offence who, being under a legal duty within the meaning of subsection (1), fails without lawful excuse to perform that duty, if (a) with respect to a duty imposed by paragraph (1)(a) or (b), (i) the person to whom the duty is owed is in destitute or necessitous circumstances, or (ii) the failure to perform the duty endangers the life of the person to whom the duty is owed, or causes or is likely to cause the health of that person to be endangered permanently",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "dutyUnder215_1aOr1b"
+        },
+        {
+         "hasFact": "failsToPerformDuty"
+        }
+       ]
+      },
+      {
+       "not": {
+        "hasFact": "hasLawfulExcuse"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "hasFact": "inDestituteOrNecessitousCircumstances"
+        },
+        {
+         "hasFact": "endangersLife"
+        }
+       ]
+      },
+      {
+       "hasFact": "causesOrLikelyPermanentHealthEndangerment"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CC-215-2-b",
@@ -125,7 +189,40 @@
   "quote": "(b) with respect to a duty imposed by paragraph (1)(c), the failure to perform the duty endangers the life of the person to whom the duty is owed or causes or is likely to cause the health of that person to be injured permanently.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "dutyUnder215_1c"
+        },
+        {
+         "hasFact": "failsToPerformDuty"
+        }
+       ]
+      },
+      {
+       "not": {
+        "hasFact": "hasLawfulExcuse"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "hasFact": "endangersLife"
+      },
+      {
+       "hasFact": "causesOrLikelyPermanentHealthInjury"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CC-215-3",
@@ -139,7 +236,8 @@
   "quote": "Every one who commits an offence under subsection (2) (a) is guilty of an indictable offence and liable to imprisonment for a term not exceeding five years; or (b) is guilty of an offence punishable on summary conviction.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": null
  },
  {
   "id": "CC-215-4-b",
@@ -157,7 +255,26 @@
   "quote": "(b) evidence that a person has in any way recognized a child as being his child is, in the absence of any evidence to the contrary, proof that the child is his child",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "proceedingsUnderS215"
+      },
+      {
+       "hasFact": "evidenceRecognizedChild"
+      }
+     ]
+    },
+    {
+     "not": {
+      "hasFact": "evidenceToTheContrary"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CC-215-4-c",
@@ -175,7 +292,33 @@
   "quote": "(c) evidence that a person has failed for a period of one month to make provision for the maintenance of any child of theirs under the age of sixteen years is, in the absence of any evidence to the contrary, proof that the person has failed without lawful excuse to provide necessaries of life for the child",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "proceedingsUnderS215"
+        },
+        {
+         "maintenanceFailureMonthsAtLeast": 1
+        }
+       ]
+      },
+      {
+       "childAgeBelow": 16
+      }
+     ]
+    },
+    {
+     "not": {
+      "hasFact": "evidenceToTheContrary"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CC-215-4-d",
@@ -192,7 +335,17 @@
   "quote": "(d) the fact that a spouse or common-law partner or child is receiving or has received necessaries of life from another person who is not under a legal duty to provide them is not a defence.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": {
+   "and": [
+    {
+     "hasFact": "proceedingsUnderS215"
+    },
+    {
+     "hasFact": "receivedNecessariesFromPersonWithoutLegalDuty"
+    }
+   ]
+  }
  },
  {
   "id": "CC-216",
@@ -209,7 +362,19 @@
   "quote": "Every one who undertakes to administer surgical or medical treatment to another person or to do any other lawful act that may endanger the life of another person is, except in cases of necessity, under a legal duty to have and to use reasonable knowledge, skill and care in so doing.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": {
+   "and": [
+    {
+     "hasFact": "undertakesMedicalOrLifeEndangeringAct"
+    },
+    {
+     "not": {
+      "hasFact": "isCaseOfNecessity"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CC-217",
@@ -226,7 +391,17 @@
   "quote": "Every one who undertakes to do an act is under a legal duty to do it if an omission to do the act is or may be dangerous to life.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": {
+   "and": [
+    {
+     "hasFact": "undertakesToDoAct"
+    },
+    {
+     "hasFact": "omissionMayBeDangerousToLife"
+    }
+   ]
+  }
  },
  {
   "id": "CC-217.1",
@@ -242,7 +417,10 @@
   "quote": "Every one who undertakes, or has the authority, to direct how another person does work or performs a task is under a legal duty to take reasonable steps to prevent bodily harm to that person, or any other person, arising from that work or task.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": {
+   "hasFact": "undertakesOrHasAuthorityToDirectWork"
+  }
  },
  {
   "id": "CC-218",
@@ -262,7 +440,31 @@
   "amounts": [],
   "defLinks": [
    "CC-214-AOE"
-  ]
+  ],
+  "ccDnCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "unlawfullyAbandonsOrExposesChild"
+      },
+      {
+       "childAgeBelow": 10
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "hasFact": "endangersLife"
+      },
+      {
+       "hasFact": "causesOrLikelyPermanentHealthInjury"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CC-219-1",
@@ -281,7 +483,17 @@
   "amounts": [],
   "defLinks": [
    "CC-219-2"
-  ]
+  ],
+  "ccDnCond": {
+   "and": [
+    {
+     "hasFact": "actsOrOmitsLegalDuty"
+    },
+    {
+     "hasFact": "showsWantonOrRecklessDisregardForLifeOrSafety"
+    }
+   ]
+  }
  },
  {
   "id": "CC-219-2",
@@ -295,7 +507,8 @@
   "quote": "For the purposes of this section, duty means a duty imposed by law.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccDnCond": null
  },
  {
   "id": "CC-220",
@@ -313,7 +526,10 @@
   "amounts": [],
   "defLinks": [
    "CC-219-1"
-  ]
+  ],
+  "ccDnCond": {
+   "hasFact": "causesDeathByCriminalNegligence"
+  }
  },
  {
   "id": "CC-220-a",
@@ -331,7 +547,10 @@
   "amounts": [],
   "defLinks": [
    "CC-219-1"
-  ]
+  ],
+  "ccDnCond": {
+   "hasFact": "firearmUsedInOffence"
+  }
  },
  {
   "id": "CC-220-b",
@@ -349,7 +568,12 @@
   "amounts": [],
   "defLinks": [
    "CC-219-1"
-  ]
+  ],
+  "ccDnCond": {
+   "not": {
+    "hasFact": "firearmUsedInOffence"
+   }
+  }
  },
  {
   "id": "CC-221",
@@ -367,6 +591,9 @@
   "amounts": [],
   "defLinks": [
    "CC-219-1"
-  ]
+  ],
+  "ccDnCond": {
+   "hasFact": "causesBodilyHarmByCriminalNegligence"
+  }
  }
 ]

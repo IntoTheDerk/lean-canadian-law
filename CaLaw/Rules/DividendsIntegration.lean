@@ -2210,7 +2210,7 @@ def rule_DIV_112_2_5 : Rule :=
     statement := "Subsection 112(2.4) applies only in respect of a dividend received on a share (EN: 'a dividend on a share'; FR: 'un dividende reçu sur une action') where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income (or any income substituted therefor) and, as a result, the amount of the corporation's taxes payable under the Act for a taxation year is less than the amount that its taxes payable under the Act would be for the year if that investment income were the only income of the corporation for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1) in computing its taxes payable under the Act.",
     conditions := ["dividend received on a share (EN: 'a dividend on a share'; FR: 'un dividende reçu sur une action')", "having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income (or any income substituted therefor)", "as a result, the amount of the corporation's taxes payable under the Act for a taxation year is less than the amount that its taxes payable under the Act would be for the year if that investment income were the only income of the corporation for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1) in computing its taxes payable under the Act"],
     overrides := [
-      { kind := .exception, target := "112(2.4)", targetEncoded := true, words := "Subsection 112(2.4) applies only in respect of a dividend on a share where,", note := "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions" },
+      { kind := .subjectTo, target := "112(2.4)", targetEncoded := true, words := "Subsection 112(2.4) applies only in respect of a dividend on a share where,", note := "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions (EN words; FR: 'Le paragraphe (2.4) ne s’applique à un dividende reçu sur une action que dans le cas où')" },
     ],
     quote := "Subsection 112(2.4) applies only in respect of a dividend on a share where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income,",
     formula := none,
@@ -3630,7 +3630,7 @@ theorem combo_edge_32 : edgeExists rules "DIV-112-2.2" "112(1)" .exception = tru
 theorem combo_edge_33 : edgeExists rules "DIV-112-2.21" "112(2.2)" .exception = true := by decide
 theorem combo_edge_34 : edgeExists rules "DIV-112-2.3" "112(1)" .exception = true := by decide
 theorem combo_edge_35 : edgeExists rules "DIV-112-2.4" "112(1)" .exception = true := by decide
-theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .exception = true := by decide
+theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .subjectTo = true := by decide
 theorem combo_edge_37 : edgeExists rules "DIV-112-3A" "112(5.5)" .subjectTo = true := by decide
 theorem combo_edge_38 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = true := by decide
 theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide
@@ -3882,6 +3882,13 @@ theorem cond_div_112_2_2_pos_1 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := 
 theorem cond_div_112_2_2_neg_1 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .guarantorSfiObligatedUnderGuaranteeAgreement] } = false := by decide
 theorem cond_div_112_2_2_neg_2 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .shareIssuedAfter8pmEdt19870618] } = false := by decide
 theorem cond_div_112_2_2_neg_3 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guarantorSfiObligatedUnderGuaranteeAgreement, .shareIssuedAfter8pmEdt19870618] } = false := by decide
+theorem cond_div_112_2_3_pos_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfParticularCorpInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_pos_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_pos_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_neg_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock] } = false := by decide
+theorem cond_div_112_2_3_neg_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfParticularCorpInRespectOfShare] } = false := by decide
+theorem cond_div_112_2_3_neg_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = false := by decide
+theorem cond_div_112_2_3_neg_4 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = false := by decide
 theorem cond_div_112_2_4_pos_1 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .issuerAcquiredInvestorObligationOrRevertibleRightInSeries] } = true := by decide
 theorem cond_div_112_2_4_pos_2 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .securedLossReductionUndertakingApplies] } = true := by decide
 theorem cond_div_112_2_4_neg_1 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare] } = false := by decide
@@ -4013,11 +4020,6 @@ theorem cond_div_112_2_21_pos_2 : evalRuleItaDivCond rule_DIV_112_2_21 { facts :
 theorem cond_div_112_2_21_pos_3 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.shareNotAcquiredInOrdinaryCourseOfBusiness, .guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness, .issuerRelatedAtPaymentToBothCorpAndGuarantor] } = true := by decide
 theorem cond_div_112_2_21_neg_1 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.listedPost19871215ShareGuaranteedByIssuerOrRelated, .moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified] } = false := by decide
 theorem cond_div_112_2_21_neg_2 : evalRuleItaDivCond rule_DIV_112_2_21 {} = false := by decide
-theorem cond_div_112_2_3_pos_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfParticularCorpInRespectOfShare] } = true := by decide
-theorem cond_div_112_2_3_pos_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = true := by decide
-theorem cond_div_112_2_3_pos_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = true := by decide
-theorem cond_div_112_2_3_neg_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock] } = false := by decide
-theorem cond_div_112_2_3_neg_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfParticularCorpInRespectOfShare] } = false := by decide
 theorem cond_div_112_2_5_pos_1 : evalRuleItaDivCond rule_DIV_112_2_5 { facts := [.dividendReceivedOnShare, .shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome, .singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2] } = true := by decide
 theorem cond_div_112_2_5_neg_1 : evalRuleItaDivCond rule_DIV_112_2_5 { facts := [.dividendReceivedOnShare, .shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome] } = false := by decide
 theorem cond_div_112_3_01_pos_1 : evalRuleItaDivCond rule_DIV_112_3_01 { facts := [.dividendIsQualifiedDividend, .taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt, .taxpayerOwnedShare365DaysBeforeDisposition] } = true := by decide

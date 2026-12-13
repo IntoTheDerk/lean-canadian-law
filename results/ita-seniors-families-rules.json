@@ -257,12 +257,19 @@
   "section": "248",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In this Act, “retirement compensation arrangement” means a plan or arrangement under which contributions (other than payments made to acquire an interest in a life insurance policy) are made by an employer or former employer of a taxpayer, or a non-arm's-length person, to another person or partnership (the 'custodian') in connection with benefits that are to be or may be received or enjoyed by any person on, after, or in contemplation of any substantial change in services rendered by the taxpayer, retirement, or loss of office or employment, excluding paras. (a)–(n); and where a particular person holds property in trust under an arrangement that would be an RCA if held by another person, it is deemed to be an RCA of which the particular person is the custodian.",
+  "statement": "In this Act, “retirement compensation arrangement” means a plan or arrangement under which contributions (other than payments made to acquire an interest in a life insurance policy) are made by an employer or former employer of a taxpayer, or by a person with whom the employer or former employer does not deal at arm's length, to another person or partnership (the 'custodian') in connection with benefits that are to be or may be received or enjoyed by any person on, after, or in contemplation of any substantial change in services rendered by the taxpayer, retirement, or loss of office or employment, excluding paras. (a)–(n); and where a particular person holds property in trust under an arrangement that would be an RCA if held by another person, it is deemed to be an RCA of which the particular person is the custodian.",
   "conditions": [
-   "excludes: (a) RPP, (a.1) PRPP, (b) disability or income maintenance insurance plan with an insurance corporation, (c) DPSP, (d) employees profit sharing plan, (e) RRSP, (f) employee trust, (f.1) employee life and health trust, (g) group sickness or accident insurance plan, (h) supplementary unemployment benefit plan, (i) s. 149(1)(y) vacation pay trust, (j) qualifying professional athlete's salary-deferral plan, (k) salary deferral arrangement, (l) non-athlete plan maintained primarily for non-residents for services outside Canada, (m) insurance policy, (n) prescribed plan or arrangement (external definitions outside this block)",
+   "excludes: (a) RPP, (a.1) PRPP, (b) disability or income maintenance insurance plan with an insurance corporation, (c) DPSP, (d) employees profit sharing plan, (e) RRSP, (f) employee trust, (f.1) employee life and health trust, (g) group sickness or accident insurance plan, (h) supplementary unemployment benefit plan, (i) s. 149(1)(y) vacation pay trust, (j) a plan or arrangement established to defer the salary or wages of a professional athlete for services with a team participating in a league having regularly scheduled games ('athlete's plan'), where (i) it would be a salary deferral arrangement but for para. (j) of the s. 248(1) definition 'salary deferral arrangement' and (ii) for a Canadian team, the custodian carries on business through a fixed place of business in Canada and is licensed or otherwise authorized under federal or provincial law to carry on in Canada the business of offering to the public its services as trustee, (k) a salary deferral arrangement, whether or not deferred amounts thereunder are required to be included as benefits under s. 6(1)(a) in computing a taxpayer's income, (l) non-athlete plan maintained primarily for non-residents for services outside Canada, (m) insurance policy, (n) prescribed plan or arrangement (external definitions outside this block)",
    "closing deeming: if a particular person holds property in trust under an arrangement that would be an RCA if held by another person, the arrangement is deemed an RCA with that particular person as custodian"
   ],
   "overrides": [
+   {
+    "kind": "exception",
+    "target": "paragraph (j) of the definition salary deferral arrangement in subsection 248(1)",
+    "words": "the plan or arrangement would, but for paragraph (j) of the definition salary deferral arrangement in this subsection, be a salary deferral arrangement",
+    "note": "counterfactual disapplication of para. (j) of the unencoded s. 248(1) 'salary deferral arrangement' definition when testing the para. (j)(i) athlete's-plan exclusion",
+    "targetEncoded": false
+   },
    {
     "kind": "deeming",
     "target": "property held in trust deemed a retirement compensation arrangement with holder as custodian",
@@ -515,8 +522,8 @@
   "statement": "In s. 60.03, “eligible pension income” of an individual for a taxation year means the total of (a) the individual's s. 118(7) eligible pension income (`s118Epi`), (b) if the individual has attained age 65 before the end of the year, the lesser of (i) total payments made in the year to the individual out of or under an RCA that provides benefits that supplement benefits provided under an RPP (where that RPP is not an individual pension plan for Part LXXXIII of the Income Tax Regulations) in respect of a life annuity attributable to employment periods also covered under that RPP (`rcaLifeAnnuityIfAttained65`, which is 0 if under 65) and (ii) the excess, if any, of 35 × the Income Tax Regulations s. 8500(1) defined benefit limit (`dbLimit`) over para. (a), and (c) the lesser of (i) total amounts received in the year on account of a Veterans Well-being Act Part 2 retirement income security benefit or income replacement benefit determined under s. 19.1(1), s. 23(1)(b), or s. 26.1(1) of that Act (as modified, where applicable, under Part 5 of that Act) (`vetBenefits`) and (ii) the excess, if any, of 35 × `dbLimit` over (a) + (b). Veterans Well-being Act and Income Tax Regulations s. 8500(1) / Part LXXXIII are outside this block.",
   "conditions": [
    "(a) s. 118(7) eligible pension income of the individual for the year (`s118Epi`)",
-   "(b) `rcaLifeAnnuityIfAttained65` = 0 unless the individual attained age 65 before the end of the year; when age 65+, payments made in the year out of an RCA that supplements an RPP (where that RPP is not a Part LXXXIII individual pension plan), capped at excess(35 × defined benefit limit, (a))",
-   "(c) no age gate: amounts received in the year on account of Veterans Well-being Act Part 2 RISB or IRB determined under s. 19.1(1), s. 23(1)(b), or s. 26.1(1) of that Act (as modified under Part 5), capped at excess(35 × defined benefit limit, (a) + (b))"
+   "(b) `rcaLifeAnnuityIfAttained65` = 0 unless the individual attained age 65 before the end of the year; when age 65+, payments made in the year to the individual (A) out of or under an RCA providing benefits that supplement an RPP (other than a Part LXXXIII individual pension plan) AND (B) in respect of a life annuity attributable to periods of employment for which benefits are also provided to the individual under that RPP, capped at excess(35 × defined benefit limit, (a))",
+   "(c) no age gate: amounts received by the individual in the year on account of a Veterans Well-being Act Part 2 RISB payable to the individual or IRB payable to the individual determined under s. 19.1(1), s. 23(1)(b), or s. 26.1(1) of that Act (as modified under Part 5), capped at excess(35 × defined benefit limit, (a) + (b))"
   ],
   "overrides": [],
   "quote": "eligible pension income , of an individual for a taxation year, means the total of (a) the eligible pension income (as defined in subsection 118(7)) of the individual for the year,",
@@ -1623,7 +1630,8 @@
   "actor": "individuals claiming s. 118(1)(b)",
   "statement": "One claimant per dependant or domestic establishment under s. 118(1)(b): not more than one individual is entitled to a deduction under s. 118(1)(b) for a taxation year in respect of the same person or the same domestic establishment; if two or more otherwise-entitled individuals fail to agree who claims, no deduction is allowed to any of them.",
   "conditions": [
-   "two or more individuals would otherwise qualify under s. 118(1)(b) for the same person or same domestic establishment"
+   "two or more individuals would otherwise qualify under s. 118(1)(b) for the same person or same domestic establishment",
+   "for total disallowance of all claimants: those otherwise-entitled individuals fail to agree as to the individual by whom the deduction may be made"
   ],
   "overrides": [
    {
@@ -1657,7 +1665,8 @@
   "actor": "individuals claiming s. 118(1)(b.1)",
   "statement": "One claimant per infirm child under s. 118(1)(b.1): not more than one individual is entitled to a deduction under s. 118(1)(b.1) for a taxation year in respect of the same child; if two or more otherwise-entitled individuals fail to agree who claims, no deduction is allowed to any of them.",
   "conditions": [
-   "two or more individuals would otherwise qualify under s. 118(1)(b.1) for the same child"
+   "two or more individuals would otherwise qualify under s. 118(1)(b.1) for the same child",
+   "for total disallowance of all claimants: those otherwise-entitled individuals fail to agree as to the individual by whom the deduction may be made"
   ],
   "overrides": [
    {
@@ -2222,6 +2231,20 @@
   "overrides": [
    {
     "kind": "exception",
+    "target": "118.3(1)",
+    "words": "or would be if no amount was claimed for the year by the qualifying individual under subsection 118.3(1) or by the qualifying individual’s spouse or common-law partner under section 118.8",
+    "note": "counterfactual disregard of the qualifying individual's s. 118.3(1) disability tax credit claim (outside this block) and the spouse/common-law partner's s. 118.8 unused-credit transfer claim (SF-118.8) when testing s. 118.3(2) entitlement under para. (b)",
+    "targetEncoded": false
+   },
+   {
+    "kind": "exception",
+    "target": "118.8",
+    "words": "or would be if no amount was claimed for the year by the qualifying individual under subsection 118.3(1) or by the qualifying individual’s spouse or common-law partner under section 118.8",
+    "note": "",
+    "targetEncoded": true
+   },
+   {
+    "kind": "exception",
     "target": "118(1)(b)",
     "words": "could have claimed for the year a deduction referred to in subparagraph (i) in respect of the qualifying individual if",
     "note": "counterfactual modification of s. 118(1)(b) income and marital-status conditions under (c)(ii)(A)-(B)",
@@ -2292,8 +2315,8 @@
   "actor": "the Act",
   "statement": "In s. 118.041, “qualifying expenditure” of an individual means an outlay or expense made or incurred during a taxation year directly attributable to a qualifying renovation — of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual — (cost of goods acquired or services received during the year, including permits and equipment rental), EXCLUDING (a) property usable independently of the renovation, (b) annual/recurring/routine repair or maintenance, (c) household appliances, (d) electronic home-entertainment devices, (e) housekeeping/security monitoring/gardening/outdoor maintenance or similar services, (f) financing costs, (g) outlays primarily to increase/maintain dwelling value, (h) outlays to earn business/property income, (i) goods/services from a non-arm's-length person unless registered under ETA Part IX, (j) to the extent that the outlay is reasonably reimbursed (other than federal/provincial government assistance), and (k) amounts included under s. 118.2 medical expenses for any taxpayer for any taxation year (s. 118.2 is outside this block).",
   "conditions": [
-   "outlay or expense made or incurred during the year directly attributable to a qualifying renovation of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual (including permits and equipment rental)",
-   "excludes all 11 categories (a)–(k): independent property, routine repair/maintenance, appliances, entertainment electronics, housekeeping/outdoor services, financing, value-increase primary purpose, business/property income purpose, unregistered non-arm's-length provider, (j) to the extent reasonably reimbursed (non-government), and (k) amounts included under s. 118.2 for any taxpayer for any taxation year"
+   "outlay or expense made or incurred during the year directly attributable to a qualifying renovation of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual, and that is the cost of goods acquired or services received during the year (including permits and equipment rental)",
+   "excludes all 11 categories (a)–(k): independent property, routine repair/maintenance, appliances, entertainment electronics, housekeeping/outdoor services, financing, value-increase primary purpose, business/property income purpose, unregistered non-arm's-length provider, (j) to the extent reasonably reimbursed otherwise than as assistance from the federal or a provincial government (including a grant, subsidy, forgivable loan, or deduction from tax), and (k) amounts included under s. 118.2 for any taxpayer for any taxation year"
   ],
   "overrides": [],
   "quote": "qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual —",
@@ -2351,7 +2374,7 @@
   "section": "118.041",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In s. 118.041, “qualifying renovation” means a renovation or alteration of an eligible dwelling of a qualifying individual or eligible individual that (a) is of an enduring nature and integral to the eligible dwelling, and (b) is undertaken to (i) enable the qualifying individual to gain access to, or be mobile or functional within, the dwelling, or (ii) reduce the risk of harm to the qualifying individual within or in gaining access to the dwelling.",
+  "statement": "In s. 118.041, “qualifying renovation” means a renovation or alteration of an eligible dwelling of a qualifying individual or eligible individual that (a) is of an enduring nature and integral to the eligible dwelling, and (b) is undertaken to (i) enable the qualifying individual to gain access to, or be mobile or functional within, the dwelling, or (ii) reduce the risk of harm to the qualifying individual within or in gaining access to the dwelling. Bilingual note (R. v. Daoust, 2004 SCC 6) in para. (b) of official FR I-3.3.xml (\"travaux de rénovation admissibles\"): in (b)(ii), EN \"reduce the risk of harm\" encompasses non-injury harms whereas FR \"réduire le risque que le particulier déterminé ne se blesse à l’intérieur du logement admissible ou en y accédant\" refers specifically to physical injury; in (b)(i), as a drafting difference, FR renders EN \"be ... functional within\" idiomatically as \"d’y accomplir les tâches de la vie quotidienne\". Under R. v. Daoust, Step 1 identifies the narrower text while Step 2 tests legislative intent; both texts are recorded neutrally and EN is provisionally encoded pending Layer 6 adjudication.",
   "conditions": [
    "(a) enduring nature and integral to the eligible dwelling",
    "(b) undertaken to (i) enable access, mobility, or functionality within the dwelling, OR (ii) reduce risk of harm within or in accessing the dwelling"
