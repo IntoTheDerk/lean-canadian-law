@@ -27,7 +27,24 @@
   ],
   "defLinks": [
    "ITA-111-8-NONCL"
-  ]
+  ],
+  "lossCond": {
+   "and": [
+    {
+     "lossKindIs": "nonCapitalLoss"
+    },
+    {
+     "or": [
+      {
+       "offsetPrecedingAtMost": 20
+      },
+      {
+       "offsetFollowingAtMost": 3
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-1-A-1",
@@ -60,7 +77,24 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "lossCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "lossKindIs": "rife"
+      },
+      {
+       "offsetPrecedingAny": true
+      }
+     ]
+    },
+    {
+     "fact": "withinRifeExcessPlusReceivedCapacityCap"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-1-B",
@@ -85,7 +119,24 @@
   ],
   "defLinks": [
    "ITA-111-8-NCL"
-  ]
+  ],
+  "lossCond": {
+   "and": [
+    {
+     "lossKindIs": "netCapitalLoss"
+    },
+    {
+     "or": [
+      {
+       "offsetPrecedingAny": true
+      },
+      {
+       "offsetFollowingAtMost": 3
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-1-C",
@@ -122,7 +173,31 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "lossCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "lossKindIs": "restrictedFarmLoss"
+      },
+      {
+       "or": [
+        {
+         "offsetPrecedingAtMost": 20
+        },
+        {
+         "offsetFollowingAtMost": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "fact": "withinFarmingBusinessIncomeCap"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-1-D",
@@ -152,7 +227,24 @@
   ],
   "defLinks": [
    "ITA-111-8-FL"
-  ]
+  ],
+  "lossCond": {
+   "and": [
+    {
+     "lossKindIs": "farmLoss"
+    },
+    {
+     "or": [
+      {
+       "offsetPrecedingAtMost": 20
+      },
+      {
+       "offsetFollowingAtMost": 3
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-1-E",
@@ -169,7 +261,24 @@
   "quote": "limited partnership losses in respect of a partnership for taxation years preceding the year, but no amount is deductible for the year",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "lossCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "lossKindIs": "limitedPartnershipLoss"
+      },
+      {
+       "offsetPrecedingAny": true
+      }
+     ]
+    },
+    {
+     "fact": "withinNetAtRiskAmountCap"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-1-1",
@@ -206,11 +315,13 @@
   "provision": "111(2)",
   "section": "111",
   "kind": "definition",
-  "actor": "a deceased taxpayer in the year of death and immediately preceding taxation year",
-  "statement": "Where a taxpayer dies in a taxation year, for computing taxable income for the year of death and the immediately preceding year: (a) paragraph 111(1)(b) is read to allow claiming net capital losses for all taxation years not claimed for any other year; and (b) paragraph 111(1.1)(b) is read to allow deducting the excess of claimed net capital losses over the amount used against taxable capital gains and prior capital gains exemptions (ss. 110.6, 110.61, 110.62, named gaps) against any other income.",
+  "actor": "the Act",
+  "statement": "Where a taxpayer dies in a taxation year, for computing taxable income for the year of death and the immediately preceding taxation year: (a) paragraph 111(1)(b) is read to cover the taxpayer's net capital losses for all taxation years not claimed for computing taxable income for any other taxation year; and (b) paragraph 111(1.1)(b) is read as the amount, if any, by which (i) the amount claimed under paragraph (1)(b) in respect of the taxpayer's net capital losses for the particular year exceeds the total of (ii) all amounts required to be claimed under paragraph (1)(b) using the subparagraph 111(1.1)(a)(ii) formula to produce the paragraph 111(1.1)(a) amount for the particular year, and (iii) all amounts deducted under section 110.6, 110.61, or 110.62 in computing taxable income for a taxation year, except to the extent of the year-of-death carve-out (reducing subparagraph (iii), not below zero, where the particular year is the year of death by the amount, if any, by which the immediately preceding taxation year's subparagraph (i) amount exceeds its subparagraph (ii) amount). Computation stays in prose; ss. 110.6, 110.61, and 110.62 are not encoded; 2026-03-26 EN/FR text in (iii) omits a verb in EN and 'sur' in FR, reconciled under R. v. Daoust as reducing (iii) by that excess.",
   "conditions": [
    "The taxpayer dies in the taxation year",
-   "Applies for the year of death and the immediately preceding taxation year"
+   "Applies for computing the taxpayer's taxable income for the year of death and the immediately preceding taxation year",
+   "Read-as paragraph 111(1)(b) is limited to net capital losses not claimed for computing the taxpayer's taxable income for any other taxation year",
+   "Where the particular year is the year of death, read-as subparagraph 111(1.1)(b)(iii) reduces the total of section 110.6, 110.61, or 110.62 deductions (not below zero) by the amount, if any, by which the amount determined under read-as subparagraph (1.1)(b)(i) for the immediately preceding taxation year exceeds the amount determined under read-as subparagraph (1.1)(b)(ii) for that preceding year"
   ],
   "overrides": [
    {
@@ -218,14 +329,14 @@
     "target": "111(1)(b)",
     "targetEncoded": true,
     "words": "paragraph 111(1)(b) shall be read as follows:",
-    "note": "Replaces paragraph 111(1)(b) in the year of death and preceding year to allow all unclaimed net capital losses."
+    "note": "Replaces paragraph 111(1)(b) for the year of death and the immediately preceding taxation year to cover net capital losses for all taxation years not claimed for computing taxable income for any other taxation year."
    },
    {
     "kind": "exception",
     "target": "111(1.1)",
     "targetEncoded": true,
     "words": "paragraph (1.1)(b) is to be read as follows:",
-    "note": "Replaces paragraph 111(1.1)(b) to allow net capital losses (less prior LCGE) against ordinary income at death."
+    "note": "Targets subsection 111(1.1) because the slice encodes 111(1.1) at subsection level; replaces only paragraph 111(1.1)(b) (leaving paragraph 111(1.1)(a) operative) for the year of death and the immediately preceding taxation year, defining the excess of read-as (i) over read-as (ii) plus (iii) (ss. 110.6, 110.61, 110.62 deductions, reduced in the year of death by any excess of the preceding year's (i) over (ii))."
    }
   ],
   "quote": "Where a taxpayer dies in a taxation year, for the purpose of computing the taxpayer’s taxable income for that year and the immediately preceding taxation year, the following rules apply:",
@@ -233,7 +344,24 @@
   "amounts": [],
   "defLinks": [
    "ITA-111-8-NCL"
-  ]
+  ],
+  "lossCond": {
+   "and": [
+    {
+     "fact": "taxpayerDiedInTaxationYear"
+    },
+    {
+     "or": [
+      {
+       "fact": "computingYearOfDeath"
+      },
+      {
+       "fact": "computingImmediatelyPrecedingYearOfDeath"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-3",
@@ -306,7 +434,17 @@
    "ITA-111-8-NONCL",
    "ITA-111-8-NCL",
    "ITA-111-8-FL"
-  ]
+  ],
+  "lossCond": {
+   "or": [
+    {
+     "fact": "claimedAmountExceedsUndeductedBalance"
+    },
+    {
+     "fact": "earlierYearSameClassLossesRemainUndeducted"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-4",
@@ -389,7 +527,10 @@
   "defLinks": [
    "ITA-111-8-NCL",
    "ITA-251.2-2"
-  ]
+  ],
+  "lossCond": {
+   "fact": "subjectToLossRestrictionEvent"
+  }
  },
  {
   "id": "ITA-111-5",
@@ -432,7 +573,61 @@
    "ITA-111-8-NONCL",
    "ITA-111-8-FL",
    "ITA-251.2-2"
-  ]
+  ],
+  "lossCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "or": [
+          {
+           "or": [
+            {
+             "lossKindIs": "nonCapitalLoss"
+            },
+            {
+             "lossKindIs": "rife"
+            }
+           ]
+          },
+          {
+           "lossKindIs": "farmLoss"
+          }
+         ]
+        },
+        {
+         "fact": "subjectToLossRestrictionEvent"
+        }
+       ]
+      },
+      {
+       "fact": "lossCrossesLreBoundary"
+      }
+     ]
+    },
+    {
+     "not": {
+      "and": [
+       {
+        "and": [
+         {
+          "fact": "isBusinessLossPortion"
+         },
+         {
+          "fact": "businessCarriedOnForProfitThroughout"
+         }
+        ]
+       },
+       {
+        "fact": "withinSameOrSimilarBusinessIncome"
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-5-1",
@@ -483,7 +678,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-251.2-2"
-  ]
+  ],
+  "lossCond": {
+   "and": [
+    {
+     "fact": "subjectToLossRestrictionEvent"
+    },
+    {
+     "fact": "preLreUccExceedsFmvPlusCcaOrTerminalLoss"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-5-3",
@@ -538,7 +743,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-251.2-2"
-  ]
+  ],
+  "lossCond": {
+   "fact": "subjectToLossRestrictionEvent"
+  }
  },
  {
   "id": "ITA-111-5-5",
@@ -578,7 +786,24 @@
   "amounts": [],
   "defLinks": [
    "ITA-251.2-2"
-  ]
+  ],
+  "lossCond": {
+   "and": [
+    {
+     "fact": "subjectToLossRestrictionEvent"
+    },
+    {
+     "or": [
+      {
+       "fact": "becomesOrCeasesToBeTaxExemptAtLre"
+      },
+      {
+       "fact": "mainReasonForLreIsToTriggerWriteDown"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111-8-FL",
@@ -756,7 +981,10 @@
    "ITA-111-8-NONCL",
    "ITA-111-8-NCL",
    "ITA-111-8-FL"
-  ]
+  ],
+  "lossCond": {
+   "fact": "notResidentInCanadaDuringYearOrPart"
+  }
  },
  {
   "id": "ITA-111-12",
@@ -806,7 +1034,17 @@
   "defLinks": [
    "ITA-111-8-FCD",
    "ITA-111-8-ER"
-  ]
+  ],
+  "lossCond": {
+   "and": [
+    {
+     "fact": "owesForeignCurrencyDebt"
+    },
+    {
+     "fact": "repaymentWouldYieldCapitalGainOrLoss"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-111.1-1-ORD",
@@ -822,7 +1060,10 @@
   "quote": "In computing an individual’s taxable income for a taxation year, the provisions of this Division shall be applied in the following order: sections 110, 110.2, 111, 110.61, 110.62, 110.6 and 110.7.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "lossCond": {
+   "fact": "taxpayerIsIndividual"
+  }
  },
  {
   "id": "ITA-111.1-2-NODUP",
@@ -846,7 +1087,24 @@
   "quote": "No amount may be deducted for a taxation year of an individual, under section 110.6, in respect of any portion of a taxable capital gain to the extent that the portion of the taxable capital gain has been deducted under section 110.61 or 110.62.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "lossCond": {
+   "and": [
+    {
+     "fact": "taxpayerIsIndividual"
+    },
+    {
+     "or": [
+      {
+       "fact": "gainPortionDeductedUnderS110_61"
+      },
+      {
+       "fact": "gainPortionDeductedUnderS110_62"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-251.2-2",
@@ -898,7 +1156,45 @@
   "quote": "For the purposes of paragraph (2)(b), a person is deemed not to become a majority-interest beneficiary, and a group of persons is deemed not to become a majority-interest group of beneficiaries, as the case may be, of a particular trust solely because of",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "lossCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "or": [
+          {
+           "or": [
+            {
+             "fact": "trustExceptionParaA_AffiliatedOrDeath"
+            },
+            {
+             "fact": "trustExceptionParaB_VariationAffiliated"
+            }
+           ]
+          },
+          {
+           "fact": "trustExceptionParaC_CleanAcquirerTransfer"
+          }
+         ]
+        },
+        {
+         "fact": "trustExceptionParaD_SameControllerTransfer"
+        }
+       ]
+      },
+      {
+       "fact": "trustExceptionParaE_PreMarch21_2013Agreement"
+      }
+     ]
+    },
+    {
+     "fact": "trustExceptionParaF_InvestmentFund"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-256-7",
@@ -1060,6 +1356,44 @@
    "ITA-111-8-NONCL",
    "ITA-111-8-NCL",
    "ITA-111-8-FL"
-  ]
+  ],
+  "lossCond": {
+   "and": [
+    {
+     "fact": "acquiredPara251_5_bShareRight"
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "or": [
+          {
+           "or": [
+            {
+             "fact": "mainPurposeAvoidLossLimit_256_8_a"
+            },
+            {
+             "fact": "mainPurposeAvoidAntiAvoidance_256_8_b"
+            }
+           ]
+          },
+          {
+           "fact": "mainPurposeAvoidItcDef_256_8_c"
+          }
+         ]
+        },
+        {
+         "fact": "mainPurposeAvoidS251_1_256_8_d"
+        }
+       ]
+      },
+      {
+       "fact": "mainPurposeAffectS80_256_8_e"
+      }
+     ]
+    }
+   ]
+  }
  }
 ]

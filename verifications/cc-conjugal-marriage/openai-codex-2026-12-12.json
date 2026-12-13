@@ -1,0 +1,1161 @@
+{
+  "run": {
+    "agentRole": "independent cross-family lawyer agent",
+    "modelFamilyAndVersion": "OpenAI Codex",
+    "date": "2026-12-12",
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml snapshot held in src-data (English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; consolidation date 2026-07-22).",
+    "packet": "23 rules from results/cc-conjugal-marriage-rules.json; official C-46.xml English and French provisions ss. 290-295; definition/override closure; golden theorems in CaLaw/Rules/ConjugalMarriage.lean; docs/rule-shape.md and docs/error-patterns.md"
+  },
+  "mechanical": {
+    "golden": "PASS: python3 tools/check_golden.py --committed-only",
+    "counts": "PASS: python3 tools/check_counts.py",
+    "accounting": "PASS: 23 rules, 0 unaccounted items",
+    "comparators": "PASS: 0 formula rules, 0 unaccounted items",
+    "boundary": "not applicable: no typed formulas",
+    "lake": "PASS: lake build CaLaw, 88 jobs"
+  },
+  "verdicts": [
+    {
+      "rule": "CC-290-1-a-i",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the three conditions accurately track place, existing marriage, and new form of marriage. The rule’s express reliance on s. 214 “form of marriage” has no corresponding defLink. Statutory anchor: “Every one commits bigamy who”."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the three conditions accurately track place, existing marriage, and new form of marriage. The rule’s express reliance on s. 214 “form of marriage” has no corresponding defLink. Statutory anchor: “Every one commits bigamy who”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the three conditions accurately track place, existing marriage, and new form of marriage. The rule’s express reliance on s. 214 “form of marriage” has no corresponding defLink."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the three conditions accurately track place, existing marriage, and new form of marriage. The rule’s express reliance on s. 214 “form of marriage” has no corresponding defLink."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the three conditions accurately track place, existing marriage, and new form of marriage. The rule’s express reliance on s. 214 “form of marriage” has no corresponding defLink."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the three conditions accurately track place, existing marriage, and new form of marriage. The rule’s express reliance on s. 214 “form of marriage” has no corresponding defLink."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the three conditions accurately track place, existing marriage, and new form of marriage. The rule’s express reliance on s. 214 “form of marriage” has no corresponding defLink."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the three conditions accurately track place, existing marriage, and new form of marriage. The rule’s express reliance on s. 214 “form of marriage” has no corresponding defLink. Statutory anchor: “form of marriage”."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "s. 214 definition of “form of marriage” is cited in the statement but no defLink is recorded",
+          "where": "Criminal Code s. 214; CC-214-FOM is in the related cc-duties-negligence block",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-1-a-ii",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve knowledge that the other person is married. The express s. 214 “form of marriage” reliance is not represented in defLinks. Statutory anchor: “Every one commits bigamy who”."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve knowledge that the other person is married. The express s. 214 “form of marriage” reliance is not represented in defLinks. Statutory anchor: “Every one commits bigamy who”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve knowledge that the other person is married. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve knowledge that the other person is married. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve knowledge that the other person is married. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve knowledge that the other person is married. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve knowledge that the other person is married. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve knowledge that the other person is married. The express s. 214 “form of marriage” reliance is not represented in defLinks. Statutory anchor: “form of marriage”."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "s. 214 definition of “form of marriage” is cited in the statement but no defLink is recorded",
+          "where": "Criminal Code s. 214; CC-214-FOM is in the related cc-duties-negligence block",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-1-a-iii",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve “on the same day or simultaneously” and more than one person. The express s. 214 “form of marriage” reliance is not represented in defLinks. Statutory anchor: “Every one commits bigamy who”."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve “on the same day or simultaneously” and more than one person. The express s. 214 “form of marriage” reliance is not represented in defLinks. Statutory anchor: “Every one commits bigamy who”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve “on the same day or simultaneously” and more than one person. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve “on the same day or simultaneously” and more than one person. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve “on the same day or simultaneously” and more than one person. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve “on the same day or simultaneously” and more than one person. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve “on the same day or simultaneously” and more than one person. The express s. 214 “form of marriage” reliance is not represented in defLinks."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Bigamy branch: the text makes the person criminally liable (“Every one commits bigamy who”); the conditions preserve “on the same day or simultaneously” and more than one person. The express s. 214 “form of marriage” reliance is not represented in defLinks. Statutory anchor: “form of marriage”."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "s. 214 definition of “form of marriage” is cited in the statement but no defLink is recorded",
+          "where": "Criminal Code s. 214; CC-214-FOM is in the related cc-duties-negligence block",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-1-b",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The extraterritorial branch extends bigamy liability to a Canadian citizen resident in Canada who leaves with intent and then acts “pursuant thereto” abroad. It is a criminal prohibition imposed on the person, not a definition by the Act; the three linked domestic branches are appropriate. Statutory anchor: “Every one commits bigamy who”."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The extraterritorial branch extends bigamy liability to a Canadian citizen resident in Canada who leaves with intent and then acts “pursuant thereto” abroad. It is a criminal prohibition imposed on the person, not a definition by the Act; the three linked domestic branches are appropriate. Statutory anchor: “Every one commits bigamy who”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The extraterritorial branch extends bigamy liability to a Canadian citizen resident in Canada who leaves with intent and then acts “pursuant thereto” abroad. It is a criminal prohibition imposed on the person, not a definition by the Act; the three linked domestic branches are appropriate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The extraterritorial branch extends bigamy liability to a Canadian citizen resident in Canada who leaves with intent and then acts “pursuant thereto” abroad. It is a criminal prohibition imposed on the person, not a definition by the Act; the three linked domestic branches are appropriate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The extraterritorial branch extends bigamy liability to a Canadian citizen resident in Canada who leaves with intent and then acts “pursuant thereto” abroad. It is a criminal prohibition imposed on the person, not a definition by the Act; the three linked domestic branches are appropriate."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The extraterritorial branch extends bigamy liability to a Canadian citizen resident in Canada who leaves with intent and then acts “pursuant thereto” abroad. It is a criminal prohibition imposed on the person, not a definition by the Act; the three linked domestic branches are appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The extraterritorial branch extends bigamy liability to a Canadian citizen resident in Canada who leaves with intent and then acts “pursuant thereto” abroad. It is a criminal prohibition imposed on the person, not a definition by the Act; the three linked domestic branches are appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The extraterritorial branch extends bigamy liability to a Canadian citizen resident in Canada who leaves with intent and then acts “pursuant thereto” abroad. It is a criminal prohibition imposed on the person, not a definition by the Act; the three linked domestic branches are appropriate."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-2-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The statutory opening “No person commits bigamy … if” makes this a defence/exemption. The good-faith and reasonable-grounds elements, spouse-dead condition, four branch exceptions, and links to the four encoded bigamy branches match the provision."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statutory opening “No person commits bigamy … if” makes this a defence/exemption. The good-faith and reasonable-grounds elements, spouse-dead condition, four branch exceptions, and links to the four encoded bigamy branches match the provision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory opening “No person commits bigamy … if” makes this a defence/exemption. The good-faith and reasonable-grounds elements, spouse-dead condition, four branch exceptions, and links to the four encoded bigamy branches match the provision."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The statutory opening “No person commits bigamy … if” makes this a defence/exemption. The good-faith and reasonable-grounds elements, spouse-dead condition, four branch exceptions, and links to the four encoded bigamy branches match the provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The statutory opening “No person commits bigamy … if” makes this a defence/exemption. The good-faith and reasonable-grounds elements, spouse-dead condition, four branch exceptions, and links to the four encoded bigamy branches match the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The statutory opening “No person commits bigamy … if” makes this a defence/exemption. The good-faith and reasonable-grounds elements, spouse-dead condition, four branch exceptions, and links to the four encoded bigamy branches match the provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The statutory opening “No person commits bigamy … if” makes this a defence/exemption. The good-faith and reasonable-grounds elements, spouse-dead condition, four branch exceptions, and links to the four encoded bigamy branches match the provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The statutory opening “No person commits bigamy … if” makes this a defence/exemption. The good-faith and reasonable-grounds elements, spouse-dead condition, four branch exceptions, and links to the four encoded bigamy branches match the provision."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-2-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This defence turns on continuous absence for seven years and preserves the known-alive carveout. Its exceptions point to all four s. 290(1) branches, matching “No person commits bigamy … if”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This defence turns on continuous absence for seven years and preserves the known-alive carveout. Its exceptions point to all four s. 290(1) branches, matching “No person commits bigamy … if”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "This defence turns on continuous absence for seven years and preserves the known-alive carveout. Its exceptions point to all four s. 290(1) branches, matching “No person commits bigamy … if”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "This defence turns on continuous absence for seven years and preserves the known-alive carveout. Its exceptions point to all four s. 290(1) branches, matching “No person commits bigamy … if”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "This defence turns on continuous absence for seven years and preserves the known-alive carveout. Its exceptions point to all four s. 290(1) branches, matching “No person commits bigamy … if”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This defence turns on continuous absence for seven years and preserves the known-alive carveout. Its exceptions point to all four s. 290(1) branches, matching “No person commits bigamy … if”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This defence turns on continuous absence for seven years and preserves the known-alive carveout. Its exceptions point to all four s. 290(1) branches, matching “No person commits bigamy … if”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This defence turns on continuous absence for seven years and preserves the known-alive carveout. Its exceptions point to all four s. 290(1) branches, matching “No person commits bigamy … if”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-2-c",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This defence is the person’s divorce “from the bond of the first marriage”; the statement, condition, four exception targets, and links to the four bigamy branches preserve that scope."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This defence is the person’s divorce “from the bond of the first marriage”; the statement, condition, four exception targets, and links to the four bigamy branches preserve that scope."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "This defence is the person’s divorce “from the bond of the first marriage”; the statement, condition, four exception targets, and links to the four bigamy branches preserve that scope."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "This defence is the person’s divorce “from the bond of the first marriage”; the statement, condition, four exception targets, and links to the four bigamy branches preserve that scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "This defence is the person’s divorce “from the bond of the first marriage”; the statement, condition, four exception targets, and links to the four bigamy branches preserve that scope."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This defence is the person’s divorce “from the bond of the first marriage”; the statement, condition, four exception targets, and links to the four bigamy branches preserve that scope."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This defence is the person’s divorce “from the bond of the first marriage”; the statement, condition, four exception targets, and links to the four bigamy branches preserve that scope."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This defence is the person’s divorce “from the bond of the first marriage”; the statement, condition, four exception targets, and links to the four bigamy branches preserve that scope."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-2-d",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This defence requires the former marriage to have been declared void by a court of competent jurisdiction. Its four exception edges and branch links match the s. 290(2) opening."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This defence requires the former marriage to have been declared void by a court of competent jurisdiction. Its four exception edges and branch links match the s. 290(2) opening."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "This defence requires the former marriage to have been declared void by a court of competent jurisdiction. Its four exception edges and branch links match the s. 290(2) opening."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "This defence requires the former marriage to have been declared void by a court of competent jurisdiction. Its four exception edges and branch links match the s. 290(2) opening."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "This defence requires the former marriage to have been declared void by a court of competent jurisdiction. Its four exception edges and branch links match the s. 290(2) opening."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This defence requires the former marriage to have been declared void by a court of competent jurisdiction. Its four exception edges and branch links match the s. 290(2) opening."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This defence requires the former marriage to have been declared void by a court of competent jurisdiction. Its four exception edges and branch links match the s. 290(2) opening."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This defence requires the former marriage to have been declared void by a court of competent jurisdiction. Its four exception edges and branch links match the s. 290(2) opening."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-3",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The text says “it is not a defence”; the block carries this defence-exclusion as a definition by convention. The statement captures the incompetency-to-marry rule, but the available kind taxonomy does not express this procedural exclusion directly. Statutory anchor: “it is not a defence”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text says “it is not a defence”; the block carries this defence-exclusion as a definition by convention. The statement captures the incompetency-to-marry rule, but the available kind taxonomy does not express this procedural exclusion directly."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The text says “it is not a defence”; the block carries this defence-exclusion as a definition by convention. The statement captures the incompetency-to-marry rule, but the available kind taxonomy does not express this procedural exclusion directly."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The text says “it is not a defence”; the block carries this defence-exclusion as a definition by convention. The statement captures the incompetency-to-marry rule, but the available kind taxonomy does not express this procedural exclusion directly."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The text says “it is not a defence”; the block carries this defence-exclusion as a definition by convention. The statement captures the incompetency-to-marry rule, but the available kind taxonomy does not express this procedural exclusion directly."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text says “it is not a defence”; the block carries this defence-exclusion as a definition by convention. The statement captures the incompetency-to-marry rule, but the available kind taxonomy does not express this procedural exclusion directly."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text says “it is not a defence”; the block carries this defence-exclusion as a definition by convention. The statement captures the incompetency-to-marry rule, but the available kind taxonomy does not express this procedural exclusion directly."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The text says “it is not a defence”; the block carries this defence-exclusion as a definition by convention. The statement captures the incompetency-to-marry rule, but the available kind taxonomy does not express this procedural exclusion directly."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the available definition kind adequately represent this procedural, deeming, or legal-effect rule?",
+          "readingA": "The block records the relevant convention: evidence rules, exclusions of a defence, and deeming/presumption rules are carried as definitions.",
+          "readingB": "The text describes an evidence rule, a defence exclusion, a presumption, or legal effect rather than defining a term; the rule-shape taxonomy lacks a direct kind for those categories.",
+          "whatTurnsOnIt": "Whether kind is accepted under the convention or remains contestable."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-4",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision says a marriage “shall … be deemed to be valid” unless invalidity is established. The statement, condition, and subject-matter deeming edge track that presumption; definition is the available convention, though the rule is a deeming/presumption. Statutory anchor: “shall, for the purpose of this section, be deemed to be valid”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision says a marriage “shall … be deemed to be valid” unless invalidity is established. The statement, condition, and subject-matter deeming edge track that presumption; definition is the available convention, though the rule is a deeming/presumption."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The provision says a marriage “shall … be deemed to be valid” unless invalidity is established. The statement, condition, and subject-matter deeming edge track that presumption; definition is the available convention, though the rule is a deeming/presumption."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision says a marriage “shall … be deemed to be valid” unless invalidity is established. The statement, condition, and subject-matter deeming edge track that presumption; definition is the available convention, though the rule is a deeming/presumption."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision says a marriage “shall … be deemed to be valid” unless invalidity is established. The statement, condition, and subject-matter deeming edge track that presumption; definition is the available convention, though the rule is a deeming/presumption."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision says a marriage “shall … be deemed to be valid” unless invalidity is established. The statement, condition, and subject-matter deeming edge track that presumption; definition is the available convention, though the rule is a deeming/presumption."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision says a marriage “shall … be deemed to be valid” unless invalidity is established. The statement, condition, and subject-matter deeming edge track that presumption; definition is the available convention, though the rule is a deeming/presumption."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision says a marriage “shall … be deemed to be valid” unless invalidity is established. The statement, condition, and subject-matter deeming edge track that presumption; definition is the available convention, though the rule is a deeming/presumption."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the available definition kind adequately represent this procedural, deeming, or legal-effect rule?",
+          "readingA": "The block records the relevant convention: evidence rules, exclusions of a defence, and deeming/presumption rules are carried as definitions.",
+          "readingB": "The text describes an evidence rule, a defence exclusion, a presumption, or legal effect rather than defining a term; the rule-shape taxonomy lacks a direct kind for those categories.",
+          "whatTurnsOnIt": "Whether kind is accepted under the convention or remains contestable."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-290-5",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "“No act or omission … invalidates a marriage” states a legal effect, carried as definition by convention. The statement matches; its express s. 214 “form of marriage” reliance is absent from defLinks. Statutory anchor: “No act or omission on the part of an accused who is charged with bigamy invalidates a marriage or form of marriage”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“No act or omission … invalidates a marriage” states a legal effect, carried as definition by convention. The statement matches; its express s. 214 “form of marriage” reliance is absent from defLinks."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "“No act or omission … invalidates a marriage” states a legal effect, carried as definition by convention. The statement matches; its express s. 214 “form of marriage” reliance is absent from defLinks."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“No act or omission … invalidates a marriage” states a legal effect, carried as definition by convention. The statement matches; its express s. 214 “form of marriage” reliance is absent from defLinks."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "“No act or omission … invalidates a marriage” states a legal effect, carried as definition by convention. The statement matches; its express s. 214 “form of marriage” reliance is absent from defLinks."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "“No act or omission … invalidates a marriage” states a legal effect, carried as definition by convention. The statement matches; its express s. 214 “form of marriage” reliance is absent from defLinks."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“No act or omission … invalidates a marriage” states a legal effect, carried as definition by convention. The statement matches; its express s. 214 “form of marriage” reliance is absent from defLinks."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "“No act or omission … invalidates a marriage” states a legal effect, carried as definition by convention. The statement matches; its express s. 214 “form of marriage” reliance is absent from defLinks. Statutory anchor: “No act or omission on the part of an accused who is charged with bigamy invalidates a marriage or form of marriage”."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "s. 214 definition of “form of marriage” is cited in the statement but no defLink is recorded",
+          "where": "Criminal Code s. 214; CC-214-FOM is in the related cc-duties-negligence block",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the available definition kind adequately represent this procedural, deeming, or legal-effect rule?",
+          "readingA": "The block records the relevant convention: evidence rules, exclusions of a defence, and deeming/presumption rules are carried as definitions.",
+          "readingB": "The text describes an evidence rule, a defence exclusion, a presumption, or legal effect rather than defining a term; the rule-shape taxonomy lacks a direct kind for those categories.",
+          "whatTurnsOnIt": "Whether kind is accepted under the convention or remains contestable."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-291-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The penalty statement accurately carries the indictable/summary alternatives and five-year ceiling. The actor should be the person: the provision begins “Every person who commits bigamy”, not a court sentencing that person."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The penalty statement accurately carries the indictable/summary alternatives and five-year ceiling. The actor should be the person: the provision begins “Every person who commits bigamy”, not a court sentencing that person. Statutory anchor: “Every person who commits bigamy”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The penalty statement accurately carries the indictable/summary alternatives and five-year ceiling. The actor should be the person: the provision begins “Every person who commits bigamy”, not a court sentencing that person."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The penalty statement accurately carries the indictable/summary alternatives and five-year ceiling. The actor should be the person: the provision begins “Every person who commits bigamy”, not a court sentencing that person."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The penalty statement accurately carries the indictable/summary alternatives and five-year ceiling. The actor should be the person: the provision begins “Every person who commits bigamy”, not a court sentencing that person."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The penalty statement accurately carries the indictable/summary alternatives and five-year ceiling. The actor should be the person: the provision begins “Every person who commits bigamy”, not a court sentencing that person."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The penalty statement accurately carries the indictable/summary alternatives and five-year ceiling. The actor should be the person: the provision begins “Every person who commits bigamy”, not a court sentencing that person."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The penalty statement accurately carries the indictable/summary alternatives and five-year ceiling. The actor should be the person: the provision begins “Every person who commits bigamy”, not a court sentencing that person."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-291-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The certificate “is evidence of the marriage” and the statement preserves both the authority-of-law requirement and dispensation from signature proof. It is an evidence rule carried under the definition convention, a type not directly available. Statutory anchor: “a certificate of marriage issued under the authority of law is evidence of the marriage or form of marriage”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The certificate “is evidence of the marriage” and the statement preserves both the authority-of-law requirement and dispensation from signature proof. It is an evidence rule carried under the definition convention, a type not directly available."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The certificate “is evidence of the marriage” and the statement preserves both the authority-of-law requirement and dispensation from signature proof. It is an evidence rule carried under the definition convention, a type not directly available."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The certificate “is evidence of the marriage” and the statement preserves both the authority-of-law requirement and dispensation from signature proof. It is an evidence rule carried under the definition convention, a type not directly available."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The certificate “is evidence of the marriage” and the statement preserves both the authority-of-law requirement and dispensation from signature proof. It is an evidence rule carried under the definition convention, a type not directly available."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The certificate “is evidence of the marriage” and the statement preserves both the authority-of-law requirement and dispensation from signature proof. It is an evidence rule carried under the definition convention, a type not directly available."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The certificate “is evidence of the marriage” and the statement preserves both the authority-of-law requirement and dispensation from signature proof. It is an evidence rule carried under the definition convention, a type not directly available."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The certificate “is evidence of the marriage” and the statement preserves both the authority-of-law requirement and dispensation from signature proof. It is an evidence rule carried under the definition convention, a type not directly available."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the available definition kind adequately represent this procedural, deeming, or legal-effect rule?",
+          "readingA": "The block records the relevant convention: evidence rules, exclusions of a defence, and deeming/presumption rules are carried as definitions.",
+          "readingB": "The text describes an evidence rule, a defence exclusion, a presumption, or legal effect rather than defining a term; the rule-shape taxonomy lacks a direct kind for those categories.",
+          "whatTurnsOnIt": "Whether kind is accepted under the convention or remains contestable."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-292-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The prohibition accurately preserves procuring or knowingly aiding procurement of a feigned marriage, the knowledge limb, and the five-year maximum in prose; no typed formula or override is required."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prohibition accurately preserves procuring or knowingly aiding procurement of a feigned marriage, the knowledge limb, and the five-year maximum in prose; no typed formula or override is required."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The prohibition accurately preserves procuring or knowingly aiding procurement of a feigned marriage, the knowledge limb, and the five-year maximum in prose; no typed formula or override is required."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prohibition accurately preserves procuring or knowingly aiding procurement of a feigned marriage, the knowledge limb, and the five-year maximum in prose; no typed formula or override is required."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The prohibition accurately preserves procuring or knowingly aiding procurement of a feigned marriage, the knowledge limb, and the five-year maximum in prose; no typed formula or override is required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The prohibition accurately preserves procuring or knowingly aiding procurement of a feigned marriage, the knowledge limb, and the five-year maximum in prose; no typed formula or override is required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The prohibition accurately preserves procuring or knowingly aiding procurement of a feigned marriage, the knowledge limb, and the five-year maximum in prose; no typed formula or override is required."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The prohibition accurately preserves procuring or knowingly aiding procurement of a feigned marriage, the knowledge limb, and the five-year maximum in prose; no typed formula or override is required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-292-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court-facing prohibition accurately states the sole-witness bar and the exception for corroboration “in a material particular” by evidence implicating the accused."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court-facing prohibition accurately states the sole-witness bar and the exception for corroboration “in a material particular” by evidence implicating the accused."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The court-facing prohibition accurately states the sole-witness bar and the exception for corroboration “in a material particular” by evidence implicating the accused."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The court-facing prohibition accurately states the sole-witness bar and the exception for corroboration “in a material particular” by evidence implicating the accused."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The court-facing prohibition accurately states the sole-witness bar and the exception for corroboration “in a material particular” by evidence implicating the accused."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The court-facing prohibition accurately states the sole-witness bar and the exception for corroboration “in a material particular” by evidence implicating the accused."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The court-facing prohibition accurately states the sole-witness bar and the exception for corroboration “in a material particular” by evidence implicating the accused."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The court-facing prohibition accurately states the sole-witness bar and the exception for corroboration “in a material particular” by evidence implicating the accused."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-293-1-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The statement and condition preserve each listed form of participation, a conjugal union with more than one person at once, whether or not legally recognized as marriage, and the five-year maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statement and condition preserve each listed form of participation, a conjugal union with more than one person at once, whether or not legally recognized as marriage, and the five-year maximum."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement and condition preserve each listed form of participation, a conjugal union with more than one person at once, whether or not legally recognized as marriage, and the five-year maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The statement and condition preserve each listed form of participation, a conjugal union with more than one person at once, whether or not legally recognized as marriage, and the five-year maximum."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The statement and condition preserve each listed form of participation, a conjugal union with more than one person at once, whether or not legally recognized as marriage, and the five-year maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The statement and condition preserve each listed form of participation, a conjugal union with more than one person at once, whether or not legally recognized as marriage, and the five-year maximum."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The statement and condition preserve each listed form of participation, a conjugal union with more than one person at once, whether or not legally recognized as marriage, and the five-year maximum."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The statement and condition preserve each listed form of participation, a conjugal union with more than one person at once, whether or not legally recognized as marriage, and the five-year maximum."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-293-1-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves celebration, assistance, or participation in a rite/ceremony/contract/consent purporting to sanction the paragraph (a) relationship, with the five-year maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves celebration, assistance, or participation in a rite/ceremony/contract/consent purporting to sanction the paragraph (a) relationship, with the five-year maximum."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves celebration, assistance, or participation in a rite/ceremony/contract/consent purporting to sanction the paragraph (a) relationship, with the five-year maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves celebration, assistance, or participation in a rite/ceremony/contract/consent purporting to sanction the paragraph (a) relationship, with the five-year maximum."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves celebration, assistance, or participation in a rite/ceremony/contract/consent purporting to sanction the paragraph (a) relationship, with the five-year maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves celebration, assistance, or participation in a rite/ceremony/contract/consent purporting to sanction the paragraph (a) relationship, with the five-year maximum."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves celebration, assistance, or participation in a rite/ceremony/contract/consent purporting to sanction the paragraph (a) relationship, with the five-year maximum."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves celebration, assistance, or participation in a rite/ceremony/contract/consent purporting to sanction the paragraph (a) relationship, with the five-year maximum."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-293-2-EVID",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision says no averment or proof “is necessary” for the method of entry and intercourse. The statement is accurate, but this is an evidence rule carried as a definition because the kind taxonomy lacks an evidence-rule kind. Statutory anchor: “no averment or proof of the method by which the alleged relationship was entered into”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision says no averment or proof “is necessary” for the method of entry and intercourse. The statement is accurate, but this is an evidence rule carried as a definition because the kind taxonomy lacks an evidence-rule kind."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The provision says no averment or proof “is necessary” for the method of entry and intercourse. The statement is accurate, but this is an evidence rule carried as a definition because the kind taxonomy lacks an evidence-rule kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision says no averment or proof “is necessary” for the method of entry and intercourse. The statement is accurate, but this is an evidence rule carried as a definition because the kind taxonomy lacks an evidence-rule kind."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision says no averment or proof “is necessary” for the method of entry and intercourse. The statement is accurate, but this is an evidence rule carried as a definition because the kind taxonomy lacks an evidence-rule kind."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision says no averment or proof “is necessary” for the method of entry and intercourse. The statement is accurate, but this is an evidence rule carried as a definition because the kind taxonomy lacks an evidence-rule kind."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision says no averment or proof “is necessary” for the method of entry and intercourse. The statement is accurate, but this is an evidence rule carried as a definition because the kind taxonomy lacks an evidence-rule kind."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision says no averment or proof “is necessary” for the method of entry and intercourse. The statement is accurate, but this is an evidence rule carried as a definition because the kind taxonomy lacks an evidence-rule kind."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the available definition kind adequately represent this procedural, deeming, or legal-effect rule?",
+          "readingA": "The block records the relevant convention: evidence rules, exclusions of a defence, and deeming/presumption rules are carried as definitions.",
+          "readingB": "The text describes an evidence rule, a defence exclusion, a presumption, or legal effect rather than defining a term; the rule-shape taxonomy lacks a direct kind for those categories.",
+          "whatTurnsOnIt": "Whether kind is accepted under the convention or remains contestable."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-293.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person marries against their will, and the five-year maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person marries against their will, and the five-year maximum."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person marries against their will, and the five-year maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person marries against their will, and the five-year maximum."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person marries against their will, and the five-year maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person marries against their will, and the five-year maximum."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person marries against their will, and the five-year maximum."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person marries against their will, and the five-year maximum."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-293.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person is under 16, and the five-year maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person is under 16, and the five-year maximum."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person is under 16, and the five-year maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person is under 16, and the five-year maximum."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person is under 16, and the five-year maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person is under 16, and the five-year maximum."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person is under 16, and the five-year maximum."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The statement and conditions preserve celebration/aiding/participation, knowledge that a person is under 16, and the five-year maximum."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-294-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves solemnizing or pretending to solemnize without lawful authority and the two-year maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves solemnizing or pretending to solemnize without lawful authority and the two-year maximum."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves solemnizing or pretending to solemnize without lawful authority and the two-year maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves solemnizing or pretending to solemnize without lawful authority and the two-year maximum."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves solemnizing or pretending to solemnize without lawful authority and the two-year maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves solemnizing or pretending to solemnize without lawful authority and the two-year maximum."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves solemnizing or pretending to solemnize without lawful authority and the two-year maximum."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves solemnizing or pretending to solemnize without lawful authority and the two-year maximum."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-294-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves procuring another person to solemnize and knowledge that they are not lawfully authorized; the two-year maximum is accurately stated."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves procuring another person to solemnize and knowledge that they are not lawfully authorized; the two-year maximum is accurately stated."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves procuring another person to solemnize and knowledge that they are not lawfully authorized; the two-year maximum is accurately stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves procuring another person to solemnize and knowledge that they are not lawfully authorized; the two-year maximum is accurately stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves procuring another person to solemnize and knowledge that they are not lawfully authorized; the two-year maximum is accurately stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves procuring another person to solemnize and knowledge that they are not lawfully authorized; the two-year maximum is accurately stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves procuring another person to solemnize and knowledge that they are not lawfully authorized; the two-year maximum is accurately stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves procuring another person to solemnize and knowledge that they are not lawfully authorized; the two-year maximum is accurately stated."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-295",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves lawful authorization, knowing solemnization contrary to federal or applicable provincial law, and the two-year maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves lawful authorization, knowing solemnization contrary to federal or applicable provincial law, and the two-year maximum."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves lawful authorization, knowing solemnization contrary to federal or applicable provincial law, and the two-year maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves lawful authorization, knowing solemnization contrary to federal or applicable provincial law, and the two-year maximum."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves lawful authorization, knowing solemnization contrary to federal or applicable provincial law, and the two-year maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves lawful authorization, knowing solemnization contrary to federal or applicable provincial law, and the two-year maximum."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves lawful authorization, knowing solemnization contrary to federal or applicable provincial law, and the two-year maximum."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The prohibition preserves lawful authorization, knowing solemnization contrary to federal or applicable provincial law, and the two-year maximum."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "aggregate": {
+    "wrong": {
+      "kind": 4,
+      "actor": 5
+    },
+    "contestable": {
+      "kind": 5,
+      "defLinks": 4
+    },
+    "missing": 0
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ]
+}
