@@ -1,0 +1,5015 @@
+{
+  "header": {
+    "block": "ita-income-basics",
+    "agentRole": "independent lawyer agent, second-reading verification run",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 (exact deployment version not exposed)",
+    "date": "2026-12-12",
+    "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+    "packetPaths": [
+      "results/ita-income-basics-rules.json",
+      "src-data/laws-lois-xml/eng/acts/I-3.3.xml",
+      "src-data/laws-lois-xml/fra/lois/I-3.3.xml",
+      "docs/rule-shape.md"
+    ],
+    "statementHash": "stmt-8a9bf759",
+    "layer": "second-reading"
+  },
+  "mechanicalLayers": {
+    "golden": "PASS: every committed-file golden expectation reproduced (0 faults moved to table class)",
+    "counts": "PASS: counts.json agrees with every recountable CSV",
+    "rulesSource": "PASS: 84 rules; 54 definitions; 28 override edges; all quote, override-word, section checks pass",
+    "accounting": "not run: no tools/accounting-vars-ita-income-basics.json exists",
+    "comparators": "PASS: 2 formula rules, 0 unaccounted items",
+    "boundary": "PASS: 4 theorems over 2 formula rules; generated boundary Lean file compiled",
+    "lake": "PASS: lake build CaLaw completed successfully (84 jobs)"
+  },
+  "fieldCounts": {
+    "kind": {
+      "ok": 83,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 1
+    },
+    "actor": {
+      "ok": 82,
+      "wrong": 2,
+      "missing": 0,
+      "contestable": 0
+    },
+    "statement": {
+      "ok": 60,
+      "wrong": 5,
+      "missing": 0,
+      "contestable": 19
+    },
+    "conditions": {
+      "ok": 58,
+      "wrong": 7,
+      "missing": 2,
+      "contestable": 17
+    },
+    "amounts": {
+      "ok": 83,
+      "wrong": 0,
+      "missing": 1,
+      "contestable": 0
+    },
+    "formula": {
+      "ok": 83,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 1
+    },
+    "overrides": {
+      "ok": 80,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 4
+    },
+    "defLinks": {
+      "ok": 79,
+      "wrong": 1,
+      "missing": 1,
+      "contestable": 3
+    }
+  },
+  "rules": [
+    {
+      "index": 0,
+      "rule": "ITA-248-ER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "captures relocation definition"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "adds ordinarily residing at new residence after move; EN ‘ordinarily resided before the relocation at an old residence’; FR ‘résidait ordinairement avant le déménagement à une ancienne résidence’",
+          "evidence": "the taxpayer ordinarily resided before the relocation at a residence"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "40 km"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 1,
+      "rule": "ITA-248-EMPL",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-248-EMPL."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-248-EMPL."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "employment, servant and employee definitions"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 2,
+      "rule": "ITA-248-OFFICE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-248-OFFICE."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-248-OFFICE."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "office and officer definitions, including listed offices"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 3,
+      "rule": "ITA-7-7-QP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-7-7-QP."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-7-7-QP."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The provision defines “qualifying person” as a corporation or mutual fund trust, and its scope description identifies section 7 and the additional named provisions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none"
+        }
+      },
+      "bilingual": "agree in substance",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 4,
+      "rule": "ITA-7-7-SEC",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-7-7-SEC."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-7-7-SEC."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "corporation share/mutual fund trust unit distinction"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "qualifying person linked"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 5,
+      "rule": "ITA-62-3-ME",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-62-3-ME."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-62-3-ME."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "listed moving expense classes, limits and acquisition exclusion"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "15-day and lesser-of $5,000 carrying cost cap"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$5,000 and 15 days"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "prose lesser-of computation"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "for-greater-certainty exclusion appears in statement without edge. EN ‘For greater certainty, it does not include any expense incurred in respect of the acquisition of a new residence’; FR ‘Il est entendu que ne sont pas des frais de déménagement les frais engagés pour l’acquisition d’une nouvelle résidence’",
+          "evidence": "but, for greater certainty, does not include costs (other than costs referred to in paragraph 62(3)(f)) incurred by the taxpayer in respect of the acquisition of the new residence"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none"
+        }
+      },
+      "bilingual": "agree in substance",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 6,
+      "rule": "ITA-63-3-ACCEA",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-63-3-ACCEA."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-63-3-ACCEA."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "$11,000/$8,000/$5,000 tiers"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "disability, under-seven and residual tiers"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts field matches the encoded statutory text: ITA-63-3-ACCEA."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s.118.3 identified as external"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 7,
+      "rule": "ITA-63-3-CCE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-63-3-CCE."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-63-3-CCE."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "summarizes dense definition and omits/condenses listed provider exclusions, school program alternatives and boarding school/camp cap",
+          "evidence": "the periodic child care expense amount in respect of the child for the year is multiplied by the number of weeks in the year during which the child attended the school or camp"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "program tests compressed; ensure alternatives are not treated as cumulative",
+          "evidence": "the periodic child care expense amount in respect of the child for the year is multiplied by the number of weeks in the year during which the child attended the school or camp"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "periodic amount times weeks boarding school/camp cap omitted. EN ‘an amount not exceeding the product obtained when the periodic child care expense amount in respect of the child for the year is multiplied by the number of weeks’; FR ‘un montant ne dépassant pas le produit de la somme périodique pour frais de garde d’enfants [...] par le nombre de semaines’"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "eligible child, supporting person, periodic amount linked"
+        }
+      },
+      "bilingual": "agree in broad outline",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 8,
+      "rule": "ITA-63-3-EARN",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-63-3-EARN."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-63-3-EARN."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "wages, specified inclusions, business income, disability pension"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions field matches the encoded statutory text: ITA-63-3-EARN."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none"
+        }
+      },
+      "bilingual": "agree in substance",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 9,
+      "rule": "ITA-63-3-ELIG",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-63-3-ELIG."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-63-3-ELIG."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "relationship/dependency, age/infirmity and income tests"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions field matches the encoded statutory text: ITA-63-3-ELIG."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "age 16"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "s.118(1.1) F amount used in statement but not linked, if defLinks covers computed cross-references. EN ‘the amount determined for F in subsection 118(1.1)’; FR ‘la somme déterminée selon l’élément F du paragraphe 118(1.1)’",
+          "evidence": "amount determined for F in subsection 118(1.1) for the year"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 10,
+      "rule": "ITA-63-3-PCCEA",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-63-3-PCCEA."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-63-3-PCCEA."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "one-fortieth of annual amount"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "denominator 40"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "annual amount linked"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 11,
+      "rule": "ITA-63-3-SUPP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The kind field matches the encoded statutory text: ITA-63-3-SUPP."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-63-3-SUPP."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "relationship alternatives and residence window"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "stated"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "60 days"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 12,
+      "rule": "ITA-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "computation carried under definition convention"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-3."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "prose computation summarizes para (b) and identifies capital-gains machinery as external; verify complete enumerated exclusions",
+          "evidence": "the taxpayer shall be deemed to have income for the year in an amount equal to zero"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "para (a), (c), and (f) limitations captured"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "computation carried in prose"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "nil-income deeming edge correctly targets subject matter; quote EN ‘the taxpayer shall be deemed to have income for the year in an amount equal to zero’; FR ‘le contribuable est réputé avoir un revenu pour l’année égal à zéro’"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "terms rely on external definitions; statement names capital gains block and Subdivision E coverage but no links",
+          "evidence": "the taxpayer shall be deemed to have income for the year in an amount equal to zero"
+        }
+      },
+      "bilingual": "agree in substance",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 13,
+      "rule": "ITA-5-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "computation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-5-1."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "salary, wages and remuneration received in year"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions field matches the encoded statutory text: ITA-5-1."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo this Part edge"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "employment and office"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 14,
+      "rule": "ITA-5-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "computation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-5-2."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "employment loss computation"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions field matches the encoded statutory text: ITA-5-2."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "employment and office"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 15,
+      "rule": "ITA-6-1A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "inclusion computation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-6-1A."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "first exception stated but remaining benefit exceptions compressed as ‘other benefits the paragraph’s subparagraphs carve out’",
+          "evidence": "reasonable allowances for travel expenses received by an employee from the employee’s employer"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "exception list incomplete in summary. EN ‘except any benefit (i) ... (vi)’; FR ‘sauf les avantages suivants : (i) ... (vi)’",
+          "evidence": "except any benefit"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "internal exceptions represented as conditions"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "office/employment"
+        }
+      },
+      "bilingual": "agree in substance",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 16,
+      "rule": "ITA-6-1B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "inclusion computation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-6-1B."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "other allowance exceptions summarized but not stated",
+          "evidence": "reasonable allowances for travel expenses"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "subparagraphs (i) to (vii.1) not detailed. EN ‘except (i) ... (vii.1)’; FR ‘sauf [...] (i) ... (vii.1)’",
+          "evidence": "allowances (not in excess of reasonable amounts)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "office/employment"
+        }
+      },
+      "bilingual": "agree in substance",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 17,
+      "rule": "ITA-6-1C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "inclusion computation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-6-1C."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "director/other fees received during year"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions field matches the encoded statutory text: ITA-6-1C."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "office/employment"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 18,
+      "rule": "ITA-6-1D",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "inclusion computation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-6-1D."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "s.144 allocations and inclusions, external section noted"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions field matches the encoded statutory text: ITA-6-1D."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s.144 outside block identified"
+        }
+      },
+      "bilingual": "agree in substance",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 19,
+      "rule": "ITA-6-1E",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "inclusion computation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-6-1E."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "standby computation refers to s.6(2) but details are abbreviated",
+          "evidence": "the total of all amounts, each of which is an amount (other than an expense related to the operation of the automobile) paid in the year by the taxpayer, or the particular person who does not deal at arm’s length with the taxpayer, to the employer"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "does not clearly preserve availability to a non-arm’s-length person. EN ‘to the taxpayer, or to a person who does not deal at arm’s length with the taxpayer, by an employer’; FR ‘au contribuable, ou à une personne avec laquelle il a un lien de dépendance, par l’employeur’",
+          "evidence": "paid in the year by the taxpayer, or the particular person who does not deal at arm’s length with the taxpayer, to the employer"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "s.6(2) computation expressly in prose"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none"
+        }
+      },
+      "bilingual": "agree in substance",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 20,
+      "rule": "ITA-6-1E1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "inclusion computation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor field matches the encoded statutory text: ITA-6-1E1."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "employer contributions and taxable-benefit exception"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions field matches the encoded statutory text: ITA-6-1E1."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "none"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "edge target 6(1)(f) may confuse referenced taxability test with inclusion rule being excepted. EN ‘except to the extent that the contributions are attributable to benefits under the plan’; FR ‘sauf dans la mesure où les cotisations se rapportent à des prestations prévues par le régime’",
+          "evidence": "the total of all amounts contributed in the year in respect of the taxpayer"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 21,
+      "rule": "ITA-6-1F",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The rule carries an inclusion computation, which the schema permits as definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The inclusion is in the taxpayer’s employment income."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "It omits the statutory lookback periods: ‘after the last such year’ or ‘after 1971’ for receipts, and ‘after the last such year’ or ‘after 1967’ for contributions.",
+          "evidence": "after the last such year, and (B) in any other case, after 1971"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The stated cap omits the distinct lookback periods. Same statutory phrases as above.",
+          "evidence": "after the last such year, and (B) in any other case, after 1971"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No typed amount is required for this prose computation."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The computation is stated in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate definition link is needed for the encoded provision."
+        }
+      },
+      "bilingual": "agree in core inclusion and plan criteria; statement’s omitted lookback periods are present in both versions",
+      "gapCalls": [
+        {
+          "what": "Lookback windows materially affect the cap.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 22,
+      "rule": "ITA-6-1G",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an employment-income inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The amount is included in the taxpayer’s income."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures the employee-benefit-plan inclusion and the four statutory excluded portions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions identify receipt/disposition and the listed exclusions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No typed amount is required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed here."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The cross-references are expressed in the statement."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 23,
+      "rule": "ITA-6-1H",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The amount is allocated to the taxpayer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states the employee-trust allocation inclusion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision states no additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate link is necessary."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 24,
+      "rule": "ITA-6-1I",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This carries an employment-income computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The inclusion is in the taxpayer’s employment income."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures the inclusion and the netting of prior inclusions, prior receipts, and s. 8(1)(o) deductions."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The encoded conditions omit the statutory netting computation, including prior-year amounts. The statement correctly describes it.",
+          "evidence": "amounts received by the taxpayer in the year as an award or reimbursement in respect of an amount that would, if the taxpayer were entitled to no reimbursements or awards, be deductible under subsection 8(1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No typed amount is required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The computation is expressly carried in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The s. 8(1)(o) reference is a computation input, not an override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate definition link is required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Conditions do not express the computation described in the statement.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 25,
+      "rule": "ITA-6-1J",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The inclusion is in the taxpayer’s employment income."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states the award/reimbursement inclusion and both statutory exclusions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two listed conditions capture the inclusion and exclusions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exclusions are internal to the paragraph; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate definition link is needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 26,
+      "rule": "ITA-6-1K",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an employment-income computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The inclusion is in the taxpayer’s employment income."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement says B is payments made by the taxpayer or a related person, but omits the statutory recipient: ‘to the payor.’",
+          "evidence": "to the payor"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions capture the unpaid operating-cost trigger and the special 1/2 measure."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The encoded 1/2 and 45-day amounts appear in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The A − B computation is carried in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate definition link is required."
+        }
+      },
+      "bilingual": "agree; both versions identify repayment to the payor",
+      "gapCalls": [
+        {
+          "what": "B’s recipient is absent from the statement.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 27,
+      "rule": "ITA-6-1L",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The inclusion is in the taxpayer’s employment income."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states the automobile operating-benefit inclusion and (k) carve-out."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The carve-out is captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge quotes the statutory carve-out and targets 6(1)(k)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate link is required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 28,
+      "rule": "ITA-6-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection defines a computed reasonable standby charge."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act-level deeming is appropriately actor-neutral."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "F omits liability insurance: it is the part of E payable for insurance against ‘loss of, or damage to’ the automobile or ‘liability resulting from the use or operation’ of it.",
+          "evidence": "liability resulting from the use or operation of the automobile"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The condition mentions the lesser-of branch but does not state that A otherwise equals B; source: ‘(b) the value determined for the description of B … in any other case.’",
+          "evidence": "in any other case"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 2%, 1,667, and 2/3 constants are represented."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The schema permits this prose computation; the F omission is reported under statement."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge correctly identifies the deemed subject matter."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "The statement relies on ‘automobile,’ whose definition in s. 248(1) is not linked.",
+          "evidence": "automobile means"
+        }
+      },
+      "bilingual": "agree; both versions include liability insurance in F",
+      "gapCalls": [
+        {
+          "what": "Liability-insurance component of F; default branch for A; automobile definition link.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 29,
+      "rule": "ITA-6-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection carries a deeming/computation rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act-level deeming is appropriately actor-neutral."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The summary compresses the independent conditions in paras. (c)–(e) into ‘the other consideration the subsection’s paras. (c) to (e) list,’ making their scope hard to assess.",
+          "evidence": "on account, in lieu of payment or in satisfaction of an obligation arising out of an agreement"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The conditions field is empty despite the agreement, payment, and employment-period triggers described in the provision. Source: ‘during a period while the payee was an officer of, or in the employment of, the payer’ and ‘on account, in lieu of payment or in satisfaction of an obligation arising out of an agreement.’",
+          "evidence": "on account, in lieu of payment or in satisfaction of an obligation arising out of an agreement made by the payer with the payee"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None required."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge identifies the s. 5 deeming."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate link is required."
+        }
+      },
+      "bilingual": "agree in structure; the full statutory text has detailed parallel triggers",
+      "gapCalls": [
+        {
+          "what": "The exception requiring proof that the amount cannot reasonably be regarded as consideration should be made explicit.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 30,
+      "rule": "ITA-6-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The insured taxpayer is the income subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states the group-term-life inclusion and leaves the prescribed amount to regulations."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prescribed amount’s external source is identified."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amount is prescribed externally."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed in this subsection."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate definition link is needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Prescribed amount is set outside this provision.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 31,
+      "rule": "ITA-6-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph removes amounts from income, fitting exemption."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer receiving/enjoying the listed benefits is identified."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "It refers generally to ‘the paragraph’s conditions’ without recording them, and the rule-shape guidance says true partial coverage should be stated. Source conditions include ‘the taxpayer’s ordinary residence’ and the special work-site/remote-location tests.",
+          "evidence": "there shall not be included any amount received or enjoyed by the taxpayer in respect of, in the course or by virtue of the office or employment that is the value of, or an allowance"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "It leaves the statutory tests unspecified. Source: the subsection requires, among other things, a temporary work location and an ordinary residence available for the taxpayer’s use.",
+          "evidence": "a special work site, being a location at which the duties performed by the taxpayer were of a temporary nature"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount is prescribed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding edge identifies subsection 6(1) as a whole and marks it outside the encoded provision target."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate link is encoded."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Full eligibility conditions are expressly left unencoded.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 32,
+      "rule": "ITA-6-16",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an exclusion from income."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The individual receiving the benefit or allowance is identified."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The partial-coverage note names the list and s. 6(17) definitions as gaps, but the statement does not say that the allowance must not exceed a reasonable amount. Source: ‘an allowance (not in excess of a reasonable amount).’",
+          "evidence": "not in excess of a reasonable amount"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The conditions field is empty despite the statutory scope: listed disability-related purposes and a reasonableness cap on allowances. Source phrase as above.",
+          "evidence": "an allowance (not in excess of a reasonable amount)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding edge correctly identifies subsection 6(1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The statement relies on disability-related terms defined in s. 6(17), but does not link the definition."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "List, reasonableness cap, and s. 6(17) definitions need explicit coverage or links.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 33,
+      "rule": "ITA-7-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a deemed benefit computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The employee receiving the deemed benefit is identified."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "It summarizes the seven branches but does not state their distinct triggering circumstances and years. Source branches specify the relevant ‘taxation year’ separately in paras. (a), (b), (b.1), (c), (d), (d.1), and (e).",
+          "evidence": "in the taxation year in which the employee acquired the securities"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The conditions omit branch-specific timing and circumstances, which the statement acknowledges are only summarized.",
+          "evidence": "in the taxation year in which the employee acquired the securities"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The benefit is expressed in prose rather than typed formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose computation is allowed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject-to edge and separate branch deemings are represented."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Qualifying person, securities, and employee links are present."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "The statement names several unencoded subsections; branch detail remains compressed.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 34,
+      "rule": "ITA-7-1.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a timing deeming/rewrite provision."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The employee under a CCPC agreement is identified."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement says the timing rewrite is subject to the subsection’s conditions and exceptions but does not identify the additional statutory conditions in full. Source: ‘the employee was dealing at arm’s length with’ each specified corporation immediately after the agreement.",
+          "evidence": "the employee was dealing at arm’s length with"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The agreement date, issuer/share relationship, and arm’s-length conditions are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is involved."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge records the statutory timing rewrite on subsection (1.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The securities definition link is included."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Statement is less specific than the conditions field.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 35,
+      "rule": "ITA-7-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a deeming provision."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the deeming."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states deemed acquisition and disposition timing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trustee-held-for-employee circumstance is included in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None involved."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge identifies s. 7 and s. 110 deductions as the target scope."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Employee and security links are included."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 36,
+      "rule": "ITA-7-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a deeming provision."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The employee and any person whose income is affected are described."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states both deemed absence of employee benefit and income floor."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The condition omits the statutory exception ‘except as provided by this section’ from branch (a).",
+          "evidence": "except as provided by this section"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is prescribed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The income floor is carried in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both deemings are represented."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Qualifying-person and securities links are included."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "In-section exception to the no-benefit deeming should be included in conditions.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 37,
+      "rule": "ITA-7-5",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The supplied rule-shape convention says application gates are carried as definition rules until a new kind is proposed; this record uses applicationGate.",
+          "evidence": "This section does not apply if the benefit conferred by the agreement was not received in respect of, in the course of, or by virtue of, the employment"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision states when the section does not apply."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It accurately states the employment-connection gate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition matches the gate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None involved."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None involved."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge uses exception; the documented gate convention calls for a subjectTo edge on the gate provision.",
+          "evidence": "This section does not apply if the benefit conferred by the agreement was not received in respect of, in the course of, or by virtue of, the employment"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The employment definition link is present."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 38,
+      "rule": "ITA-8-1B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph permits a deduction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer computing employment income bears the rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It accurately states the legal-expenses deduction."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The empty conditions field leaves out that the expense must be paid in the year and relate to collecting or establishing a right to an amount that would be included in income.",
+          "evidence": "amounts paid by the taxpayer in the year as or on account of legal expenses incurred by the taxpayer to collect, or to establish a right to, an amount owed to the taxpayer"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate definition link is required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 39,
+      "rule": "ITA-8-1C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph permits a deduction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer claiming the deduction is identified."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The clergy deduction requires the individual to be ‘in charge of, or ministering to’ a diocese, parish, or congregation, or exclusively in full-time administrative service; however, the encoded amount omits subparagraphs (i) and (ii), the section 6 residence-benefit amount, and the detailed lesser/greater limits.",
+          "evidence": "in charge of a diocese, parish or congregation"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The conditions omit the statutory role and residence criteria and amount limits; ‘taxpayer must hold one of the paragraph’s clergy, order or minister positions and roles’ is too general.",
+          "evidence": "in charge of a diocese, parish or congregation"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The $1,000/month, 10-month maximum, and 1/3 remuneration constants appear in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The full amount computation is stated in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate link is needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "The encoded computation omits the statutory section 6 component and caps; it also does not fully specify eligibility.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 40,
+      "rule": "ITA-8-1F",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph permits a deduction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer claiming employment expenses is identified."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement says ‘to the extent the paragraph’s other conditions and caps are met’ without identifying them; it notes only chapeau coverage.",
+          "evidence": "to the extent that those amounts were not"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition list omits the statutory cap that the deduction cannot exceed the commissions or similar amounts received. Source: ‘not exceeding the commissions or other similar amounts referred to in subparagraph (iii) and received by the taxpayer in the year.’",
+          "evidence": "the commissions or other similar amounts referred to in subparagraph 8(1)(f)(iii) and received by the taxpayer in the year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed dollar threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate link is needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Detailed inclusions, caps, and s. 8(4) meal rule are noted but not encoded.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 41,
+      "rule": "ITA-8-1H",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph permits a deduction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer claiming travel expenses is identified."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states the deduction, away-from-place requirement, contract requirement, motor-vehicle exclusion, and two bars."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The required conditions and exclusions are listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate link is required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 42,
+      "rule": "ITA-8-1H1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The paragraph concerns employment income."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "It describes exceptions (iii) and (iv) as barring the deduction, but the statutory proviso says the permission applies except where the taxpayer is described in subparagraph (iii) or (iv); this can imply the whole deduction is barred rather than the specified amounts.",
+          "evidence": "except where the taxpayer (iii) received an allowance for motor vehicle expenses"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes both employment requirements and the two statutory carve-outs."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount or threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula field is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links needed for the encoded rule."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "The paragraph has further operational limits not represented in conditions.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 43,
+      "rule": "ITA-8-1I",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Employment-income taxpayer."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The summary covers dues and expenses, but the paragraph's final extent limit is not stated in the statement; it appears in conditions.",
+          "evidence": "to the extent that the taxpayer has not been reimbursed, and is not entitled to be reimbursed in respect thereof"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the payment/inclusion and non-reimbursement requirements."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount or threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula field is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required here."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "The paragraph contains several item-specific dues and expense categories, summarized rather than enumerated.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 44,
+      "rule": "ITA-8-1J",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Employment-income taxpayer."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement invents an interest cap; paragraph (j) includes the qualifying interest without that cap.",
+          "evidence": "any interest paid by the taxpayer in the year on borrowed money used for the purpose of acquiring"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions capture the prerequisite deduction and the vehicle or aircraft use connection stated in subparagraph (i)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed cap amount is prescribed in paragraph (j); its separate capital-cost component is as allowed by regulation."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is present; prose computation is used."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "The statement summarizes the capital-cost branch rather than setting out its conditions and amount limits.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 45,
+      "rule": "ITA-8-1M",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Employment-income taxpayer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately ties the deduction to the amount deductible under subsection 147.2(4)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition beyond the cross-reference is needed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amount is determined under subsection 147.2(4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula field is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Subsection 147.2(4) is outside this encoding.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 46,
+      "rule": "ITA-8-1S",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Employment-income taxpayer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the lesser-of cap and A − $1,000 computation, and identifies the two branches of A."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "It says the deduction is capped at $1,000, but does not state the separate $1,000 subtraction from A; that appears in the statement.",
+          "evidence": "the lesser of $1,000 and the amount determined by the formula A - $1,000"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Both $1,000 amounts are recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The formula is carried in prose, consistent with the encoding contract."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The omitted eligible-tool definition is acknowledged in the statement."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Eligible tool is defined in subsection 8(6.1), outside the rule.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 47,
+      "rule": "ITA-8-1T",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Employment-income taxpayer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states eligibility, the $10,000 cap, and the total of qualifying temporary relocation deductions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Eligibility and cap are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The $10,000 cap is recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The relevant subsection 8(14) terms are identified as outside this encoding."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Eligibility and qualifying relocation terms depend on subsections 8(14) and following.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 48,
+      "rule": "ITA-8-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A prohibition on employment-income deductions except as permitted by section 8."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision addresses a taxpayer computing employment income."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the statutory prohibition and its section 8 exception; named paragraph gaps are explicit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No further condition in subsection 8(2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception words are correctly attached to subsection 8(2), with the section-wide target unencoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Employment and office links are relevant terms."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Listed section 8(1) paragraphs are not encoded in this slice or the referenced pilot slice.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 49,
+      "rule": "ITA-8-10",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A bar on deduction unless the filing condition is met."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision imposes the condition on the taxpayer claiming the deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes covered deductions and prescribed-form confirmation and filing requirements."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both employer confirmation and filing with the return are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The gate covers multiple paragraphs; the edge targets only 8(1)(c). The note acknowledges the remaining targets only in prose.",
+          "evidence": "paragraph (1)(c), (f), (h) or (h.1) or subparagraph (1)(i)(ii) or (iii)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 50,
+      "rule": "ITA-8-13",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A prohibition with a limited exception for home work space."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The subsection applies to an individual with employment income."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the two qualifying work-space tests and flags further limits."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The encoded conditions omit the statutory loss limitation.",
+          "evidence": "shall not exceed the individual’s income for the year from the office or employment"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed dollar amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both notwithstanding edges correctly point to paragraphs 8(1)(f) and (i)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Subsection 8(13)(b) supplies additional rules limiting the deductible amount, including the no-loss rule.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 51,
+      "rule": "ITA-9-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A definition-like scope rule under the stated convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text expressly begins 'In this Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately excludes capital gains and capital losses from income and loss from property."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 52,
+      "rule": "ITA-56-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A computation/inclusion provision under the shape convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer income is computed."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the inclusion chapeau and identifies encoded and omitted paragraph coverage."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional chapeau condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Without restricting the generality of section 3' is correctly represented as for-greater-certainty."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Many subsection 56(1) paragraphs are named as unencoded.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 53,
+      "rule": "ITA-56-1A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer receives the amount included."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "It says the first two branches are encoded, but the quote only starts subparagraph (i); the statement summarizes the remainder of (i) and (ii) and acknowledges partial coverage of later branches.",
+          "evidence": "(i) a superannuation or pension benefit including, without limiting the generality of the foregoing"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Identifies receipt in the year as a listed paragraph amount."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Subparagraphs (iii) to (viii) are not encoded in substance.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 54,
+      "rule": "ITA-56-1A1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The rule says actor 'a taxpayer,' but this branch applies only where the taxpayer is an estate that arose on or as a consequence of an individual's death.",
+          "evidence": "where the taxpayer is an estate that arose on or as a consequence of the death of an individual"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the estate, benefit, date, and death-related requirements."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The estate condition and timing are present in the statement but absent from conditions.",
+          "evidence": "after July 1997 and in the year in respect of the death of the individual"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 55,
+      "rule": "ITA-56-1B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer receives the support amounts."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States A − (B + C), the three components, and the mirror deduction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures separate-apart, commencement-day, and prior-inclusion limits."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 1996 timing threshold is included."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula carried in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Unencoded support-amount terms are identified."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "'Support amount' and 'child support amount' are defined in subsection 56.1(4), not encoded.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 56,
+      "rule": "ITA-56-1D",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer receives the annuity payment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the inclusion and all listed exclusions, and notes the capital-element deduction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Receipt and paragraph exclusions are covered."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 57,
+      "rule": "ITA-56-1H",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer's income is computed."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks amounts required by section 146 to be included."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The cross-referenced inclusion requirement is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Section 146 is outside this encoding.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 58,
+      "rule": "ITA-56-1I",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer receives the amounts."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately includes amounts received under a deferred profit sharing plan as provided by section 147."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches the cross-reference."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Section 147 is outside this encoding.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 59,
+      "rule": "ITA-56-1N",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer receives the listed amounts."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States exclusions and the excess over the scholarship exemption."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers listed receipts, excluded categories, prescribed-prize exclusion, and exemption."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The excess computation is accurately carried in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Subsections 56(3) and (3.1) are identified as outside the encoding."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "Scholarship exemption computation and limits are not encoded.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 60,
+      "rule": "ITA-56-1O",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer receives the grant."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the grant less qualifying expenses, with paragraph exclusions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Grant purpose, year, and expense basis are captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The excess operation is stated in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "The paragraph's detailed list of excluded expenses is summarized.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 61,
+      "rule": "ITA-56-1R",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer receives the amounts."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies covered assistance categories and says only the head is encoded."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The conditions field is empty although paragraph 56(1)(r) limits inclusion to listed forms of assistance; those categories appear in the statement.",
+          "evidence": "earnings supplements provided under a project sponsored by a government or government agency in Canada"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "what": "The full program and assistance list is not encoded.",
+          "where": "identified in the provision discussed in the verdict",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 62,
+      "rule": "ITA-56-1U",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income-inclusion computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The payment is attributed to taxpayer or spouse under the paragraph."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "It says the spouse-attribution branches are summarized, but does not state the statutory taxpayer/spouse income comparison in the operative text.",
+          "evidence": "the spouse’s or common-law partner’s income for the year is less than the taxpayer’s income for the year"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes payment type, recipient, otherwise-included extent, and spouse income comparison."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 63,
+      "rule": "ITA-56-1V",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Income-inclusion computation under the definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The inclusion is in the taxpayer’s income."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches compensation under Canadian or provincial workers’ compensation law for injury, disability, or death."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 64,
+      "rule": "ITA-56-1X",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Income-inclusion computation under the definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision includes amounts in a taxpayer’s income."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures retirement-compensation receipts, other-person exception, and employment connection."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches the paragraph."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 65,
+      "rule": "ITA-56-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Income-inclusion rule under the definition convention."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The provision attributes the payment to the taxpayer.",
+          "evidence": "a taxpayer"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures directed/concurred-in payment and pension-assignment exception."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Extent test is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exclusion stated; no separate edge needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 66,
+      "rule": "ITA-56-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Income-inclusion rule under definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer who assigns the right."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures non-arm’s-length assignment, Canadian residence period, pension and transferred-property exceptions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 67,
+      "rule": "ITA-56-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Income-inclusion computation under definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer identified."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement identifies the taxpayer and spouse recipient branches and expressly marks the s. 56(6.1) designation as not encoded."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions do not carry the designated-recipient branch (c), although the statement names subsection (6.1) as unencoded.",
+          "evidence": "(c) an individual who makes a designation under subsection (6.1) in respect of the taxpayer for the taxation year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 68,
+      "rule": "ITA-60",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claims the deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States chapeau and encoded/unencoded paragraphs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional chapeau condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 69,
+      "rule": "ITA-60-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Capital element and contract versus will/trust treatment captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prior income inclusion and prescribed method stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Regulations computation identified as external."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link needed."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 70,
+      "rule": "ITA-60-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "A − (B + C) computation and components stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Separation and child-support netting limits stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Post-1996 timing stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External defined terms identified."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 71,
+      "rule": "ITA-60-I",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Conduit deduction through cited sections; s.146 marked external."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External registered-plan provisions identified."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 72,
+      "rule": "ITA-60-J",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both pension and eligible-amount branches, designation, and limit captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions and 60-day window stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "60 days stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Cited provisions identified."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 73,
+      "rule": "ITA-60-L",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Other listed subparagraphs are compressed and unspecified. EN “(i) ... or (ii) ... (iii) ... (iv)”; FR “(i) ... ou (ii) ... (iii) ... (iv)”.",
+          "evidence": "as a premium under a registered retirement savings plan"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Acquisition categories and refund conditions compressed. EN “(i) ... (iv)”; FR “(i) ... (iv)”.",
+          "evidence": "within 60 days after the end of the year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "60-day window stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 74,
+      "rule": "ITA-60-N",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Repayment categories left as amounts the paragraph lists. EN “as a repayment ... of any of (i) ... (ii) ... (iii) ...”; FR “à titre de remboursement [...] de l’un des montants suivants : (i) ... (ii) ... (iii) ...”.",
+          "evidence": "as a repayment (otherwise than because of Part VII of the Employment Insurance Act"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Listed repayment categories not enumerated. EN “of any of (i) ... (iii)”; FR “de l’un des montants suivants : (i) ... (iii)”.",
+          "evidence": "otherwise than because of Part VII of the Employment Insurance Act"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Repayment exclusions stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 75,
+      "rule": "ITA-60-O",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Other assessment/decision categories compressed. EN “an assessment under the Canada Pension Plan or the Employment Insurance Act, or any decision made under the Canada Pension Plan or the Employment Insurance Act”; FR “une cotisation établie en vertu du Régime de pensions du Canada ou de la Loi sur l’assurance-emploi, ou une décision rendue sous le régime de ces lois”.",
+          "evidence": "a decision of the Canada Employment Insurance Commission under the Employment Insurance Act"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Categories not enumerated. EN “an assessment under the Canada Pension Plan”; FR “une cotisation établie en vertu du Régime de pensions du Canada”.",
+          "evidence": "fees or expenses incurred in preparing, instituting or prosecuting an objection to, or an appeal in relation to"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 76,
+      "rule": "ITA-60-V1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Benefit repayment, deadline and prior-year condition captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External Act identified."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 77,
+      "rule": "ITA-60-W",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Deduction of Part I.2 tax payable stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 78,
+      "rule": "ITA-62-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Moving expense, eligible relocation, reimbursement, prior-year and income caps captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions (a)–(d) represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Formula encodes para. (c)(i), omitting student-relocation cap in para. (c)(ii). EN “(ii) in the case of a relocation described in subparagraph (a)(ii) ... under paragraphs 56(1)(n) and (o)”; FR “(ii) dans le cas visé au sous-alinéa a)(ii) ... par l’effet des alinéas 56(1)n) et o)”.",
+          "evidence": "the total of amounts included in computing the taxpayer’s income for the year because of paragraphs 56(1)(n) and (o)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Eligible relocation and moving expenses linked."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 79,
+      "rule": "ITA-62-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Student-moving modification to s.62(1) stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition beyond incorporated rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Substitution in incorporated rule identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definitions linked."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 80,
+      "rule": "ITA-63-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Filing, eligible expense, non-duplication, assistance, receipts and cap captured."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Payer condition compressed. EN “(a) by the taxpayer, where the taxpayer is a person described in subsection (2) and the person having custody of the child is a person described in clause (2)(b)(i)(D); (b) by the taxpayer or the person having custody of the child, in any other case”; FR “a) par le contribuable [...] division (2)b)(i)(D); b) par le contribuable ou la personne assumant les frais d’entretien [...]”.",
+          "evidence": "by the taxpayer, where the taxpayer is described in subsection (2)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "2/3 rate in formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed lesser/excess formula matches cap."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject-to edge to s.63(2) appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Relevant child-care, child, earned income, annual amount and supporting-person terms linked."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 81,
+      "rule": "ITA-63-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation rule under definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer subject to deduction cap."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Counted-week requirements not clearly preserved, including expense incurred during week. EN “weeks in the year throughout which child care expenses were incurred”; FR “semaines de l’année au cours desquelles les frais de garde d’enfants ont été engagés”.",
+          "evidence": "the number of weeks in the year during which the child care expenses were incurred and throughout which the supporting person was"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Should retain expense-incurred and full-week requirements. EN “throughout which child care expenses were incurred”; FR “au cours desquelles les frais de garde d’enfants ont été engagés”.",
+          "evidence": "weeks in the year during which the child care expenses were incurred and throughout which the supporting person was"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "2-week and 90-day thresholds stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A × C computation in prose; subsections (2.1), (3.1) named as gaps."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Eligible child, supporting person, periodic amount linked."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 82,
+      "rule": "ITA-63-2.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deduction permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer may claim deduction."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Student, no-supporting-person/income and filing branches; s.63(2.3) amount marked unencoded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "10 weekly or 12 monthly hours and other conditions stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Three weeks, 10 hours, 12 hours stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "s.63(2.3) amount marked unencoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Eligible child and supporting person linked."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "index": 83,
+      "rule": "ITA-63-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule under definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person residing near boundary identified."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Border residence, proximity test, boarding-school/camp exception and receipt modification captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Residence, closer-place test and exception stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge targets child-care expenses as subject matter."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Link points to s.63(3), while text expressly references s.248(1). EN “the definition ‘child care expense’ in subsection 248(1)”; FR “la définition de frais de garde d’enfants au paragraphe 248(1)”.",
+          "evidence": "the definition child care expense in subsection 248(1)"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "disagreementsWithEarlierRun": {
+    "priorArtifact": "verifications/ita-income-basics/google-gemini-2026-12-10.json",
+    "count": 156,
+    "items": [
+      {
+        "rule": "ITA-248-ER",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-248-ER",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-248-ER",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-248-OFFICE",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-7-7-SEC",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-62-3-ME",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-62-3-ME",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-62-3-ME",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-3-ACCEA",
+        "field": "amounts",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-3-ACCEA",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-3-CCE",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-63-3-CCE",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-3-CCE",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-3-CCE",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-3-EARN",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-3-ELIG",
+        "field": "defLinks",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-63-3-PCCEA",
+        "field": "amounts",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-63-3-PCCEA",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-3-PCCEA",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-3-SUPP",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-3",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-3",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-3",
+        "field": "defLinks",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-5-2",
+        "field": "actor",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-6-1A",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-6-1A",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1A",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1B",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-6-1B",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-6-1B",
+        "field": "amounts",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1B",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1D",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1E",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-6-1E",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1E",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1E",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1E1",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-6-1F",
+        "field": "statement",
+        "thisRun": "wrong",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-6-1F",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1F",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1G",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-6-1I",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-6-1I",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-6-1J",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1K",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-6-1K",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1K",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-1L",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-2",
+        "field": "statement",
+        "thisRun": "wrong",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-2",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-2",
+        "field": "amounts",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-2",
+        "field": "defLinks",
+        "thisRun": "wrong",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-3",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-3",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-3",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-4",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-6-4",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-6",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-6",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-6",
+        "field": "amounts",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-6",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-6-16",
+        "field": "actor",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-6-16",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-6-16",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-7-1",
+        "field": "actor",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-7-1",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-7-1",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-7-1",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-7-1.1",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-7-1.1",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-7-2",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-7-2",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-7-2",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-7-3",
+        "field": "actor",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-7-3",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-7-3",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-7-5",
+        "field": "kind",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-7-5",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-8-1B",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1C",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1C",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-8-1C",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1F",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-8-1F",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1F",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1F",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1H",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1H1",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-8-1H1",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1I",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1J",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1J",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1S",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-8-1S",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-8-1S",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1S",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-1T",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-2",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-8-10",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-13",
+        "field": "actor",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-8-13",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-13",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-13",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-8-13",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-1A",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-56-1A",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-1A",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-1A1",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-56-1B",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-56-1N",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-1N",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-1O",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-56-1O",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-1O",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-1R",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-56-1R",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-1U",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-1U",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-56-1X",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-2",
+        "field": "actor",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-56-2",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-4",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-4",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-6",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-56-6",
+        "field": "conditions",
+        "thisRun": "missing",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-60-A",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-60-B",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-60-B",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-60-J",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-60-J",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-60-L",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-60-L",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-60-L",
+        "field": "amounts",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-60-N",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-60-O",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-60-O",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-62-1",
+        "field": "formula",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "ITA-62-1",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-62-2",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-62-2",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-63-1",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-63-1",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-2",
+        "field": "kind",
+        "thisRun": "ok",
+        "priorRun": "contestable"
+      },
+      {
+        "rule": "ITA-63-2",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-63-2",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-2",
+        "field": "amounts",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-2",
+        "field": "formula",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-2",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-2",
+        "field": "defLinks",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-2.2",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-63-2.2",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-2.2",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-4",
+        "field": "statement",
+        "thisRun": "ok",
+        "priorRun": "wrong"
+      },
+      {
+        "rule": "ITA-63-4",
+        "field": "conditions",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-4",
+        "field": "overrides",
+        "thisRun": "ok",
+        "priorRun": "missing"
+      },
+      {
+        "rule": "ITA-63-4",
+        "field": "defLinks",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      }
+    ],
+    "bilingualNote": "Earlier judge recorded eight diverge-escalate cases and other shared-meaning divergences; this run’s batch notes generally report EN/FR agreement and did not resolve those escalations.",
+    "bilingualEscalationCount": 8,
+    "bilingualSharedMeaningDifferenceCount": 9
+  },
+  "bilingualEscalationsForAdjudication": [
+    {
+      "rule": "ITA-248-ER",
+      "question": "Resolve the English/French divergence under the shared-meaning approach before settling the encoded field.",
+      "readingA": "In para. (a)(i), EN says 'to be employed' (which uses the s. 248(1) defined term 'employed', defined as performing the duties of an 'office or employment'), whereas FR says 'd’occuper un emploi' (using only 'emploi' / employment, omitting 'charge' / office). Adopting the narrower FR wording as a literal shared meaning would exclude office holders (e.g., judges, corporate directors, elected officials) from eligible relocations contrary to the broader EN 'employed'; the divergence warrants escalation. Otherwise paras. (a)(ii)–(d) align cleanly (including the absent-from-but-resident-in-Canada carve-out in both (a)(i) and (c)).",
+      "readingB": "This run’s blind batch-level bilingual result recorded agreement or did not identify this divergence; no adjudication has resolved the conflict.",
+      "whatTurnsOnIt": "The rule’s actor, scope, eligibility, or computation across the two official versions."
+    },
+    {
+      "rule": "ITA-248-OFFICE",
+      "question": "Resolve the English/French divergence under the shared-meaning approach before settling the encoded field.",
+      "readingA": "FR adds an explicit statutory inclusion to the definition of 'fonctionnaire ou cadre' ('y compris un conseiller municipal et un commissaire d’école') that is completely absent from EN ('and officer means a person holding such an office;'). Because this expressly includes municipal councillors and school commissioners/trustees in FR even where the stipend/remuneration threshold could be contested, the discrepancy warrants escalation rather than silent omission.",
+      "readingB": "This run’s blind batch-level bilingual result recorded agreement or did not identify this divergence; no adjudication has resolved the conflict.",
+      "whatTurnsOnIt": "The rule’s actor, scope, eligibility, or computation across the two official versions."
+    },
+    {
+      "rule": "ITA-63-3-CCE",
+      "question": "Resolve the English/French divergence under the shared-meaning approach before settling the encoded field.",
+      "readingA": "In para. (a)(v), EN says 'where the taxpayer is enrolled in a program' (literally referring only to 'the taxpayer', omitting 'supporting person', unlike (a)(iv) which says 'the taxpayer or supporting person'), whereas FR says 'où il est inscrit à un programme', where 'il' refers back to either 'au contribuable, ou à la personne assumant les frais d’entretien' from the para. (a) chapeau. Applying a literal narrower-EN shared meaning would conflict with the para. (a) chapeau and s. 63(2)(b) C(i)(A), so this divergence requires escalation.",
+      "readingB": "This run’s blind batch-level bilingual result recorded agreement or did not identify this divergence; no adjudication has resolved the conflict.",
+      "whatTurnsOnIt": "The rule’s actor, scope, eligibility, or computation across the two official versions."
+    },
+    {
+      "rule": "ITA-8-1H",
+      "question": "Resolve the English/French divergence under the shared-meaning approach before settling the encoded field.",
+      "readingA": "EN refers to 'the office or employment' in (i), (ii), and the operative clause ('for travelling in the course of the office or employment'), whereas FR omits 'charge' in (i) ('fonctions de son emploi') and in the operative clause ('dans l’exercice des fonctions de son emploi'), retaining 'sa charge ou de son emploi' only in (ii) and in the s. 8(1) chapeau. Under R. v. Daoust, a mechanical shared-meaning reading would narrow to employment while contextual/purposive reading with (ii) and the chapeau includes offices; escalate.",
+      "readingB": "This run’s blind batch-level bilingual result recorded agreement or did not identify this divergence; no adjudication has resolved the conflict.",
+      "whatTurnsOnIt": "The rule’s actor, scope, eligibility, or computation across the two official versions."
+    },
+    {
+      "rule": "ITA-8-1H1",
+      "question": "Resolve the English/French divergence under the shared-meaning approach before settling the encoded field.",
+      "readingA": "Same divergence as para. 8(1)(h): EN refers to 'the office or employment' in (i), (ii), and the operative clause, whereas FR omits 'charge' in the first condition ('les fonctions de son emploi') and the operative clause ('dans l’exercice des fonctions de son emploi'), keeping 'sa charge ou de son emploi' only in the contract-of-employment clause (FR also places the positive conditions inline and numbers the two bars (i) and (ii) rather than (iii) and (iv)). Escalate under R. v. Daoust.",
+      "readingB": "This run’s blind batch-level bilingual result recorded agreement or did not identify this divergence; no adjudication has resolved the conflict.",
+      "whatTurnsOnIt": "The rule’s actor, scope, eligibility, or computation across the two official versions."
+    },
+    {
+      "rule": "ITA-56-1U",
+      "question": "Resolve the English/French divergence under the shared-meaning approach before settling the encoded field.",
+      "readingA": "Material conjunctive/disjunctive divergence: EN says 'on the basis of a means, needs or income test' (disjunctive 'or'), whereas FR says 'après examen des ressources, des besoins et du revenu' (conjunctive 'et'). Literal shared meaning under R. v. Daoust would narrow to FR's conjunctive test contrary to statutory purpose.",
+      "readingB": "This run’s blind batch-level bilingual result recorded agreement or did not identify this divergence; no adjudication has resolved the conflict.",
+      "whatTurnsOnIt": "The rule’s actor, scope, eligibility, or computation across the two official versions."
+    },
+    {
+      "rule": "ITA-60-J",
+      "question": "Resolve the English/French divergence under the shared-meaning approach before settling the encoded field.",
+      "readingA": "Structural divergence in placement of the anti-double-deduction clause: EN places 'to the extent that the amount was not deducted in computing the taxpayer’s income for a preceding taxation year' at the end of subpara. (iv) (qualifying the RPP/RRSP/RRIF contribution paid, preventing reuse of a 60-day contribution already deducted in the prior year), whereas FR places '— non déduite dans le calcul du revenu du contribuable pour une année d’imposition antérieure —' at the opening of para. j) (qualifying 'la partie' of the pension/eligible receipt rather than the contribution).",
+      "readingB": "This run’s blind batch-level bilingual result recorded agreement or did not identify this divergence; no adjudication has resolved the conflict.",
+      "whatTurnsOnIt": "The rule’s actor, scope, eligibility, or computation across the two official versions."
+    },
+    {
+      "rule": "ITA-63-4",
+      "question": "Resolve the English/French divergence under the shared-meaning approach before settling the encoded field.",
+      "readingA": "Direct statutory cross-reference divergence: EN refers to 'the definition child care expense in subsection 248(1)' and 'paragraph (b) of the definition child care expense in subsection 248(1)' (which do not exist in s. 248(1), as s. 248(1) only cross-references s. 63(3)), whereas FR (amended by 2023, c. 26, s. 13(F)) correctly refers to 'la définition de frais de garde d’enfants au paragraphe (3)' and 'l’alinéa b) de cette définition'.",
+      "readingB": "This run’s blind batch-level bilingual result recorded agreement or did not identify this divergence; no adjudication has resolved the conflict.",
+      "whatTurnsOnIt": "The rule’s actor, scope, eligibility, or computation across the two official versions."
+    }
+  ],
+  "unresolvedBilingualSharedMeaningDifferences": [
+    {
+      "rule": "ITA-63-3-EARN",
+      "priorSharedMeaningAnalysis": "In para. (d), FR expressly includes 'au cours de l’année' ('les montants qu’il reçoit au cours de l’année'), whereas EN omits 'in the year'; in para. (a), EN uses 'in respect of in the course of, or because of, offices and employments' while FR uses 'dans le cadre de charges ou d’emplois'. Both converge on the shared meaning in the context of s. 63(1)(e)(i) ('earned income for the year').",
+      "currentRunNote": "The current batch verdict did not independently reproduce this divergence analysis; retain for adjudication/review."
+    },
+    {
+      "rule": "ITA-6-1H",
+      "priorSharedMeaningAnalysis": "EN specifies 'amounts allocated to the taxpayer for the year by a trustee under an employee trust;', whereas FR omits 'pour l’année' ('les sommes qu’un fiduciaire lui attribue dans le cadre d’une fiducie d’employés;'). Under R. v. Daoust, the shared meaning aligns with the narrower EN 'for the year' in light of the s. 6(1) chapeau ('pour une année d’imposition') and the annual-allocation structure of 'employee trust' in s. 248(1).",
+      "currentRunNote": "The current batch verdict did not independently reproduce this divergence analysis; retain for adjudication/review."
+    },
+    {
+      "rule": "ITA-6-2",
+      "priorSharedMeaningAnalysis": "In EN, A(a)(i), C, and E refer only to 'the employer' (defined in the chapeau as the person making the automobile available), whereas FR A(a)(i), C, and E retain 'l’employeur ou la personne liée à celui-ci' / 'l’employeur ou pour la personne qui lui est liée' / 'l’employeur ou par la personne qui lui est liée' (while FR D omits the related person). Under R. v. Daoust, the shared meaning aligns with the narrower EN text matching the chapeau definition of 'employer'.",
+      "currentRunNote": "The current batch verdict did not independently reproduce this divergence analysis; retain for adjudication/review."
+    },
+    {
+      "rule": "ITA-8-13",
+      "priorSharedMeaningAnalysis": "In para. (a), EN uses proportional 'except to the extent that the work space is either (i) ... or (ii) ...', whereas FR uses conditional 'n’est déductible ... que si cette partie, selon le cas'. Because both operate on a 'part' ('partie') of the domestic establishment, they share the qualification meaning in context, with EN expressing extent apportionment more explicitly.",
+      "currentRunNote": "The current batch verdict did not independently reproduce this divergence analysis; retain for adjudication/review."
+    },
+    {
+      "rule": "ITA-56-1N",
+      "priorSharedMeaningAnalysis": "EN 'a prize for achievement in a field of endeavour ordinarily carried on by the taxpayer' is broader than FR 'récompense couronnant une oeuvre remarquable réalisée dans son domaine d’activité habituel' (requiring an outstanding work); EN also lists 'scholarship, fellowship or bursary' where FR uses 'bourse d’études, de bourse de perfectionnement (fellowship)'.",
+      "currentRunNote": "The current batch verdict did not independently reproduce this divergence analysis; retain for adjudication/review."
+    },
+    {
+      "rule": "ITA-56-1O",
+      "priorSharedMeaningAnalysis": "EN 'while away from home' is slightly broader than FR 'pendant qu’il vivait hors de chez lui' ('while living away from home', suggesting temporary residence away rather than brief absence); rest of paragraph aligns.",
+      "currentRunNote": "The current batch verdict did not independently reproduce this divergence analysis; retain for adjudication/review."
+    },
+    {
+      "rule": "ITA-60-L",
+      "priorSharedMeaningAnalysis": "EN subclause (v)(B.1)(III) contains a statutory drafting typo citing 'subclause 60(1)(v)(B.1)(II)' (digit '1' for letter 'l'), whereas FR correctly reads 'selon la subdivision (II)'; substantive terms otherwise align.",
+      "currentRunNote": "The current batch verdict did not independently reproduce this divergence analysis; retain for adjudication/review."
+    },
+    {
+      "rule": "ITA-63-1",
+      "priorSharedMeaningAnalysis": "In para. 63(1)(d), EN refers to 'a taxpayer’s income' / 'any taxpayer' (broad enough to include corporations and trusts), whereas FR refers to 'un particulier' (an individual only); under R. v. Daoust, FR is narrower.",
+      "currentRunNote": "The current batch verdict did not independently reproduce this divergence analysis; retain for adjudication/review."
+    },
+    {
+      "rule": "ITA-63-2",
+      "priorSharedMeaningAnalysis": "In C(i)(B)(II), EN requires incapacity 'for a long, continuous and indefinite period' whereas FR says 'pendant une longue période indéfinie', omitting 'continuous' ('continue'); also EN C(i)(B) says 'caring for children' while FR says 's’occuper de ses enfants' ('his or her children'). Under R. v. Daoust, the narrower element ('continuous') controls.",
+      "currentRunNote": "The current batch verdict did not independently reproduce this divergence analysis; retain for adjudication/review."
+    }
+  ]
+}
