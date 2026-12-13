@@ -1708,7 +1708,7 @@ DATA = [
     ),
     rule(
         "RF-246-4", "246(4)", "246", "permission", "a listed financial institution",
-        "Revocation of fiscal-month election by LFI: a listed financial institution that elected under s. 246 may revoke the election, effective on the first day of a fiscal year, by filing a prescribed notice of revocation with the Minister not later than the effective date (or any later day the Minister allows).",
+        "Revocation of election by LFI: a listed financial institution that has made an election under s. 246 may revoke the election, effective on the first day of a fiscal year of the financial institution, by filing a notice of revocation in prescribed form and manner, containing prescribed information, with the Minister by the effective date or any later day the Minister may allow.",
         conditions=[
             "the listed financial institution has made an election under section 246",
             "revocation is effective on the first day of a fiscal year of the financial institution",
@@ -1734,7 +1734,7 @@ DATA = [
     ),
     rule(
         "RF-247-3", "247(3)", "247", "permission", "a listed financial institution",
-        "Revocation of fiscal-quarter election by LFI: a listed financial institution that elected under s. 247 may revoke the election, effective on the first day of a fiscal year, by filing a prescribed notice of revocation with the Minister not later than the effective date (or any later day the Minister allows).",
+        "Revocation of election by LFI: a listed financial institution that has made an election under s. 247 may revoke the election, effective on the first day of a fiscal year of the financial institution, by filing a notice of revocation in prescribed form and manner, containing prescribed information, with the Minister by the effective date or any later day the Minister may allow.",
         conditions=[
             "the listed financial institution has made an election under section 247",
             "revocation is effective on the first day of a fiscal year of the financial institution",
