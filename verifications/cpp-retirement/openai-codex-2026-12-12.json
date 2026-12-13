@@ -1,0 +1,1349 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent (second reading)",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-12",
+    "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc; English and French lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19 (consolidation 2026-10-20)",
+    "packet": "Per-rule review of results/cpp-retirement-rules.json against src-data/laws-lois-xml/eng/acts/C-8.xml and src-data/laws-lois-xml/fra/lois/C-8.xml; definitions/override neighbourhoods from the block rules; golden cases from results/boundary-cpp-retirement.json and tests/boundary/BoundaryCppRetirement.lean; contract docs/rule-shape.md and docs/error-patterns.md",
+    "statementHash": "stmt-1b40487f",
+    "layer": "second-reading",
+    "scope": "32/32 rules, all 8 fields per rule (256 fields); English and French provision text reviewed"
+  },
+  "mechanical": {
+    "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class)",
+    "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "accounting": "32 rules, 15 unaccounted T1 passive-deemed triggers: CPP-44-1 (6), CPP-48-2 (2), CPP-51-1 (7); these exact false positives are identified in the 2026-12-10 cpp-retirement registry verification (passive deeming terms outside the encoded rule's subject matter); no vars file exists for this block",
+    "comparators": "6 formula rules, 0 unaccounted items (EN/FR)",
+    "blockChecker": "32 rules, 38 override edges (23 encoded, 15 unencoded), 37 definition links; all quote, override-words, section, defLink and formula checks pass",
+    "targetedLean": "lake env lean CaLaw/Rules/CppRetirement.lean and lake env lean tests/boundary/BoundaryCppRetirement.lean both exited 0",
+    "fullBuild": "lake build CaLaw completed successfully (86 jobs)",
+    "forbiddenTactics": "grep found no sorry or native_decide in CaLaw or Rules"
+  },
+  "rules": [
+    {
+      "rule": "CPP-44-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The rule-shape definition of duty fits the operative 'shall be paid' language."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The record puts the Minister as duty-bearer, while s. 44(1)(a) uses the passive 'shall be paid to a contributor' and does not name the payer. The statutory recipient is explicit; the payer is implied by the administration scheme, not this phrase."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It expressly limits coverage to para. (a) and identifies paras. (b)-(h) as sibling-block scope; the selected text is 'a retirement pension shall be paid to a contributor'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The Part II qualification and age condition track 'Subject to this Part' and 'has reached sixty years of age'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The age threshold is explicit: 'has reached sixty years of age'."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed in s. 44(1)(a); the benefit is an entitlement rule."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "'Subject to this Part' subjects entitlement to Part II as a whole; it does not select only targets 60(1), 46(1), and 67(3.1). The three edges omit the rest of the Part II neighbourhood and falsely make the broad phrase a selective list."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term link is required for the encoded contributor and retirement-pension terms within this slice's declared closure."
+        }
+      },
+      "gapCalls": [
+        "Paras. 44(1)(b)-(h) are covered by sibling blocks; review here is only para. (a).",
+        "Part II rules outside the encoded neighbourhood and the CPP definition of contributor are outside this slice's closure."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-45-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a definition of 'basic amount' as a reference rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The guide assigns definition rules to 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule captures the amount calculated without annual adjustment; s. 45(1) says 'without regard to subsection (2)'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition applies to a reference in Part II and has no further condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is set by s. 45(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is set by this definitional provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection contains no override phrase; subsection (2) is expressly excluded by the definition instead."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No linked definition is needed to state this reference convention."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-45-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision imposes adjustment action with 'shall be adjusted'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister is the actor designated for statutory pension administration in the block's convention; the operative adjustment is mandatory."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement calls for the 'prior unadjusted monthly amount', omitting the statutory counterfactual base: 'the amount that would have been payable for that month if no adjustment had been made under this section with respect to that following year'. The same counterfactual appears in French: « le montant qui aurait été payable pour ce mois si aucun ajustement n’avait été fait ... à l’égard de cette année suivante »."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "'in a prior year' narrows the condition; the text applies when a benefit becomes payable commencing with a month 'in any year' and adjusts it for a following year."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection contains no fixed numeric threshold or percentage."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "The typed multiplication omits the statutory counterfactual base for the following year, quoted in the statement verdict; `priorMonthlyAmount` is not a faithful substitute for that base."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is expressed in s. 45(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Link to CPP-45-1 is relevant to the basic monthly amount used by the adjustment."
+        }
+      },
+      "gapCalls": [
+        "The prescribed adjustment manner is in the CPP Regulations; the index is determined under s. 43, outside this block."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-46-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The rule-shape convention treats an amount computation as a definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The guide assigns computation/definition rules to 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three statutory components and rates are reproduced: '25 per cent', '8.33 per cent', and '33.33 per cent'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The subsection has no additional condition beyond its opening 'Subject to this section'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The three listed percentages match the statutory rates: 25%, 8.33%, and 33.33%."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The three rate products are added in the same order as paragraphs (a)-(c), including the exact 8.33% and 33.33% literals."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The broad 'Subject to this section' phrase governs the listed in-slice adjustments and the outside-slice subsection (5); the edges share the same statutory phrase and resolve to actual section rules."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links trace the average and additional monthly pensionable earnings inputs to the encoded source rules CPP-47/48-1/48p1/48p2 and the basic-amount reference."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-46-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This subsection defines a special computed amount, fitting the computation-as-definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The guide assigns computation rules to 'the Act'."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement frames the calculation as weights for months excluded by disability and months in the contributory period; the text distinguishes the earnings before and after the division and the relevant periods. Its 'weighted average' paraphrase may obscure the statutory earnings branches. EN: 'if the division reduces the retirement pension otherwise payable'; FR: « si le partage a pour effet de réduire la pension de retraite qui serait autrement payable »."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions capture former disability-pension receipt, an approved division, and the reduction trigger stated in s. 46(2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed number or rate is prescribed in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The statute states a variable-month calculation in prose; no typed formula is supplied, and the rule marks that representation debt."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The section-wide qualification is represented as edges to applicable adjustment subsections; the source says 'Subject to this section'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The basic amount, s. 46(1), and s. 49 contributory-period concepts are linked to encoded rules."
+        }
+      },
+      "gapCalls": [
+        "The actual division rules in ss. 55 and 55.1 are delegated to cpp-adjustments-admin."
+      ],
+      "escalations": [
+        {
+          "question": "Whether the weighted-month paraphrase fully preserves the earnings-specific branches in s. 46(2).",
+          "readingA": "It is a faithful summary of the statutory weighted average.",
+          "readingB": "It compresses distinct earnings and period inputs enough to risk changing the calculation.",
+          "basis": "EN reduction trigger: 'if the division reduces the retirement pension otherwise payable'; FR confirms a reduction trigger but the full formula branches govern.",
+          "turnsOn": "The amount after a division for a former disability pension recipient."
+        }
+      ]
+    },
+    {
+      "rule": "CPP-46-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The adjustment computation is carried under the guide's definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the appropriate actor label for a formula/amount definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It identifies the 1987–2010 period, age-65 commencement exception, Ministerial factor, and five-year deeming limit expressed in the provision."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated commencement dates and non-age-65 month match the statutory branch."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The age-65 reference and five-year cap are stated in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The Minister-fixed factor is set outside the typed formula model and is named as a gap."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The source expressly says 'Subject to subsections (4) to (6)' and that the interval is 'deemed never to exceed five years'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to the basic amount and preceding adjustment definitions fit the referenced pension amount."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-46-3-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The adjustment computation is a definition under the documented convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the actor label for this computation rule."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "It states early reduction and late enhancement and the five-year interval limit, but s. 46(3.1) makes the adjusted amount depend on the factor prescribed under subsection (7); the statement's simplification should not be read as the whole regulatory method. EN: 'adjusted in a manner that results in an amount that is greater' after age 65 or 'less' before age 65."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The post-2010 date and commencement outside the age-65 month match subsection (3.1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 65 is the statutory comparison age for the adjustment."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Multiplication by an adjustment factor matches the stated basic-amount relationship; the prescribed factor is named as external."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states 'Subject to subsections (4) to (6)' and the encoded targets reflect that qualification."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The basic amount and prior adjustment definitions are linked."
+        }
+      },
+      "gapCalls": [
+        "The factor is prescribed under s. 46(7), an encoded but separate regulatory-power rule."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-46-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This special calculation is treated as a definition, consistent with the computation convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the conventional actor for a computed amount."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It describes the blend and the cap on F2; the provision says the factor is used 'instead of the adjustment factor referred to in subsection (3) or (3.1)'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition requires a division that increases a pension already payable, matching 'increases the amount of a retirement pension that is payable'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No standalone numeric threshold is set; the formula variables and cap are described in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Variable division is stated in prose because the typed expression type cannot express it; that debt is recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection expressly says 'Subject to subsection (5)' and replaces the (3)/(3.1) factor."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the basic and adjustment amounts used in the blend."
+        }
+      },
+      "gapCalls": [
+        "Subsection (5) and the underlying divisions under ss. 55/55.1 are outside this block's rule set."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-46-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines how the adjustment interval is treated for this case."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the conventional actor for this adjustment calculation."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures a division after the person reaches 65 and before pension commencement, and correctly limits the increase factor to the interval from division to commencement; the text says it 'shall not take into account' the age-65-to-division interval."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition tracks the statutory trigger: 'after a person has reached 65 years of age but before the person commences to receive a retirement pension'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The age-65 threshold is explicit in subsection (6)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection limits an interval in prose and has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The quoted phrase directly displaces taking account of the age-65-to-division interval in the relevant adjustment rules."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The factor rules are expressly captured as override targets; no additional defined-term link is needed for the interval exclusion."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-46-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a power: subsection (7) says the Governor in Council 'may make regulations'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Governor in Council is expressly named as the regulation-making actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement says regulations fix factors and records the cap; s. 46(7) expressly authorizes regulations 'fixing one or more adjustment factors or the methods of calculating them'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulation-making power has no additional triggering condition in this subsection."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies age 65 and a five-year interval cap."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision delegates a regulatory method rather than setting an executable formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The five-year deeming language is present in the subsection and is correctly represented as a deeming edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No formula input or defined term requires a link within this slice."
+        }
+      },
+      "gapCalls": [
+        "The actual actuarial percentages and prescribed calculation method are in regulations, not in the provision text."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-46-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The current core type recognizes applicationGate; the provision gates the subsection (7) regulation power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Governor in Council is the actor expressly named in subsection (8)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The recommendation and two-thirds province/population consent requirements match the text's 'may only make regulations ... or repeal them'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the Minister of Finance recommendation and provincial consent requirements are separately represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Both two-thirds thresholds appear in subsection (8)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states discrete consent thresholds and no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The gate directly limits regulations under subsection (7), as the quoted words say."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No linked definition is needed for the gate's named conditions."
+        }
+      },
+      "gapCalls": [
+        "The included-provinces framework is in s. 114(1), outside this block."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-47",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a definition of average monthly pensionable earnings for pre-1976 cases."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the appropriate definition-rule actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures the pre-1976 commencement scope and the division by the basic number of contributory months."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The rule omits that the retirement pension must become payable as well as commence before January 1976. EN: 'Where a retirement pension becomes payable ... commencing with any month before January, 1976'; FR likewise says « devient payable ... à compter d’un mois antérieur à janvier 1976 »."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed dollar or percentage amount is prescribed in s. 47."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The variable divisor is in prose and is identified as formula debt under the shape guide."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated in s. 47."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The total earnings input links to CPP-50; the basic-month divisor is named as a s. 42(1) gap."
+        }
+      },
+      "gapCalls": [
+        "The basic number of contributory months is determined under s. 42(1), outside the block."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-48-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The amount definition is carried as a definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the guide's actor convention for computed amounts."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives the earnings numerator and greater-of-months divisor described in s. 48(1)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "It states commencement after December 1975 but omits that the retirement pension must become payable. The text opens 'Where a retirement pension becomes payable ... commencing with any month after December, 1975'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No standalone numeric threshold is omitted from this subsection's amount rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The variable divisor cannot be expressed by the typed formula type; the prose debt is explicitly recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge quotes the exact opening 'Subject to subsections (2), (3) and (4)' and records the unencoded targets as such."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to the total earnings and contributory-period rules identify the numerator and denominator inputs."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-48-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection authorizes a deduction; permission matches the rule-shape contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the person authorized to deduct months under the subsection."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It describes the child-rearing drop-out and notes that detailed branches are partially covered."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition limits eligibility to a 'family allowance recipient' and omits the separate child benefit limb. The statute says 'a family allowance under the Family Allowances Act or a child benefit under the Income Tax Act'; French likewise has « allocations familiales ... ou ... prestations fiscales pour enfants »."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric threshold is omitted from the encoded branch; age seven is stated in the rule's statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The deduction calculation is carried in prose, consistent with the block's marked formula debt."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subparagraph (i.1) is an additional branch in the same rule, not an override edge; the statement identifies partial coverage and the condition gap is reported separately."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links identify the earnings and period computations that the drop-out modifies; the external child benefit scheme is named as a gap."
+        }
+      },
+      "gapCalls": [
+        "The Income Tax Act child-benefit eligibility regime is outside the CPP block closure.",
+        "The separate child-benefit branch in s. 48(2)(i.1) needs explicit coverage."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-48p1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines a computed monthly earnings amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The two branches—total earnings if the period is at most 480 months, and the 480 highest months otherwise—are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The statement preserves the statutory split at 480 months."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The divisor is 480 months, as stated by the provision."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The typed formula always divides `best480FirstAddPE` by 480, while s. 48.1(1)(a) uses total first-additional earnings when the period is 480 months or less and paragraph (b) uses the 480 highest months only when longer. The input's case-dependent meaning is not encoded in the expression."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 48.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The period, total earnings, and monthly earnings inputs link to CPP-49p1, CPP-50p1, and CPP-51-1."
+        }
+      },
+      "gapCalls": [
+        "The expression model does not encode the conditional selection of the numerator; case-dependent input semantics remain prose."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-48p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines a computed monthly earnings amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The two branches for periods at most and greater than 480 months are identified."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated 480-month boundary is the provision's branch condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The divisor is 480 months, as stated in s. 48.2."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The formula always divides `best480SecondAddPE` by 480, but s. 48.2(1)(a) uses total second-additional earnings for a period at most 480 months; only paragraph (b) selects the 480 highest months when longer. The conditional input meaning is not encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 48.2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The period, total earnings, and monthly earnings inputs link to CPP-49p2, CPP-50p2, and CPP-51-1."
+        }
+      },
+      "gapCalls": [
+        "The expression model does not encode the conditional selection of the numerator; case-dependent input semantics remain prose."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-49",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 49 defines a contributory period."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement covers only the post-1986 branch and omits the pre-1987 end rule and the post-1986 exclusions for disability and post-retirement disability benefits. EN distinguishes a benefit 'other than a disability pension or a post-retirement disability benefit'; FR carries the same limits."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The statement's partial label does not put the pre-1987 and post-1986 scope distinctions into structured conditions; the statutory branches turn on commencement before or after 1987 and benefit type."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The amounts list includes ages 18, 65, and 70 but omits the statutory January 1, 1966 starting date; the text says 'the later of January 1, 1966 and the day before the contributor's eighteenth birthday'."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Section 49 sets period boundaries rather than a typed numeric formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase is present in s. 49."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This rule defines the period used by sibling computation rules; no external definition link is needed for this boundary statement."
+        }
+      },
+      "gapCalls": [
+        "Basic-exemption handling is allocated to cpp-contributions; s. 49 contains additional pre-1987 and excluded-benefit branches not represented in this rule."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-49p1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 49.1 defines the first additional contributory period."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The later-of start date and earliest-of three end dates match the statutory rule; EN specifies 'January 1, 2019 or when they reach 18 years of age, whichever is the later'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The age and start-date relationship is preserved in the statement and limits."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 18 and 70 age boundaries appear in s. 49.1."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This is a period definition rather than a typed calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 49.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule defines a period referenced by CPP-50p1 and CPP-48p1."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-49p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 49.2 defines the second additional contributory period."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The later-of start date and earliest-of end dates match the statutory text; EN uses 'January 1, 2024 or when they reach 18 years of age, whichever is the later'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The age and date conditions are preserved by the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The ages 18 and 70 match the statutory boundaries."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This provision defines a period and contains no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 49.2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The defined period is linked by CPP-50p2 and CPP-48p2."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-50",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 50 defines total base pensionable earnings."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement totals monthly earnings for all contributory-period months, matching 'for all months in the contributor's contributory period'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra condition is attached to the total beyond the contributory period."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold or amount is prescribed by s. 50."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The total is expressed in prose as a sum; formula debt is not applicable to this list-based rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 50."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links identify the contributory period and monthly earnings calculation used by the total."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-50p1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 50.1 defines total first-additional pensionable earnings."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It totals monthly first-additional earnings over the first additional contributory period, as s. 50.1 says."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The period boundary is supplied by CPP-49p1 and no other condition appears."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is prescribed in s. 50.1."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The statutory total is expressed as an aggregate over months; no typed formula is claimed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 50.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The period and monthly earnings source are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-50p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 50.2 defines total second-additional pensionable earnings."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It totals monthly second-additional earnings for all months in the second additional contributory period."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The period boundary is supplied by CPP-49p2 and no other condition is expressed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric amount is prescribed in s. 50.2."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The aggregate is carried in prose and does not purport to be typed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 50.2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The period and monthly earnings source are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-51-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 51 defines monthly pensionable earnings by a formula."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement acknowledges partial coverage but the structured formula presents A×B without incorporating the distinct disability branches in A(b)/(c) and B(a). EN specifies 'the greatest of the following amounts' and a separate post-age-60 ratio; the statement must identify each as excluded coverage."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Section 51(1) includes conditions for the disabled-contributor branches, including the 72-month window; the conditions field is empty. EN: 'any of the 72 months before the month in which the contributor was deemed to have become disabled'."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The statutory 72-month lookback is omitted from the amounts field, although it is a stated count in the operative formula branches."
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "`deemedEarnings × ympeRatio` omits the separate first-additional and second-additional disability earnings branches (each using a greatest-of calculation) and the special B(a) ratio. The statute has those as express parts of A and B; the simplified product is not the full s. 51(1) formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears in s. 51(1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The statement cites ss. 52, 52.1, 52.2, 51.1, 51.2, and 43.1 but the link list is empty; encoded source rules CPP-52/52.1/52.2 are outside this block and must be recorded as gaps, while encoded dependency CPP-43.1 is not present."
+        }
+      },
+      "gapCalls": [
+        "Disability drop-in branches under ss. 51.1/51.2 and the post-age-60 branch are not encoded.",
+        "Contribution/deeming rules in ss. 52, 52.1, 52.2 and indexation in s. 43.1 are outside this block.",
+        "The 72-month and greatest-of computation is not represented in the typed formula."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-60-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The current CaLaw RuleKind includes applicationGate, and s. 60(1) is a gate on payment."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person claiming a benefit, consistent with the application prerequisite."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the negative gate and both prerequisites; EN: 'No benefit is payable ... unless an application therefor has been made ... and payment ... has been approved'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Application and approval appear as separate conjunctive conditions, as in the quoted 'unless ... and ...' text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical threshold is present in s. 60(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The application gate has no formula."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The gate applies to any benefit under the Act, while the edge targets only s. 44(1). The words 'No benefit is payable to any person under this Act' do not select the retirement-pension entitlement alone."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No linked definition is needed for the application-and-approval gate."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-60-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision permits a qualifying posthumous application."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The estate, representative, heir, or prescribed person is the applicant identified by the text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states the non-death-benefit scope, entitlement-before-death condition, 12-month period, and exceptions in adjacent subsections."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Each statutory requirement and the 12-month deadline is represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 12-month deadline matches the statutory limit."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is present in s. 60(2)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both 'Notwithstanding anything in this Act' and 'subject to subsections (2.1) and (2.2)' are correctly represented."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule's applicant class and benefit scope are stated directly; no definition link is needed."
+        }
+      },
+      "gapCalls": [
+        "The prescribed applicants and adjacent timing exceptions under ss. 60(2.1)-(2.2) are outside this slice."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-65-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The prohibition and voidness consequence fit the prohibition kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'Any person' matches the person restrained by the prohibition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states non-assignment and voidness and flags the adjacent statutory repayment provisions as gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subsection (1) states a general prohibition without an added condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is specified in s. 65(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is present."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (1) itself contains no override phrase; the displacement words are in the separate subsections (2) and (3), which are outside this rule's scope and named in its statement."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term link is needed for the prohibition in subsection (1)."
+        }
+      },
+      "gapCalls": [
+        "The repayment exceptions and their override edges under ss. 65(2)-(3) are handled by cpp-adjustments-admin."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-66p1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection grants a beneficiary permission to request cancellation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The beneficiary is the person who may request cancellation."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures prescribed manner and time after payment commences; the six-month figure is identified as regulatory."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prescribed manner and interval after payment commences are both stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The six-month period is not enacted in s. 66.1(1) itself and is correctly named as a regulation gap."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in this procedural permission."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No linked definition is needed for the cancellation request."
+        }
+      },
+      "gapCalls": [
+        "Prescribed manner and timing and adjacent cancellation provisions ss. 66.1(1.1)-(2) are outside the encoded rule."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-67-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This subsection defines the commencement month for a retirement pension."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The rule says the commencement month is the 'latest' of alternatives but does not specify the complete statutory alternatives for all applicants. EN: 'the latest of' the specified months; the source's list governs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The pre-1987 scope and age-65 condition are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The age-65 and 11-month limits are present in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The latest-month selection is carried in prose, not as a numeric formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text begins 'subject to section 62', correctly pointing outside the slice."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is required for the commencement-date alternatives."
+        }
+      },
+      "gapCalls": [
+        "Section 62 late-approval payment rules and uncovered s. 67(1) applicant branches are outside the slice."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-67-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This subsection defines commencement timing."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement limits s. 67(2) to 1987–2011 and omits paragraphs (d), (f), and (g). The text applies to pensions commencing 'on or after January 1, 1987' and has no 2012 end date; subsection (3.1) supplies the separate 2012 rule."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The added 'before January 1, 2012' cutoff is absent from s. 67(2), whose enacted cutoff is only 'on or after January 1, 1987'."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The amount list omits the thresholds and date alternatives in paras. (d), (f), and (g), including age 65, age 70, and the January 1987 floor."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The latest-of-month selection is textual and no typed formula is claimed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The source says 'subject to section 62', matching the external edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term link is required for the commencement alternatives."
+        }
+      },
+      "gapCalls": [
+        "The separate post-2011 commencement rule is in s. 67(3.1); s. 67(2) paragraphs (d), (f), and (g) are omitted from the record."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-67-3-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (3.1) defines the post-2011 commencement month."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the definition-rule actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement gives the latest-of alternatives and explicitly preserves the English/French timing divergence."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "EN measures age 'when they applied'; French uses « au moment de la réception » and « avant la réception ». The condition only says applicant and approval, so it does not operationalize the divergent timing test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The ages 60/65 and 11-month retroactivity limit match the statutory text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The date selection is stated in prose, not a typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The rule accurately carries 'subject to section 62' as an external edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is needed for the commencement-date alternatives."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Which application event controls the age-65 test in s. 67(3.1)(b)-(c), given the official-language divergence?",
+          "readingA": "English text uses the date of application.",
+          "readingB": "French text uses receipt and a before-receipt test.",
+          "basis": "EN: 'when they applied'; FR: « au moment de la réception » / « avant la réception ». The enacted texts differ on the relevant event.",
+          "turnsOn": "Which commencement month applies near age 65."
+        }
+      ]
+    },
+    {
+      "rule": "CPP-67-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection deems the receipt date of an application."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the actor for a deeming rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The latest of the application month, last disability-payment month, and month before age 60 is correctly described."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The condition says an extended period may be allowed but omits that the Minister may allow the longer period either before or after the 90 days expire; the statute expressly provides that timing alternative."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 90-day limit and age-60 reference are stated in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The latest-of date rule is prose and is not represented as a formula."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The edge target says receipt is backdated to 'disability cessation', but that is not a candidate date. The statute deems receipt in the latest of the listed months: 'that application is deemed to have been received in the latest of'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No internal definition link is needed for the deemed receipt date."
+        }
+      },
+      "gapCalls": [
+        "The Minister's discretion to extend the 90-day period is stated but the applicable practice is outside the packet."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "CPP-68",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The mandatory continuation and cessation language supports a duty rule."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The rule assigns the duty to the Minister, but s. 68 is passive: 'a retirement pension shall be paid during the lifetime of the beneficiary'. The beneficiary may instead be the actor for the entitlement; the provision does not name the payer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures lifetime payment and cessation with the death-month payment, matching the statutory text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition is attached beyond the beneficiary's lifetime and death-month cessation rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or threshold appears in s. 68."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The source says 'Subject to this Act'; the broad outside-slice target is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No internal definition link is required for the lifetime payment rule."
+        }
+      },
+      "gapCalls": [
+        "Other CPP benefit cessation rules across the Act are outside this slice."
+      ],
+      "escalations": [
+        {
+          "question": "Whether the passive payment duty in s. 68 is borne by the Minister or represented as the beneficiary's entitlement.",
+          "readingA": "The Minister is the administrator and implied payer of the pension.",
+          "readingB": "The text only identifies the beneficiary as the person receiving lifetime payment and does not name a payer.",
+          "basis": "EN: 'a retirement pension shall be paid during the lifetime of the beneficiary'; FR: « un bénéficiaire touche, sa vie durant, sa pension de retraite ». ",
+          "turnsOn": "The rule's actor field."
+        }
+      ]
+    }
+  ],
+  "notChecked": [
+    "French version: reviewed across all 32 rules; bilingual EN/FR comparison completed.",
+    "case law: not included in the packet.",
+    "guidance divergence: CRA / ESDC / Service Canada guidance was not reviewed.",
+    "provisions outside the closure: unencoded CPP provisions and Regulations, sibling blocks, QPP, provincial agreements, and external statutes were not fully reviewed.",
+    "versions after the pinned date: not checked (C-8 consolidation 2026-10-20; XML lims:pit-date 2024-12-17)."
+  ],
+  "disagreementsWithPriorRuns": "Field verdict differences against the Google Gemini and Anthropic raw verdicts are listed in the matching summary; exact field-level comparison to the 2026-12-10 second-reading note is unavailable because that note has no raw per-field artifact."
+}

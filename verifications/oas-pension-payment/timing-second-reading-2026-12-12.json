@@ -1,0 +1,57 @@
+{
+  "reviewerOfRecord": {
+    "role": "isolated independent second reader",
+    "modelFamilyVersion": "OpenAI Codex (gpt-6-luna)",
+    "date": "2026-12-12",
+    "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14; English and French"
+  },
+  "inputs": [
+    "OASPAY-8-2 draft rule data only",
+    "Full English and French Old Age Security Act s. 8(2) text",
+    "docs/rule-shape.md"
+  ],
+  "verdicts": {
+    "kind": {
+      "verdict": "right",
+      "reason": "The approval may take effect earlier, so permission is apt."
+    },
+    "actor": {
+      "verdict": "not established from s. 8(2) alone",
+      "reason": "The subsection says the approval may be effective but does not name the decision-maker; verify the Minister attribution in context with s. 8(1)."
+    },
+    "statement": {
+      "verdict": "wrong as a bilingual account; otherwise substantially right in English",
+      "reason": "The statement records the English before-the-day trigger but omits that French asks whether the applicant has already attained 65 at the time of receipt. This may include an application received later on the 65th birthday."
+    },
+    "conditions": {
+      "verdict": "right for English; French divergence must be flagged separately",
+      "reason": "The English condition accurately uses a strict before-the-day test and the date floor. Do not replace it with the French time-of-receipt wording."
+    },
+    "overrides": {
+      "verdict": "right",
+      "reason": "Notwithstanding subsection (1) correctly points to s. 8(1)."
+    },
+    "quote": {
+      "verdict": "right",
+      "reason": "The supplied English operative wording is quoted verbatim."
+    }
+  },
+  "boundaryExamples": [
+    {
+      "facts": "The application is received the day before the applicant turns 65.",
+      "english": "The applicant has not attained 65 before the receipt day; the trigger is not met.",
+      "french": "The applicant has not already attained 65 at receipt; the trigger is not met."
+    },
+    {
+      "facts": "The application is received on the 65th birthday, after the birthday has occurred.",
+      "english": "The applicant did not attain 65 before the receipt day; the trigger is not met.",
+      "french": "The applicant has already attained 65 at receipt; the wording may meet the trigger."
+    },
+    {
+      "facts": "The application is received the day after the applicant turns 65.",
+      "english": "The applicant attained 65 before the receipt day; the trigger is met.",
+      "french": "The applicant has already attained 65 at receipt; the trigger is met."
+    }
+  ],
+  "scopeLimit": "This reads the two official language texts and records their boundary difference; it does not adjudicate the shared meaning or resolve the interpretation question."
+}

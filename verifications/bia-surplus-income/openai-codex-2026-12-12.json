@@ -1,0 +1,1579 @@
+{
+  "header": {
+    "agentRole": "lawyer agent, independent cross-family judge",
+    "modelFamilyAndVersion": "OpenAI Codex (GPT-6 Luna)",
+    "date": "2026-12-12",
+    "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2026-06-20, lims:current-date 2026-06-21; English and French",
+    "packetPath": "verifications/bia-surplus-income/packets-2026-12-12.json (28 rule packets; shared official sections and error-pattern library)",
+    "statementHash": "stmt-2b126e6f"
+  },
+  "mechanical": {
+    "golden": "PASS: python3 tools/check_golden.py --committed-only; 0 faults",
+    "counts": "PASS: python3 tools/check_counts.py",
+    "accounting": "Not run: no tools/accounting-vars-bia-surplus-income.json exists",
+    "comparators": "PASS: 1 formula rule, 0 unaccounted items, 0 flags; 27 prose rules out of scope",
+    "boundary": "PASS: generated 2 theorems for BIA-68-2-SI. No literal threshold points were generated because standardAmount is an input variable; evaluated the excess formula at standardAmount−1, standardAmount, and standardAmount+1, and checked its full-range properties in the existing property proof.",
+    "build": "PASS: lake build CaLaw (84 jobs)"
+  },
+  "rules": [
+    {
+      "rule": "BIA-2-DOB",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The definition fixes the meaning of date of the bankruptcy: ‘means the date of’ the listed events."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The defined date is ‘in respect of a person’; the Act is the definitional source."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves all three alternatives: ‘the granting of a bankruptcy order’, ‘the filing of an assignment’, or ‘the event that causes an assignment … to be deemed’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three alternatives and the person nexus track paragraphs (a) to (c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The definition selects a date and states no computation formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other defined term is needed to state the three date events."
+        }
+      },
+      "bilingual": "English and French give the same three alternative triggering events.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The Superintendent shall … establish’ is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names ‘The Superintendent’ as the duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries standards for both ‘determining the surplus income’ and ‘the amount … required to pay to the estate’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The directive applies ‘in respect of the provinces or one or more bankruptcy districts or parts’ of districts."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is enacted here."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection establishes standards but gives no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The surplus-income standard is the linked subject of BIA-68-2-SI."
+        }
+      },
+      "bilingual": "Both versions assign the standards-setting duty to the Superintendent by directive and state its geographic scope.",
+      "gapCalls": [
+        {
+          "what": "The content and applicable values of the Superintendent's standards are outside the Act text.",
+          "where": "Directive under BIA s. 68(1) and the applicable standards tables.",
+          "fields": [
+            "statement",
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-2-SI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (2) defines ‘surplus income’ as a portion of total income."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition; it is not a duty assigned to an individual."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The definition is the portion of ‘total income that exceeds that which is necessary’ for a reasonable standard of living, having regard to standards; the formula treats this as excess over standardAmount."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The definition is expressly section-limited by ‘The following definitions apply in this section’; that scope condition is absent."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric amount is stated; the applicable standard is external."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The statute says the portion ‘that exceeds’ the necessary amount, supporting excess(totalIncome, standardAmount), floored at zero."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This definition contains no override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "‘Total income’ is defined in the linked BIA-68-2-TI rule."
+        }
+      },
+      "bilingual": "The English and French definitions both measure income above the necessary amount, with the standard amount informed by the applicable standards.",
+      "gapCalls": [
+        {
+          "what": "The standards and the measurement period for comparing income with the necessary amount are not specified in this provision.",
+          "where": "Superintendent directive and practice under BIA s. 68(1).",
+          "fields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-2-TI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (2) defines ‘total income’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule states a statutory definition, not an individual duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The definition includes revenues ‘of whatever nature or from whatever source’ during the stated period and excludes gifts, legacies, inheritances and other windfalls."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The definition is expressly section-limited by ‘The following definitions apply in this section’; that scope condition is absent. The income period and listed inclusions/exclusions are otherwise retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision contains no numerical amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This is a definition of inputs, not a formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The two edges quote ‘despite paragraphs 67(1)(b) and (b.3)’ and identify each named paragraph separately."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "‘Date of the bankruptcy’ is linked to the BIA s. 2 definition used for the period."
+        }
+      },
+      "bilingual": "Both versions include revenues during the bankruptcy-to-discharge interval and exclude gifts, legacies, inheritances and windfalls; each says the inclusion applies despite the specified s. 67 paragraphs.",
+      "gapCalls": [
+        {
+          "what": "The property exclusions overridden by the ‘despite’ clause are not encoded in this block.",
+          "where": "BIA paragraphs 67(1)(b) and (b.3).",
+          "fields": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The trustee shall … determine’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names the trustee as decision maker."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement adopts English “having regard to the applicable standards”, while French says “conformément aux normes applicables”; the required force of the standard is unresolved."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The standards are ‘having regard to’ in English but ‘conformément aux normes applicables’ in French, which can require conformity; the degree of constraint is unresolved by the packet."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is given."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection directs a determination and does not supply its arithmetic."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears in subsection (3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "‘Surplus income’ is linked to its subsection (2) definition."
+        }
+      },
+      "bilingual": "Divergence on standards: English ‘having regard to the applicable standards’ versus French ‘conformément aux normes applicables’. Shared force requires adjudication.",
+      "gapCalls": [
+        {
+          "what": "The trigger events include a report under s. 170(1), whose reporting duty is outside this block.",
+          "where": "BIA subsection 170(1).",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Do the applicable standards constrain the trustee to comply, or must the trustee only consider them?",
+          "readingA": "English says ‘having regard to the applicable standards’, supporting a duty to consider them.",
+          "readingB": "French says ‘conformément aux normes applicables’, supporting conformity with them.",
+          "whatTurnsOnIt": "The legal constraint on the trustee's determination."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-4-a-i",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The trustee shall … fix’ imposes a duty when surplus income is found."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee fixes the amount the bankrupt is required to pay."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement carries “having regard to the applicable standards”, while French requires fixing “conformément aux normes applicables”; the required force of the standard is unresolved."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "English says ‘having regard to the applicable standards’, while French says ‘conformément aux normes applicables’; the versions differ on the force of the standard."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The statutory amount is not stated as a number; its standard is external."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The Act does not prescribe how the amount is calculated; the applicable standard is an external input."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated in subparagraph (i)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The surplus-income trigger is linked to the subsection (2) definition."
+        }
+      },
+      "bilingual": "Standards-force divergence: EN ‘having regard to’ and FR ‘conformément aux normes applicables’; shared meaning needs adjudication.",
+      "gapCalls": [
+        {
+          "what": "The directive's method for fixing the amount payable is not in the Act text.",
+          "where": "Standards under BIA s. 68(1).",
+          "fields": [
+            "statement",
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does fixing the amount require compliance with standards or only consideration of them?",
+          "readingA": "EN: ‘having regard to the applicable standards’.",
+          "readingB": "FR: ‘conformément aux normes applicables’.",
+          "whatTurnsOnIt": "The amount the trustee may or must fix."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-4-a-ii",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Inform … the official receiver’ is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee is the subject of the duties in s. 68(4)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It reports the amount fixed under subparagraph (i) to the official receiver and requesting creditors."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "‘Every creditor who has requested such information’ and ‘in the prescribed manner’ are preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Reporting is not a computation rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked surplus-income rule supplies the subsection's trigger context."
+        }
+      },
+      "bilingual": "Both versions require informing the official receiver and creditors who request the information, in the prescribed manner.",
+      "gapCalls": [
+        {
+          "what": "The prescribed manner is not supplied by subsection (4).",
+          "where": "Regulations made under the BIA.",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-4-a-iii",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Take reasonable measures’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee bears the duty in subsection (4)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves the duty to ensure the bankrupt complies with the payment requirement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The duty follows the surplus-income determination described in paragraph (a)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision concerns compliance measures, not calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The surplus-income trigger is linked to its defined term."
+        }
+      },
+      "bilingual": "English and French both require reasonable/indicated measures to ensure payment compliance.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-4-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Inform … of that determination’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee is the actor under subsection (4)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The no-surplus branch requires reporting the determination to the official receiver and requesting creditors."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule retains the no-surplus finding, creditor-request limit, and prescribed manner."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This branch reports a determination and gives no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "‘Surplus income’ is linked to the subsection (2) definition that governs the determination."
+        }
+      },
+      "bilingual": "Both versions preserve the no-surplus branch and the prescribed manner of notice to the official receiver and requesting creditors.",
+      "gapCalls": [
+        {
+          "what": "The prescribed manner is not supplied in the provision.",
+          "where": "Regulations made under the BIA.",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The official receiver shall recommend’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The official receiver is expressly the recommender."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement retains the substantial-disagreement threshold and recommendation of an amount determined to accord with standards."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the substantial departure and the receiver's determination that the recommended amount accords are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold is given for ‘substantially’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection states no arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term needed by this rule is unlinked."
+        }
+      },
+      "bilingual": "The French ‘diffère sensiblement’ aligns with the substantial-departure trigger; both versions direct a standards-conforming recommendation.",
+      "gapCalls": [
+        {
+          "what": "The applicable standards and the content of the amount are external to the Act text.",
+          "where": "BIA s. 68(1) directive.",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-5.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The trustee may fix’ grants a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee is expressly given the discretion."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement adopts “having regard to the applicable standards”, while French says “conformément aux normes applicables”; the versions differ on the force of the standards."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "English says ‘having regard to the applicable standards’; French says ‘conformément aux normes applicables’, leaving the force of the standards unresolved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated numerically."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection gives no computation method."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The amount is not stated as a use of a separately defined term in this subsection."
+        }
+      },
+      "bilingual": "Standards-force divergence: EN ‘having regard to’ versus FR ‘conformément aux normes applicables’.",
+      "gapCalls": [
+        {
+          "what": "The standards used to fix the alternative amount are not specified here.",
+          "where": "BIA s. 68(1) directive.",
+          "fields": [
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the trustee need only consider the standards or must the alternative amount conform to them?",
+          "readingA": "EN: ‘having regard to the applicable standards’.",
+          "readingB": "FR: ‘conformément aux normes applicables’.",
+          "whatTurnsOnIt": "The extent of discretion to fix another amount."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-5.1-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Inform … every creditor’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee is the actor in the subsection (5.1) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It reports the alternate amount to the official receiver and every creditor."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule correctly limits the duty to when another amount is fixed and retains ‘every creditor’ and the prescribed manner."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This is a notice duty, not a formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No unlinked defined term is used."
+        }
+      },
+      "bilingual": "Both versions require notice to the official receiver and creditors when another amount is fixed, in the prescribed manner.",
+      "gapCalls": [
+        {
+          "what": "The prescribed manner is external to the subsection.",
+          "where": "Regulations made under the BIA.",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-5.1-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Take reasonable measures’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee bears the duty in subsection (5.1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the duty to ensure compliance with the payment requirement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) applies if the trustee fixes another amount under subsection (5.1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is given."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The rule is about compliance measures, not calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term needed by the rule is unlinked."
+        }
+      },
+      "bilingual": "Both versions require measures to ensure that the bankrupt pays the fixed amount.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The trustee shall … send’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee sends the mediation request."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves disagreement, timing, prescribed form, recipient and copy to the bankrupt."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The disagreement concerns an amount required under subsection (4) or (5.1), as encoded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric deadline is stated in subsection (6)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision uses no defined term requiring a link."
+        }
+      },
+      "bilingual": "Both versions require prompt transmission of a mediation request and a copy to the bankrupt when there is no agreement.",
+      "gapCalls": [
+        {
+          "what": "The prescribed form is external to the section.",
+          "where": "Regulations made under the BIA.",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The trustee shall … send’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee sends the request to the official receiver."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It includes the creditor request, 30-day request window, five-day transmission window and the required copies."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The request must be made within 30 days after notice; the trustee sends within five days after that period ends."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 30-day and five-day periods are both represented in the amounts field."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The deadlines are periods, not a computed amount formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms needed by this procedural rule are missing."
+        }
+      },
+      "bilingual": "Both versions set the 30-day creditor request period and five-day trustee transmission period and require copies to the bankrupt and creditor.",
+      "gapCalls": [
+        {
+          "what": "The prescribed form of request is not in the section.",
+          "where": "Regulations made under the BIA.",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection imposes a procedural norm: ‘A mediation shall be in accordance with prescribed procedures.’"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text names ‘A mediation’ as the subject but does not name parties as bearers; French says ‘La procédure de médiation est fixée par les Règles générales.’"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures that mediation follows prescribed procedures."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The applicable procedures are the only qualification stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection governs procedure and contains no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term is required to express the procedural rule."
+        }
+      },
+      "bilingual": "French expressly locates the procedure in the General Rules; English refers to prescribed procedures. Neither text assigns compliance to the mediation parties.",
+      "gapCalls": [
+        {
+          "what": "The mediation procedure is not stated in the Act.",
+          "where": "Bankruptcy and Insolvency General Rules (C.R.C., c. 368).",
+          "fields": [
+            "actor",
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Who bears the procedural norm: the mediation process, the mediator, or its parties?",
+          "readingA": "EN uses ‘A mediation shall be in accordance with prescribed procedures’, making the process the grammatical subject.",
+          "readingB": "FR says ‘La procédure de médiation est fixée par les Règles générales’, indicating prescribed rules set the procedure without assigning a party-level duty.",
+          "whatTurnsOnIt": "Whether ‘the parties to a mediation’ is a valid actor for the duty."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection defines what documents form part of the records under s. 11.1(2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision states a record classification, not an actor's duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries mediation-file documents into the records referred to in subsection 11.1(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The covered documents are those contained in a file on mediation of a matter under this section."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The external records provision is cited in the statement; it is not a defined term requiring a defLink."
+        }
+      },
+      "bilingual": "Both versions classify the mediation file as part of the records referred to in s. 11.1(2).",
+      "gapCalls": [
+        {
+          "what": "The content of the records in subsection 11.1(2) is outside this block.",
+          "where": "BIA subsection 11.1(2).",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-10",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The trustee may … apply’ grants permission, with a mandatory subcase separately encoded in BIA-68-10-D."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee is the applicant named in the chapeau."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement adopts EN “in accordance with the applicable standards”, while FR says “compte tenu des normes fixées par le surintendant”; the versions differ on how binding the standards are."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The statute authorizes an application ‘to fix, by order, in accordance with the applicable standards’ the amount; the phrase may describe the requested court relief rather than a condition on the trustee’s permission to apply."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The amount is set by the court under applicable standards, not by an encoded formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule's surplus-income context is not an unlinked definition in the application gate."
+        }
+      },
+      "bilingual": "The standards requirement diverges: EN ‘in accordance with the applicable standards’ versus FR ‘compte tenu des normes fixées par le surintendant’; the latter is more flexible.",
+      "gapCalls": [
+        {
+          "what": "The applicable standards and criteria are external to the Act text.",
+          "where": "BIA s. 68(1) standards directive.",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the court have to comply with the standards or only take them into account?",
+          "readingA": "EN says the amount is fixed ‘in accordance with the applicable standards’.",
+          "readingB": "FR says ‘compte tenu des normes fixées par le surintendant’ (taking the standards into account).",
+          "whatTurnsOnIt": "The legal constraint on the court's amount determination."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-10-D",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection says the trustee ‘shall apply if requested’, imposing a duty in the specified circumstance."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The trustee must make the application."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the official receiver's request and the paragraph (a) circumstance."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The mandatory request route is limited to ‘the circumstances referred to in paragraph (a)’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated numerically."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection is a procedural duty, not a formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The conditions refer to subsection (5) by provision, not to an unlinked defined term."
+        }
+      },
+      "bilingual": "Both versions make the application mandatory on the official receiver's request only in the paragraph (a) case.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The court may fix’ and ‘may, by order, determine’ grant the court powers."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is expressly given both powers."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The rule says the text does not settle whether relatedness applies to the employer branch, but French states ‘si ces personnes sont liées au failli’ (if these persons are related), covering both employer and service recipient."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition is not limited to the person in paragraph (b): French plural ‘ces personnes sont liées au failli’ applies to both branches; the exception for services benefiting only the bankrupt is retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision gives no numeric amount; it requires an amount that is fair and reasonable."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The court's share determination is based on the amount fixed, but the subsection states no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The ‘unless it appears to the court’ clause is preserved within the statement and conditions; it does not override another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "‘Related to the bankrupt’ is identified as defined in subsection 4(2); the missing external definition is recorded as a gap."
+        }
+      },
+      "bilingual": "The French plural ‘ces personnes’ resolves the English attachment ambiguity: the related-person condition applies to both the employer and the service recipient.",
+      "gapCalls": [
+        {
+          "what": "The meaning and scope of related persons is not encoded.",
+          "where": "BIA subsection 4(2).",
+          "fields": [
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-12",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The court may … amend’ grants a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the named decision maker."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves amendment of an order to take account of material financial changes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Any interested person may apply; amendment may occur at any time and addresses material changes."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Amending an order is not a formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No unlinked defined term is required."
+        }
+      },
+      "bilingual": "Both versions permit an interested person to seek amendment at any time for material financial changes.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-13",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An order ‘may be served’ grants permission to serve it."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The serving party is the implied bearer of the permission; the order is served on the named payor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the service mechanism and the person from whom the bankrupt is entitled to receive money."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "EN covers a person ‘from whom the bankrupt is entitled to receive money’; FR says ‘une personne qui doit une somme d’argent au failli’ (a person who owes a sum), leaving the reach of the service condition uncertain."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Service of an order involves no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No unlinked defined term is needed."
+        }
+      },
+      "bilingual": "The English version says the recipient is one from whom the bankrupt is entitled to receive money; French says a person who owes a sum to the bankrupt, a slightly narrower debt formulation recorded as a shared-meaning limit.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does ‘entitled to receive money’ in EN extend beyond a debt (‘doit une somme d’argent’) in FR?",
+          "readingA": "EN: ‘a person from whom the bankrupt is entitled to receive money’.",
+          "readingB": "FR: ‘une personne qui doit une somme d’argent au failli’.",
+          "whatTurnsOnIt": "Which payment streams can be intercepted through service."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-13-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The order binds the person to pay’ imposes a duty on the person served."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person served is expressly bound by the order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory text itself says the order binds the person to pay the estate the amount fixed by the order."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The duty applies when the order is served under subsection (13)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amount is fixed by the order; the provision supplies no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision incorporates the order's amount and states no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No unlinked defined term is needed."
+        }
+      },
+      "bilingual": "English binds the recipient to pay the amount fixed by the order; French more generally requires the recipient to comply with the order. The common core is compliance with the served order; the English specifies payment to the estate.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-13-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The court may … order’ grants a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court acts on the trustee's application."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves failure to comply, trustee application, and an order for the amount the estate would have received."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both non-compliance and the trustee's application are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amount is the estate's counterfactual receipt; no number is supplied."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The counterfactual amount is stated in prose and no typed formula is present in the statute."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No unlinked defined term is needed."
+        }
+      },
+      "bilingual": "Both versions allow a court order for the trustee's loss when the served person fails to comply, on the trustee's application.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-14",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection fixes a legal status for an application: ‘is deemed to be a proceeding’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the deeming rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The deeming applies to an application under subsection (10) for section 38 purposes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The limitation ‘For the purposes of section 38’ is retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge records the single deeming phrase; its target is a subject matter outside the slice."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision reference to subsection (10) is explicit and not a defined term."
+        }
+      },
+      "bilingual": "Both versions deem a s. 68(10) application to be a proceeding for the benefit of the estate for s. 38 purposes.",
+      "gapCalls": [
+        {
+          "what": "The effect of proceeding-for-benefit status is outside the block.",
+          "where": "BIA section 38.",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-15",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes a legal characteristic: a payment requirement ‘is enforceable against’ total income."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This is a provision-level rule about enforceability, not an individual duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the section-only scope and enforceability against total income."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "‘For the purpose of this section’ limits the rule's application."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection gives no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "‘Total income’ is linked to BIA-68-2-TI."
+        }
+      },
+      "bilingual": "EN describes the requirement as enforceable against total income; FR says the sum may be recovered by enforcement against total income. The shared result is enforcement against total income.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-16",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The conditional cessation removes the bankrupt's payment duty upon the stated event, fitting an exemption from that duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The bankrupt individual is the person whose obligation ceases."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It retains the opposition condition and the counterfactual automatic-discharge date."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule requires an opposition to automatic discharge and cessation on the stated date."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision establishes a cessation date, not a computed amount."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The phrase ‘the bankrupt’s obligation under this section ceases’ targets a payment obligation not represented as a rule; the edges instead mark s. 68(4)(a)(i), (5.1), and (10) as encoded targets, although they state trustee/court amount-setting rules."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The opposition-to-discharge regime is named as an external provision gap rather than mislinked."
+        }
+      },
+      "bilingual": "EN says the obligation ceases after the hypothetical automatic-discharge date; FR says it ceases on opposition but permits the court to renew the obligation. The caveat is preserved by the separate saving clause.",
+      "gapCalls": [
+        {
+          "what": "The automatic-discharge event is outside this block.",
+          "where": "BIA section 168.1.",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Do the three exception edges correctly target encoded rules, or does cessation operate on an unencoded bankrupt payment obligation?",
+          "readingA": "The provision says ‘the bankrupt’s obligation under this section ceases’, suggesting the target is the obligation itself.",
+          "readingB": "Subsections 68(4)(a)(i), (5.1), and (10) fix amounts the bankrupt is required to pay, so cessation may displace each source of that requirement.",
+          "whatTurnsOnIt": "Whether the edges should resolve to these provision rules or identify the obligation as outside the encoded slice."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "BIA-68-16-S",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The preserving function is correctly encoded as the supported RuleKind saving; the rule-shape guide's seven-kind list is stale relative to CaLaw/Rules.lean and the emitted BIA rule. The exception override edge separately records the preservation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is expressly preserved as the decision maker."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "FR preserves the court’s ability to “reconduire l’obligation”, while EN says “nothing in this subsection precludes the court from determining” an appropriate amount; the scope of the saved power is unresolved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The amount must be one the court considers appropriate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is fixed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The court determines an appropriate amount; the statute supplies no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge sits on the preserving text and identifies the court's preserved power."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No unlinked defined term is required."
+        }
+      },
+      "bilingual": "The French ‘rien n’empêchant toutefois le tribunal de reconduire l’obligation’ expressly preserves the court's ability to renew the payment obligation; the English uses the broader ‘nothing … precludes the court from determining’. The common saving function is clear, with a possible difference in the scope of the preserved power.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the saving preserve only renewal of the existing payment obligation or a broader determination of an amount?",
+          "readingA": "FR: ‘reconduire l’obligation’ (renew the obligation).",
+          "readingB": "EN: ‘determining that the bankrupt is required to pay … an amount that the court considers appropriate’.",
+          "whatTurnsOnIt": "The scope of the court's preserved authority after cessation."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "aggregate": {
+    "rulesJudged": 28,
+    "fieldsJudged": 224,
+    "defectsByFieldAndClass": {
+      "actor.contestable": 1,
+      "conditions.contestable": 5,
+      "conditions.missing": 2,
+      "conditions.wrong": 1,
+      "overrides.contestable": 1,
+      "statement.contestable": 5,
+      "statement.wrong": 1
+    },
+    "escalations": [
+      "BIA-68-3 standards force",
+      "BIA-68-4-a-i standards force",
+      "BIA-68-5.1 standards force",
+      "BIA-68-8 procedural actor",
+      "BIA-68-10 standards force and conditions-field placement",
+      "BIA-68-13 service recipient scope",
+      "BIA-68-16 exception-edge target",
+      "BIA-68-16-S saved-power scope"
+    ],
+    "notCheckedMenu": [
+      "French version (read for all rules)",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "disagreementsWithPriorRuns": "Both prior runs found the BIA-68-11 statement and conditions wrong, the BIA-68-8 actor contestable, and standards-force divergences in BIA-68-3, BIA-68-4-a-i, BIA-68-5.1 and BIA-68-10. This run also marks BIA-68-2-SI and BIA-68-2-TI conditions missing (the 2026-12-11 run agreed; the 2026-12-10 run marked them contestable); this run treats the subsection 68(2) chapeau as a scope condition. The 2026-12-10 run additionally marked BIA-68-5.1 kind contestable; this run treats it as permission because the trustee is authorized to fix another amount. The 2026-12-11 run additionally marked BIA-68-15 kind contestable; this run treats it as a scope rule within the rule-shape definition convention. Both prior runs marked BIA-68-16 overrides contestable; this run agrees that the target is contestable but does not identify a missing 68(11) edge because subsection 68(11) directs a third-party payment to the trustee, not a bankrupt payment obligation. The 2026-12-10 run also marked BIA-68-16-S statement contestable; this run agrees, and marks kind wrong because ‘saving’ is not an available kind. This run additionally finds BIA-68-10 conditions-field placement contestable and BIA-68-13 service scope contestable."
+  }
+}

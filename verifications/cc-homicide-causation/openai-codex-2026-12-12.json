@@ -1,0 +1,1054 @@
+{
+  "run": {
+    "block": "cc-homicide-causation",
+    "role": "independent lawyer agent",
+    "modelFamilyVersion": "OpenAI Codex",
+    "date": "2026-12-12",
+    "layer": "second-reading",
+    "sourceVersion": "Criminal Code (C-46), LIMS pit-date 2026-07-18; XML current-date 2026-07-21",
+    "sourceFiles": [
+      "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "src-data/laws-lois-xml/fra/lois/C-46.xml"
+    ],
+    "packet": "/tmp/cc-homicide-packet.json",
+    "statementHash": "stmt-fc509f1b",
+    "mainRegistryDrafterFamily": "not recorded; therefore second-reading",
+    "mechanical": {
+      "golden": "PASS: python3 tools/check_golden.py --committed-only; every committed-file golden expectation reproduced, 0 faults moved to table class",
+      "counts": "PASS: python3 tools/check_counts.py; counts.json agrees with recountable CSVs",
+      "renderer": "PASS: rules_cc-homicide-causation.py; 19 rules, quote/override-word/section/defLink/homicideCond checks pass",
+      "accounting": "not applicable: no block accounting-vars file; no typed formulas",
+      "comparators": "not applicable: no typed formulas",
+      "boundary": "not applicable: no typed formulas",
+      "lake": "PASS: full lake build CaLaw, 84 jobs; HomicideCausation compiled"
+    },
+    "scope": "All 19 rules and all eight fields per rule (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual reading of all provisions; operative phrases, edge direction, definitions, and available golden coverage."
+  },
+  "rules": [
+    {
+      "rule": "CC-222-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition states when homicide is committed."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule states the Act's definition; the person causing death appears in the statement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks causing a human being's death directly or indirectly by any means and names the person and causation doctrines as gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the full operative phrase 'directly or indirectly, by any means' and the death-of-a-human-being element."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 222(1) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Section 222(1) states no computation; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 222(1) states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-223-1 supplies the in-block human-being rule; person is identified as an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "meaning of person and case-law causation threshold for directly or indirectly",
+          "where": "Criminal Code s. 2 / ordinary meaning and case law outside this packet",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-222-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition classifies homicide."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the classification."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 'Homicide is culpable or not culpable' in both versions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears in subsection (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (2) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (2) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (2) states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-222-1 defines homicide within this slice."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-222-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/scope rule records the offence-status boundary."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act establishes the offence-status consequence."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states that non-culpable homicide is not an offence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only condition is that the homicide is not culpable."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (3) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (3) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (3) states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links identify homicide, the classification, and in-block culpable-homicide rules that delimit culpability."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "the broader meaning of offence and applicable offence definitions",
+          "where": "Criminal Code s. 2 and provisions outside this closure",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-222-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition enumerates the forms of culpable homicide."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act classifies culpable homicide."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the three statutory categories and names their external provisions as gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subsection (4) imposes no separate condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (4) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (4) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (4) states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links homicide and culpable homicide; murder, manslaughter, and infanticide are correctly named as outside-slice gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "murder, manslaughter, and infanticide definitions",
+          "where": "Criminal Code ss. 229, 233, 234 outside this block",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-222-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition states the statutory routes to culpable homicide."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person causing death is the actor stated in the provision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks paragraphs (a) to (d), including the child-or-sick-person limit, and marks criminal negligence, child, and unlawful-act doctrine gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries all four statutory routes and the limiting phrase 'in the case of a child or sick person'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (5) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (5) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (5) states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Homicide and human-being rules are linked; the named child and criminal-negligence gaps remain outside the slice."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "criminal negligence; child; unlawful-act objective dangerousness; person",
+          "where": "Criminal Code s. 219, repealed s. 214 definition, ordinary meaning, and case law",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-222-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/exclusion rule states when the conduct does not constitute homicide."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person procuring conviction and death is the actor in both texts."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN says 'by false evidence'; FR says 'par de faux témoignages'. The shared scope cannot be settled from the statutory packet alone, so the statement appropriately marks the point pending adjudication."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The condition carries procurement, 'by false evidence', and 'by reason only'; French 'par de faux témoignages' may be narrower, leaving the shared meaning unresolved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (6) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (6) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Notwithstanding anything in this section' is carried to the homicide-committing rules in ss. 222(1) and (5); other subsections only classify homicide or offence status."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The homicide and human-being concepts used by the exception are linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "shared bilingual meaning of false evidence / faux témoignages",
+          "where": "Daoust shared-meaning analysis and any needed case law, not supplied in this packet",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 222(6) exclude homicide only when death is procured by false testimony, or more broadly by other false evidence?",
+          "readingA": "English text: 'by false evidence' covers evidence generally.",
+          "readingB": "French text: 'par de faux témoignages' refers to false testimony and may be narrower.",
+          "turnsOn": "scope of the statutory exclusion; adjudication requires the bilingual interpretive authorities absent from the packet."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-223-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition fixes when a child becomes a human being."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act sets the status threshold; the child is the subject in the condition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks complete passage in a living state and preserves all three 'whether or not' alternatives."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries complete passage, living state, maternal body, and the breath/circulation/cord alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (1) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (1) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (1) states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule defines human being itself; child is accurately marked as an external gap because s. 214 is repealed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "meaning of child",
+          "where": "s. 214 definition repealed; ordinary meaning not supplied in this packet",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-223-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition states the special homicide rule for injury before or during birth."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person causing injury is the actor stated in the provision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks injury before or during birth and death after the child becomes a human being as a result."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Separates the injury timing from the resulting post-human-being death while retaining the causal link."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (2) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (2) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (2) states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the general homicide rule and the human-being threshold; child remains a named gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "meaning of child and bodily injury",
+          "where": "repealed s. 214 definition and ordinary/statutory meaning outside this block",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-224",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition states a causation rule for death resulting from an act or omission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person acting or omitting is the actor stated in the provision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks resulting death and the rule that preventability by proper means does not break causation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries act or omission, doing anything, and resulting death."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 224 contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Section 224 states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding edge quotes the full preventability phrase and points to the fact-based limit it displaces."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Human being is linked to CC-223-1; act or omission is named as an external/ordinary-meaning gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "meaning of act or omission",
+          "where": "Criminal Code s. 2 / ordinary meaning outside the encoded closure",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-225",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition states the treatment-of-injury causation rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person causing the injury is the actor in the provision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks dangerous bodily injury, resulting death, and proper or improper good-faith treatment as immediate cause."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries dangerous nature of the injury and death resulting from it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 225 contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Section 225 states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding edge captures treatment as the immediate cause without changing the underlying injury/death conditions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Human being is linked; bodily injury, dangerous nature, and good faith are identified as gaps rather than conflated with bodily harm."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "bodily injury meaning; dangerous-nature and good-faith standards",
+          "where": "provisions/case law outside this packet",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-226",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition states the acceleration-of-death causation rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person causing injury is the actor stated in the provision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks bodily injury causing death even where its only effect is accelerating death from another disease or disorder."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries injury resulting in death; the acceleration-only point is carried in the statement and edge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 226 contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Section 226 states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding edge quotes the acceleration clause and captures the other-cause disease/disorder fact."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Human being is linked; bodily injury and causation doctrine are identified as gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "bodily injury meaning and causation threshold",
+          "where": "provisions/case law outside this packet",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-227-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exemption removes the specified practitioner class from culpable-homicide liability under the stated conditions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor is a medical practitioner or nurse practitioner, matching the provision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks provision of MAID to a person in accordance with s. 241.2."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries provision to a person and compliance with s. 241.2."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (1) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (1) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (1) is an exemption rule and states no separate override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Culpable homicide and the three s. 227(5) terms are linked; s. 241.2 eligibility remains outside the closure."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "MAID definitions and s. 241.2 eligibility requirements",
+          "where": "Criminal Code ss. 241.1–241.2 outside this block",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-227-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exemption takes the described aiding conduct out of being a party to culpable homicide."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor is a person doing something to aid a practitioner, consistent with the provision's broad 'No person' formulation."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Retains the purpose-of-aiding limit and the s. 241.2 compliance condition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries anything done for the purpose of aiding a practitioner to provide MAID under s. 241.2."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (2) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (2) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (2) states an exemption and no separate override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Culpable-homicide and s. 227(5) terms are linked; party-to liability is referenced to s. 21 and noted outside this block."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "party-to liability and MAID definitions/eligibility",
+          "where": "Criminal Code s. 21 and ss. 241.1–241.2 outside this block",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-227-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/scope clarification carries the rule-shape convention for purpose and scope provisions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act clarifies the scope of the subsection (1) and (2) exemptions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks that a reasonable but mistaken belief about any exemption element does not defeat the exemption."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries invocation of either exemption and the reasonable-but-mistaken belief about an element."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (3) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (3) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both for-greater-certainty edges quote the clarification and resolve to the two exemptions it expressly names."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term is introduced; the rule points to exemption rules rather than a term definition."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "case-law content of reasonable but mistaken belief",
+          "where": "case law not supplied in the packet",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-227-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The current rule-kind extension expressly includes applicationGate for a provision fixing when another rule applies."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act gates s. 14; the person whose consent triggers the gate is carried in the condition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks non-application of s. 14 only for consent to death by MAID provided under s. 241.2."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the consent, means of MAID, and s. 241.2 compliance limits."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (4) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (4) states no computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge quotes 'Section 14 does not apply' and points to s. 14, but the gate convention prescribes a subjectTo edge for application gates; exception is also textually plausible for this express non-application clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The in-slice MAID term is linked; s. 14 and the s. 241.2 eligibility provisions are named as external."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "s. 14 consent-to-death rule and MAID definitions/eligibility",
+          "where": "Criminal Code s. 14 and ss. 241.1–241.2 outside this block",
+          "limits": "statement, conditions, overrides, defLinks"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "For s. 227(4)'s application gate, should the edge kind be subjectTo under the gate convention or exception under the phrase 'does not apply'?",
+          "readingA": "Rule-shape gate convention prescribes a subjectTo edge on the gating provision.",
+          "readingB": "The provision says 'Section 14 does not apply', matching the ordinary exception edge description.",
+          "turnsOn": "override-kind convention; the rule's substantive gate and target are clear."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-227-5-MAID",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition cross-reference fixes the meaning of medical assistance in dying for s. 227."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the term for purposes of this section."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately records the same-meaning cross-reference to s. 241.1."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subsection (5) adds no condition beyond the section-specific scope already stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (5) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (5) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "A definition by cross-reference creates no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The source definition is outside the block; the statement preserves the explicit s. 241.1 reference rather than inventing an in-block link."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "substantive definition of medical assistance in dying",
+          "where": "Criminal Code s. 241.1 outside this block",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-227-5-MP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition cross-reference fixes medical practitioner for s. 227."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the term for purposes of this section."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately records the same-meaning cross-reference to s. 241.1."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subsection (5) adds no separate condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (5) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (5) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "A definition by cross-reference creates no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The external s. 241.1 source is named in the statement; no in-slice definition is available."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "substantive definition of medical practitioner",
+          "where": "Criminal Code s. 241.1 outside this block",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-227-5-NP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition cross-reference fixes nurse practitioner for s. 227."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the term for purposes of this section."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately records the same-meaning cross-reference to s. 241.1."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subsection (5) adds no separate condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (5) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection (5) states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "A definition by cross-reference creates no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The external s. 241.1 source is named in the statement; no in-slice definition is available."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "substantive definition of nurse practitioner",
+          "where": "Criminal Code s. 241.1 outside this block",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-228",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exemption takes the described influence-on-mind deaths out of culpable homicide."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor and conduct class match the opening clause of s. 228."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks both mind-alone routes and expressly preserves the child/sick-person wilful-frightening carve-out."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries both alternatives and the exception for wilfully frightening a child or sick person."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 228 contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Section 228 states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The proviso supports an internal carve-out edge to s. 228 and a saving edge preserving s. 222(5) culpable-homicide liability."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Culpable homicide and human-being rules are linked; child remains a named gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "meaning of child and any case-law limits on the rule",
+          "where": "repealed s. 214 definition and case law outside this packet",
+          "limits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "aggregate": {
+    "rules": 19,
+    "fieldsJudged": 152,
+    "verdicts": {
+      "ok": 149,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 3
+    },
+    "defectsByField": {
+      "none": 0
+    },
+    "contestableByField": {
+      "statement": 1,
+      "conditions": 1,
+      "overrides": 1
+    },
+    "disagreements": [
+      "No prior verification artifact is registered. A fresh same-family advisory read treated CC-227-4.kind as wrong under the stale text of docs/rule-shape.md; this run treats applicationGate as authorized by the current rule-kind extension and the error-pattern convention. Both reads identify CC-227-4.overrides as unsettled under the gate-edge convention."
+    ],
+    "notCheckedMenu": {
+      "French version": "checked for every rule",
+      "case law": "not checked; case-law meanings are recorded as gaps where material",
+      "guidance divergence": "not checked; judgment used the packet text only",
+      "provisions outside the closure": "not checked beyond the named cross-references and gaps",
+      "versions after the pinned date": "not checked"
+    },
+    "summary": "No clear statutory transcription defect was found. The bilingual scope of s. 222(6) remains contestable; the s. 227(4) override kind is contestable under conflicting gate/exception conventions."
+  }
+}

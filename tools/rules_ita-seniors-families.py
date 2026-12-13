@@ -17,6 +17,26 @@ s. 118(4)(a.2), s. 118(8.1), s. 118(9.1), s. 118.041(6), s. 118.041(7)) are
 encoded as `kind = definition` with explicit `.deeming` / `.forGreaterCertainty`
 override edges.
 
+Stage 4a Lift (design plan v2, Claim #797): the non-circular,
+single-entity age/disability/spouse conditions of 3 core rules
+(SF-118.041-1-QI, SF-118-1-A-CARE, and SF-118.8) are lifted into
+typed `Cond` values over the core `CaLaw.Rules.Taxpayer` structure
+in `CONDS` below and rendered into `CaLaw/Rules/SeniorsFamilies.lean`
+beside their prose, with 8 kernel-checked `decide` cases over sample
+taxpayers.
+
+After blind bilingual second reading, two initially drafted lifts
+were returned to marked prose debt: (1) SF-118.01-1-EC tests child
+age at adoption-order issuance rather than year-end (`ageAtYearEnd`);
+(2) SF-118-1-B-CARE's s. 118(1)(b)(ii) wholly-dependent-person test
+includes parents, grandparents, and infirm adult relatives beyond
+CWB's `hasEligibleDependant`. Every other rule's conditions (79
+rules) and all unlifted limbs of the 3 lifted rules (s. 118.041(1)(b)
+third-party/without-(1)(c) breadth; s. 118(1)(a) & s. 118.8
+at-any-time-in-year, mid-year death, support, and infirmity limbs)
+remain prose in `conditions` and are explicitly recorded as marked
+debt under docs/rule-shape.md and docs/design-plan.md.
+
 Run: python3 tools/rules_ita-seniors-families.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
 """
@@ -92,6 +112,127 @@ OKINDS = {
     "subjectTo", "notwithstanding", "forGreaterCertainty",
     "exception", "deeming",
 }
+
+FACTS = {
+    "ineligibleIndividual", "filesReturn",
+    "hasCohabitingSpouseOrPartner", "isParentOfResidentChild",
+    "hasEligibleSpouse", "hasEligibleDependant",
+    "mayDeductDisabilityAmount", "spouseMayDeductDisabilityAmount",
+}
+
+# Stage 4a Lift (Claim #797): typed conditions for 3 core single-entity
+# rules of ita-seniors-families over CaLaw.Rules.Taxpayer (no string atoms).
+SF_HATC_QUALIFYING_INDIVIDUAL = {"or": [
+    {"ageAtLeast": 65},
+    {"fact": "mayDeductDisabilityAmount"},
+]}
+
+SF_CAREGIVER_SPOUSE = {"fact": "hasCohabitingSpouseOrPartner"}
+
+SF_SPOUSAL_TRANSFER = {"fact": "hasCohabitingSpouseOrPartner"}
+
+CONDS = {
+    "SF-118.041-1-QI": SF_HATC_QUALIFYING_INDIVIDUAL,
+    "SF-118-1-A-CARE": SF_CAREGIVER_SPOUSE,
+    "SF-118.8": SF_SPOUSAL_TRANSFER,
+}
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted condition holds of a taxpayer;
+    false where the rule carries no lifted condition. -/
+def condHolds (r : Rule) (t : Taxpayer) : Bool :=
+  match r.cond with
+  | some c => evalCond t c
+  | none => false
+'''
+
+COND_TAXPAYERS = [
+    ("tp_senior_65", 65, "residentThroughout", set()),
+    ("tp_adult_64_no_dtc", 64, "residentThroughout", set()),
+    ("tp_adult_40_dtc", 40, "residentThroughout",
+     {"mayDeductDisabilityAmount"}),
+    ("tp_senior_65_dtc", 65, "residentThroughout",
+     {"mayDeductDisabilityAmount"}),
+    ("tp_married", 45, "residentThroughout",
+     {"hasCohabitingSpouseOrPartner"}),
+]
+
+COND_CASES = [
+    # SF-118.041-1-QI (Home Accessibility qualifying individual: age >= 65 OR DTC eligible)
+    ("cond_hatc_qi_senior_65", "tp_senior_65", "SF-118.041-1-QI", True),
+    ("cond_hatc_qi_adult_dtc", "tp_adult_40_dtc", "SF-118.041-1-QI", True),
+    ("cond_hatc_qi_senior_dtc", "tp_senior_65_dtc", "SF-118.041-1-QI", True),
+    ("cond_hatc_qi_age_64_no_dtc", "tp_adult_64_no_dtc", "SF-118.041-1-QI", False),
+    # SF-118-1-A-CARE (Caregiver supplement for infirm spouse/partner)
+    ("cond_care_spouse_married", "tp_married", "SF-118-1-A-CARE", True),
+    ("cond_care_spouse_single", "tp_adult_64_no_dtc", "SF-118-1-A-CARE", False),
+    # SF-118.8 (Transfer of unused credits to spouse/common-law partner)
+    ("cond_118_8_married", "tp_married", "SF-118.8", True),
+    ("cond_118_8_single", "tp_adult_64_no_dtc", "SF-118.8", False),
+]
+
+
+def check_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared taxpayer fact {v!r}")
+    elif k == "residentThroughout":
+        if v is not True:
+            failures.append(f"{rid}: bad residentThroughout node {c!r}")
+    elif k in ("ageAtLeast", "ageBelow"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad age bound {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_cond(v[0], rid, failures)
+        check_cond(v[1], rid, failures)
+    elif k == "not":
+        check_cond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cond node {k!r}")
+
+
+def render_cond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"Cond.fact .{v}"
+    if k == "residentThroughout":
+        return "Cond.residentThroughout"
+    if k in ("ageAtLeast", "ageBelow"):
+        return f"Cond.{k} {v}"
+    if k in ("and", "or"):
+        return f"Cond.{k} ({render_cond(v[0])}) ({render_cond(v[1])})"
+    if k == "not":
+        return f"Cond.not ({render_cond(v)})"
+    raise ValueError(f"unknown cond node {k!r}")
+
+
+def render_taxpayer(tp):
+    name, age, residency, facts = tp
+
+    def b(f):
+        return "true" if f in facts else "false"
+
+    return (f"def {name} : Taxpayer :=\n"
+            f"  {{ taxYear := {{ year := 2026 }}, ageAtYearEnd := {age}, "
+            f"residency := .{residency},\n"
+            f"    ineligibleIndividual := {b('ineligibleIndividual')}, "
+            f"filesReturn := {b('filesReturn')},\n"
+            f"    hasCohabitingSpouseOrPartner := "
+            f"{b('hasCohabitingSpouseOrPartner')}, "
+            f"isParentOfResidentChild := {b('isParentOfResidentChild')},\n"
+            f"    hasEligibleSpouse := {b('hasEligibleSpouse')}, "
+            f"hasEligibleDependant := {b('hasEligibleDependant')},\n"
+            f"    mayDeductDisabilityAmount := "
+            f"{b('mayDeductDisabilityAmount')}, "
+            f"spouseMayDeductDisabilityAmount := "
+            f"{b('spouseMayDeductDisabilityAmount')} }}")
 
 
 def lit(x):
@@ -630,10 +771,10 @@ DATA = [
     ),
     rule(
         "SF-118-1-B-CARE", "118(1)(b)", "118", "permission", "an individual described in s. 118(1)(b)(i)",
-        "Wholly dependent person credit element D + D.01 − D.1 with infirm caregiver supplement (s. 118(1)(b) element D(A)(I)–(II); FR: élément D(i)(A)–(B)): where an individual not claiming s. 118(1)(a) meets s. 118(1)(b)(i) (not married/in CLP, or if married/in CLP neither supported nor lived with and not supported by spouse/CLP) and (ii) (at that time maintains, whether alone or jointly, a self-contained domestic establishment in which the individual lives and actually supports a related person wholly dependent on the individual, resident in Canada unless a child, under 18 or infirm or parent/grandparent), the pre-rate component (iv) is `D + D.01 − D.1` (floored at 0 by s. 257), where `D` (`infirmSupplementD`) is `$2,150` (indexed under s. 117.1) if (I) the dependent person is 18+ at year-end and is at any time in the year dependent on the individual by reason of mental or physical infirmity, OR (II) the dependent person is under 18 at year-end, not a child of the individual to whom para. (b.1) applies, who by reason of mental or physical infirmity is likely to be for a long and continuous period of indefinite duration dependent on others for significantly more assistance (FR divergence: 'dans une mesure plus importante', omitting 'significantly') in attending to personal needs and care than age peers AND is so dependent on the individual at any time in the year, and nil (`0`) otherwise. The typed formula computes the pre-rate component `excess(infirmSupplementD + bpa, dependantIncome)` (income read without s. 20(1)(ww) per s. 118(4)(a.2); base BPA element (iii) and outer `A × B` multiplication live in ita-non-refundable-credits).",
+        "Wholly dependent person credit element D + D.01 − D.1 with infirm caregiver supplement (s. 118(1)(b) element D(A)(I)–(II); FR: élément D(i)(A)–(B)): where an individual not claiming s. 118(1)(a) meets s. 118(1)(b)(i) (not married/in CLP, or if married/in CLP neither supported nor lived with and not supported by spouse/CLP) and (ii) (at that time maintains, whether alone or jointly with one or more other persons, a self-contained domestic establishment in which the individual lives and actually supports in that establishment a person who is (A) resident in Canada except in the case of a child of the individual, (B) wholly dependent for support on the individual, or on the individual and the other person or persons, (C) related to the individual, and (D) except in the case of a parent or grandparent of the individual, either under 18 years of age or so dependent by reason of mental or physical infirmity), the pre-rate component (iv) is `D + D.01 − D.1` (floored at 0 by s. 257), where `D` (`infirmSupplementD`) is `$2,150` (indexed under s. 117.1) if (I) the dependent person is 18+ at year-end and is at any time in the year dependent on the individual by reason of mental or physical infirmity, OR (II) the dependent person is under 18 at year-end, not a child of the individual to whom para. (b.1) applies, who by reason of mental or physical infirmity is likely to be for a long and continuous period of indefinite duration dependent on others for significantly more assistance (FR divergence: 'dans une mesure plus importante', omitting 'significantly') in attending to personal needs and care than age peers AND is so dependent on the individual at any time in the year, and nil (`0`) otherwise. The typed formula computes the pre-rate component `excess(infirmSupplementD + bpa, dependantIncome)` (income read without s. 20(1)(ww) per s. 118(4)(a.2); base BPA element (iii) and outer `A × B` multiplication live in ita-non-refundable-credits).",
         conditions=[
             "individual does not claim s. 118(1)(a) and satisfies s. 118(1)(b)(i) (unmarried/not in CLP, or married/in CLP and neither supported nor lived with nor supported by spouse/CLP)",
-            "satisfies s. 118(1)(b)(ii): at that time maintains (alone or jointly) a self-contained domestic establishment in which the individual lives and supports a related person wholly dependent on the individual",
+            "satisfies s. 118(1)(b)(ii): at that time maintains (alone or jointly with one or more other persons) a self-contained domestic establishment in which the individual lives and actually supports in that establishment a person who at that time is (A) resident in Canada (except in the case of a child of the individual), (B) wholly dependent for support on the individual, or the individual and the other person or persons, (C) related to the individual, and (D) under 18 years of age or so dependent by reason of mental or physical infirmity (except in the case of a parent or grandparent of the individual)",
             "infirmSupplementD = $2,150 if (I) dependent person >= 18 at year-end and dependent on the individual at any time in the year by reason of mental/physical infirmity, OR (II) dependent person < 18 at year-end (not a child covered by (b.1)) who by reason of mental/physical infirmity is likely for a long and continuous period of indefinite duration to depend on others for significantly more assistance (FR: 'dans une mesure plus importante') than age peers AND is so dependent on the individual at any time in the year; else 0",
             "subject to s. 118(4)(a), (a.1), (a.2), (b) and s. 118(5)–(5.1)",
         ],
@@ -1026,23 +1167,24 @@ DATA = [
     ),
     rule(
         "SF-118.041-2A", "118.041(2)(a)", "118.041", "definition", "the Act",
-        "Cooperative/condominium qualifying expenditure inclusion: for s. 118.041, a qualifying expenditure in respect of an eligible dwelling of a particular qualifying or eligible individual includes the particular individual's share of an outlay or expense made or incurred by a cooperative housing corporation, a condominium corporation (or, for civil law, a syndicate of co-owners), or a similar entity in respect of property owned, administered, or managed by that corporation or entity that includes the eligible dwelling, to the extent that (i) it would be a qualifying expenditure if the corporation/entity were an individual and the property were an eligible dwelling of that individual, and (ii) the corporation/entity notifies the particular individual in writing of the share.",
+        "Cooperative/condominium qualifying expenditure inclusion: for s. 118.041, a qualifying expenditure in respect of an eligible dwelling of a particular qualifying or eligible individual includes an outlay or expense made or incurred by a cooperative housing corporation, a condominium corporation (or, for civil law, a syndicate of co-owners), or a similar entity in respect of a property owned, administered, or managed by that corporation or entity that includes the eligible dwelling, to the extent of the share of that outlay or expense that is reasonably attributable to the eligible dwelling, if (i) the outlay or expense would be a qualifying expenditure of the corporation/entity if it were an individual and the property were an eligible dwelling of that individual, and (ii) the corporation/entity has notified, in writing, either the particular individual or, if the particular individual is an eligible individual in respect of a qualifying individual, the qualifying individual, of the share of the outlay or expense that is attributable to the eligible dwelling.",
         conditions=[
-            "outlay or expense made or incurred by a cooperative housing corporation, condominium corporation (civil law: syndicate of co-owners), or similar entity in respect of property owned, administered, or managed by it that includes the eligible dwelling",
-            "(i) would be a qualifying expenditure if the corporation/entity were an individual and the property were an eligible dwelling of that individual",
-            "(ii) corporation/entity notifies the particular individual in writing of the share of the outlay/expense",
+            "outlay or expense made or incurred by a cooperative housing corporation, condominium corporation (civil law: syndicate of co-owners), or similar entity in respect of a property owned, administered, or managed by it that includes the eligible dwelling",
+            "included to the extent of the share of that outlay or expense that is reasonably attributable to the eligible dwelling",
+            "(i) the outlay or expense would be a qualifying expenditure of the corporation/entity if it were an individual and the property were an eligible dwelling of that individual",
+            "(ii) the corporation/entity has notified, in writing, either the particular individual or, if the particular individual is an eligible individual in respect of a qualifying individual, the qualifying individual, of the share of the outlay or expense attributable to the eligible dwelling",
         ],
         quote="For the purpose of this section, (a) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in respect of a qualifying individual — includes an outlay or expense made or incurred by a cooperative housing corporation, a condominium corporation (or, for civil law, a syndicate of co-owners) or a similar entity",
         def_links=["SF-118.041-1-QE", "SF-118.041-1-ED", "SF-118.041-1-IND", "SF-118.041-1-QI", "SF-118.041-1-EI", "SF-248-AMOUNT"],
     ),
     rule(
         "SF-118.041-2B", "118.041(2)(b)", "118.041", "definition", "the Act",
-        "Trust qualifying expenditure inclusion: for s. 118.041, a qualifying expenditure in respect of an eligible dwelling of a particular qualifying or eligible individual includes the share reasonably attributable to the eligible dwelling (having regard to the amount of the outlay or expense that is for the purpose of gaining access to, or being mobile or functional within, common areas or reducing risk of harm in common areas) of an outlay or expense made or incurred by a trust in respect of property owned by the trust that includes the eligible dwelling, to the extent that (i) it would be a qualifying expenditure if the trust were an individual (FR: 'personne physique', whereas (a)(i) uses 'particulier') and the property were an eligible dwelling of that individual, and (ii) the trust notifies the particular individual in writing of the share.",
+        "Trust qualifying expenditure inclusion: for s. 118.041, a qualifying expenditure in respect of an eligible dwelling of a particular qualifying or eligible individual includes an outlay or expense made or incurred by a trust in respect of a property owned by the trust that includes the eligible dwelling, to the extent of the share of that outlay or expense that is reasonably attributable to the eligible dwelling, having regard to the amount of the outlays or expenses made or incurred in respect of the eligible dwelling (including, for this purpose, common areas relevant to more than one eligible dwelling), if (i) the outlay or expense would be a qualifying expenditure of the trust if the trust were an individual (FR: 'personne physique', whereas (a)(i) uses 'particulier') and the property were an eligible dwelling of that individual, and (ii) the trust has notified, in writing, either the particular individual or, if the particular individual is an eligible individual in respect of a qualifying individual, the qualifying individual, of the share of the outlay or expense that is attributable to the eligible dwelling.",
         conditions=[
-            "outlay or expense made or incurred by a trust in respect of property owned by the trust that includes the eligible dwelling",
-            "reasonably attributable share having regard to outlays for access/mobility/functionality/harm-reduction in common areas",
-            "(i) would be a qualifying expenditure if the trust were an individual (FR: 'personne physique') and the property were an eligible dwelling of that individual",
-            "(ii) trust notifies the particular individual in writing of the share",
+            "outlay or expense made or incurred by a trust in respect of a property owned by the trust that includes the eligible dwelling",
+            "included to the extent of the share of that outlay or expense reasonably attributable to the eligible dwelling, having regard to the amount of outlays or expenses made or incurred in respect of the eligible dwelling (including common areas relevant to more than one eligible dwelling)",
+            "(i) the outlay or expense would be a qualifying expenditure of the trust if the trust were an individual (FR: 'personne physique') and the property were an eligible dwelling of that individual",
+            "(ii) the trust has notified, in writing, either the particular individual or, if the particular individual is an eligible individual in respect of a qualifying individual, the qualifying individual, of the share of the outlay or expense attributable to the eligible dwelling",
         ],
         quote="(b) a qualifying expenditure in respect of an eligible dwelling of a particular individual — who is a qualifying individual or an eligible individual in respect of a qualifying individual — includes an outlay or expense made or incurred by a trust, in respect of a property owned by the trust that includes the eligible dwelling",
         def_links=["SF-118.041-1-QE", "SF-118.041-1-ED", "SF-118.041-1-IND", "SF-118.041-1-QI", "SF-118.041-1-EI", "SF-248-AMOUNT"],
@@ -1511,6 +1653,12 @@ def render(rules, labels, definition_ids, combos, path):
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
         "-- Income Tax Act (I-3.3): rules block ita-seniors-families,",
         "-- pension income splitting, pension credit, caregiver amounts, EI/QPIP/CPP credit, adoption, HATC, and transfers.",
+        "-- Stage 4a Lift (design plan v2, Claim #797): the non-circular, single-entity",
+        "-- age, disability, and spouse conditions of SF-118.041-1-QI, SF-118-1-A-CARE,",
+        "-- and SF-118.8 are carried as typed Cond values beside their prose, with 8",
+        "-- kernel-checked decide cases. Every other rule's conditions (79 rules) and",
+        "-- all unlifted limbs remain prose, recorded as marked debt under",
+        "-- docs/rule-shape.md and docs/design-plan.md.",
         "import CaLaw.Rules",
         "",
         "set_option maxRecDepth 16384",
@@ -1559,7 +1707,12 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    cond := some ({render_cond(cond)}) }}")
+        else:
+            lines.append("    cond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1582,6 +1735,15 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for tp in COND_TAXPAYERS:
+        lines.append(render_taxpayer(tp))
+        lines.append("")
+    for name, tp, rid, expected in COND_CASES:
+        rname = lean_name(rid)
+        lines.append(f"theorem {name} : condHolds {rname} {tp} = "
+                     f"{'true' if expected else 'false'} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -1633,9 +1795,14 @@ def main():
                 failures.append(f"{r['id']}: defLink {link} is not an encoded definition rule")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
+        if r["id"] in CONDS:
+            check_cond(CONDS[r["id"]], r["id"], failures)
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    for rid in CONDS:
+        if rid not in ids:
+            failures.append(f"{rid}: cond for an unencoded rule")
     for rid, target, kind in COMBOS:
         if not any(r["id"] == rid and any(o["target"] == target and o["kind"] == kind for o in r["overrides"]) for r in rules):
             failures.append(f"combo {rid} -> {target} ({kind}): no such edge")
@@ -1655,9 +1822,10 @@ def main():
     print(
         f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
-        f"{len(edges) - resolved} marked unencoded), {total_links} defLinks, {len(COMBOS)} combination theorems"
+        f"{len(edges) - resolved} marked unencoded), {total_links} defLinks, "
+        f"{len(COMBOS)} combination theorems, {len(CONDS)} lifted conditions ({len(COND_CASES)} cond cases)"
     )
-    print("all quote, override-words and section checks pass")
+    print("all quote, override-words, section, defLink, formula and cond checks pass")
 
 
 if __name__ == "__main__":
