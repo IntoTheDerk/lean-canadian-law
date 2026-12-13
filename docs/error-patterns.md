@@ -241,3 +241,269 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257)
+
+An algebraic formula lacking an express `"positive or negative"`
+(`"positif ou négatif"`) carve-out was encoded with unfloored
+`Expr.sub` instead of `Expr.excess`, omitting the general nil
+floor imposed by Income Tax Act s. 257 (and comparable general
+statutory floor provisions such as Excise Tax Act s. 125).
+Unlike Pattern 16, these provisions write `"the amount determined
+by the formula ..."` without `"the amount, if any"` in the local
+subsection, so Layer 1 floor accounting (`T4` in
+`tools/accounting.py`) and checks that look only for local
+floor phrases miss them. Instance: eight formula rules in
+`ita-registered-plans` (`ITA-146-8.92`, `ITA-146.3-6.3`,
+`ITA-146.2-9-C`, `ITA-146.6-5`, `ITA-146.6-12`, `ITA-204.2-1.2`,
+`ITA-207.01-1-EFA-A` outer and inner `D(ii)`, and
+`ITA-207.01-1-TPIB`; finding #223), where `ITA-207.01-1-EFA-A`
+evaluated to `-8,000` at all-zero inputs in
+`tests/boundary/BoundaryRegisteredPlans.lean`. Check: audit all
+`Expr.sub` nodes in typed formulas against the Act's general nil
+floor section and verify at zero/small inputs in the boundary
+suite (`tools/boundary.py`).
+### 23. A statement narrows a statutory condition beyond the enacted text
+
+A rule's `statement` paraphrases a statutory condition by
+substituting a narrower qualifying phrase than both the rule's
+own `conditions` list and the official English and French texts,
+silently excluding real cases that satisfy the provision.
+Instance: Income Tax Act s. 146(8.1)(a)(ii) (`ITA-146-8.1` in
+`ita-registered-plans`, Finding #274, fixed in PR #287), where
+`statement` restricted estate property-rights orders or
+agreements to `"on marriage or common-law partnership breakdown"`
+while `conditions[1]` and the statute cover rights `"in respect
+of property as a result of marriage or common-law partnership"` /
+`"relatif aux droits d’un époux ou conjoint de fait relativement
+aux biens découlant du mariage ou de l’union de fait"` (for
+example, surviving-spouse property elections on death without
+breakdown). Check: no complete mechanical form. Trigger and
+comparator accounting pass because the rule's edges, links, and
+`conditions` already match the statute; only a second reading
+comparing `statement` against both `conditions` and the bilingual
+enacted text catches the paraphrase narrowing.
+## Rules layer patterns (from bilingual judging and the finding protocol)
+
+### 24. Silent single-language encoding of a disjoint bilingual divergence
+
+A rule follows only one official language version where the English and
+French statutory texts designate irreconcilable, disjoint categories
+with no shared meaning under *R. v. Daoust*, without recording the
+conflict or the contextual basis for provisionally encoding one text.
+Instance: `ITA-207.01-8` (`s. 207.01(8)(c)`) and `ITA-207.01-12`
+(`s. 207.01(12)(d)`) in `ita-registered-plans` (Finding #275,
+`fix-ita-207-01-bilingual`), where the English Income Tax Act
+(`I-3.3.xml`, `lims:pit-date 2026-06-18`) names `"a RRIF or RRSP"` and
+the official French text names `"un REEE ou un REEI"` (RESP or RDSP —
+disjoint registered plan types), while both rules initially carried
+only `"RRIF or RRSP"` with zero mention of the French text. Check:
+Step 7 of `docs/lawyer-agent.md` (*R. v. Daoust* bilingual pass)
+comparing English and French plan types, actors, cross-references,
+dates, and comparators/directions, paired with targeted XML
+cross-checks; any irreconcilable divergence must be flagged for
+adjudication and explicitly recorded in `statement` and the affected
+`conditions` with the Step 2 statutory context (here, `s. 207.05(4)`
+agrees across both EN `"RRIF or RRSP"` and FR `"FERR ou un REER"`).
+### 25. An adjacent subsection mis-cited in a prose cross-reference
+
+A rule's `statement` (or named-gap parenthetical) cites an
+adjacent subsection rather than the subsection that actually
+enacts the referenced rule, typically when consecutive
+subsections govern the same mechanism and the cited neighbour is
+left unencoded. Instance: Employment Insurance Act `s. 23.1(8)`
+(`EIA-23.1-8` in `ei-special-benefits`, Finding #271, PR #283):
+the statement parenthetically cited `s. 23.1(8.1)` for dividing
+weeks per prescribed rules when claimants cannot agree, when
+`s. 23.1(8.1)` ("Maximum number of weeks that can be divided" /
+"Nombre maximal de semaines pouvant être partagées") only states
+the 26-week combined ceiling across `s. 23.1` and `s. 152.06`,
+and `s. 23.1(9)` ("Failure to agree" / "Absence d’entente") is
+the actual failure-to-agree division rule. Check: no mechanical
+form. Layer 0–2 checks verify verbatim `quote` and
+`overrides.words` substrings and encoded `overrides.target`
+resolution, not parenthetical subsection citations inside prose
+`statement` or `conditions` strings; the second reading must
+verify every cited unencoded subsection number against both
+official English and French statutory texts.
+### 26. Statutory deductibility recast as actual claiming
+
+A statement or typed formula variable replaces the statute's
+legal eligibility test ("deductible" / "not deductible") with an
+actual-claim test ("unclaimed" / "prior deductions"). Under tax
+provisions that reduce future relief by amounts that were
+*deductible* in earlier years—whether or not the taxpayer actually
+claimed them—substituting "unclaimed" or "prior deducted" overstates
+what remains available when an earlier deduction went unclaimed, and
+a parenthetical gloss in the statement cannot cure misleading input
+names in the formula AST. Instance: Income Tax Act s. 91(4)
+(`ITA-91-4`, Finding #272), whose statement originally recast
+`"not deductible under this subsection in any previous year"`
+(`"qui n’était pas déductible ... au cours d’une année antérieure"`)
+and `"deductible under this subsection in any of the 5 immediately
+preceding taxation years"` (`"montants ... qui sont déductibles"`)
+as `"unclaimed foreign accrual tax"` and `"prior s. 91(4)
+deductions"`, and whose typed formula retained `unclaimedFat` and
+`priorDeducted` until renamed on Gate 4 follow-up. Check: no
+mechanical form. Formula checks read operators and literals rather
+than variable names, and a prose gloss can mask the mismatch; the
+second reading checks formula variable names, conditions, and
+statements directly against both English and French texts.
+### 27. A statutory exclusion dropped from a parallel branch
+
+A parenthetical exclusion repeated across parallel branches of a
+definition or multi-limb rule is preserved in the first branch and
+dropped from a later parallel branch, silently widening the second
+branch beyond both official texts. Instance: Income Tax Act
+s. 146(1) `"earned income"` (`ITA-146-1-EI`, Finding #273, fixed in
+PR #286). Inclusion `(a)` (resident employment/business/property
+income) retained `"(other than an amount described in paragraph
+12(1)(z))"` (`"sauf un montant visé à l’alinéa 12(1)z)"`), while
+Inclusion `(c)` (non-resident Canadian employment/business income)
+dropped the same `paragraph 12(1)(z)` carve-out, exposing amateur
+athlete trust payments already included under Inclusion `(b.2)` to
+double counting. Check: no complete mechanical form; section-level
+accounting passes because the excluded citation already appears in
+the earlier branch. Second-reading checks compare every parallel
+branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
+later paragraph) individually against both official texts for
+repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. A shared subsection chapeau omitted from a nested power
+
+A rule encoding a power in a paragraph inherits the parent subsection's
+trigger and duration, but the power record omits one or both limits,
+even though sibling paragraph rules carry them. Instance: Bankruptcy
+and Insolvency Act s. 176(1), `BIA-176-1-b-X` (Finding #515, draft
+fix PR #523): the examination power followed an order granted on terms
+or conditions or on the bankrupt consenting to judgment, and operated
+until those terms, conditions, or judgment were satisfied. The power's
+record had only "The bankrupt is subject to a conditional order of
+discharge"; sibling rules `BIA-176-1-a` and `BIA-176-1-b` carried both
+the trigger and satisfaction limit. Check: no complete mechanical
+form. For every rule nested in a subsection with a shared chapeau,
+compare its conditions to the chapeau in English and French, and to
+sibling records, including powers encoded from the same subsection.
+### 29. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting
+
+A mechanical floor check (`C3` in `tools/comparators.py`) tested
+unfloored `sub` formulas only against two narrow exact strings
+(`"amount, if any, determined by the formula"` and `"somme positive
+obtenue par la formule"`), omitted common statutory nil-floor phrasings
+— including `"amount, if any, by which"` and `"excédent"` (which the
+pre-fix `excess` branch already checked via a separate one-off regex) as
+well as `"amount by which ... exceeds"`, `"exceeds ... the/that excess"`,
+`"amount, if any, remaining when"`, `"somme positive"`, and `"somme qui
+reste/resterait"` — and ignored general statutory nil-floor rules for
+algebraic formulas lacking an express `"positive or negative"`
+(`"positif ou négatif"`) opt-out (Income Tax Act s. 257 and Excise Tax
+Act Part IX s. 125). In French definitions subsections, `packet_element_fr`
+also fell back to the whole `<Subsection>`, allowing a sibling
+definition's `"positif ou négatif"` to mask an unfloored `sub` rule.
+Consequently, unfloored `sub` encodings silently passed `C3` while valid
+`excess` rules using omitted statutory phrasings drew false-positive `C3`
+flags. Instance: nine sampled Income Tax Act s. 122.5 GST/HST credit
+rules (of 12 across ss. `122.5(3.001)`–`(3.004)`) when unfloored under
+s. 257 (Finding #224 Gate 3 confirmation, `fix-gh-224-c3-formula-floors`),
+`ITA-123.4-1A` and `ITA-123.4-1B` (`"the amount by which ... exceeds"` /
+`"l’excédent de ... sur"`), `ITA-146-1-RDL` (FR `146(1)` sibling
+definition bleed), and `ITA-146-7` / `ITA-146-8.92` / `RF-228-2.3D-i` /
+`ITC-202-1` (`excess` false positives). Check: `tools/comparators.py`
+check `C3` uses symmetric bilingual floor patterns (`EN_FLOOR`,
+`FR_FLOOR`), `<Definition>` isolation in `packet_element_fr` via
+`<DefinedTermEn>`, XML-backed general nil-floor section detection
+(`general_floor_sections`) gated against express signed-amount opt-outs
+(`EN_SIGNED`, `FR_SIGNED`) evaluated on provision text outside
+`<FormulaGroup>` subtrees (`outer_formula_text`, so inner-component
+floor or signed phrases cannot mask the outer formula, flagging both
+unfloored `sub` on floored provisions and floored `excess` on expressly
+signed provisions such as `DIV-89-1-GRIP` while preserving controls such
+as `DIV-89-8`), and structural subtrahend-cap preservation
+(`is_bounded_sub`, preserving controls such as `ITA-41-2`), verified by
+`tests/test_comparators_c3.py`.
+
+### 30. Conditional non-definition rules leaving `conditions` empty
+
+A conditional non-definition rule (`applicationGate`, `duty`,
+`exemption`, `permission`, `power`, or `prohibition`) carries
+`conditions = []` despite explicit statutory triggers (`"if"`,
+`"where"`, `"unless"`, `"lorsque"`, `"si"`), deadlines, internal
+carve-outs (`"other than..."` / `"sauf..."`), or extent limits (`"to the
+extent that..."` / `"dans la mesure où..."`) in the enacted text,
+leaving `conditions` silent while summarizing or compressing those
+prerequisites only inside `statement`. Because `quote` and
+`overrides.words` match verbatim substrings of the statutory text and
+prose rules carry no typed formulas, Layer 0 quote/override checks,
+Layer 1 accounting (`tools/accounting.py`, `tools/comparators.py`), and
+`edgeExists` combination theorems pass with zero flags. Instance:
+Income Tax Act `ss. 82`–`187` in `ita-dividends-integration` (Finding
+`#479`, Fix `fix-ita-dividends-integration-empty-conditions`), where
+`63` of `64` non-definition rules with `conditions = []` (excluding
+unconditional `DIV-187-3`, `s. 187(3)`) carried statutory conditions in
+EN `I-3.3.xml` and FR `I-3.3.xml` (`lims:pit-date="2026-06-18"`), such as
+`DIV-184-5` (`s. 184(5)`, `"If each person..."` and 30-month validity
+limit), `DIV-129-2` (`s. 129(2)`, `"where the corporation is liable or
+about to become liable..."`), and `DIV-112-5.5` (`s. 112(5.5)`,
+post-October 1994 taxation year and MTM/s. 112(5.2) branches). Check: no
+complete mechanical form without bilingual inspection (an unconditional
+rule like `s. 187(3)` legitimately has `conditions = []`);
+second-reading and lifted-coverage checks (`all_conditional_rules_lifted`)
+must verify every non-definition rule with `conditions = []` against
+both English and French XML so every trigger, temporal bound,
+carve-out, and extent limit appears in `conditions` (and typed
+`Cond` predicates where lifted).
+
+### 31. Statutory prerequisites omitted from structured application-gate conditions
+
+An `applicationGate` rule's `conditions` list is empty or incomplete even
+though the enacted provision makes the rule's operation depend on a trigger
+and/or mandatory prerequisites. Accurate prose in `statement`, `quote`, or an
+override note does not supply those structured conditions. Instance: Income
+Tax Act s. 89(13) (`DIV-89-13`, Finding #722), where `conditions` was `[]`
+despite the prior s. 89(12) revocation trigger, Ministerial written consent,
+and compliance with Ministerial conditions in paragraphs (a) and (b). Check:
+no complete mechanical form. For every `applicationGate`, the second reading
+compares `conditions` individually against the operative trigger and each
+conjunctive or disjunctive prerequisite in both official English and French
+texts; do not infer structured conditions from prose fields.
+
+### 32. Attached statutory conditions omitted from the structured conditions field
+
+A rule's prose statement may describe a provision's trigger or limits
+while its structured `conditions` field remains empty, losing the
+conditions from the field whose contract is to record conditions the
+provision attaches. Instance: Income Tax Act s. 82(1.1)
+(`DIV-82-1.1`, Finding #717), where the statement described a taxable
+dividend received as part of a dividend rental arrangement and a share
+acquired before receipt and after April 1989, but `conditions` was
+`[]`. The statutory trigger and acquisition bounds were therefore not
+present in the structured field. Check: no complete mechanical form;
+the second reading compares each rule's attached statutory triggers,
+time limits, and carve-outs against its structured `conditions` field
+in the official English and French texts, even when the statement or
+an override also describes some of them.
+
+### 33. A time-indexed proportional deeming flattened into an aggregate statement
+
+A rule paraphrases a statutory look-through or attribution deeming as a
+general proportional relationship, dropping the time at which the deemed
+ownership is measured, the statutory quantity being apportioned, or the
+period that supplies the proportion's numerator and denominator. Instance:
+Income Tax Act s. 186(6) (`DIV-186-6`, Finding #691, draft fix PR #695):
+paragraph (b) deems each partnership member to own at any time a proportion
+of the number of shares held by the partnership at that time, calculated
+using the member's share of dividends received in the partnership's fiscal
+period that includes that time over the total of those dividends. The
+pre-fix statement reduced this to owning shares held by the partnership in
+proportion to dividend share “in that fiscal period,” losing the time anchor,
+share-count object, and the independently anchored measurement period; its
+empty `conditions` field also carried none of these limits. Pattern 32 covers
+missing structured conditions when the prose may describe the statutory
+limits; it does not cover a statement that itself flattens a time-indexed
+ratio. Check: no complete mechanical form. For each multi-clause deeming or
+look-through provision, compare every actor, point-in-time property test,
+quantity being apportioned, and numerator/denominator period in the rule's
+statement and conditions against both official language texts. In particular,
+verify that phrases such as “at any time,” “at that time,” and “the period
+that includes that time” retain the same temporal anchor throughout the
+calculation.

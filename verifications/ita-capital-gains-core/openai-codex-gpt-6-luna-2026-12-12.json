@@ -1,0 +1,4309 @@
+{
+ "run": {
+  "block": "ita-capital-gains-core",
+  "statementHash": "stmt-a8aae5f6",
+  "layer": "second-reading",
+  "agentRole": "independent lawyer agent, second-reading judge",
+  "modelFamilyVersion": "OpenAI Codex (gpt-6-luna runner)",
+  "date": "2026-12-12",
+  "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2026-06-18, lims:lastAmendedDate 2026-06-18, lims:current-date 2026-10-29, English and French",
+  "packetPath": "verifications/ita-capital-gains-core/openai-codex-gpt-6-luna-packets-2026-12-12.json",
+  "rulesJudged": 46,
+  "fieldsPerRule": [
+   "kind",
+   "actor",
+   "statement",
+   "conditions",
+   "amounts",
+   "formula",
+   "overrides",
+   "defLinks"
+  ]
+ },
+ "mechanical": {
+  "golden": "python3 tools/check_golden.py --committed-only: passed; 0 faults",
+  "counts": "python3 tools/check_counts.py: passed",
+  "ruleChecker": "46 rules, 31 override edges (13 resolved inside block, 18 unencoded), 10 combination theorems; all quote, override-words and section checks pass (generated outputs directed to /tmp)",
+  "accounting": "not run: no accounting vars file exists for this block",
+  "comparators": "18 formula rules, 5 documented unaccounted items (s.257 floors on 40(1)(b), 40(2)(b) EN/FR; French greater-of phrases on s.46(1) A/B); registry records these known limitations",
+  "boundary": "42 theorems over 18 formula rules; generated suite Lean check passed",
+  "lean": "lake build CaLaw passed earlier in this run (86 jobs); targeted CapitalGains.lean, CapitalGainsProperties.lean and boundary Lean checks passed",
+  "forbiddenTactics": "rg found no sorry or native_decide in CaLaw/Rules"
+ },
+ "rules": [
+  {
+   "rule": "ITA-248-DISP",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Definition of disposition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "wrong",
+     "reason": "The encoded trust-agent limb is broader than the statute: “a trust, that can reasonably be considered to act as agent for all the beneficiaries under the trust with respect to all dealings with all of the trust’s property (unless the trust is described in any of paragraphs (a) to (e.1) of the definition trust in subsection 108(1)), ceases to act as agent for a beneficiary under the trust”. The rule omits the all-beneficiary/all-property limits and the express trust exclusions."
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions omit the limits in the trust-agent branch. The statute requires the trust “to act as agent for all the beneficiaries” and limits the branch to a trust not described in paragraphs (a) to (e.1) of the trust definition in subsection 108(1)."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts in this definition."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The express-exception edge is attached to this definition and its quoted words occur in the provision."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links disposition's property and proceeds-of-disposition terms to encoded definitions."
+    }
+   },
+   "bilingual": "EN/FR aligned in the trust-agent scope and exclusions; the encoded paraphrase is overbroad against both versions. NotChecked: no further language divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "disposition of any property, except as expressly otherwise provided, includes (a) any transaction or event entitling a taxpayer to proceeds of disposition of the property,",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [
+     {
+      "words": "except as expressly otherwise provided",
+      "field": "overrides",
+      "kind": "exception",
+      "target": "any provision of this Act that expressly provides otherwise"
+     }
+    ],
+    "conditions": [
+     "except as expressly otherwise provided"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-PROP",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures property of any kind and statutory inclusions."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures money inclusion unless contrary intention is evident."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No further encoded term link required by this statement."
+    }
+   },
+   "bilingual": "EN/FR aligned. NotChecked: no material divergence identified.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "property means property of any kind whatever whether real or personal, immovable or movable, tangible or intangible, or corporeal or incorporeal and, without restricting the generality of the foregoing, includes",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [
+     "money is property unless a contrary intention is evident"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-CG",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Cross-reference definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Records meaning assigned by section 39."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No added condition in this definition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Cross-reference does not override another rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded ITA-39-1A."
+    }
+   },
+   "bilingual": "EN/FR both assign meaning to section 39. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "capital gain for a taxation year from the disposition of any property has the meaning assigned by section 39;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-CL",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Cross-reference definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Records meaning assigned by section 39."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No added condition in this definition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Cross-reference does not override another rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded ITA-39-1B."
+    }
+   },
+   "bilingual": "EN/FR both assign meaning to section 39. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "capital loss for a taxation year from the disposition of any property has the meaning assigned by section 39;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-ACL",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Cross-reference definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Records meaning assigned by section 38."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No added condition in this definition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Cross-reference does not override another rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded ITA-38-B."
+    }
+   },
+   "bilingual": "EN/FR both assign meaning to section 38. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "allowable capital loss has the meaning assigned by section 38;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-ABIL",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Cross-reference definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Records meaning assigned by section 38."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No added condition in this definition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Cross-reference does not override another rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded ITA-38-C."
+    }
+   },
+   "bilingual": "EN/FR both assign meaning to section 38. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "allowable business investment loss has the meaning assigned by section 38;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-ACB",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Cross-reference definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Records meaning assigned by section 54."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No added condition in this definition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Cross-reference does not override another rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded ITA-54-ACB."
+    }
+   },
+   "bilingual": "EN/FR both assign meaning to section 54. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "adjusted cost base has the meaning assigned by section 54;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-CP",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Cross-reference definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Records meaning assigned by section 54."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No added condition in this definition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Cross-reference does not override another rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded ITA-54-CP."
+    }
+   },
+   "bilingual": "EN/FR both assign meaning to section 54. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "capital property has the meaning assigned by section 54;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-LPP",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Cross-reference definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Records meaning assigned by section 54."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No added condition in this definition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Cross-reference does not override another rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded ITA-54-LPP."
+    }
+   },
+   "bilingual": "EN/FR both assign meaning to section 54. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "listed personal property has the meaning assigned by section 54;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-PUP",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Cross-reference definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Records meaning assigned by section 54."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No added condition in this definition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Cross-reference does not override another rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded ITA-54-PUP."
+    }
+   },
+   "bilingual": "EN/FR both assign meaning to section 54. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "personal-use property has the meaning assigned by section 54;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-248-TNG",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Cross-reference definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Records meaning assigned by section 41."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No added condition in this definition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Cross-reference does not override another rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded ITA-41-1."
+    }
+   },
+   "bilingual": "EN/FR both assign meaning to section 41. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "taxable net gain from dispositions of listed personal property has the meaning assigned by section 41;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-257",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Computation convention carried as definition under rule-shape contract."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act supplies the convention."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures negative algebraic-formula results being deemed nil, subject to a specific contrary provision."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures algebraic formula trigger and specific contrary-provision limit."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numerical threshold or amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula; this provision is a general computation convention."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Exception and deeming edges are attached to the provision containing those phrases; deeming target is subject matter."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No encoded term link required."
+    }
+   },
+   "bilingual": "EN/FR aligned: negative formula result deemed nil/zéro subject to contrary provision. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "Except as specifically otherwise provided, where an amount or a number is required under this Act to be determined or calculated by or in accordance with an algebraic formula, if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil.",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [
+     {
+      "words": "Except as specifically otherwise provided",
+      "field": "overrides",
+      "kind": "exception",
+      "target": "any provision of this Act that specifically provides otherwise"
+     },
+     {
+      "words": "it shall be deemed to be nil",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "a negative amount or number determined by an algebraic formula"
+     }
+    ],
+    "conditions": [
+     "the amount or number is determined by or in accordance with an algebraic formula",
+     "no provision specifically provides otherwise"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable to this record; formula is not typed.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-54-ACB",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Definition of adjusted cost base."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures depreciable and other-property branches, section 53 adjustment, reacquisition qualification, nil floor, and names capital cost/section 53 as outside-block terms."
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions field includes the contrary-provision qualification and nil floor but omits para. (c)’s reacquisition limitation. The statute says “where the property was reacquired after a previous disposition” and excludes a flow-through entity interest or share reacquired because of a s. 110.6(19) election."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Captures the nil floor; no other amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Exception edge and for-greater-certainty edge point to contrary provisions/section 53 outside this slice, and quote source phrases."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The rule uses the defined term “disposition” in its reacquisition branch, but links only property. ITA-248-DISP is encoded in this block and supplies the meaning of a “previous disposition”."
+    }
+   },
+   "bilingual": "EN/FR aligned on branches, reacquisition limitation, and nil floor. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "adjusted cost base to a taxpayer of any property at any time means, except as otherwise provided, (a) where the property is depreciable property of the taxpayer, the capital cost to the taxpayer of the property as of that time, and (b) in any other case, the cost to the taxpayer of the property adjusted, as of that time, in accordance with section 53,",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [
+     {
+      "words": "except as otherwise provided",
+      "field": "overrides",
+      "kind": "exception",
+      "target": "any provision of this Act that otherwise provides"
+     },
+     {
+      "words": "for greater certainty, where any property",
+      "field": "overrides",
+      "kind": "forGreaterCertainty",
+      "target": "53"
+     }
+    ],
+    "conditions": [
+     "except as otherwise provided",
+     "the adjusted cost base is never less than nil (para. (d))"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [
+    {
+     "what": "Capital cost and cost adjustments",
+     "where": "ITA ss. 13 and 53",
+     "limitsFields": [
+      "statement",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-54-CP",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Definition of capital property."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures depreciable property and the test for other property by hypothetical disposition outcome."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Non-depreciable property limitation is included in statement."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded property, disposition, capital-gain, and capital-loss definitions."
+    }
+   },
+   "bilingual": "EN/FR aligned. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "capital property of a taxpayer means (a) any depreciable property of the taxpayer, and (b) any property (other than depreciable property), any gain or loss from the disposition of which would, if the property were disposed of, be a capital gain or a capital loss, as the case may be, of the taxpayer;",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-54-LPP",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Definition of listed personal property."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act fixes the term."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures personal-use property, listed classes, and interests/rights."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No additional statutory condition omitted."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links to encoded personal-use-property definition."
+    }
+   },
+   "bilingual": "EN/FR aligned. NotChecked: no material divergence.",
+   "operativePhraseAccounting": {
+    "sourceQuote": "listed personal property of a taxpayer means the taxpayer’s personal-use property that is all or any portion of, or any interest in or right to — or, for civil law, any right in or to — any",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": "Not applicable; no typed formula.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-54-PUP",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Definition-rule convention; defines personal-use property."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The rule fixes what the Act term means; actor is the Act."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures taxpayer, partnership, debt, option, personal-use and enjoyment branches."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Para. (a) condition is stated; the other branches are stated in the rule statement."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numerical threshold."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula applies."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links property and disposition terms used by the rule."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "personal-use property of a taxpayer includes (a) property owned by the taxpayer that is used primarily for the personal use or enjoyment of the taxpayer or for the personal use or enjoyment of one or more individuals each of whom is",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [
+     "para. (a): the property is used primarily for personal use or enjoyment of the persons listed"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No formula or numeric boundary."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-54-PR",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Defines principal residence."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-rule convention; actor is the Act."
+    },
+    "statement": {
+     "verdict": "missing",
+     "reason": "The personal-trust no-other-designation branch is summarized as “no other property is designated … by a specified beneficiary or the beneficiary’s family unit,” omitting the enumerated family class and its child exceptions. In s.54(c.1)(iv), EN excludes a beneficiary’s child “who is in a common-law partnership”; FR’s « sauf un enfant marié ou âgé de 18 ans ou plus » omits that category."
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions list omits the separate personal-trust designation gate in para. (c.1), although the statement summarizes it. The statutory text begins that branch “where the taxpayer is a personal trust, unless” and requires the listed designation, beneficiary, trust-type, and no-other-designation tests; e.g., “no corporation (other than a registered charity) or partnership is beneficially interested in the trust at any time in the year”."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The 1/2 hectare, four preceding years, and age 18 thresholds match the text."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula applies."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subject-to edge points from s. 54 to encoded s. 54.1(1); each deeming edge originates on s. 54 and targets subject matter."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links the property term; the statement expressly marks additional in-definition labels and elections as unencoded."
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "sharedMeaning": "The texts share the child exceptions for married children and children aged 18 or older. EN additionally excludes a child in a common-law partnership; FR does not state that category, so the extra EN condition is not silently imported into the common meaning.",
+    "englishQuote": "a person who was such a beneficiary’s child (other than a child who was during that calendar year a married person or a person who is in a common-law partnership or a person 18 years or over)",
+    "frenchQuote": "par un enfant du bénéficiaire (sauf un enfant marié ou âgé de 18 ans ou plus au cours de cette année civile)",
+    "adjudication": "Fresh isolated text-only adjudication found a diverge-shared-meaning outcome; further contextual/legal resolution would require case-law material not included in this packet."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "principal residence of a taxpayer for a taxation year means a particular property that is a housing unit, a leasehold interest in a housing unit or a share of the capital stock of a co-operative housing corporation acquired for the sole purpose of acquiring the right to inhabit a housing unit owned by the corporation and that is owned, whether jointly with another person or otherwise, in the year by the taxpayer, if",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [
+     [
+      "land_allowance_hectares",
+      1,
+      2
+     ],
+     [
+      "para_d_preceding_years",
+      4,
+      1
+     ],
+     [
+      "age_threshold_years",
+      18,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "except that, subject to section 54.1, a particular property shall be considered not to be a taxpayer’s principal residence for a taxation year",
+      "field": "overrides",
+      "kind": "subjectTo",
+      "target": "54.1(1)"
+     },
+     {
+      "words": "the principal residence of a taxpayer for a taxation year shall be deemed to include",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "the land subjacent to the housing unit and contributing contiguous land"
+     },
+     {
+      "words": "the excess shall be deemed not to have contributed to the use and enjoyment of the housing unit as a residence unless the taxpayer establishes that it was necessary to such use and enjoyment",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "land exceeding 1/2 hectare"
+     },
+     {
+      "words": "shall be deemed to be property designated for the purposes of this definition by each specified beneficiary of the trust",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "a trust's designation under paragraph (c.1)"
+     }
+    ],
+    "conditions": [
+     "the property is a housing unit, a leasehold interest in a housing unit, or a qualifying co-operative housing corporation share",
+     "the property is owned, whether jointly with another person or otherwise, in the year by the taxpayer",
+     "the ordinary-habitation test of para. (a) or (a.1), or a s. 45(2) or 45(3) election under para. (b)",
+     "para. (c): for an individual, the property is designated in prescribed form and manner and no other property is designated for the year by the taxpayer's family unit as listed",
+     "para. (d): para. (b) does not extend the status to 4 or more preceding years",
+     "para. (e): land beyond 1/2 hectare is excluded unless the taxpayer establishes it was necessary to the use and enjoyment of the unit as a residence"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula; statutory numeric thresholds are stated in the rule."
+   },
+   "gapCalls": [
+    {
+     "what": "Personal-trust, specified-beneficiary, qualifying-individual and s.45 election definitions",
+     "where": "ITA ss. 45(2), 45(3), 108(1), 252 and the in-definition terms in s.54(c.1)",
+     "limitsFields": [
+      "statement",
+      "conditions",
+      "defLinks"
+     ]
+    },
+    {
+     "what": "Whether context or binding bilingual-interpretation case law resolves the additional English common-law-partnership child exclusion",
+     "where": "outside the official s.54(c.1)(iv) text packet; case law was not checked",
+     "limitsFields": [
+      "statement",
+      "conditions",
+      "bilingual"
+     ]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "For s.54(c.1)(iv), is a child in a common-law partnership excluded from the other-designation class?",
+     "readingA": "EN expressly excludes a child “who is in a common-law partnership” along with married and 18+ children.",
+     "readingB": "FR expressly excludes only a married child or one 18+; the shared textual common meaning is limited to those two categories.",
+     "adjudication": "Diverge-shared-meaning: the common child exception is married or 18+; the additional EN common-law category is recorded as a bilingual divergence and not imported into the shared meaning.",
+     "whatTurnsOnIt": "Whether the specified beneficiary’s child may make another principal-residence designation that prevents the trust’s designation."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-54-POD",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Defines proceeds of disposition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-rule convention; actor is the Act."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures included proceeds, repair-spending qualification, dividend exclusions, and their stated exceptions."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Records the repair-spending qualification; other inclusion/exclusion rules are in the statement."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numerical threshold."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula applies."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Notwithstanding edge is on the provision and targets any other provision of Part I, outside this slice."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links property."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "proceeds of disposition of property includes, (a) the sale price of property that has been sold,",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [
+     {
+      "words": "but notwithstanding any other provision of this Part, does not include",
+      "field": "overrides",
+      "kind": "notwithstanding",
+      "target": "any other provision of this Part"
+     }
+    ],
+    "conditions": [
+     "para. (f): damage compensation is excluded to the extent expended on repairing the damage within a reasonable time"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No formula or numeric boundary."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-54-SL",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Defines superficial loss."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-rule convention; actor is the Act."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures acquisition and end-of-period holding tests, exceptions, deemings, and identifies the unencoded affiliated-person rules."
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions list states the acquisition window and end-of-window holding test but omits who must acquire and the identity test. The provision requires that “the taxpayer or a person affiliated with the taxpayer acquires a property (in this definition referred to as the ‘substituted property’) that is, or is identical to, the particular property”."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The acquisition period is 30 days before through 30 days after; the stated exception window is 30 days."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula applies."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Both deeming edges originate on s. 54 and target subject matter, outside the provision graph."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links property, disposition, and capital loss."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "superficial loss of a taxpayer means the taxpayer’s loss from the disposition of a particular property where (a) during the period that begins 30 days before and ends 30 days after the disposition, the taxpayer or a person affiliated with the taxpayer acquires a property (in this definition referred to as the “substituted property”) that is, or is identical to, the particular property, and (b) at the end of that period, the taxpayer or a person affiliated with the taxpayer owns or had a right to acquire the substituted property,",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [
+     [
+      "window_days_before",
+      30,
+      1
+     ],
+     [
+      "window_days_after",
+      30,
+      1
+     ],
+     [
+      "exception_window_days",
+      30,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "a right to acquire a property (other than a right, as security only, derived from a mortgage, hypothec, agreement for sale or similar obligation) is deemed to be a property that is identical to the property",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "a right to acquire a property"
+     },
+     {
+      "words": "is, if the share was acquired before 2013, deemed to be a property that is identical to equity in the SIFT wind-up entity",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "a share of the capital stock of a SIFT wind-up corporation"
+     }
+    ],
+    "conditions": [
+     "the substituted property is acquired in the 61-day window from 30 days before to 30 days after the disposition",
+     "the substituted property is owned, or a right to acquire it held, at the end of that window",
+     "the disposition is not one of those excepted in paras. (c) to (h)"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula. Window check: day 30 is inside the stated period; day 31 beyond either endpoint is outside it."
+   },
+   "gapCalls": [
+    {
+     "what": "Affiliated-person status and detailed statutory exceptions",
+     "where": "ITA s. 251.1 and s. 54(c)–(j)",
+     "limitsFields": [
+      "statement",
+      "conditions",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-54.1-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Defines the treatment of a relocation year in the principal-residence lookback."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-rule convention; actor is the Act."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures unrelated employer, relocation, return-or-death conditions, and effect on s. 54(d)."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "States relocation, employer relationship, subsequent occupation deadline, and death alternative."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula applies."
+    },
+    "overrides": {
+     "verdict": "wrong",
+     "reason": "The edge’s recorded target “54” names a section rather than the subject matter deemed by this provision. The text deems a year “not to be a previous taxation year referred to in paragraph (d) of the definition principal residence in section 54”; under the rule-shape convention the target should be that previous-taxation-year status as a subject matter, with a deeming edge unencoded."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links the principal-residence rule and s. 54.1 property definition."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "A taxation year in which a taxpayer does not ordinarily inhabit the taxpayer’s property as a consequence of the relocation of the place of employment of the taxpayer or the taxpayer’s spouse or common-law partner while the taxpayer or the taxpayer’s spouse or common-law partner, as the case may be, is employed by an employer who is not a person to whom the taxpayer or the taxpayer’s spouse or common-law partner is related is deemed not to be a previous taxation year referred to in paragraph (d) of the definition principal residence in section 54 if",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [
+     {
+      "words": "is deemed not to be a previous taxation year referred to in paragraph (d) of the definition principal residence in section 54",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "54"
+     }
+    ],
+    "conditions": [
+     "the taxpayer does not ordinarily inhabit the property as a consequence of the relocation of the place of employment of the taxpayer or the spouse or common-law partner",
+     "the employer is not a person to whom the taxpayer or the spouse or common-law partner is related",
+     "the property is later ordinarily inhabited during the employment or before the end of the taxation year following the one in which it terminates, or the taxpayer dies during the employment"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula or numeric threshold."
+   },
+   "gapCalls": [
+    {
+     "what": "Employer relationship and the defined property scope",
+     "where": "ITA s. 54.1(2) and s. 252",
+     "limitsFields": [
+      "conditions",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-54.1-2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Defines property for s. 54.1."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-rule convention; actor is the Act."
+    },
+    "statement": {
+     "verdict": "wrong",
+     "reason": "The appended bilingual-divergence assertion is incorrect. EN says “at all times was at least 40 kilometres farther from the taxpayer’s or the taxpayer’s spouse’s or common-law partner’s new place of employment than was the taxpayer’s subsequent place or places of residence”; FR says “à tout moment, était plus éloigné d’au moins 40 kilomètres de son nouveau lieu d’emploi ou de celui de son époux ou conjoint de fait que de son ou ses lieux ultérieurs de résidence”. Both state the same comparison."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "States that the housing unit is at least 40 km farther from the new employment location than subsequent residence(s)."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The statutory threshold is at least 40 kilometres."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula applies."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No omitted definition link established from the rule-shape contract and provision at issue."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No divergence: both versions compare the employment location to the property and subsequent residence location(s), with a 40 km minimum."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "In this section, property , in relation to a taxpayer, means a housing unit",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [
+     [
+      "min_distance_km",
+      40,
+      1
+     ]
+    ],
+    "overrides": [],
+    "conditions": [
+     "the housing unit was at all times at least 40 kilometres farther from the new place of employment than the subsequent residence"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula; text threshold check: 39 km fails and 40 km meets the ‘at least’ threshold."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-38-AF",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Computation rule carried as definition under the documented convention."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act defines the taxpayer’s taxable capital gain."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "States the one-half computation and subject-to paragraphs (a.1)–(a.3)."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No separate conditions; subject-to reach is expressed by override edges."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Inclusion fraction is 1/2."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Formula 1/2 × capitalGain matches s. 38(a)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Three subjectTo edges originate at 38(a) and point to encoded rules 38(a.1), (a.2), and (a.3)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links capital gain, property, and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "subject to paragraphs (a.1) to (a.3), a taxpayer’s taxable capital gain for a taxation year from the disposition of any property is ½ of the taxpayer’s capital gain for the year from the disposition of the property",
+    "carriedBy": "statement",
+    "formula": {
+     "rate": [
+      "1/2",
+      {
+       "var": "capitalGain"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "inclusion_fraction",
+      1,
+      2
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "subject to paragraphs (a.1) to (a.3)",
+      "field": "overrides",
+      "kind": "subjectTo",
+      "target": "38(a.1)"
+     },
+     {
+      "words": "subject to paragraphs (a.1) to (a.3)",
+      "field": "overrides",
+      "kind": "subjectTo",
+      "target": "38(a.2)"
+     },
+     {
+      "words": "subject to paragraphs (a.1) to (a.3)",
+      "field": "overrides",
+      "kind": "subjectTo",
+      "target": "38(a.3)"
+     }
+    ],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "Fixed one-half rate, no threshold/comparator boundary; one-unit-past-threshold check does not apply."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-38-A1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Computation rule carried as definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Defines the taxpayer’s taxable capital gain for qualifying dispositions."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Summarizes the three gift cases and their operative conditions."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Names the three gift cases and the exclusive-consideration and 30-day conditions; detailed classes and estate/share terms are in the statement."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Gift within not more than 30 days after exchange matches the provision."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Zero result is stated in prose; no typed formula is necessary."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links property and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s taxable capital gain for a taxation year from the disposition of a property is equal to zero if (i) the disposition is the making of a gift to a qualified donee of a share, debt obligation or right listed on a designated stock exchange,",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [
+     [
+      "gift_window_days",
+      30,
+      1
+     ]
+    ],
+    "overrides": [],
+    "conditions": [
+     "one of the three gift cases in subparas. (i) to (iii) is met",
+     "subpara. (iii): no consideration other than the security, and the gift is made not more than 30 days after the exchange"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula. For the express timing limit, 30 days qualifies and 31 days does not."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-38-A2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Computation rule carried as definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Defines taxable capital gain for qualifying gift dispositions."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures direct and estate-gift cases, ecological property classes, and private-foundation exclusion."
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions field omits the separate deemed-disposition estate-gift branch and its s. 118.1(5.1) requirements, although the statement summarizes them. The statute distinguishes the second case with “the disposition is deemed by section 70 to have occurred” and a gift “to which subsection 118.1(5.1) applies”."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numerical threshold."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Zero result is stated in prose; no typed formula is necessary."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links property and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s taxable capital gain for a taxation year from the disposition of a property is equal to zero if (i) the disposition is the making of a gift to a qualified donee (other than a private foundation)",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [
+     "the donee is a qualified donee other than a private foundation",
+     "the property is described in s. 110.1(1)(d) or in the definition total ecological gifts in s. 118.1(1)"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No formula or numeric boundary."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-38-A3",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Computation rule carried as definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Defines the taxpayer’s taxable capital gain on the qualifying partnership disposition."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "States eligibility, lesser-of computation, cost/ACB terms, and amount adjustments."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Excludes prescribed interests and requires an exchange that would meet 38(a.1)(iii) if the partnership interest were a share."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The statutory fraction is 1/2."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Matches lesser(tcgUnadjusted, 1/2 × max(0, partnershipCost + acbAdditions − partnershipAcb))."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The formula input tcgUnadjusted is the taxable capital gain before the paragraph (a.3) adjustment, computed under encoded rule ITA-38-AF, but that link is absent. The provision describes “that taxable capital gain determined without reference to this paragraph”."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s taxable capital gain for a taxation year, from the disposition of an interest in a partnership (other than a prescribed interest in a partnership) that would be an exchange described in subparagraph (a.1)(iii) if the interest were a share in the capital stock of a corporation, is equal to the lesser of",
+    "carriedBy": "statement",
+    "formula": {
+     "lesser": [
+      {
+       "var": "tcgUnadjusted"
+      },
+      {
+       "rate": [
+        "1/2",
+        {
+         "excess": [
+          {
+           "add": [
+            {
+             "var": "partnershipCost"
+            },
+            {
+             "var": "acbAdditions"
+            }
+           ]
+          },
+          {
+           "var": "partnershipAcb"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "fraction",
+      1,
+      2
+     ]
+    ],
+    "overrides": [],
+    "conditions": [
+     "the partnership interest is not a prescribed interest",
+     "the disposition would be an exchange described in subpara. (a.1)(iii) if the interest were a share"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No comparator threshold; excess-operation check: equality and one unit below produce zero, one unit above produces one unit excess before the 1/2 rate."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-38-B",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Computation rule carried as definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act defines allowable capital loss."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Matches one-half of capital loss."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No additional condition in s. 38(b)."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Inclusion fraction is 1/2."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Formula 1/2 × capitalLoss matches s. 38(b)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links capital loss, property, and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s allowable capital loss for a taxation year from the disposition of any property is 1/2 of the taxpayer’s capital loss for the year from the disposition of that property;",
+    "carriedBy": "statement",
+    "formula": {
+     "rate": [
+      "1/2",
+      {
+       "var": "capitalLoss"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "inclusion_fraction",
+      1,
+      2
+     ]
+    ],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "Fixed one-half rate; no threshold boundary."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-38-C",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Computation rule carried as definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The Act defines allowable business investment loss."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Matches one-half of business investment loss."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No additional condition in s. 38(c)."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Inclusion fraction is 1/2."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Formula 1/2 × businessInvestmentLoss matches s. 38(c)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links business investment loss, property, and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s allowable business investment loss for a taxation year from the disposition of any property is 1/2 of the taxpayer’s business investment loss for the year from the disposition of that property.",
+    "carriedBy": "statement",
+    "formula": {
+     "rate": [
+      "1/2",
+      {
+       "var": "businessInvestmentLoss"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "inclusion_fraction",
+      1,
+      2
+     ]
+    ],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "Fixed one-half rate; no threshold boundary."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-39-1A",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Defines capital gain for purposes of the Act."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-rule convention; actor is the Act."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures Subdivision c gain, s. 3 income-account limit, and enumerated property exclusions."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "States the Subdivision c determination, income-account carve-out, and excluded property classes."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numerical threshold."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links gain determination, property, and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s capital gain for a taxation year from the disposition of any property is the taxpayer’s gain for the year determined under this Subdivision (to the extent of the amount thereof that would not, if section 3 were read without reference to the expression “other than a taxable capital gain from the disposition of a property” in paragraph 3(a) and without reference to paragraph 3(b), be included in computing the taxpayer’s income for the year or any other taxation year) from the disposition of any property of the taxpayer other than",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [
+     "the gain is determined under Subdivision c",
+     "only to the extent the gain would not be included in income on the s. 3 reading described (the income-account carve-out)",
+     "the property is not one of those excluded by subparas. (i.1) to (v)"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula or numeric boundary."
+   },
+   "gapCalls": [
+    {
+     "what": "Section 3 income computation and excluded resource/insurance/timber/environmental property definitions",
+     "where": "ITA ss. 3, 39(1)(a)(i.1)–(v), and external statutes",
+     "limitsFields": [
+      "statement",
+      "conditions",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-39-1B",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Defines capital loss for purposes of the Act."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-rule convention; actor is the Act."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures Subdivision c loss, income-deductibility limit, and property exclusions."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "States Subdivision c determination, income deduction limit, and depreciable/excluded property carve-outs."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numerical threshold."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links loss determination, property, and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s capital loss for a taxation year from the disposition of any property is the taxpayer’s loss for the year determined under this Subdivision",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [
+     "the loss is determined under Subdivision c",
+     "only to the extent the loss would not be deductible in income on the s. 3 reading described",
+     "the property is not depreciable property or property described in subparas. 39(1)(a)(ii) to (iii) and (v)"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula or numeric boundary."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-39-1C",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Defines business investment loss."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-rule convention; actor is the Act."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures qualifying post-1977 share/debt losses and statutory reductions; reduction details are identified in prose."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Statement carries the post-1977, s. 50(1)/arm’s-length, qualifying property, debtor, and reduction conditions."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Post-1977 condition matches the statutory date limit."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "‘Amount, if any, by which’ is represented by floored excess(qualifyingCapitalLoss, bilReductions)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override is stated."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links capital loss, ACB, property, and disposition used by the rule."
+    }
+   },
+   "bilingual": {
+    "result": "shared meaning",
+    "reason": "No material EN/FR divergence identified."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s business investment loss for a taxation year from the disposition of any property is the amount, if any, by which the taxpayer’s capital loss for the year from a disposition after 1977",
+    "carriedBy": "statement",
+    "formula": {
+     "excess": [
+      {
+       "var": "qualifyingCapitalLoss"
+      },
+      {
+       "var": "bilReductions"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [
+     "the disposition is after 1977, and either s. 50(1) applies to it or it is to a person dealing at arm's length with the taxpayer",
+     "the property is a share of a small business corporation, or a debt owed by a Canadian-controlled private corporation as described in subpara. (iv)",
+     "subpara. (iv) excludes, where the taxpayer is a corporation, a debt owed by a corporation with which it does not deal at arm's length",
+     "subpara. (vi) does not apply to a share or substituted share acquired after 1971 from a person with whom the taxpayer was dealing at arm's length"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No comparator threshold; excess check: equal or larger reductions give zero, one unit more qualifying loss gives one unit business investment loss."
+   },
+   "gapCalls": [
+    {
+     "what": "Small business corporation, Canadian-controlled private corporation, and arm’s-length status",
+     "where": "ITA ss. 50, 251 and 125(7)",
+     "limitsFields": [
+      "statement",
+      "conditions",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-39-1.1B",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "This is a computation and deeming provision, carried as definition under the rule-shape convention."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subsection names an individual other than a trust; “the Act” correctly marks the carried computation rule."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It captures paras. (a) and (b), A/B/C and the $200 amount, and identifies para. (c) as the separate rule."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The three conditions track the individual exclusion, post-1971 non-Canadian-currency fluctuation, and otherwise-capital-gain-or-loss tests in the chapeau."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The typed expression uses C = $200, matching the amount assigned by para. (b)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "A − (B + C) is represented as excess(fxGains, fxLosses + 200); nil treatment is separately attributed to s. 257 in prose."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The edges record para. (a)’s exclusion from s. 39(1) and para. (b)’s deeming; the same exception phrase supports both capital-gain and capital-loss provisions."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The shared subsection also excludes particular losses otherwise governed by s. 39(1), but this rule links only the encoded capital-gain definition. The text applies to “any of the particular gains or losses”; link ITA-39-1B as well as ITA-39-1A."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "the amount determined by the following formula is deemed to be a capital gain of the individual for the year from the disposition of currency other than Canadian currency:",
+    "carriedBy": "statement",
+    "formula": {
+     "excess": [
+      {
+       "var": "fxGains"
+      },
+      {
+       "add": [
+        {
+         "var": "fxLosses"
+        },
+        {
+         "lit": "200"
+        }
+       ]
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "C_dollars",
+      200,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "subsection (1) does not apply to any of the particular gains or losses",
+      "field": "overrides",
+      "kind": "exception",
+      "target": "39(1)(a)"
+     },
+     {
+      "words": "subsection (1) does not apply to any of the particular gains or losses",
+      "field": "overrides",
+      "kind": "exception",
+      "target": "39(1)(b)"
+     },
+     {
+      "words": "the amount determined by the following formula is deemed to be a capital gain of the individual for the year from the disposition of currency other than Canadian currency",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "a capital gain of the individual from the disposition of currency other than Canadian currency"
+     }
+    ],
+    "conditions": [
+     "the taxpayer is an individual other than a trust",
+     "the gains or losses arise from fluctuations after 1971 in the value of a currency other than Canadian currency",
+     "the gains or losses would, in the absence of s. 39(1.1), be capital gains or losses under s. 39(1)"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-39-1.1C",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection defines a deemed computed amount, which belongs under definition."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subsection deems the amount for the individual; “the Act” fits this computation rule."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It states para. (c)’s D/E/F calculation and identifies the matching chapeau conditions and s. 257 treatment."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The individual and common chapeau conditions apply to para. (c), including the currency-fluctuation and otherwise-capital tests."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "F is the statutory $200 deduction in para. (c)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "D − (E + F) is encoded with losses as the minuend, gains plus $200 as the subtrahend, and the nil result addressed by s. 257."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The edge is a para. (c) deeming edge to the capital-loss subject matter, correctly marked outside the encoded provision set."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The shared subsection also excludes particular gains otherwise governed by s. 39(1), but this rule links only the encoded capital-loss definition. The text applies to “any of the particular gains or losses”; link ITA-39-1A as well as ITA-39-1B."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "the amount determined by the following formula is deemed to be a capital loss of the individual for the year from the disposition of currency other than Canadian currency:",
+    "carriedBy": "statement",
+    "formula": {
+     "excess": [
+      {
+       "var": "fxLosses"
+      },
+      {
+       "add": [
+        {
+         "var": "fxGains"
+        },
+        {
+         "lit": "200"
+        }
+       ]
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "F_dollars",
+      200,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "the amount determined by the following formula is deemed to be a capital loss of the individual for the year from the disposition of currency other than Canadian currency",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "a capital loss of the individual from the disposition of currency other than Canadian currency"
+     }
+    ],
+    "conditions": [
+     "the taxpayer is an individual other than a trust",
+     "the conditions of the s. 39(1.1) chapeau are met"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-40-1A",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 40(1)(a) computes the statutory gain amount, carried as definition under the computation convention."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The provision computes a taxpayer’s gain; “the Act” is the defined computation’s actor."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It includes both disposal-in-year and prior-disposal branches and marks that the typed formula covers only the first branch."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The conditions distinguish the two statutory timing branches and limit outlays to those made for making the disposition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "There are no fixed dollar amounts or rates in the encoded subparagraph (i) branch."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The in-year branch subtracts ACB and qualifying outlays from proceeds, then subtracts the claimed reserve; the earlier-disposition branch remains in the statement."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The “Except as otherwise expressly provided in this Part” exception sits on the chapeau rule and targets this Part outside the slice."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The rule uses the reserve claimed under the encoded rule ITA-40-1A3 but does not link it. EN s. 40(1)(a)(ii) refers to “the amount, if any, claimed by the taxpayer under subparagraph 40(1)(a)(iii)”; the provision’s reserve input is computed under that encoded paragraph."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s gain for a taxation year from the disposition of any property is the amount, if any, by which (i) if the property was disposed of in the year, the amount, if any, by which the taxpayer’s proceeds of disposition exceed the total of the adjusted cost base to the taxpayer of the property immediately before the disposition and any outlays and expenses to the extent that they were made or incurred by the taxpayer for the purpose of making the disposition, or",
+    "carriedBy": "statement",
+    "formula": {
+     "excess": [
+      {
+       "excess": [
+        {
+         "var": "proceeds"
+        },
+        {
+         "add": [
+          {
+           "var": "acb"
+          },
+          {
+           "var": "outlays"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "var": "reserveClaimed"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [],
+    "overrides": [
+     {
+      "words": "Except as otherwise expressly provided in this Part",
+      "field": "overrides",
+      "kind": "exception",
+      "target": "this Part"
+     }
+    ],
+    "conditions": [
+     "subpara. (i) applies where the property was disposed of in the year; subpara. (ii) where it was disposed of before the year",
+     "outlays and expenses count only to the extent made or incurred for the purpose of making the disposition"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-40-1A3",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The taxpayer may claim a deduction, so permission is the correct rule kind."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The statutory claimant is the taxpayer."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It states the deduction, filing distinction, payable-proceeds reserve ceiling, and 1/5-times-years ceiling."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The filing condition distinguishes individuals other than trusts from other taxpayers; the reserve must concern proceeds payable after year-end."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The typed ceiling uses statutory 1/5 and 4, before the read-as substitutions in subsections (1.1)–(1.4)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The lesser of reasonable reserve and 1/5 of disposition gain times max(4 − years, 0) matches clauses (C) and (D)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The shared “subject to subsections (1.1) to (1.4)” phrase correctly points to encoded (1.1) and the remaining external provisions."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The formula input dispositionGain is determined by encoded rule ITA-40-1A, but that link is absent. The text caps the reserve at “1/5 of the amount determined under subparagraph 40(1)(a)(i)”."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "such amount as the taxpayer may claim (A) in the case of an individual (other than a trust) in prescribed form filed with the taxpayer’s return of income under this Part for the year, and (B) in any other case, in the taxpayer’s return of income under this Part for the year, as a deduction, not exceeding the lesser of",
+    "carriedBy": "statement",
+    "formula": {
+     "lesser": [
+      {
+       "var": "reasonableReserve"
+      },
+      {
+       "mul": [
+        {
+         "rate": [
+          "1/5",
+          {
+           "var": "dispositionGain"
+          }
+         ]
+        },
+        {
+         "excess": [
+          {
+           "lit": "4"
+          },
+          {
+           "var": "yearsAfterDisposition"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "reserve_fraction",
+      1,
+      5
+     ],
+     [
+      "reserve_years",
+      4,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "subject to subsections (1.1) to (1.4)",
+      "field": "overrides",
+      "kind": "subjectTo",
+      "target": "40(1.1)"
+     },
+     {
+      "words": "subject to subsections (1.1) to (1.4)",
+      "field": "overrides",
+      "kind": "subjectTo",
+      "target": "40(1.2) to (1.4)"
+     }
+    ],
+    "conditions": [
+     "an individual other than a trust claims in prescribed form filed with the return of income for the year; any other taxpayer claims in the return",
+     "the reserve relates to proceeds payable to the taxpayer after the end of the year"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [
+    {
+     "what": "Reasonableness of reserve and timing of proceeds",
+     "where": "s. 40(1)(a)(iii) statutory phrase; case-specific facts outside the encoded rule",
+     "limitsFields": [
+      "conditions",
+      "formula"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-40-1B",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 40(1)(b) computes a loss, carried as definition under the computation convention."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The loss is the taxpayer’s; “the Act” correctly identifies the statutory computation."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It states the in-year loss formula and the statutory nil result for any other case."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The in-year/otherwise split and the disposition-purpose limit on outlays track subparas. (i) and (ii)."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No fixed amount or rate appears in the loss computation."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The in-year loss is ACB plus eligible outlays exceeding proceeds; the other-case nil branch is stated in prose."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The s. 40(1) chapeau exception is carried on ITA-40-1A, where the quoted exception words occur."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The links cover proceeds, adjusted cost base, property, and disposition, the defined concepts used in the loss calculation."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s loss for a taxation year from the disposition of any property is, (i) if the property was disposed of in the year, the amount, if any, by which the total of the adjusted cost base to the taxpayer of the property immediately before the disposition and any outlays and expenses to the extent that they were made or incurred by the taxpayer for the purpose of making the disposition, exceeds the taxpayer’s proceeds of disposition of the property, and (ii) in any other case, nil.",
+    "carriedBy": "statement",
+    "formula": {
+     "excess": [
+      {
+       "add": [
+        {
+         "var": "acb"
+        },
+        {
+         "var": "outlays"
+        }
+       ]
+      },
+      {
+       "var": "proceeds"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [
+     "subpara. (i) applies where the property was disposed of in the year; otherwise the loss is nil",
+     "outlays and expenses count only to the extent made or incurred for the purpose of making the disposition"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-40-1.1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "This subsection rewrites the reserve computation and is carried as a definition/computation rule."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The rule changes how a taxpayer’s reserve is computed; “the Act” is appropriate."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It identifies the 1/10 and 9 substitutions and includes the child-transfer and qualifying-property requirements."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The conditions capture transfer to the child, Canadian residence immediately before disposition, and the statutory property classes."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The replacement fraction 1/10 and replacement year count 9 match the read-as text."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The substituted ceiling is the lesser of reasonable reserve and 1/10 of gain times max(9 − years after disposition, 0)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The quoted read-as substitution is an exception-style rewriting edge on the rewriting provision and points to encoded subpara. 40(1)(a)(iii)."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The substituted ceiling is applied to the reserve computation in encoded rule ITA-40-1A3, but that dependency is not linked. The text says “In computing the amount that a taxpayer may claim under subparagraph (1)(a)(iii) … that subparagraph shall be read”."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "In computing the amount that a taxpayer may claim under subparagraph (1)(a)(iii) in computing the taxpayer’s gain from the disposition of a property, that subparagraph shall be read as if the references in that subparagraph to “1/5” and “4” were references to “1/10” and “9” respectively, if,",
+    "carriedBy": "statement",
+    "formula": {
+     "lesser": [
+      {
+       "var": "reasonableReserve"
+      },
+      {
+       "mul": [
+        {
+         "rate": [
+          "1/10",
+          {
+           "var": "dispositionGain"
+          }
+         ]
+        },
+        {
+         "excess": [
+          {
+           "lit": "9"
+          },
+          {
+           "var": "yearsAfterDisposition"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "reserve_fraction",
+      1,
+      10
+     ],
+     [
+      "reserve_years",
+      9,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "that subparagraph shall be read as if the references in that subparagraph to “1/5” and “4” were references to “1/10” and “9” respectively",
+      "field": "overrides",
+      "kind": "exception",
+      "target": "40(1)(a)(iii)"
+     }
+    ],
+    "conditions": [
+     "the property was disposed of by the taxpayer to the taxpayer's child",
+     "the child was resident in Canada immediately before the disposition",
+     "the property is one of the farm, fishing or qualified small business corporation properties listed in para. (c)"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [
+    {
+     "what": "Child and farm/fishing/family-corporation property definitions",
+     "where": "ITA ss. 70(10), 110.6(1), 125(7), and 252",
+     "limitsFields": [
+      "statement",
+      "conditions",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-40-2A",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph bars a reserve claim in specified cases, so prohibition is apt."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The paragraph restricts the taxpayer’s reserve claim."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It states all three statutory disqualifying cases: residence/exemption, controlled corporate purchaser, and majority-interest partnership purchaser."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Each condition tracks its paragraph: timing and status, post-sale corporate control, or post-sale majority partnership interest."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision contains no numerical amount or rate."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic formula is stated; the paragraph operates as a categorical bar."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The English XML says “Notwithstanding subsection 40(1)” and “subparagraph 40(1)(a)(iii) does not apply to permit a taxpayer to claim any amount”; both quoted edges match the operative text."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The links point to the reserve rule being barred and the property concept needed to identify the sale."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "subparagraph 40(1)(a)(iii) does not apply to permit a taxpayer to claim any amount under that subparagraph in computing a gain for a taxation year if",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [
+     {
+      "words": "Notwithstanding subsection 40(1)",
+      "field": "overrides",
+      "kind": "notwithstanding",
+      "target": "40(1)(a)"
+     },
+     {
+      "words": "subparagraph 40(1)(a)(iii) does not apply to permit a taxpayer to claim any amount under that subparagraph",
+      "field": "overrides",
+      "kind": "exception",
+      "target": "40(1)(a)(iii)"
+     }
+    ],
+    "conditions": [
+     "subpara. (i): non-residence or tax exemption at the end of the year or at any time in the following year",
+     "subpara. (ii): a purchaser corporation in the described control relationship immediately after the sale",
+     "subpara. (iii): a purchaser partnership of which the taxpayer is a majority-interest partner immediately after the sale"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-40-2B",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) defines the special principal-residence gain computation."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The special gain is computed for an individual taxpayer."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It explains A, B, C and D, including the acquisition-date rule, and flags the detailed D computation as prose-only."
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions omit two D gates and the B acquisition-year residency gate. EN limits D to an election by “the taxpayer or the taxpayer’s spouse or common-law partner” and property or an interest/right “owned, immediately before the disposition, by the taxpayer”; FR gives the same limits: « le contribuable ou son époux ou conjoint de fait a fait le choix » and « dont le contribuable était propriétaire immédiatement avant la disposition ». B’s extra one also applies only if resident in Canada in the year including acquisition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The one-year increment, 4/3 and 1.1 election multiplier are the fixed numerical components described in the provision."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "A − (A × B/C) − D is represented by subtracting the prorated gain and election reduction; B/C is explicitly supplied as a ratio because variable division is unavailable."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "“Notwithstanding subsection 40(1)” is the paragraph’s exact chapeau and the edge points to the general gain computation it displaces."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links cover principal residence, general gain, nil treatment, property, and disposition concepts used in the special calculation."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "where the taxpayer is an individual, the taxpayer’s gain for a taxation year from the disposition of a property that was the taxpayer’s principal residence at any time after the date (in this section referred to as the “acquisition date”) that is the later of December 31, 1971 and the day on which the taxpayer last acquired or reacquired it, as the case may be, is the amount determined by the formula",
+    "carriedBy": "statement",
+    "formula": {
+     "excess": [
+      {
+       "var": "prGain"
+      },
+      {
+       "add": [
+        {
+         "mul": [
+          {
+           "var": "prGain"
+          },
+          {
+           "var": "prFraction"
+          }
+         ]
+        },
+        {
+         "var": "electionReduction"
+        }
+       ]
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "B_plus_one_years",
+      1,
+      1
+     ],
+     [
+      "D_fraction",
+      4,
+      3
+     ],
+     [
+      "D_fmv_multiplier",
+      11,
+      10
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "Notwithstanding subsection 40(1)",
+      "field": "overrides",
+      "kind": "notwithstanding",
+      "target": "40(1)(a)"
+     }
+    ],
+    "conditions": [
+     "the taxpayer is an individual",
+     "the property was the taxpayer's principal residence at any time after the acquisition date",
+     "B counts only taxation years for which the property is the principal residence and during which the taxpayer was resident in Canada",
+     "D is nil unless the acquisition date is before February 23, 1994 and a s. 110.6(19) election was made in respect of the property or an interest or right in it"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [
+    {
+     "what": "Election-based D computation and taxation-year ownership/residency inputs",
+     "where": "ITA ss. 110.6(19), 110.6(21), 249 and related election provisions",
+     "limitsFields": [
+      "statement",
+      "conditions",
+      "formula"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-40-2C",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (c) defines a special gain computation for qualifying farm land."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The paragraph applies to an individual taxpayer."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It states the non-election split computation and the elected whole-land computation, marking the latter as the typed branch."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The individual, farm-use land containing a former principal residence, and prescribed election requirements match the text."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The elected computation subtracts $1,000 plus $1,000 for each counted residence year."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The elected branch is land gain less the statutory base amount and per-year amount; ordinary subtraction is preserved without an added floor."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The exact “Notwithstanding subsection 40(1)” chapeau supports the edge to the general gain rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The links identify principal residence, paragraph (b), general gain, property, disposition and property terms used in the rule."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "where the taxpayer is an individual, the taxpayer’s gain for a taxation year from the disposition of land used in a farming business carried on by the taxpayer that includes property that was at any time the taxpayer’s principal residence is",
+    "carriedBy": "statement",
+    "formula": {
+     "sub": [
+      {
+       "var": "landGain"
+      },
+      {
+       "add": [
+        {
+         "lit": "1000"
+        },
+        {
+         "mul": [
+          {
+           "lit": "1000"
+          },
+          {
+           "var": "prYears"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "base_dollars",
+      1000,
+      1
+     ],
+     [
+      "per_year_dollars",
+      1000,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "Notwithstanding subsection 40(1)",
+      "field": "overrides",
+      "kind": "notwithstanding",
+      "target": "40(1)(a)"
+     }
+    ],
+    "conditions": [
+     "the taxpayer is an individual",
+     "the land was used in a farming business carried on by the taxpayer and includes property that was at any time the taxpayer's principal residence",
+     "subpara. (ii) applies only if the taxpayer so elects in prescribed manner in respect of the land"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [
+    {
+     "what": "Farming-business and land-use facts used by the election",
+     "where": "s. 40(2)(c) and external business/property provisions",
+     "limitsFields": [
+      "conditions",
+      "formula"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-40-2G",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (g) makes specified losses nil to the stated extent, a prohibition-style restriction."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The paragraph restricts a taxpayer’s loss."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It includes the four loss categories, their stated exceptions, and the foreign-affiliate excluded-property carve-out."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The extent limit and personal-use, debt, registered-plan beneficiary, and RRSP annuitant exceptions are represented."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The only numerical threshold is the 60-day annuitant period, which is recorded."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "There is no arithmetic formula; “nil to the extent” is a categorical statutory effect."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The English XML chapeau says “Notwithstanding subsection 40(1)”; the edge targets the encoded general loss rule."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The links cover superficial loss, personal-use property, listed personal property, capital property, the general loss rule, property and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "a taxpayer’s loss, if any, from the disposition of a property",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [
+     [
+      "annuitant_window_days",
+      60,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "Notwithstanding subsection 40(1)",
+      "field": "overrides",
+      "kind": "notwithstanding",
+      "target": "40(1)(b)"
+     }
+    ],
+    "conditions": [
+     "only to the extent the loss is one of those described in subparas. (i) to (iv)",
+     "subpara. (iii) excludes listed personal property and a debt referred to in s. 50(2)",
+     "subpara. (iv)(A): the taxpayer is a beneficiary, or becomes one immediately after the disposition",
+     "subpara. (iv)(B): the annuitant test runs to 60 days after the end of the taxation year"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [
+    {
+     "what": "Excluded property, debt-loss exceptions, and registered-plan terms",
+     "where": "ITA ss. 50, 95(1), 110.1, 118.1, 146, 146.2, 146.3, 146.4, 146.6 and 147",
+     "limitsFields": [
+      "statement",
+      "conditions",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-41-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The provision defines taxable net gain by a fixed fraction of another computed amount."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The taxable net gain belongs to the taxpayer."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It states the 1/2 inclusion of the s. 41(2) net gain from listed personal property dispositions."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The listed-personal-property disposition and taxation-year scope are stated; no additional carve-out appears in s. 41(1)."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The one-half inclusion fraction matches the statutory text."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "One-half of the net gain from subsection (2) is the exact computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (1) states no override edge."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The links identify the net-gain computation, listed personal property, and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "For the purposes of this Part, a taxpayer’s taxable net gain for a taxation year from dispositions of listed personal property is 1/2 of the amount determined under subsection 41(2) to be the taxpayer’s net gain for the year from dispositions of such property.",
+    "carriedBy": "statement",
+    "formula": {
+     "rate": [
+      "1/2",
+      {
+       "var": "netGain"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "inclusion_fraction",
+      1,
+      2
+     ]
+    ],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-41-2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection computes net gain from listed personal property dispositions."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The statutory amount is the taxpayer’s net gain."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It captures current gains/losses, carryover losses, ordering and cap limitations, and the excluded cultural-property category."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The conditions state the 7 preceding/3 following year windows, prior deduction limit, oldest-first ordering and para. (a) cap."
+    },
+    "amounts": {
+     "verdict": "wrong",
+     "reason": "The year labels are reversed: the statute permits listed personal property losses from “the 7 taxation years immediately preceding and the 3 taxation years immediately following the taxation year”. The amounts field instead assigns 3 to carryback and 7 to carryforward."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The formula subtracts claimed carried losses from current net gains and caps that deduction at the para. (a) amount."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (2) states no override edge."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The rule expressly excludes property described in encoded rule ITA-39-1A, but does not link that rule. The EN phrase is “other than property described in subparagraph 39(1)(a)(i.1)”; the FR is “à l’exclusion des biens visés par le sous-alinéa 39(1)a)(i.1)”."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "A taxpayer’s net gain for a taxation year from dispositions of listed personal property is an amount determined as follows:",
+    "carriedBy": "statement",
+    "formula": {
+     "sub": [
+      {
+       "excess": [
+        {
+         "var": "lppGains"
+        },
+        {
+         "var": "lppLosses"
+        }
+       ]
+      },
+      {
+       "lesser": [
+        {
+         "var": "lppLossClaim"
+        },
+        {
+         "excess": [
+          {
+           "var": "lppGains"
+          },
+          {
+           "var": "lppLosses"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "carryback_years",
+      3,
+      1
+     ],
+     [
+      "carryforward_years",
+      7,
+      1
+     ]
+    ],
+    "overrides": [],
+    "conditions": [
+     "carried losses come only from the 7 taxation years immediately preceding and the 3 immediately following the year",
+     "subpara. (b)(i): a loss is deductible only to the extent it exceeds the amounts already deducted in respect of it for preceding years",
+     "subpara. (b)(ii): earlier years' losses are deducted first",
+     "subpara. (b)(iii): no deduction beyond the para. (a) amount for the year"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [
+    {
+     "what": "Taxation-year definitions and the disposition/gain/loss character of external transactions",
+     "where": "ITA ss. 39, 40 and 249",
+     "limitsFields": [
+      "statement",
+      "conditions",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-41-3",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Subsection (3) defines the listed-personal-property loss amount."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The defined loss is attributed to the taxpayer."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It defines loss as losses exceeding gains and excludes the specified subparagraph 39(1)(a)(i.1) property from gains."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The taxation-year and listed-personal-property scope follows the definition; the gains exclusion is stated explicitly."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No fixed amount or rate appears in the loss definition."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Losses exceeding gains is encoded as excess(lppLosses, lppGains), with a zero floor matching “amount, if any”."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (3) states no override edge."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The rule expressly excludes property described in encoded rule ITA-39-1A, but does not link that rule. The EN phrase is “other than property described in subparagraph 39(1)(a)(i.1)”; the FR is “à l’exclusion des biens visés au sous-alinéa 39(1)a)(i.1)”."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "listed-personal-property loss of a taxpayer for a taxation year means the amount, if any, by which the total of the taxpayer’s losses for the year from dispositions of listed personal property exceeds the total of the taxpayer’s gains for the year from dispositions of listed personal property, other than property described in subparagraph 39(1)(a)(i.1).",
+    "carriedBy": "statement",
+    "formula": {
+     "excess": [
+      {
+       "var": "lppLosses"
+      },
+      {
+       "var": "lppGains"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-46-1A",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (a) deems an adjusted cost base amount for the Subdivision c computation."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The deeming applies to the taxpayer’s personal-use property."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It states the $1,000 ACB floor and explicitly leaves paragraph (b)’s proceeds rule to the companion record."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The personal-use property requirement and excluded-property gift-circumstances carve-out match the s. 46(1) chapeau."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The statutory floor is $1,000."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The deemed ACB is the greater of $1,000 and the otherwise-determined ACB."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The paragraph (a) deeming edge targets the ACB subject matter, not another provision, and is marked unencoded."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links cover personal-use property, excluded property, adjusted cost base, and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "the adjusted cost base to the taxpayer of the property immediately before the disposition shall be deemed to be the greater of $1,000 and the amount otherwise determined to be its adjusted cost base to the taxpayer at that time;",
+    "carriedBy": "statement",
+    "formula": {
+     "greater": [
+      {
+       "lit": "1000"
+      },
+      {
+       "var": "acb"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "floor_dollars",
+      1000,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "the adjusted cost base to the taxpayer of the property immediately before the disposition shall be deemed to be the greater of $1,000 and the amount otherwise determined to be its adjusted cost base to the taxpayer at that time",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "the adjusted cost base of the personal-use property"
+     }
+    ],
+    "conditions": [
+     "the property disposed of is personal-use property of the taxpayer",
+     "it is not excluded property disposed of in the gift circumstances listed"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-46-1B",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) deems the proceeds amount for Subdivision c."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The proceeds are the taxpayer’s proceeds on disposition of the personal-use property."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It states paragraph (b)’s $1,000 proceeds floor in the same s. 46(1) circumstances as paragraph (a)."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The personal-use property test and excluded-property gift carve-out are shared from the subsection chapeau."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The statutory proceeds floor is $1,000."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The deemed proceeds are the greater of $1,000 and otherwise-determined proceeds."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The paragraph (b) deeming edge targets the proceeds subject matter and is properly outside the encoded-provision set."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links cover personal-use property, excluded property, proceeds, and disposition."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "the taxpayer’s proceeds of disposition of the property shall be deemed to be the greater of $1,000 and the taxpayer’s proceeds of disposition of the property otherwise determined.",
+    "carriedBy": "statement",
+    "formula": {
+     "greater": [
+      {
+       "lit": "1000"
+      },
+      {
+       "var": "proceeds"
+      }
+     ]
+    },
+    "formulaField": "formula",
+    "amounts": [
+     [
+      "floor_dollars",
+      1000,
+      1
+     ]
+    ],
+    "overrides": [
+     {
+      "words": "the taxpayer’s proceeds of disposition of the property shall be deemed to be the greater of $1,000 and the taxpayer’s proceeds of disposition of the property otherwise determined",
+      "field": "overrides",
+      "kind": "deeming",
+      "target": "the proceeds of disposition of the personal-use property"
+     }
+    ],
+    "conditions": [
+     "the property disposed of is personal-use property of the taxpayer",
+     "it is not excluded property disposed of in the gift circumstances listed"
+    ],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "ITA-46-5",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Subsection (5) defines the term “excluded property” for section 46."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The definition is framed as excluded property of a taxpayer."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "It includes acquisition by the taxpayer or non-arm’s-length person and the promoted arrangement/plan/scheme connected to a qualifying gift."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The reasonable-conclusion tests for the acquisition connection and anticipated gift are both included."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The definition contains no numeric threshold or rate."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula applies to this term definition."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (5) defines a term and states no override edge."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Property is the only linked defined term used by this definition."
+    }
+   },
+   "bilingual": {
+    "result": "versions agree",
+    "reason": "English and French meanings were compared against the official provisions."
+   },
+   "operativePhraseAccounting": {
+    "sourceQuote": "For the purpose of this section, excluded property of a taxpayer means property acquired by the taxpayer, or by a person with whom the taxpayer does not deal at arm’s length,",
+    "carriedBy": "statement",
+    "formula": null,
+    "formulaField": "not applicable",
+    "amounts": [],
+    "overrides": [],
+    "conditions": [],
+    "review": "The complete source provision in the attached packet was checked for scope limits, exceptions, thresholds, and deeming/override phrases; each is represented in the named field(s) above or captured as a finding."
+   },
+   "formulaBoundary": {
+    "result": "not applicable",
+    "reason": "No typed formula boundary applies."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  }
+ ],
+ "notChecked": [
+  "case law",
+  "guidance divergence",
+  "provisions outside the closure",
+  "versions after the pinned date"
+ ],
+ "checkedMenu": [
+  "French version"
+ ],
+ "summaryCounts": {
+  "ok": 348,
+  "wrong": 4,
+  "missing": 16,
+  "contestable": 0
+ },
+ "disagreementsWithPriorRuns": [
+  {
+   "rule": "ITA-248-DISP",
+   "field": "statement",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-248-DISP",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54-ACB",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54-ACB",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54-PR",
+   "field": "statement",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54-SL",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54.1-1",
+   "field": "overrides",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54.1-2",
+   "field": "statement",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-38-A3",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-39-1.1B",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-39-1.1C",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-40-1A",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-40-1A3",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-40-1.1",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-40-2A",
+   "field": "kind",
+   "thisRun": "ok",
+   "priorRun": "contestable",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-41-2",
+   "field": "amounts",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10"
+  },
+  {
+   "rule": "ITA-248-DISP",
+   "field": "statement",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-248-DISP",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54-ACB",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54-ACB",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54-PR",
+   "field": "statement",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54-PR",
+   "field": "bilingual",
+   "thisRun": "divergent",
+   "priorRun": "agree",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54-SL",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54.1-1",
+   "field": "overrides",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-54.1-2",
+   "field": "statement",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-38-A2",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-40-1A",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-40-1.1",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-40-2B",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-41-2",
+   "field": "amounts",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-41-2",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-41-3",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Google Gemini 4 Neon, 2026-12-10"
+  },
+  {
+   "rule": "ITA-248-DISP",
+   "field": "statement",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-248-DISP",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-248-DISP",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-248-PROP",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-248-TNG",
+   "field": "statement",
+   "thisRun": "ok",
+   "priorRun": "contestable",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-257",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54-ACB",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54-ACB",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "contestable",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54-CP",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54-PR",
+   "field": "statement",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54-PR",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "contestable",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54-POD",
+   "field": "conditions",
+   "thisRun": "ok",
+   "priorRun": "contestable",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54-SL",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54-SL",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54.1-1",
+   "field": "overrides",
+   "thisRun": "wrong",
+   "priorRun": "contestable",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54.1-2",
+   "field": "statement",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-54.1-2",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-38-A2",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-38-A3",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-39-1A",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-39-1.1B",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "contestable",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-39-1.1C",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "contestable",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-40-1A",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-40-1A3",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-40-1B",
+   "field": "overrides",
+   "thisRun": "ok",
+   "priorRun": "contestable",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-40-1.1",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-40-2B",
+   "field": "conditions",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-40-2C",
+   "field": "formula",
+   "thisRun": "ok",
+   "priorRun": "contestable",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-41-2",
+   "field": "amounts",
+   "thisRun": "wrong",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-41-2",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-41-3",
+   "field": "defLinks",
+   "thisRun": "missing",
+   "priorRun": "ok",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-46-5",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Anthropic Claude Fable 5.2, 2026-12-11"
+  },
+  {
+   "rule": "ITA-38-A3",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10",
+   "source": "prior registry summary"
+  },
+  {
+   "rule": "ITA-40-2B",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10",
+   "source": "prior registry summary"
+  },
+  {
+   "rule": "ITA-40-2C",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10",
+   "source": "prior registry summary"
+  },
+  {
+   "rule": "ITA-54.1-1",
+   "field": "bilingual",
+   "thisRun": "agree",
+   "priorRun": "divergent",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10",
+   "source": "prior registry summary"
+  },
+  {
+   "rule": "ITA-54-PR",
+   "field": "bilingual",
+   "thisRun": "diverge-shared-meaning",
+   "priorRun": "diverge-escalate",
+   "priorJudge": "Google Gemini 4 Hydrogen High, 2026-12-10",
+   "source": "prior registry summary"
+  }
+ ],
+ "bilingualSummary": {
+  "versionsAgree": 45,
+  "divergeSharedMeaning": 1,
+  "divergeContestable": 0,
+  "sharedMeaningRule": "ITA-54-PR"
+ },
+ "notCheckedMenu": [
+  "French version",
+  "case law",
+  "guidance divergence",
+  "provisions outside the closure",
+  "versions after the pinned date"
+ ]
+}
