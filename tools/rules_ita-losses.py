@@ -1465,6 +1465,8 @@ GOLDEN = [
      "amountEq (netCapitalLossDef (d 80000) (d 30000) (d 10000) (d 5000)) (d 55000) = true"),
     ("golden_non_capital_loss_basic",
      "amountEq (nonCapitalLossDef (d 200000) (d 120000) (d 0) (d 10000)) (d 70000) = true"),
+    ("golden_non_capital_loss_inner_floor",
+     "amountEq (nonCapitalLossDef (d 0) (d 2) (d 3) (d 1)) (d 2) = true"),
     ("golden_fx_debt_acb_basic",
      "amountEq (fxDebtAcb (d 135000) (d 5000) (d 10000)) (d 130000) = true"),
 ]

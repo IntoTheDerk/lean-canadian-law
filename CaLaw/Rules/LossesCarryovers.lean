@@ -535,6 +535,7 @@ theorem golden_lre_ucc_writedown_zero : amountEq (lreUccWriteDown (d 150000) (d 
 theorem golden_farm_loss_basic : amountEq (farmLossDef (d 90000) (d 30000) (d 50000) (d 10000)) (d 40000) = true := by decide
 theorem golden_net_capital_loss_basic : amountEq (netCapitalLossDef (d 80000) (d 30000) (d 10000) (d 5000)) (d 55000) = true := by decide
 theorem golden_non_capital_loss_basic : amountEq (nonCapitalLossDef (d 200000) (d 120000) (d 0) (d 10000)) (d 70000) = true := by decide
+theorem golden_non_capital_loss_inner_floor : amountEq (nonCapitalLossDef (d 0) (d 2) (d 3) (d 1)) (d 2) = true := by decide
 theorem golden_fx_debt_acb_basic : amountEq (fxDebtAcb (d 135000) (d 5000) (d 10000)) (d 130000) = true := by decide
 
 theorem fp1_non_capital_loss_origin : amountEq (nonCapitalLossDef (d 200000) (d 120000) (d 0) (d 0)) (d 80000) = true := by decide

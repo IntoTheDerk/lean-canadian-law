@@ -17,8 +17,8 @@ with positive denominators), with no sampling and kernel-checked proofs only.
 4. **Mandatory LRE UCC write-down (`s. 111(5.1)`)**: floored at zero,
    monotone in `ucc`, antitone in `fmv` and `ccaAllowed`.
 5. **Farm loss (`s. 111(8)`), net capital loss (`s. 111(8)`), non-capital
-   loss (`s. 111(8)`), and FX debt ACB (`s. 111(12)`)**: monotonicity and
-   antitonicity over the full input range.
+   loss (`s. 111(8)`), and FX debt ACB (`s. 111(12)`)**: non-negativity,
+   monotonicity, and antitonicity over the full input range.
 -/
 
 namespace CaLaw.Rules.LossesCarryovers
