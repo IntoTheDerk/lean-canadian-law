@@ -1891,6 +1891,110 @@ def evalInsolvencyCond (m : InsolvencyMatter) : InsolvencyCond → Bool
   | .and a b => evalInsolvencyCond m a && evalInsolvencyCond m b
   | .or a b => evalInsolvencyCond m a || evalInsolvencyCond m b
   | .not a => !evalInsolvencyCond m a
+
+/-- The use a proof of claim is put to, under the Bankruptcy and
+    Insolvency Act (B-3), ss. 108 and 124. A proof admitted for
+    voting is not, by that admission alone, a proved claim that
+    shares in a distribution. This is the narrow claim module
+    of machinery issue #884 for block bia-claims-priorities. -/
+inductive ProofUse where
+  | voting
+  | distribution
+  deriving DecidableEq, Repr
+
+/-- Who makes a proof of claim, under s. 124(3): the creditor
+    itself, or a person the creditor authorizes. -/
+inductive ProofActor where
+  | creditor
+  | authorizedRepresentative
+  deriving DecidableEq, Repr
+
+/-- One proof-of-claim situation, typed for ss. 108 and 124.
+    `representativeStatesAuthority` and
+    `representativeStatesMeansOfKnowledge` are the two things
+    s. 124(3) requires an authorized person to state; they are
+    separate fields because either one can be missing alone.
+    Every field defaults, so a case literal names only the
+    facts it sets. -/
+structure ClaimProofCase where
+  proofUse : ProofUse := .voting
+  proofActor : ProofActor := .creditor
+  chairInDoubtAboutAdmission : Bool := false
+  proofAdmitted : Bool := false
+  claimProved : Bool := false
+  proofDeliveredToTrustee : Bool := false
+  proofInPrescribedForm : Bool := false
+  representativeStatesAuthority : Bool := false
+  representativeStatesMeansOfKnowledge : Bool := false
+  proofContainsStatementOfAccount : Bool := false
+  proofSpecifiesVouchersOrEvidence : Bool := false
+  deriving DecidableEq, Repr
+
+/-- A typed proof-of-claim condition, for ss. 108 and 124.
+    `proofDeliveredInPrescribedForm` holds when the proof was
+    delivered to the trustee and is in the prescribed form
+    (s. 124(2)). `representativeInformationStated` holds only
+    for an authorized representative who states both the
+    authority and the means of knowledge (s. 124(3)); a direct
+    proof by the creditor does not carry that predicate.
+    `representativeRequirementMet` is the s. 124(3) rule
+    itself: it holds for a direct proof, and for a
+    representative proof only when the representative
+    information is stated. `proofEvidenceComplete` holds when
+    the proof contains or refers to a statement of account and
+    specifies the vouchers or other evidence (s. 124(4)).
+    `entitledToDistribution` holds only when the claim is
+    proved and the use is distribution (s. 124(1)): a proof
+    admitted only for voting does not satisfy it. There is no
+    string atom. -/
+inductive ClaimProofCond where
+  | useIsVoting
+  | useIsDistribution
+  | actorIsCreditor
+  | actorIsAuthorizedRepresentative
+  | chairInDoubtAboutAdmission
+  | proofAdmitted
+  | claimProved
+  | proofDeliveredInPrescribedForm
+  | representativeInformationStated
+  | representativeRequirementMet
+  | proofEvidenceComplete
+  | entitledToDistribution
+  | and : ClaimProofCond → ClaimProofCond → ClaimProofCond
+  | or : ClaimProofCond → ClaimProofCond → ClaimProofCond
+  | not : ClaimProofCond → ClaimProofCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed proof-of-claim condition against a case. -/
+def evalClaimProofCond (c : ClaimProofCase) : ClaimProofCond → Bool
+  | .useIsVoting => c.proofUse == .voting
+  | .useIsDistribution => c.proofUse == .distribution
+  | .actorIsCreditor => c.proofActor == .creditor
+  | .actorIsAuthorizedRepresentative =>
+      c.proofActor == .authorizedRepresentative
+  | .chairInDoubtAboutAdmission => c.chairInDoubtAboutAdmission
+  | .proofAdmitted => c.proofAdmitted
+  | .claimProved => c.claimProved
+  | .proofDeliveredInPrescribedForm =>
+      c.proofDeliveredToTrustee && c.proofInPrescribedForm
+  | .representativeInformationStated =>
+      c.proofActor == .authorizedRepresentative
+        && c.representativeStatesAuthority
+        && c.representativeStatesMeansOfKnowledge
+  | .representativeRequirementMet =>
+      (c.proofActor == .creditor)
+        || (c.proofActor == .authorizedRepresentative
+          && c.representativeStatesAuthority
+          && c.representativeStatesMeansOfKnowledge)
+  | .proofEvidenceComplete =>
+      c.proofContainsStatementOfAccount
+        && c.proofSpecifiesVouchersOrEvidence
+  | .entitledToDistribution =>
+      c.claimProved && c.proofUse == .distribution
+  | .and a b => evalClaimProofCond c a && evalClaimProofCond c b
+  | .or a b => evalClaimProofCond c a || evalClaimProofCond c b
+  | .not a => !evalClaimProofCond c a
+
 /-- Statutory loss or carryover class under s. 111(1) of the Income Tax Act (I-3.3). -/
 inductive LossKind where
   | nonCapitalLoss          -- s. 111(1)(a): 20 preceding / 3 following
@@ -7261,6 +7365,269 @@ def evalOasPensionCond (c : OasPensionCase) : OasPensionCond → Bool
   | .or a b => evalOasPensionCond c a || evalOasPensionCond c b
   | .not a => !evalOasPensionCond c a
 
+/-- Atomic statutory facts for Criminal Code (C-46) ss. 240.1 to 243
+    (`cc-maid-suicide-organs`: trafficking in human organs, counselling
+    or aiding suicide, medical assistance in dying eligibility,
+    safeguards, advance consent, witnesses, independence, reporting,
+    forgery/destruction of documents, neglect in childbirth, and
+    concealing body of child). -/
+inductive CcMaidFact where
+  | abetsPersonInDyingBySuicide
+  | actsAtOtherPersonsExplicitRequest
+  | actsOnBehalfAtDirectionOrInAssociationWithRemover
+  | aidsPersonToDieBySuicide
+  | assessmentsCompleted
+  | beforeAnyPharmacistDispensesSubstance
+  | beforeProvidingMaid
+  | bothPractitionersOpineCapacityLossImminent
+  | capableOfHealthDecisions
+  | carriesOutParticipatesOrFacilitatesOrganRemoval
+  | causesEnduringIntolerableUnrelievableSuffering
+  | childDiesNearBirthAsResultOfFailure
+  | childPermanentlyInjuredAsResultOfFailure
+  | commitsForgeryInRelationToMaidRequest
+  | committedOffence240_1_1
+  | committedOffence240_1_2
+  | committedOffence241_4_1
+  | committedOffence241_4_2
+  | conditionIsMentalIllnessOnly
+  | consentedInWrittenArrangementToAdminIfCapacityLost
+  | consultationWithDisabilitiesMinisterAppropriate
+  | counselsPersonToDieBySuicide
+  | demonstratesRefusalOrResistanceByWordsSoundsOrGestures
+  | destroysDocumentRelatingToMaidRequest
+  | directlyInvolvedInProvidingHealthCareToRequester
+  | directlyProvidesPersonalCareToRequester
+  | dispensedFurtherToPractitionerMaidPrescription
+  | disposesOfDeadBodyOfChild
+  | doesAnythingInConnectionWithOrganRemoval
+  | doesAnythingToAidPractitionerProvideMaid
+  | eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod
+  | enteredWrittenArrangementForAdminOnSpecifiedDay
+  | enteredWrittenArrangementForPresenceAndSecondSubstance
+  | entitledToAutonomouslyDiagnoseTestPrescribeAndTreat
+  | entitledUnderProvincialLawAsNpOrEquivalent
+  | exemptedUnderS241_31_3Regulations
+  | failsToProvideReasonableDeliveryAssistance
+  | finalConsentWaiverS241_2_3_2Applies
+  | firstPractitionerConsidersShorterPeriodAppropriate
+  | givesInformedConsentAfterSufferingReliefAndPalliativeInfo
+  | guidelinesConcernDeathCertificatesWhereMaidProvided
+  | hasGrievousAndIrremediableMedicalCondition
+  | hasLostCapacityToConsentToMaid
+  | hasReasonableButMistakenBeliefAboutExemptionFact
+  | hasSeriousAndIncurableIllnessDiseaseOrDisability
+  | healthCareProfessionalProvidesLawfulMaidInfo
+  | inAdvancedStateOfIrreversibleDeclineInCapability
+  | informedOfRiskOfLosingCapacityBeforeSpecifiedDay
+  | intendsChildShallNotLive
+  | intendsInterfereWithAccessToMaid
+  | intendsInterfereWithInvokingMaidExemption
+  | intendsInterfereWithLawfulAssessment
+  | intendsInterfereWithS241_31InfoProvision
+  | intendsToConcealBirthOfChild
+  | intendsToConcealMotherDeliveredOfChild
+  | invokesExemptionInS241_2_To_5
+  | isFemalePregnantAndAboutToBeDelivered
+  | isProvidingMaidPractitioner
+  | isRegisteredNurse
+  | isSecondOpinionPractitioner
+  | knowinglyContravenesS241_31_3Regulations
+  | knowinglyFailsNonWaivableSafeguardOrS241_2_8
+  | knowinglyFailsS241_2_3_h
+  | knowsNeitherDonorNorAuthorizedGaveInformedConsent
+  | knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath
+  | knowsOrganObtainedForConsideration
+  | lostCapacityAfterSelfAdministeringS241_2Substance
+  | madeVoluntaryRequestFreeOfExternalPressure
+  | maidProvidedInAccordanceWithS241_2
+  | maidProvidedOnBasisOfAdvanceConsentS241_2_3_2_a_iv
+  | metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss
+  | ministerConsidersRegulationsNecessary
+  | ministerConsultedProvincialHealthRepresentatives
+  | ministerPerformingS241_31_3FunctionsOrDuties
+  | naturalDeathReasonablyForeseeable
+  | obtainsOrganForTransplantIntoSelfOrOther
+  | obtainsParticipatesOrFacilitatesObtainingOrganFromOther
+  | ownsOrOperatesRequesterCareOrResidenceFacility
+  | paidToProvideCareToRequester
+  | personHasDifficultyCommunicating
+  | pharmacistDispensesSubstanceInConnectionWithMaid
+  | pharmacistDispensesSubstanceToNonPractitioner
+  | pharmacistOrTechKnowinglyFailsS241_31_2
+  | pharmacyTechnicianDispensesSubstanceToAidPractitionerMaid
+  | practitionerAdministersLethalSubstanceAtRequest
+  | practitionerCarriesOutS241_2_1Assessment
+  | practitionerConnectedAffectingObjectivity
+  | practitionerIsMentorOrSupervisorOfOther
+  | practitionerKnowinglyFailsS241_31_1
+  | practitionerKnowsOrBelievesNonStandardBenefitFromDeath
+  | practitionerPrescribesOrObtainsSubstanceForMaid
+  | practitionerPrescribesOrProvidesSubstanceForSelfAdminAtRequest
+  | practitionerProvidesMaidToPerson
+  | practitionerReceivesWrittenMaidRequest
+  | preliminaryAssessorKnowinglyFailsS241_31_1_1
+  | providesHealthOrPersonalCareAsPrimaryOccupation
+  | providingPractitionerHasConditionExpertise
+  | purposeIsAidSelfAdministerPrescribedMaidSubstance
+  | purposeIsTransplantIntoSelfOrOther
+  | recklessAsToConsideration
+  | recklessAsToInformedConsent
+  | regsCoverClassExemptionsFromS241_31_1_To_2
+  | regsCoverDisposal
+  | regsCoverMonitoringProvisionAndCollection
+  | regsCoverProtectionPublicationAndDisclosure
+  | regsCoverUseAnalysisAndInterpretation
+  | requestInWritingSignedDatedByProxyUnderS241_2_4
+  | requestInWritingSignedDatedByRequester
+  | requestSignedDatedAfterInformedOfGimcByPractitioner
+  | requesterUnableToSignAndDateRequest
+  | responsibleForPreliminaryS241_2_1Assessments
+  | secondPractitionerHasConditionExpertise
+  | secondSubstanceAdministeredPerArrangementTerms
+  | selfAdministeredFirstSubstanceAndDidNotDieWithinPeriod
+  | signsAndDatesInPresenceOnBehalfAndExpressDirection
+  | substanceAdministeredPerArrangementTerms
+  | understandsNatureOfMaidRequest
+  | wordsSoundsGesturesInvoluntaryResponseToContact
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 240.1 to 243
+    (`cc-maid-suicide-organs`). Carries boolean statutory facts plus the
+    statutory age threshold (`ageYears`, >= 18 in ss. 241.2(1)(b),
+    241.2(4), 241.2(5), and 241.2(5.1)) and clear-day waiting-period count
+    (`clearDaysSinceFirstAssessment`, >= 90 in s. 241.2(3.1)(i)). -/
+structure CcMaidCase where
+  facts : List CcMaidFact := []
+  ageYears : Nat := 0
+  clearDaysSinceFirstAssessment : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 240.1 to 243
+    (`cc-maid-suicide-organs`). -/
+inductive CcMaidCond where
+  | fact : CcMaidFact → CcMaidCond
+  | ageYearsAtLeast : Nat → CcMaidCond
+  | clearDaysAtLeast : Nat → CcMaidCond
+  | not : CcMaidCond → CcMaidCond
+  | and : CcMaidCond → CcMaidCond → CcMaidCond
+  | or : CcMaidCond → CcMaidCond → CcMaidCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcMaidCond` against a `CcMaidCase`. -/
+def evalCcMaidCond (c : CcMaidCase) : CcMaidCond → Bool
+  | .fact f => c.facts.contains f
+  | .ageYearsAtLeast n => decide (c.ageYears ≥ n)
+  | .clearDaysAtLeast n => decide (c.clearDaysSinceFirstAssessment ≥ n)
+  | .not a => !(evalCcMaidCond c a)
+  | .and a b => evalCcMaidCond c a && evalCcMaidCond c b
+  | .or a b => evalCcMaidCond c a || evalCcMaidCond c b
+/-- Atomic statutory facts for Canada Student Financial Assistance Act
+    (S-22.7) ss. 2 to 6.5 (`csfa-loans-agreements`: definitions,
+    authorities, lender agreements, qualifying-student agreements,
+    service-provider agreements, electronic public-money deposits,
+    mandatory denial for foreign private for-profit institutions, and
+    Minister's suspension/denial and provincial-alignment powers). -/
+inductive CsfaLaFact where
+  | agreementRespectsAdministrationOfMinisterLoansOrAssistance
+  | applicationMadeByQualifyingStudent
+  | authorityDesignatedForProvinceUnderS3_1
+  | biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder
+  | biaDiv1Or2ProposalApprovedOrDeemedApproved
+  | biaPartXConsolidationOrderGranted
+  | carriesOnBusinessInCanada
+  | collectedOrReceivedElectronicallyUnderS6_2_1Agreement
+  | compliesWithRegulations
+  | counterpartyIsServiceProvider
+  | designatedByGovernorInCouncilAsMinister
+  | designatedInstitutionOutsideCanada
+  | directiveGivenUnderS4_2
+  | enrolledAtDesignatedInstitution
+  | incorporatedUnderFederalLaw
+  | incorporatedUnderProvincialLaw
+  | insolvencyEventBeforeMonthFollowingFtCessation
+  | institutionDesignatedUnderS3_1
+  | institutionIsForProfit
+  | institutionIsPrivate
+  | institutionOffersPostSecondaryCourses
+  | intendsToAttendDesignatedInstitutionIfFinanciallyPossible
+  | isAdjustedAmountForLenderInadvertentError
+  | isAmountPaidUnderReg15_1_l
+  | isBankActFinancialInstitution
+  | isCanadianCitizen
+  | isFormOrInfoGivenOnForm
+  | isFullTimeStudent
+  | isInterestReceivedByServiceProviderOnSuchMoney
+  | isLossOnFullTimeStudentLoan
+  | isMemberOfPrivyCouncilForCanada
+  | isOtherAmountMinisterConsidersAppropriate
+  | isOtherCorporation
+  | isPartTimeStudent
+  | isPartyToS5AgreementWithMinister
+  | isPayableStudentLoanForPurchase
+  | isPermanentResidentUnderIRPA
+  | isPreApr2023Reg15_1_nInterestEquivalent
+  | isPreApr2023S7_1InterestEquivalent
+  | isPrincipalAndInterestTerminatedUnderS10OrS11
+  | isProtectedPersonUnderIRPA
+  | isPublicMoney
+  | isRegisteredIndianUnderIndianAct
+  | isRepaidAssistanceOrCslaGuaranteedLoanOrInterest
+  | isRiskPremiumForLendingRisks
+  | meaningAssignedByRegulations
+  | ministerConsidersAgreementAppropriate
+  | ministerOfFinanceConcurs
+  | ministerSatisfiedCompellingReasonsExist
+  | periodOfStudiesAtPostSecondaryLevel
+  | prescribedByMinister
+  | prescribedByRegulations
+  | provinceSuspendedOrDeniedForClass
+  | provincialOrderlyPaymentOfDebtsReliefGranted
+  | qualifiedForEnrolmentAtDesignatedInstitution
+  | specifiedEducationalInstitutionUnderCSLA
+  | termsCouldHaveFinancialImpactOnCrown
+  | usedInRespectOfLoanYearBeforeS2InForce
+  | wouldConstituteRiskToIntegrityOfAssistance
+  | wouldExposeStudentsOrCrownToFinancialRisk
+  | wouldExposeStudentsOrCrownToSignificantFinancialRisk
+  | wouldFacilitateInstitutionOffenceUnderActOfParliament
+  | wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for CSFA ss. 2 to 6.5
+    (`csfa-loans-agreements`). Carries boolean statutory facts plus
+    `yearsWithoutBorrowerPayment` (>= 1 in s. 5(a)(vi)),
+    `businessDaysSinceCollection` (<= 2 in s. 6.2(2)), and
+    `requestedAssistanceCents` / `s12MaximumCents` (s. 5(c)). -/
+structure CsfaLaCase where
+  facts : List CsfaLaFact := []
+  yearsWithoutBorrowerPayment : Nat := 0
+  businessDaysSinceCollection : Nat := 0
+  requestedAssistanceCents : Nat := 0
+  s12MaximumCents : Nat := 1000
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for CSFA ss. 2 to 6.5 (`csfa-loans-agreements`). -/
+inductive CsfaLaCond where
+  | fact : CsfaLaFact → CsfaLaCond
+  | yearsWithoutPaymentAtLeast : Nat → CsfaLaCond
+  | businessDaysSinceCollectionAtMost : Nat → CsfaLaCond
+  | amountNotExceedingS12Max : CsfaLaCond
+  | not : CsfaLaCond → CsfaLaCond
+  | and : CsfaLaCond → CsfaLaCond → CsfaLaCond
+  | or : CsfaLaCond → CsfaLaCond → CsfaLaCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CsfaLaCond` against a `CsfaLaCase`. -/
+def evalCsfaLaCond (c : CsfaLaCase) : CsfaLaCond → Bool
+  | .fact f => c.facts.contains f
+  | .yearsWithoutPaymentAtLeast n => decide (c.yearsWithoutBorrowerPayment ≥ n)
+  | .businessDaysSinceCollectionAtMost n => decide (c.businessDaysSinceCollection ≤ n)
+  | .amountNotExceedingS12Max => decide (c.requestedAssistanceCents ≤ c.s12MaximumCents)
+  | .not a => !(evalCsfaLaCond c a)
+  | .and a b => evalCsfaLaCond c a && evalCsfaLaCond c b
+  | .or a b => evalCsfaLaCond c a || evalCsfaLaCond c b
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -7306,6 +7673,12 @@ def evalOasPensionCond (c : OasPensionCase) : OasPensionCond → Bool
     `oasPensionCond` carries the typed `OasPensionCond` for Old
     Age Security Act Part I pension rules
     (`oas-pension-eligibility-amount` and `oas-pension-payment`);
+    the prose stays in `conditions` either way. 
+    `ccMaidCond` carries the typed `CcMaidCond` for Criminal Code
+    ss. 240.1 to 243 (`cc-maid-suicide-organs`); the prose stays in
+    `conditions` either way.
+    `csfaLaCond` carries the typed `CsfaLaCond` for Canada Student
+    Financial Assistance Act ss. 2 to 6.5 (`csfa-loans-agreements`);
     the prose stays in `conditions` either way. -/
 
 structure Rule where
@@ -7352,6 +7725,9 @@ structure Rule where
   acbCond : Option AcbCond := none
   cgDispCond : Option CgDispCond := none
   oasPensionCond : Option OasPensionCond := none
+  claimProofCond : Option ClaimProofCond := none
+  ccMaidCond : Option CcMaidCond := none
+  csfaLaCond : Option CsfaLaCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -7359,6 +7735,14 @@ structure Rule where
 def evalRuleOgrCond (r : Rule) (c : OgrCase) : Bool :=
   match r.ogrCond with
   | some k => evalOgrCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `claimProofCond` against a
+    `ClaimProofCase`; returns `false` when the rule has no
+    lifted `claimProofCond`. -/
+def evalRuleClaimProofCond (r : Rule) (c : ClaimProofCase) : Bool :=
+  match r.claimProofCond with
+  | some k => evalClaimProofCond c k
   | none => false
 
 /-- Evaluate a rule's typed `eiPremCond` against an `EiPremCase`; returns `false`
@@ -7495,5 +7879,18 @@ def edgeExists (rules : List Rule) (id target : String)
     (kind : OverrideKind) : Bool :=
   rules.any (fun r => r.id == id && r.overrides.any
     (fun o => o.target == target && o.kind == kind))
+
+/-- Evaluate a rule's typed `ccMaidCond` against a `CcMaidCase`; returns `false`
+    when the rule has no lifted `ccMaidCond`. -/
+def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
+  match r.ccMaidCond with
+  | some k => evalCcMaidCond c k
+  | none => false
+/-- Evaluate a rule's typed `csfaLaCond` against a `CsfaLaCase`; returns `false`
+    when the rule has no lifted `csfaLaCond`. -/
+def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=
+  match r.csfaLaCond with
+  | some k => evalCsfaLaCond c k
+  | none => false
 
 end CaLaw.Rules
