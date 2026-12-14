@@ -5,6 +5,7 @@
 # Lean Canadian Law
 
 [![lean](https://github.com/richardsondx/lean-canadian-law/actions/workflows/lean.yml/badge.svg)](https://github.com/richardsondx/lean-canadian-law/actions/workflows/lean.yml)
+[![semantic-checks](https://github.com/richardsondx/lean-canadian-law/actions/workflows/semantic-checks.yml/badge.svg)](https://github.com/richardsondx/lean-canadian-law/actions/workflows/semantic-checks.yml)
 
 **Contribute or sponsor:** [law.nshipyard.com](https://law.nshipyard.com) is the public site for this project: the claim desk, the leaderboard, and the sponsor tiers.
 

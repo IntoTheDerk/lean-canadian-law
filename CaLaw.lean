@@ -48,6 +48,8 @@ import CaLaw.Rules.EtaImportGoods
 import CaLaw.Rules.EtaImportGoodsProperties
 import CaLaw.Rules.EtaImportedTaxableSupplies
 import CaLaw.Rules.EtaImportedTaxableSuppliesProperties
+import CaLaw.Rules.EtaInterprovincialImports
+import CaLaw.Rules.EtaInterprovincialImportsProperties
 import CaLaw.Rules.EtaAdminReturnInterest
 import CaLaw.Rules.EtaAdminReturnInterestProperties
 import CaLaw.Rules.AntiAvoidance
@@ -66,6 +68,7 @@ import CaLaw.Rules.CapitalGainsDispositionsProperties
 import CaLaw.Rules.CapitalGainsProperties
 import CaLaw.Rules.CapitalGainsAcb
 import CaLaw.Rules.CapitalGainsAcbProperties
+import CaLaw.Rules.CapitalGainsDefinitions
 import CaLaw.Rules.Administration
 import CaLaw.Rules.AdministrationProperties
 import CaLaw.Rules.CapitalCostAllowance
@@ -93,6 +96,8 @@ import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.MurderManslaughter
 import CaLaw.Rules.OasPensionEligibilityAmount
 import CaLaw.Rules.OasPensionEligibilityAmountProperties
+import CaLaw.Rules.EtaRebates
+import CaLaw.Rules.EtaRebatesProperties
 import CaLaw.Rules.DutiesNegligence
 import CaLaw.Rules.ConjugalMarriage
 import CaLaw.Rules.SexualCommodification
@@ -107,4 +112,13 @@ import CaLaw.Rules.CppSurvivorDeathAmounts
 import CaLaw.Rules.CppSurvivorDeathAmountsProperties
 import CaLaw.Rules.CppPostRetirementSharing
 import CaLaw.Rules.CppPostRetirementSharingProperties
+import CaLaw.Rules.CppAdminCore
 import CaLaw.Rules.ExtraterritorialJurisdiction
+import CaLaw.Rules.AuthorityPeaceOfficers
+import CaLaw.Rules.EiBenefitRepayment
+import CaLaw.Rules.EiBenefitRepaymentProperties
+import CaLaw.Rules.EtaAdminGeneral
+import CaLaw.Rules.EtaAdminOffences
+import CaLaw.Rules.EtaAdminCollectionLiability
+import CaLaw.Rules.EtaAdminService
+import CaLaw.Rules.SexualActivityEvidence

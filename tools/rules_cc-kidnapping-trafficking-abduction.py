@@ -3,6 +3,8 @@
 # Reader: Anthropic Claude (fresh same-family second reading; same
 # family as the drafter, so the reading stands as a second reading
 # and earns no cross-family credit)
+# Drafting family: Google Gemini 4 Neon (via Antigravity; Lift claim #1071)
+# Reading family: Anthropic Claude Fable 5.2 (via Claude Code CLI; cross-family second reading of lift)
 """Rules block cc-kidnapping-trafficking-abduction: Criminal Code (C-46),
 Part VIII, ss. 279 to 286: kidnapping and forcible confinement
 (s. 279), trafficking in persons and of a person under 18 (ss. 279.01
@@ -1405,6 +1407,247 @@ def section_texts(path):
     return out
 
 
+CC_KTA_CONDS = {
+    'CC-279-1': '.and (.fact .kidnapsPerson) (.or (.fact .intentToConfineOrImprisonAgainstWill) (.or (.fact .intentToUnlawfullySendOrTransportOutOfCanadaAgainstWill) (.fact .intentToHoldForRansomOrServiceAgainstWill)))',
+    'CC-279-1.1-a': '.and (.fact .committedS279_1Kidnapping) (.or (.fact .restrictedOrProhibitedFirearmUsed) (.and (.fact .anyFirearmUsed) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg)))',
+    'CC-279-1.1-a.1': '.and (.fact .committedS279_1Kidnapping) (.and (.fact .anyFirearmUsed) (.and (.not (.fact .restrictedOrProhibitedFirearmUsed)) (.not (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg))))',
+    'CC-279-1.1-a.2': '.and (.fact .committedS279_1Kidnapping) (.and (.victimAgeUnder 16) (.not (.fact .offenderIsParentGuardianOrLawfulCaregiverForS279)))',
+    'CC-279-1.1-b': '.and (.fact .committedS279_1Kidnapping) (.and (.not (.fact .anyFirearmUsed)) (.and (.not (.fact .restrictedOrProhibitedFirearmUsed)) (.not (.victimAgeUnder 16))))',
+    'CC-279-1.2': '.and (.or (.fact .earlierConvictionUnderS279_1) (.or (.fact .earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2) (.and (.fact .earlierConvictionUnderS220_236_239_272_273_279pt1_344_Or_346) (.fact .firearmUsedInEarlierPredicateOffence)))) (.yearsElapsedNonCustodyUnder 10)',
+    'CC-279-1.21': '.fact .courtImposingSentenceUnderS279_1_1_a_2',
+    'CC-279-2': '.and (.fact .confinesImprisonsOrForciblySeizesAnotherPerson) (.not (.fact .actsWithLawfulAuthority))',
+    'CC-279.01-1-a': '.and (.and (.fact .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements) (.fact .actsForPurposeOfExploitingOrFacilitatingExploitation)) (.or (.fact .kidnapsVictimDuringOffence) (.or (.fact .commitsAggravatedAssaultAgainstVictimDuringOffence) (.or (.fact .commitsAggravatedSexualAssaultAgainstVictimDuringOffence) (.fact .causesDeathToVictimDuringOffence))))',
+    'CC-279.01-1-b': '.and (.and (.fact .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements) (.fact .actsForPurposeOfExploitingOrFacilitatingExploitation)) (.not (.or (.fact .kidnapsVictimDuringOffence) (.or (.fact .commitsAggravatedAssaultAgainstVictimDuringOffence) (.or (.fact .commitsAggravatedSexualAssaultAgainstVictimDuringOffence) (.fact .causesDeathToVictimDuringOffence)))))',
+    'CC-279.01-3': '.and (.fact .evidenceNonExploitedPersonLivesWithOrHabituallyInCompanyOfExploitedPerson) (.not (.fact .evidenceToTheContraryPresent))',
+    'CC-279.011-1-a': '.and (.and (.fact .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements) (.fact .actsForPurposeOfExploitingOrFacilitatingExploitation)) (.and (.victimAgeUnder 18) (.or (.fact .kidnapsVictimDuringOffence) (.or (.fact .commitsAggravatedAssaultAgainstVictimDuringOffence) (.or (.fact .commitsAggravatedSexualAssaultAgainstVictimDuringOffence) (.fact .causesDeathToVictimDuringOffence)))))',
+    'CC-279.011-1-b': '.and (.and (.fact .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements) (.fact .actsForPurposeOfExploitingOrFacilitatingExploitation)) (.and (.victimAgeUnder 18) (.not (.or (.fact .kidnapsVictimDuringOffence) (.or (.fact .commitsAggravatedAssaultAgainstVictimDuringOffence) (.or (.fact .commitsAggravatedSexualAssaultAgainstVictimDuringOffence) (.fact .causesDeathToVictimDuringOffence))))))',
+    'CC-279.02-1': '.and (.fact .receivesFinancialOrOtherMaterialBenefit) (.fact .knowsBenefitDerivedFromS279_01_1Offence)',
+    'CC-279.02-2': '.and (.fact .receivesFinancialOrOtherMaterialBenefit) (.fact .knowsBenefitDerivedFromS279_011_1Offence)',
+    'CC-279.03-1': '.and (.fact .concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument) (.fact .actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence)',
+    'CC-279.03-2': '.and (.fact .concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument) (.fact .actsForPurposeOfCommittingOrFacilitatingS279_011_1Offence)',
+    'CC-279.04-1': '.and (.fact .causesOtherPersonToProvideOrOfferLabourOrService) (.fact .conductCouldReasonablyCauseBeliefSafetyOfPersonOrKnownPersonThreatened)',
+    'CC-279.04-2': '.fact .courtDeterminingWhetherAccusedExploitsComplainantUnderS279_04_1',
+    'CC-279.04-3': '.and (.fact .causesOtherPersonToHaveOrganOrTissueRemoved) (.or (.fact .byDeception) (.fact .byUseOrThreatOfForceOrOtherCoercion))',
+    'CC-279.1-1': '.and (.fact .confinesImprisonsForciblySeizesOrDetainsAnotherPerson) (.and (.or (.fact .threatensDeathOrBodilyHarmToHostage) (.fact .threatensContinuedConfinementImprisonmentOrDetentionOfHostage)) (.fact .intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition))',
+    'CC-279.1-2-a': '.and (.fact .takesPersonHostage) (.or (.fact .restrictedOrProhibitedFirearmUsed) (.and (.fact .anyFirearmUsed) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg)))',
+    'CC-279.1-2-a.1': '.and (.fact .takesPersonHostage) (.and (.fact .anyFirearmUsed) (.and (.not (.fact .restrictedOrProhibitedFirearmUsed)) (.not (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg))))',
+    'CC-279.1-2-b': '.and (.fact .takesPersonHostage) (.and (.not (.fact .anyFirearmUsed)) (.not (.fact .restrictedOrProhibitedFirearmUsed)))',
+    'CC-279.1-2.1': '.and (.or (.fact .earlierConvictionUnderS279pt1) (.or (.fact .earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2) (.and (.fact .earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346) (.fact .firearmUsedInEarlierPredicateOffence)))) (.yearsElapsedNonCustodyUnder 10)',
+    'CC-280-1': '.and (.victimAgeUnder 16) (.and (.fact .takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver) (.and (.fact .takingIsAgainstWillOfParentGuardianOrCaregiver) (.not (.fact .actsWithLawfulAuthority))))',
+    'CC-281': '.and (.not (.fact .offenderIsParentGuardianOrLawfulCaregiverS281To283)) (.and (.victimAgeUnder 14) (.and (.fact .unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild) (.fact .intentToDepriveParentGuardianOrCaregiverOfPossession)))',
+    'CC-282-1': '.and (.fact .offenderIsParentGuardianOrLawfulCaregiverS281To283) (.and (.victimAgeUnder 14) (.and (.fact .takesEnticesConcealsDetainsReceivesOrHarboursChild) (.and (.fact .contravenesCanadianCustodyOrParentingOrder) (.fact .intentToDepriveParentGuardianOrCaregiverOfPossession))))',
+    'CC-282-2': '.and (.fact .countChargesS282_1Offence) (.and (.fact .s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder) (.fact .evidenceProvesS283Offence))',
+    'CC-283-1': '.and (.fact .offenderIsParentGuardianOrLawfulCaregiverS281To283) (.and (.victimAgeUnder 14) (.and (.fact .takesEnticesConcealsDetainsReceivesOrHarboursChild) (.fact .intentToDepriveParentGuardianOrCaregiverOfPossession)))',
+    'CC-283-2': '.and (.fact .proceedingsToBeCommencedUnderS283_1) (.not (.fact .attorneyGeneralOrInstructedCounselConsented))',
+    'CC-284': '.and (.or (.fact .chargedUnderS281) (.or (.fact .chargedUnderS282) (.fact .chargedUnderS283))) (.fact .accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver)',
+    'CC-285': '.and (.or (.fact .chargedUnderS280) (.or (.fact .chargedUnderS281) (.or (.fact .chargedUnderS282) (.fact .chargedUnderS283)))) (.or (.fact .courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm) (.fact .accusedEscapingFromDangerOfImminentHarm))',
+}
+
+LIFT_WITNESSES = [
+    ('lift_CC_279_1_pos_1', 'rule_CC_279_1', '{ facts := [.intentToConfineOrImprisonAgainstWill, .kidnapsPerson] }', 'true'),
+    ('lift_CC_279_1_neg_2', 'rule_CC_279_1', '{ facts := [.intentToConfineOrImprisonAgainstWill] }', 'false'),
+    ('lift_CC_279_1_pos_3', 'rule_CC_279_1', '{ facts := [.intentToUnlawfullySendOrTransportOutOfCanadaAgainstWill, .kidnapsPerson] }', 'true'),
+    ('lift_CC_279_1_pos_4', 'rule_CC_279_1', '{ facts := [.intentToHoldForRansomOrServiceAgainstWill, .kidnapsPerson] }', 'true'),
+    ('lift_CC_279_1_neg_5', 'rule_CC_279_1', '{ facts := [.kidnapsPerson] }', 'false'),
+    ('lift_CC_279_1_1_a_pos_1', 'rule_CC_279_1_1_a', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .committedS279_1Kidnapping, .restrictedOrProhibitedFirearmUsed] }', 'true'),
+    ('lift_CC_279_1_1_a_neg_2', 'rule_CC_279_1_1_a', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed] }', 'false'),
+    ('lift_CC_279_1_1_a_neg_3', 'rule_CC_279_1_1_a', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .committedS279_1Kidnapping] }', 'false'),
+    ('lift_CC_279_1_1_a_pos_4', 'rule_CC_279_1_1_a', '{ facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .committedS279_1Kidnapping] }', 'true'),
+    ('lift_CC_279_1_1_a_neg_5', 'rule_CC_279_1_1_a', '{ facts := [.anyFirearmUsed, .committedS279_1Kidnapping] }', 'false'),
+    ('lift_CC_279_1_1_a_1_pos_1', 'rule_CC_279_1_1_a_1', '{ facts := [.anyFirearmUsed, .committedS279_1Kidnapping] }', 'true'),
+    ('lift_CC_279_1_1_a_1_neg_2', 'rule_CC_279_1_1_a_1', '{ facts := [.anyFirearmUsed] }', 'false'),
+    ('lift_CC_279_1_1_a_1_neg_3', 'rule_CC_279_1_1_a_1', '{ facts := [.anyFirearmUsed, .committedS279_1Kidnapping, .restrictedOrProhibitedFirearmUsed] }', 'false'),
+    ('lift_CC_279_1_1_a_1_neg_4', 'rule_CC_279_1_1_a_1', '{ facts := [.committedS279_1Kidnapping] }', 'false'),
+    ('lift_CC_279_1_1_a_1_neg_5', 'rule_CC_279_1_1_a_1', '{ facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .committedS279_1Kidnapping] }', 'false'),
+    ('lift_CC_279_1_1_a_2_pos_1', 'rule_CC_279_1_1_a_2', '{ facts := [.committedS279_1Kidnapping], victimAgeYears := 15 }', 'true'),
+    ('lift_CC_279_1_1_a_2_neg_2', 'rule_CC_279_1_1_a_2', '{ facts := [], victimAgeYears := 15 }', 'false'),
+    ('lift_CC_279_1_1_a_2_neg_3', 'rule_CC_279_1_1_a_2', '{ facts := [.committedS279_1Kidnapping], victimAgeYears := 16 }', 'false'),
+    ('lift_CC_279_1_1_a_2_neg_4', 'rule_CC_279_1_1_a_2', '{ facts := [.committedS279_1Kidnapping, .offenderIsParentGuardianOrLawfulCaregiverForS279], victimAgeYears := 15 }', 'false'),
+    ('lift_CC_279_1_1_b_pos_1', 'rule_CC_279_1_1_b', '{ facts := [.committedS279_1Kidnapping], victimAgeYears := 16 }', 'true'),
+    ('lift_CC_279_1_1_b_neg_2', 'rule_CC_279_1_1_b', '{ facts := [], victimAgeYears := 16 }', 'false'),
+    ('lift_CC_279_1_1_b_neg_3', 'rule_CC_279_1_1_b', '{ facts := [.committedS279_1Kidnapping], victimAgeYears := 15 }', 'false'),
+    ('lift_CC_279_1_1_b_neg_4', 'rule_CC_279_1_1_b', '{ facts := [.anyFirearmUsed, .committedS279_1Kidnapping], victimAgeYears := 16 }', 'false'),
+    ('lift_CC_279_1_1_b_neg_5', 'rule_CC_279_1_1_b', '{ facts := [.committedS279_1Kidnapping, .restrictedOrProhibitedFirearmUsed], victimAgeYears := 16 }', 'false'),
+    ('lift_CC_279_1_1_b_neg_6', 'rule_CC_279_1_1_b', '{ facts := [.committedS279_1Kidnapping, .offenderIsParentGuardianOrLawfulCaregiverForS279], victimAgeYears := 15 }', 'false'),
+    ('lift_CC_279_1_2_pos_1', 'rule_CC_279_1_2', '{ facts := [.earlierConvictionUnderS279_1, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_279_1_2_neg_2', 'rule_CC_279_1_2', '{ facts := [.firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 }', 'false'),
+    ('lift_CC_279_1_2_pos_3', 'rule_CC_279_1_2', '{ facts := [.earlierConvictionUnderS220_236_239_272_273_279pt1_344_Or_346, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_279_1_2_neg_4', 'rule_CC_279_1_2', '{ facts := [.earlierConvictionUnderS279_1, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 10 }', 'false'),
+    ('lift_CC_279_1_2_pos_5', 'rule_CC_279_1_2', '{ facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_279_1_2_neg_6', 'rule_CC_279_1_2', '{ facts := [.earlierConvictionUnderS220_236_239_272_273_279pt1_344_Or_346], yearsElapsedNonCustody := 9 }', 'false'),
+    ('lift_CC_279_1_2_pos_7', 'rule_CC_279_1_2', '{ facts := [.earlierConvictionUnderS279_1], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_279_1_2_pos_8', 'rule_CC_279_1_2', '{ facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_279_1_21_pos_1', 'rule_CC_279_1_21', '{ facts := [.courtImposingSentenceUnderS279_1_1_a_2] }', 'true'),
+    ('lift_CC_279_1_21_neg_2', 'rule_CC_279_1_21', '{ facts := [] }', 'false'),
+    ('lift_CC_279_2_pos_1', 'rule_CC_279_2', '{ facts := [.confinesImprisonsOrForciblySeizesAnotherPerson] }', 'true'),
+    ('lift_CC_279_2_neg_2', 'rule_CC_279_2', '{ facts := [] }', 'false'),
+    ('lift_CC_279_2_neg_3', 'rule_CC_279_2', '{ facts := [.actsWithLawfulAuthority, .confinesImprisonsOrForciblySeizesAnotherPerson] }', 'false'),
+    ('lift_CC_279_01_1_a_pos_1', 'rule_CC_279_01_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'true'),
+    ('lift_CC_279_01_1_a_neg_2', 'rule_CC_279_01_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence] }', 'false'),
+    ('lift_CC_279_01_1_a_pos_3', 'rule_CC_279_01_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedSexualAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'true'),
+    ('lift_CC_279_01_1_a_neg_4', 'rule_CC_279_01_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'false'),
+    ('lift_CC_279_01_1_a_pos_5', 'rule_CC_279_01_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'true'),
+    ('lift_CC_279_01_1_a_pos_6', 'rule_CC_279_01_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .causesDeathToVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'true'),
+    ('lift_CC_279_01_1_a_neg_7', 'rule_CC_279_01_1_a', '{ facts := [.kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'false'),
+    ('lift_CC_279_01_1_b_pos_1', 'rule_CC_279_01_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'true'),
+    ('lift_CC_279_01_1_b_neg_2', 'rule_CC_279_01_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation] }', 'false'),
+    ('lift_CC_279_01_1_b_neg_3', 'rule_CC_279_01_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedSexualAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'false'),
+    ('lift_CC_279_01_1_b_neg_4', 'rule_CC_279_01_1_b', '{ facts := [.recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'false'),
+    ('lift_CC_279_01_1_b_neg_5', 'rule_CC_279_01_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'false'),
+    ('lift_CC_279_01_1_b_neg_6', 'rule_CC_279_01_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'false'),
+    ('lift_CC_279_01_1_b_neg_7', 'rule_CC_279_01_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .causesDeathToVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] }', 'false'),
+    ('lift_CC_279_01_3_pos_1', 'rule_CC_279_01_3', '{ facts := [.evidenceNonExploitedPersonLivesWithOrHabituallyInCompanyOfExploitedPerson] }', 'true'),
+    ('lift_CC_279_01_3_neg_2', 'rule_CC_279_01_3', '{ facts := [] }', 'false'),
+    ('lift_CC_279_01_3_neg_3', 'rule_CC_279_01_3', '{ facts := [.evidenceNonExploitedPersonLivesWithOrHabituallyInCompanyOfExploitedPerson, .evidenceToTheContraryPresent] }', 'false'),
+    ('lift_CC_279_011_1_a_pos_1', 'rule_CC_279_011_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'true'),
+    ('lift_CC_279_011_1_a_neg_2', 'rule_CC_279_011_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence], victimAgeYears := 17 }', 'false'),
+    ('lift_CC_279_011_1_a_pos_3', 'rule_CC_279_011_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedSexualAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'true'),
+    ('lift_CC_279_011_1_a_neg_4', 'rule_CC_279_011_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'false'),
+    ('lift_CC_279_011_1_a_neg_5', 'rule_CC_279_011_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 18 }', 'false'),
+    ('lift_CC_279_011_1_a_pos_6', 'rule_CC_279_011_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'true'),
+    ('lift_CC_279_011_1_a_pos_7', 'rule_CC_279_011_1_a', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .causesDeathToVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'true'),
+    ('lift_CC_279_011_1_a_neg_8', 'rule_CC_279_011_1_a', '{ facts := [.kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'false'),
+    ('lift_CC_279_011_1_b_pos_1', 'rule_CC_279_011_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'true'),
+    ('lift_CC_279_011_1_b_neg_2', 'rule_CC_279_011_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation], victimAgeYears := 17 }', 'false'),
+    ('lift_CC_279_011_1_b_neg_3', 'rule_CC_279_011_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedSexualAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'false'),
+    ('lift_CC_279_011_1_b_neg_4', 'rule_CC_279_011_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 18 }', 'false'),
+    ('lift_CC_279_011_1_b_neg_5', 'rule_CC_279_011_1_b', '{ facts := [.recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'false'),
+    ('lift_CC_279_011_1_b_neg_6', 'rule_CC_279_011_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'false'),
+    ('lift_CC_279_011_1_b_neg_7', 'rule_CC_279_011_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'false'),
+    ('lift_CC_279_011_1_b_neg_8', 'rule_CC_279_011_1_b', '{ facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .causesDeathToVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 }', 'false'),
+    ('lift_CC_279_02_1_pos_1', 'rule_CC_279_02_1', '{ facts := [.knowsBenefitDerivedFromS279_01_1Offence, .receivesFinancialOrOtherMaterialBenefit] }', 'true'),
+    ('lift_CC_279_02_1_neg_2', 'rule_CC_279_02_1', '{ facts := [.knowsBenefitDerivedFromS279_01_1Offence] }', 'false'),
+    ('lift_CC_279_02_1_neg_3', 'rule_CC_279_02_1', '{ facts := [.receivesFinancialOrOtherMaterialBenefit] }', 'false'),
+    ('lift_CC_279_02_2_pos_1', 'rule_CC_279_02_2', '{ facts := [.knowsBenefitDerivedFromS279_011_1Offence, .receivesFinancialOrOtherMaterialBenefit] }', 'true'),
+    ('lift_CC_279_02_2_neg_2', 'rule_CC_279_02_2', '{ facts := [.knowsBenefitDerivedFromS279_011_1Offence] }', 'false'),
+    ('lift_CC_279_02_2_neg_3', 'rule_CC_279_02_2', '{ facts := [.receivesFinancialOrOtherMaterialBenefit] }', 'false'),
+    ('lift_CC_279_03_1_pos_1', 'rule_CC_279_03_1', '{ facts := [.actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence, .concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument] }', 'true'),
+    ('lift_CC_279_03_1_neg_2', 'rule_CC_279_03_1', '{ facts := [.actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence] }', 'false'),
+    ('lift_CC_279_03_1_neg_3', 'rule_CC_279_03_1', '{ facts := [.concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument] }', 'false'),
+    ('lift_CC_279_03_2_pos_1', 'rule_CC_279_03_2', '{ facts := [.actsForPurposeOfCommittingOrFacilitatingS279_011_1Offence, .concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument] }', 'true'),
+    ('lift_CC_279_03_2_neg_2', 'rule_CC_279_03_2', '{ facts := [.actsForPurposeOfCommittingOrFacilitatingS279_011_1Offence] }', 'false'),
+    ('lift_CC_279_03_2_neg_3', 'rule_CC_279_03_2', '{ facts := [.concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument] }', 'false'),
+    ('lift_CC_279_04_1_pos_1', 'rule_CC_279_04_1', '{ facts := [.causesOtherPersonToProvideOrOfferLabourOrService, .conductCouldReasonablyCauseBeliefSafetyOfPersonOrKnownPersonThreatened] }', 'true'),
+    ('lift_CC_279_04_1_neg_2', 'rule_CC_279_04_1', '{ facts := [.conductCouldReasonablyCauseBeliefSafetyOfPersonOrKnownPersonThreatened] }', 'false'),
+    ('lift_CC_279_04_1_neg_3', 'rule_CC_279_04_1', '{ facts := [.causesOtherPersonToProvideOrOfferLabourOrService] }', 'false'),
+    ('lift_CC_279_04_2_pos_1', 'rule_CC_279_04_2', '{ facts := [.courtDeterminingWhetherAccusedExploitsComplainantUnderS279_04_1] }', 'true'),
+    ('lift_CC_279_04_2_neg_2', 'rule_CC_279_04_2', '{ facts := [] }', 'false'),
+    ('lift_CC_279_04_3_pos_1', 'rule_CC_279_04_3', '{ facts := [.byDeception, .causesOtherPersonToHaveOrganOrTissueRemoved] }', 'true'),
+    ('lift_CC_279_04_3_neg_2', 'rule_CC_279_04_3', '{ facts := [.byDeception] }', 'false'),
+    ('lift_CC_279_04_3_pos_3', 'rule_CC_279_04_3', '{ facts := [.byUseOrThreatOfForceOrOtherCoercion, .causesOtherPersonToHaveOrganOrTissueRemoved] }', 'true'),
+    ('lift_CC_279_04_3_neg_4', 'rule_CC_279_04_3', '{ facts := [.causesOtherPersonToHaveOrganOrTissueRemoved] }', 'false'),
+    ('lift_CC_279_1_1_pos_1', 'rule_CC_279_1_1', '{ facts := [.confinesImprisonsForciblySeizesOrDetainsAnotherPerson, .intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition, .threatensDeathOrBodilyHarmToHostage] }', 'true'),
+    ('lift_CC_279_1_1_neg_2', 'rule_CC_279_1_1', '{ facts := [.intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition, .threatensDeathOrBodilyHarmToHostage] }', 'false'),
+    ('lift_CC_279_1_1_neg_3', 'rule_CC_279_1_1', '{ facts := [.confinesImprisonsForciblySeizesOrDetainsAnotherPerson, .intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition] }', 'false'),
+    ('lift_CC_279_1_1_pos_4', 'rule_CC_279_1_1', '{ facts := [.confinesImprisonsForciblySeizesOrDetainsAnotherPerson, .intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition, .threatensContinuedConfinementImprisonmentOrDetentionOfHostage] }', 'true'),
+    ('lift_CC_279_1_1_neg_5', 'rule_CC_279_1_1', '{ facts := [.confinesImprisonsForciblySeizesOrDetainsAnotherPerson, .threatensDeathOrBodilyHarmToHostage] }', 'false'),
+    ('lift_CC_279_1_2_a_pos_1', 'rule_CC_279_1_2_a', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed, .takesPersonHostage] }', 'true'),
+    ('lift_CC_279_1_2_a_neg_2', 'rule_CC_279_1_2_a', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed] }', 'false'),
+    ('lift_CC_279_1_2_a_neg_3', 'rule_CC_279_1_2_a', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .takesPersonHostage] }', 'false'),
+    ('lift_CC_279_1_2_a_pos_4', 'rule_CC_279_1_2_a', '{ facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .takesPersonHostage] }', 'true'),
+    ('lift_CC_279_1_2_a_neg_5', 'rule_CC_279_1_2_a', '{ facts := [.anyFirearmUsed, .takesPersonHostage] }', 'false'),
+    ('lift_CC_279_1_2_a_1_pos_1', 'rule_CC_279_1_2_a_1', '{ facts := [.anyFirearmUsed, .takesPersonHostage] }', 'true'),
+    ('lift_CC_279_1_2_a_1_neg_2', 'rule_CC_279_1_2_a_1', '{ facts := [.anyFirearmUsed] }', 'false'),
+    ('lift_CC_279_1_2_a_1_neg_3', 'rule_CC_279_1_2_a_1', '{ facts := [.anyFirearmUsed, .restrictedOrProhibitedFirearmUsed, .takesPersonHostage] }', 'false'),
+    ('lift_CC_279_1_2_a_1_neg_4', 'rule_CC_279_1_2_a_1', '{ facts := [.takesPersonHostage] }', 'false'),
+    ('lift_CC_279_1_2_a_1_neg_5', 'rule_CC_279_1_2_a_1', '{ facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .takesPersonHostage] }', 'false'),
+    ('lift_CC_279_1_2_b_pos_1', 'rule_CC_279_1_2_b', '{ facts := [.takesPersonHostage] }', 'true'),
+    ('lift_CC_279_1_2_b_neg_2', 'rule_CC_279_1_2_b', '{ facts := [] }', 'false'),
+    ('lift_CC_279_1_2_b_neg_3', 'rule_CC_279_1_2_b', '{ facts := [.anyFirearmUsed, .takesPersonHostage] }', 'false'),
+    ('lift_CC_279_1_2_b_neg_4', 'rule_CC_279_1_2_b', '{ facts := [.restrictedOrProhibitedFirearmUsed, .takesPersonHostage] }', 'false'),
+    ('lift_CC_279_1_2_1_pos_1', 'rule_CC_279_1_2_1', '{ facts := [.earlierConvictionUnderS279pt1, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_279_1_2_1_neg_2', 'rule_CC_279_1_2_1', '{ facts := [.firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 }', 'false'),
+    ('lift_CC_279_1_2_1_pos_3', 'rule_CC_279_1_2_1', '{ facts := [.earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_279_1_2_1_neg_4', 'rule_CC_279_1_2_1', '{ facts := [.earlierConvictionUnderS279pt1, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 10 }', 'false'),
+    ('lift_CC_279_1_2_1_pos_5', 'rule_CC_279_1_2_1', '{ facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_279_1_2_1_neg_6', 'rule_CC_279_1_2_1', '{ facts := [.earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346], yearsElapsedNonCustody := 9 }', 'false'),
+    ('lift_CC_279_1_2_1_pos_7', 'rule_CC_279_1_2_1', '{ facts := [.earlierConvictionUnderS279pt1], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_279_1_2_1_pos_8', 'rule_CC_279_1_2_1', '{ facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2], yearsElapsedNonCustody := 9 }', 'true'),
+    ('lift_CC_280_1_pos_1', 'rule_CC_280_1', '{ facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 15 }', 'true'),
+    ('lift_CC_280_1_neg_2', 'rule_CC_280_1', '{ facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 16 }', 'false'),
+    ('lift_CC_280_1_neg_3', 'rule_CC_280_1', '{ facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver], victimAgeYears := 15 }', 'false'),
+    ('lift_CC_280_1_neg_4', 'rule_CC_280_1', '{ facts := [.takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 15 }', 'false'),
+    ('lift_CC_280_1_neg_5', 'rule_CC_280_1', '{ facts := [.actsWithLawfulAuthority, .takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 15 }', 'false'),
+    ('lift_CC_281_pos_1', 'rule_CC_281', '{ facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'true'),
+    ('lift_CC_281_neg_2', 'rule_CC_281', '{ facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_281_neg_3', 'rule_CC_281', '{ facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_281_neg_4', 'rule_CC_281', '{ facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 14 }', 'false'),
+    ('lift_CC_281_neg_5', 'rule_CC_281', '{ facts := [.unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_282_1_pos_1', 'rule_CC_282_1', '{ facts := [.contravenesCanadianCustodyOrParentingOrder, .intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'true'),
+    ('lift_CC_282_1_neg_2', 'rule_CC_282_1', '{ facts := [.contravenesCanadianCustodyOrParentingOrder, .intentToDepriveParentGuardianOrCaregiverOfPossession, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_282_1_neg_3', 'rule_CC_282_1', '{ facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_282_1_neg_4', 'rule_CC_282_1', '{ facts := [.contravenesCanadianCustodyOrParentingOrder, .intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 14 }', 'false'),
+    ('lift_CC_282_1_neg_5', 'rule_CC_282_1', '{ facts := [.contravenesCanadianCustodyOrParentingOrder, .intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_282_1_neg_6', 'rule_CC_282_1', '{ facts := [.contravenesCanadianCustodyOrParentingOrder, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_282_2_pos_1', 'rule_CC_282_2', '{ facts := [.countChargesS282_1Offence, .evidenceProvesS283Offence, .s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder] }', 'true'),
+    ('lift_CC_282_2_neg_2', 'rule_CC_282_2', '{ facts := [.evidenceProvesS283Offence, .s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder] }', 'false'),
+    ('lift_CC_282_2_neg_3', 'rule_CC_282_2', '{ facts := [.countChargesS282_1Offence, .evidenceProvesS283Offence] }', 'false'),
+    ('lift_CC_282_2_neg_4', 'rule_CC_282_2', '{ facts := [.countChargesS282_1Offence, .s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder] }', 'false'),
+    ('lift_CC_283_1_pos_1', 'rule_CC_283_1', '{ facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'true'),
+    ('lift_CC_283_1_neg_2', 'rule_CC_283_1', '{ facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_283_1_neg_3', 'rule_CC_283_1', '{ facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_283_1_neg_4', 'rule_CC_283_1', '{ facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 14 }', 'false'),
+    ('lift_CC_283_1_neg_5', 'rule_CC_283_1', '{ facts := [.offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 }', 'false'),
+    ('lift_CC_283_2_pos_1', 'rule_CC_283_2', '{ facts := [.proceedingsToBeCommencedUnderS283_1] }', 'true'),
+    ('lift_CC_283_2_neg_2', 'rule_CC_283_2', '{ facts := [] }', 'false'),
+    ('lift_CC_283_2_neg_3', 'rule_CC_283_2', '{ facts := [.attorneyGeneralOrInstructedCounselConsented, .proceedingsToBeCommencedUnderS283_1] }', 'false'),
+    ('lift_CC_284_pos_1', 'rule_CC_284', '{ facts := [.accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver, .chargedUnderS281] }', 'true'),
+    ('lift_CC_284_neg_2', 'rule_CC_284', '{ facts := [.accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver] }', 'false'),
+    ('lift_CC_284_pos_3', 'rule_CC_284', '{ facts := [.accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver, .chargedUnderS282] }', 'true'),
+    ('lift_CC_284_pos_4', 'rule_CC_284', '{ facts := [.accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver, .chargedUnderS283] }', 'true'),
+    ('lift_CC_284_neg_5', 'rule_CC_284', '{ facts := [.chargedUnderS281] }', 'false'),
+    ('lift_CC_285_pos_1', 'rule_CC_285', '{ facts := [.chargedUnderS280, .courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm] }', 'true'),
+    ('lift_CC_285_neg_2', 'rule_CC_285', '{ facts := [.courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm] }', 'false'),
+    ('lift_CC_285_pos_3', 'rule_CC_285', '{ facts := [.accusedEscapingFromDangerOfImminentHarm, .chargedUnderS282] }', 'true'),
+    ('lift_CC_285_pos_4', 'rule_CC_285', '{ facts := [.chargedUnderS281, .courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm] }', 'true'),
+    ('lift_CC_285_pos_5', 'rule_CC_285', '{ facts := [.chargedUnderS283, .courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm] }', 'true'),
+    ('lift_CC_285_neg_6', 'rule_CC_285', '{ facts := [.chargedUnderS280] }', 'false'),
+]
+
+STRUCTURAL_THEOREMS = [
+    (
+        "all_conditional_rules_lifted",
+        "(rules.filter (fun r => !r.conditions.isEmpty && r.ccKtaCond.isNone)).isEmpty = true",
+        "by decide",
+    ),
+    (
+        "s279_1_1_kidnapping_tiers_disjointness_and_coverage",
+        "∀ c : CcKtaCase, c.facts.contains .committedS279_1Kidnapping = true → !(evalRuleCcKtaCond rule_CC_279_1_1_a c && evalRuleCcKtaCond rule_CC_279_1_1_a_1 c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_1_a c && evalRuleCcKtaCond rule_CC_279_1_1_b c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_1_a_1 c && evalRuleCcKtaCond rule_CC_279_1_1_b c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_1_a_2 c && evalRuleCcKtaCond rule_CC_279_1_1_b c) ∧ ((evalRuleCcKtaCond rule_CC_279_1_1_a c || evalRuleCcKtaCond rule_CC_279_1_1_a_1 c || evalRuleCcKtaCond rule_CC_279_1_1_a_2 c || evalRuleCcKtaCond rule_CC_279_1_1_b c) = true ∨ (c.facts.contains .anyFirearmUsed = false ∧ c.facts.contains .restrictedOrProhibitedFirearmUsed = false ∧ decide (c.victimAgeYears < 16) = true ∧ c.facts.contains .offenderIsParentGuardianOrLawfulCaregiverForS279 = true))",
+        "by intro c hk; dsimp only [evalRuleCcKtaCond, rule_CC_279_1_1_a, rule_CC_279_1_1_a_1, rule_CC_279_1_1_a_2, rule_CC_279_1_1_b, evalCcKtaCond]; rw [hk]; cases c.facts.contains .restrictedOrProhibitedFirearmUsed <;> cases c.facts.contains .anyFirearmUsed <;> cases c.facts.contains .committedForBenefitDirectionOrAssociationWithCriminalOrg <;> cases c.facts.contains .offenderIsParentGuardianOrLawfulCaregiverForS279 <;> cases decide (c.victimAgeYears < 16) <;> decide",
+    ),
+    (
+        "s279_1_hostage_three_tiers_exact_partition",
+        "∀ c : CcKtaCase, c.facts.contains .takesPersonHostage = true → !(evalRuleCcKtaCond rule_CC_279_1_2_a c && evalRuleCcKtaCond rule_CC_279_1_2_a_1 c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_2_a c && evalRuleCcKtaCond rule_CC_279_1_2_b c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_2_a_1 c && evalRuleCcKtaCond rule_CC_279_1_2_b c) ∧ (evalRuleCcKtaCond rule_CC_279_1_2_a c || evalRuleCcKtaCond rule_CC_279_1_2_a_1 c || evalRuleCcKtaCond rule_CC_279_1_2_b c) = true",
+        "by intro c hh; dsimp only [evalRuleCcKtaCond, rule_CC_279_1_2_a, rule_CC_279_1_2_a_1, rule_CC_279_1_2_b, evalCcKtaCond]; rw [hh]; cases c.facts.contains .restrictedOrProhibitedFirearmUsed <;> cases c.facts.contains .anyFirearmUsed <;> cases c.facts.contains .committedForBenefitDirectionOrAssociationWithCriminalOrg <;> decide",
+    ),
+    (
+        "s279_01_and_s279_011_trafficking_a_b_disjoint",
+        "∀ c : CcKtaCase, !(evalRuleCcKtaCond rule_CC_279_01_1_a c && evalRuleCcKtaCond rule_CC_279_01_1_b c) ∧ !(evalRuleCcKtaCond rule_CC_279_011_1_a c && evalRuleCcKtaCond rule_CC_279_011_1_b c)",
+        "by intro c; dsimp only [evalRuleCcKtaCond, rule_CC_279_01_1_a, rule_CC_279_01_1_b, rule_CC_279_011_1_a, rule_CC_279_011_1_b, evalCcKtaCond]; cases c.facts.contains .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements <;> cases c.facts.contains .actsForPurposeOfExploitingOrFacilitatingExploitation <;> cases c.facts.contains .kidnapsVictimDuringOffence <;> cases c.facts.contains .commitsAggravatedAssaultAgainstVictimDuringOffence <;> cases c.facts.contains .commitsAggravatedSexualAssaultAgainstVictimDuringOffence <;> cases c.facts.contains .causesDeathToVictimDuringOffence <;> cases decide (c.victimAgeYears < 18) <;> decide",
+    ),
+    (
+        "s279_1_2_and_s279_1_2_1_ten_year_lapse_exact_boundaries",
+        "evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS279_1], yearsElapsedNonCustody := 9 } = true ∧ evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS279_1], yearsElapsedNonCustody := 10 } = false ∧ evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS279pt1], yearsElapsedNonCustody := 9 } = true ∧ evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS279pt1], yearsElapsedNonCustody := 10 } = false",
+        "by decide",
+    ),
+    (
+        "age_boundaries_14_16_18_strict_less_than",
+        "evalRuleCcKtaCond rule_CC_281 { facts := [.unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild, .intentToDepriveParentGuardianOrCaregiverOfPossession], victimAgeYears := 13 } = true ∧ evalRuleCcKtaCond rule_CC_281 { facts := [.unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild, .intentToDepriveParentGuardianOrCaregiverOfPossession], victimAgeYears := 14 } = false ∧ evalRuleCcKtaCond rule_CC_280_1 { facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 15 } = true ∧ evalRuleCcKtaCond rule_CC_280_1 { facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 16 } = false ∧ evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements, .actsForPurposeOfExploitingOrFacilitatingExploitation], victimAgeYears := 17 } = true ∧ evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements, .actsForPurposeOfExploitingOrFacilitatingExploitation], victimAgeYears := 18 } = false",
+        "by decide",
+    ),
+    (
+        "s281_disjoint_from_parental_abduction_s282_s283",
+        "∀ c : CcKtaCase, !(evalRuleCcKtaCond rule_CC_281 c && evalRuleCcKtaCond rule_CC_282_1 c) ∧ !(evalRuleCcKtaCond rule_CC_281 c && evalRuleCcKtaCond rule_CC_283_1 c)",
+        "by intro c; dsimp only [evalRuleCcKtaCond, rule_CC_281, rule_CC_282_1, rule_CC_283_1, evalCcKtaCond]; cases c.facts.contains .offenderIsParentGuardianOrLawfulCaregiverS281To283 <;> simp",
+    ),
+    (
+        "s282_1_implies_s283_1",
+        "∀ c : CcKtaCase, evalRuleCcKtaCond rule_CC_282_1 c = true → evalRuleCcKtaCond rule_CC_283_1 c = true",
+        "by intro c; dsimp only [evalRuleCcKtaCond, rule_CC_282_1, rule_CC_283_1, evalCcKtaCond]; cases c.facts.contains .offenderIsParentGuardianOrLawfulCaregiverS281To283 <;> cases decide (c.victimAgeYears < 14) <;> cases c.facts.contains .takesEnticesConcealsDetainsReceivesOrHarboursChild <;> cases c.facts.contains .contravenesCanadianCustodyOrParentingOrder <;> cases c.facts.contains .intentToDepriveParentGuardianOrCaregiverOfPossession <;> decide",
+    ),
+]
+
+
 def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -1472,7 +1715,11 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r["id"] in CC_KTA_CONDS:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    ccKtaCond := some ({CC_KTA_CONDS[r['id']]}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1504,6 +1751,14 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    for tname, rname, case_lean, exp_lean in LIFT_WITNESSES:
+        lines.append(
+            f"theorem {tname} : evalRuleCcKtaCond {rname} {case_lean} = {exp_lean} := by decide"
+        )
+    lines.append("")
+    for tname, stmt, proof in STRUCTURAL_THEOREMS:
+        lines.append(f"theorem {tname} : {stmt} := {proof}")
     lines.append("")
     lines.append("end CaLaw.Rules.KidnappingTraffickingAbduction")
     lines.append("")

@@ -1,0 +1,92 @@
+# CI for the semantic bindings (Semantica).
+#
+# This workflow runs automatically on pushes and pull requests
+# that touch the rules, the semantics library, or the semantic
+# records, and by hand through workflow_dispatch. It uses no
+# secrets, and its token is read only.
+#
+# What a green run proves:
+#   - every binding that semantic/coverage.json counts as bound
+#     still verifies against the recorded interpretation, checked
+#     by the reusable Semantica action pinned to the merged
+#     universal-layer commit of richardsondx/semantica (the same
+#     frozen version 1 protocols semantica.toml records; the
+#     pinned commit also carries the fix that classifies a
+#     missing module or declaration as an operational error,
+#     never as REFUTED);
+#   - no binding is REFUTED.
+#
+# How the job result is decided: the action's check exits 1 on
+# REFUTED and 2 on an error state (INSUFFICIENT, UNSUPPORTED),
+# and one knowingly unbound binding (Criminal Code s. 222: its
+# target declaration does not exist yet) lands in an error state
+# on every run today. So the action step runs with
+# continue-on-error, and tools/semantic_ci_verdict.py reads the
+# check JSON and applies the policy: REFUTED fails as a broken
+# meaning proof; a bound binding that fails to verify fails as
+# an ERROR, reported as an error and never as a refutation; the
+# recorded unbound binding is reported and does not fail the job
+# while it stays unbound.
+#
+# A fresh checkout carries no stored envelopes under
+# semantic/envelopes/, so `semantica check --changed` verifies
+# every binding in full on every run; nothing is skipped as
+# fresh. The checker's own step builds the project with its
+# default target (CaLaw), and the checker modules import
+# CaLaw.Semantics, so the semantics library is built first,
+# below, with the same lean-action setup (and caching) lean.yml
+# uses.
+
+name: semantic-checks
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    paths:
+      - "CaLaw/Rules/**"
+      - "CaLaw/Semantics/**"
+      - "semantic/**"
+  pull_request:
+    paths:
+      - "CaLaw/Rules/**"
+      - "CaLaw/Semantics/**"
+      - "semantic/**"
+  workflow_dispatch:
+
+jobs:
+  semantic-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the library and the semantics library
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "CaLawSemantics"
+      - name: Semantica binding checks
+        id: semantica
+        continue-on-error: true
+        uses: richardsondx/semantica/.github/actions/semantica-check@8b25b04ff58705045480408d93278ff66557d966
+        with:
+          semantica-ref: "8b25b04ff58705045480408d93278ff66557d966"
+          project-dir: "."
+          bindings-path: "semantic/bindings.json"
+      - name: Verdict
+        if: always()
+        run: python3 tools/semantic_ci_verdict.py
+      - name: Upload the check output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semantic-checks-output
+          if-no-files-found: ignore
+          path: |
+            semantica-doctor.json
+            semantica-check.json
+            semantica-report.json

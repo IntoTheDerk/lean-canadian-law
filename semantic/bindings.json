@@ -1,0 +1,169 @@
+[
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-2-single-arithmetic",
+    "project_id": "lean-canadian-law",
+    "project_revision": "ac31ac8",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "benefit2Single",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+        "revision": "855cdfc",
+        "sha256": "741b619c5732106ca92262d5064ccb7caf8797a4e0b5e357e872001c00e7940b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+        "revision": "855cdfc",
+        "sha256": "f4555d705685ba13f31938d964a1323fce5dfd60c8daaf9ad683db6e279437d7",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-ita-122.7-2-single-v1",
+    "reference_representation": "max(0, min(1395, 27/100 * max(0, wi - 3000)) - 15/100 * max(0, ani - 22944))",
+    "variable_mapping": {
+      "working income": "wi",
+      "adjusted net income": "ani"
+    },
+    "domain": {
+      "wi": "dollars, >= 0 in the probe grid",
+      "ani": "dollars, >= 0 in the probe grid"
+    },
+    "assumptions": [
+      "Input completeness: wi and ani are supplied. env4 completeness for the encoded formula is proved in CaLaw.Semantics.Tax (env4_complete_for_single), so the missing-variable-is-zero convention of lookupAmount is not relied on.",
+      "Amounts are read as exact rationals only under the adapter restriction den > 0 (CaLaw.Semantics.Amounts). All amounts in this formula satisfy it.",
+      "The spouse variables wiS and aniS are bound to zero by env4 itself; the single-branch formula does not read them. The branch is defined by having neither an eligible spouse nor an eligible dependant."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "benefit2Single",
+      "encode_declaration": "CaLaw.Semantics.cwbSingleReference",
+      "preserves": [
+        "exact rational value of the s. 122.7(2) single-branch deemed-payment formula, compared by amountEq (cross-multiplication)"
+      ],
+      "omits": [
+        "eligibility conditions in s. 122.7(1)",
+        "the s. 122.7(5) single-claimant restriction",
+        "filing requirement",
+        "disability supplement s. 122.7(3)",
+        "unit metadata (dollars carried by variable names only)"
+      ],
+      "restriction": "wi and ani supplied (complete environment, proved); amounts well-formed (den > 0) for the rational reading",
+      "binder": "wi ani : CaLaw.Rules.Amount",
+      "preserved_proposition": "(benefit2Single wi ani = CaLaw.Semantics.cwbSingleReference wi ani)",
+      "proof_theorem": "CaLaw.Semantics.benefit2Single_eq_reference"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-ita-122.7-2-single-v1"
+    ],
+    "expected_scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for all Amount inputs. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7-3-floor",
+    "project_id": "lean-canadian-law",
+    "project_revision": "6d5088d",
+    "lean_module": "CaLaw.Semantics.Benefits",
+    "declaration": "fullPensionRatchet",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7",
+        "revision": "855cdfc",
+        "sha256": "d93589315898c29154b2e522db2d2f7900281c55a8399aff77206282fd0eb411",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7",
+        "revision": "855cdfc",
+        "sha256": "a84f801a89a378107bcc986f1126d470c452288fe3368bc546620efd4dfc227b",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7-v1",
+    "reference_representation": "max(indexed, previous)",
+    "variable_mapping": {
+      "indexed amount under s. 7(2)": "indexed",
+      "amount for the preceding three-month period": "previous"
+    },
+    "domain": {
+      "indexed": "dollars, >= 0 in the probe grid",
+      "previous": "dollars, >= 0 in the probe grid"
+    },
+    "assumptions": [
+      "indexed is an input computed under s. 7(2); the CPI ratio and regulation-prescribed manner are not formalized."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "fullPensionRatchet",
+      "encode_declaration": "CaLaw.Semantics.oasFloorReference",
+      "preserves": [
+        "exact rational value of the s. 7(3) no-decrease floor (the greater of the indexed amount and the previous amount), compared by amountEq (cross-multiplication)"
+      ],
+      "omits": [
+        "the s. 7(2) computation of the indexed amount (the CPI ratio and the regulation-prescribed manner are inputs to this binding, not computed by it)",
+        "s. 7(4) CPI-decrease carry-forward and baseline deeming",
+        "s. 7(5) age-75 increase",
+        "unit metadata (dollars carried by variable names only)"
+      ],
+      "restriction": "indexed and previous supplied (complete environment: the evaluator binds both variables the encoded formula reads, so lookupAmount's missing-variable-is-zero branch is never used); amounts well-formed (den > 0) for the rational reading",
+      "binder": "indexed previous : CaLaw.Rules.Amount",
+      "preserved_proposition": "(CaLaw.Rules.OasPensionEligibilityAmount.fullPensionRatchet indexed previous = CaLaw.Semantics.oasFloorReference indexed previous)",
+      "proof_theorem": "CaLaw.Semantics.fullPensionRatchet_eq_reference"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-oas-7-v1"
+    ],
+    "expected_scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for all Amount inputs. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-1-homicide",
+    "project_id": "lean-canadian-law",
+    "project_revision": "ac31ac8",
+    "lean_module": "CaLaw.Rules.HomicideCausation",
+    "declaration": "CaLaw.Rules.HomicideCausation.rule_CC_222_1",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v1",
+    "reference_representation": {
+      "binder": "f : CaLaw.Semantics.DeclaredCausationFacts",
+      "proposition": "CaLaw.Semantics.homicideDeclared f = true",
+      "target": "CaLaw.Rules.HomicideCausation.rule_CC_222_1 f",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "causes the death of a human being": "causesDeathOfHumanBeing (declared, opaque)"
+    },
+    "domain": {
+      "causesDeathOfHumanBeing": "declared Bool fact"
+    },
+    "assumptions": [
+      "The causation fact is declared and opaque; no causation test is formalized."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Rules.HomicideCausation.interpretation_equivalent",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v1"
+    ],
+    "expected_scope": "UNBOUND in this pilot: the named module and declaration do not exist in this repository at ac31ac8. Only the interpretation-level EN/FR agreement and the unresolved dependency record are delivered."
+  }
+]

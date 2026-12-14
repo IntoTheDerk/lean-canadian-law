@@ -7056,6 +7056,146 @@ def evalCgDispCond (c : CgDispCase) : CgDispCond → Bool
   | .or a b => evalCgDispCond c a || evalCgDispCond c b
   | .not a => !evalCgDispCond c a
 
+/-- Atomic statutory facts for `ita-capital-gains-definitions` (Income Tax Act,
+    `I-3.3`, Division B, Subdivision c in part — the s. 54 definitions not in
+    `ita-capital-gains-core`, s. 54.2, s. 55, and the re-encoded closure
+    definitions from ss. 66(15), 89(1), 110.6(1), 248(1), 249(1) and 251).
+    Zero string atoms: numeric and date thresholds live on `CgDefCase`. -/
+inductive CgDefFact where
+  | acquisitionOnDistributionExchangeOrRedemption
+  | allShareCapitalBelongsToParent
+  | allSharesHeldByPublicCorpOrItsSwoc
+  | applying55_2StockDividendAmount
+  | applying55_2_1b_ii_A
+  | applying55_3_1b
+  | applying55_3_1cOrD
+  | applying55_3a
+  | computingCapitalDividendAccount
+  | computingPaidUpCapital
+  | computingThresholdAtParticularTime
+  | considerationIncludedCorpShares
+  | controlAcquiredSolelyByIncorporationOrDirectorQualifyingShares
+  | corpFormedByAmalgamation
+  | corpHas131_8MutualFundMeaning
+  | corpMeetsPublicCorporationTest
+  | corpReceivedDividendWithTaxablePart
+  | corpShareholderAndSpecifiedShareholderDuringSeries
+  | dealsAtArmsLengthThroughoutSeries
+  | determiningAmountUnderAct
+  | determiningArmsLength
+  | determiningRelatedPersons
+  | determiningSafeIncomeTimeForSeries
+  | determiningTaxationYear
+  | disposedAllOrSubstantiallyAllBusinessAssets
+  | dividendExceedsSafeIncomeAmount
+  | dividendFromUnrelatedDistributingCorp
+  | dividendInButterflyReorganization
+  | dividendNotWithinTaxableDividendExclusions
+  | dividendOn84_2Or3Redemption
+  | dividendOnPermittedRedemptionOrWindingUp
+  | dividendPaidByShareIssuance
+  | dividendRecipientCorpResidentInCanada
+  | dividendToUnrelatedDistributingCorp
+  | eachTransfereeReceivesProportionalTypeProperty
+  | entitledToDeduction112Or138
+  | entityMeetsRegisteredCharityTest
+  | exchangeUnder51_1Or86_1NoControlAcquired
+  | fffcShareConditionsMet
+  | graduatedRateEstateConditionsMet
+  | identifyingDividendUnderAct
+  | identifyingShareholderUnderAct
+  | incomePeriodForeignAffiliate
+  | incomePeriodPrivateCorp
+  | incomePeriodResidentNonPrivateCorp
+  | increaseFromMoneyShareIssueRedeemedBeforeDividend
+  | mainPurposeToCreateRelationOrControlToAvoid55_2
+  | ministerOfFinanceDesignationInEffect
+  | moreThan50PercentShareCapitalBelongsToParent
+  | noUnrelatedPersonEvents55_3a
+  | nonResidentGainNotInCanadianTaxableIncome
+  | ownsAtLeast10PercentOfClass
+  | participantExchangeInContemplationOfDistribution
+  | partnershipAssetTestMet
+  | personNotResidentInCanada
+  | propertyBecameDistributingCorpPropertyOutsideListedRoutes
+  | propertyIsCapitalProperty
+  | propertyIsShareTrustPartnershipOrOption
+  | propertyWithinTcpParagraphs
+  | purposeOrResultTest55_2_1bMet
+  | qsbcShareConditionsMet
+  | qualifiedPersonParasAToFMet
+  | recipientHoldsShareReceivingStockDividend
+  | redemptionDescribedInPermittedRedemptionParas
+  | relatednessDeterminationFor55
+  | s55_2AppliesUnder2_1
+  | s55_2DividendReceivedInSeries
+  | s55_2WouldApplyWithout2_1c
+  | s55_2_3Applies
+  | s55_2_4AppliesToStockDividend
+  | s55_3_01gConditionsMet
+  | s55_3_1bEventOccurs
+  | s55_6ParasAToDMet
+  | s88_1WindingUpOccurred
+  | s88_1WindingUpOr87_11AmalgamationOfSwoc
+  | shareAcquiredFromPersonalTrustForCapitalInterest
+  | shareAcquiredInContemplationOfDistributionNotExcepted
+  | shareIssuedUnderFlowThroughAgreement
+  | shareOrRightIsFlowThroughShare
+  | shareParticipatesBeyondPaidUpPlusPremium
+  | shareRedeemedOnStatutoryDissentRight
+  | shareRedeemedOrCancelledOutsideDescribedAmalgamation
+  | shareWithinGrandfatheredParagraphs
+  | specifiedClassParasAToDMet
+  | specifiedCorpParasAToDMet
+  | specifiedShareholderTestFor3_1bOr3_2h
+  | specifiedShareholderTestForQualifiedPersonOr3_1b
+  | stockDivFmvExceedsPucIncrease
+  | transferBySpecifiedCorpToAcquiror
+  | transferOfCorpPropertyToTransferees
+  | trustHas132_6MutualFundMeaning
+  | trustMeetsPersonalTrustTest
+  | twoCorpsRelatedToSameCorp
+  | unrelatedAcquisitionsExceed10PercentOfDistribution
+  | unrelatedAcquisitionsExceed10PercentOfRetainedProperty
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Income Tax Act (`I-3.3`)
+    `ita-capital-gains-definitions` conditions. Numeric and date fields
+    carry exact `Nat` thresholds (zero-guarded on `<` comparisons). -/
+structure CgDefCase where
+  eventYear : Nat := 0
+  eventYyyymmdd : Nat := 0
+  facts : List CgDefFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `ita-capital-gains-definitions` fact holds for a case. -/
+def cgDefFactHolds (c : CgDefCase) (f : CgDefFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Income Tax Act (`I-3.3`)
+    `ita-capital-gains-definitions`. Zero string atoms. -/
+inductive CgDefCond where
+  | hasFact : CgDefFact → CgDefCond
+  | eventYearAfter : Nat → CgDefCond
+  | eventYearBefore : Nat → CgDefCond
+  | eventDateAfter : Nat → CgDefCond
+  | eventDateBefore : Nat → CgDefCond
+  | and : CgDefCond → CgDefCond → CgDefCond
+  | or : CgDefCond → CgDefCond → CgDefCond
+  | not : CgDefCond → CgDefCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `ita-capital-gains-definitions` condition against a `CgDefCase`. -/
+def evalCgDefCond (c : CgDefCase) : CgDefCond → Bool
+  | .hasFact f => cgDefFactHolds c f
+  | .eventYearAfter y => y < c.eventYear
+  | .eventYearBefore y => 1900 ≤ c.eventYear && c.eventYear < y
+  | .eventDateAfter ymd => ymd < c.eventYyyymmdd
+  | .eventDateBefore ymd => 19000101 ≤ c.eventYyyymmdd && c.eventYyyymmdd < ymd
+  | .and a b => evalCgDefCond c a && evalCgDefCond c b
+  | .or a b => evalCgDefCond c a || evalCgDefCond c b
+  | .not a => !evalCgDefCond c a
+
 /-- Payment quarter selector for `oas-pension-eligibility-amount`
     (Old Age Security Act, `O-9`, s. 2): the quarter a payment
     quarter commences in, or `unspecified`. -/
@@ -8001,6 +8141,527 @@ def evalCcFgCond (c : CcFgCase) : CcFgCond → Bool
   | .and a b => evalCcFgCond c a && evalCcFgCond c b
   | .or a b => evalCcFgCond c a || evalCcFgCond c b
   | .not a => !evalCcFgCond c a
+/-- Atomic statutory facts for Criminal Code (C-46) ss. 229 to 240
+    (`cc-murder-manslaughter`: murder, first-degree and second-degree murder
+    classifications, provocation, infanticide, manslaughter, killing unborn
+    child in act of birth, and attempted murder firearm/recidivism tiers). -/
+inductive CcMurderFact where
+  | accusedActedOnSuddenBeforePassionCooled
+  | accusedIncitedVictimToProvideExcuseForDeathOrBodilyHarm
+  | actsForUnlawfulObject
+  | anyFirearmUsed
+  | causesDeathByMeansInGoodFaithConsideredNecessaryToPreserveMotherLife
+  | causesDeathInActOfBirthOfChildNotYetHumanBeing
+  | causesDeathOfAnotherHumanBeingByAccidentOrMistake
+  | coerciveOrControllingConductPatternWithSafetyThreatIntent
+  | committedByPersonBeingArrestedIllegally
+  | committedForBenefitDirectionOrAssociationWithCriminalOrg
+  | committedInHeatOfPassionCausedBySuddenProvocation
+  | committedManslaughter
+  | committedUnderArrangementForMoneyOrValueToPassOrPromised
+  | considerationForCausingOrAssistingDeath
+  | considerationForCounsellingActCausingOrAssistingDeath
+  | controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04
+  | culpableHomicideWouldOtherwiseBeMurder
+  | deathCausedForBenefitDirectionOrAssociationWithCriminalOrg
+  | doesAnythingKnownLikelyToCauseDeath
+  | earlierConvictionUnderS220_236_272_273_279_1_Or_279pt1_344_Or_346
+  | earlierConvictionUnderS239
+  | earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2
+  | femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission
+  | firearmUsedInEarlierPredicateOffence
+  | intentToCauseFearForVictimOrKnownPersonsSafety
+  | isCulpableHomicide
+  | isFirstDegreeMurder
+  | isInfanticide
+  | isMurder
+  | isPlannedAndDeliberate
+  | isSecondOrSubsequentOffenceUnderS239_2
+  | knowsBodilyHarmLikelyToCauseDeath
+  | mannerWouldBeMurderIfChildWereHumanBeing
+  | meansToCauseBodilyHarm
+  | meansToCauseDeath
+  | mindDisturbedByReasonOfBirthEffects
+  | mindDisturbedByReasonOfLactationConsequentOnBirth
+  | motivatedByHateOnListedGround
+  | notFullyRecoveredFromEffectsOfGivingBirth
+  | offenceActOrOmissionConstitutesTerroristActivity
+  | recklessWhetherDeathEnsues
+  | restrictedOrProhibitedFirearmUsed
+  | sufficientToDepriveOrdinaryPersonOfSelfControl
+  | therebyCausesDeathOfHumanBeing
+  | victimActingInCourseOfDuties
+  | victimActingInCourseOfPrisonWork
+  | victimConductConstitutesCriminalCodeIndictableOffence
+  | victimHadLegalRightToDoAct
+  | victimIsIntimatePartner
+  | victimIsPeaceOrPublicPeaceOfficer
+  | victimIsPrisonOfficerOrPermanentEmployee
+  | victimWorkingInPrisonWithAuthorityPermission
+  | whileCommittingOrAttemptingFederalIndictableOffence
+  | whileCommittingOrAttemptingS264CriminalHarassment
+  | whileCommittingOrAttemptingS271SexualAssault
+  | whileCommittingOrAttemptingS272WeaponOrHarmSexualAssault
+  | whileCommittingOrAttemptingS273AggravatedSexualAssault
+  | whileCommittingOrAttemptingS279KidnappingConfinement
+  | whileCommittingOrAttemptingS279_1HostageTaking
+  | whileCommittingOrAttemptingS423_1Intimidation
+  | whileCommittingOrAttemptingS76Hijacking
+  | whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 229 to 240
+    (`cc-murder-manslaughter`). Carries boolean statutory facts plus
+    `victimOffenceMaxYears` (>= 5 in s. 232(2) provocation; represent life
+    imprisonment by any Nat >= 5, e.g. 25) and `yearsElapsedNonCustody`
+    (>= 10 in s. 239(2) lapse). -/
+structure CcMurderCase where
+  facts : List CcMurderFact := []
+  victimOffenceMaxYears : Nat := 0
+  yearsElapsedNonCustody : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 229 to 240
+    (`cc-murder-manslaughter`). -/
+inductive CcMurderCond where
+  | fact : CcMurderFact → CcMurderCond
+  | victimOffenceMaxYearsAtLeast : Nat → CcMurderCond
+  | yearsElapsedNonCustodyAtLeast : Nat → CcMurderCond
+  | not : CcMurderCond → CcMurderCond
+  | and : CcMurderCond → CcMurderCond → CcMurderCond
+  | or : CcMurderCond → CcMurderCond → CcMurderCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcMurderCond` against a `CcMurderCase`. -/
+def evalCcMurderCond (c : CcMurderCase) : CcMurderCond → Bool
+  | .fact f => c.facts.contains f
+  | .victimOffenceMaxYearsAtLeast n => decide (c.victimOffenceMaxYears ≥ n)
+  | .yearsElapsedNonCustodyAtLeast n => decide (c.yearsElapsedNonCustody ≥ n)
+  | .not a => !(evalCcMurderCond c a)
+  | .and a b => evalCcMurderCond c a && evalCcMurderCond c b
+  | .or a b => evalCcMurderCond c a || evalCcMurderCond c b
+
+/-- Atomic statutory facts for Canada Student Financial Assistance Act
+    (S-22.7) ss. 12 to 14 (`csfa-loans-certificates-limits`: definitions,
+    certificates of eligibility, student need determination, full-time and
+    part-time loan limits, alternative payments to non-participating
+    provinces, opting in, net-costs inclusion gate, and negative-amount
+    zero deeming). -/
+inductive CsfaClFact where
+  | applicationMadeByQualifyingStudent
+  | authorityConsidersInNeedOfFinancialAssistance
+  | authorityConsidersSatisfactoryScholasticStandard
+  | authorityDesignatedForProvinceUnderS3_1
+  | carriesOnBusinessInCanada
+  | certificateOfEligibilityIssuedForLoan
+  | compliesWithRegulations
+  | consideredBooksAndCourseSuppliesCost
+  | consideredEnrolmentOutsideProvinceOfResidence
+  | consideredRegisteredProgramOfStudies
+  | designatedByGovernorInCouncilAsMinister
+  | enrolledAtDesignatedInstitution
+  | incorporatedUnderFederalLaw
+  | incorporatedUnderProvincialLaw
+  | institutionDesignatedUnderS3_1
+  | intendsToAttendDesignatedInstitutionIfFinanciallyPossible
+  | isBankActFinancialInstitution
+  | isCanadianCitizen
+  | isFormOrInfoGivenOnForm
+  | isFullTimeStudent
+  | isIncomeContingentRepaymentReg15_1_o
+  | isMemberOfPrivyCouncilForCanada
+  | isOtherCorporation
+  | isPartTimeStudent
+  | isPartyToS5AgreementWithMinister
+  | isPermanentResidentUnderIRPA
+  | isProtectedPersonUnderIRPA
+  | isRegisteredIndianUnderIndianAct
+  | isS14_7_a_Subpara5aViiiOrPre2023S7OrS10OrS11Amount
+  | isS14_7_b_Reg15_1_l_m_p_ProgramAmount
+  | isS14_7_c_Reg15_1_oReductionAmount
+  | isS14_7_c_S10_1OrS11_1TerminationAmount
+  | loanPrescribedByReg15_1_j
+  | meaningAssignedByRegulations
+  | ministerConsultedChiefStatisticianOfCanada
+  | optInNoticeGivenWithinMinisterFixedShorterPeriod
+  | periodOfStudiesAtDesignatedInstitution
+  | periodOfStudiesAtPostSecondaryLevel
+  | prescribedByMinister
+  | prescribedByRegulations
+  | provinceCurrentlyNotParticipatingInFederalPlan
+  | provinceDoesNotWishToParticipateInFederalPlan
+  | provinceNotParticipatingInCslaPlanAtS14Commencement
+  | provinceNotifiedMinisterInWriting
+  | provinceNotifiedMinisterInWritingToParticipate
+  | provinceSatisfiesMinisterPlanHasSubstantiallySameEffect
+  | provincialPlanWillBeInOperationInLoanYear
+  | qualifiedForEnrolmentAtDesignatedInstitution
+  | specifiedEducationalInstitutionUnderCSLA
+  | writtenNoticeReceivedByMinisterBeforeLoanYear
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for CSFA ss. 12 to 14
+    (`csfa-loans-certificates-limits`). Carries boolean statutory facts plus
+    `optOutNoticeMonths` (completed whole months before the loan year, floor;
+    >= 12 in s. 14(1)), `paymentMonthsAfterLoanYear` (elapsed months after
+    the loan year, ceiling so 6 months + 1 day fails <= 6 in s. 14(1)),
+    `optInNoticeMonths` (completed whole months before the loan year, floor;
+    >= 6 in s. 14(3)), and `netFormulaAmountCents` (< 0 in s. 14(8)). -/
+structure CsfaClCase where
+  facts : List CsfaClFact := []
+  optOutNoticeMonths : Nat := 0
+  paymentMonthsAfterLoanYear : Nat := 0
+  optInNoticeMonths : Nat := 0
+  netFormulaAmountCents : Int := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for CSFA ss. 12 to 14 (`csfa-loans-certificates-limits`). -/
+inductive CsfaClCond where
+  | fact : CsfaClFact → CsfaClCond
+  | optOutNoticeMonthsAtLeast : Nat → CsfaClCond
+  | paymentMonthsAfterLoanYearAtMost : Nat → CsfaClCond
+  | optInNoticeMonthsAtLeast : Nat → CsfaClCond
+  | netFormulaAmountNegative : CsfaClCond
+  | not : CsfaClCond → CsfaClCond
+  | and : CsfaClCond → CsfaClCond → CsfaClCond
+  | or : CsfaClCond → CsfaClCond → CsfaClCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CsfaClCond` against a `CsfaClCase`. -/
+def evalCsfaClCond (c : CsfaClCase) : CsfaClCond → Bool
+  | .fact f => c.facts.contains f
+  | .optOutNoticeMonthsAtLeast n => decide (c.optOutNoticeMonths ≥ n)
+  | .paymentMonthsAfterLoanYearAtMost n => decide (c.paymentMonthsAfterLoanYear ≤ n)
+  | .optInNoticeMonthsAtLeast n => decide (c.optInNoticeMonths ≥ n)
+  | .netFormulaAmountNegative => decide (c.netFormulaAmountCents < 0)
+  | .not a => !(evalCsfaClCond c a)
+  | .and a b => evalCsfaClCond c a && evalCsfaClCond c b
+  | .or a b => evalCsfaClCond c a || evalCsfaClCond c b
+
+/-- Atomic statutory facts for Criminal Code (C-46) Part VIII ss. 279 to 286
+    (`cc-kidnapping-trafficking-abduction`: kidnapping and firearm/youth
+    punishment tiers, forcible confinement, trafficking in persons and of
+    persons under 18, material benefit, withholding/destroying travel or
+    identity documents, meaning of exploitation, hostage taking and firearm
+    tiers, 10-year recidivism lapse, child abduction under 16 and under 14,
+    and consent and imminent-harm defences). Naming note: `S279_1` refers to
+    s. 279(1) (kidnapping) whereas `S279pt1` refers to s. 279.1 (hostage
+    taking); `offenderIsParentGuardianOrLawfulCaregiverForS279` is kept
+    separate from `offenderIsParentGuardianOrLawfulCaregiverS281To283` because
+    the s. 280(2) extended definition of guardian reaches only ss. 280 to 283. -/
+inductive CcKtaFact where
+  | accusedEscapingFromDangerOfImminentHarm
+  | accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver
+  | actsForPurposeOfCommittingOrFacilitatingS279_011_1Offence
+  | actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence
+  | actsForPurposeOfExploitingOrFacilitatingExploitation
+  | actsWithLawfulAuthority
+  | anyFirearmUsed
+  | attorneyGeneralOrInstructedCounselConsented
+  | byDeception
+  | byUseOrThreatOfForceOrOtherCoercion
+  | causesDeathToVictimDuringOffence
+  | causesOtherPersonToHaveOrganOrTissueRemoved
+  | causesOtherPersonToProvideOrOfferLabourOrService
+  | chargedUnderS280
+  | chargedUnderS281
+  | chargedUnderS282
+  | chargedUnderS283
+  | commitsAggravatedAssaultAgainstVictimDuringOffence
+  | commitsAggravatedSexualAssaultAgainstVictimDuringOffence
+  | committedForBenefitDirectionOrAssociationWithCriminalOrg
+  | committedS279_1Kidnapping
+  | concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument
+  | conductCouldReasonablyCauseBeliefSafetyOfPersonOrKnownPersonThreatened
+  | confinesImprisonsForciblySeizesOrDetainsAnotherPerson
+  | confinesImprisonsOrForciblySeizesAnotherPerson
+  | contravenesCanadianCustodyOrParentingOrder
+  | countChargesS282_1Offence
+  | courtDeterminingWhetherAccusedExploitsComplainantUnderS279_04_1
+  | courtImposingSentenceUnderS279_1_1_a_2
+  | courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm
+  | earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346
+  | earlierConvictionUnderS220_236_239_272_273_279pt1_344_Or_346
+  | earlierConvictionUnderS279_1
+  | earlierConvictionUnderS279pt1
+  | earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2
+  | evidenceNonExploitedPersonLivesWithOrHabituallyInCompanyOfExploitedPerson
+  | evidenceProvesS283Offence
+  | evidenceToTheContraryPresent
+  | firearmUsedInEarlierPredicateOffence
+  | intentToConfineOrImprisonAgainstWill
+  | intentToDepriveParentGuardianOrCaregiverOfPossession
+  | intentToHoldForRansomOrServiceAgainstWill
+  | intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition
+  | intentToUnlawfullySendOrTransportOutOfCanadaAgainstWill
+  | kidnapsPerson
+  | kidnapsVictimDuringOffence
+  | knowsBenefitDerivedFromS279_011_1Offence
+  | knowsBenefitDerivedFromS279_01_1Offence
+  | offenderIsParentGuardianOrLawfulCaregiverForS279
+  | offenderIsParentGuardianOrLawfulCaregiverS281To283
+  | proceedingsToBeCommencedUnderS283_1
+  | receivesFinancialOrOtherMaterialBenefit
+  | recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements
+  | restrictedOrProhibitedFirearmUsed
+  | s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder
+  | takesEnticesConcealsDetainsReceivesOrHarboursChild
+  | takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver
+  | takesPersonHostage
+  | takingIsAgainstWillOfParentGuardianOrCaregiver
+  | threatensContinuedConfinementImprisonmentOrDetentionOfHostage
+  | threatensDeathOrBodilyHarmToHostage
+  | unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 279 to 286
+    (`cc-kidnapping-trafficking-abduction`). Carries boolean statutory facts
+    plus `victimAgeYears` (completed whole years of age, floor; `< 14` in
+    ss. 281–283, `< 16` in ss. 279(1.1)(a.2) and 280(1), `< 18` in s. 279.011)
+    and `yearsElapsedNonCustody` (completed whole years elapsed between the
+    earlier conviction and current conviction excluding time in custody; `< 10`
+    under English ss. 279(1.2) and 279.1(2.1)). Note: both `Nat` fields default
+    to `0`, which satisfies `< n` for positive `n`, so callers evaluating age
+    or lapse predicates should always populate these fields explicitly. -/
+structure CcKtaCase where
+  facts : List CcKtaFact := []
+  victimAgeYears : Nat := 0
+  yearsElapsedNonCustody : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 279 to 286
+    (`cc-kidnapping-trafficking-abduction`). -/
+inductive CcKtaCond where
+  | fact : CcKtaFact → CcKtaCond
+  | victimAgeUnder : Nat → CcKtaCond
+  | yearsElapsedNonCustodyUnder : Nat → CcKtaCond
+  | not : CcKtaCond → CcKtaCond
+  | and : CcKtaCond → CcKtaCond → CcKtaCond
+  | or : CcKtaCond → CcKtaCond → CcKtaCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcKtaCond` against a `CcKtaCase`. -/
+def evalCcKtaCond (c : CcKtaCase) : CcKtaCond → Bool
+  | .fact f => c.facts.contains f
+  | .victimAgeUnder n => decide (c.victimAgeYears < n)
+  | .yearsElapsedNonCustodyUnder n => decide (c.yearsElapsedNonCustody < n)
+  | .not a => !(evalCcKtaCond c a)
+  | .and a b => evalCcKtaCond c a && evalCcKtaCond c b
+  | .or a b => evalCcKtaCond c a || evalCcKtaCond c b
+/-- Atomic statutory facts for `eta-import-goods` (Excise Tax Act,
+    `E-15`, Part IX Division III, ss. 212–216). Zero string atoms:
+    the s. 215.1 sixty-day export window and two-year application
+    windows live on `EtaImpCase` as typed `Nat` fields. -/
+inductive EtaImpFact where
+  | goodsAreImportedGoods
+  | valueOfGoodsIsSection215Value
+  | prescribedGoodsImportedAtPlaceInParticipatingProvince
+  | goodsNotPrescribedForPara212_1_2_a
+  | personResidentInParticipatingProvince
+  | wouldOtherwiseBeTaxedUnderPara212_1_2_b
+  | personResidentInNsOrNlOffshoreArea
+  | goodsImportedForOffshoreActivity
+  | personAlsoResidentInParticipatingProvinceNotOffshoreArea
+  | goodsIncludedInScheduleVII
+  | personMentionedIn212Or212_1WhoImportsGoods
+  | customsSecurityProvisionsDoNotApply
+  | registrantImportsGoods
+  | registrantRequestsImportCertificate
+  | certificateForApplyingScheduleVIISection8_1
+  | certificateHolderFailsToComplyWithConditionOrDivision
+  | certificateNoLongerRequired
+  | certificateHolderExpectedToStopImportingClassGoods
+  | reasonableWrittenNoticeGiven
+  | cancellationInCircumstancesOfPara213_2_3_a
+  | taxUnder212_1PayableByPerson
+  | portionOfTaxPrescribedForSubsection234_3
+  | goodsImportedInPrescribedCircumstances
+  | valueWouldBeDeterminedUnderRegulationsSection13
+  | sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII
+  | paidTaxOnConsignmentApprovalOrSaleOrReturnGoods
+  | goodsExportedBackToSupplierBeforeUseAndUndamaged
+  | rebateApplicationFiledInPrescribedForm
+  | paidAmountAsTaxOnImportedGoods
+  | goodsImportedForNonCommercialUse
+  | goodsImportedForCommercialUse
+  | smallSupplierNotRegisteredAtRelease
+  | abatementOrRefundOfDutiesGranted
+  | abatementOrRefundCouldHaveBeenGranted
+  | entitledToWarrantyCompensation
+  | excessArisesFromAppraisalOrTaxStatusDetermination
+  | refundOfExcessWouldBeGivenUnderCustomsAct
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Excise Tax Act (`E-15`) Part IX
+    Division III `eta-import-goods` conditions (ss. 212–216).
+    `daysSinceRelease` measures the s. 215.1(1)(b) export window from
+    the release of the goods; `yearsSinceTaxPaid` measures the
+    two-year rebate application windows of s. 215.1. -/
+structure EtaImpCase where
+  daysSinceRelease : Nat := 0
+  yearsSinceTaxPaid : Nat := 0
+  facts : List EtaImpFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `eta-import-goods` fact holds for a case. -/
+def etaImpFactHolds (c : EtaImpCase) (f : EtaImpFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `eta-import-goods` (E-15,
+    ss. 212–216). Zero string atoms. -/
+inductive EtaImpCond where
+  | hasFact : EtaImpFact → EtaImpCond
+  | daysSinceReleaseLe : Nat → EtaImpCond
+  | yearsSinceTaxPaidLe : Nat → EtaImpCond
+  | and : EtaImpCond → EtaImpCond → EtaImpCond
+  | or : EtaImpCond → EtaImpCond → EtaImpCond
+  | not : EtaImpCond → EtaImpCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `eta-import-goods` condition against an `EtaImpCase`. -/
+def evalEtaImpCond (c : EtaImpCase) : EtaImpCond → Bool
+  | .hasFact f => etaImpFactHolds c f
+  | .daysSinceReleaseLe n => c.daysSinceRelease ≤ n
+  | .yearsSinceTaxPaidLe n => c.yearsSinceTaxPaid ≤ n
+  | .and a b => evalEtaImpCond c a && evalEtaImpCond c b
+  | .or a b => evalEtaImpCond c a || evalEtaImpCond c b
+  | .not a => !evalEtaImpCond c a
+/-- Atomic statutory facts for Criminal Code (C-46) Part VIII ss. 297 to 317
+    (`cc-defamatory-libel`: definitions of newspaper, defamatory libel and
+    publishing; offences of publishing a libel known to be false, publishing
+    a defamatory libel and extortion by libel; newspaper proprietor and seller
+    rules; defences negating publication across judicial, parliamentary,
+    public-meeting, public-benefit, fair-comment, truth, invitation/refutation,
+    inquiry, interested-person and redress contexts; legislature-paper
+    directed verdict and jury verdict rules). -/
+inductive CcDlFact where
+  | accusedAllegedToHavePublishedDefamatoryLibel
+  | actsAsResultOfRefusal
+  | authorizedManagerInsertsDefamatoryMatter
+  | beliefOfTruthOnReasonableGrounds
+  | believesMatterIsTrue
+  | causesLibelToBeReadOrSeen
+  | commentsConfinedToCriticismOfIt
+  | containsAdvertisementsExclusivelyOrPrincipally
+  | containsPublicNewsIntelligenceEventsOrRemarks
+  | contraryToRuleOrderOrPracticeOfHouse
+  | courtSatisfiedMatterInLegislaturePaper
+  | defamatoryMatterInsertedAndPublishedInNewspaper
+  | designedToInsultSubject
+  | exceedsWhatIsReasonablySufficientInCircumstances
+  | exhibitsLibelInPublic
+  | fairAndAccurateReportOfPublicMeeting
+  | fairCommentOnParliamentaryOrPublicCourtProceedings
+  | fairReportOfParliamentaryOrPublicCourtProceedings
+  | forInformationOfPublic
+  | forPurposeOfGivingInfoInAnswerToInquiries
+  | forPurposeOfSeekingRedressForWrongOrGrievance
+  | giversConductReasonableInCircumstances
+  | hasAuthorityOrLeaveOfHouse
+  | hasIllWillToPersonDefamed
+  | hasLawfulJustificationOrExcuse
+  | inquirerHasInterestInKnowingTruth
+  | inquiryByOrderOfHerMajesty
+  | inquiryUnderAuthorityOfAct
+  | inquiryUnderPublicOrProvincialDepartment
+  | intendsReadOrSeenByOtherThanDefamed
+  | intendsToExtortMoney
+  | intendsToInduceAppointmentOrOfficeOfProfitOrTrust
+  | isNewspaperProprietor
+  | isPaperMagazineOrPeriodical
+  | itemIsPeriodical
+  | knowsAtTimeOfSaleItemContainsDefamatoryMatter
+  | knowsDefamatoryMatterHabituallyContainedInNewspaper
+  | knowsLibelIsFalse
+  | knowsNumberOrPartContainsDefamatoryMatter
+  | likelyToInjureReputationByHatredContemptOrRidicule
+  | matterIsTrue
+  | matterPublished
+  | meetingLawfullyConvenedForLawfulPurpose
+  | meetingOpenToPublic
+  | noOtherGroundForLibel
+  | offersToAbstainFromPublishingDefamatoryLibel
+  | offersToPreventPublicationOfDefamatoryLibel
+  | personRefusedAppointmentOrOffice
+  | personRefusedMoneyExtortion
+  | pleaOfNotGuiltyPleaded
+  | printedForSale
+  | printedToBeDispersedAndMadePublic
+  | proprietorGivesGeneralAuthorityToManageNewspaper
+  | proprietorProvesInsertedWithoutKnowledge
+  | proprietorProvesInsertedWithoutNegligence
+  | provedEmployerAuthorizedSaleKnowingDefamatoryMatterContained
+  | provedEmployerAuthorizedSaleKnowingHabituallyContained
+  | provedProprietorContinuedAuthorityAfterKnowingInsertion
+  | provedProprietorIntendedAuthorityToIncludeDefamatoryMatter
+  | provesMatterItselfWasTrue
+  | provesPublicationMannerForPublicBenefitAtTime
+  | publicationForPublicBenefit
+  | publishedInNewspaper
+  | publishedPeriodicallyOrInParts
+  | publisherBelievesOnReasonableGroundsInquirerHasInterest
+  | publisherBelievesOnReasonableGroundsRecipientHasInterest
+  | publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation
+  | publishesAsNecessaryToRefuteSubjectsDefamation
+  | publishesDefamatoryLibel
+  | publishesDefamatoryMatter
+  | publishesExtractOrAbstractOfS306Paper
+  | publishesFairCommentsOnPublicConductOfPublicAffairsPerson
+  | publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication
+  | publishesInAnswerToInquiries
+  | publishesInGoodFaith
+  | publishesInInquiry
+  | publishesInJudicialCourtProceeding
+  | publishesOnInvitationOrChallengeOfSubject
+  | publishesPaperByOrderOrAuthorityOfLegislature
+  | publishesPetitionMatterToLegislature
+  | publishesReportOfParliamentaryMarriageOrDivorceEvidence
+  | publishesToAnotherForPurposeOfGivingInfo
+  | recipientHasInterestInKnowingTruth
+  | recipientHasRightOrObligationToRedress
+  | refusedConspicuousReasonableExplanationOrContradiction
+  | relevantToInquiries
+  | relevantToInvitationChallengeOrRefutation
+  | relevantToPublicInterestDiscussionForPublicBenefit
+  | relevantToRedressSought
+  | relevantToSubjectMatter
+  | sellsNonNewspaperItemContainingDefamatoryMatter
+  | sellsNumberOrPartOfNewspaperContainingLibel
+  | servantInCourseOfEmploymentSellsNonNewspaperItem
+  | showsOrDeliversOrCausesShownOrDelivered
+  | threatensToPublishDefamatoryLibel
+  | trialOfIndictmentForPublishingDefamatoryLibel
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for evaluating `CcDlCond` across Criminal Code
+    Part VIII ss. 297 to 317 (`cc-defamatory-libel`). `publicationIntervalDays`
+    carries the interval in days between issues for the s. 297 newspaper
+    definition (≤ 31 days; weekly-or-more-often under the second branch is a
+    subset of ≤ 31 days). Each `CcDlCase` models a single alleged publication,
+    so `noOtherGroundForLibel` captures the 'by reason only' sole-ground gate
+    for whichever defence rule is evaluated. -/
+structure CcDlCase where
+  facts : CcDlFact → Bool := fun _ => false
+  publicationIntervalDays : Nat := 0
+
+/-- Typed condition AST for Criminal Code Part VIII ss. 297 to 317
+    (`cc-defamatory-libel`). Zero string atoms; the s. 297 thirty-one-day
+    publication interval is checked via `publicationIntervalDaysAtMost`. -/
+inductive CcDlCond where
+  | atom (f : CcDlFact)
+  | publicationIntervalDaysAtMost (n : Nat)
+  | not (a : CcDlCond)
+  | and (a b : CcDlCond)
+  | or (a b : CcDlCond)
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcDlCond` against a `CcDlCase`. -/
+def evalCcDlCond (c : CcDlCase) : CcDlCond → Bool
+  | .atom f => c.facts f
+  | .publicationIntervalDaysAtMost n => decide (c.publicationIntervalDays ≤ n)
+  | .not a => !(evalCcDlCond c a)
+  | .and a b => evalCcDlCond c a && evalCcDlCond c b
+  | .or a b => evalCcDlCond c a || evalCcDlCond c b
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -8047,7 +8708,7 @@ def evalCcFgCond (c : CcFgCase) : CcFgCond → Bool
     `oasPensionCond` carries the typed `OasPensionCond` for Old
     Age Security Act Part I pension rules
     (`oas-pension-eligibility-amount` and `oas-pension-payment`);
-    the prose stays in `conditions` either way. 
+    the prose stays in `conditions` either way.
     `ccMaidCond` carries the typed `CcMaidCond` for Criminal Code
     ss. 240.1 to 243 (`cc-maid-suicide-organs`); the prose stays in
     `conditions` either way.
@@ -8056,6 +8717,18 @@ def evalCcFgCond (c : CcFgCase) : CcFgCond → Bool
     the prose stays in `conditions` either way.
     `ccFgCond` carries the typed `CcFgCond` for Criminal Code
     Part I ss. 2.1–6 and 8–20 (`cc-foundations-general`); the prose
+    stays in `conditions` either way.
+    `csfaClCond` carries the typed `CsfaClCond` for Canada Student
+    Financial Assistance Act ss. 12 to 14 (`csfa-loans-certificates-limits`);
+    the prose stays in `conditions` either way.
+    `ccKtaCond` carries the typed `CcKtaCond` for Criminal Code
+    ss. 279 to 286 (`cc-kidnapping-trafficking-abduction`); the prose
+    stays in `conditions` either way.
+    `etaImpCond` carries the typed `EtaImpCond` for Excise Tax Act
+    Part IX Division III (`eta-import-goods`, ss. 212–216); the prose
+    stays in `conditions` either way.
+    `ccDlCond` carries the typed `CcDlCond` for Criminal Code
+    Part VIII ss. 297 to 317 (`cc-defamatory-libel`); the prose
     stays in `conditions` either way. -/
 
 structure Rule where
@@ -8101,6 +8774,7 @@ structure Rule where
   homicideCond : Option HomicideCond := none
   acbCond : Option AcbCond := none
   cgDispCond : Option CgDispCond := none
+  cgDefCond : Option CgDefCond := none
   oasPensionCond : Option OasPensionCond := none
   claimProofCond : Option ClaimProofCond := none
   ccMaidCond : Option CcMaidCond := none
@@ -8110,6 +8784,11 @@ structure Rule where
   ccScCond : Option CcScCond := none
   ccPdCond : Option CcPdCond := none
   ccFgCond : Option CcFgCond := none
+  ccMurderCond : Option CcMurderCond := none
+  csfaClCond : Option CsfaClCond := none
+  ccKtaCond : Option CcKtaCond := none
+  etaImpCond : Option EtaImpCond := none
+  ccDlCond : Option CcDlCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8202,6 +8881,13 @@ def evalRuleAcbCond (r : Rule) (c : AcbCase) : Bool :=
 def evalRuleCgDispCond (r : Rule) (c : CgDispCase) : Bool :=
   match r.cgDispCond with
   | some k => evalCgDispCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `cgDefCond` against a `CgDefCase`; returns `false`
+    when the rule has no lifted `cgDefCond`. -/
+def evalRuleCgDefCond (r : Rule) (c : CgDefCase) : Bool :=
+  match r.cgDefCond with
+  | some k => evalCgDefCond c k
   | none => false
 
 /-- Evaluate a rule's typed `oasPensionCond` against an
@@ -8309,6 +8995,39 @@ def evalRuleCcPdCond (r : Rule) (c : CcPdCase) : Bool :=
 def evalRuleCcFgCond (r : Rule) (c : CcFgCase) : Bool :=
   match r.ccFgCond with
   | some k => evalCcFgCond c k
+  | none => false
+/-- Evaluate a rule's typed `ccMurderCond` against a `CcMurderCase`; returns `false`
+    when the rule has no lifted `ccMurderCond`. -/
+def evalRuleCcMurderCond (r : Rule) (c : CcMurderCase) : Bool :=
+  match r.ccMurderCond with
+  | some k => evalCcMurderCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `csfaClCond` against a `CsfaClCase`; returns `false`
+    when the rule has no lifted `csfaClCond`. -/
+def evalRuleCsfaClCond (r : Rule) (c : CsfaClCase) : Bool :=
+  match r.csfaClCond with
+  | some k => evalCsfaClCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccKtaCond` against a `CcKtaCase`; returns `false`
+    when the rule has no lifted `ccKtaCond`. -/
+def evalRuleCcKtaCond (r : Rule) (c : CcKtaCase) : Bool :=
+  match r.ccKtaCond with
+  | some k => evalCcKtaCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `etaImpCond` against an `EtaImpCase`; returns `false`
+    when the rule has no lifted `etaImpCond`. -/
+def evalRuleEtaImpCond (r : Rule) (c : EtaImpCase) : Bool :=
+  match r.etaImpCond with
+  | some k => evalEtaImpCond c k
+  | none => false
+/-- Evaluate a rule's typed `ccDlCond` against a `CcDlCase`; returns `false`
+    when the rule has no lifted `ccDlCond`. -/
+def evalRuleCcDlCond (r : Rule) (c : CcDlCase) : Bool :=
+  match r.ccDlCond with
+  | some k => evalCcDlCond c k
   | none => false
 
 end CaLaw.Rules
