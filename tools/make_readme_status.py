@@ -7,8 +7,9 @@ Two marked sections, nothing else is touched:
 - Between <!-- provinces:start --> and <!-- provinces:end -->:
   the provinces and territories table, from
   docs/jurisdictions-status.json. The repo_exists field controls
-  whether a row contains a GitHub link; status tracks the jurisdiction
-  build state.
+  whether a row contains a GitHub link; the optional owner field names
+  the GitHub account when the repo is not under richardsondx; status
+  tracks the jurisdiction build state.
 
 Run by .github/workflows/readme-status.yml on changes to either
 source file, daily, and on demand. Idempotent: running it on an
@@ -45,7 +46,8 @@ rows = ["| Jurisdiction | Repo | Status |", "|---|---|---|"]
 for j in jur:
     repo = j["repo"]
     if j.get("repo_exists", j["status"] != "Not started"):
-        cell = f"[{repo}](https://github.com/richardsondx/{repo})"
+        owner = j.get("owner", "richardsondx")
+        cell = f"[{repo}](https://github.com/{owner}/{repo})"
     else:
         cell = repo
     rows.append(f"| {j['name']} | {cell} | {j['status']} |")

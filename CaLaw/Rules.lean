@@ -7940,6 +7940,67 @@ def evalCcPdCond (c : CcPdCase) : CcPdCond → Bool
   | .and a b => evalCcPdCond c a && evalCcPdCond c b
   | .or a b => evalCcPdCond c a || evalCcPdCond c b
   | .not a => !evalCcPdCond c a
+/-- Atomic statutory facts for `cc-foundations-general` (Criminal Code,
+    `C-46`, Part I ss. 2.1–6 and 8–20). Zero string atoms: the under-12
+    threshold of s. 13 lives on `CcFgCase` as a typed `Nat`. -/
+inductive CcFgFact where
+  | provisionInListedVictimSections
+  | victimDeadOrIncapable
+  | isAccusedInRelationToOffence
+  | foundGuiltyOfOffence
+  | foundNotCriminallyResponsibleMentalDisorder
+  | foundUnfitToStandTrial
+  | proceedingArisesFromRelatedConduct
+  | proceedingArisesFromActThatWouldBeOffenceInCanada
+  | subjectToDppAct
+  | otherwiseProvidedOrOrdered
+  | doneFromBenchAndReducedToWriting
+  | valueOfValuableSecurityIsMaterial
+  | offenceRelatesToSubjectDealtWithInAnotherAct
+  | enactmentCreatesOffenceAndAuthorizesPunishment
+  | summaryContemptInFaceOfCourt
+  | summaryContemptNotInFaceOfCourt
+  | punishmentImposed
+  | offenceUnderMoreThanOneAct
+  | contraryIntentionAppears
+  | actInObedienceToDeFactoSovereignLaws
+  | sufferingFromMentalDisorder
+  | incapableOfAppreciatingNatureAndQuality
+  | incapableOfKnowingActWasWrong
+  | compulsionByThreatsFromPresentPerson
+  | believesThreatsWillBeCarriedOut
+  | partyToConspiracyOrAssociationSubjectToCompulsion
+  | offenceIsExcludedFromS17
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part I
+    `cc-foundations-general` conditions (ss. 2.1–6 and 8–20). -/
+structure CcFgCase where
+  ageYears : Nat := 0
+  facts : List CcFgFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-foundations-general` fact holds for a case. -/
+def ccFgFactHolds (c : CcFgCase) (f : CcFgFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-foundations-general` (C-46,
+    ss. 2.1–6 and 8–20). Zero string atoms. -/
+inductive CcFgCond where
+  | hasFact : CcFgFact → CcFgCond
+  | ageBelow : Nat → CcFgCond
+  | and : CcFgCond → CcFgCond → CcFgCond
+  | or : CcFgCond → CcFgCond → CcFgCond
+  | not : CcFgCond → CcFgCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-foundations-general` condition against a `CcFgCase`. -/
+def evalCcFgCond (c : CcFgCase) : CcFgCond → Bool
+  | .hasFact f => ccFgFactHolds c f
+  | .ageBelow n => c.ageYears < n
+  | .and a b => evalCcFgCond c a && evalCcFgCond c b
+  | .or a b => evalCcFgCond c a || evalCcFgCond c b
+  | .not a => !evalCcFgCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -7992,7 +8053,10 @@ def evalCcPdCond (c : CcPdCase) : CcPdCond → Bool
     `conditions` either way.
     `csfaLaCond` carries the typed `CsfaLaCond` for Canada Student
     Financial Assistance Act ss. 2 to 6.5 (`csfa-loans-agreements`);
-    the prose stays in `conditions` either way. -/
+    the prose stays in `conditions` either way.
+    `ccFgCond` carries the typed `CcFgCond` for Criminal Code
+    Part I ss. 2.1–6 and 8–20 (`cc-foundations-general`); the prose
+    stays in `conditions` either way. -/
 
 structure Rule where
   id : String
@@ -8045,6 +8109,7 @@ structure Rule where
   ccDnCond : Option CcDnCond := none
   ccScCond : Option CcScCond := none
   ccPdCond : Option CcPdCond := none
+  ccFgCond : Option CcFgCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8237,6 +8302,13 @@ def evalRuleCcScCond (r : Rule) (c : CcScCase) : Bool :=
 def evalRuleCcPdCond (r : Rule) (c : CcPdCase) : Bool :=
   match r.ccPdCond with
   | some k => evalCcPdCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccFgCond` against a `CcFgCase`; returns `false`
+    when the rule has no lifted `ccFgCond`. -/
+def evalRuleCcFgCond (r : Rule) (c : CcFgCase) : Bool :=
+  match r.ccFgCond with
+  | some k => evalCcFgCond c k
   | none => false
 
 end CaLaw.Rules

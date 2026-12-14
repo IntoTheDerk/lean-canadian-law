@@ -807,3 +807,17 @@ securing the farmer, fisherman, or aquaculturist claim. Check: compare each
 operative property phrase in a secured-pool rule with both official language
 texts, preserving alternatives between title and possession (including "or
 held by" / "ou détenu par").
+
+### 47. Penalty rules naming the sentencing court as actor instead of the person liable
+
+A penalty rule records the court that imposes the sentence as its `actor`,
+although the statute places the liability on the offender. Instance:
+Criminal Code s. 279(1.1)(a), where the encoded actor is “a court
+sentencing a person who commits an offence under s. 279(1)” but the statutory
+chapeau says “Every person who commits an offence under subsection (1) is
+guilty ... and liable to imprisonment”; the same actor error appears in
+paragraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,
+`cc-kidnapping-trafficking-abduction`, 2026-12-13). Check: no complete
+mechanical form. Compare the `actor` field to the provision's grammatical
+and legal subject of liability, distinguishing that person from the court
+authorized to impose the punishment.
