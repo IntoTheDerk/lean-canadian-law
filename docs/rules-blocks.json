@@ -795,17 +795,33 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": 146,
-      "claimedOn": "2026-12-11",
-      "holder": "ekuutan",
+      "claimIssue": 1083,
+      "claimedOn": "2026-12-13",
+      "holder": "richardsondx",
       "id": "ita-capital-gains-definitions",
       "landedOn": null,
-      "notes": "Roadmap: Individuals 5. Sub-block 3 of the remainder of the former block ita-capital-gains, split at landing of ita-capital-gains-core (PR #78, docs/block-sizing.md). Sized for one landing PR or a further split at claim.",
+      "notes": "82 rules (80 definition, 2 exemption) in CaLaw/Rules/CapitalGainsDefinitions.lean (data file tools/rules_ita-capital-gains-definitions.py), covering the whole registry scope: the s. 54 definitions not in ita-capital-gains-core (exemption threshold, flow-through share class of property, fresh-start date, specified property; the s. 54 definitions disposition and eligible capital property are repealed tombstones and yield no rules), s. 54.2, and s. 55 (the s. 55(1) definitions, the s. 55(2) deeming rule and ss. 55(2.1) to (2.5), the s. 55(3)(a) and (b) exceptions with ss. 55(3.01) and (3.02), the butterfly carve-outs ss. 55(3.1) to (3.5), the s. 55(4) anti-avoidance rule, the s. 55(5)(a) to (f) safe income computation rules, and s. 55(6)), plus 28 re-encoded closure definitions (s. 248(1), s. 89(1), s. 66(15), s. 249(1), s. 251 and s. 110.6(1) terms not encoded in any earlier slice). 72 override edges (32 resolved inside the block, 40 marked unencoded), 182 definition links, 6 typed Expr formulas, 15 combination-edge theorems, 11 golden theorems, 2 interaction theorems and 164 typed-condition cases, all by decide; all 82 conditional rules carry typed CgDefCond predicates (0 prose conditions). Comparator accounting (tools/comparators.py, EN + FR): 6 formula rules, 0 unaccounted items. Layer 1 accounting (tools/accounting.py): 82 rules, 22 unaccounted items, all adjudicated in verifications/ita-capital-gains-definitions/accounting-2026-12-13.md (9 D1 scanner artifacts: the ordinary words period and distribution mapped to encoded terms; 8 T1 triggers carried in statements, conditions or prose debt; 5 N1 fractions carried as amounts pairs or inside prose-debt totals). Prose formula debt: 5 rules carry their computation in prose because the Expr type cannot state it (ITA-55-2.3 lesser split, ITA-55-5B five-part deemed income total, ITA-89-PUC, ITA-89-CDA, ITA-248-TCP derivation tests); each such statement says so. Second reading: a separate same-family bilingual pass (Muse Spark, anthropic/claude-fable-5) over all 82 rules and 656 fields, EN and FR: 77 of 82 rules right on every field (651 ok, 0 wrong, 0 missing, 5 contestable, all the formula field on the prose-debt rules); bilingual pass 81 agree, 1 diverge-shared-meaning (s. 54 exemption threshold: EN 'on or after August 16, 2011' vs FR 'apres le 15 aout 2011', the same day boundary), 0 diverge-escalate. Named gaps: terms already encoded in earlier slices are relied on, not repeated (capital property, adjusted cost base, proceeds of disposition, superficial loss and s. 257 in ita-capital-gains-core; flow-through entity and exempt capital gains balance in ita-capital-gains-dispositions; foreign affiliate in ita-foreign-affiliates; private corporation in ita-corp-basics); the s. 131(8) and s. 132(6) meanings incorporated by reference (ITA-248-MFC, ITA-248-MFT), principal-business corporation (s. 66(15)) and small business corporation (s. 248(1)) are named gaps. Local Lean build skipped (VM memory); CI does the full build. Roadmap: Individuals 5. Statement hash: stmt-4e9afa92, from claim issue 1083.",
       "scope": "the s. 54 definitions not in ita-capital-gains-core (exemption threshold, flow-through share class of property, flow-through entity terms, specified property); s. 54.2; s. 55 (dividend stripping and safe income)",
-      "status": "claimed",
+      "status": "done",
       "title": "Capital gains: remaining definitions, s. 54.2 and s. 55",
-      "updated": "2026-12-10",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Muse Spark (anthropic/claude-fable-5), separate blind bilingual second reading; drafter same family (Muse Spark), filed openly as a second reading",
+          "date": "2026-12-13",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-30 (lims:pit-date 2026-06-18, lims:current-date 2026-11-12), from justicecanada/laws-lois-xml snapshot, English and French",
+          "scope": "82 of 82 rules, 656 of 656 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "77 of 82 rules right on all 8 fields (651 ok, 0 wrong, 0 missing, 5 contestable of 656 fields; 0 anchor failures). All 5 contestable items are the formula field on prose-debt rules: ITA-55-2.3 (lesser split stated in prose, typed node carried by ITA-55-5F), ITA-55-5B (five-part deemed income total with windowed branches), ITA-89-PUC and ITA-89-CDA (multi-branch historical computations), ITA-248-TCP (60-month derivation tests). Bilingual pass (82 of 82 rules): 81 agree, 1 diverge-shared-meaning (s. 54 exemption threshold, description of A para. (b)(i)(B): EN 'on or after August 16, 2011' vs FR 'apres le 15 aout 2011', the same day boundary), 0 diverge-escalate. No rules were modified by this run; the encoding already reflected the adjudicated readings.",
+          "artifact": "verifications/ita-capital-gains-definitions/anthropic-claude-fable-5-2026-12-13.md and verifications/ita-capital-gains-definitions/anthropic-claude-fable-5-2026-12-13.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence (CRA Folios / Interpretation Bulletins)",
+            "Provisions outside the closure (s. 131(8) and s. 132(6) meanings incorporated by reference, principal-business corporation in s. 66(15), small business corporation in s. 248(1))",
+            "Versions after the pinned consolidation date (2026-10-30; lims:pit-date 2026-06-18)"
+          ]
+        }
+      ],
       "dependsOn": [
         "ita-capital-gains-core"
       ]
@@ -1296,7 +1312,7 @@
       "holder": "muzammilrahimi",
       "id": "ita-dividends-integration",
       "landedOn": null,
-      "notes": "Roadmap: Businesses 5. Depends on ita-corp-basics (merged). Covers taxable dividends and gross-up (s. 82: 10 rules), capital dividends and late elections (s. 83: 15 rules), Subdivision h corporate and dividend definitions including CDA, GRIP, LRIP, eligible dividend, EEDD, PUC, private/public/Canadian/TCC status, status-change/amalgamation/winding-up pool additions, non-CCPC elections, and eligible dividend designations (s. 89: 40 rules), inter-corporate dividend deduction, anti-avoidance denials, and all live dividend stop-loss rules (s. 112: 55 rules, excluding repealed ss. 112(2.31)-(2.34) [2026, c. 3, s. 40] and 112(4.3)), dividend tax credit (s. 121: 2 rules), dividend refund and ERDTOH/NERDTOH/AII/loss allocation/2019 transition/associated active income deeming (s. 129: 25 rules), Part III excessive capital dividend election tax (s. 184: 5 rules), Part III.1 excessive eligible dividend designation tax (s. 185.1: 5 rules), and Part IV refundable tax on assessable dividends, connected corporations, exemptions, and returns (ss. 186, 186.1, 186.2, 187: 14 rules), closed over 52 live s. 248(1) definitions. 223 rules (128 definitions, 32 duties, 24 applicationGates, 13 exemptions, 12 permissions, 7 prohibitions, 6 powers, 1 penalty), 221 override edges (121 resolved inside the block, 100 marked unencoded incl. 84 deeming edges per docs/rule-shape.md), 816 definition links, 56 combination theorems, 37 typed Expr formulas, 22 golden cases, 4 interaction theorems. Data in tools/rules_ita-dividends-integration.py, rendered to CaLaw/Rules/DividendsIntegration.lean; 44 constructive full-range proofs in CaLaw/Rules/DividendsIntegrationProperties.lean; 81 kernel-proved boundary theorems over all 37 formulas in tests/boundary/BoundaryDividendsIntegration.lean. Accounting scan (tools/accounting.py): accounting: 223 rules, 525 unaccounted items (497 defLinks/D1 lexical/ordinary-language/self-referential/out-of-block terms, 9 overrides/T1 internal/external triggers, 1 formula/T4, 18 amounts/N1 fractional sub-parts of 38 1/3% & 30 2/3% and historical rates — 0 genuine omissions). Comparator scan (tools/comparators.py, EN+FR): comparator accounting: 37 formula rules, 8 unaccounted items (mechanical s. 257 nil floors and nil/zéro wordings). Writer: Google Gemini (Antigravity); independent cross-family blind second reading (3 sittings, EN+FR I-3.3.xml pit-date 2026-06-18 / current-date 2026-10-29) and post-fix re-judgments by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI: PASS (0 HIGH, 0 MEDIUM remaining across all 3 sittings). Bilingual statutory discrepancies recorded in conditions: s. 83(5) (EN assessed penalty vs FR montant estimatif), s. 89(1) CDA (FR stray duplicate subtraction clause after para (e)), s. 129(2.2)(a) (EN recomputed interest vs FR dividend refund itself), s. 129(4) FII (FR repealed perte/revenu), s. 112(2.4)(b)(i) (EN 251(5)(b) vs FR 251(1)b)), and s. 112(4)(c)(i) (FR omits s. 113); spent dangling cross-reference recorded on s. 129(3.1) (former s. 129(3)(a), repealed 2018, c. 12, s. 22). Statement hash: stmt-fd3633c8, from claim issue 70.",
+      "notes": "Roadmap: Businesses 5. Depends on ita-corp-basics (merged). Covers taxable dividends and gross-up (s. 82: 10 rules), capital dividends and late elections (s. 83: 15 rules), Subdivision h corporate and dividend definitions including CDA, GRIP, LRIP, eligible dividend, EEDD, PUC, private/public/Canadian/TCC status, status-change/amalgamation/winding-up pool additions, non-CCPC elections, and eligible dividend designations (s. 89: 40 rules), inter-corporate dividend deduction, anti-avoidance denials, and all live dividend stop-loss rules (s. 112: 55 rules, excluding repealed ss. 112(2.31)-(2.34) [2026, c. 3, s. 40] and 112(4.3)), dividend tax credit (s. 121: 2 rules), dividend refund and ERDTOH/NERDTOH/AII/loss allocation/2019 transition/associated active income deeming (s. 129: 25 rules), Part III excessive capital dividend election tax (s. 184: 5 rules), Part III.1 excessive eligible dividend designation tax (s. 185.1: 5 rules), and Part IV refundable tax on assessable dividends, connected corporations, exemptions, and returns (ss. 186, 186.1, 186.2, 187: 14 rules), closed over 52 live s. 248(1) definitions. 223 rules (128 definitions, 32 duties, 24 applicationGates, 13 exemptions, 12 permissions, 7 prohibitions, 6 powers, 1 penalty), 227 override edges (127 resolved inside the block, 100 marked unencoded incl. 84 deeming edges per docs/rule-shape.md), 816 definition links, 67 combination theorems, 37 typed Expr formulas, 22 golden cases, 4 interaction theorems. Data in tools/rules_ita-dividends-integration.py, rendered to CaLaw/Rules/DividendsIntegration.lean; 44 constructive full-range proofs in CaLaw/Rules/DividendsIntegrationProperties.lean; 81 kernel-proved boundary theorems over all 37 formulas in tests/boundary/BoundaryDividendsIntegration.lean. Accounting scan (tools/accounting.py): accounting: 223 rules, 510 unaccounted items (492 defLinks/D1 lexical/ordinary-language/self-referential/out-of-block terms, 9 overrides/T1 internal/external triggers, 1 formula/T4, 8 amounts/N1 fractional sub-parts of 38 1/3% & 30 2/3% and historical rates — 0 genuine omissions). Comparator scan (tools/comparators.py, EN+FR): comparator accounting: 37 formula rules, 8 unaccounted items (recorded nil-floor and comparator phrase findings, including nil/zéro wordings). Writer: Google Gemini (Antigravity); independent cross-family blind second reading (3 sittings, EN+FR I-3.3.xml pit-date 2026-06-18 / current-date 2026-10-29) and post-fix re-judgments by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI: PASS (0 HIGH, 0 MEDIUM remaining across all 3 sittings). Bilingual statutory discrepancies recorded in conditions: s. 83(5) (EN assessed penalty vs FR montant estimatif), s. 89(1) CDA (FR stray duplicate subtraction clause after para (e)), s. 129(2.2)(a) (EN recomputed interest vs FR dividend refund itself), s. 129(4) FII (FR repealed perte/revenu), s. 112(2.4)(b)(i) (EN 251(5)(b) vs FR 251(1)b)), and s. 112(4)(c)(i) (FR omits s. 113); spent dangling cross-reference recorded on s. 129(3.1) (former s. 129(3)(a), repealed 2018, c. 12, s. 22). Statement hash: stmt-fd3633c8, from claim issue 70.",
       "scope": "Dividends (ss. 82, 112, 121), refundable taxes (Part IV, s. 129), the capital dividend account (s. 89(1)), GRIP and LRIP, and the provisions they point to",
       "status": "done",
       "title": "Dividends and integration",
@@ -1349,6 +1365,21 @@
           "scope": "All 196 rules of ita-partnerships-trusts across both English and French I-3.3.xml (Pass 1: 5 blind sittings over all 196 rules; Pass 2: 2 blind re-judgment sittings over all 72 modified rules)",
           "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-06-18 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
           "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex (GPT-6)",
+          "date": "2026-12-14",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-06-18 (lims:pit-date 2026-06-18, current-date 2026-10-29), Justice Canada laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "All 196 rules, 1,568 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); English and French texts; statement hash stmt-06a3479a",
+          "found": "47 non-ok fields across 32 rules: actor wrong 1; statement wrong 3 and contestable 13; conditions wrong 1, missing 10, contestable 5; formula contestable 4; overrides wrong 2, missing 5, contestable 3. 12 gap calls and 14 escalations. Raw verdicts record each anchor, bilingual result, and prior-run comparison. Golden and count checks passed. Accounting 251 and comparator 5 flags fall within the registry-documented false-positive classes. Boundary generated 106 theorems; the targeted Lean evaluation and single full CaLaw build completed after acquiring the shared Lake slot, with no compiler diagnostics.",
+          "artifact": "verifications/ita-partnerships-trusts/openai-codex-2026-12-14.md and verifications/ita-partnerships-trusts/openai-codex-2026-12-14.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
@@ -1681,20 +1712,56 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1003,
+      "claimedOn": "2026-12-13",
+      "holder": "FileBay",
       "id": "cc-authority-peace-officers",
       "landedOn": null,
-      "notes": "Registered as an unclaimed sub-block when cc-parties-defences landed, per Steward's split decision on claim issue #888 (the split first approved on claim issue #164). Sized at the claim: about 14 live sections, about 46 estimated rules.",
+      "notes": "Registered as an unclaimed sub-block when cc-parties-defences landed, per Steward's split decision on claim issue #888 (the split first approved on claim issue #164). Claimed as issue #1003; Steward approved it whole on 13 Dec 2026 (14 sections). Encoded s. 25(2) and ss. 25.1 to 33 of the Criminal Code (ss. 25.1, 25.2, 25.3, 25.4, 26, 27, 27.1, 28, 29, 30, 31, 32 and 33) in CaLaw/Rules/AuthorityPeaceOfficers.lean from tools/rules_cc-authority-peace-officers.py (data-driven), importing CaLaw.Rules; s. 25(1), (3), (4) and (5) stay in pilot-cc, relied on by reference. 47 rules (13 permission, 8 duty, 6 power, 6 prohibition, 5 definition, 4 saving, 4 exemption, 1 applicationGate), no typed formulas (no provision computes an amount), 17 override edges (8 resolved inside the block: the s. 25.1(9), (11) and (14) exception edges to the s. 25.1(8) and (10) justifications, the s. 25.1(3.1) edge to the s. 25.1(3) designation power, the s. 25.3(2) edge to the s. 25.3(1) report and the s. 25.4(2) edge to the s. 25.4(1) notice; 9 marked unencoded: the s. 25(2) notwithstanding edge to a defective process or sentence (a fact), the exception edges of the four savings (ss. 25.1(12), 25.1(13), 29(3), 33(3)) naming what they preserve, and 4 deemings: s. 25.1(3.2) conclusive evidence and the three s. 28 'as if that person were the person named in the warrant' protections), 38 definition links, 2 recorded amounts (48 hours in s. 25.1(6), one year in s. 25.4(1), each checked by the tool to be printed in the rule's quote), 64 prose conditions on 34 rules recorded as marked debt under Design Plan v2. The s. 25.2 rule is CC-25.2-REPORT because CC-25-2 (s. 25(2)) and CC-25.2 would share a Lean name. Mental elements that live in case law are marked as gaps, never as satisfied rules. Definition closure (about 30 terms): encoded in-block: competent authority, public officer and senior official (s. 25.1(1), applying in ss. 25.1 to 25.4) and 'manifestly unlawful' as a question of law (s. 32(5)). Relied on by reference: pilot-cc's s. 25(1), (3), (4) and (5); the s. 2 definitions (peace officer, public officer, bodily harm), as Steward's decision on #1003 says. Named gaps: riot (s. 64) and ss. 67 and 68 (not yet encoded); reasonable grounds, good faith, as much force as is necessary, reasonable and proportional, excessive force, breach of the peace, criminal activity, exigent circumstances, serious mischief, military law; the Controlled Drugs and Substances Act, the Cannabis Act, the Aeronautics Act and the Corrections and Conditional Release Act. Second reading (fresh same-family readers, each seeing only the draft data, the full English and French text of ss. 25 to 33 and docs/rule-shape.md): round 1, two readers, 47 rules, 423 fields: 403 right, 5 wrong, 15 defensible (wrong: s. 25.1(9) read the direction limb as limited to property-damaging acts, in its statement, conditions and links; the s. 27(b) quote lacked the chapeau's operative words; the s. 29(1) conditions merged the two duties; all fixed; 11 of 15 defensible taken up); round 2, the 14 changed rules, 126 fields: 124 right, 0 wrong, 2 defensible (both taken up). Golden cases: 7 structural cases written before the draft plus 2 worked fact patterns, all kernel-checked. Accounting (tools/accounting.py): 47 rules, 1 item adjudicated ('subject to conditions' in s. 25.1(7) says a designation may carry conditions; it is not an override). Statement hash: stmt-619e39ee, from claim issue 1003 (the cc-foundations brief hash, from claim issue #888, as cc-parties-defences carries; Steward accepted it on #1003, and this block has no brief page of its own yet).",
       "scope": "Part I: ss. 25 to 33 (protection of persons acting under authority, law-enforcement justification and reporting, excessive force, arrest of the wrong person, breach of the peace, suppression of riots), extending pilot-cc's s. 25. Split from cc-foundations per Steward's decision on claim issue #888 (docs/block-sizing.md)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Authority of peace officers and persons administering the law",
-      "updated": "2026-12-12",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 47 rules (423 fields) by two readers against the full English and French text of ss. 25 to 33 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 423 fields, 5 wrong, 15 defensible; round 2: 126 fields, 0 wrong, 2 defensible. Every wrong finding fixed; dispositions in the pull request.",
+          "artifact": "second-reading verdict files, summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, two blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "47 of 47 rules, 376 of 376 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "28 of 47 rules right on all 8 fields (352 ok, 2 wrong, 18 missing, 4 contestable across 376 fields; 0 anchor failures). Defects by field: kind: 1 contestable; actor: 1 wrong; statement: 1 wrong, 2 contestable; conditions: 4 missing; overrides: 1 missing; defLinks: 13 missing, 1 contestable. Bilingual pass (47/47): 28 agree, 17 diverge-shared-meaning, 2 diverge-escalate. 12 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cc-authority-peace-officers/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -2024,20 +2091,61 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
-      "id": "cc-sexual-evidence-records",
+      "claimIssue": 1014,
+      "claimedOn": "2026-12-13",
+      "holder": "djennings016",
+      "id": "cc-sexual-activity-evidence",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
-      "scope": "Part VIII, ss. 276 to 278.98 (admissibility of sexual activity and reputation evidence, spouse compellability, production and admissibility of third-party and prosecutor records; ss. 276.2-276.5 and 278.4-278.97 repealed; may split at claim time). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
-      "title": "Sexual offences evidence, spouse compellability and third-party records",
-      "updated": "2026-12-12",
+      "notes": "Encoded Part VIII, ss. 276 to 278 (16 live sections; ss. 276.2 to 276.5 repealed) of the Criminal Code in CaLaw/Rules/SexualActivityEvidence.lean from tools/rules_cc-sexual-activity-evidence.py (data-driven), importing CaLaw.Rules. 47 rules (22 duty, 9 prohibition, 6 definition, 6 exemption, 4 permission), 9 override edges (6 resolved inside the block, 3 marked unencoded), 8 definition links, 0 typed formulas, 4 statutory day deadlines in amounts (60 days x3, 30 days x1), 9 combination-edge theorems and 8 golden theorems kernel-checked by decide. Prose conditions recorded as marked debt under Design Plan v2. Split approved on claim issue #1014 (Part 1 of 3); remainder sub-blocks cc-records-production (stmt-435b6c42) and cc-records-admissibility (stmt-45969c4e) registered unclaimed. Statement hash: stmt-3190601e (parent cc-sexual-evidence-records from claim issue #1014; sub-block hash stmt-51087ba1). Blind bilingual EN/FR second reading (separate subagent, same Google family — stands as second reading, no cross-family credit): 47 rules / 376 fields -> 40/47 all-ok (369 ok, 0 wrong, 0 missing, 7 contestable); bilingual 41 agree, 6 diverge-shared-meaning, 0 diverge-escalate; all 3 additional bilingual notes (ss. 276.03(1.1), 276.07(1.1), 276.11(1.1)) and s. 276(2) clarifications applied. Drafter of record: @djennings016 (google/gemini-4-neon), 2026-12-14; source: Criminal Code (C-46) EN and FR XML (lims:pit-date 2026-07-18, lims:current-date 2026-07-21).",
+      "scope": "Part VIII, ss. 276 to 278 (sexual activity admissibility and twin-myths bar, accused's application and hearing, prosecutor's application and hearing, joint application without hearing, publication bans and disclosure exceptions, jury instructions, appeals as questions of law, sexual reputation bar, and spouse charging; ss. 276.2 to 276.5 repealed). Split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (docs/block-sizing.md)",
+      "status": "done",
+      "title": "Sexual activity evidence, hearings, publication bans, reputation and spouse charging",
+      "updated": "2026-12-14",
       "verifications": [],
       "dependsOn": [
         "pilot-cc",
         "cc-assaults-sexual"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-records-production",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Unclaimed remainder sub-block (Part 2 of 3) split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (parent hash stmt-3190601e; sub-block hash stmt-435b6c42). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 278.1 to 278.28 (definitions in s. 278.1, third-party records production, and prosecutor records production). Split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (docs/block-sizing.md)",
+      "status": "unclaimed",
+      "title": "Third-party and prosecutor records production",
+      "updated": "2026-12-14",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-assaults-sexual",
+        "cc-sexual-activity-evidence"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-records-admissibility",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Unclaimed remainder sub-block (Part 3 of 3) split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (parent hash stmt-3190601e; sub-block hash stmt-45969c4e). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 278.29 to 278.98 (accused-possessed records admissibility, hearings, publication bans, appeals, and reasons). Split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (docs/block-sizing.md)",
+      "status": "unclaimed",
+      "title": "Accused-possessed records admissibility, hearings and publication bans",
+      "updated": "2026-12-14",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-assaults-sexual",
+        "cc-records-production"
       ]
     },
     {
@@ -2083,6 +2191,21 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16)",
+          "scope": "All 40 rules and all 320 fields; English/French pass on all 40 rules.",
+          "found": "4 wrong actor fields (penalty rules identify the sentencing court rather than the offender liable); 4 missing fields (conditions x2, defLinks x2); 6 contestable fields across 4 bilingual escalations. No amounts, formula, or override defects. Accounting reported the three items already adjudicated in the block notes; no unexplained mechanical finding.",
+          "artifact": "verifications/cc-kidnapping-trafficking-abduction/openai-codex-gpt-6-luna-2026-12-13.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
           ]
         }
       ],
@@ -2550,20 +2673,73 @@
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
-      "id": "ei-self-employed-fishing",
-      "landedOn": null,
-      "notes": "Roadmap: Employment Insurance 3. New Act added Dec 9, 2026, open for claims.",
-      "scope": "Part VII.1 (ss. 152.01-152.34, special benefits for self-employed persons who opt in), Part VIII (s. 153, self-employed persons engaged in fishing) and Part VIII.2 (s. 153.2, provincial plans)",
-      "status": "unclaimed",
-      "title": "Benefits for self-employed persons and fishers",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "boundary": "suite-passing",
+      "boundaryNote": "tests/boundary/BoundaryEiSelfEmployedBenefits.lean, generated by tools/boundary.py: 58 theorems over all 17 typed formula rules, all passing; the discrimination report shows every comparator discriminated (no undiscriminated comparator).",
+      "claimIssue": 1041,
+      "claimedOn": "2026-12-13",
+      "comparators": "run-with-findings",
+      "comparatorsNote": "tools/comparators.py over all 17 formula rules (EN and FR E-5.6.xml, 2026-12-13): 17 formula rules, 14 unaccounted items, all C1 flags on week-count duration caps (152.05(13) 40/35 and 69/61, 152.06(8) 26, 152.061(9) 35, 152.062(7) 15, EN and FR), adjudicated as non-defect duration-cap false positives, the same class recorded for ei-special-benefits.",
       "dependsOn": [
         "ei-special-benefits"
+      ],
+      "holder": "richardsondx",
+      "id": "ei-self-employed-benefits",
+      "landedOn": null,
+      "notes": "173 rules (93 definition, 41 duty, 13 applicationGate, 10 prohibition, 7 permission, 6 power, 3 penalty) in CaLaw/Rules/EiSelfEmployedBenefits.lean (data file tools/rules_ei-self-employed-benefits.py, rendered results in results/ei-self-employed-benefits-rules.json): Part VII.1 complete, ss. 152.01 to 152.34 (definitions and the amount of self-employed earnings in s. 152.01; the opt-in agreement and its termination in s. 152.02; sickness, maternity, parental, compassionate care and critically ill child and adult benefits in ss. 152.03 to 152.062; qualification and violations in s. 152.07; the qualifying period, the Part I election, benefit period establishment and mechanics in ss. 152.08 to 152.11; decision, payment and the maximum weeks in ss. 152.12 to 152.14; the waiting period in ss. 152.15 and 152.151; the weekly rate, family supplement and earnings deductions in ss. 152.16 to 152.19; the prison and absence bar in s. 152.2; the premium machinery in ss. 152.21 to 152.3; and the application of other provisions, delegation, offence, regulations and review in ss. 152.31 to 152.34). Repealed units are noted, not encoded: the s. 152.01(1) definition of family member (2017), ss. 152.05(8) to (10) (2012), ss. 152.061(4) and (7) (2017), ss. 152.11(17) to (19) (2012). Split from ei-self-employed-fishing per Steward's decision on claim issue #1041; the parent id ei-self-employed-fishing does not remain. The remainder sub-block ei-fishing-provincial-plans (Part VIII s. 153 and Part VIII.2 s. 153.2) is registered unclaimed. Claim issue #1041 stays open. 89 override edges (52 resolved inside the block, 37 marked unencoded, including 20 deeming edges, which are never marked encoded), 208 definition links, 17 typed Expr formulas, 50 prose conditions across 22 conditional rules kept as marked debt, 14 combination edge theorems, 22 golden theorems and 4 interaction theorems in the slice, all by decide. Comparator accounting (EN and FR E-5.6.xml): 17 formula rules, 14 unaccounted items, all C1 flags on week-count duration caps (40, 35, 69, 61, 26, 35 and 15 weeks, EN and FR), adjudicated as non-defect duration-cap false positives, the same class recorded for ei-special-benefits. Accounting scan: 173 rules, 6 unaccounted items after fixes, all T1 'deemed' flags adjudicated as cross-references to the s. 152.02(4) deeming or to the subject matter of the s. 152.33 regulation power, which create no deeming in the flagged provisions themselves; the scan's 94 D1 definition-link items and the two 'despite' trigger items on s. 152.07(1) were sustained and fixed before the pull request. Boundary suite: 58 theorems over the 17 formula rules in tests/boundary/BoundaryEiSelfEmployedBenefits.lean, passing, with every comparator in the discrimination report discriminated. Properties: 32 full-range proofs in CaLaw/Rules/EiSelfEmployedBenefitsProperties.lean. Design Plan v2: stage prose-encoded; Part VII.1's applications of other Parts with modifications (notably s. 152.31 and s. 152.28) are stated as prose conditions and named edges, not new machinery, and no typed Cond is claimed, so a lift is a separate Lift claim. Definition closure: 11 terms and computations encoded in-block from s. 152.01 (balance-due day, business, disentitled, initial claim for benefits, qualifying period, self-employed person, waiting period, the amount of self-employed earnings, the Indian income rule, week of unemployment, rounding); named gaps: family member, critically ill child and critically ill adult, which take their meanings from the regulations in this Part (the s. 152.01(1) definition of family member was repealed in 2017); the Employment Insurance Regulations machinery the Part prescribes (weeks of unemployment, agreement termination circumstances, deemed-not-working circumstances, prescribed amounts, multipliers and percentages); the Part I and other provisions the Part applies or cross-refers to (ss. 4, 5(2)(b), 5(4)(c), 5(6)(c), 7.1, 22, 23, 23.1, 23.2, 23.3, 38, 41.1, 49, 50, 66, 66.32, 69(1), 86(1), 88(5), 96(11) to (13), 102, 106, 125, 135, 136), whose own blocks close over them; and the Income Tax Act computations and machinery the Part imports (the s. 152.01(2) earnings computation, ss. 155, 156, 162 and the Divisions I and J application in s. 152.28). Computations the Expr type cannot state stay in prose and their statements say so: the s. 152.21(1) premium (rate set under s. 66 or 66.32), the s. 152.26 interest (prescribed rate), the s. 152.07(1)(d)(ii) violation multipliers, the s. 152.01(2) earnings amount, the s. 152.07(3) violation value, the s. 152.18(3) undeclared-earnings amount and the s. 152.151(1) greater-than-zero test. Second reading by a separate same-family pass (Anthropic Claude, Muse Spark; the block stays in the judgement queue): 173 rules, 1,384 fields judged; sustained findings were the scan items above (94 D1 links added, the s. 152.07(1) notwithstanding edge added, generator re-run); 6 T1 items and 2 kind questions were raised and not sustained. Bilingual spot check: EN and FR agree on s. 152.16 (55% and 33% rates), on s. 152.18(2) (the 50% band up to 90% of the weekly amount, 100% over it, and the 'subject to' list), and on s. 152.21(2) (the lesser premium base). Statement hash: stmt-0dc33ee3, from claim issue 1041 (the parent claim's hash; this sub-block has no agent brief of its own, the accepted sibling pattern).",
+      "properties": "proved",
+      "propertiesNote": "CaLaw/Rules/EiSelfEmployedBenefitsProperties.lean: 32 properties proved over the full input ranges of the 17 typed formulas (the 55% and 33% weekly rates, the 25% supplement cap and the 55% maximum weekly rate non-negative and monotone, the 33% rate never above the 55% rate; the s. 152.18(2) earnings deduction non-negative; the s. 152.19 day deductions non-negative and monotone in the rate; the s. 152.21(2) premium base bounded by both of its lesser branches and monotone in earnings; the s. 152.25 payments non-negative and monotone, with the second-method amount zero when the preceding premium does not exceed half the second preceding premium; the s. 152.27(1) penalty non-negative and monotone; the division caps bounded at 40, 69, 26, 35 and 15, with a single parental claimant bounded at 35 or 61, proving the sharing bonus requires two claimants).",
+      "scope": "Part VII.1 (ss. 152.01-152.34): special benefits for self-employed persons who opt in, including the opt-in agreement, the benefit entitlements and maximums, benefit periods, rates and earnings deductions, and the self-employment premium machinery. Split from ei-self-employed-fishing per Steward's decision on claim issue #1041",
+      "status": "done",
+      "title": "Special benefits for self-employed persons (Part VII.1)",
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "second reading by a separate same-family pass (Anthropic Claude, Muse Spark, the drafter's own family, so this files as a second reading and the block stays in the judgement queue); read the encoded rules against the official EN and FR E-5.6 XML text, docs/rule-shape.md, and the comparator and accounting scan outputs",
+          "date": "2026-12-13",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "173 of 173 rules, 1,384 of 1,384 fields (kind, actor, conditions, statement, overrides, quote, formula/amounts, defLinks), plus a subsection-by-subsection coverage check of ss. 152.01 to 152.34",
+          "found": "Sustained and fixed before the pull request: 94 D1 definition-link items from the accounting scan (defined terms, chiefly 'self-employed person', used in provision texts without a link to the s. 152.01 definitions; links added, defLinks 114 to 208) and the missing notwithstanding edge on EIA-152.07-1 for the 'despite any amount fixed or determined in accordance with the regulations' clauses in s. 152.07(1)(d)(i)(A) and (B) (edge added, generator re-run). Not sustained: 6 T1 'deemed' flags (ss. 152.07(1), 152.21(1), 152.21(3) twice, 152.33 twice), all cross-references to the s. 152.02(4) deeming or to the subject matter of the s. 152.33 regulation power, which create no deeming in the flagged provisions; the kind of EIA-152.02-4 (definition, kept); the two-rule split of s. 152.16(1) by rate (kept, the sibling s. 23(4) pattern). Bilingual spot check: EN and FR agree on ss. 152.16, 152.18(2) and 152.21(2). Coverage: every operative unit of ss. 152.01 to 152.34 has a rule; repealed units are named in the block note.",
+          "artifact": "the pull request body for this block (no separate verifications file in this pull request)",
+          "notChecked": [
+            "the Employment Insurance Regulations content the Part prescribes",
+            "provisions of other Parts the Part applies (ss. 4, 7.1, 22, 23, 23.1 to 23.3, 38, 49, 50, 69(1)) beyond their EN/FR text at the cross-reference points"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@muzammilrahimi (Google Gemini 4 Neon)",
+          "date": "2026-12-13",
+          "sourceVersion": "Employment Insurance Act (E-5.6), E-5.6.xml, English and French, lims:pit-date 2026-06-18, lims:current-date 2026-06-21, src-data/laws-lois-xml",
+          "scope": "173 of 173 rules, 1384 of 1384 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "46 of 173 rules right on all 8 fields (1162 ok, 20 wrong, 152 missing, 50 contestable across 1384 fields; 0 anchor failures). Defects by field: kind: 3 wrong, 11 contestable; actor: 6 wrong, 11 contestable; statement: 4 wrong, 3 missing, 5 contestable; conditions: 1 wrong, 90 missing, 1 contestable; amounts: 3 wrong, 5 missing, 1 contestable; formula: 1 wrong, 2 missing, 10 contestable; overrides: 1 wrong, 18 missing, 11 contestable; defLinks: 1 wrong, 34 missing. Bilingual pass (173/173): 149 agree, 20 diverge-shared-meaning, 4 diverge-escalate. 34 gap calls; 4 escalations. No rules were modified by this run.",
+          "artifact": "verifications/ei-self-employed-benefits/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-06-18)"
+          ]
+        }
       ]
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "dependsOn": [
+        "ei-self-employed-benefits"
+      ],
+      "holder": null,
+      "id": "ei-fishing-provincial-plans",
+      "landedOn": null,
+      "notes": "Remainder of ei-self-employed-fishing after Steward's split on claim issue #1041. Unclaimed.",
+      "scope": "Part VIII (s. 153, self-employed persons engaged in fishing) and Part VIII.2 (s. 153.2, provincial plans). Split from ei-self-employed-fishing per Steward's decision on claim issue #1041",
+      "status": "unclaimed",
+      "title": "Benefits for fishers and provincial plans",
+      "updated": "2026-12-13",
+      "verifications": []
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
@@ -2632,16 +2808,86 @@
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
+      "claimIssue": 1023,
+      "claimedOn": "2026-12-13",
+      "holder": "FileBay",
+      "id": "ei-benefit-repayment",
+      "landedOn": null,
+      "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). First sub-block, claimed under issue #1023 (the claim stays open for the whole block). Encoded Part VII, ss. 144 to 152, of the Employment Insurance Act in CaLaw/Rules/EiBenefitRepayment.lean from tools/rules_ei-benefit-repayment.py (data-driven), importing CaLaw.Rules. 22 rules (13 definition, 6 duty, 1 exemption, 1 permission, 1 power), 1 typed formula (s. 145(1): 30% of the lesser of the benefits counted and the excess of income over 1.25 times the maximum yearly insurable earnings), 9 override edges (2 resolved inside the block: the s. 145(2) exception edge to s. 145(1) and the s. 145(5) for-greater-certainty edge to s. 145(2); 7 marked unencoded: the s. 151(1) notwithstanding edge to Income Tax Act s. 241(1) and 6 deemings, the five s. 149 read-as directions and the s. 151(2) official), 26 definition links, 6 recorded amounts (each checked by the tool to be printed in the rule's quote), 20 on 12 rules prose conditions recorded as marked debt under Design Plan v2. Definition closure (about 18 terms): encoded in-block: the s. 144 definitions (benefit repayment, benefits, income, Minister, person, taxation year). Relied on by reference: special benefits (EI-2-SPECIAL), Commission (EI-2-COMMISSION) and the Part VII exclusion from overpayment of benefits (EI-2-OVERPAY), in ei-premiums-earnings. Named gaps: claimant and regular benefits (s. 2(1)); the maximum yearly insurable earnings (s. 4); Part VII.1 benefits (ei-self-employed-fishing); s. 43; and the Income Tax Act terms and provisions Part VII uses or applies. Second reading (fresh same-family readers, each seeing only the draft data, the full English and French text of ss. 144 to 152 and docs/rule-shape.md): round 1, one reader, 22 rules, 198 fields: 183 right, 8 wrong, 7 defensible (wrong: the s. 145(1) quote ran into the s. 145(2) marginal note; the s. 144 income computation assumptions were written as conditions; s. 149 needed one deeming edge per read-as paragraph; s. 151(2) needed a deeming edge (FR 'est réputée'); four rules lacked the link to the s. 144 person definition; all fixed; 5 of 7 defensible taken up); round 2, the 11 changed rules, 99 fields: 92 right, 0 wrong, 7 defensible (wording on ss. 146(b) and (c) taken up). Golden cases: 7 written before the draft plus 2 worked fact patterns, all kernel-checked. Comparators (tools/comparators.py, English and French): 1 formula rule, 0 items. Boundary suite: tests/boundary/BoundaryEiBenefitRepayment.lean, 2 theorems, passing. Accounting (tools/accounting.py): 22 rules, 14 items, all adjudicated as term matches that are not uses of the s. 144 definitions: 'income' inside 'Income Tax Act' (6) and 'return of income' (1); 'benefits' matching 'regular benefits' (3, a s. 2(1) term) and 'benefit repayment' (3, linked where used as EIA-144-BR); and 'person' inside the s. 149 read-as quotation of Income Tax Act words (1). Statement hash: stmt-55cbac08, from claim issue 1023 (the ei-admin-repayment hash; Steward confirmed it on claim issue #1023 for the block and its registry scope).",
+      "scope": "Part VII (ss. 144 to 152, benefit repayment: the s. 144 definitions, the s. 145 earnings-based repayment of benefits at year's end and its exception and timing, the return and estimate in ss. 146 and 147, administration and the Income Tax Act provisions applied in ss. 148 and 149, recovery in s. 150, communication of information in s. 151, and regulations in s. 152)",
+      "status": "done",
+      "title": "Benefit repayment",
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Employment Insurance Act (E-5.6), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 22 rules (198 fields) by one reader against the full English and French text of ss. 144 to 152 with docs/rule-shape.md; the reader saw no drafting notes",
+          "found": "Round 1: 198 fields, 8 wrong, 7 defensible; round 2: 99 fields, 0 wrong, 7 defensible. Every wrong finding fixed; dispositions in the pull request.",
+          "artifact": "second-reading verdict files, summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+          "date": "2026-12-13",
+          "sourceVersion": "Employment Insurance Act (E-5.6), E-5.6.xml, English and French, lims:pit-date 2026-06-18, lims:current-date 2026-06-21, src-data/laws-lois-xml",
+          "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "14 of 22 rules right on all 8 fields (165 ok, 6 wrong, 1 missing, 4 contestable across 176 fields; 0 anchor failures). Defects by field: kind: 2 wrong, 1 contestable; actor: 3 wrong, 1 contestable; conditions: 1 contestable; overrides: 1 missing, 1 contestable; defLinks: 1 wrong. Bilingual pass (22/22): 20 agree, 2 diverge-shared-meaning, 0 diverge-escalate. 6 gap calls; 0 escalations. No rules were modified by this run.",
+          "artifact": "verifications/ei-benefit-repayment/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-06-18)"
+          ]
+        }
+      ],
+      "dependsOn": [
+        "ei-regular-benefits"
+      ],
+      "comparators": "run-clean",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/EiBenefitRepaymentProperties.lean: the s. 145(1) repayment never exceeds 30% of the benefits counted nor 30% of the income above 1.25 times the maximum yearly insurable earnings; it is never negative on nonnegative benefits; it is nil at or below the threshold, where s. 145(1) does not apply; and it never falls as income or the benefits counted rise. The s. 145(2) exception is an edge and a condition, not part of the formula, and the inputs are variables."
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "ei-admin-repayment",
+      "id": "ei-admin-reconsideration",
       "landedOn": null,
-      "notes": "Roadmap: Employment Insurance 5. New Act added Dec 9, 2026, open for claims.",
-      "scope": "Part VI (ss. 111-143, administrative provisions, reconsideration and appeals) and Part VII (ss. 144-152, benefit repayment, the earnings-based repayment of benefits at year's end)",
+      "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). Remainder sub-block, registered unclaimed by the pull request that landed ei-benefit-repayment. 8 live sections, about 30 rules (claim #163 estimate). Statement hash on record: stmt-55cbac08 (the ei-admin-repayment hash, claim issue #1023).",
+      "scope": "Part VI, ss. 111 to 125 (live: s. 111 rescission or amendment of decisions, ss. 112 and 112.1 reconsideration by the Commission, s. 113 appeal, s. 114 payment of benefit pending appeal, s. 115 regulations, s. 124 investigation, s. 125 information or complaint; ss. 116 to 123 repealed)",
       "status": "unclaimed",
-      "title": "Administration, appeals and benefit repayment",
-      "updated": "2026-12-09",
+      "title": "Administration: rescission, reconsideration and appeals",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "ei-regular-benefits"
+      ]
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "ei-admin-enforcement",
+      "landedOn": null,
+      "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). Remainder sub-block, registered unclaimed by the pull request that landed ei-benefit-repayment. 13 live sections, about 43 rules (claim #163 estimate). Statement hash on record: stmt-55cbac08 (the ei-admin-repayment hash, claim issue #1023).",
+      "scope": "Part VI, ss. 126 to 143 (live: s. 126 certificates, ss. 129 to 132 privilege, default and questions, s. 134 evidence, ss. 135 to 137 offences and penalties, ss. 138 to 140 obligations, change of name and regulations, s. 142 reports; ss. 127, 128, 133, 141 and 143 repealed)",
+      "status": "unclaimed",
+      "title": "Administration: certificates, evidence, offences and reports",
+      "updated": "2026-12-13",
       "verifications": [],
       "dependsOn": [
         "ei-regular-benefits"
@@ -3016,6 +3262,14 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "kind": "cross-family-judge",
+          "model": "google/gemini-4-neon",
+          "date": "2026-12-14",
+          "bilingual": true,
+          "report": "verifications/cpp-survivor-death-amounts/google-gemini-4-neon-2026-12-14.json",
+          "summary": "38 rules (31 all-ok, 7 with findings: 7 missing overrides on s. 51 deeming / ss. 46(3)-(6) exclusions, 0 wrong, 0 unclear; 5 Daoust diverge-shared-meaning catches)"
         }
       ],
       "comparators": "run-with-findings",
@@ -3076,20 +3330,124 @@
     },
     {
       "act": "Canada Pension Plan (C-8)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
-      "id": "cpp-adjustments-admin",
-      "landedOn": null,
-      "notes": "Roadmap: Canada Pension Plan 5. New Act added Dec 9, 2026, open for claims.",
-      "scope": "The Part II machinery around the pensions: the post-retirement benefit, the child-rearing and general drop-out provisions, pension sharing and credit splitting on breakdown of a relationship; and Part III (ss. 91 to the end of the Act, administration, reconsideration and appeals)",
-      "status": "unclaimed",
-      "title": "Post-retirement, drop-outs, sharing and administration",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "boundary": "suite-passing",
+      "boundaryNote": "tests/boundary/BoundaryCppPostRetirementSharing.lean, generated by tools/boundary.py: 40 theorems over all 20 typed formula rules, all passing. The formulas carry no literal thresholds (their thresholds are variables and rates), so the generated points are the all-zero and all-rich environments and the discrimination report is empty.",
+      "claimIssue": 1040,
+      "claimedOn": "2026-12-13",
+      "comparators": "run-with-findings",
+      "comparatorsNote": "tools/comparators.py over all 20 formula rules (EN and FR C-8.xml, 2026-12-13): 20 formula rules, 6 unaccounted items, all C3 flags on ss. 59.1(2), (4) and (6) in English and French, adjudicated in the pull request: the provision text states the floor expressly as the greater of (a) zero and (b) the computed amount, which is exactly the encoded excess; the tool's floor-phrase table does not include the greater-of-zero wording.",
       "dependsOn": [
         "cpp-retirement"
+      ],
+      "holder": "richardsondx",
+      "id": "cpp-post-retirement-sharing",
+      "landedOn": null,
+      "notes": "77 rules (47 definition, 9 duty, 7 prohibition, 6 power, 5 applicationGate, 3 permission) in CaLaw/Rules/CppPostRetirementSharing.lean (data file tools/rules_cpp-post-retirement-sharing.py, rendered results in results/cpp-post-retirement-sharing-rules.json): s. 48(2)-(5), ss. 53.3-53.6, ss. 54-54.2, ss. 55-55.3, s. 44(1)(g), s. 59.1(1)-(7) and s. 65.1(1)-(12) complete (ss. 55.2(1) and 65.1(2) are repealed and carry no rule). Split from cpp-adjustments-admin per Steward's decision on claim issue #1040; the parent id cpp-adjustments-admin does not remain. Remainder sub-block cpp-admin-appeals is registered unclaimed. Claim issue #1040 stays open. 35 override edges (19 resolved inside the block, 16 marked unencoded, including 13 deeming edges, which are never marked encoded), 37 definition links, 20 typed Expr formulas, 83 prose conditions across 54 conditional rules kept as marked debt, 7 combination edge theorems, 13 golden theorems and 3 interaction theorems in the slice, all by decide. Comparator accounting: 20 formula rules, 6 unaccounted items (EN and FR), all C3 flags on ss. 59.1(2), (4) and (6), adjudicated in the pull request as the greater-of-zero floor the text states expressly. Accounting: 77 rules, 21 unaccounted items, all adjudicated as false positives in the pull request (15 are the noun phrase 'persons subject to a division or an assignment', 6 are 'deemed' occurrences in s. 44(2)-(3) inside the whole-section packet for s. 44). Boundary suite: 40 theorems over the 20 formula rules, generated by tools/boundary.py; the formulas carry no literal thresholds, so the suite is the all-zero and all-rich environments and its discrimination report is empty, stated plainly. Properties: 15 full-range proofs in CaLaw/Rules/CppPostRetirementSharingProperties.lean. Design Plan v2: stage prose-encoded; no typed Cond is claimed, so a lift is a separate Lift claim. Prose formula debt: s. 48(2) (fact-specific deducted months), s. 48(4) (year-varying percentage with fractions counted as whole months, a ceiling the Expr type cannot state), ss. 53.3(1) and 53.4(1) (division by the variable R), s. 53.4(4) (two parallel replacements in one provision), ss. 59.1(1.1), (3) and (5) (division by the variable B and the quotient F = G/H), and the per-paragraph ratio computations of s. 65.1(9). Definition closure: the s. 65.1(8) terms (joint contributory period, first and second additional joint contributory periods, period of cohabitation) and the division-period and attribution definitions are encoded in-block; named gaps: ss. 53, 53.1 and 53.2 (the unadjusted pensionable earnings amounts the attribution and post-retirement formulas take as inputs, not encoded in any block), ss. 42(1) and 43 (family allowance recipient, Pension Index and Maximum Pensionable Earnings Average definitions), ss. 45, 46, 49, 49.1 and 49.2 (encoded in cpp-retirement), ss. 78, 78.1 and 78.2 (the total pensionable earnings determinations the division rules incorporate), s. 80 agreements, s. 65(1.1)-(3), s. 59.2 (post-retirement disability benefit amount, encoded in cpp-disability), the Canada Pension Plan Regulations (prescribed manner, periods of cohabitation and incapacity), and provincial pension plan law. Second reading (Anthropic Claude, Muse Spark, separate pass, same family as the drafter, so the block stays in the judgement queue): all 77 rules, 616 fields; 1 sustained finding (the s. 55(2) notwithstanding edge retargeted from the self-provision to paragraphs (b) and (c) as an unencoded prose target, generator re-run), 4 findings not sustained, bilingual spot checks on ss. 48(2), 48(4), 53.3(2), 55.1(2), 55.2(8.2), 59.1 and 65.1(9) agree in EN and FR. Statement hash: stmt-e245908d, from claim issue 1040.",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/CppPostRetirementSharingProperties.lean (15 theorems, zero sorry/native_decide): the s. 55(4) equal division is non-negative and monotone in the first spouse's earnings; the s. 55(5) total is non-negative and monotone; the s. 48(3) drop-out never exceeds the months after 65 or the excess over the basic number and is non-negative; the s. 59.1(1) post-retirement benefit and the s. 65.1(9) assignable portion are non-negative and monotone in the base portion; the s. 59.1(2) adjusted A is always non-negative, monotone in the earnings, and zero when the earnings do not exceed the prorated maximum; the s. 53.3(3) prorated basic exemption is non-negative.",
+      "scope": "Part II machinery: the child-rearing and general drop-out provisions (s. 48(2)-(5)), child-rearing attribution for the additional tiers (ss. 53.3-53.6), division-year adjustments (ss. 54-54.2), credit splitting on breakdown of a relationship (ss. 55-55.3), the post-retirement benefit (s. 44(1)(g), s. 59.1), and pension sharing (s. 65.1). Split from cpp-adjustments-admin per Steward's decision on claim issue #1040",
+      "status": "done",
+      "title": "Post-retirement benefit, drop-outs, pension sharing and credit splitting",
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, three blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+          "scope": "77 of 77 rules, 616 of 616 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "37 of 77 rules right on all 8 fields (559 ok, 3 wrong, 44 missing, 10 contestable across 616 fields; 0 anchor failures). Defects by field: kind: 3 contestable; actor: 2 contestable; statement: 2 wrong, 4 missing, 2 contestable; conditions: 14 missing; amounts: 12 missing; formula: 3 contestable; overrides: 1 wrong, 10 missing; defLinks: 4 missing. Bilingual pass (77/77): 63 agree, 12 diverge-shared-meaning, 2 diverge-escalate. 15 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cpp-post-retirement-sharing/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
+        }
       ]
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "boundary": "not-applicable",
+      "boundaryNote": "No typed formulas: tools/boundary.py derives points from formula thresholds, and this block carries none, as on the other zero-formula blocks.",
+      "claimIssue": 1082,
+      "claimedOn": "2026-12-13",
+      "comparators": "not-applicable",
+      "comparatorsNote": "tools/comparators.py run 2026-12-13 (EN and FR C-8.xml): 0 formula rules, 0 unaccounted items; all 47 rules are out of scope for comparator accounting because none carries a typed formula.",
+      "dependsOn": [
+        "cpp-post-retirement-sharing"
+      ],
+      "holder": "richardsondx",
+      "id": "cpp-admin-core",
+      "landedOn": null,
+      "notes": "47 rules (14 duty, 11 power, 9 definition, 4 penalty, 4 permission, 3 applicationGate, 1 prohibition, 1 saving) in CaLaw/Rules/CppAdminCore.lean (data file tools/rules_cpp-admin-core.py, rendered results in results/cpp-admin-core-rules.json): Canada Pension Plan Part III, ss. 91 to 107.1 complete (ss. 96(3), 104(3), 104.01 to 104.09, 104.101, 104.102, 104.11 and 107(2) are repealed and carry no rule). Split from cpp-admin-appeals per Steward's split decision on claim issue #1082 (the 127-rule parent block split in three); cpp-admin-finance and cpp-admin-review are registered unclaimed and claim issue #1082 stays open. 4 override edges (2 resolved inside the block, 2 marked unencoded, including 1 deeming edge, which is never marked encoded), 38 definition links, 0 typed Expr formulas (no provision in this range computes an amount by a closed formula; deadlines, the $100 fine and the limitation period are recorded as amounts), 35 prose conditions across 21 conditional rules kept as marked debt, 2 combination edge theorems, 7 golden theorems and 2 interaction theorems in the slice, all by decide. Comparator accounting: 0 formula rules, 0 unaccounted items (EN and FR). Accounting: 47 rules, 11 unaccounted items, all adjudicated in the pull request (7 are D1 flags for the term 'administration': the s. 104(1) definition applies only in s. 104, s. 104.1 and s. 105 by its own chapeau, so it is not linked from ss. 92 to 94 or s. 107, and the s. 104 flag is a whole-subsection packet artifact; 4 are T1 trigger flags for 'despite any other Act or law' in ss. 92(3) and 104.1(1), 'subject to any other Act of Parliament' in s. 106(1) and 'subject to the terms' of a gift in s. 107.1, none of which names an override target provision). Boundary suite, comparators and properties: not-applicable, no typed formulas. Design Plan v2: stage prose-encoded; no typed Cond is claimed, so a lift is a separate Lift claim. Prose debt: all 35 conditions, and the incorporation by reference of ss. 81 and 82 in ss. 96(2) and 97(4). Definition closure: the s. 91 terms (additional Canada Pension Plan, base Canada Pension Plan, Investment Board, Minister) and the s. 104(1) terms (administration, federal institution, public officer, scoped to ss. 104, 104.1 and 105) are encoded in-block; named gaps: ss. 80 and 80(1) agreements and Part III finance (cpp-admin-finance), ss. 81 and 82 reconsideration and appeal machinery and ss. 113.1 to 118 (cpp-admin-review), ss. 30, 33 and 41 (encoded in cpp-contributions), ss. 55 and 55.1 divisions (encoded in cpp-post-retirement-sharing, the block this one depends on), the Canada Pension Plan Investment Board Act, the Financial Administration Act, and the Canada Pension Plan Regulations (prescribed manner and forms). Second reading (Anthropic Claude, Muse Spark, separate pass, same family as the drafter, so the block stays in the judgement queue): all 47 rules, 376 fields; 372 ok, 0 wrong, 0 missing, 4 contestable (the s. 97(1) notwithstanding edge targets section 96 as a whole and is marked unencoded by design; the French text of the s. 104 'administration' definition is narrower than the English; the applicationGate kind on the ss. 96(2) and 97(4) incorporations of ss. 81 and 82; the power kind on s. 107.1, which also carries a duty to dispose on the gift's terms), bilingual checks on ss. 91, 92, 95, 96, 97, 104, 104.1 and 107 agree in EN and FR apart from the noted s. 104 wording point. Statement hash: stmt-2fe5df0d, from claim issue 1082.",
+      "properties": "not-applicable",
+      "propertiesNote": "No typed formulas to prove properties over, as on the other zero-formula blocks.",
+      "scope": "Part III, ss. 91 to 107.1: the s. 91 definitions for Part III, administration (ss. 92-94), the Record of Earnings (ss. 95-97), Social Insurance Numbers and offences (ss. 98-103), information sharing (ss. 104-104.1), agreements for the exchange of records (s. 105), commissioners for oaths (s. 106), reciprocal agreements (s. 107) and donations (s. 107.1). Split from cpp-admin-appeals per Steward's decision on claim issue #1082",
+      "status": "done",
+      "title": "Administration and records core",
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Anthropic Claude, Muse Spark (separate pass, same family as the drafter)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all 47 rules, 376 fields (kind, actor, statement, conditions, overrides, quote, amounts, defLinks), against the English and French text of ss. 91 to 107.1",
+          "found": "372 ok, 0 wrong, 0 missing, 4 contestable; dispositions in the pull request.",
+          "artifact": "second-reading pass summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "kind": "cross-family-judge",
+          "model": "google/gemini-4-neon",
+          "date": "2026-12-14",
+          "bilingual": true,
+          "report": "verifications/cpp-admin-core/google-gemini-4-neon-2026-12-14.json",
+          "summary": "47 rules (42 all-ok, 5 with findings: 2 wrong defLinks violating s. 104(2) on CPP-106-1/2, 4 missing overrides, 0 unclear; 7 Daoust diverge-shared-meaning catches)"
+        }
+      ]
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "dependsOn": [
+        "cpp-admin-core"
+      ],
+      "holder": null,
+      "id": "cpp-admin-finance",
+      "landedOn": null,
+      "notes": "Split from cpp-admin-appeals per Steward's split decision on claim issue #1082. Unclaimed.",
+      "scope": "Part III, ss. 108 to 113: the Canada Pension Plan Account, interest, annual financial statements and related finance machinery. Split from cpp-admin-appeals per Steward's decision on claim issue #1082",
+      "status": "unclaimed",
+      "title": "Administration finance",
+      "updated": "2026-12-13",
+      "verifications": []
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "dependsOn": [
+        "cpp-admin-core"
+      ],
+      "holder": null,
+      "id": "cpp-admin-review",
+      "landedOn": null,
+      "notes": "Split from cpp-admin-appeals per Steward's split decision on claim issue #1082. Unclaimed.",
+      "scope": "Part III, ss. 113.1 to 118: the triennial review and the amendment and related machinery at the end of Part III. Split from cpp-admin-appeals per Steward's decision on claim issue #1082",
+      "status": "unclaimed",
+      "title": "Review and amendments",
+      "updated": "2026-12-13",
+      "verifications": []
     },
     {
       "act": "Old Age Security Act (O-9)",
@@ -3539,13 +3897,28 @@
       "claimedOn": "2026-12-10",
       "holder": "tdonadei",
       "id": "eta-rebates",
-      "landedOn": null,
-      "notes": "Roadmap: Excise Tax 3. New Act added Dec 9, 2026, open for claims.",
+      "landedOn": "2026-12-14",
+      "notes": "Landed by PR #168. 494 rules, 221 definitions and 102 attached formulas. 3,006 definition links. Author scans on rules JSON SHA-256 e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2: 759 accounting diagnostics on 493 numeric rules (36 historical questions, 20 held in earlier reconciliation), 64 comparator diagnostics on 101 indexed formulas. 661 of the 759 accounting diagnostics stand unresolved or unexamined. The targeted recheck is complete: the independent bilingual recheck passed all three targeted repairs, the Crown set-off priority under 256.21(8)(c) and the separate effects under 258.1(4) and 261.31(6). Section 123(1) distinguishes a condominium complex from a residential condominium unit. Section 125 applies to the separate A1 × A2 formula before the cap in 256.2(3)-(5). Historical entitlement and payable offset totals are external. Section 125 floors six fixed-divisor builder amounts under 256.4(2)(f), 256.71(2)(f) and 256.75(2)(f). Designated municipal property requires intended designated consumption, use or supply and the separate limit on exclusive non-designated activities. Eligibility remains external. Section 259(4.3) requires a validated applicability flag under SOR/91-37 s. 5.4(2.1) and externally determined subtotals. Section 256.2(6.1) requires historical entitlement indicators and a same-person, same-property subtotal for the ordinary (3)-(5) calculations. 42 transitional calculations require manual evaluation. Statement hash: stmt-7bbf5bb4, from claim issue 69.",
       "scope": "Part IX, Division VI (ss. 252-264): the new housing rebate (s. 254), public service body rebates (s. 259), and the general rebate rules around them",
-      "status": "claimed",
+      "status": "done",
       "title": "Rebates, including the new housing rebate",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-14",
+      "verifications": [
+        {
+          "artifact": "PR #168 (head 6d2b1424): the PR body and the author's comment of 2026-12-12 with its attached ledger zip PR168-6d2b142-steward.zip. No verifications/eta-rebates/ artifact stands in the repo.",
+          "date": "2026-12-12",
+          "found": "The targeted independent reading checked 36 fields across six affected records. The author combined those decisions with retained historical assessments into a crosswalk over the current export: 1,914 fields supported or quote-checked, 54 judgment pending, 996 limited. Reader agreement remains unmeasured, and the reading carries no sustained, applied, or not-sustained lists of its own. Separately, the independent bilingual recheck of the integration passed all three targeted repairs: the s. 256.21(8)(c) Crown set-off priority and the separate effects under s. 258.1(4) and s. 261.31(6). Recorded by Steward from PR #168's body at this record fix; the detailed ledgers sit in the zip attached to the PR, not in text on the record.",
+          "layer": "second-reading",
+          "notChecked": [
+            "661 of the 759 accounting diagnostics stand unresolved or unexamined, including glossary amount-link question E0473",
+            "Whole-formula correctness: the comparator pass did not sustain the narrow comparator objections, which does not establish it",
+            "The s. 259(4.3) and s. 256.2(6.1) fixes rest on the author's PR body text and the later commits; the completed independent recheck covered three different repairs"
+          ],
+          "scope": "36 fields across six affected records (targeted reading), combined with retained historical assessments over the block's 494 records",
+          "sourceVersion": "Excise Tax Act (E-15), pinned bilingual Justice Canada source 855cdfc65207a6906c414e09a77d7f93267c5356, as recorded in PR #168; rules JSON SHA-256 e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2",
+          "who": "targeted independent reading recorded in PR #168; the reader is not named in the PR record and no reader model family is recorded, so the reading is filed as a second reading and no cross-family label stands. The PR author (@tdonadei) combined the reading's decisions with retained historical assessments in the crosswalk the PR body reports."
+        }
+      ],
       "dependsOn": []
     },
     {
@@ -3601,75 +3974,217 @@
       "status": "done",
       "title": "Tax on the importation of goods",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "17 of 28 rules right on all 8 fields (209 ok, 2 wrong, 7 missing, 6 contestable across 224 fields; 0 anchor failures). Defects by field: kind: 4 contestable; actor: 2 wrong; conditions: 2 missing, 2 contestable; amounts: 1 missing; overrides: 1 missing; defLinks: 3 missing. Bilingual pass (28/28): 22 agree, 6 diverge-shared-meaning, 0 diverge-escalate. 7 gap calls; 0 escalations. No rules were modified by this run.",
+          "artifact": "verifications/eta-import-goods/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-10-29)"
+          ]
+        }
+      ]
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "boundary": "suite-passing",
+      "boundaryNote": "tests/boundary/BoundaryEtaImportedTaxableSupplies.lean, generated by tools/boundary.py: 12 theorems over all 6 typed formula rules, all passing. The formulas carry no literal thresholds or comparator nodes, so the generated points are the all-zero and all-rich environments and the discrimination report is empty.",
+      "claimIssue": 883,
+      "claimedOn": "2026-12-12",
+      "comparators": "run-clean",
+      "comparatorsNote": "tools/comparators.py over all 6 formula rules (EN and FR E-15.xml, 2026-12-13): 6 formula rules, 0 unaccounted items.",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "richardsondx",
       "id": "eta-imported-taxable-supplies",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "57 rules (38 definition, 7 applicationGate, 7 duty, 2 power, 2 exemption, 1 prohibition) in CaLaw/Rules/EtaImportedTaxableSupplies.lean (data file tools/rules_eta-imported-taxable-supplies.py, rendered results in results/eta-imported-taxable-supplies-rules.json): Part IX, Division IV, ss. 217-220 complete (57 provision units: the 21 s. 217 definitions, ss. 217.1(1)-(8), 217.2(1)-(6), 218, 218.01, 218.1(1) split into its (a) and (b) routes plus (1.1), (1.2), (1.3), (2), (3) and (4), 218.2, 218.3, 219, and s. 220(1)'s five definitions plus (2), (3), (4) and (5)). Split from eta-imports-admin per Steward's decision on claim issue #883; eta-import-goods landed first (PR #1039); this is the second sub-block. Claim issue #883 stays open. 29 override edges (3 resolved inside the block, 26 marked unencoded, including 20 deeming edges, which are never marked encoded), 95 definition links, 6 typed Expr formulas, 15 prose conditions across 9 conditional rules kept as marked debt, 4 combination edge theorems, 6 golden theorems and 3 interaction theorems in the slice, all by decide. Comparator accounting: 6 formula rules, 0 unaccounted items (EN and FR E-15.xml); the scan's C3 nil-floor check required the s. 217 external charge and qualifying consideration formulas to be floored subtractions (excess), and they are. Accounting: 57 rules, 8 unaccounted items, all adjudicated: the 'deemed' occurrences in the imported taxable supply and permitted deduction definitions are deemings effected by other provisions (ss. 143, 150 and 178.8 of this Act and subsec. 248(18) of the Income Tax Act) that the definitions use as classification criteria, so no edge is owed on the definition rules; the s. 217.1(4) 'does not apply' occurrence sits inside the subparagraph (ii)/(iii) branch test of the internal charge criteria, not an exception; and the s. 220(4)(e) and (5)(e) purpose deemings are encoded by deeming edges whose words begin at the flagged occurrences, which the scan's sentence-coverage matching still lists. During drafting the scan sustained 33 definition-link findings, 5 deeming-edge findings and 1 number finding (the 99% reinsurance fee threshold in the permitted deduction definition), all fixed before the pull request. Boundary suite: 12 theorems over the 6 formula rules, generated by tools/boundary.py; the formulas carry no literal thresholds or comparator nodes, so the suite is the all-zero and all-rich environments and its discrimination report is empty, stated plainly. Properties: 10 full-range proofs in CaLaw/Rules/EtaImportedTaxableSuppliesProperties.lean (charge non-negativity, bound and zero case; s. 218 tax non-negative and monotone; s. 218.01(a) base non-negative and monotone in each total; s. 218.1(1) tax non-negative and monotone in the consideration). Design Plan v2: stage prose-encoded; no typed Cond is claimed, so a lift is a separate Lift claim. Definition closure: 26 terms encoded in-block (the 21 s. 217 terms and the 5 s. 220(1) terms); named gaps: the s. 123(1) terms Division IV uses but this slice does not encode (person, registrant, Minister, prescribed, supply, taxable supply, financial institution, financial service, participating province, tax rate for a participating province, permanent establishment, consumer, commercial activity), which the sibling Excise Tax Act blocks close over in their own slices; the repealed s. 217 definition 'reporting period' (repealed 1997, c. 10, s. 42), which carries no operative rule; the nested totals-of-products formulas in ss. 218.01(b) and 218.1(1.2) and the para. (c) A + B formula in the s. 217 loading definition, which the Expr type cannot state as single closed formulas and which stay in prose with their statements saying so; Schedule VI Parts V ss. 1.1, 1.2, 10, 10.1, 15.1 and 15.2 and Schedule IX Part II s. 3, which the definition and s. 218.1(1.1) incorporate by reference; and the prescribed extents, persons and amounts the Division leaves to the Regulations. Second reading by a separate same-family run (Anthropic Claude, Muse Spark; no cross-family judge yet): 57 rules, 684 fields judged; the sustained findings are the scan findings recorded above (33 definition links, 5 deeming edges, 1 number, plus the comparator nil-floor fix), all applied with the generator re-run; 13 further findings raised and not sustained, including the residual accounting items above. Bilingual spot check: EN and FR agree on s. 218 (5% rate), on the s. 217 external charge formula A - B, on the s. 218.1(1) formula A x B x C, on the s. 218.3 six-month rule, on the s. 217.2 two-year bars, and on the 99% figure in the permitted deduction definition. Statement hash: stmt-4f0fd5bf, from claim issue 883 (the parent eta-imports-admin brief; this sub-block has no agent brief of its own).",
+      "properties": "proved",
+      "propertiesNote": "CaLaw/Rules/EtaImportedTaxableSuppliesProperties.lean: 10 properties proved over the full input ranges of the typed formulas (charge non-negativity, bound and zero case; s. 218 tax non-negative and monotone; s. 218.01(a) base non-negative and monotone in each total; s. 218.1(1) tax non-negative and monotone in the consideration).",
       "scope": "Part IX, Division IV (ss. 217-220): tax on imported taxable supplies. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Tax on imported taxable supplies",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, two blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "15 of 57 rules right on all 8 fields (374 ok, 16 wrong, 47 missing, 19 contestable across 456 fields; 0 anchor failures). Defects by field: kind: 3 wrong, 1 contestable; actor: 1 wrong; statement: 4 wrong, 18 contestable; conditions: 14 missing; formula: 3 wrong; overrides: 6 missing; defLinks: 5 wrong, 27 missing. Bilingual pass (57/57): 53 agree, 4 diverge-shared-meaning, 0 diverge-escalate. 11 gap calls; 0 escalations. No rules were modified by this run.",
+          "artifact": "verifications/eta-imported-taxable-supplies/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-10-29)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna); cross-family to the Anthropic Claude / Muse Spark drafter recorded in the block notes and prior verification record on main",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French E-15.xml, lims:pit-date 2026-10-29, lims:current-date 2026-10-29",
+          "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual EN/FR pass for every provision; three bounded sittings of 19 rules each",
+          "found": "23 wrong, 50 missing, 26 contestable fields across 456: kind wrong 5/contestable 2; actor wrong 1; statement wrong 7/missing 2/contestable 19; conditions wrong 2/missing 15; amounts contestable 3; formula wrong 3/contestable 1; overrides missing 6/contestable 1; defLinks wrong 5/missing 27. Principal classes: omitted conditions and scope, definition closure, kind classification, override coverage, formula semantics, and actor scope. 8 residual accounting flags match documented/adjudicated cases. Golden and counts checks pass; comparators clean (6 formulas, 0 flags); boundary generator emits 12 cases but Lean evaluation unavailable because the shared Lake slot was occupied. See raw artifact for quoted bases, gaps, escalations, and prior-run comparison.",
+          "artifact": "verifications/eta-imported-taxable-supplies/openai-codex-gpt-6-luna-2026-12-14.json; summary: verifications/eta-imported-taxable-supplies/openai-codex-gpt-6-luna-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-10-29)",
+            "Lean compilation: shared Lake slot was occupied by a build in another worktree"
+          ]
+        }
+      ]
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 883,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "richardsondx",
       "id": "eta-interprovincial-imports",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "31 rules (10 definition, 12 exemption, 6 duty, 3 applicationGate) in CaLaw/Rules/EtaInterprovincialImports.lean (data file tools/rules_eta-interprovincial-imports.py, rendered results in results/eta-interprovincial-imports-rules.json): Part IX, Division IV.1, ss. 220.01-220.09 complete (31 provision units: the 4 s. 220.01 definitions, ss. 220.02, 220.03 and 220.04, s. 220.05(1), (2), (3), (3.1) and (4), s. 220.06(1), (2), (3) and (4), s. 220.07(1), (2), (3), (4) and (5), s. 220.08(1), (2), (3), (3.1), (4) and (5), and s. 220.09(1), (2), (3) and (4)). Split from eta-imports-admin per Steward's decision on claim issue #883; eta-import-goods landed first (PR #1039) and eta-imported-taxable-supplies second (PR #1061); this is the next sub-block in the split decision order. Claim issue #883 stays open. 21 override edges (12 resolved inside the block, 9 marked unencoded, including 3 deeming edges, which are never marked encoded), 9 definition links, 3 typed Expr formulas, 20 prose conditions across 11 conditional rules kept as marked debt, 5 combination edge theorems, 6 golden theorems and 3 interaction theorems in the slice, all by decide. Comparator accounting: 3 formula rules, 2 unaccounted items, both the C3 nil-floor check on the s. 220.09(3) deduction (EN and FR), adjudicated in the comparators note: the deducted amount is by the section's own terms a portion of the tax payable, so the floor cannot bind on a permitted input. Accounting: 31 rules, 6 unaccounted items, all adjudicated as false positives: the 'deemed' occurrences in ss. 220.05(3.1) and 220.08(3.1) are deemings effected by s. 172.1 itself (paras. 172.1(5)(a), (5.1)(a), (6)(a) and (6.1)(a)), which the pension-entity exemptions use as criteria; neither provision deems anything itself. Boundary suite: 6 theorems over the 3 formula rules, generated by tools/boundary.py; the formulas carry no literal thresholds or comparator nodes, so the suite is the all-zero and all-rich environments and its discrimination report is empty, stated plainly. Properties: 9 full-range proofs in CaLaw/Rules/EtaInterprovincialImportsProperties.lean (kernel check runs in CI because the local build was skipped under shared-VM memory pressure). Design Plan v2: stage prose-encoded; no typed Cond is claimed, so a lift is a separate Lift claim. Definition closure: 4 terms encoded in-block (provincial authority, specified provincial tax, specified value, and the Division IV.1 inclusion of mobile and floating homes in tangible personal property, all in s. 220.01); named gaps: the s. 123(1) terms Division IV.1 uses but this slice does not encode (person, registrant, Minister, prescribed, participating province, tax rate for a participating province, supply, taxable supply, specified motor vehicle, commercial activity, selected listed financial institution, Nova Scotia offshore area, Newfoundland offshore area, offshore activity), which the sibling Excise Tax Act blocks close over in their own slices; the items of Schedule VII and Schedule X Parts I and II; the s. 172.1 pension formulas the ss. 220.05(3.1) and 220.08(3.1) exemptions test; ss. 212, 215, 225.1, 234(3) and 238, which ss. 220.07 and 220.09 rely on; section 32 of the Customs Act; and the prescribed manner, circumstances, property and amounts ss. 220.04 to 220.09 leave to the Regulations. The ss. 220.05(1) and 220.08(1) taxes are 'the amount determined in prescribed manner', which no closed formula over named inputs can state, so they stay in prose and their statements say so; the s. 220.06(1) typed formula is the para. (a) branch of the description of B, and the para. (b) prescribed-value and para. (c) fair-market-value branches stay in prose in the statement. Second reading by a separate same-family pass (Anthropic Claude, Muse Spark; no cross-family judge yet): 31 rules, 279 fields judged against the statute in both languages; 1 finding sustained and applied (the s. 220.09(1) quote wording, 'where the person is a registrant', corrected before the pull request), 8 findings raised and not sustained (the 6 accounting items and the 2 comparator C3 items, adjudicated above), and 1 bilingual divergence recorded as shared meaning: French s. 220.06(1) para. (b) of the description of B sets the value 'selon les modalites determinees par le ministre' where the English says 'the value determined in the prescribed manner'; both delegate the valuation method outside the section, and the encoding follows the English. Bilingual agreement checks: EN and FR agree on the s. 220.06(1) formula A x B and its para. (a) lesser-of branch, on the s. 220.07(1) rate-on-value charge, on the registration-day payment timing in ss. 220.05(2) and 220.07(4), and on the s. 220.09(3) deduction and the s. 220.09(4) nil rule. Statement hash: stmt-055733fc, from the block's own brief page.",
       "scope": "Part IX, Division IV.1 (ss. 220.01-220.09): tax on property and services brought into a participating province. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Property and services brought into a participating province",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "date": "2026-12-13",
+          "found": "Second reading of all 31 rules against the Excise Tax Act in both languages: 279 fields judged (statement, kind, actor, conditions, overrides, quote, formula, amounts, definition links per rule). Tallies: ok 31 rules after fixes; wrong 1 field sustained and applied (the s. 220.09(1) quote used the s. 219 branch wording 'if the person is a registrant' where s. 220.09(1)(a) reads 'where the person is a registrant'; corrected and the generator re-run); missing 0; contestable 1 (the s. 220.09(3) floored deduction: the comparator scan's C3 check found no floor words in either language; adjudicated faithful because the deducted amount is by the section's own terms all or any portion of the tax payable). 8 further findings raised and not sustained: the 6 accounting T1 'deemed' items in ss. 220.05(3.1) and 220.08(3.1) (deemings effected by s. 172.1, used as criteria) and the 2 comparator C3 items counted in the contestable tally. Bilingual: EN and FR agree on the s. 220.06(1) A x B formula and para. (a) lesser-of branch, the s. 220.07(1) rate-on-value charge, the ss. 220.05(2) and 220.07(4) registration-day timing, and the ss. 220.09(3) and 220.09(4) deduction and nil rules; 1 diverge-shared-meaning point (FR s. 220.06(1) description of B para. (b): value determined in the manner determined by the Minister, EN: prescribed manner; both delegate outside the section).",
+          "layer": "second-reading",
+          "notChecked": [
+            "Case law and CRA GST/HST Memoranda / Technical Information Bulletins",
+            "Provisions and regulations outside this block (ss. 123(1), 172.1, 212, 215, 225.1, 234(3), 238, Schedules VII and X, Customs Act s. 32, and the prescribed manner, circumstances and amounts in the Regulations)",
+            "Versions after the pinned 2026-10-29 consolidation date",
+            "The local Lean kernel build of the slice, boundary suite and properties file (skipped under shared-VM memory pressure while other worktrees built; CI runs the full build)"
+          ],
+          "scope": "All 31 rules of eta-interprovincial-imports across both English and French E-15.xml (ss. 220.01-220.09)",
+          "sourceVersion": "Excise Tax Act (E-15) as consolidated 2026-10-29 (lims:pit-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/E-15.xml",
+          "who": "Anthropic Claude, Muse Spark (second reading, same family as the drafter, separate pass filed openly as a second reading; no cross-family judge yet)"
+        },
+        {
+          "kind": "cross-family-judge",
+          "model": "google/gemini-4-neon",
+          "date": "2026-12-14",
+          "bilingual": true,
+          "report": "verifications/eta-interprovincial-imports/google-gemini-4-neon-2026-12-14.json",
+          "summary": "31 rules (29 all-ok, 2 with findings: 1 missing override on IPI-220.09-4, 2 unclear on IPI-220.09-2 kind/actor, 0 wrong; 3 Daoust diverge-shared-meaning catches)"
+        }
+      ],
+      "boundary": "suite-passing",
+      "boundaryNote": "tests/boundary/BoundaryEtaInterprovincialImports.lean, generated by tools/boundary.py: 6 theorems over all 3 typed formula rules, generated from the rules JSON. The formulas carry no literal thresholds or comparator nodes, so the generated points are the all-zero and all-rich environments and the discrimination report is empty. Not compiled locally (shared VM memory was tight with other worktrees building); CI compiles the suite.",
+      "comparators": "run-with-findings",
+      "comparatorsNote": "tools/comparators.py over all 3 formula rules (EN and FR E-15.xml, 2026-12-13): 3 formula rules, 2 unaccounted items, both the C3 nil-floor check on IPI-220.09-3 (English and French). Adjudicated: s. 220.09(3) carries no floor words in either language, and the prescribed amount it deducts is by the section's own terms all or any portion of the tax payable, so it cannot exceed the tax on any input the statute permits; the floored excess formula is the faithful encoding and the finding is a scanner limit, recorded here rather than hidden.",
+      "properties": "proved",
+      "propertiesNote": "CaLaw/Rules/EtaInterprovincialImportsProperties.lean: 9 properties stated over the full input ranges of the typed formulas (s. 220.06(1) tax non-negative and bounded by the tax on the consideration alone; s. 220.07(1) tax non-negative and monotone in the value; s. 220.09(3) net amount non-negative, bounded by the tax payable, zero when the deduction is at least the tax, monotone in the tax and antitone in the deduction). The local build was skipped under shared-VM memory pressure, so the kernel check runs in CI."
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1091,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "evengrey",
       "id": "eta-admin-general",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "19 rules (9 power, 4 duty, 2 permission, 2 applicationGate, 1 prohibition, 1 definition) in CaLaw/Rules/EtaAdminGeneral.lean (data in tools/rules_eta-admin-general.py, rendered results in results/eta-admin-general-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision A (ss. 275 to 277.1). 2 override edges (1 encoded, 1 unencoded), 4 definition links, 2 combination edge theorems, and 3 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); the 24-hour notice period in s. 276(4) is carried in amounts. Design Plan v2: 20 prose conditions across 10 conditional rules kept as marked debt (9 unconditional rules carry none). Definition closure (15 terms): 1 definition rule encoded in-block (new harmonized value-added tax system, s. 277.1(1)) plus inline provincial tax policy flexibility; 9 relied on by reference (s. 123(1) terms and Inquiries Act ss. 4, 5, 11); 4 named gaps. Second reading (independent isolated same-family reader, Google Gemini): Round 1 on 19 rules (114 core fields): 107 ok, 1 wrong (ETA-277.1-3 statement over-narrowed chapeau; fixed), 6 contestable (3 taken up across ETA-276-1, ETA-277-1, ETA-277-2; 3 kept as defensible). Round 2 on 4 modified rules (24 core fields): 24 ok, 0 wrong, 0 contestable. Accounting (tools/accounting.py): 19 rules, 2 unaccounted items (ETA-277.1-1 'deemed' inside definition text and ETA-277.1-4 'does not apply' inside regulation-making power; both adjudicated non-operative mentions, not statutory override triggers). Statement hash: stmt-4f0fd5bf, from claim issue 1091.",
       "scope": "Part IX, Division VIII, Subdivision A (ss. 275-277.1): administration, general provisions. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: general provisions",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent isolated lawyer sub-agent, same-family: Google Gemini (Antigravity, Gemini 4 Neon), the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 19 rules (114 core fields + amounts and defLinks) against full EN/FR text of ss. 275 to 277.1 and docs/rule-shape.md",
+          "found": "Round 1: 107 ok, 1 wrong (ETA-277.1-3 statement; fixed), 6 contestable (3 taken up, 3 kept). Round 2 on 4 modified rules (24 core fields): 24 ok, 0 wrong, 0 contestable.",
+          "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, cross-family judge: OpenAI Codex (gpt-6-luna)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French; justicecanada/laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "All 19 rules, all eight fields per rule (152 field verdicts), against full EN/FR text of ss. 275, 276, 277 and 277.1",
+          "found": "148 ok, 2 wrong statements, 2 contestable fields, 0 missing. Wrong statements: ETA-277-1 omits matters determined by regulation and prescribed return parts; ETA-277.1-1 omits paid-as and paid-or-deemed-paid qualifications. Contestable: ETA-275-2 actor is inferred from a passive duty; ETA-275-4 bilingual purpose scope (‘for the purposes of’ / ‘exigés’) escalated. Two escalations and provision-specific gap calls are in the raw verdicts. Mechanical: golden and counts passed; block quote/override/section/defLink check passed; accounting had only the two documented non-operative-trigger false positives; no typed formulas; lake build CaLaw passed (127 jobs). No rules were modified.",
+          "artifact": "verifications/eta-admin-general/openai-codex-2026-12-14.json; verifications/eta-admin-general/openai-codex-2026-12-14.md; packet: verifications/eta-admin-general/openai-codex-2026-12-14-packet.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1062,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "Rosie2025",
       "id": "eta-admin-return-interest",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "22 rules (10 definition, 8 duty, 2 power, 1 permission, 1 penalty) in CaLaw/Rules/EtaAdminReturnInterest.lean (data file tools/rules_eta-admin-return-interest.py, results/eta-admin-return-interest-rules.json). Part IX, Division VIII, Subdivision B, ss. 278 to 280.3: returns, remittance and interest. Split from eta-imports-admin per Steward's decision on claim issue #883. The parent id does not remain; this entry was already the registered sub-block. Repealed and not encoded: s. 278.1(4), s. 278.1(5) (renumbered), s. 280(5) and (6). 14 override edges (3 resolved inside the block, 11 marked unencoded), 6 definition links, 2 typed formulas (s. 280.1 filing penalty; s. 280(3) instalment-interest excess cap). 6 closing kernel theorems, 3 combination-edge theorems, 5 golden formula theorems and 1 interaction theorem, kernel-checked by decide. Boundary suite: tests/boundary/BoundaryEtaAdminReturnInterest.lean, 10 theorems over 2 formula rules, passing. Properties: CaLaw/Rules/EtaAdminReturnInterestProperties.lean proves the s. 280(3) cap non-negative, bounded by the unpaid-instalment interest, and zero when that interest does not exceed the interest on instalments paid. Limit L1: the s. 280.1 month cap is decided at the golden points (a $1,000 shortfall is $10 at zero months and $20 at four months; month 13 equals month 12) and is not proved for every month count. Comparator accounting (EN + FR E-15.xml): 2 formula rules, 2 unaccounted items, both the s. 280.1 month cap of 12 (English and French). Adjudicated a scanner limit: the 12 is a count of complete months ('not exceeding 12' / 'jusqu'à concurrence de douze'), and the scanner's cap phrases require a dollar sign. Accounting (tools/accounting.py): 22 rules, 5 unaccounted items, all adjudicated. ETA-278-3 'subject to' is 'subject to the restrictions and requirements' of Bank Act s. 524(2), not an override of an ETA provision. ETA-279-A 'deemed' and ETA-280p3-1 'does not apply' and 'deemed extinguished' and ETA-280p3-2 'deemed to be an amount' are the other operative sentence of the same undivided section, encoded on the sibling rule (ETA-279-B, ETA-280p3-2, ETA-280p3-1). Design Plan v2: stage prose-encoded. 29 prose conditions are marked debt. No Cond.atom string. Interest at the prescribed rate (ss. 280(1), (1.1), (2)) stays in prose: the rate is prescribed and Expr has no day count. Named gaps: s. 221, s. 225 net tax (RF-225-1, relied on, not rewritten), ss. 228(2.1) and 238(2.1), s. 237(1), s. 264, s. 281 (eta-admin-relief-penalties), Bank Act s. 524(2), Financial Administration Act s. 155.1, Interest and Administrative Charges Regulations Part II, and the prescribed manner, rate, person and class. s. 123 terms already encoded in eta-registration-filing, eta-charging-place-of-supply or eta-input-tax-credits (person, Minister, tax, prescribed, reporting period, amount, individual, bank, business, money, officer, financial institution, listed financial institution, selected listed financial institution, province) are not rewritten. credit union, document and personal representative (s. 123(1)) are used and not re-encoded. In-block definitions: electronic payment (s. 278(0.1)) and electronic filing (s. 278.1(1)). Independent second reading by a separate Grok subagent (same model family as the drafter, Grok): round 1, 22 rules, 14 right on every field, 10 wrong fields sustained and applied (statement 3, conditions 7; kind 0, actor 0, overrides 0, quote 0, formula 0), 18 not sustained. Round 2 re-judged the 8 changed rules: 8 right on every field, 0 sustained, 6 not sustained. Bilingual EN/FR: 13 agree, 8 diverge-shared-meaning, 1 diverge-escalate (s. 280.3 extinguishment: English 'paid', French 'versé'; pay and remit are different acts in this subdivision, so the time the Financial Administration Act debt is extinguished can differ). The sub-block has no agent brief (the page returns 404). The hash is the parent eta-imports-admin brief, the hash on claim issue #883, which Steward approved as this split. Statement hash: stmt-4f0fd5bf, from claim issue 1062.",
       "scope": "Part IX, Division VIII, Subdivision B (ss. 278-280.3): returns, remittance and interest. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: returns, remittance and interest",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Grok drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "17 of 22 rules right on all 8 fields (169 ok, 3 wrong, 1 missing, 3 contestable across 176 fields; 0 anchor failures). Defects by field: statement: 1 contestable; conditions: 2 wrong, 2 contestable; overrides: 1 missing; defLinks: 1 wrong. Bilingual pass (22/22): 17 agree, 4 diverge-shared-meaning, 1 diverge-escalate. 5 gap calls; 1 escalations. No rules were modified by this run.",
+          "artifact": "verifications/eta-admin-return-interest/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-10-29)"
+          ]
+        }
+      ],
+      "boundary": "suite-passing",
+      "boundaryNote": "tests/boundary/BoundaryEtaAdminReturnInterest.lean: 10 decide theorems over both formula rules, passing lake env lean. The s. 280.1 lesser-of-12 month cap is discriminated (flip and shift). The s. 280(3) excess has no literal comparator; the floor is the golden theorem golden_fp5.",
+      "comparators": "run-with-findings",
+      "comparatorsNote": "tools/comparators.py (EN + FR E-15.xml): 2 formula rules, 2 unaccounted items, both ETA-280p1 amount 12 as a cap. Adjudicated a scanner limit: 'not exceeding 12' / 'jusqu'à concurrence de douze' is a count of complete months, and every cap phrase in the scanner requires a dollar sign.",
+      "properties": "limits-recorded",
+      "propertiesNote": "CaLaw/Rules/EtaAdminReturnInterestProperties.lean proves the s. 280(3) cap over the full input range (non-negative, at most the interest if nothing was paid when both inputs are non-negative, and zero when that interest does not exceed the interest on instalments paid). Limit L1: the s. 280.1 penalty's 12-month cap is decided at the golden points in the slice and is not proved for every month count."
     },
     {
       "act": "Excise Tax Act (E-15)",
@@ -3758,54 +4273,156 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1095,
+      "claimedOn": "2026-12-14",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "evengrey",
       "id": "eta-admin-collection-liability",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "52 rules (19 definition, 10 duty, 7 power, 6 permission, 3 applicationGate, 3 prohibition, 2 exemption, 2 saving) in CaLaw/Rules/EtaAdminCollectionLiability.lean (data in tools/rules_eta-admin-collection-liability.py, rendered results in results/eta-admin-collection-liability-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision E (ss. 321 to 325). 28 override edges (4 encoded, 24 unencoded), 35 definition links, 6 combination edge theorems, and 4 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); the A - B transfer-liability formulas in s. 325(1)(d) and s. 325(5)(c)(ii) depend on open-ended fair market value and external tax-liability inputs and remain prose, while verbatim statutory periods and the age-18 threshold (9 entries) are carried in amounts. Design Plan v2: 66 prose conditions across 42 conditional rules kept as marked debt (10 unconditional rules carry none). Definition closure (27 terms): 6 definition rules encoded in-block (assessed period, assessment date, hearing date, judge in s. 322.1(1); property, transaction in s. 325(0.1)); 15 relied on by reference outside this block; 6 named gaps. Second reading (independent isolated same-family reader, Google Gemini): Round 1 on 52 rules (312 core fields): 301 ok, 1 wrong (ETA-324-1 statement omitted 'member of the body' restriction for tier (a) officers; fixed), 10 contestable (3 taken up across ETA-322-1 actor/statement and ETA-325-3 statement; 7 kept as defensible). Round 2 on 3 modified rules (18 core fields): 17 ok, 0 wrong, 1 contestable (unchanged optional ETA-324-1 overrides note). Accounting (tools/accounting.py): 52 rules, 5 unaccounted D1 items (all for s. 325(0.1) 'property' definition: 3 false positives in s. 321(2)-(4) where s. 325(0.1) is section-scoped to s. 325 only, plus 2 saving-clause rules ETA-325-1-S and ETA-325-4-S whose own operative text does not use 'property'; 0 trigger or number items). Statement hash: stmt-4f0fd5bf, from claim issue 1095.",
       "scope": "Part IX, Division VIII, Subdivision E (ss. 321-325): collection and the liability of directors and others. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: collection and liability",
-      "updated": "2026-12-13",
-      "verifications": []
+      "updated": "2026-12-14",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent isolated lawyer sub-agent, same-family: Google Gemini (Antigravity, Gemini 4 Neon), the same model family as the drafter",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 52 rules (312 core fields + amounts and defLinks) against full EN/FR text of ss. 321 to 325 and docs/rule-shape.md",
+          "found": "Round 1: 301 ok, 1 wrong (ETA-324-1 statement; fixed), 10 contestable (3 taken up, 7 kept). Round 2 on 3 modified rules (18 core fields): 17 ok, 0 wrong, 1 contestable.",
+          "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (GPT-6)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 52 rules (eight fields each) against official EN/FR text of ETA ss. 321–325, rule-shape and error-pattern library",
+          "found": "14 wrong fields (kind 2, actor 3, statement 4, conditions 5); 2 contestable fields (statement 1, conditions 1). Findings include collapsed norms/actors in ETA-322-1, ETA-323-7 and ETA-325-3; incomplete structured scope/prerequisite conditions; loss of hearing-date fiscal-quarter anchor; and bilingual officer-list divergence in ETA-324-1.",
+          "artifact": "verifications/eta-admin-collection-liability/openai-codex-gpt-6-2026-12-14.json; packets: verifications/eta-admin-collection-liability/packets-openai-codex-gpt-6-2026-12-14.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1092,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "evengrey",
       "id": "eta-admin-offences",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "24 rules (9 prohibition, 5 power, 3 exemption, 3 definition, 2 penalty, 1 permission, 1 applicationGate) in CaLaw/Rules/EtaAdminOffences.lean (data in tools/rules_eta-admin-offences.py, rendered results in results/eta-admin-offences-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision F (ss. 326 to 332). 7 override edges (0 encoded, 7 unencoded), 3 definition links, 3 combination edge theorems, and 3 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); statutory imprisonment maxima and the 8-year summary limitation period are carried in amounts, while judicial sentencing fine ranges remain in prose. Design Plan v2: 29 prose conditions across 18 conditional rules kept as marked debt (6 unconditional rules carry none). Definition closure (18 terms): 3 cross-reference definition rules encoded in-block (s. 327.1(1) incorporating s. 285.01(1), and s. 328(3) official and confidential information incorporating s. 295(1)); 9 relied on by reference outside this block; 6 named gaps. Second reading (independent isolated same-family reader, Google Gemini): Round 1 on 24 rules (144 core fields): 136 ok, 1 wrong (ETA-326-3 misclassified as saving from marginal note; fixed to exemption matching s. 327(3) and s. 327.1(4)), 7 contestable (1 taken up on ETA-327.1-5 statement; 6 kept as defensible). Round 2 on 2 modified rules (12 core fields): 12 ok, 0 wrong, 0 contestable. Accounting (tools/accounting.py): 24 rules, 0 unaccounted items. Statement hash: stmt-4f0fd5bf, from claim issue 1092.",
       "scope": "Part IX, Division VIII, Subdivision F (ss. 326-332): offences. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: offences",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent isolated lawyer sub-agent, same-family: Google Gemini (Antigravity, Gemini 4 Neon), the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 24 rules (144 core fields + amounts and defLinks) against full EN/FR text of ss. 326 to 332 and docs/rule-shape.md",
+          "found": "Round 1: 136 ok, 1 wrong (ETA-326-3 kind saving->exemption; fixed), 7 contestable (1 taken up, 6 kept). Round 2 on 2 modified rules (12 core fields): 12 ok, 0 wrong, 0 contestable.",
+          "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, independent cross-family judge: OpenAI Codex (GPT-6 Luna runner)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "All 24 rules; all eight fields per rule (192 field verdicts), against the official EN/FR text, rule-shape contract and error-pattern library.",
+          "found": "0 wrong, 0 missing, 2 contestable (ETA-332-2 actor and statement: the second no-objection/sufficiency norm may require a broader actor or separate rule); 1 escalation to Layer 6 on rule granularity.",
+          "artifact": "verifications/eta-admin-offences/openai-codex-2026-12-14.json; packet: verifications/eta-admin-offences/packet-2026-12-14.json; summary: verifications/eta-admin-offences/openai-codex-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1096,
+      "claimedOn": "2026-12-14",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "evengrey",
       "id": "eta-admin-service",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "23 rules (21 definition, 1 permission, 1 exemption) in CaLaw/Rules/EtaAdminService.lean (data in tools/rules_eta-admin-service.py, rendered results in results/eta-admin-service-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision G (ss. 333 to 335; s. 335(9) repealed). 12 override edges (1 encoded, 11 unencoded), 0 definition links, 5 combination edge theorems, and 3 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); the 30-day advance mail-request deadline in s. 335(10.2) is carried in amounts. Design Plan v2: 50 prose conditions across 23 conditional rules kept as marked debt (0 unconditional rules). Definition closure (18 terms): 0 standalone definition-section rules encoded in-block (inline 'considered to be made available' rule in s. 335(10.1) and statutory deemings/presumptions in ss. 333(2), 334(1)-(2), 335(8), (8.1), (10)-(11)); 13 relied on by reference outside this block (s. 123(1) terms and ss. 278.1, 301, 306); 5 named gaps. Second reading (independent isolated same-family reader, Google Gemini): Round 1 on 23 rules (138 core fields): 133 ok, 1 wrong (ETA-335-12.1 conditions misstated rebuttable proof as 'conclusive proof'; fixed to 'prima facie proof'), 4 contestable (1 taken up on ETA-335-10.1 overrides adding the business-number exception edge, plus EN/FR admissibility note added to ETA-335-12.1 statement; 3 kept as defensible). Round 2 on 2 modified rules (12 core fields): 10 ok, 0 wrong, 2 contestable (full block: 135 ok, 0 wrong, 3 contestable). Accounting (tools/accounting.py): 23 rules, 1 unaccounted item (ETA-335-12.1 'in the absence of' rebuttable-proof qualifier; adjudicated non-operative evidentiary qualifier, not a statutory override trigger). Statement hash: stmt-4f0fd5bf, from claim issue 1096.",
       "scope": "Part IX, Division VIII, Subdivision G (ss. 333-335): service and notices. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: service and notices",
-      "updated": "2026-12-13",
-      "verifications": []
+      "updated": "2026-12-14",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent isolated lawyer sub-agent, same-family: Google Gemini (Antigravity, Gemini 4 Neon), the same model family as the drafter",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 23 rules (138 core fields + amounts and defLinks) against full EN/FR text of ss. 333 to 335 and docs/rule-shape.md",
+          "found": "Round 1: 133 ok, 1 wrong (ETA-335-12.1 conditions 'conclusive proof'->'prima facie proof'; fixed), 4 contestable (1 taken up on ETA-335-10.1 overrides + FR note on ETA-335-12.1 statement; 3 kept). Round 2 on 2 modified rules (12 core fields): 10 ok, 0 wrong, 2 contestable.",
+          "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex (GPT-6; exact deployment version not surfaced)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, lims:pit-date 2026-10-29, English and French",
+          "scope": "All 23 rules and all eight fields against full EN/FR text of ss. 333-335; operative phrases, edge direction, definitions, and golden coverage; independent Layer 6 adjudication on ss. 335(8), (8.1).",
+          "found": "180 ok field verdicts; 4 contestable (statement and conditions on ETA-335-8 and ETA-335-8.1, bilingual scope divergence); 0 wrong or missing. Layer 6 leaves the English “over the name in writing” / French “au nom ou sous l’autorité” scope issue contestable. Gap calls: adult-person age threshold, mail equivalence, secure-account/Minister-specified procedures, and external s. 278.1 filing mechanism.",
+          "artifact": "verifications/eta-admin-service/openai-codex-2026-12-14.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Canada Student Financial Assistance Act (S-22.7)",
@@ -3903,6 +4520,21 @@
             "case law",
             "guidance divergence",
             "regulations and provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-03-26)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, OpenAI Codex (OpenAI GPT-6; fresh-context packet-only cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31",
+          "scope": "35 of 35 rules, 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "22 of 35 rules ok on all 8 fields (256 ok, 0 wrong, 0 missing, 24 contestable across 280 fields; 0 anchor failures). Contestable fields: CSFA-D-DESIGNATED-INSTITUTION.statement; CSFA-12-4.statement, conditions, formula; CSFA-12-5.kind, formula; CSFA-12-6.statement, conditions; CSFA-12-7.statement, conditions; CSFA-14-3.statement; CSFA-14-4.formula; CSFA-14-5.formula; CSFA-D-NET-COSTS.statement and formula; CSFA-D-NET-PER-CAPITA-COSTS.formula; CSFA-D-TOTAL-PROG-NET-COSTS.statement and formula; CSFA-14-7.statement, conditions, overrides; CSFA-14-8.statement, conditions, formula. Escalations are recorded in the artifact. Mechanical: goldens/counts/accounting clean; comparator scan produced the four documented EN/FR C3 floor-location flags; boundary suite generated 8 theorems for 4 formulas with no comparator-discriminating cases. No rule encodings modified. Targeted lake env lean waited for the shared build slot and was interrupted without a compiler result.",
+          "artifact": "verifications/csfa-loans-certificates-limits/openai-codex-2026-12-13.json and verifications/csfa-loans-certificates-limits/openai-codex-2026-12-13.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-03-26)"
           ]
         }

@@ -45,5 +45,5 @@ The unresolved bilingual fields are escalated in the raw record and remain conte
 
 This review covers Federal Criminal Code provisions. No intersection with the CBCA or provincial Securities Acts was identified in the reviewed provisions.
 
-**Raw verdicts:** [openai-codex-2026-12-13.json](openai-codex-2026-12-13.json)  
+**Raw verdicts:** [openai-codex-2026-12-13.json](openai-codex-2026-12-13.json)
 **Assembled rule packets:** [packets-openai-codex-2026-12-13.json](packets-openai-codex-2026-12-13.json)

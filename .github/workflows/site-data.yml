@@ -9,9 +9,9 @@ name: Publish site data JSON
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'rules/*', 'lift/*']
   pull_request:
-    types: [opened, closed, reopened, synchronize]
+    types: [opened, closed, reopened, synchronize, ready_for_review, converted_to_draft, edited]
   pull_request_review:
     types: [submitted]
   issue_comment:
@@ -26,6 +26,9 @@ on:
 
 permissions:
   contents: write
+  checks: read
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: site-data

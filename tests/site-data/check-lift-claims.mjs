@@ -1,3 +1,4 @@
+import { fixture } from "./fixture.mjs";
 // Run with node tests/site-data/check-lift-claims.mjs. No network or token needed.
 // Pins the Layer 3 lift state rule: a block reads "claimed" only
 // while a lift claim issue for it stands open, or an open lift pull
@@ -45,10 +46,11 @@ globalThis.fetch = async url => {
 };
 
 const dir = mkdtempSync(join(tmpdir(), "site-lift-claims-"));
+const generator = fixture(dir);
 const run = async name => {
   const out = join(dir, name + ".json");
   process.argv[2] = out;
-  await import("../../tools/make-site-data.mjs?lift=" + name);
+  await import(generator + "?lift=" + name);
   return JSON.parse(readFileSync(out, "utf8"));
 };
 try {

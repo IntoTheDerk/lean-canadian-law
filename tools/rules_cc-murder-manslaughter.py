@@ -3,6 +3,8 @@
 # Reader: Anthropic Claude (fresh same-family second reading; same
 # family as the drafter, so the reading stands as a second reading
 # and earns no cross-family credit)
+# Drafting family: Google Gemini 4 Neon (via Antigravity; Lift claim #1030)
+# Reading family: Anthropic Claude Fable 5.2 (via Claude Code CLI; cross-family second reading of lift)
 """Rules block cc-murder-manslaughter: Criminal Code (C-46), Part VIII,
 ss. 229 to 240: murder (s. 229), classification of murder (s. 231),
 provocation (s. 232), infanticide (s. 233), manslaughter (s. 234), the
@@ -1217,6 +1219,218 @@ def section_texts(path):
     return out
 
 
+CC_MURDER_CONDS = {
+    'CC-229-a-i': '.and (.fact .isCulpableHomicide) (.fact .meansToCauseDeath)',
+    'CC-229-a-ii': '.and (.fact .isCulpableHomicide) (.and (.fact .meansToCauseBodilyHarm) (.and (.fact .knowsBodilyHarmLikelyToCauseDeath) (.fact .recklessWhetherDeathEnsues)))',
+    'CC-229-b': '.and (.fact .isCulpableHomicide) (.and (.or (.fact .meansToCauseDeath) (.and (.fact .meansToCauseBodilyHarm) (.and (.fact .knowsBodilyHarmLikelyToCauseDeath) (.fact .recklessWhetherDeathEnsues)))) (.fact .causesDeathOfAnotherHumanBeingByAccidentOrMistake))',
+    'CC-229-c': '.and (.fact .isCulpableHomicide) (.and (.fact .actsForUnlawfulObject) (.and (.fact .doesAnythingKnownLikelyToCauseDeath) (.fact .therebyCausesDeathOfHumanBeing)))',
+    'CC-231-2': '.and (.fact .isMurder) (.fact .isPlannedAndDeliberate)',
+    'CC-231-3': '.and (.fact .isMurder) (.and (.fact .committedUnderArrangementForMoneyOrValueToPassOrPromised) (.or (.fact .considerationForCausingOrAssistingDeath) (.fact .considerationForCounsellingActCausingOrAssistingDeath)))',
+    'CC-231-4': '.and (.fact .isMurder) (.or (.and (.fact .victimIsPeaceOrPublicPeaceOfficer) (.fact .victimActingInCourseOfDuties)) (.or (.and (.fact .victimIsPrisonOfficerOrPermanentEmployee) (.fact .victimActingInCourseOfDuties)) (.and (.fact .victimWorkingInPrisonWithAuthorityPermission) (.fact .victimActingInCourseOfPrisonWork))))',
+    'CC-231-5': '.and (.fact .isMurder) (.or (.fact .whileCommittingOrAttemptingS76Hijacking) (.or (.fact .whileCommittingOrAttemptingS271SexualAssault) (.or (.fact .whileCommittingOrAttemptingS272WeaponOrHarmSexualAssault) (.or (.fact .whileCommittingOrAttemptingS273AggravatedSexualAssault) (.or (.fact .whileCommittingOrAttemptingS279KidnappingConfinement) (.fact .whileCommittingOrAttemptingS279_1HostageTaking))))))',
+    'CC-231-5.1': '.and (.fact .isMurder) (.or (.and (.fact .victimIsIntimatePartner) (.fact .coerciveOrControllingConductPatternWithSafetyThreatIntent)) (.or (.fact .controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04) (.or (.fact .whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose) (.fact .motivatedByHateOnListedGround))))',
+    'CC-231-6': '.and (.fact .isMurder) (.and (.fact .whileCommittingOrAttemptingS264CriminalHarassment) (.fact .intentToCauseFearForVictimOrKnownPersonsSafety))',
+    'CC-231-6.01': '.and (.fact .isMurder) (.and (.fact .whileCommittingOrAttemptingFederalIndictableOffence) (.fact .offenceActOrOmissionConstitutesTerroristActivity))',
+    'CC-231-6.1': '.and (.fact .isMurder) (.or (.fact .deathCausedForBenefitDirectionOrAssociationWithCriminalOrg) (.and (.fact .whileCommittingOrAttemptingFederalIndictableOffence) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg)))',
+    'CC-231-6.2': '.and (.fact .isMurder) (.fact .whileCommittingOrAttemptingS423_1Intimidation)',
+    'CC-231-7': '.and (.fact .isMurder) (.not (.fact .isFirstDegreeMurder))',
+    'CC-232-1': '.and (.fact .culpableHomicideWouldOtherwiseBeMurder) (.fact .committedInHeatOfPassionCausedBySuddenProvocation)',
+    'CC-232-2': '.and (.fact .victimConductConstitutesCriminalCodeIndictableOffence) (.and (.victimOffenceMaxYearsAtLeast 5) (.and (.fact .sufficientToDepriveOrdinaryPersonOfSelfControl) (.fact .accusedActedOnSuddenBeforePassionCooled)))',
+    'CC-232-3-NOPROV': '.or (.fact .victimHadLegalRightToDoAct) (.fact .accusedIncitedVictimToProvideExcuseForDeathOrBodilyHarm)',
+    'CC-232-4': '.and (.fact .culpableHomicideWouldOtherwiseBeMurder) (.fact .committedByPersonBeingArrestedIllegally)',
+    'CC-233': '.and (.fact .femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission) (.and (.fact .notFullyRecoveredFromEffectsOfGivingBirth) (.or (.fact .mindDisturbedByReasonOfBirthEffects) (.fact .mindDisturbedByReasonOfLactationConsequentOnBirth)))',
+    'CC-234': '.and (.fact .isCulpableHomicide) (.and (.not (.fact .isMurder)) (.not (.fact .isInfanticide)))',
+    'CC-236-1-a': '.fact .anyFirearmUsed',
+    'CC-236-1-b': '.not (.fact .anyFirearmUsed)',
+    'CC-236-2': '.and (.fact .committedManslaughter) (.or (.and (.fact .victimIsIntimatePartner) (.fact .coerciveOrControllingConductPatternWithSafetyThreatIntent)) (.or (.fact .controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04) (.or (.fact .whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose) (.fact .motivatedByHateOnListedGround))))',
+    'CC-238-1': '.and (.fact .causesDeathInActOfBirthOfChildNotYetHumanBeing) (.fact .mannerWouldBeMurderIfChildWereHumanBeing)',
+    'CC-238-2': '.fact .causesDeathByMeansInGoodFaithConsideredNecessaryToPreserveMotherLife',
+    'CC-239-1-a-i': '.and (.or (.fact .restrictedOrProhibitedFirearmUsed) (.and (.fact .anyFirearmUsed) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg))) (.not (.fact .isSecondOrSubsequentOffenceUnderS239_2))',
+    'CC-239-1-a-ii': '.and (.or (.fact .restrictedOrProhibitedFirearmUsed) (.and (.fact .anyFirearmUsed) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg))) (.fact .isSecondOrSubsequentOffenceUnderS239_2)',
+    'CC-239-1-a.1': '.and (.fact .anyFirearmUsed) (.and (.not (.fact .restrictedOrProhibitedFirearmUsed)) (.not (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg)))',
+    'CC-239-1-b': '.and (.not (.fact .anyFirearmUsed)) (.not (.fact .restrictedOrProhibitedFirearmUsed))',
+    'CC-239-2': '.or (.fact .earlierConvictionUnderS239) (.or (.fact .earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2) (.and (.fact .earlierConvictionUnderS220_236_272_273_279_1_Or_279pt1_344_Or_346) (.fact .firearmUsedInEarlierPredicateOffence)))',
+    'CC-239-2-LAPSE': '.yearsElapsedNonCustodyAtLeast 10',
+}
+
+LIFT_WITNESSES = [
+    ('lift_CC_229_a_i_pos_1', 'rule_CC_229_a_i', '{ facts := [.isCulpableHomicide, .meansToCauseDeath] }', 'true'),
+    ('lift_CC_229_a_i_neg_2', 'rule_CC_229_a_i', '{ facts := [.meansToCauseDeath] }', 'false'),
+    ('lift_CC_229_a_i_neg_3', 'rule_CC_229_a_i', '{ facts := [.isCulpableHomicide] }', 'false'),
+    ('lift_CC_229_a_ii_pos_1', 'rule_CC_229_a_ii', '{ facts := [.isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] }', 'true'),
+    ('lift_CC_229_a_ii_neg_2', 'rule_CC_229_a_ii', '{ facts := [.knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] }', 'false'),
+    ('lift_CC_229_a_ii_neg_3', 'rule_CC_229_a_ii', '{ facts := [.isCulpableHomicide, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] }', 'false'),
+    ('lift_CC_229_a_ii_neg_4', 'rule_CC_229_a_ii', '{ facts := [.isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .recklessWhetherDeathEnsues] }', 'false'),
+    ('lift_CC_229_a_ii_neg_5', 'rule_CC_229_a_ii', '{ facts := [.isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm] }', 'false'),
+    ('lift_CC_229_b_pos_1', 'rule_CC_229_b', '{ facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseDeath, .recklessWhetherDeathEnsues] }', 'true'),
+    ('lift_CC_229_b_neg_2', 'rule_CC_229_b', '{ facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseDeath, .recklessWhetherDeathEnsues] }', 'false'),
+    ('lift_CC_229_b_neg_3', 'rule_CC_229_b', '{ facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] }', 'false'),
+    ('lift_CC_229_b_pos_4', 'rule_CC_229_b', '{ facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] }', 'true'),
+    ('lift_CC_229_b_neg_5', 'rule_CC_229_b', '{ facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .recklessWhetherDeathEnsues] }', 'false'),
+    ('lift_CC_229_b_neg_6', 'rule_CC_229_b', '{ facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm] }', 'false'),
+    ('lift_CC_229_b_neg_7', 'rule_CC_229_b', '{ facts := [.isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseDeath, .recklessWhetherDeathEnsues] }', 'false'),
+    ('lift_CC_229_b_pos_8', 'rule_CC_229_b', '{ facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .meansToCauseDeath] }', 'true'),
+    ('lift_CC_229_c_pos_1', 'rule_CC_229_c', '{ facts := [.actsForUnlawfulObject, .doesAnythingKnownLikelyToCauseDeath, .isCulpableHomicide, .therebyCausesDeathOfHumanBeing] }', 'true'),
+    ('lift_CC_229_c_neg_2', 'rule_CC_229_c', '{ facts := [.actsForUnlawfulObject, .doesAnythingKnownLikelyToCauseDeath, .therebyCausesDeathOfHumanBeing] }', 'false'),
+    ('lift_CC_229_c_neg_3', 'rule_CC_229_c', '{ facts := [.actsForUnlawfulObject, .isCulpableHomicide, .therebyCausesDeathOfHumanBeing] }', 'false'),
+    ('lift_CC_229_c_neg_4', 'rule_CC_229_c', '{ facts := [.doesAnythingKnownLikelyToCauseDeath, .isCulpableHomicide, .therebyCausesDeathOfHumanBeing] }', 'false'),
+    ('lift_CC_229_c_neg_5', 'rule_CC_229_c', '{ facts := [.actsForUnlawfulObject, .doesAnythingKnownLikelyToCauseDeath, .isCulpableHomicide] }', 'false'),
+    ('lift_CC_231_2_pos_1', 'rule_CC_231_2', '{ facts := [.isMurder, .isPlannedAndDeliberate] }', 'true'),
+    ('lift_CC_231_2_neg_2', 'rule_CC_231_2', '{ facts := [.isPlannedAndDeliberate] }', 'false'),
+    ('lift_CC_231_2_neg_3', 'rule_CC_231_2', '{ facts := [.isMurder] }', 'false'),
+    ('lift_CC_231_3_pos_1', 'rule_CC_231_3', '{ facts := [.committedUnderArrangementForMoneyOrValueToPassOrPromised, .considerationForCausingOrAssistingDeath, .isMurder] }', 'true'),
+    ('lift_CC_231_3_neg_2', 'rule_CC_231_3', '{ facts := [.committedUnderArrangementForMoneyOrValueToPassOrPromised, .considerationForCausingOrAssistingDeath] }', 'false'),
+    ('lift_CC_231_3_neg_3', 'rule_CC_231_3', '{ facts := [.committedUnderArrangementForMoneyOrValueToPassOrPromised, .isMurder] }', 'false'),
+    ('lift_CC_231_3_pos_4', 'rule_CC_231_3', '{ facts := [.committedUnderArrangementForMoneyOrValueToPassOrPromised, .considerationForCounsellingActCausingOrAssistingDeath, .isMurder] }', 'true'),
+    ('lift_CC_231_3_neg_5', 'rule_CC_231_3', '{ facts := [.considerationForCausingOrAssistingDeath, .isMurder] }', 'false'),
+    ('lift_CC_231_4_pos_1', 'rule_CC_231_4', '{ facts := [.isMurder, .victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork, .victimIsPeaceOrPublicPeaceOfficer] }', 'true'),
+    ('lift_CC_231_4_neg_2', 'rule_CC_231_4', '{ facts := [.victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork, .victimIsPeaceOrPublicPeaceOfficer] }', 'false'),
+    ('lift_CC_231_4_neg_3', 'rule_CC_231_4', '{ facts := [.isMurder, .victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork] }', 'false'),
+    ('lift_CC_231_4_neg_4', 'rule_CC_231_4', '{ facts := [.isMurder, .victimIsPeaceOrPublicPeaceOfficer, .victimIsPrisonOfficerOrPermanentEmployee, .victimWorkingInPrisonWithAuthorityPermission] }', 'false'),
+    ('lift_CC_231_4_pos_5', 'rule_CC_231_4', '{ facts := [.isMurder, .victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork, .victimIsPrisonOfficerOrPermanentEmployee] }', 'true'),
+    ('lift_CC_231_4_pos_6', 'rule_CC_231_4', '{ facts := [.isMurder, .victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork, .victimWorkingInPrisonWithAuthorityPermission] }', 'true'),
+    ('lift_CC_231_4_neg_7', 'rule_CC_231_4', '{ facts := [.isMurder, .victimActingInCourseOfDuties, .victimWorkingInPrisonWithAuthorityPermission] }', 'false'),
+    ('lift_CC_231_4_neg_8', 'rule_CC_231_4', '{ facts := [.isMurder, .victimActingInCourseOfPrisonWork, .victimIsPeaceOrPublicPeaceOfficer] }', 'false'),
+    ('lift_CC_231_5_pos_1', 'rule_CC_231_5', '{ facts := [.isMurder, .whileCommittingOrAttemptingS76Hijacking] }', 'true'),
+    ('lift_CC_231_5_neg_2', 'rule_CC_231_5', '{ facts := [.whileCommittingOrAttemptingS76Hijacking] }', 'false'),
+    ('lift_CC_231_5_pos_3', 'rule_CC_231_5', '{ facts := [.isMurder, .whileCommittingOrAttemptingS279KidnappingConfinement] }', 'true'),
+    ('lift_CC_231_5_neg_4', 'rule_CC_231_5', '{ facts := [.isMurder] }', 'false'),
+    ('lift_CC_231_5_pos_5', 'rule_CC_231_5', '{ facts := [.isMurder, .whileCommittingOrAttemptingS271SexualAssault] }', 'true'),
+    ('lift_CC_231_5_pos_6', 'rule_CC_231_5', '{ facts := [.isMurder, .whileCommittingOrAttemptingS272WeaponOrHarmSexualAssault] }', 'true'),
+    ('lift_CC_231_5_pos_7', 'rule_CC_231_5', '{ facts := [.isMurder, .whileCommittingOrAttemptingS273AggravatedSexualAssault] }', 'true'),
+    ('lift_CC_231_5_pos_8', 'rule_CC_231_5', '{ facts := [.isMurder, .whileCommittingOrAttemptingS279_1HostageTaking] }', 'true'),
+    ('lift_CC_231_5_1_pos_1', 'rule_CC_231_5_1', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .isMurder, .victimIsIntimatePartner] }', 'true'),
+    ('lift_CC_231_5_1_neg_2', 'rule_CC_231_5_1', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .victimIsIntimatePartner] }', 'false'),
+    ('lift_CC_231_5_1_pos_3', 'rule_CC_231_5_1', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .isMurder, .whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose] }', 'true'),
+    ('lift_CC_231_5_1_neg_4', 'rule_CC_231_5_1', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .isMurder] }', 'false'),
+    ('lift_CC_231_5_1_pos_5', 'rule_CC_231_5_1', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04, .isMurder] }', 'true'),
+    ('lift_CC_231_5_1_pos_6', 'rule_CC_231_5_1', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .isMurder, .motivatedByHateOnListedGround] }', 'true'),
+    ('lift_CC_231_5_1_neg_7', 'rule_CC_231_5_1', '{ facts := [.isMurder, .victimIsIntimatePartner] }', 'false'),
+    ('lift_CC_231_6_pos_1', 'rule_CC_231_6', '{ facts := [.intentToCauseFearForVictimOrKnownPersonsSafety, .isMurder, .whileCommittingOrAttemptingS264CriminalHarassment] }', 'true'),
+    ('lift_CC_231_6_neg_2', 'rule_CC_231_6', '{ facts := [.intentToCauseFearForVictimOrKnownPersonsSafety, .whileCommittingOrAttemptingS264CriminalHarassment] }', 'false'),
+    ('lift_CC_231_6_neg_3', 'rule_CC_231_6', '{ facts := [.intentToCauseFearForVictimOrKnownPersonsSafety, .isMurder] }', 'false'),
+    ('lift_CC_231_6_neg_4', 'rule_CC_231_6', '{ facts := [.isMurder, .whileCommittingOrAttemptingS264CriminalHarassment] }', 'false'),
+    ('lift_CC_231_6_01_pos_1', 'rule_CC_231_6_01', '{ facts := [.isMurder, .offenceActOrOmissionConstitutesTerroristActivity, .whileCommittingOrAttemptingFederalIndictableOffence] }', 'true'),
+    ('lift_CC_231_6_01_neg_2', 'rule_CC_231_6_01', '{ facts := [.offenceActOrOmissionConstitutesTerroristActivity, .whileCommittingOrAttemptingFederalIndictableOffence] }', 'false'),
+    ('lift_CC_231_6_01_neg_3', 'rule_CC_231_6_01', '{ facts := [.isMurder, .offenceActOrOmissionConstitutesTerroristActivity] }', 'false'),
+    ('lift_CC_231_6_01_neg_4', 'rule_CC_231_6_01', '{ facts := [.isMurder, .whileCommittingOrAttemptingFederalIndictableOffence] }', 'false'),
+    ('lift_CC_231_6_1_pos_1', 'rule_CC_231_6_1', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .deathCausedForBenefitDirectionOrAssociationWithCriminalOrg, .isMurder] }', 'true'),
+    ('lift_CC_231_6_1_neg_2', 'rule_CC_231_6_1', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .deathCausedForBenefitDirectionOrAssociationWithCriminalOrg] }', 'false'),
+    ('lift_CC_231_6_1_neg_3', 'rule_CC_231_6_1', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isMurder] }', 'false'),
+    ('lift_CC_231_6_1_pos_4', 'rule_CC_231_6_1', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isMurder, .whileCommittingOrAttemptingFederalIndictableOffence] }', 'true'),
+    ('lift_CC_231_6_1_neg_5', 'rule_CC_231_6_1', '{ facts := [.isMurder, .whileCommittingOrAttemptingFederalIndictableOffence] }', 'false'),
+    ('lift_CC_231_6_2_pos_1', 'rule_CC_231_6_2', '{ facts := [.isMurder, .whileCommittingOrAttemptingS423_1Intimidation] }', 'true'),
+    ('lift_CC_231_6_2_neg_2', 'rule_CC_231_6_2', '{ facts := [.whileCommittingOrAttemptingS423_1Intimidation] }', 'false'),
+    ('lift_CC_231_6_2_neg_3', 'rule_CC_231_6_2', '{ facts := [.isMurder] }', 'false'),
+    ('lift_CC_231_7_pos_1', 'rule_CC_231_7', '{ facts := [.isMurder] }', 'true'),
+    ('lift_CC_231_7_neg_2', 'rule_CC_231_7', '{ facts := [] }', 'false'),
+    ('lift_CC_231_7_neg_3', 'rule_CC_231_7', '{ facts := [.isFirstDegreeMurder, .isMurder] }', 'false'),
+    ('lift_CC_232_1_pos_1', 'rule_CC_232_1', '{ facts := [.committedInHeatOfPassionCausedBySuddenProvocation, .culpableHomicideWouldOtherwiseBeMurder] }', 'true'),
+    ('lift_CC_232_1_neg_2', 'rule_CC_232_1', '{ facts := [.committedInHeatOfPassionCausedBySuddenProvocation] }', 'false'),
+    ('lift_CC_232_1_neg_3', 'rule_CC_232_1', '{ facts := [.culpableHomicideWouldOtherwiseBeMurder] }', 'false'),
+    ('lift_CC_232_2_pos_1', 'rule_CC_232_2', '{ facts := [.accusedActedOnSuddenBeforePassionCooled, .sufficientToDepriveOrdinaryPersonOfSelfControl, .victimConductConstitutesCriminalCodeIndictableOffence], victimOffenceMaxYears := 5 }', 'true'),
+    ('lift_CC_232_2_neg_2', 'rule_CC_232_2', '{ facts := [.accusedActedOnSuddenBeforePassionCooled, .sufficientToDepriveOrdinaryPersonOfSelfControl], victimOffenceMaxYears := 5 }', 'false'),
+    ('lift_CC_232_2_neg_3', 'rule_CC_232_2', '{ facts := [.sufficientToDepriveOrdinaryPersonOfSelfControl, .victimConductConstitutesCriminalCodeIndictableOffence], victimOffenceMaxYears := 5 }', 'false'),
+    ('lift_CC_232_2_neg_4', 'rule_CC_232_2', '{ facts := [.accusedActedOnSuddenBeforePassionCooled, .sufficientToDepriveOrdinaryPersonOfSelfControl, .victimConductConstitutesCriminalCodeIndictableOffence], victimOffenceMaxYears := 4 }', 'false'),
+    ('lift_CC_232_2_neg_5', 'rule_CC_232_2', '{ facts := [.accusedActedOnSuddenBeforePassionCooled, .victimConductConstitutesCriminalCodeIndictableOffence], victimOffenceMaxYears := 5 }', 'false'),
+    ('lift_CC_232_3_NOPROV_pos_1', 'rule_CC_232_3_NOPROV', '{ facts := [.victimHadLegalRightToDoAct] }', 'true'),
+    ('lift_CC_232_3_NOPROV_neg_2', 'rule_CC_232_3_NOPROV', '{ facts := [] }', 'false'),
+    ('lift_CC_232_3_NOPROV_pos_3', 'rule_CC_232_3_NOPROV', '{ facts := [.accusedIncitedVictimToProvideExcuseForDeathOrBodilyHarm] }', 'true'),
+    ('lift_CC_232_4_pos_1', 'rule_CC_232_4', '{ facts := [.committedByPersonBeingArrestedIllegally, .culpableHomicideWouldOtherwiseBeMurder] }', 'true'),
+    ('lift_CC_232_4_neg_2', 'rule_CC_232_4', '{ facts := [.committedByPersonBeingArrestedIllegally] }', 'false'),
+    ('lift_CC_232_4_neg_3', 'rule_CC_232_4', '{ facts := [.culpableHomicideWouldOtherwiseBeMurder] }', 'false'),
+    ('lift_CC_233_pos_1', 'rule_CC_233', '{ facts := [.femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission, .mindDisturbedByReasonOfBirthEffects, .notFullyRecoveredFromEffectsOfGivingBirth] }', 'true'),
+    ('lift_CC_233_neg_2', 'rule_CC_233', '{ facts := [.mindDisturbedByReasonOfBirthEffects, .notFullyRecoveredFromEffectsOfGivingBirth] }', 'false'),
+    ('lift_CC_233_neg_3', 'rule_CC_233', '{ facts := [.femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission, .notFullyRecoveredFromEffectsOfGivingBirth] }', 'false'),
+    ('lift_CC_233_pos_4', 'rule_CC_233', '{ facts := [.femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission, .mindDisturbedByReasonOfLactationConsequentOnBirth, .notFullyRecoveredFromEffectsOfGivingBirth] }', 'true'),
+    ('lift_CC_233_neg_5', 'rule_CC_233', '{ facts := [.femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission, .mindDisturbedByReasonOfBirthEffects] }', 'false'),
+    ('lift_CC_234_pos_1', 'rule_CC_234', '{ facts := [.isCulpableHomicide] }', 'true'),
+    ('lift_CC_234_neg_2', 'rule_CC_234', '{ facts := [] }', 'false'),
+    ('lift_CC_234_neg_3', 'rule_CC_234', '{ facts := [.isCulpableHomicide, .isMurder] }', 'false'),
+    ('lift_CC_234_neg_4', 'rule_CC_234', '{ facts := [.isCulpableHomicide, .isInfanticide] }', 'false'),
+    ('lift_CC_236_1_a_pos_1', 'rule_CC_236_1_a', '{ facts := [.anyFirearmUsed] }', 'true'),
+    ('lift_CC_236_1_a_neg_2', 'rule_CC_236_1_a', '{ facts := [] }', 'false'),
+    ('lift_CC_236_1_b_pos_1', 'rule_CC_236_1_b', '{ facts := [] }', 'true'),
+    ('lift_CC_236_1_b_neg_2', 'rule_CC_236_1_b', '{ facts := [.anyFirearmUsed] }', 'false'),
+    ('lift_CC_236_2_pos_1', 'rule_CC_236_2', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter, .victimIsIntimatePartner] }', 'true'),
+    ('lift_CC_236_2_neg_2', 'rule_CC_236_2', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .victimIsIntimatePartner] }', 'false'),
+    ('lift_CC_236_2_pos_3', 'rule_CC_236_2', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter, .whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose] }', 'true'),
+    ('lift_CC_236_2_neg_4', 'rule_CC_236_2', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter] }', 'false'),
+    ('lift_CC_236_2_pos_5', 'rule_CC_236_2', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter, .controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04] }', 'true'),
+    ('lift_CC_236_2_pos_6', 'rule_CC_236_2', '{ facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter, .motivatedByHateOnListedGround] }', 'true'),
+    ('lift_CC_236_2_neg_7', 'rule_CC_236_2', '{ facts := [.committedManslaughter, .victimIsIntimatePartner] }', 'false'),
+    ('lift_CC_238_1_pos_1', 'rule_CC_238_1', '{ facts := [.causesDeathInActOfBirthOfChildNotYetHumanBeing, .mannerWouldBeMurderIfChildWereHumanBeing] }', 'true'),
+    ('lift_CC_238_1_neg_2', 'rule_CC_238_1', '{ facts := [.mannerWouldBeMurderIfChildWereHumanBeing] }', 'false'),
+    ('lift_CC_238_1_neg_3', 'rule_CC_238_1', '{ facts := [.causesDeathInActOfBirthOfChildNotYetHumanBeing] }', 'false'),
+    ('lift_CC_238_2_pos_1', 'rule_CC_238_2', '{ facts := [.causesDeathByMeansInGoodFaithConsideredNecessaryToPreserveMotherLife] }', 'true'),
+    ('lift_CC_238_2_neg_2', 'rule_CC_238_2', '{ facts := [] }', 'false'),
+    ('lift_CC_239_1_a_i_pos_1', 'rule_CC_239_1_a_i', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed] }', 'true'),
+    ('lift_CC_239_1_a_i_neg_2', 'rule_CC_239_1_a_i', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg] }', 'false'),
+    ('lift_CC_239_1_a_i_pos_3', 'rule_CC_239_1_a_i', '{ facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg] }', 'true'),
+    ('lift_CC_239_1_a_i_neg_4', 'rule_CC_239_1_a_i', '{ facts := [.anyFirearmUsed] }', 'false'),
+    ('lift_CC_239_1_a_i_neg_5', 'rule_CC_239_1_a_i', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isSecondOrSubsequentOffenceUnderS239_2, .restrictedOrProhibitedFirearmUsed] }', 'false'),
+    ('lift_CC_239_1_a_ii_pos_1', 'rule_CC_239_1_a_ii', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isSecondOrSubsequentOffenceUnderS239_2, .restrictedOrProhibitedFirearmUsed] }', 'true'),
+    ('lift_CC_239_1_a_ii_neg_2', 'rule_CC_239_1_a_ii', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isSecondOrSubsequentOffenceUnderS239_2] }', 'false'),
+    ('lift_CC_239_1_a_ii_pos_3', 'rule_CC_239_1_a_ii', '{ facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .isSecondOrSubsequentOffenceUnderS239_2] }', 'true'),
+    ('lift_CC_239_1_a_ii_neg_4', 'rule_CC_239_1_a_ii', '{ facts := [.anyFirearmUsed, .isSecondOrSubsequentOffenceUnderS239_2] }', 'false'),
+    ('lift_CC_239_1_a_ii_neg_5', 'rule_CC_239_1_a_ii', '{ facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed] }', 'false'),
+    ('lift_CC_239_1_a_1_pos_1', 'rule_CC_239_1_a_1', '{ facts := [.anyFirearmUsed] }', 'true'),
+    ('lift_CC_239_1_a_1_neg_2', 'rule_CC_239_1_a_1', '{ facts := [] }', 'false'),
+    ('lift_CC_239_1_a_1_neg_3', 'rule_CC_239_1_a_1', '{ facts := [.anyFirearmUsed, .restrictedOrProhibitedFirearmUsed] }', 'false'),
+    ('lift_CC_239_1_a_1_neg_4', 'rule_CC_239_1_a_1', '{ facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg] }', 'false'),
+    ('lift_CC_239_1_b_pos_1', 'rule_CC_239_1_b', '{ facts := [] }', 'true'),
+    ('lift_CC_239_1_b_neg_2', 'rule_CC_239_1_b', '{ facts := [.anyFirearmUsed] }', 'false'),
+    ('lift_CC_239_1_b_neg_3', 'rule_CC_239_1_b', '{ facts := [.restrictedOrProhibitedFirearmUsed] }', 'false'),
+    ('lift_CC_239_2_pos_1', 'rule_CC_239_2', '{ facts := [.earlierConvictionUnderS239, .firearmUsedInEarlierPredicateOffence] }', 'true'),
+    ('lift_CC_239_2_neg_2', 'rule_CC_239_2', '{ facts := [.firearmUsedInEarlierPredicateOffence] }', 'false'),
+    ('lift_CC_239_2_pos_3', 'rule_CC_239_2', '{ facts := [.earlierConvictionUnderS220_236_272_273_279_1_Or_279pt1_344_Or_346, .firearmUsedInEarlierPredicateOffence] }', 'true'),
+    ('lift_CC_239_2_pos_4', 'rule_CC_239_2', '{ facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2, .firearmUsedInEarlierPredicateOffence] }', 'true'),
+    ('lift_CC_239_2_neg_5', 'rule_CC_239_2', '{ facts := [.earlierConvictionUnderS220_236_272_273_279_1_Or_279pt1_344_Or_346] }', 'false'),
+    ('lift_CC_239_2_pos_6', 'rule_CC_239_2', '{ facts := [.earlierConvictionUnderS239] }', 'true'),
+    ('lift_CC_239_2_pos_7', 'rule_CC_239_2', '{ facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2] }', 'true'),
+    ('lift_CC_239_2_LAPSE_pos_1', 'rule_CC_239_2_LAPSE', '{ facts := [], yearsElapsedNonCustody := 10 }', 'true'),
+    ('lift_CC_239_2_LAPSE_neg_2', 'rule_CC_239_2_LAPSE', '{ facts := [], yearsElapsedNonCustody := 9 }', 'false'),
+]
+
+STRUCTURAL_THEOREMS = [
+    (
+        "all_conditional_rules_lifted",
+        "(rules.filter (fun r => !r.conditions.isEmpty && r.ccMurderCond.isNone)).isEmpty = true",
+        "by decide",
+    ),
+    (
+        "s231_7_second_degree_disjoint_from_first_degree",
+        "∀ c : CcMurderCase, c.facts.contains .isFirstDegreeMurder = true → evalRuleCcMurderCond rule_CC_231_7 c = false",
+        "by intro c h; dsimp only [evalRuleCcMurderCond, rule_CC_231_7, evalCcMurderCond]; rw [h]; simp",
+    ),
+    (
+        "s232_2_provocation_five_year_exact_boundary",
+        "evalRuleCcMurderCond rule_CC_232_2 { facts := [.victimConductConstitutesCriminalCodeIndictableOffence, .sufficientToDepriveOrdinaryPersonOfSelfControl, .accusedActedOnSuddenBeforePassionCooled], victimOffenceMaxYears := 4 } = false ∧ evalRuleCcMurderCond rule_CC_232_2 { facts := [.victimConductConstitutesCriminalCodeIndictableOffence, .sufficientToDepriveOrdinaryPersonOfSelfControl, .accusedActedOnSuddenBeforePassionCooled], victimOffenceMaxYears := 5 } = true",
+        "by decide",
+    ),
+    (
+        "s234_manslaughter_excludes_murder_and_infanticide",
+        "∀ c : CcMurderCase, (c.facts.contains .isMurder = true ∨ c.facts.contains .isInfanticide = true) → evalRuleCcMurderCond rule_CC_234 c = false",
+        "by intro c h; dsimp only [evalRuleCcMurderCond, rule_CC_234, evalCcMurderCond]; rcases h with h | h <;> rw [h] <;> simp",
+    ),
+    (
+        "s236_1_manslaughter_firearm_tiers_partition",
+        "∀ c : CcMurderCase, evalRuleCcMurderCond rule_CC_236_1_a c ≠ evalRuleCcMurderCond rule_CC_236_1_b c",
+        "by intro c; dsimp only [evalRuleCcMurderCond, rule_CC_236_1_a, rule_CC_236_1_b, evalCcMurderCond]; cases c.facts.contains .anyFirearmUsed <;> decide",
+    ),
+    (
+        "s239_1_four_attempted_murder_tiers_partition",
+        "∀ c : CcMurderCase, !(evalRuleCcMurderCond rule_CC_239_1_a_i c && evalRuleCcMurderCond rule_CC_239_1_a_ii c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_i c && evalRuleCcMurderCond rule_CC_239_1_a_1 c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_ii c && evalRuleCcMurderCond rule_CC_239_1_a_1 c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_i c && evalRuleCcMurderCond rule_CC_239_1_b c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_ii c && evalRuleCcMurderCond rule_CC_239_1_b c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_1 c && evalRuleCcMurderCond rule_CC_239_1_b c) ∧ (evalRuleCcMurderCond rule_CC_239_1_a_i c || evalRuleCcMurderCond rule_CC_239_1_a_ii c || evalRuleCcMurderCond rule_CC_239_1_a_1 c || evalRuleCcMurderCond rule_CC_239_1_b c) = true",
+        "by intro c; dsimp only [evalRuleCcMurderCond, rule_CC_239_1_a_i, rule_CC_239_1_a_ii, rule_CC_239_1_a_1, rule_CC_239_1_b, evalCcMurderCond]; cases c.facts.contains .restrictedOrProhibitedFirearmUsed <;> cases c.facts.contains .anyFirearmUsed <;> cases c.facts.contains .committedForBenefitDirectionOrAssociationWithCriminalOrg <;> cases c.facts.contains .isSecondOrSubsequentOffenceUnderS239_2 <;> decide",
+    ),
+    (
+        "s239_2_ten_year_lapse_exact_boundary",
+        "evalRuleCcMurderCond rule_CC_239_2_LAPSE { yearsElapsedNonCustody := 9 } = false ∧ evalRuleCcMurderCond rule_CC_239_2_LAPSE { yearsElapsedNonCustody := 10 } = true",
+        "by decide",
+    ),
+]
+
+
 def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -1281,7 +1495,11 @@ def render(rules, labels, definition_ids, path):
         lines.append("    formula := none,")
         lines.append("    amounts := [],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r["id"] in CC_MURDER_CONDS:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    ccMurderCond := some ({CC_MURDER_CONDS[r['id']]}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1313,6 +1531,14 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    for tname, rname, case_lean, exp_lean in LIFT_WITNESSES:
+        lines.append(
+            f"theorem {tname} : evalRuleCcMurderCond {rname} {case_lean} = {exp_lean} := by decide"
+        )
+    lines.append("")
+    for tname, stmt, proof in STRUCTURAL_THEOREMS:
+        lines.append(f"theorem {tname} : {stmt} := {proof}")
     lines.append("")
     lines.append("end CaLaw.Rules.MurderManslaughter")
     lines.append("")

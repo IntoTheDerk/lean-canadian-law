@@ -184,6 +184,20 @@ deeming was found on second reading. Check: trigger accounting
 counts deeming occurrences in the provision text against
 deeming edges (Layer 1, T1 family).
 
+## Accounting source selection
+
+### A nested label shadows the requested direct provision
+
+A document-order lookup selects a nested clause with the same
+label before the requested direct paragraph. In Income Tax Act
+section 39, the nested clause (B) under paragraph 39(1)(a) can
+shadow paragraph 39(1)(b). Instance: [finding #132](https://github.com/richardsondx/lean-canadian-law/issues/132)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/132#issuecomment-7607343380).
+Check: compare the selected element's full path with the rule's
+locator. Include an earlier nested match and a real unlabelled
+wrapper, such as the XML wrapper for the paragraphs of Employment Insurance Act
+section 77.1.
+
 ## Rules layer patterns (from stage 1, Canada Workers Benefit)
 
 ### 16. The dropped formula floor
@@ -270,7 +284,17 @@ sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
 
-### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257)
+### A named rational amount read as separate integers
+
+The number checker treats the numerator and denominator of a
+named amount as independent values. For example, `['half', 1, 2]`
+should account for the statutory fraction `1/2`; it should leave a
+separately unencoded `$2` flagged. Instance: [finding #127](https://github.com/richardsondx/lean-canadian-law/issues/127)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/127#issuecomment-7607478460).
+Check: exercise a correct fraction beside an unrelated integer, a
+wrong fraction, and the legacy scalar and list forms.
+
+### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257 / ETA s. 125)
 
 An algebraic formula lacking an express `"positive or negative"`
 (`"positif ou négatif"`) carve-out was encoded with unfloored
@@ -281,13 +305,18 @@ Unlike Pattern 16, these provisions write `"the amount determined
 by the formula ..."` without `"the amount, if any"` in the local
 subsection, so Layer 1 floor accounting (`T4` in
 `tools/accounting.py`) and checks that look only for local
-floor phrases miss them. Instance: eight formula rules in
+floor phrases miss them. Instances: (1) eight formula rules in
 `ita-registered-plans` (`ITA-146-8.92`, `ITA-146.3-6.3`,
 `ITA-146.2-9-C`, `ITA-146.6-5`, `ITA-146.6-12`, `ITA-204.2-1.2`,
 `ITA-207.01-1-EFA-A` outer and inner `D(ii)`, and
 `ITA-207.01-1-TPIB`; finding #223), where `ITA-207.01-1-EFA-A`
 evaluated to `-8,000` at all-zero inputs in
-`tests/boundary/BoundaryRegisteredPlans.lean`. Check: audit all
+`tests/boundary/BoundaryRegisteredPlans.lean`; (2) four formula
+rules in `eta-input-tax-credits` under Excise Tax Act s. 125
+(`ITC-123-BTC-A`, `ITC-123-BTC-B`, `ITC-177.1-LEVY`, and
+`ITC-201`; finding #238, fixed in PR #243), where
+`ITC-123-BTC-A` and `ITC-123-BTC-B` evaluated to `-100,010` in
+`tests/boundary/BoundaryEtaInputTaxCredits.lean`. Check: audit all
 `Expr.sub` nodes in typed formulas against the Act's general nil
 floor section and verify at zero/small inputs in the boundary
 suite (`tools/boundary.py`).
@@ -719,17 +748,21 @@ verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
-and the parties that bear them. Instance: Income Tax Act
+and the parties that bear them. Instances: Income Tax Act
 s. 218.3(2) (`ITA-218.3-2`, Finding #569, fixed in PR #577), where
 paragraph (a) deems a disposition by operation of law, paragraph
 (b) makes the non-resident investor liable for tax on the gain, and
 paragraph (c) imposes withholding, remittance, and reporting duties
 on the payer; the original single `duty` rule named both investor
-and payer. Check: no complete mechanical form. Second reading
-compares each operative clause and its actor in both official
-languages, then verifies that each distinct norm is represented
-by a separate rule with one operative statement and the proper
-actor under `docs/rule-shape.md`.
+and payer; and Bankruptcy and Insolvency Act s. 105(1)
+(`BIA-105-1`, Finding #540), where the official receiver's mandatory
+duty to chair the first meeting and decide disputes was merged with
+any creditor's permission to appeal, under one `power` rule attributed
+to the official receiver and quoting only the duty clause. Check: no
+complete mechanical form. Second reading compares each operative
+clause, actor, and modality in both official languages, then verifies
+that each distinct norm is represented by a separate rule with one
+operative statement and the proper actor under `docs/rule-shape.md`.
 
 ### 41. Bilingual property referents silently conflated across parallel limbs
 
@@ -808,3 +841,152 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 `"unless"`, `"s’il"`, or `"lorsque"` against both English and French
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
+
+### 46. Penalty rules naming the sentencing court as actor instead of the person liable
+
+A penalty rule records the court that imposes the sentence as its `actor`,
+although the statute places the liability on the offender. Instance:
+Criminal Code s. 279(1.1)(a), where the encoded actor is “a court
+sentencing a person who commits an offence under s. 279(1)” but the statutory
+chapeau says “Every person who commits an offence under subsection (1) is
+guilty ... and liable to imprisonment”; the same actor error appears in
+paragraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,
+`cc-kidnapping-trafficking-abduction`, 2026-12-13). Check: no complete
+mechanical form. Compare the `actor` field to the provision's grammatical
+and legal subject of liability, distinguishing that person from the court
+authorized to impose the punishment.
+
+### 47. A required agreement term recast as an actual performance condition
+
+A rule governing permission to enter an agreement recasts a required
+term of the agreement at the time of entry into a condition requiring
+actual future performance. Instance: Bankruptcy and Insolvency Act
+s. 156.1 (`BIA-156.1` in `bia-claims-priorities`, Finding #258, PR #266),
+where the statute permits an eligible first-time bankrupt to enter a
+trustee fee agreement if the total required under the agreement is not
+more than the prescribed amount and `"that total amount is to be paid
+before the expiry of the 12-month period after the bankrupt’s discharge"`
+(FR: `"un accord prévoyant le paiement par elle, avant l’expiration de la
+période de douze mois suivant sa libération"`), followed by `"The
+agreement may be enforced after the bankrupt’s discharge"` (FR: `"Cet
+accord peut être exécuté après la libération du failli"`). The draft
+encoded `"and is paid within 12 months after discharge"` in `statement`
+and `"Paid before the end of the 12 months after discharge"` in
+`conditions[3]`, which would defeat post-discharge enforcement of an
+unpaid agreement. Check: no mechanical form. Verbatim `quote` checks
+and `amounts` checks pass when the constant (`12`) is present; the
+second reading must verify whether statutory conditions describe
+required terms of an instrument/agreement (`"is to be paid"` /
+`"prévoyant le paiement"`) versus actual performance, and check
+internal coherence with subsequent sentences (such as enforcement upon
+non-payment).
+
+### 48. Shared chapeau override edges omitted from a sibling branch rule
+
+When a multi-paragraph subsection opens with a shared chapeau
+stating an override (`"Notwithstanding ..."` / `"Malgré ..."`) and
+is split into separate rules per paragraph, the chapeau's override
+edges are attached only to the first branch rule and omitted from
+sibling branch rules whose `quote` begins inside their own
+paragraph. Instance: Income Tax Act `s. 125(5)` (`ITA-125-5A` and
+`ITA-125-5B` in `ita-corp-basics`, Finding #478, PR #491):
+`s. 125(5)` opens `"Notwithstanding subsections (2), (3) and (4),"`
+(`"Malgré les paragraphes (2), (3) et (4) :"`), governing both
+paragraph `(a)` (`ITA-125-5A`) and paragraph `(b)` (`ITA-125-5B`,
+short-taxation-year proration). `ITA-125-5A` carried all three
+`notwithstanding` edges targeting `125(2)`, `125(3)`, and `125(4)`,
+while `ITA-125-5B` had `overrides: []` even though a standalone
+CCPC with a short taxation year triggers `125(5)(b)` independently
+of `125(5)(a)`. Check: Layer 0 block checks validate only `overrides.words`
+substrings and `targetEncoded`, and Layer 1 trigger accounting (`T1` in
+`tools/accounting.py`) is not run automatically by block renderers and
+does not check that every listed target in a compound chapeau phrase
+has its own edge; cross-branch override audits and second readings
+must verify shared chapeau overrides on every split branch rule.
+
+### 49. Umbrella paraphrase mislabeling a mixed multi-limb branch and omitting a cross-referenced subclause
+
+A rule's `statement` summarizes an enumerated multi-subclause branch
+under a narrower umbrella phrase generalized from adjacent limbs,
+while dropping subclauses whose character differs—especially when a
+subclause pulls in its substance by cross-referencing an earlier
+clause rather than repeating the words inline. Instance: Income Tax
+Act s. 37(8)(a)(ii)(B) (`ITA-37-8` in `ita-sred`, Finding #374,
+PR #384), where `statement` described the proxy-method branch as
+`"the listed current expenditures, including"` salary or wages,
+materials, and 1/2 of certain lease expenditures—labeling the whole
+branch as `"current"` and omitting both subclause `37(8)(a)(ii)(B)(III)`
+(`"an expenditure described in subclause (A)(III)"` / `"une dépense
+visée à la subdivision (A)(III)"`, which incorporates capital
+expenditures for premises, facilities or equipment other than general
+purpose office equipment or furniture) and subclause
+`37(8)(a)(ii)(B)(II)` (directly undertaken Canadian SR&ED contract
+expenditures, also not limited to current nature). Check: no
+complete mechanical form. Trigger and number accounting check only
+whether the `1/2` fraction and deeming words appear, not whether an
+umbrella label in `statement` mischaracterizes mixed current and
+capital subclauses; second reading must dereference every
+cross-referenced subclause (`"described in subclause ..."` /
+`"visée à la subdivision ..."`) and verify every limb `(I)`–`(N)`
+individually against both official texts.
+
+### 50. Branch-specific qualifying provisos omitted when compressing subparagraphs
+
+When a multi-branch subsection or paragraph is summarized into one
+rule's `statement` and non-empty `conditions` list, a qualifying
+proviso attached only to specific subparagraphs (`"but only where..."` /
+`"mais seulement dans le cas où..."`) is dropped while the shared
+chapeau conditions are preserved, treating unconditioned branches as
+equivalent to conditioned ones. Because `conditions` is non-empty and
+`quote`, `overrides`, and typed formulas match the chapeau, mechanical
+checks pass. Instance: Income Tax Act s. 37(1)(a) (`ITA-37-1` in
+`ita-sred`, Finding #538, PR #543), where `statement` and `conditions`
+summarized paragraph `(a)`'s current-expenditure rules while omitting
+the third-party payment requirement under subparagraphs `37(1)(a)(i.1)`
+and `37(1)(a)(ii)` (`"but only where the taxpayer is entitled to exploit
+the results of that scientific research and experimental development"` /
+`"mais seulement dans le cas où le contribuable est en droit d’exploiter
+les résultats de ces activités"`), which does not apply to `(i)`,
+`(i.01)`, or `(iii)`. The shared related-to-business test is not
+applicable to all three branches: `(iii)(A)` modifies the other SR&ED
+activities with which the results are to be used, and `(iii)(B)` separately
+tests potential application to unrelated businesses. Check: no complete
+mechanical form; second-reading checks compare every enumerated
+subparagraph or clause of a summarized provision against both English and
+French XML for branch-specific "but only where" / "mais seulement dans le
+cas où" provisos and preserve their exact subparagraph scope.
+
+### 51. Anaphoric shorthand flips a statutory connective across parallel limbs
+
+A rule's `statement` replaces a later paragraph's spelled-out limbs
+with an anaphoric shorthand (`"believe so"`, `"otherwise"`, `"the
+contrary"`) whose antecedent in an earlier paragraph uses a
+different boolean connective (`and` vs. `or`), silently inverting the
+second limb's logic and narrowing a statutory condition or defence
+beyond the enacted text (a connective-inversion counterpart to
+Pattern 23). Instance: Bankruptcy and Insolvency Act `s. 101(5)`
+(`BIA-101-5` in `bia-property-exemptions`, Finding #511, fixed in
+PR #519). Paragraph `(a)` requires directors to prove the corporation
+`"was not insolvent ... and ... did not render the corporation
+insolvable"` (`"n’était pas insolvable ... et ... ne la rendait pas
+insolvable"`), whereas paragraph `(b)` requires reasonable grounds to
+believe it `"was not insolvent or ... would not render the
+corporation insolvent"` (`"n’était pas insolvable ou ne la rendait
+pas insolvable"`). Summarizing `(b)` as `"or (b) they had reasonable
+grounds to believe so"` made `"believe so"` inherit `(a)`'s
+conjunction instead of `(b)`'s disjunction. Check: no mechanical
+form; quote and trigger accounting pass on prose rules. The second
+reading must resolve every anaphoric shorthand (`"so"`,
+`"otherwise"`, `"the contrary"`) against each limb's `and`/`or`
+(`et`/`ou`) connective in both English and French statutory texts.
+
+### 52. Encoded subsections omitted from a ranged override
+
+An override naming a statutory range was linked only to headline
+provisions, omitting encoded safe-harbour subsections within that range.
+Instance: Income Tax Act s. 112(5.5) says subsections 112(3) to 112(4)
+do not apply, but `DIV-112-5.5` omitted edges to encoded ss. 112(3.01),
+(3.11), (3.12), (3.31), and (3.32) (Finding #525). Check: enumerate
+the subsections in the stated range and compare them with encoded
+provisions and override targets; each encoded provision in range needs
+the corresponding edge.

@@ -1,0 +1,1206 @@
+{
+  "block": "ei-benefit-repayment",
+  "act": "Employment Insurance Act (E-5.6)",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family blind bilingual judge: independent Google Gemini 4 Neon judging an Anthropic Claude Opus 5.5 block from full Employment Insurance Act Body EN/FR packets and docs/rule-shape.md only (zero exposure to prior runs or registry summaries).",
+  "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+  "model": "Google Gemini 4 Neon",
+  "date": "2026-12-13",
+  "sourceVersion": "Employment Insurance Act (E-5.6), E-5.6.xml, English and French, lims:pit-date 2026-06-18, lims:current-date 2026-06-21, src-data/laws-lois-xml",
+  "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 22 rules (checkout 6d5088d).",
+  "summary": {
+    "rulesJudged": 22,
+    "rulesAllOk": 14,
+    "fieldsJudged": 176,
+    "ok": 165,
+    "wrong": 6,
+    "missing": 1,
+    "contestable": 4,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 20,
+      "divergeSharedMeaning": 2,
+      "divergeEscalate": 0
+    },
+    "gaps": 6,
+    "escalations": 0
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date (lims:pit-date 2026-06-18)"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/ei-benefit-repayment-rules.json --xml src-data/laws-lois-xml/eng/acts/E-5.6.xml",
+      "exit": 1,
+      "summary": "EIA-144-PERSON [defLinks/D1] defined term 'income' is used in the provision text but its definition (EIA-144-INCOME) is not linked",
+      "unaccounted": [
+        "EIA-144-TY [defLinks/D1] defined term 'income' is used in the provision text but its definition (EIA-144-INCOME) is not linked",
+        "EIA-145-2 [defLinks/D1] defined term 'benefits' is used in the provision text but its definition (EIA-144-BENEFITS) is not linked",
+        "EIA-145-3 [defLinks/D1] defined term 'benefits' is used in the provision text but its definition (EIA-144-BENEFITS) is not linked",
+        "EIA-145-5 [defLinks/D1] defined term 'benefits' is used in the provision text but its definition (EIA-144-BENEFITS) is not linked",
+        "EIA-146-B [defLinks/D1] defined term 'income' is used in the provision text but its definition (EIA-144-INCOME) is not linked",
+        "EIA-147 [defLinks/D1] defined term 'benefits' is used in the provision text but its definition (EIA-144-BENEFITS) is not linked",
+        "EIA-149 [defLinks/D1] defined term 'benefits' is used in the provision text but its definition (EIA-144-BENEFITS) is not linked",
+        "EIA-149 [defLinks/D1] defined term 'income' is used in the provision text but its definition (EIA-144-INCOME) is not linked",
+        "EIA-149 [defLinks/D1] defined term 'person' is used in the provision text but its definition (EIA-144-PERSON) is not linked",
+        "EIA-150 [defLinks/D1] defined term 'benefits' is used in the provision text but its definition (EIA-144-BENEFITS) is not linked",
+        "EIA-150 [defLinks/D1] defined term 'income' is used in the provision text but its definition (EIA-144-INCOME) is not linked",
+        "EIA-151-1 [defLinks/D1] defined term 'income' is used in the provision text but its definition (EIA-144-INCOME) is not linked",
+        "EIA-151-2 [defLinks/D1] defined term 'income' is used in the provision text but its definition (EIA-144-INCOME) is not linked",
+        "accounting: 22 rules, 14 unaccounted items"
+      ]
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py",
+      "exit": 0,
+      "summary": "design-rules: 77 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "EIA-144-BR",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions define 'benefit repayment' / 'remboursement de prestations' identically as the amount determined under section 145.",
+        "frenchAnchor": "remboursement de prestations Le montant déterminé en vertu de l’article 145."
+      },
+      "provision": "144"
+    },
+    {
+      "rule": "EIA-144-BENEFITS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR specifies 'Prestations payables en vertu de la présente loi' (benefits payable), whereas EN says 'benefits under this Act' without the word 'payable'. Under R. v. Daoust, the shared meaning is the narrower phrasing: benefits payable under the Act determined without regard to Part VII (and s. 145(1)(a) further narrows to benefits actually paid).",
+        "frenchAnchor": "prestations Prestations payables en vertu de la présente loi, compte non tenu de la présente partie."
+      },
+      "provision": "144"
+    },
+    {
+      "rule": "EIA-144-INCOME",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions define income for a period by the same counterfactual Income Tax Act computation excluding deductions under ITA paras. 60(v.1), (w), (y), and (z) and inclusions under ITA s. 79, para. 56(1)(q.1), and s. 56(6); FR renders the three items in a single unlettered clause with identical substantive scope.",
+        "frenchAnchor": "revenu Le montant qui serait le revenu d’une personne pour une période, déterminé en application de la Loi de l’impôt sur le revenu, si aucun montant n’était déductible selon les alinéas 60v.1), w), y) et z) de cette loi, ni inclus au titre d’un gain provenant d’une disposition de bien auquel l’article 79 de la même loi s’applique ou au titre de l’alinéa 56(1)q.1) ou du paragraphe 56(6) de la même loi."
+      },
+      "provision": "144"
+    },
+    {
+      "rule": "EIA-144-MINISTER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions define 'Minister' / 'ministre' for Part VII identically as the Minister of National Revenue.",
+        "frenchAnchor": "ministre Le ministre du Revenu national."
+      },
+      "provision": "144"
+    },
+    {
+      "rule": "EIA-144-PERSON",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions incorporate the meaning of 'person' / 'personne' from subsection 248(1) of the Income Tax Act identically.",
+        "frenchAnchor": "personne S’entend au sens du paragraphe 248(1) de la Loi de l’impôt sur le revenu."
+      },
+      "provision": "144"
+    },
+    {
+      "rule": "EIA-144-TY",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions define 'taxation year' / 'année d’imposition' identically by reference to the Income Tax Act.",
+        "frenchAnchor": "année d’imposition S’entend au sens de la Loi de l’impôt sur le revenu."
+      },
+      "provision": "144"
+    },
+    {
+      "rule": "EIA-145-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Under rule-shape.md, conditions include carve-outs written inside the provision's own text. Paragraph 145(1)(a) contains the inline carve-out excluding special benefits and benefits under Part VII.1 from counted benefits, which is described in statement and folded into the opaque formula input totalBenefitsCounted rather than recorded in conditions.",
+          "anchor": "the total benefits, other than special benefits and benefits under Part VII.1, paid to the claimant in the taxation year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions establish the identical repayment duty, strict comparator ('exceeds' / 'dépasse'), 1.25 multiple of maximum yearly insurable earnings, 30% rate ('30%' / 'trente pour cent'), lesser-of structure, and carve-out of special benefits and Part VII.1 benefits. FR 'paie' corresponds to EN 'shall repay' under standard federal legislative drafting.",
+        "frenchAnchor": "Lorsque son revenu pour une année d’imposition dépasse un montant correspondant à 1,25 fois le maximum de la rémunération annuelle assurable, le prestataire paie au receveur général un montant égal à trente pour cent du moins élevé des montants suivants :"
+      },
+      "provision": "145(1)"
+    },
+    {
+      "rule": "EIA-145-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under rule-shape.md, actor names who bears the norm and only definition rules are directed to carry 'the Act'. For an exemption rule relieving a class of claimants from s. 145(1), carrying 'the Act' rather than the exempt claimant class is contestable.",
+          "anchor": "in respect of a claimant who was paid regular benefits for less than one week in the ten years before the taxation year referred to in that subsection."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "defLinks includes EIA-145-3, which is not a defined term (as the rule's own statement admits) but an operational exclusion rule modifying how s. 145(2) counts regular benefits; that cross-provision interaction belongs on EIA-145-3 as an exception override edge targeting 145(2) (parallel to EIA-145-5's edge to 145(2)), not in EIA-145-2's defLinks.",
+          "anchor": "Subsection (1) does not apply in respect of a claimant who was paid regular benefits for less than one week in the ten years before the taxation year referred to in that subsection."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions identically exempt a claimant paid less than one week of regular benefits ('less than one week' / 'moins d’une semaine de prestations régulières') during the ten-year look-back period preceding the taxation year.",
+        "frenchAnchor": "Le paragraphe (1) ne s’applique pas au prestataire auquel moins d’une semaine de prestations régulières a été versée au cours des dix années précédant l’année d’imposition visée à ce paragraphe."
+      },
+      "provision": "145(2)"
+    },
+    {
+      "rule": "EIA-145-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Subsection 145(3) expressly carves out regular benefits paid for weeks beginning before June 30, 1996 from the application of subsection 145(2). Under rule-shape.md, an exception override edge (target '145(2)', targetEncoded true) belongs on 145(3), where the exclusionary words appear, rather than being omitted here and represented via defLinks on EIA-145-2.",
+          "anchor": "Regular benefits paid for weeks beginning before June 30, 1996 shall not be taken into account when applying subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions identically exclude regular benefits paid for weeks beginning before June 30, 1996 from being counted when applying subsection 145(2).",
+        "frenchAnchor": "Les prestations régulières versées à l’égard de semaines qui ont débuté avant le 30 juin 1996 ne sont pas prises en compte pour l’application du paragraphe (2)."
+      },
+      "provision": "145(3)"
+    },
+    {
+      "rule": "EIA-145-4-A",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Paragraph 145(4)(a) uses mandatory deontic language ('A repayment must be made ... within six months after the day of death') imposing a statutory deadline obligation, which is a duty (parallel to EIA-146-A), not a definition, computation, purpose, or scope provision; nor does the statement note any convention strain.",
+          "anchor": "A repayment must be made"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Because s. 145(4)(a) imposes a payment-deadline duty rather than a definition, the actor is not 'the Act' but the person responsible for making the deceased claimant's repayment (the deceased claimant's estate or legal representative).",
+          "anchor": "in the case of a claimant who dies after October in the year and before May in the next year, within six months after the day of death;"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN states 'after October in the year and before May in the next year' while FR states the exact boundary dates 'après le 31 octobre de l’année et avant le 1er mai de l’année suivante'; both denote the identical November 1 to April 30 window and the same six-month post-death deadline.",
+        "frenchAnchor": "dans le cas d’un prestataire décédé après le 31 octobre de l’année et avant le 1er mai de l’année suivante, dans les six mois suivant son décès;"
+      },
+      "provision": "145(4)(a)"
+    },
+    {
+      "rule": "EIA-145-4-B",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Paragraph 145(4)(b) imposes a mandatory deadline obligation ('A repayment must be made ... on or before April 30 in the next year'), which is a duty rather than a definition, computation, purpose, or scope provision; nor does the statement note any convention strain.",
+          "anchor": "A repayment must be made"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Because s. 145(4)(b) imposes a repayment-deadline duty rather than a definition, the actor is not 'the Act' but the claimant (or person liable to make the repayment).",
+          "anchor": "in any other case, on or before April 30 in the next year."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions establish the identical non-strict deadline of April 30 in the following year ('on or before April 30' / 'au plus tard le 30 avril') for all cases not falling under paragraph (a).",
+        "frenchAnchor": "dans les autres cas, au plus tard le 30 avril de l’année suivante."
+      },
+      "provision": "145(4)(b)"
+    },
+    {
+      "rule": "EIA-145-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions state the identical clarificatory rule ('For greater certainty' / 'Il demeure entendu') that benefit repayments under s. 145 do not affect the determination under s. 145(2) of regular benefits paid. FR uses the singular defined term 'un remboursement de prestations' where EN uses plural 'repayments under this section', with identical legal effect.",
+        "frenchAnchor": "Il demeure entendu qu’un remboursement de prestations fait au titre du présent article n’a aucune incidence sur la détermination, au titre du paragraphe (2), des prestations régulières versées au prestataire."
+      },
+      "provision": "145(5)"
+    },
+    {
+      "rule": "EIA-146-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions impose the identical return-filing duty on the deceased claimant's legal representative(s) within six months after the day of death when death occurs after October 31 in the year and before May 1 in the next year (FR plural 'ses représentants légaux' matches EN singular 'the claimant’s legal representative').",
+        "frenchAnchor": "dans le cas d’un prestataire décédé après le 31 octobre de l’année et avant le 1er mai de l’année suivante, par ses représentants légaux dans les six mois suivant le jour de son décès;"
+      },
+      "provision": "146(a)"
+    },
+    {
+      "rule": "EIA-146-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Paragraph 146(b) imposes the filing duty on the claimant OR, if the claimant is for any reason unable to file, on their guardian, curator, tutor, committee or other legal representative. Setting actor to only 'the claimant' omits the fallback duty-bearers who bear the norm when the claimant is unable to file (despite statement and conditions encoding them).",
+          "anchor": "by that claimant or, if for any reason the claimant is unable to file the return, by their guardian, curator, tutor, committee or other legal representative;"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions set the identical filing-due date (per ITA s. 248(1)) and fallback filing rule. EN lists common-law and civil-law representatives ('guardian, curator, tutor, committee or other legal representative') while FR uses civil-law terms plus the catch-all ('curateur, tuteur ou autre représentant légal'); under Canadian bijural drafting both share identical scope.",
+        "frenchAnchor": "dans le cas de tout autre prestataire, au plus tard à la date d’échéance de production, au sens du paragraphe 248(1) de la Loi de l’impôt sur le revenu, qui lui est applicable pour l’année, par ce prestataire ou, si celui-ci est incapable de produire la déclaration pour une raison quelconque, par son curateur, tuteur ou autre représentant légal;"
+      },
+      "provision": "146(b)"
+    },
+    {
+      "rule": "EIA-146-C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions identically require a person named in a written notice from the Minister to file the return within the reasonable time specified in the notice when neither the claimant nor their legal representative has filed it.",
+        "frenchAnchor": "dans le cas où le prestataire ou son représentant légal n’ont pas produit la déclaration, par la personne qui est tenue, par avis écrit du ministre, de produire la déclaration, dans le délai raisonnable que précise l’avis."
+      },
+      "provision": "146(c)"
+    },
+    {
+      "rule": "EIA-147",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions impose the identical duty on every claimant or other person required by s. 146 to file a return to estimate in the return the amount of benefit repayment payable.",
+        "frenchAnchor": "Tout prestataire ou autre personne tenu de produire une déclaration en vertu de l’article 146 doit, dans la déclaration, estimer le montant du remboursement de prestations qu’il doit verser."
+      },
+      "provision": "147"
+    },
+    {
+      "rule": "EIA-148",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Standard Canadian federal bilingual drafting equivalence: EN 'shall administer and enforce the provisions of this Part' and FR 'est chargé de l’application de la présente partie' convey the identical ministerial mandate.",
+        "frenchAnchor": "Le ministre est chargé de l’application de la présente partie."
+      },
+      "provision": "148"
+    },
+    {
+      "rule": "EIA-149",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The five word-substitution deeming edges for paragraphs (a) to (e) are properly encoded, but s. 149 also contains two explicit 'except' carve-outs excluding ITA subsections 152(1.1) to (1.3) and (6) and ITA paragraph 160(1)(d) from incorporation. It is contestable whether those express statutory exclusions should also be carried as exception edges (targetEncoded false).",
+          "anchor": "section 152 (except subsections 152(1.1) to (1.3) and (6)), section 158, subsections 159(1) to (3), sections 160 (except paragraph 160(1)(d))"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions incorporate the exact same list of Income Tax Act provisions, the exact same two exclusions (ITA ss. 152(1.1)-(1.3), (6) and s. 160(1)(d)), and the exact same five word-substitution rules (a)-(e); grammatical gender and conditional mood in paragraph (e) ('qu’elle devrait payer') track the French text of ITA s. 163(2)(a).",
+        "frenchAnchor": "s’appliquent à la présente partie, avec les adaptations nécessaires. Toutefois, pour l’application de ces dispositions à la présente partie :"
+      },
+      "provision": "149"
+    },
+    {
+      "rule": "EIA-150",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Section 150 combines a legal-status characterization ('are debts due to Her Majesty', fitting definition) with an explicit enforcement/recovery power ('recoverable in the Federal Court or any other court of competent jurisdiction or in any other manner provided by the Income Tax Act'; FR 'dont le recouvrement peut être poursuivi'). Carrying the whole section solely as kind definition without noting the recovery-power strain is contestable.",
+          "anchor": "are debts due to Her Majesty and recoverable in the Federal Court or any other court of competent jurisdiction or in any other manner provided by the Income Tax Act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions identically characterize Part VII benefit repayments, interest, penalties, and other payable amounts as Crown debts recoverable in Federal Court, any other court of competent jurisdiction, or by any manner provided in the Income Tax Act.",
+        "frenchAnchor": "constituent des créances de Sa Majesté, dont le recouvrement peut être poursuivi à ce titre soit devant la Cour fédérale ou tout autre tribunal compétent, soit selon toute autre modalité prévue par la Loi de l’impôt sur le revenu."
+      },
+      "provision": "150"
+    },
+    {
+      "rule": "EIA-151-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions identically authorize the Minister, notwithstanding ITA s. 241(1) ('Malgré le paragraphe 241(1)'), to communicate or allow communication of ITA-obtained information necessary for administering and enforcing ('l’application') Part VII and s. 43 of the Act to the Commission or a person authorized by it.",
+        "frenchAnchor": "Malgré le paragraphe 241(1) de la Loi de l’impôt sur le revenu, le ministre peut communiquer ou permettre que soient communiqués à la Commission ou à une personne autorisée par elle les renseignements obtenus sous le régime de cette loi qui sont nécessaires pour l’application de la présente partie et de l’article 43 de la présente loi."
+      },
+      "provision": "151(1)"
+    },
+    {
+      "rule": "EIA-151-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses a declarative copula plus an independent second predicate ('is an official or authorized person ... and is subject to subsections 239(2.2) and 241(1) and (2)'), whereas FR uses an express deeming ('est réputée être un fonctionnaire ou une personne autorisée') followed by a descriptive relative clause ('qui sont assujettis aux paragraphes 239(2.2) et 241(1) et (2)'). Under R. v. Daoust, both versions share the same operative meaning: the Commission-authorized person is deemed an ITA s. 241(10) official/authorized person and is bound by ITA ss. 239(2.2), 241(1), and 241(2).",
+        "frenchAnchor": "À l’égard des renseignements obtenus en vertu du paragraphe (1), une personne autorisée par la Commission est réputée être un fonctionnaire ou une personne autorisée au sens du paragraphe 241(10) de la Loi de l’impôt sur le revenu qui sont assujettis aux paragraphes 239(2.2) et 241(1) et (2) de cette loi."
+      },
+      "provision": "151(2)"
+    },
+    {
+      "rule": "EIA-152",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions grant the identical regulation-making power to the Minister subject to Governor in Council approval ('with the approval of the Governor in Council' / 'avec l’agrément du gouverneur en conseil') for prescribed matters and generally carrying out Part VII.",
+        "frenchAnchor": "Le ministre peut, avec l’agrément du gouverneur en conseil, prendre des règlements :"
+      },
+      "provision": "152"
+    }
+  ],
+  "gaps": [
+    "External Employment Insurance Act definitions and cross-referenced provisions outside Part VII are not encoded: 'claimant', 'regular benefits', 'special benefits', and 'Commission' (s. 2(1)); 'maximum yearly insurable earnings' (s. 4, named gap in EIA-145-1); 'benefits under Part VII.1' (Part VII.1); and s. 43 (referenced in EIA-151-1).",
+    "External Income Tax Act definitions and substantive rules referenced by Part VII are not encoded: 'person' (ITA s. 248(1)), 'taxation year' (ITA s. 248(1)/249), 'filing-due date' (ITA s. 248(1), used in EIA-146-B), the ITA income computation and excluded deductions/inclusions (ITA paras. 60(v.1), (w), (y), (z), s. 79, para. 56(1)(q.1), s. 56(6)), the Part I return of income (s. 146), all ITA assessment, interest, penalty, objection, collection, and offence provisions incorporated by reference in s. 149, ITA collection mechanisms referenced in s. 150, and ITA confidentiality/offence provisions ss. 239(2.2), 241(1), 241(2), and 241(10) referenced in s. 151(1)-(2).",
+    "Implicit ministerial powers embedded in s. 146 are not encoded as separate power rules: the Minister's authority in the s. 146 chapeau to authorize the form and information of the benefit repayment return, and the Minister's power in s. 146(c) to require a person by notice in writing to file the return within a specified reasonable time.",
+    "The Crown's recovery power in s. 150 ('recoverable in the Federal Court or any other court of competent jurisdiction or in any other manner provided by the Income Tax Act') is folded into a definition rule (EIA-150) rather than encoded as a separate power rule.",
+    "Regulations made under s. 152 prescribing matters to be prescribed under Part VII live outside the statute and are not encoded.",
+    "Conditions across all conditional rules in this block remain prose strings rather than typed Cond predicates (marked as Design Plan v2 prose-condition debt)."
+  ],
+  "escalations": []
+}

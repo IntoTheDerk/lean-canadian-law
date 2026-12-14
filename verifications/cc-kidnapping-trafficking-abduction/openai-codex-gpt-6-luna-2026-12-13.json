@@ -1,0 +1,2443 @@
+{
+  "agentRole": "independent lawyer agent",
+  "modelFamilyVersion": "OpenAI Codex (GPT-6 Luna)",
+  "layer": "second-reading",
+  "date": "2026-12-13",
+  "sourceVersion": "Criminal Code (C-46), English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16), files src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+  "block": "cc-kidnapping-trafficking-abduction",
+  "claimIssue": 963,
+  "statementHash": "stmt-fc509f1b",
+  "scope": {
+    "rulesJudged": 40,
+    "ruleCount": 40,
+    "fieldsJudged": 320,
+    "fieldsPerRule": [
+      "kind",
+      "actor",
+      "statement",
+      "conditions",
+      "amounts",
+      "formula",
+      "overrides",
+      "defLinks"
+    ],
+    "bilingualRules": 40,
+    "packetSources": [
+      "results/cc-kidnapping-trafficking-abduction-rules.json",
+      "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "docs/rule-shape.md",
+      "docs/error-patterns.md",
+      "docs/rules-blocks.json"
+    ],
+    "goldenCases": "No block-specific golden cases found; committed global golden check passed."
+  },
+  "mechanical": {
+    "layer0": "Block checker passed: 40 rules; 10 override edges (8 encoded, 2 unencoded); 23 defLinks; quote, override-word, section and defLink checks passed.",
+    "golden": "python3 tools/check_golden.py --committed-only: passed; 0 faults.",
+    "counts": "python3 tools/check_counts.py: passed.",
+    "accounting": "tools/accounting.py: three flags; all three are the exact adjudicated items recorded in the block notes (guardian scope at 279(1.1)(a.2)/284; rebuttable presumption in 279.01(3)), so no unexplained Layer 1 failure.",
+    "comparators": "Not applicable: 0 typed formulas.",
+    "boundary": "Not applicable: 0 typed formulas.",
+    "properties": "Not applicable: 0 typed formulas.",
+    "sorryNativeDecide": "Clean: rg found no sorry or native_decide in CaLaw or Rules.",
+    "lake": "Targeted slice lean and one full lake build were invoked through the LeanLawBar shim; still queued for the single build slot at time of filing."
+  },
+  "fieldCounts": {
+    "total": 320,
+    "byVerdict": {
+      "ok": 306,
+      "wrong": 4,
+      "contestable": 6,
+      "missing": 4
+    },
+    "byField": {
+      "kind": {
+        "ok": 40
+      },
+      "actor": {
+        "ok": 36,
+        "wrong": 4
+      },
+      "statement": {
+        "ok": 38,
+        "contestable": 2
+      },
+      "conditions": {
+        "ok": 34,
+        "contestable": 4,
+        "missing": 2
+      },
+      "amounts": {
+        "ok": 40
+      },
+      "formula": {
+        "ok": 40
+      },
+      "overrides": {
+        "ok": 40
+      },
+      "defLinks": {
+        "ok": 38,
+        "missing": 2
+      }
+    }
+  },
+  "bilingualSummary": {
+    "versionsAgree": 33,
+    "divergeSharedMeaning": 3,
+    "divergeEscalated": 4,
+    "escalations": [
+      "CC-279-1.2 exact ten-year boundary",
+      "CC-279.1-1 intended hostage recipient and threat alternatives",
+      "CC-279.1-2.1 exact ten-year boundary",
+      "CC-284 young-person and lawful-possession scope"
+    ]
+  },
+  "disagreementsWithPriorRuns": [
+    {
+      "run": "Google Gemini 4 Neon, 2026-12-13",
+      "finding": "CC-279(1.1)(a), (a.1), (a.2), and (b) actor contestable",
+      "thisRun": "wrong: the statutory person liable is the offender, while the encoded actor is the sentencing court.",
+      "anchor": "“Every person who commits an offence under subsection (1) is guilty ... and liable to imprisonment”."
+    },
+    {
+      "run": "Google Gemini 4 Neon, 2026-12-13",
+      "finding": "13 missing amounts including maximum terms and ages",
+      "thisRun": "no amounts defect: prose amounts and ages are carried in statement/conditions under docs/rule-shape.md; registry notes define fixed amounts as minimums and the lapse period."
+    },
+    {
+      "run": "Google Gemini 4 Neon, 2026-12-13",
+      "finding": "CC-279.01(3) missing deeming override",
+      "thisRun": "no defect: the block records this as a rebuttable presumption, not an override; the wording “in the absence of evidence to the contrary” supports that classification."
+    },
+    {
+      "run": "Google Gemini 4 Neon, 2026-12-13",
+      "finding": "CC-279(1.2) missing link to CC-279(1.3), and CC-279.1(2.1) missing link to (2.2)",
+      "thisRun": "agree; both links are missing because each interpretive provision expressly governs the using provision."
+    },
+    {
+      "run": "Google Gemini 4 Neon, 2026-12-13",
+      "finding": "CC-286 kind contestable",
+      "thisRun": "no defect under block convention: no-defence provisions are encoded as definitions."
+    },
+    {
+      "run": "Google Gemini 4 Neon, 2026-12-13",
+      "finding": "CC-283(1) conditions did not carry order-independence; CC-286 conditions were contested",
+      "thisRun": "agree on incomplete condition scope for 283(1) and find 286 conditions missing as well."
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "rules": [
+    {
+      "id": "CC-279-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kidnapping offence is encoded as a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text says every person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures kidnapping and the three alternative intents; punishment tiers are separate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures kidnapping and each intent against the victim's will."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "“kidnaps” has no statutory definition; the intent element depends on case law.",
+          "where": "Criminal Code s. 279(1); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279-1.1-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Punishment tier; penalty kind fits."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The penalty attaches to the offender: “Every person who commits an offence under subsection (1) is guilty ... and liable to imprisonment”. The court imposes the consequence but is not the person liable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures firearm/criminal-organization alternatives, life term, and first/subsequent minimums."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both firearm branches and criminal-organization nexus are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five- and seven-year minimums stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "Firearm/criminal organization terms and restricted/prohibited firearm terms are definitions outside this block.",
+          "where": "Criminal Code ss. 2 and 84(1)",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279-1.1-a.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Punishment tier; penalty kind fits."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The penalty attaches to the offender: “Every person who commits an offence under subsection (1) is guilty ... and liable to imprisonment”. The court imposes the consequence but is not the person liable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures other firearm-use case, life term, and four-year minimum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Firearm use and “in any other case” tier are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Four-year minimum stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279-1.1-a.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Punishment tier; penalty kind fits."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The penalty attaches to the offender: “Every person who commits an offence under subsection (1) is guilty ... and liable to imprisonment”. The court imposes the consequence but is not the person liable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures under-16 victim, life term, five-year minimum, and exception; expressly notes tier interaction uncertainty."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Age trigger and parent/guardian/lawful-care exception captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year minimum stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree; interaction with firearm tiers remains unresolved"
+      },
+      "gapCalls": [
+        {
+          "what": "The statute does not state how the under-16 tier interacts with the concurrent firearm tiers",
+          "where": "Criminal Code, s. 279(1.1)(a), (a.1), and (a.2)",
+          "fields": [
+            "statement",
+            "conditions",
+            "amounts"
+          ]
+        },
+        {
+          "what": "“Guardian” and “lawful care or charge” are not defined for this paragraph; s. 280(2) is expressly limited to ss. 280–283.",
+          "where": "Criminal Code s. 279(1.1)(a.2); s. 280(2) scope",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Where a victim under 16 is kidnapped and a firearm is used, how do paragraphs (a), (a.1), and (a.2) interact?",
+          "readingA": "Apply the firearm paragraph’s first/subsequent minimum where its firearm condition is met, alongside paragraph (a.2)’s age-based liability.",
+          "readingB": "Treat paragraph (a.2) as the specific under-16 tier and apply its minimum exception in place of firearm-tier minima.",
+          "turnsOn": "The applicable mandatory minimum; no priority text resolves the overlap."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279-1.1-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Punishment tier; penalty kind fits."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The penalty attaches to the offender: “Every person who commits an offence under subsection (1) is guilty ... and liable to imprisonment”. The court imposes the consequence but is not the person liable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures life imprisonment in any other case and no minimum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Excludes the cases in paragraphs (a), (a.1), and (a.2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279-1.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This deeming rule fits the block’s definition convention for earlier-offence and conviction-sequence rules."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition convention assigns actor to the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement accurately reports both texts and discloses that its condition follows English; the unresolved legal choice is recorded in conditions."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The condition follows English “if 10 years have elapsed” while French “de plus de dix ans” indicates more than ten years. The exact ten-year boundary changes recidivist tier treatment."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Ten-year period stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming phrase is on the provision that contains it; target is a subject matter, not an encoded provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The linked interpretive provision is omitted: s. 279(1.3) says “For the purposes of subsection (1.2)” and governs the sequence question used here."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions diverge; shared meaning contestable"
+      },
+      "gapCalls": [
+        {
+          "what": "The listed predicate offences are external references; their elements are outside this closure.",
+          "where": "Criminal Code ss. 85, 220, 236, 239, 244, 244.2, 272, 273, 279.1, 344 and 346",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "issue": "The rule resolves the exact ten-year boundary by following English without establishing shared meaning.",
+          "anchor": "EN “if 10 years have elapsed”; FR « de plus de dix ans »."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279-1.21",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory direction to court is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court imposing sentence is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures duty to take age and vulnerability into account."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Sentence under paragraph (1.1)(a.2) is the trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279-1.3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Scope provision fits the definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act is the actor under the convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures conviction-sequence rule and excluded inquiries."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No omitted conditional trigger identified."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Criminal offence rule fits prohibition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text says every one."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures restraint acts, offence modes, and ten-year maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conduct and lack of lawful authority are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "“Lawful authority”, “confines”, “imprisons” and “forcibly seizes” have no statutory definition in the closure; meanings require case law.",
+          "where": "Criminal Code s. 279(2); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.01-1-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence rule is encoded as prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text says every person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures trafficking conduct, exploitation purpose, aggravating harm, life, and five-year minimum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conduct, purpose, and during-commission aggravator captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links exploitation terms to s. 279.04; assault offences are referenced."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "The trafficking conduct words and purpose element are not defined in this closure; the purpose element requires case law. Aggravated assault and aggravated sexual assault are external references.",
+          "where": "Criminal Code ss. 268, 273 and 279.01(1); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.01-1-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence rule is encoded as prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every-person actor applies from the subsection."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures other-case tier, 14-year maximum, and four-year minimum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Base offence and other-case tier captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links exploitation definitions."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "The trafficking conduct words and purpose element are not defined in this closure; the purpose element requires case law.",
+          "where": "Criminal Code s. 279.01(1)(b); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.01-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Consent-validity scope rule fits definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act is actor under the convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures invalidity of consent to activity charged under subsection (1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition stated in subsection."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of consent for the trafficking charge depends on case law.",
+          "where": "Criminal Code s. 279.01(2); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.01-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Evidentiary rule fits the definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act is actor under the convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures evidence, absence of contrary evidence, and proof of control/purpose."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Co-residence or habitual company evidence and absence of contrary evidence stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links exploitation terms to s. 279.04."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.011-1-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence rule is encoded as prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text says every person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures under-18 victim, conduct, purpose, aggravator, life, and six-year minimum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Age, conduct, purpose, and aggravator captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Six-year minimum stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links exploitation definitions; assault offences referenced."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "The trafficking conduct words and purpose element are not defined in this closure; the purpose element requires case law. Aggravated assault and aggravated sexual assault are external references.",
+          "where": "Criminal Code ss. 268, 273 and 279.011(1); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.011-1-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence rule is encoded as prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every-person actor applies to the subsection offence."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures other-case tier, 14-year maximum, and five-year minimum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Under-18 base offence and other-case tier captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year minimum stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links exploitation definitions."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "The trafficking conduct words and purpose element are not defined in this closure; the purpose element requires case law.",
+          "where": "Criminal Code s. 279.011(1)(b); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.011-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Consent-validity scope rule fits definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act is actor under the convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures invalidity of consent to activity charged under subsection (1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of consent for the trafficking charge depends on case law.",
+          "where": "Criminal Code s. 279.011(2); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.02-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Criminal offence rule fits prohibition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every-person actor matches text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures receipt, knowledge/source, offence alternatives, and ten-year maximum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Receipt and knowledge of direct or indirect proceeds captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link identified; undefined benefit term gap is named."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "“Financial or other material benefit” has no statutory definition in this closure; the knowledge element requires case law.",
+          "where": "Criminal Code s. 279.02(1); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.02-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Criminal offence rule fits prohibition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Everyone matches statutory actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures receipt, knowing source, 14-year maximum, and two-year minimum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Receipt and knowledge/source captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Two-year minimum stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link identified; undefined benefit term gap is named."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "“Financial or other material benefit” has no statutory definition in this closure; the knowledge element requires case law.",
+          "where": "Criminal Code s. 279.02(2); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.03-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Criminal offence rule fits prohibition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every-person actor matches text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement accurately carries the prohibition and identifies the EN/FR wording difference; in context the shared referent is a person other than the accused."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions capture the document acts and identity relation; the French “d’une personne” is read in the same offence context as the English “another person”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link identified; undefined document terms are named as gaps."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions diverge; shared meaning is a person other than the accused, from the narrower English wording read in the offence context"
+      },
+      "gapCalls": [
+        {
+          "what": "Travel-document and identity/immigration-status-document terms have no statutory definition in the closure; the purpose element requires case law.",
+          "where": "Criminal Code s. 279.03(1); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.03-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Criminal offence rule fits prohibition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Everyone matches statutory actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement accurately carries the prohibition and identifies the EN/FR wording difference; in context the shared referent is a person other than the accused."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions capture the document acts and identity relation; the French “d’une personne” is read in the same offence context as the English “another person”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "One-year minimum stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null; this prose rule has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No packet-supported issue identified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link identified; undefined document terms are named as gaps."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions diverge; shared meaning is a person other than the accused, from the narrower English wording read in the offence context"
+      },
+      "gapCalls": [
+        {
+          "what": "Travel-document and identity/immigration-status-document terms have no statutory definition in the closure; the purpose element requires case law.",
+          "where": "Criminal Code s. 279.03(2); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.04-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: exploitation meaning."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act bears the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures causative labour/service and coercive safety-belief test."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both causation and threat-belief requirements listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links psychological-safety clarification; names labour/service gap."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "No statutory definition of labour or service in closure",
+          "where": "Criminal Code s.279.04",
+          "fields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.04-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory court consideration duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining exploitation."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All circumstances, relationship, non-exhaustive listed factors, evidence qualifier preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All circumstances plus listed factors where evidence exists."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s.279.04(1) exploitation meaning."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.04-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines further exploitation route."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act bears definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Causation by deception or coercion causing organ/tissue removal preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Causation and statutory means listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Ordinary terms; gap identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "No statutory definition of organ or tissue in closure",
+          "where": "Criminal Code s.279.04(3)",
+          "fields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.04-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines safety scope."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act bears definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Psychological safety included."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional clarification."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Greater-certainty edge correctly points to s.279.04(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No further link required."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines hostage-taking."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act bears definition."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement follows English “other than the hostage” and “causes any person to receive a threat”; those phrases have no equivalent in the French text, leaving the intended recipient scope unresolved."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The conditions use the English recipient and threat alternatives (“other than the hostage”; “causes any person to receive a threat”), absent from French; shared meaning cannot be settled from this packet."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Bodily harm is a s. 2 external definition relied on by reference; no encoded target exists in this block’s closure, so the link list does not invent one."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions diverge; shared meaning contestable"
+      },
+      "gapCalls": [
+        {
+          "what": "Restraint verbs and intent element depend on case law; no case extracts supplied",
+          "where": "s.279.1(1), case law",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Bodily harm is an external s. 2 definition not encoded in this block closure",
+          "where": "Criminal Code, s. 2 / pilot-cc dependency",
+          "fields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Bilingual scope of intended recipient and threat receipt",
+          "readingA": "EN says “other than the hostage” and “causes any person to receive a threat”.",
+          "readingB": "FR omits those expressions.",
+          "turnsOn": "Scope of hostage-taking definition."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.1-2-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence rule and sentence consequence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person who takes hostage."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Firearm trigger, life term, first/subsequent minima preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both disjunctive firearm conditions captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five- and seven-year minima listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links hostage definition and recidivism provisions."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "Firearm/criminal organization terms and restricted/prohibited firearm terms are external definitions; the earlier-offence list points outside this closure.",
+          "where": "Criminal Code ss. 2 and 84(1), and provisions listed in s. 279.1(2.1)",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.1-2-a.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence rule and sentence consequence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person taking hostage."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Residual firearm case, life term, four-year minimum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Hostage-taking, firearm, exclusion of (a)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Four-year minimum listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Residual branch encoded in conditions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links hostage definition."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.1-2-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence rule and sentence consequence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person taking hostage."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Residual case life term; no minimum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Excludes (a) and (a.1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No minimum in this paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Residual branch encoded in conditions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links hostage definition."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.1-2.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Earlier-offence deeming convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act bears rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement accurately describes both formulations and flags the exact ten-year divergence; the chosen English boundary is assessed in conditions."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "English “if 10 years have elapsed” conflicts at exactly ten years with French “de plus de dix ans”; this changes the second-offence minimum tier."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Ten years listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming words quote correctly; target is subject matter."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The linked interpretive provision is omitted: s. 279.1(2.2) expressly governs s. 279.1(2.1) and determines conviction sequence."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions diverge; shared meaning contestable"
+      },
+      "gapCalls": [
+        {
+          "what": "The listed predicate offences are external references; their elements are outside this closure.",
+          "where": "Criminal Code ss. 85, 220, 236, 239, 244, 244.2, 272, 273, 279, 344 and 346",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the ten-year exclusion apply at exactly ten years?",
+          "readingA": "EN “if 10 years have elapsed” includes the boundary.",
+          "readingB": "FR “de plus de dix ans” indicates more than ten years.",
+          "turnsOn": "Second/subsequent minimum tier at the boundary."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-279.1-2.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Scope/interpretive rule by block convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act bears rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Conviction sequence only; commission sequence excluded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional within s.279.1(2.1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link required."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-280-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition on specified taking."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Under-16, lack of authority, possession/against-will, conviction routes preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Age, taking against will from possession, no authority."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year maximum is prose and carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Guardian linked; other undefined terms gap-noted."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "“Lawful authority”, “possession” and “lawful care or charge” have no statutory definition in this closure.",
+          "where": "Criminal Code s. 280(1)",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-280-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inclusive guardian definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act bears definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "In-law-or-fact custody/control and ss.280–283 scope preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No further links."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-281",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition on listed conduct."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person outside caregiver classes."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement notes the English “unlawfully” wording. In context, the French taking by a non-caregiver with intent to deprive possession supports the same unlawful conduct limit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions preserve the non-caregiver, taking, and intent-to-deprive-possession context that supplies the shared unlawful conduct meaning."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Ten-year maximum is prose and carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Guardian linked; other gaps named."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions diverge on the express adverb; shared meaning is unlawful taking in context of non-caregiver status and intent to deprive possession"
+      },
+      "gapCalls": [
+        {
+          "what": "EN-only “unlawfully”; intent/possession/care meanings need case law or definitions",
+          "where": "s.281 and case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        },
+        {
+          "what": "“Unlawfully”, “possession” and “lawful care or charge” lack statutory definitions; the intent element requires case law.",
+          "where": "Criminal Code s. 281; case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-282-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition for caregiver conduct contrary to order."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor classes match text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Under-14, order made by Canadian court, intent, routes preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Status, conduct, order breach, intent listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Ten-year maximum is prose and carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Guardian linked; order/possession/case-law gaps identified."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "Custody/parenting orders derive from federal or provincial family law; possession/care terms lack definitions here; the intent element requires case law.",
+          "where": "Criminal Code s. 282(1), applicable family-law instruments, and case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-282-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Court authorized to convict of s.283 offence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court trying s.282(1) count."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Only-because disbelief and evidence proving s.283 retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Count, sole failure reason, proof listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link required."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-283-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition is offence rule imposed by s.283(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor classes and child age match text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Order-independent operation, conduct, intent, conviction modes preserved."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions omit the statutory scope clause “whether or not there is an order referred to in subsection 282(1) in respect of the child”; a complete statement does not carry this condition field."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Ten-year maximum is prose and carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Guardian linked; ordinary terms/case-law gaps named."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "Possession/care terms lack definitions in this closure; the intent element requires case law.",
+          "where": "Criminal Code s. 283(1); case law",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-283-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition on commencing without consent."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person commencing proceedings."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Consent requirement and instructed-counsel alternative preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Proceedings under (1) and lack of consent listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "AG is statutory reference; no link required in closure."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "Attorney General is an external s. 2 definition relied on by reference.",
+          "where": "Criminal Code s. 2",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-284",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Consent exemption from ss.281–283."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person charged under ss.281–283."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement follows English “any young person” and “lawful possession”; French specifies “personne âgée de moins de quatorze ans” and omits “lawful possession”, changing defence scope."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The defence condition follows English “young person” and “lawful possession”; the French text supplies an under-fourteen limit and no possession requirement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edges to each offence in statutory span."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Guardian definition outside its stated reach; divergence/gaps recorded."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions diverge; shared meaning contestable"
+      },
+      "gapCalls": [
+        {
+          "what": "Young person referent differs; lawful possession/care/charge undefined",
+          "where": "s.284 bilingual texts",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        },
+        {
+          "what": "“Young person” is undefined in the English text; “lawful possession, care or charge” lacks a definition; guardian is outside s. 280(2)’s scope.",
+          "where": "Criminal Code s. 284; s. 280(2) scope",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Shared meaning of young person and consent-giver qualification",
+          "readingA": "EN “any young person” and “lawful possession, care or charge”.",
+          "readingB": "FR specifies under fourteen and omits lawful possession.",
+          "turnsOn": "Eligible subject and consent for defence."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-285",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imminent-harm exemption."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person charged under ss.280–283."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Two alternative defenses and court-satisfaction test preserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Charge and both alternatives listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edges cover ss.280–283."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link required; undefined terms gap-noted."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "“Young person” and “imminent harm” have no statutory definition in this closure.",
+          "where": "Criminal Code s. 285",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-286",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The block’s recorded convention classifies no-defence provisions as definitions; s. 286 is one such rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act bears convention rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Young person consent/suggestion is not a defence in ss.280–283 proceedings."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The provision is limited to “proceedings in respect of an offence under sections 280 to 283” and excludes a stated consent/suggestion defence fact; the conditions field is empty despite those express scope terms."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No particular encoded rule displaced."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Young-person gap named; no encoded link."
+        }
+      },
+      "bilingual": {
+        "outcome": "versions agree"
+      },
+      "gapCalls": [
+        {
+          "what": "“Young person” is not defined for this Part in the English text.",
+          "where": "Criminal Code s. 286",
+          "fields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

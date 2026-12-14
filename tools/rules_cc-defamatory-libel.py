@@ -3,6 +3,8 @@
 # Reader: Anthropic Claude (fresh same-family second reading; same
 # family as the drafter, so the reading stands as a second reading
 # and earns no cross-family credit)
+# Drafting family: Google Gemini (Stage 4 condition lift, Claim #1085, Google Gemini 4 Neon)
+# Reading family: Anthropic Claude (independent cross-family review of Stage 4 condition lift, Claude Code CLI, Fable 5.2)
 """Rules block cc-defamatory-libel: Criminal Code (C-46), Part VIII,
 ss. 296 to 317: the definitions of newspaper, defamatory libel and
 publishing (ss. 297 to 299), the offences of publishing a libel known
@@ -1207,6 +1209,88 @@ def section_texts(path):
     return out
 
 
+CC_DL_CONDS = {
+    'CC-297': '(.and (.and (.atom .isPaperMagazineOrPeriodical) (.publicationIntervalDaysAtMost 31)) (.or (.and (.and (.atom .containsPublicNewsIntelligenceEventsOrRemarks) (.atom .printedForSale)) (.atom .publishedPeriodicallyOrInParts)) (.and (.atom .printedToBeDispersedAndMadePublic) (.atom .containsAdvertisementsExclusivelyOrPrincipally))))',
+    'CC-298-1': '(.and (.and (.atom .matterPublished) (.not (.atom .hasLawfulJustificationOrExcuse))) (.or (.atom .likelyToInjureReputationByHatredContemptOrRidicule) (.atom .designedToInsultSubject)))',
+    'CC-299': '(.or (.or (.atom .exhibitsLibelInPublic) (.atom .causesLibelToBeReadOrSeen)) (.and (.atom .showsOrDeliversOrCausesShownOrDelivered) (.atom .intendsReadOrSeenByOtherThanDefamed)))',
+    'CC-300': '(.and (.atom .publishesDefamatoryLibel) (.atom .knowsLibelIsFalse))',
+    'CC-301': '(.atom .publishesDefamatoryLibel)',
+    'CC-302-1': '(.and (.or (.or (.or (.atom .publishesDefamatoryLibel) (.atom .threatensToPublishDefamatoryLibel)) (.atom .offersToAbstainFromPublishingDefamatoryLibel)) (.atom .offersToPreventPublicationOfDefamatoryLibel)) (.or (.atom .intendsToExtortMoney) (.atom .intendsToInduceAppointmentOrOfficeOfProfitOrTrust)))',
+    'CC-302-2': '(.and (.and (.or (.atom .personRefusedMoneyExtortion) (.atom .personRefusedAppointmentOrOffice)) (.atom .actsAsResultOfRefusal)) (.or (.atom .publishesDefamatoryLibel) (.atom .threatensToPublishDefamatoryLibel)))',
+    'CC-302-3': '(.or (.and (.or (.or (.or (.atom .publishesDefamatoryLibel) (.atom .threatensToPublishDefamatoryLibel)) (.atom .offersToAbstainFromPublishingDefamatoryLibel)) (.atom .offersToPreventPublicationOfDefamatoryLibel)) (.or (.atom .intendsToExtortMoney) (.atom .intendsToInduceAppointmentOrOfficeOfProfitOrTrust))) (.and (.and (.or (.atom .personRefusedMoneyExtortion) (.atom .personRefusedAppointmentOrOffice)) (.atom .actsAsResultOfRefusal)) (.or (.atom .publishesDefamatoryLibel) (.atom .threatensToPublishDefamatoryLibel))))',
+    'CC-303-1': '(.and (.and (.atom .isNewspaperProprietor) (.atom .defamatoryMatterInsertedAndPublishedInNewspaper)) (.not (.and (.atom .proprietorProvesInsertedWithoutKnowledge) (.atom .proprietorProvesInsertedWithoutNegligence))))',
+    'CC-303-2': '(.and (.and (.atom .proprietorGivesGeneralAuthorityToManageNewspaper) (.atom .authorizedManagerInsertsDefamatoryMatter)) (.not (.or (.atom .provedProprietorIntendedAuthorityToIncludeDefamatoryMatter) (.atom .provedProprietorContinuedAuthorityAfterKnowingInsertion))))',
+    'CC-303-3': '(.and (.and (.atom .sellsNumberOrPartOfNewspaperContainingLibel) (.not (.or (.atom .knowsNumberOrPartContainsDefamatoryMatter) (.atom .knowsDefamatoryMatterHabituallyContainedInNewspaper)))) (.atom .noOtherGroundForLibel))',
+    'CC-304-1': '(.and (.and (.atom .sellsNonNewspaperItemContainingDefamatoryMatter) (.not (.atom .knowsAtTimeOfSaleItemContainsDefamatoryMatter))) (.atom .noOtherGroundForLibel))',
+    'CC-304-2': '(.and (.atom .servantInCourseOfEmploymentSellsNonNewspaperItem) (.not (.or (.atom .provedEmployerAuthorizedSaleKnowingDefamatoryMatterContained) (.and (.atom .itemIsPeriodical) (.atom .provedEmployerAuthorizedSaleKnowingHabituallyContained)))))',
+    'CC-305-a': '(.and (.atom .publishesInJudicialCourtProceeding) (.atom .noOtherGroundForLibel))',
+    'CC-305-b': '(.and (.and (.atom .publishesInInquiry) (.or (.or (.atom .inquiryUnderAuthorityOfAct) (.atom .inquiryByOrderOfHerMajesty)) (.atom .inquiryUnderPublicOrProvincialDepartment))) (.atom .noOtherGroundForLibel))',
+    'CC-306-a': '(.and (.atom .publishesPetitionMatterToLegislature) (.atom .noOtherGroundForLibel))',
+    'CC-306-b': '(.and (.atom .publishesPaperByOrderOrAuthorityOfLegislature) (.atom .noOtherGroundForLibel))',
+    'CC-306-c': '(.and (.and (.and (.atom .publishesExtractOrAbstractOfS306Paper) (.atom .publishesInGoodFaith)) (.not (.atom .hasIllWillToPersonDefamed))) (.atom .noOtherGroundForLibel))',
+    'CC-307-1': '(.and (.and (.and (.atom .publishesInGoodFaith) (.or (.and (.atom .forInformationOfPublic) (.atom .fairReportOfParliamentaryOrPublicCourtProceedings)) (.atom .fairCommentOnParliamentaryOrPublicCourtProceedings))) (.not (.and (.atom .publishesReportOfParliamentaryMarriageOrDivorceEvidence) (.or (.not (.atom .hasAuthorityOrLeaveOfHouse)) (.atom .contraryToRuleOrderOrPracticeOfHouse))))) (.atom .noOtherGroundForLibel))',
+    'CC-307-2': '(.and (.atom .publishesReportOfParliamentaryMarriageOrDivorceEvidence) (.or (.not (.atom .hasAuthorityOrLeaveOfHouse)) (.atom .contraryToRuleOrderOrPracticeOfHouse)))',
+    'CC-308': '(.and (.and (.and (.and (.and (.and (.and (.atom .publishesInGoodFaith) (.atom .publishedInNewspaper)) (.atom .fairAndAccurateReportOfPublicMeeting)) (.atom .meetingLawfullyConvenedForLawfulPurpose)) (.atom .meetingOpenToPublic)) (.atom .publicationForPublicBenefit)) (.not (.atom .refusedConspicuousReasonableExplanationOrContradiction))) (.atom .noOtherGroundForLibel))',
+    'CC-309': '(.and (.and (.and (.and (.atom .publishesDefamatoryMatter) (.atom .believesMatterIsTrue)) (.atom .beliefOfTruthOnReasonableGrounds)) (.atom .relevantToPublicInterestDiscussionForPublicBenefit)) (.atom .noOtherGroundForLibel))',
+    'CC-310-a': '(.and (.atom .publishesFairCommentsOnPublicConductOfPublicAffairsPerson) (.atom .noOtherGroundForLibel))',
+    'CC-310-b': '(.and (.and (.atom .publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication) (.atom .commentsConfinedToCriticismOfIt)) (.atom .noOtherGroundForLibel))',
+    'CC-311': '(.and (.atom .provesPublicationMannerForPublicBenefitAtTime) (.atom .provesMatterItselfWasTrue))',
+    'CC-312': '(.and (.and (.and (.and (.or (.atom .publishesOnInvitationOrChallengeOfSubject) (.atom .publishesAsNecessaryToRefuteSubjectsDefamation)) (.atom .believesMatterIsTrue)) (.atom .relevantToInvitationChallengeOrRefutation)) (.not (.atom .exceedsWhatIsReasonablySufficientInCircumstances))) (.atom .noOtherGroundForLibel))',
+    'CC-313': '(.and (.and (.and (.and (.and (.and (.and (.atom .publishesInAnswerToInquiries) (.or (.atom .inquirerHasInterestInKnowingTruth) (.atom .publisherBelievesOnReasonableGroundsInquirerHasInterest))) (.atom .publishesInGoodFaith)) (.atom .forPurposeOfGivingInfoInAnswerToInquiries)) (.atom .believesMatterIsTrue)) (.atom .relevantToInquiries)) (.not (.atom .exceedsWhatIsReasonablySufficientInCircumstances))) (.atom .noOtherGroundForLibel))',
+    'CC-314': '(.and (.and (.and (.and (.and (.atom .publishesToAnotherForPurposeOfGivingInfo) (.or (.atom .recipientHasInterestInKnowingTruth) (.atom .publisherBelievesOnReasonableGroundsRecipientHasInterest))) (.atom .giversConductReasonableInCircumstances)) (.atom .relevantToSubjectMatter)) (.or (.atom .matterIsTrue) (.and (.and (.not (.atom .hasIllWillToPersonDefamed)) (.atom .believesMatterIsTrue)) (.atom .beliefOfTruthOnReasonableGrounds)))) (.atom .noOtherGroundForLibel))',
+    'CC-315': '(.and (.and (.and (.and (.and (.and (.atom .publishesInGoodFaith) (.atom .forPurposeOfSeekingRedressForWrongOrGrievance)) (.or (.atom .recipientHasRightOrObligationToRedress) (.atom .publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation))) (.atom .believesMatterIsTrue)) (.atom .relevantToRedressSought)) (.not (.atom .exceedsWhatIsReasonablySufficientInCircumstances))) (.atom .noOtherGroundForLibel))',
+    'CC-316-1': '(.atom .accusedAllegedToHavePublishedDefamatoryLibel)',
+    'CC-316-2': '(.and (.atom .accusedAllegedToHavePublishedDefamatoryLibel) (.atom .courtSatisfiedMatterInLegislaturePaper))',
+    'CC-317-JURY': '(.and (.atom .trialOfIndictmentForPublishingDefamatoryLibel) (.atom .pleaOfNotGuiltyPleaded))',
+    'CC-317-JUDGE': '(.and (.atom .trialOfIndictmentForPublishingDefamatoryLibel) (.atom .pleaOfNotGuiltyPleaded))',
+}
+
+CC_DL_WITNESSES = {
+    'CC-297': [[['containsAdvertisementsExclusivelyOrPrincipally', 'isPaperMagazineOrPeriodical', 'printedToBeDispersedAndMadePublic'], 31, True], [['containsPublicNewsIntelligenceEventsOrRemarks', 'isPaperMagazineOrPeriodical', 'printedForSale', 'publishedPeriodicallyOrInParts'], 31, True], [['containsAdvertisementsExclusivelyOrPrincipally', 'printedToBeDispersedAndMadePublic'], 31, False], [['isPaperMagazineOrPeriodical', 'printedForSale', 'publishedPeriodicallyOrInParts'], 31, False], [['containsAdvertisementsExclusivelyOrPrincipally', 'isPaperMagazineOrPeriodical', 'printedToBeDispersedAndMadePublic'], 32, False], [['containsAdvertisementsExclusivelyOrPrincipally', 'containsPublicNewsIntelligenceEventsOrRemarks', 'isPaperMagazineOrPeriodical', 'publishedPeriodicallyOrInParts'], 31, False], [['containsPublicNewsIntelligenceEventsOrRemarks', 'isPaperMagazineOrPeriodical', 'printedForSale', 'printedToBeDispersedAndMadePublic'], 31, False]],
+    'CC-298-1': [[['designedToInsultSubject', 'matterPublished'], 0, True], [['likelyToInjureReputationByHatredContemptOrRidicule', 'matterPublished'], 0, True], [['designedToInsultSubject'], 0, False], [['matterPublished'], 0, False], [['designedToInsultSubject', 'hasLawfulJustificationOrExcuse', 'matterPublished'], 0, False]],
+    'CC-299': [[['causesLibelToBeReadOrSeen'], 0, True], [['exhibitsLibelInPublic'], 0, True], [['intendsReadOrSeenByOtherThanDefamed', 'showsOrDeliversOrCausesShownOrDelivered'], 0, True], [['intendsReadOrSeenByOtherThanDefamed'], 0, False], [['showsOrDeliversOrCausesShownOrDelivered'], 0, False]],
+    'CC-300': [[['knowsLibelIsFalse', 'publishesDefamatoryLibel'], 0, True], [['knowsLibelIsFalse'], 0, False], [['publishesDefamatoryLibel'], 0, False]],
+    'CC-301': [[['publishesDefamatoryLibel'], 0, True], [[], 0, False]],
+    'CC-302-1': [[['intendsToExtortMoney', 'offersToPreventPublicationOfDefamatoryLibel'], 0, True], [['intendsToExtortMoney', 'publishesDefamatoryLibel'], 0, True], [['intendsToExtortMoney', 'threatensToPublishDefamatoryLibel'], 0, True], [['intendsToInduceAppointmentOrOfficeOfProfitOrTrust', 'offersToAbstainFromPublishingDefamatoryLibel'], 0, True], [['intendsToExtortMoney'], 0, False], [['offersToAbstainFromPublishingDefamatoryLibel'], 0, False]],
+    'CC-302-2': [[['actsAsResultOfRefusal', 'personRefusedAppointmentOrOffice', 'publishesDefamatoryLibel'], 0, True], [['actsAsResultOfRefusal', 'personRefusedMoneyExtortion', 'threatensToPublishDefamatoryLibel'], 0, True], [['actsAsResultOfRefusal', 'personRefusedAppointmentOrOffice'], 0, False], [['actsAsResultOfRefusal', 'publishesDefamatoryLibel'], 0, False], [['personRefusedAppointmentOrOffice', 'publishesDefamatoryLibel'], 0, False]],
+    'CC-302-3': [[['intendsToExtortMoney', 'offersToPreventPublicationOfDefamatoryLibel'], 0, True], [['intendsToExtortMoney', 'publishesDefamatoryLibel'], 0, True], [['intendsToExtortMoney', 'threatensToPublishDefamatoryLibel'], 0, True], [['intendsToInduceAppointmentOrOfficeOfProfitOrTrust', 'offersToAbstainFromPublishingDefamatoryLibel'], 0, True], [['actsAsResultOfRefusal', 'personRefusedAppointmentOrOffice', 'publishesDefamatoryLibel'], 0, True], [['actsAsResultOfRefusal', 'personRefusedMoneyExtortion', 'threatensToPublishDefamatoryLibel'], 0, True], [['actsAsResultOfRefusal', 'publishesDefamatoryLibel'], 0, False], [['personRefusedAppointmentOrOffice', 'publishesDefamatoryLibel'], 0, False], [['actsAsResultOfRefusal', 'intendsToExtortMoney', 'personRefusedAppointmentOrOffice'], 0, False]],
+    'CC-303-1': [[['defamatoryMatterInsertedAndPublishedInNewspaper', 'isNewspaperProprietor', 'proprietorProvesInsertedWithoutKnowledge'], 0, True], [['defamatoryMatterInsertedAndPublishedInNewspaper', 'isNewspaperProprietor', 'proprietorProvesInsertedWithoutNegligence'], 0, True], [['defamatoryMatterInsertedAndPublishedInNewspaper'], 0, False], [['isNewspaperProprietor'], 0, False], [['defamatoryMatterInsertedAndPublishedInNewspaper', 'isNewspaperProprietor', 'proprietorProvesInsertedWithoutKnowledge', 'proprietorProvesInsertedWithoutNegligence'], 0, False]],
+    'CC-303-2': [[['authorizedManagerInsertsDefamatoryMatter', 'proprietorGivesGeneralAuthorityToManageNewspaper'], 0, True], [['authorizedManagerInsertsDefamatoryMatter'], 0, False], [['proprietorGivesGeneralAuthorityToManageNewspaper'], 0, False], [['authorizedManagerInsertsDefamatoryMatter', 'proprietorGivesGeneralAuthorityToManageNewspaper', 'provedProprietorContinuedAuthorityAfterKnowingInsertion'], 0, False], [['authorizedManagerInsertsDefamatoryMatter', 'proprietorGivesGeneralAuthorityToManageNewspaper', 'provedProprietorIntendedAuthorityToIncludeDefamatoryMatter'], 0, False]],
+    'CC-303-3': [[['noOtherGroundForLibel', 'sellsNumberOrPartOfNewspaperContainingLibel'], 0, True], [['noOtherGroundForLibel'], 0, False], [['sellsNumberOrPartOfNewspaperContainingLibel'], 0, False], [['knowsDefamatoryMatterHabituallyContainedInNewspaper', 'noOtherGroundForLibel', 'sellsNumberOrPartOfNewspaperContainingLibel'], 0, False], [['knowsNumberOrPartContainsDefamatoryMatter', 'noOtherGroundForLibel', 'sellsNumberOrPartOfNewspaperContainingLibel'], 0, False]],
+    'CC-304-1': [[['noOtherGroundForLibel', 'sellsNonNewspaperItemContainingDefamatoryMatter'], 0, True], [['noOtherGroundForLibel'], 0, False], [['sellsNonNewspaperItemContainingDefamatoryMatter'], 0, False], [['knowsAtTimeOfSaleItemContainsDefamatoryMatter', 'noOtherGroundForLibel', 'sellsNonNewspaperItemContainingDefamatoryMatter'], 0, False]],
+    'CC-304-2': [[['itemIsPeriodical', 'servantInCourseOfEmploymentSellsNonNewspaperItem'], 0, True], [['provedEmployerAuthorizedSaleKnowingHabituallyContained', 'servantInCourseOfEmploymentSellsNonNewspaperItem'], 0, True], [[], 0, False], [['provedEmployerAuthorizedSaleKnowingDefamatoryMatterContained', 'servantInCourseOfEmploymentSellsNonNewspaperItem'], 0, False], [['itemIsPeriodical', 'provedEmployerAuthorizedSaleKnowingHabituallyContained', 'servantInCourseOfEmploymentSellsNonNewspaperItem'], 0, False]],
+    'CC-305-a': [[['noOtherGroundForLibel', 'publishesInJudicialCourtProceeding'], 0, True], [['noOtherGroundForLibel'], 0, False], [['publishesInJudicialCourtProceeding'], 0, False]],
+    'CC-305-b': [[['inquiryByOrderOfHerMajesty', 'noOtherGroundForLibel', 'publishesInInquiry'], 0, True], [['inquiryUnderAuthorityOfAct', 'noOtherGroundForLibel', 'publishesInInquiry'], 0, True], [['inquiryUnderPublicOrProvincialDepartment', 'noOtherGroundForLibel', 'publishesInInquiry'], 0, True], [['inquiryByOrderOfHerMajesty', 'noOtherGroundForLibel'], 0, False], [['inquiryByOrderOfHerMajesty', 'publishesInInquiry'], 0, False], [['noOtherGroundForLibel', 'publishesInInquiry'], 0, False]],
+    'CC-306-a': [[['noOtherGroundForLibel', 'publishesPetitionMatterToLegislature'], 0, True], [['noOtherGroundForLibel'], 0, False], [['publishesPetitionMatterToLegislature'], 0, False]],
+    'CC-306-b': [[['noOtherGroundForLibel', 'publishesPaperByOrderOrAuthorityOfLegislature'], 0, True], [['noOtherGroundForLibel'], 0, False], [['publishesPaperByOrderOrAuthorityOfLegislature'], 0, False]],
+    'CC-306-c': [[['noOtherGroundForLibel', 'publishesExtractOrAbstractOfS306Paper', 'publishesInGoodFaith'], 0, True], [['noOtherGroundForLibel', 'publishesExtractOrAbstractOfS306Paper'], 0, False], [['noOtherGroundForLibel', 'publishesInGoodFaith'], 0, False], [['publishesExtractOrAbstractOfS306Paper', 'publishesInGoodFaith'], 0, False], [['hasIllWillToPersonDefamed', 'noOtherGroundForLibel', 'publishesExtractOrAbstractOfS306Paper', 'publishesInGoodFaith'], 0, False]],
+    'CC-307-1': [[['fairCommentOnParliamentaryOrPublicCourtProceedings', 'noOtherGroundForLibel', 'publishesInGoodFaith'], 0, True], [['fairReportOfParliamentaryOrPublicCourtProceedings', 'forInformationOfPublic', 'hasAuthorityOrLeaveOfHouse', 'noOtherGroundForLibel', 'publishesInGoodFaith', 'publishesReportOfParliamentaryMarriageOrDivorceEvidence'], 0, True], [['fairCommentOnParliamentaryOrPublicCourtProceedings', 'noOtherGroundForLibel'], 0, False], [['fairCommentOnParliamentaryOrPublicCourtProceedings', 'publishesInGoodFaith'], 0, False], [['fairReportOfParliamentaryOrPublicCourtProceedings', 'noOtherGroundForLibel', 'publishesInGoodFaith'], 0, False], [['forInformationOfPublic', 'noOtherGroundForLibel', 'publishesInGoodFaith'], 0, False], [['fairCommentOnParliamentaryOrPublicCourtProceedings', 'noOtherGroundForLibel', 'publishesInGoodFaith', 'publishesReportOfParliamentaryMarriageOrDivorceEvidence'], 0, False], [['contraryToRuleOrderOrPracticeOfHouse', 'fairCommentOnParliamentaryOrPublicCourtProceedings', 'hasAuthorityOrLeaveOfHouse', 'noOtherGroundForLibel', 'publishesInGoodFaith', 'publishesReportOfParliamentaryMarriageOrDivorceEvidence'], 0, False]],
+    'CC-307-2': [[['publishesReportOfParliamentaryMarriageOrDivorceEvidence'], 0, True], [['contraryToRuleOrderOrPracticeOfHouse', 'hasAuthorityOrLeaveOfHouse', 'publishesReportOfParliamentaryMarriageOrDivorceEvidence'], 0, True], [[], 0, False], [['hasAuthorityOrLeaveOfHouse', 'publishesReportOfParliamentaryMarriageOrDivorceEvidence'], 0, False]],
+    'CC-308': [[['fairAndAccurateReportOfPublicMeeting', 'meetingLawfullyConvenedForLawfulPurpose', 'meetingOpenToPublic', 'noOtherGroundForLibel', 'publicationForPublicBenefit', 'publishedInNewspaper', 'publishesInGoodFaith'], 0, True], [['fairAndAccurateReportOfPublicMeeting', 'meetingLawfullyConvenedForLawfulPurpose', 'meetingOpenToPublic', 'noOtherGroundForLibel', 'publicationForPublicBenefit', 'publishedInNewspaper'], 0, False], [['fairAndAccurateReportOfPublicMeeting', 'meetingLawfullyConvenedForLawfulPurpose', 'meetingOpenToPublic', 'noOtherGroundForLibel', 'publicationForPublicBenefit', 'publishesInGoodFaith'], 0, False], [['fairAndAccurateReportOfPublicMeeting', 'meetingLawfullyConvenedForLawfulPurpose', 'meetingOpenToPublic', 'noOtherGroundForLibel', 'publishedInNewspaper', 'publishesInGoodFaith'], 0, False], [['fairAndAccurateReportOfPublicMeeting', 'meetingLawfullyConvenedForLawfulPurpose', 'meetingOpenToPublic', 'publicationForPublicBenefit', 'publishedInNewspaper', 'publishesInGoodFaith'], 0, False], [['fairAndAccurateReportOfPublicMeeting', 'meetingLawfullyConvenedForLawfulPurpose', 'noOtherGroundForLibel', 'publicationForPublicBenefit', 'publishedInNewspaper', 'publishesInGoodFaith'], 0, False], [['fairAndAccurateReportOfPublicMeeting', 'meetingOpenToPublic', 'noOtherGroundForLibel', 'publicationForPublicBenefit', 'publishedInNewspaper', 'publishesInGoodFaith'], 0, False], [['meetingLawfullyConvenedForLawfulPurpose', 'meetingOpenToPublic', 'noOtherGroundForLibel', 'publicationForPublicBenefit', 'publishedInNewspaper', 'publishesInGoodFaith'], 0, False], [['fairAndAccurateReportOfPublicMeeting', 'meetingLawfullyConvenedForLawfulPurpose', 'meetingOpenToPublic', 'noOtherGroundForLibel', 'publicationForPublicBenefit', 'publishedInNewspaper', 'publishesInGoodFaith', 'refusedConspicuousReasonableExplanationOrContradiction'], 0, False]],
+    'CC-309': [[['beliefOfTruthOnReasonableGrounds', 'believesMatterIsTrue', 'noOtherGroundForLibel', 'publishesDefamatoryMatter', 'relevantToPublicInterestDiscussionForPublicBenefit'], 0, True], [['beliefOfTruthOnReasonableGrounds', 'believesMatterIsTrue', 'noOtherGroundForLibel', 'publishesDefamatoryMatter'], 0, False], [['beliefOfTruthOnReasonableGrounds', 'believesMatterIsTrue', 'noOtherGroundForLibel', 'relevantToPublicInterestDiscussionForPublicBenefit'], 0, False], [['beliefOfTruthOnReasonableGrounds', 'believesMatterIsTrue', 'publishesDefamatoryMatter', 'relevantToPublicInterestDiscussionForPublicBenefit'], 0, False], [['beliefOfTruthOnReasonableGrounds', 'noOtherGroundForLibel', 'publishesDefamatoryMatter', 'relevantToPublicInterestDiscussionForPublicBenefit'], 0, False], [['believesMatterIsTrue', 'noOtherGroundForLibel', 'publishesDefamatoryMatter', 'relevantToPublicInterestDiscussionForPublicBenefit'], 0, False]],
+    'CC-310-a': [[['noOtherGroundForLibel', 'publishesFairCommentsOnPublicConductOfPublicAffairsPerson'], 0, True], [['noOtherGroundForLibel'], 0, False], [['publishesFairCommentsOnPublicConductOfPublicAffairsPerson'], 0, False]],
+    'CC-310-b': [[['commentsConfinedToCriticismOfIt', 'noOtherGroundForLibel', 'publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication'], 0, True], [['commentsConfinedToCriticismOfIt', 'noOtherGroundForLibel'], 0, False], [['commentsConfinedToCriticismOfIt', 'publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication'], 0, False], [['noOtherGroundForLibel', 'publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication'], 0, False]],
+    'CC-311': [[['provesMatterItselfWasTrue', 'provesPublicationMannerForPublicBenefitAtTime'], 0, True], [['provesMatterItselfWasTrue'], 0, False], [['provesPublicationMannerForPublicBenefitAtTime'], 0, False]],
+    'CC-312': [[['believesMatterIsTrue', 'noOtherGroundForLibel', 'publishesAsNecessaryToRefuteSubjectsDefamation', 'relevantToInvitationChallengeOrRefutation'], 0, True], [['believesMatterIsTrue', 'noOtherGroundForLibel', 'publishesOnInvitationOrChallengeOfSubject', 'relevantToInvitationChallengeOrRefutation'], 0, True], [['believesMatterIsTrue', 'noOtherGroundForLibel', 'publishesAsNecessaryToRefuteSubjectsDefamation'], 0, False], [['believesMatterIsTrue', 'noOtherGroundForLibel', 'relevantToInvitationChallengeOrRefutation'], 0, False], [['believesMatterIsTrue', 'publishesAsNecessaryToRefuteSubjectsDefamation', 'relevantToInvitationChallengeOrRefutation'], 0, False], [['noOtherGroundForLibel', 'publishesAsNecessaryToRefuteSubjectsDefamation', 'relevantToInvitationChallengeOrRefutation'], 0, False], [['believesMatterIsTrue', 'exceedsWhatIsReasonablySufficientInCircumstances', 'noOtherGroundForLibel', 'publishesAsNecessaryToRefuteSubjectsDefamation', 'relevantToInvitationChallengeOrRefutation'], 0, False]],
+    'CC-313': [[['believesMatterIsTrue', 'forPurposeOfGivingInfoInAnswerToInquiries', 'inquirerHasInterestInKnowingTruth', 'noOtherGroundForLibel', 'publishesInAnswerToInquiries', 'publishesInGoodFaith', 'relevantToInquiries'], 0, True], [['believesMatterIsTrue', 'forPurposeOfGivingInfoInAnswerToInquiries', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsInquirerHasInterest', 'publishesInAnswerToInquiries', 'publishesInGoodFaith', 'relevantToInquiries'], 0, True], [['believesMatterIsTrue', 'forPurposeOfGivingInfoInAnswerToInquiries', 'inquirerHasInterestInKnowingTruth', 'noOtherGroundForLibel', 'publishesInAnswerToInquiries', 'publishesInGoodFaith'], 0, False], [['believesMatterIsTrue', 'forPurposeOfGivingInfoInAnswerToInquiries', 'inquirerHasInterestInKnowingTruth', 'noOtherGroundForLibel', 'publishesInAnswerToInquiries', 'relevantToInquiries'], 0, False], [['believesMatterIsTrue', 'forPurposeOfGivingInfoInAnswerToInquiries', 'inquirerHasInterestInKnowingTruth', 'noOtherGroundForLibel', 'publishesInGoodFaith', 'relevantToInquiries'], 0, False], [['believesMatterIsTrue', 'forPurposeOfGivingInfoInAnswerToInquiries', 'inquirerHasInterestInKnowingTruth', 'publishesInAnswerToInquiries', 'publishesInGoodFaith', 'relevantToInquiries'], 0, False], [['believesMatterIsTrue', 'forPurposeOfGivingInfoInAnswerToInquiries', 'noOtherGroundForLibel', 'publishesInAnswerToInquiries', 'publishesInGoodFaith', 'relevantToInquiries'], 0, False], [['believesMatterIsTrue', 'inquirerHasInterestInKnowingTruth', 'noOtherGroundForLibel', 'publishesInAnswerToInquiries', 'publishesInGoodFaith', 'relevantToInquiries'], 0, False], [['forPurposeOfGivingInfoInAnswerToInquiries', 'inquirerHasInterestInKnowingTruth', 'noOtherGroundForLibel', 'publishesInAnswerToInquiries', 'publishesInGoodFaith', 'relevantToInquiries'], 0, False], [['believesMatterIsTrue', 'exceedsWhatIsReasonablySufficientInCircumstances', 'forPurposeOfGivingInfoInAnswerToInquiries', 'inquirerHasInterestInKnowingTruth', 'noOtherGroundForLibel', 'publishesInAnswerToInquiries', 'publishesInGoodFaith', 'relevantToInquiries'], 0, False]],
+    'CC-314': [[['giversConductReasonableInCircumstances', 'matterIsTrue', 'noOtherGroundForLibel', 'publishesToAnotherForPurposeOfGivingInfo', 'recipientHasInterestInKnowingTruth', 'relevantToSubjectMatter'], 0, True], [['beliefOfTruthOnReasonableGrounds', 'believesMatterIsTrue', 'giversConductReasonableInCircumstances', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasInterest', 'publishesToAnotherForPurposeOfGivingInfo', 'relevantToSubjectMatter'], 0, True], [['giversConductReasonableInCircumstances', 'matterIsTrue', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasInterest', 'publishesToAnotherForPurposeOfGivingInfo'], 0, False], [['giversConductReasonableInCircumstances', 'matterIsTrue', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasInterest', 'relevantToSubjectMatter'], 0, False], [['giversConductReasonableInCircumstances', 'matterIsTrue', 'noOtherGroundForLibel', 'publishesToAnotherForPurposeOfGivingInfo', 'relevantToSubjectMatter'], 0, False], [['giversConductReasonableInCircumstances', 'matterIsTrue', 'publisherBelievesOnReasonableGroundsRecipientHasInterest', 'publishesToAnotherForPurposeOfGivingInfo', 'relevantToSubjectMatter'], 0, False], [['matterIsTrue', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasInterest', 'publishesToAnotherForPurposeOfGivingInfo', 'relevantToSubjectMatter'], 0, False], [['beliefOfTruthOnReasonableGrounds', 'giversConductReasonableInCircumstances', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasInterest', 'publishesToAnotherForPurposeOfGivingInfo', 'relevantToSubjectMatter'], 0, False], [['believesMatterIsTrue', 'giversConductReasonableInCircumstances', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasInterest', 'publishesToAnotherForPurposeOfGivingInfo', 'relevantToSubjectMatter'], 0, False], [['beliefOfTruthOnReasonableGrounds', 'believesMatterIsTrue', 'giversConductReasonableInCircumstances', 'hasIllWillToPersonDefamed', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasInterest', 'publishesToAnotherForPurposeOfGivingInfo', 'relevantToSubjectMatter'], 0, False]],
+    'CC-315': [[['believesMatterIsTrue', 'forPurposeOfSeekingRedressForWrongOrGrievance', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation', 'publishesInGoodFaith', 'relevantToRedressSought'], 0, True], [['believesMatterIsTrue', 'forPurposeOfSeekingRedressForWrongOrGrievance', 'noOtherGroundForLibel', 'publishesInGoodFaith', 'recipientHasRightOrObligationToRedress', 'relevantToRedressSought'], 0, True], [['believesMatterIsTrue', 'forPurposeOfSeekingRedressForWrongOrGrievance', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation', 'publishesInGoodFaith'], 0, False], [['believesMatterIsTrue', 'forPurposeOfSeekingRedressForWrongOrGrievance', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation', 'relevantToRedressSought'], 0, False], [['believesMatterIsTrue', 'forPurposeOfSeekingRedressForWrongOrGrievance', 'noOtherGroundForLibel', 'publishesInGoodFaith', 'relevantToRedressSought'], 0, False], [['believesMatterIsTrue', 'forPurposeOfSeekingRedressForWrongOrGrievance', 'publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation', 'publishesInGoodFaith', 'relevantToRedressSought'], 0, False], [['believesMatterIsTrue', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation', 'publishesInGoodFaith', 'relevantToRedressSought'], 0, False], [['forPurposeOfSeekingRedressForWrongOrGrievance', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation', 'publishesInGoodFaith', 'relevantToRedressSought'], 0, False], [['believesMatterIsTrue', 'exceedsWhatIsReasonablySufficientInCircumstances', 'forPurposeOfSeekingRedressForWrongOrGrievance', 'noOtherGroundForLibel', 'publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation', 'publishesInGoodFaith', 'relevantToRedressSought'], 0, False]],
+    'CC-316-1': [[['accusedAllegedToHavePublishedDefamatoryLibel'], 0, True], [[], 0, False]],
+    'CC-316-2': [[['accusedAllegedToHavePublishedDefamatoryLibel', 'courtSatisfiedMatterInLegislaturePaper'], 0, True], [['accusedAllegedToHavePublishedDefamatoryLibel'], 0, False], [['courtSatisfiedMatterInLegislaturePaper'], 0, False]],
+    'CC-317-JURY': [[['pleaOfNotGuiltyPleaded', 'trialOfIndictmentForPublishingDefamatoryLibel'], 0, True], [['pleaOfNotGuiltyPleaded'], 0, False], [['trialOfIndictmentForPublishingDefamatoryLibel'], 0, False]],
+    'CC-317-JUDGE': [[['pleaOfNotGuiltyPleaded', 'trialOfIndictmentForPublishingDefamatoryLibel'], 0, True], [['pleaOfNotGuiltyPleaded'], 0, False], [['trialOfIndictmentForPublishingDefamatoryLibel'], 0, False]],
+}
+
+def render_case(facts, days):
+    if not facts:
+        fact_fn = "fun _ => false"
+    else:
+        arms = " | ".join(f".{f} => true" for f in facts)
+        fact_fn = f"fun | {arms} | _ => false"
+    if days != 0:
+        return f"{{ facts := {fact_fn}, publicationIntervalDays := {days} }}"
+    return f"{{ facts := {fact_fn} }}"
+
 def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -1274,7 +1358,12 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond_expr = CC_DL_CONDS.get(r["id"])
+        if cond_expr is not None:
+            lines.append(f"    ccDlCond := some {cond_expr} }}")
+        else:
+            lines.append("    ccDlCond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1307,6 +1396,125 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    lines.append("-- Stage 4 Lift: witness theorems (100% single-node AST mutation kill)")
+    for r in rules:
+        rid = r["id"]
+        rname = "rule_" + rid.replace("-", "_").replace(".", "_")
+        ws = CC_DL_WITNESSES.get(rid, [])
+        pos_i = 0
+        neg_i = 0
+        for facts, days, expected in ws:
+            if expected:
+                pos_i += 1
+                tname = f"lift_{rid.replace('-', '_').replace('.', '_')}_pos_{pos_i}"
+                val = "true"
+            else:
+                neg_i += 1
+                tname = f"lift_{rid.replace('-', '_').replace('.', '_')}_neg_{neg_i}"
+                val = "false"
+            case_expr = render_case(facts, days)
+            lines.append(
+                f"theorem {tname} : evalRuleCcDlCond {rname} {case_expr} = {val} := by decide"
+            )
+    lines.append("")
+    lines.append("-- Stage 4 Lift: structural and boundary theorems")
+    lines.extend([
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty != r.ccDlCond.isSome) = true := by decide",
+        "",
+        "theorem s297_interval_31_32_boundary_branch1 :",
+        "    let baseFacts : CcDlFact → Bool := fun",
+        "      | .isPaperMagazineOrPeriodical => true",
+        "      | .containsPublicNewsIntelligenceEventsOrRemarks => true",
+        "      | .printedForSale => true",
+        "      | .publishedPeriodicallyOrInParts => true",
+        "      | _ => false",
+        "    evalRuleCcDlCond rule_CC_297 { facts := baseFacts, publicationIntervalDays := 31 } = true ∧",
+        "    evalRuleCcDlCond rule_CC_297 { facts := baseFacts, publicationIntervalDays := 32 } = false := by decide",
+        "",
+        "theorem s297_interval_31_32_boundary_branch2 :",
+        "    let baseFacts : CcDlFact → Bool := fun",
+        "      | .isPaperMagazineOrPeriodical => true",
+        "      | .printedToBeDispersedAndMadePublic => true",
+        "      | .containsAdvertisementsExclusivelyOrPrincipally => true",
+        "      | _ => false",
+        "    evalRuleCcDlCond rule_CC_297 { facts := baseFacts, publicationIntervalDays := 31 } = true ∧",
+        "    evalRuleCcDlCond rule_CC_297 { facts := baseFacts, publicationIntervalDays := 32 } = false := by decide",
+        "",
+        "theorem s300_implies_s301 :",
+        "    ∀ c : CcDlCase, evalRuleCcDlCond rule_CC_300 c = true → evalRuleCcDlCond rule_CC_301 c = true := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcDlCond, rule_CC_300, rule_CC_301, evalCcDlCond]",
+        "  cases c.facts .publishesDefamatoryLibel <;> cases c.facts .knowsLibelIsFalse <;> decide",
+        "",
+        "theorem s302_3_iff_s302_1_or_s302_2 :",
+        "    ∀ c : CcDlCase, evalRuleCcDlCond rule_CC_302_3 c =",
+        "      (evalRuleCcDlCond rule_CC_302_1 c || evalRuleCcDlCond rule_CC_302_2 c) := by",
+        "  intro c",
+        "  rfl",
+        "",
+        "theorem s303_1_de_morgan_shield :",
+        "    let mk (k n : Bool) : CcDlCase := { facts := fun",
+        "      | .isNewspaperProprietor => true",
+        "      | .defamatoryMatterInsertedAndPublishedInNewspaper => true",
+        "      | .proprietorProvesInsertedWithoutKnowledge => k",
+        "      | .proprietorProvesInsertedWithoutNegligence => n",
+        "      | _ => false }",
+        "    evalRuleCcDlCond rule_CC_303_1 (mk true false) = true ∧",
+        "    evalRuleCcDlCond rule_CC_303_1 (mk false true) = true ∧",
+        "    evalRuleCcDlCond rule_CC_303_1 (mk true true) = false := by decide",
+        "",
+        "theorem s304_2_periodical_gate :",
+        "    let mk (p : Bool) : CcDlCase := { facts := fun",
+        "      | .servantInCourseOfEmploymentSellsNonNewspaperItem => true",
+        "      | .itemIsPeriodical => p",
+        "      | .provedEmployerAuthorizedSaleKnowingHabituallyContained => true",
+        "      | _ => false }",
+        "    evalRuleCcDlCond rule_CC_304_2 (mk false) = true ∧",
+        "    evalRuleCcDlCond rule_CC_304_2 (mk true) = false := by decide",
+        "",
+        "theorem s307_1_and_s307_2_disjoint :",
+        "    ∀ c : CcDlCase, ¬(evalRuleCcDlCond rule_CC_307_1 c = true ∧ evalRuleCcDlCond rule_CC_307_2 c = true) := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcDlCond, rule_CC_307_1, rule_CC_307_2, evalCcDlCond]",
+        "  cases c.facts .publishesInGoodFaith <;>",
+        "    cases c.facts .forInformationOfPublic <;>",
+        "    cases c.facts .fairReportOfParliamentaryOrPublicCourtProceedings <;>",
+        "    cases c.facts .fairCommentOnParliamentaryOrPublicCourtProceedings <;>",
+        "    cases c.facts .publishesReportOfParliamentaryMarriageOrDivorceEvidence <;>",
+        "    cases c.facts .hasAuthorityOrLeaveOfHouse <;>",
+        "    cases c.facts .contraryToRuleOrderOrPracticeOfHouse <;>",
+        "    cases c.facts .noOtherGroundForLibel <;> decide",
+        "",
+        "theorem s314_truth_overrides_ill_will :",
+        "    let mk (isTrue illWill : Bool) : CcDlCase := { facts := fun",
+        "      | .publishesToAnotherForPurposeOfGivingInfo => true",
+        "      | .recipientHasInterestInKnowingTruth => true",
+        "      | .giversConductReasonableInCircumstances => true",
+        "      | .relevantToSubjectMatter => true",
+        "      | .matterIsTrue => isTrue",
+        "      | .hasIllWillToPersonDefamed => illWill",
+        "      | .believesMatterIsTrue => true",
+        "      | .beliefOfTruthOnReasonableGrounds => true",
+        "      | .noOtherGroundForLibel => true",
+        "      | _ => false }",
+        "    evalRuleCcDlCond rule_CC_314 (mk true true) = true ∧",
+        "    evalRuleCcDlCond rule_CC_314 (mk false true) = false ∧",
+        "    evalRuleCcDlCond rule_CC_314 (mk false false) = true := by decide",
+        "",
+        "theorem s316_2_implies_s316_1 :",
+        "    ∀ c : CcDlCase, evalRuleCcDlCond rule_CC_316_2 c = true → evalRuleCcDlCond rule_CC_316_1 c = true := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcDlCond, rule_CC_316_2, rule_CC_316_1, evalCcDlCond]",
+        "  cases c.facts .accusedAllegedToHavePublishedDefamatoryLibel <;>",
+        "    cases c.facts .courtSatisfiedMatterInLegislaturePaper <;> decide",
+        "",
+        "theorem s317_jury_iff_judge :",
+        "    ∀ c : CcDlCase, evalRuleCcDlCond rule_CC_317_JURY c = evalRuleCcDlCond rule_CC_317_JUDGE c := by",
+        "  intro c",
+        "  rfl",
+        "",
+    ])
     lines.append("end CaLaw.Rules.DefamatoryLibel")
     lines.append("")
     with open(path, "w", encoding="utf-8") as f:

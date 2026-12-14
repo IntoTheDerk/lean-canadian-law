@@ -1,0 +1,889 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent; cross-family judge",
+    "modelFamilyVersion": "OpenAI Codex (gpt-6-luna)",
+    "date": "2026-12-14",
+    "layer": "cross-family-judge",
+    "drafterFamily": "Google Gemini, recorded in the eta-admin-general main-branch registry notes as the drafter's family",
+    "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French; source snapshot justicecanada/laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+    "statementHash": "stmt-4f0fd5bf",
+    "packetPath": "verifications/eta-admin-general/openai-codex-2026-12-14-packet.json",
+    "scope": "All 19 rules, all eight rule fields (152 field verdicts); full EN/FR section texts for ss. 275, 276, 277 and 277.1."
+  },
+  "mechanical": {
+    "golden": "PASS: python3 tools/check_golden.py --committed-only; 0 faults.",
+    "counts": "PASS: python3 tools/check_counts.py.",
+    "accounting": "19 rules; two unaccounted trigger notices: ETA-277.1-1 ‘deemed’ inside a definition and ETA-277.1-4 ‘does not apply’ inside a regulation-making power. Both are documented in the main registry notes as adjudicated non-operative mentions (known false positives). No accounting vars file exists.",
+    "comparators": "Not applicable: no typed formulas.",
+    "boundary": "Not applicable: no typed formulas.",
+    "leanBuild": "PASS: lake build CaLaw, 127 jobs; the EtaAdminGeneral slice compiled in the full build."
+  },
+  "rules": [
+    {
+      "rule": "ETA-275-1-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The Minister shall administer and enforce this Part’ is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The same phrase names the Minister as duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures administration and enforcement of this Part (Part IX)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The subsection states no condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection requires no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The Minister's duty is stated without an override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister is an external s. 123(1) term; there is no in-block definition to link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-275-1-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘The Commissioner may exercise’ grants a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The subsection expressly names the Commissioner."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "‘all the powers and ... duties of the Minister under this Part’ is accurately carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is stated for exercising the transferred powers and duties."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Minister and Commissioner definitions are external s. 123(1) closure terms, not in-block links."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-275-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘shall be appointed or employed’ states a mandatory duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text uses the passive ‘shall be appointed or employed in the manner authorized by law’ and does not identify an appointing authority; the encoded actor supplies one by inference."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the necessary officers, agents and employees, the Part IX purpose, and the manner authorized by law."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Necessity for Part IX administration/enforcement is carried in the statutory subject; there is no additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term requiring an in-block link is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Who bears the duty expressed in the passive appointment clause?",
+          "readingA": "The appointing or employing authority is the implied duty bearer; the statement and actor make that implication explicit.",
+          "readingB": "The Act does not name the appointing authority, so assigning that actor exceeds the text available in this packet.",
+          "basis": "‘Such officers, agents and employees ... shall be appointed or employed in the manner authorized by law.’",
+          "turnsOn": "Whether the actor field may identify an implied rather than express duty bearer."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-275-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘may authorize’ grants discretionary authority."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is named as the authorizing actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It covers a designated officer/agent or class and both exercising powers and performing duties under this Part."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Designation and Part IX scope are preserved in the statement; no separate condition is omitted."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-275-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘may administer oaths and take and receive affidavits’ grants a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names any officer or employee meeting the designation and employment requirements."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "English permits acts ‘for the purposes of or incidental to’ administration/enforcement; French describes acts ‘exigés’ for that purpose or incidental to it. The French may narrow the permitted purposes, so the shared scope cannot be settled from a literal match alone."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Employment connection, designation, and Part/regulation purpose are represented; the text's ‘regulations made under this Part’ is the source of the regulation condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is linked by this provision."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Whether ‘exigés’ narrows the common bilingual scope to acts required for administration/enforcement.",
+          "where": "Bilingual statutory interpretation beyond the literal EN/FR excerpts in this packet.",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the French ‘exigés’ make the shared meaning narrower than the English ‘for the purposes of’?",
+          "readingA": "The permitted acts must be required for administration/enforcement or incidental to it, tracking ‘exigés ... ou ... accessoires.’",
+          "readingB": "The acts may be for purposes related to administration/enforcement, whether or not strictly required, tracking the English text.",
+          "basis": "EN: ‘for the purposes of or incidental to the administration or enforcement’; FR: ‘exigés pour l’application ou l’exécution ... ou qui y sont accessoires.’",
+          "turnsOn": "The extent of the officer's delegated oath/affidavit power."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-276-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘may ... authorize any person’ is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the authorizing actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures authorization of any person, officer or not, and an inquiry the Minister deems necessary about Part IX administration/enforcement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The Part IX purpose and deemed-necessary inquiry limits track the subsection."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms require links."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The open-textured boundary of a purpose ‘related to’ Part IX administration or enforcement.",
+          "where": "Meaning outside this provision's text; no case material is in the packet.",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-276-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘shall forthwith apply’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister bears the application duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries the trigger (authorization under (1)), immediacy, Tax Court order, hearing officer, and inquiry."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Authorization under subsection (1) is the express ‘Where’ condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Tax Court is outside the in-block definition closure."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-276-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘has all the powers’ confers authority."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The appointed hearing officer is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It includes the inquiry link and powers under Inquiries Act ss. 4, 5 and 11."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The inquiry authorization and appointment conditions match ‘For the purposes of an inquiry authorized ... hearing officer appointed ... in relation thereto.’"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The incorporation of external powers is not an override phrase in the encoded scheme."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Inquiries Act provisions are named external closure items, not in-block definition rules."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The content of the incorporated commissioner powers.",
+          "where": "Inquiries Act ss. 4, 5 and 11, outside this block and not reproduced in the packet.",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-276-4-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘shall exercise’ imposes a duty on the hearing officer."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "It is the hearing officer appointed under (2)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves s. 4 powers and the investigator's choice of appropriate persons for the inquiry."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Appointment in relation to the inquiry and appropriateness for its conduct are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "This rule contains no numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears in the affirmative exercise clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The incorporated Inquiries Act is external; no in-block definition link is required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-276-4-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘shall not exercise the power to punish ... unless’ states a prohibition limited by an exception."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The hearing officer is expressly named as the person barred from exercising the power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures judicial certification, application, the matter disclosed, and notice of 24 hours or a judge-set shorter period."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prohibition operates if certification or required notice is absent; this is the De Morgan form of the statute's requirement for certification and notice together."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "24 hours is the statutory notice period; the amount record identifies its function."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The rule contains no numeric formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge sits on s. 276(4) and points to the punishment power in 276(3), matching ‘but ... shall not exercise the power to punish’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term requiring an in-block link is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-276-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘is entitled’ creates an entitlement, represented as permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person who gives evidence is the entitlement holder."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries both counsel representation and transcript on request to the Minister."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Evidence in an authorized inquiry and a request for the transcript are the stated conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No exception or override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definitions are invoked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-276-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘is entitled’ establishes the person's entitlement, represented as permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names the person whose affairs are investigated."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It includes presence and counsel throughout and the whole/part inquiry exception on application and prejudice ground."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The inquiry trigger and absence of a qualifying contrary order track ‘unless ... orders otherwise ... on the ground’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception is carried within the permission rule; no separate target rule is identified by the text."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The legal threshold for prejudice to the effective conduct of the inquiry.",
+          "where": "Case law outside the packet.",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-277-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘may make regulations’ confers a regulation-making power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Governor in Council is expressly named."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The summary omits the power to prescribe matters to be ‘determined’ by regulation in para (a), and para (e)'s ‘copy ... or of a prescribed part thereof’. Both are operative scope limbs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The seven listed paragraphs state powers, not conditions limiting their exercise."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is set by this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition link is required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-277-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision fixes when regulations take effect, so applicationGate fits the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘A regulation ... shall have effect’ states a rule about the Act's regulation, consistent with the house actor convention for scope rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It includes publication/later specified date, the ‘unless’ condition, all four grounds and the announcement-date limit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Retroactivity requires the regulation to provide otherwise and one of (a)-(d); the special announcement floor is separately recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or deadline is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision sets temporal effect and contains no edge-type override to another encoded rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Whether a regulation has a relieving effect only or corrects an ambiguous/deficient enactment contrary to the Part's objects.",
+          "where": "Application to a particular regulation and enactment outside this block's text.",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-277.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection defines ‘new harmonized value-added tax system’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition actor is the Act under the rule-shape convention."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The definition covers ‘amounts paid as or on account of that tax’ and provisions relating to ‘any such amounts, paid or deemed to be paid’; the statement reduces these to ‘amounts on account’ and omits the paid/deemed-paid qualification and ‘paid as’ limb."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions are attached to the definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The cited tax provisions are cross-references, not amounts to encode here."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This is a definition, not a computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The word ‘deemed’ describes amounts in the definition and does not create an override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This is the in-block definition target linked by the later rules; it has no dependency link of its own."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-277.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘may make regulations’ confers a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Governor in Council is expressly named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The six limbs cover transition rules, disclosure/tax consequences/penalties, deemed collection/payment, accounting, compliance and implementation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The transition-by-a-province scope is carried in the statement; the subsection lists regulatory subjects rather than conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 237 and tax provisions are references, not numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded by this power."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule links the defined new harmonized system it uses."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-277.1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection empowers the Governor in Council to make regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Governor in Council is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The summary covers (a)-(g), including province flexibility, amounts/rates, exclusions, non-payment circumstances, definition amendment and compliance."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provincial tax policy flexibility scope and participating-province limits appear in the statement; no further conditions are imposed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No prescribed rate or amount is fixed here; the power authorizes future regulations to prescribe them."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The defined system is linked as used in this provision."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-277.1-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘may make regulations’ confers power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Governor in Council is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three powers—adapt/modify, define terms, and disapply a provision or part—are summarized."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The implementation/application/administration/enforcement or provincial transition purpose is preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘does not apply’ describes a future regulation-making power and is not an enacted override edge in this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The defined system is linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "ETA-277.1-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "It gates the priority effect of a regulation on the stated declaration and conflict, within the applicationGate convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision states a scope/priority rule rather than assigning a personal actor; ‘the Act’ follows the definition/scope convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The condition that the regulation states it applies despite Part IX and the extent-of-conflict effect are captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulation's Part IX/system connection, express despite clause and actual conflict are all required by the text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding edge quotes ‘despite any provision of this Part’ and points to the expressly displaced Part IX provisions, outside this slice."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule links ‘new harmonized value-added tax system’ to ETA-277.1-1."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    }
+  ],
+  "aggregate": {
+    "fieldVerdicts": 152,
+    "wrong": {
+      "statement": 2
+    },
+    "contestable": {
+      "actor": 1,
+      "statement": 1
+    },
+    "missing": {},
+    "otherFieldsOk": true,
+    "escalations": 2,
+    "disagreementsWithPriorRuns": "The registry records only aggregate counts for the prior second reading; its raw per-field verdicts were not committed, so no complete field-by-field comparison is possible. The prior round-one correction to ETA-277.1-3 is reflected in the final text; this run finds that final statement adequate.",
+    "notChecked": [
+      {
+        "item": "French version",
+        "status": "Checked",
+        "detail": "Read the full official French sections 275, 276, 277 and 277.1; the s. 275(4) scope divergence is escalated."
+      },
+      {
+        "item": "case law",
+        "status": "Not checked",
+        "detail": "No case extracts were included in the packet; no case authority was used."
+      },
+      {
+        "item": "guidance divergence",
+        "status": "Not checked",
+        "detail": "No CRA or other administrative guidance was included in the packet."
+      },
+      {
+        "item": "provisions outside the closure",
+        "status": "Not checked",
+        "detail": "Inquiries Act ss. 4, 5 and 11; ETA s. 123(1) terms; and matters listed as the block's named gaps were not independently read beyond references in the packet."
+      },
+      {
+        "item": "versions after the pinned date",
+        "status": "Not checked",
+        "detail": "No later consolidation than lims:pit-date 2026-10-29 was reviewed."
+      }
+    ]
+  }
+}

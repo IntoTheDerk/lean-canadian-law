@@ -3,7 +3,7 @@
 -- (ss. 123-125.1 and the definitions they use in ss. 2, 125(7) and 248(1)).
 -- Lifted corporate conditions: ITA-123-1, ITA-123.1-SURTAX, ITA-125-3.2, ITA-125-5B, ITA-125-8.
 -- ITA-123.4-1B stays prose (findings #222, #224, #492).
--- Formulas and override edges are unchanged (findings #232 and #478 stay open).
+-- Formulas and other override edges are unchanged (finding #232 stays open; #478 fixed).
 import CaLaw.Rules
 
 set_option maxRecDepth 8192
@@ -469,17 +469,17 @@ def rule_ITA_125_5A : Rule :=
     sectionLabel := "125",
     kind := .definition,
     actor := "the Act",
-    statement := "Special rules for business limit, paragraph (a): notwithstanding subsections (2), (3) and (4), where a Canadian-controlled private corporation has more than one taxation year ending in the same calendar year and it is associated in two or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to paragraph (b), an amount equal to the lesser of (i) its business limit determined under subsection (3) or (4) for the first such taxation year and (ii) its business limit determined under subsection (3) or (4) for the particular taxation year. The typed formula carries the lesser.",
-    conditions := [],
+    statement := "Special rules for business limit, paragraph (a): notwithstanding subsections (2), (3) and (4), where a Canadian-controlled private corporation has more than one taxation year ending in the same calendar year and it is associated in two or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to paragraph (b), an amount equal to the lesser of (i) its business limit determined under subsection (3) or (4) for the first such taxation year and (ii) its business limit determined under subsection (3) or (4) for the particular taxation year. The typed formula carries the lesser: `blFirst` is the first corporation's business limit determined under subsection (3) or (4) for the first such taxation year, and `blPart` is its business limit determined under subsection (3) or (4) for the particular taxation year.",
+    conditions := ["The corporation is a CCPC that has more than one taxation year ending in the same calendar year", "The corporation is associated in 2 or more of those taxation years with another CCPC that has a taxation year ending in that calendar year", "Applies to each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year", "Subject to paragraph 125(5)(b)"],
     overrides := [
-      { kind := .notwithstanding, target := "125(2)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "One quoted phrase carries the three edges to subsections (2), (3) and (4); the full note sits on this first edge." },
+      { kind := .notwithstanding, target := "125(2)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "The subsection 125(5) chapeau introduces paragraph (a) and carries three edges to subsections (2), (3) and (4); the full note sits on this first edge." },
       { kind := .notwithstanding, target := "125(3)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "" },
       { kind := .notwithstanding, target := "125(4)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "" },
       { kind := .subjectTo, target := "125(5)(b)", targetEncoded := false, words := "subject to the application of paragraph 125(5)(b)", note := "The target is the sibling paragraph of the same subsection; no rule in the slice carries provision 125(5)(b) (ITA-125-5B carries 125(5)), so the edge is marked unencoded." },
     ],
-    quote := "where a Canadian-controlled private corporation (in this paragraph referred to as the “first corporation”) has more than one taxation year ending in the same calendar year and it is associated in 2 or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to the application of paragraph 125(5)(b), an amount equal to the lesser of",
+    quote := "Notwithstanding subsections (2), (3) and (4), (a) where a Canadian-controlled private corporation (in this paragraph referred to as the “first corporation”) has more than one taxation year ending in the same calendar year and it is associated in 2 or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to the application of paragraph 125(5)(b), an amount equal to the lesser of",
     formula := some (Expr.lesser (Expr.var "blFirst") (Expr.var "blPart")),
-    amounts := [],
+    amounts := [("minimum associated taxation years in calendar year", ⟨2, 1⟩)],
     defLinks := ["ITA-125-7-CCPC", "ITA-125-2"] }
 
 def rule_ITA_125_5B : Rule :=
@@ -490,7 +490,11 @@ def rule_ITA_125_5B : Rule :=
     actor := "the Act",
     statement := "Special rules for business limit, paragraph (b): where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, its business limit for the year is that proportion of its business limit for the year determined without reference to this paragraph that the number of days in the year is of 365. The typed formula carries the proportion over the constant 365.",
     conditions := ["The taxation year is less than 51 weeks"],
-    overrides := [],
+    overrides := [
+      { kind := .notwithstanding, target := "125(2)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "One quoted phrase carries the three edges to subsections (2), (3) and (4) from the shared s. 125(5) chapeau; the full note sits on this first edge." },
+      { kind := .notwithstanding, target := "125(3)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "" },
+      { kind := .notwithstanding, target := "125(4)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "" },
+    ],
     quote := "where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, its business limit for the year is that proportion of its business limit for the year determined without reference to this paragraph that the number of days in the year is of 365",
     formula := some (Expr.mul (Expr.var "busLimit") (Expr.rate ⟨1, 365⟩ (Expr.var "days"))),
     amounts := [("days in a full year", ⟨365, 1⟩)],
@@ -923,9 +927,12 @@ theorem combo_edge_2 : edgeExists rules "ITA-125-3" "125(2)" .notwithstanding = 
 theorem combo_edge_3 : edgeExists rules "ITA-125-5A" "125(2)" .notwithstanding = true := by decide
 theorem combo_edge_4 : edgeExists rules "ITA-125-5A" "125(3)" .notwithstanding = true := by decide
 theorem combo_edge_5 : edgeExists rules "ITA-125-5A" "125(4)" .notwithstanding = true := by decide
-theorem combo_edge_6 : edgeExists rules "ITA-125-5.1" "125(2)" .notwithstanding = true := by decide
-theorem combo_edge_7 : edgeExists rules "ITA-125-5.1" "125(5)" .notwithstanding = true := by decide
-theorem combo_edge_8 : edgeExists rules "ITA-125-6.2" "this section" .notwithstanding = true := by decide
+theorem combo_edge_6 : edgeExists rules "ITA-125-5B" "125(2)" .notwithstanding = true := by decide
+theorem combo_edge_7 : edgeExists rules "ITA-125-5B" "125(3)" .notwithstanding = true := by decide
+theorem combo_edge_8 : edgeExists rules "ITA-125-5B" "125(4)" .notwithstanding = true := by decide
+theorem combo_edge_9 : edgeExists rules "ITA-125-5.1" "125(2)" .notwithstanding = true := by decide
+theorem combo_edge_10 : edgeExists rules "ITA-125-5.1" "125(5)" .notwithstanding = true := by decide
+theorem combo_edge_11 : edgeExists rules "ITA-125-6.2" "this section" .notwithstanding = true := by decide
 
 /-- Whole dollars as an amount, for the golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n

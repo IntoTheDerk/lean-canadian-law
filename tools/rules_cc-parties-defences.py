@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-# Drafter: Muse Spark (Meta)
-# Reader: Muse Spark (separate run, blind bilingual second reading;
-# same family as the drafter, so the reading stands as a second
-# reading and earns no cross-family credit)
+# Drafter: Anthropic Claude, Muse Spark
+# Reader: Anthropic Claude, Muse Spark (separate pass, second
+# reading of the lifted fields only; same family as the drafter,
+# so the reading stands as a second reading and earns no
+# cross-family credit)
 """Rules block cc-parties-defences: Criminal Code (C-46), parties to
 offences, counselling, accessories, attempts, organization liability,
 self-induced extreme intoxication, defence of person factors, defence
@@ -26,10 +27,15 @@ remaining provision in the scope: ss. 22(2), 22.1, 22.2, 23(1),
 46(4). Section 23(2) is repealed and carries no rule.
 
 No provision in this sub-block computes a numeric amount; no rule
-carries a typed formula and no fact patterns are owed. Prose
-conditions in `conditions` (32 conditions across 12 rules) are
-recorded as marked debt under Design Plan v2 until Stage 4
-Criminal Code domain structures land.
+carries a typed formula and no fact patterns are owed. Lift (claim
+issue #1042): all 32 prose conditions across the 12 conditional
+rules now also carry typed CcPdCond predicates over CcPdCase
+(zero string atoms; this block has no numeric thresholds, so every
+condition is a boolean combination of CcPdFact atoms). Evaluative
+standards the text states in words (marked departure from a
+standard of care, reasonableness) are carried as fact atoms; their
+case-law content stays in the rules' statements, as before, and
+is named as remaining debt in the lift pull request.
 
 Marked gaps (definition closure = 12 terms: 5 encoded in-block,
 1 relied on from pilot-cc, 6 named gaps):
@@ -983,6 +989,202 @@ def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+
+CCPD_FACTS = {
+    "counselsAnotherToBeParty",
+    "otherCommitsOffenceInConsequenceOfCounselling",
+    "knewOrOughtToHaveKnownOffenceLikely",
+    "offenceRequiresProofOfNegligence",
+    "representativePartyWithinAuthority",
+    "seniorOfficerMarkedlyDepartsStandardOfCare",
+    "offenceRequiresProofOfFaultOtherThanNegligence",
+    "intentAtLeastInPartToBenefitOrganization",
+    "seniorOfficerPartyWithinAuthority",
+    "seniorOfficerDirectsWorkOfRepresentatives",
+    "seniorOfficerFailsToStopRepresentative",
+    "knowsOtherHasBeenPartyToOffence",
+    "receivesComfortsOrAssistsToEnableEscape",
+    "intentToCommitOffence",
+    "actOrOmissionToCarryOutIntention",
+    "offenceWithin33_1_3",
+    "lacksGeneralIntentOrVoluntarinessByExtremeIntoxication",
+    "allOtherElementsOfOffencePresent",
+    "markedDepartureBeforeExtremeIntoxication",
+    "beliefOnReasonableGroundsPeaceablePossession",
+    "beliefOnReasonableGroundsOtherEnteringTakingOrDamaging",
+    "actForPurposeOfPreventingOrRetaking",
+    "actReasonableInCircumstances",
+    "possessorHasNoClaimOfRight",
+    "otherEntitledToPossessionByLaw",
+    "otherActingUnderLawInAdministrationOrEnforcement",
+    "beliefOnReasonableGroundsOtherActingUnlawfully",
+    "forceUsedByWayOfCorrection",
+    "forceTowardPupilOrChildUnderCare",
+    "forceDoesNotExceedReasonable",
+    "operationForBenefitOfPerson",
+    "operationWithReasonableCareAndSkill",
+    "reasonableToPerformOperation",
+    "treasonToConspire",
+}
+
+
+def pf(x):
+    return {"hasFact": x}
+
+
+def pand(a, b):
+    return {"and": [a, b]}
+
+
+def por(a, b):
+    return {"or": [a, b]}
+
+
+def pnot(a):
+    return {"not": a}
+
+
+def pall(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = pand(res, x)
+    return res
+
+
+def pany(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = por(res, x)
+    return res
+
+
+# Stage 4a typed CcPdCond predicates for all 12 conditional rules
+# (32 prose condition entries, 0 string atoms).
+CCPD_CONDS = {
+    "CC-22-2": pall(
+        pf("counselsAnotherToBeParty"),
+        pf("otherCommitsOffenceInConsequenceOfCounselling"),
+        pf("knewOrOughtToHaveKnownOffenceLikely"),
+    ),
+    "CC-22.1-NEGL": pall(
+        pf("offenceRequiresProofOfNegligence"),
+        pf("representativePartyWithinAuthority"),
+        pf("seniorOfficerMarkedlyDepartsStandardOfCare"),
+    ),
+    "CC-22.2-FAULT": pall(
+        pf("offenceRequiresProofOfFaultOtherThanNegligence"),
+        pf("intentAtLeastInPartToBenefitOrganization"),
+        pany(
+            pf("seniorOfficerPartyWithinAuthority"),
+            pf("seniorOfficerDirectsWorkOfRepresentatives"),
+            pf("seniorOfficerFailsToStopRepresentative"),
+        ),
+    ),
+    "CC-23-1": pand(
+        pf("knowsOtherHasBeenPartyToOffence"),
+        pf("receivesComfortsOrAssistsToEnableEscape"),
+    ),
+    "CC-24-1": pand(
+        pf("intentToCommitOffence"),
+        pf("actOrOmissionToCarryOutIntention"),
+    ),
+    "CC-33.1-1": pall(
+        pf("offenceWithin33_1_3"),
+        pf("lacksGeneralIntentOrVoluntarinessByExtremeIntoxication"),
+        pf("allOtherElementsOfOffencePresent"),
+        pf("markedDepartureBeforeExtremeIntoxication"),
+    ),
+    "CC-35-1": pall(
+        pf("beliefOnReasonableGroundsPeaceablePossession"),
+        pf("beliefOnReasonableGroundsOtherEnteringTakingOrDamaging"),
+        pf("actForPurposeOfPreventingOrRetaking"),
+        pf("actReasonableInCircumstances"),
+    ),
+    "CC-35-2": pand(
+        pf("possessorHasNoClaimOfRight"),
+        pf("otherEntitledToPossessionByLaw"),
+    ),
+    "CC-35-3": pand(
+        pf("otherActingUnderLawInAdministrationOrEnforcement"),
+        pnot(pf("beliefOnReasonableGroundsOtherActingUnlawfully")),
+    ),
+    "CC-43": pall(
+        pf("forceUsedByWayOfCorrection"),
+        pf("forceTowardPupilOrChildUnderCare"),
+        pf("forceDoesNotExceedReasonable"),
+    ),
+    "CC-45": pall(
+        pf("operationForBenefitOfPerson"),
+        pf("operationWithReasonableCareAndSkill"),
+        pf("reasonableToPerformOperation"),
+    ),
+    "CC-46-4": pf("treasonToConspire"),
+}
+
+COND_CASES = [
+    ("cond_ccpd_22_2_true", "evalRuleCcPdCond rule_CC_22_2 { facts := [.counselsAnotherToBeParty, .otherCommitsOffenceInConsequenceOfCounselling, .knewOrOughtToHaveKnownOffenceLikely] } = true"),
+    ("cond_ccpd_22_2_no_knowledge_false", "evalRuleCcPdCond rule_CC_22_2 { facts := [.counselsAnotherToBeParty, .otherCommitsOffenceInConsequenceOfCounselling] } = false"),
+    ("cond_ccpd_22_1_negl_true", "evalRuleCcPdCond rule_CC_22_1_NEGL { facts := [.offenceRequiresProofOfNegligence, .representativePartyWithinAuthority, .seniorOfficerMarkedlyDepartsStandardOfCare] } = true"),
+    ("cond_ccpd_22_1_negl_no_departure_false", "evalRuleCcPdCond rule_CC_22_1_NEGL { facts := [.offenceRequiresProofOfNegligence, .representativePartyWithinAuthority] } = false"),
+    ("cond_ccpd_22_1_negl_fault_offence_false", "evalRuleCcPdCond rule_CC_22_1_NEGL { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .representativePartyWithinAuthority, .seniorOfficerMarkedlyDepartsStandardOfCare] } = false"),
+    ("cond_ccpd_22_2_fault_branch_a_true", "evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .intentAtLeastInPartToBenefitOrganization, .seniorOfficerPartyWithinAuthority] } = true"),
+    ("cond_ccpd_22_2_fault_branch_b_true", "evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .intentAtLeastInPartToBenefitOrganization, .seniorOfficerDirectsWorkOfRepresentatives] } = true"),
+    ("cond_ccpd_22_2_fault_branch_c_true", "evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .intentAtLeastInPartToBenefitOrganization, .seniorOfficerFailsToStopRepresentative] } = true"),
+    ("cond_ccpd_22_2_fault_no_branch_false", "evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .intentAtLeastInPartToBenefitOrganization] } = false"),
+    ("cond_ccpd_22_2_fault_no_benefit_intent_false", "evalRuleCcPdCond rule_CC_22_2_FAULT { facts := [.offenceRequiresProofOfFaultOtherThanNegligence, .seniorOfficerPartyWithinAuthority] } = false"),
+    ("cond_ccpd_23_1_true", "evalRuleCcPdCond rule_CC_23_1 { facts := [.knowsOtherHasBeenPartyToOffence, .receivesComfortsOrAssistsToEnableEscape] } = true"),
+    ("cond_ccpd_23_1_no_knowledge_false", "evalRuleCcPdCond rule_CC_23_1 { facts := [.receivesComfortsOrAssistsToEnableEscape] } = false"),
+    ("cond_ccpd_24_1_true", "evalRuleCcPdCond rule_CC_24_1 { facts := [.intentToCommitOffence, .actOrOmissionToCarryOutIntention] } = true"),
+    ("cond_ccpd_24_1_intent_only_false", "evalRuleCcPdCond rule_CC_24_1 { facts := [.intentToCommitOffence] } = false"),
+    ("cond_ccpd_33_1_1_true", "evalRuleCcPdCond rule_CC_33_1_1 { facts := [.offenceWithin33_1_3, .lacksGeneralIntentOrVoluntarinessByExtremeIntoxication, .allOtherElementsOfOffencePresent, .markedDepartureBeforeExtremeIntoxication] } = true"),
+    ("cond_ccpd_33_1_1_no_departure_false", "evalRuleCcPdCond rule_CC_33_1_1 { facts := [.offenceWithin33_1_3, .lacksGeneralIntentOrVoluntarinessByExtremeIntoxication, .allOtherElementsOfOffencePresent] } = false"),
+    ("cond_ccpd_33_1_1_outside_scope_false", "evalRuleCcPdCond rule_CC_33_1_1 { facts := [.lacksGeneralIntentOrVoluntarinessByExtremeIntoxication, .allOtherElementsOfOffencePresent, .markedDepartureBeforeExtremeIntoxication] } = false"),
+    ("cond_ccpd_35_1_true", "evalRuleCcPdCond rule_CC_35_1 { facts := [.beliefOnReasonableGroundsPeaceablePossession, .beliefOnReasonableGroundsOtherEnteringTakingOrDamaging, .actForPurposeOfPreventingOrRetaking, .actReasonableInCircumstances] } = true"),
+    ("cond_ccpd_35_1_unreasonable_act_false", "evalRuleCcPdCond rule_CC_35_1 { facts := [.beliefOnReasonableGroundsPeaceablePossession, .beliefOnReasonableGroundsOtherEnteringTakingOrDamaging, .actForPurposeOfPreventingOrRetaking] } = false"),
+    ("cond_ccpd_35_2_gate_true", "evalRuleCcPdCond rule_CC_35_2 { facts := [.possessorHasNoClaimOfRight, .otherEntitledToPossessionByLaw] } = true"),
+    ("cond_ccpd_35_2_claim_of_right_false", "evalRuleCcPdCond rule_CC_35_2 { facts := [.otherEntitledToPossessionByLaw] } = false"),
+    ("cond_ccpd_35_3_gate_true", "evalRuleCcPdCond rule_CC_35_3 { facts := [.otherActingUnderLawInAdministrationOrEnforcement] } = true"),
+    ("cond_ccpd_35_3_unless_belief_unlawful_false", "evalRuleCcPdCond rule_CC_35_3 { facts := [.otherActingUnderLawInAdministrationOrEnforcement, .beliefOnReasonableGroundsOtherActingUnlawfully] } = false"),
+    ("cond_ccpd_35_3_not_law_enforcement_false", "evalRuleCcPdCond rule_CC_35_3 { facts := [] } = false"),
+    ("cond_ccpd_43_true", "evalRuleCcPdCond rule_CC_43 { facts := [.forceUsedByWayOfCorrection, .forceTowardPupilOrChildUnderCare, .forceDoesNotExceedReasonable] } = true"),
+    ("cond_ccpd_43_excessive_false", "evalRuleCcPdCond rule_CC_43 { facts := [.forceUsedByWayOfCorrection, .forceTowardPupilOrChildUnderCare] } = false"),
+    ("cond_ccpd_45_true", "evalRuleCcPdCond rule_CC_45 { facts := [.operationForBenefitOfPerson, .operationWithReasonableCareAndSkill, .reasonableToPerformOperation] } = true"),
+    ("cond_ccpd_45_no_reasonable_care_false", "evalRuleCcPdCond rule_CC_45 { facts := [.operationForBenefitOfPerson, .reasonableToPerformOperation] } = false"),
+    ("cond_ccpd_46_4_true", "evalRuleCcPdCond rule_CC_46_4 { facts := [.treasonToConspire] } = true"),
+    ("cond_ccpd_46_4_false", "evalRuleCcPdCond rule_CC_46_4 { facts := [] } = false"),
+]
+
+
+def render_ccpd_cond(c):
+    (k, v), = c.items()
+    if k == "hasFact":
+        return f"CcPdCond.hasFact .{v}"
+    if k == "not":
+        return f"CcPdCond.not ({render_ccpd_cond(v)})"
+    a, b = v
+    return f"CcPdCond.{k} ({render_ccpd_cond(a)}) ({render_ccpd_cond(b)})"
+
+
+def check_ccpd_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed ccPdCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "hasFact":
+        if v not in CCPD_FACTS:
+            failures.append(f"{rid}: unknown CcPdFact {v!r}")
+    elif k == "not":
+        check_ccpd_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_ccpd_cond(v[0], rid, failures)
+        check_ccpd_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown ccPdCond node {k!r}")
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append(
@@ -1044,7 +1246,13 @@ def render(rules, labels, definition_ids, path):
         lines.append("    formula := none,")
         lines.append("    amounts := [],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("ccPdCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(
+                f"    ccPdCond := some ({render_ccpd_cond(r['ccPdCond'])}) }}"
+            )
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1075,6 +1283,13 @@ def render(rules, labels, definition_ids, path):
         )
     lines.append("")
     for name, stmt in GOLDEN:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(
+        "theorem all_conditional_rules_lifted : "
+        "rules.all (fun r => r.conditions.isEmpty || r.ccPdCond.isSome) = true := by decide"
+    )
+    for name, stmt in COND_CASES:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.PartiesDefences")
@@ -1136,6 +1351,14 @@ def main():
                     f"{r['id']}: defLink {link} is not an encoded "
                     f"definition rule"
                 )
+        dc = CCPD_CONDS.get(r["id"])
+        r["ccPdCond"] = dc
+        if dc is not None:
+            check_ccpd_cond(dc, r["id"], failures)
+        elif r["conditions"]:
+            failures.append(
+                f"{r['id']}: conditional rule missing ccPdCond"
+            )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -1150,6 +1373,8 @@ def main():
         f"{total_edges} override edges ({encoded_edges} encoded, "
         f"{unencoded_edges} unencoded), "
         f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+        f"{sum(1 for r in rules if r.get('ccPdCond') is not None)} lifted conditions "
+        f"({len(COND_CASES)} cond cases + coverage theorem), "
         f"rendered PartiesDefences.lean"
     )
     if failures:
@@ -1158,7 +1383,7 @@ def main():
             print(" -", x)
         sys.exit(1)
     print(
-        "all quote, override-words, section, and defLink checks pass"
+        "all quote, override-words, section, defLink, and ccPdCond checks pass"
     )
 
 

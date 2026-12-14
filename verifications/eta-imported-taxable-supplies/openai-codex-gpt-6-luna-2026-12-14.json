@@ -1,0 +1,1311 @@
+{
+  "run": {
+    "role": "independent lawyer agent, cross-family judge",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-14",
+    "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French E-15.xml; lims:pit-date 2026-10-29, lims:current-date 2026-10-29",
+    "packet": "results/eta-imported-taxable-supplies-rules.json; official EN/FR E-15 XML; docs/rule-shape.md; docs/error-patterns.md; golden cases and local rule/definition/override neighbourhoods",
+    "statementHash": "stmt-4f0fd5bf",
+    "drafter": "Anthropic Claude / Muse Spark, recorded in docs/rules-blocks.json on main in the block notes and prior verification record",
+    "layer": "cross-family-judge",
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date (lims:pit-date 2026-10-29)",
+      "Lean compilation: the shared LeanLawBar Lake slot was occupied by a build in another worktree; no concurrent build was launched"
+    ]
+  },
+  "mechanical": {
+    "golden": "PASS: python3 tools/check_golden.py --committed-only; all committed-file golden expectations reproduced.",
+    "counts": "PASS: python3 tools/check_counts.py; counts.json agrees with recountable CSVs.",
+    "accounting": "8 residual trigger flags; all eight are the documented and adjudicated residuals in the block notes: ITS-217-ITS and ITS-217-PD classification 'deemed' mentions; ITS-217.1-4 branch-test 'does not apply'; ITS-220-4 and ITS-220-5 purpose deemings whose edges begin at the flagged phrases. No unexplained accounting flag.",
+    "comparators": "PASS: 6 formula rules, 0 unaccounted items in EN/FR.",
+    "boundary": "Generated suite: 12 theorems over 6 formula rules. The formulas contain no literal thresholds or comparator nodes; generated points are all-zero/all-rich. Lean evaluation could not be run because the global Lake build slot remained occupied by another worktree."
+  },
+  "rules": [
+    {
+      "rule": "ITS-217-CA",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "evidence": {
+        "statement": "EN §217: \"The following definitions apply in this Division\"; FR: \"Les définitions qui suivent s’appliquent à la présente section\". The statement chooses Division IV and does not preserve this bilingual scope divergence."
+      },
+      "bilingual": "diverge; shared legal scope escalated"
+    },
+    {
+      "rule": "ITS-217-CC",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-DUTY",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-EMP",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-EC",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "wrong",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "statement": "EN §217 defines A as the amount \"allowed as a deduction, an allowance or an allocation for a reserve\" and reasonably applicable to a Canadian activity; the rule compresses this as a deductible portion.",
+        "formula": "EN: \"the formula A – B\"; FR: \"formule suivante : A – B\". Encoded excess(A,B) floors the subtraction at zero, which the text does not direct."
+      },
+      "bilingual": "agree on A–B; semantic mismatch is encoded",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "external charge for a specified year of a qualifying taxpayer in respect of an outlay or expense described in any of paragraphs 217.1(2)(a) to (c)",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`), which is defined in s. 217.1(1) and used throughout this definition, and `ITS-217.1-2` (referenced via `paragraphs 217.1(2)(a) to (c)`)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217-ITS",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "evidence": {
+        "statement": "The definition’s b.2 and b.3 concern continuous-transmission commodities and b.11 a successor/renewed lease; the summary compresses these as drop-shipment and related tangible-property supplies while marking detailed criteria as prose debt."
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-LOAD",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "wrong"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "loading means any part of the value of the consideration for a supply of a financial service that is attributable to administrative expenses",
+          "independentReason": "Includes `ITS-217-PD` (`permitted deduction`), which does not appear anywhere in the statutory text of `loading` (the cross-reference runs only from `permitted deduction` para. (k) to `loading`)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217-MRT",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-PD",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "contestable",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "statement": "The definition contains restrictions/exclusions in paras. (e), (f), (g), (j), and the detailed k/k.1/k.2/l limbs not expressed in the summary; the statement does mark partial coverage/prose debt.",
+        "amounts": "Para. (k.1) requires fees to include \"99% or more\"; 99/100 is the right value, but the amounts field carries no comparator."
+      },
+      "bilingual": "agree on 99% threshold",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "the margin for risk transfer of the policy of reinsurance",
+          "independentReason": "Omits three s. 217 definitions used in the text — `ITS-217-DUTY` (`employee’s duties` in para. (f)), `ITS-217-MRT` (`margin for risk transfer` in para. (k.1)(iii)(B)(II)), and `ITS-217-QC` (`definition qualifying consideration` in para. (k.1)(iv)(B)) — as well as `ITS-217.1-1` (`qualifying taxpayer`), `ITS-217.1-2` (`makes an outlay, or incurs an expense, outside Canada` in para. (k.2)), and `ITS-217.1-3` (`series of transactions` in para. (e))."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217-QCOMP",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-QC",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "wrong",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "statement": "B includes \"a cost to a qualifying establishment\" or a redistributed share of profit; the summary compresses this special derivative cost/profit limb.",
+        "formula": "EN: \"formula A – B\"; FR likewise states A – B. Encoded excess(A,B) adds a zero floor not stated in the text."
+      },
+      "bilingual": "agree on A–B; semantic mismatch is encoded",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "qualifying consideration for a specified year of a qualifying taxpayer in respect of an outlay made, or expense incurred, outside Canada",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`) and `ITS-217.1-2` (`outlay made, or expense incurred, outside Canada`), both defined in s. 217.1 and used in the chapeau and body of this definition."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217-QE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-QI",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-QS",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-SALS",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "made to a qualifying taxpayer as part of a transaction or series of transactions in which all participants deal at arm’s length with the qualifying taxpayer.",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`) and `ITS-217.1-3` (`series of transactions`), both defined in s. 217.1 and used in this definition."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217-SDS",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "wrong",
+        "conditions": "wrong",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "evidence": {
+        "statement": "§217 requires \"(b) ... all or substantially all of the value of the consideration\" to be attributable to specified margin/employee amounts and non-loading amounts; the rule states only the para. (a) supply description.",
+        "conditions": "The same quoted para. (b) condition is absent from conditions, which is empty."
+      },
+      "bilingual": "agree; French carries the same test",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "(i)any error or profit margin, or employee compensation or benefits, reasonably attributable to the supply, and(ii)amounts that are not loading.",
+          "independentReason": "Refers to 'the amounts in subparagraphs (i) and (ii) of para. (b) of the definition' without stating their operative substance (error or profit margin, employee compensation or benefits reasonably attributable to the supply, and amounts that are not loading) or explicitly marking them as prose debt."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217-SFS",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "specified financial service means a financial service supplied to a qualifying taxpayer by an agent, salesperson or broker",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`), which is defined in s. 217.1(1) and used in this definition."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217-SNALS",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "made to a qualifying taxpayer as part of a transaction or series of transactions in which any participant does not deal at arm’s length with the qualifying taxpayer.",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`) and `ITS-217.1-3` (`series of transactions`), both defined in s. 217.1 and used in this definition."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217-SY",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217-TS",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree; both define a country-level or subdivision statute imposing a generally applicable income/profits tax"
+    },
+    {
+      "rule": "ITS-217-TXN",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-217.1-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "wrong",
+        "conditions": "wrong",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "evidence": {
+        "statement": "§217.1(1)(b)(iii) adds \"where a majority of the persons having beneficial ownership of the person’s property in Canada are resident in Canada\"; FR confirms the majority beneficial-ownership test. The statement omits it.",
+        "conditions": "The same expressly quoted majority-residency prerequisite is absent from conditions."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "(iii)where a majority of the persons having beneficial ownership of the person’s property in Canada are resident in Canada, carries on, engages in or conducts an activity in Canada",
+          "independentReason": "Omits the 'For the purposes of this Division' scope, reduces 'carries on, engages in or conducts an activity' to 'carries on an activity', and abbreviates subparagraph (b)(iii) to 'in the subpara. (iii) ownership case' without stating the majority Canadian-resident beneficial ownership condition or marking it as prose debt."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.1-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "statement": "The statement expressly limits itself to paragraph structure and identifies detailed criteria as prose debt; this is a marked partial coverage gap, not a complete criteria encoding."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "an outlay made, or expense incurred, by a qualifying taxpayer in respect of",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`), which is defined in s. 217.1(1) and used throughout paragraphs (a), (c), (d), and (e)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.1-3",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree; related transactions contemplated by the series are included in both texts"
+    },
+    {
+      "rule": "ITS-217.1-4",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "statement": "The rule marks the criteria as prose debt, but §217.1(4) gives criteria and exclusions, including \"the part of the amount is not\" followed by (b)(i)–(iv). The condition tests include nested election/treaty/taxing-country tests.",
+        "conditions": "Conditions are empty despite the quoted statutory criteria and carve-outs."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "between a particular qualifying establishment of a qualifying taxpayer in Canada and another qualifying establishment of the qualifying taxpayer in a particular country other than Canada",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`), which is defined in s. 217.1(1) and used throughout the chapeau and paragraphs (a) and (b)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.1-5",
+      "fields": {
+        "kind": "wrong",
+        "actor": "ok",
+        "statement": "wrong",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "contestable",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "kind": "The chapeau says \"the following rules apply\" and then repeatedly deems separate enterprises, supplies and dealings; definition/computation is also a recognized shape convention.",
+        "statement": "The text makes three deemings, including distinct enterprises with identical/similar activities and wholly independent dealings; the current statement gives only the first deeming in part.",
+        "overrides": "The text creates three deeming results; target descriptions for the hypothetical activities/dealings omit parts of those results."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "kind": {
+          "statutoryAnchor": "For the purposes of applying paragraph (4)(a) in respect of a particular qualifying establishment of a qualifying taxpayer in a country other than Canada and another qualifying establishment of the qualifying taxpayer in Canada, the following rules apply:",
+          "independentReason": "Encoded as `applicationGate`, but s. 217.1(5) does not gate or condition when another rule applies; it is an unconditional set of three deeming rules for applying para. (4)(a). Under rule-shape.md, deeming rules carry kind `definition` (as encoded for s. 217.1(3))."
+        },
+        "defLinks": {
+          "statutoryAnchor": "the particular qualifying establishment is deemed to be a distinct and separate enterprise from the qualifying taxpayer",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`), which is defined in s. 217.1(1) and used throughout this subsection."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.1-6",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "contestable",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "amounts": "The recorded 0 threshold reflects the trigger \"greater than zero\" as amount metadata; it is unclear whether the amount field intends to encode a prose comparator."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "the following rules apply for the purpose of determining an input tax credit or an eligible amount, as defined in subsection 261.01(1), of the qualifying taxpayer:",
+          "independentReason": "Refers to 'a qualifying expenditure amount' without stating that it means qualifying consideration or an external charge in respect of an outlay made or expense incurred outside Canada, omits 'without having become payable' (included in conditions), and omits the express statutory purpose limitation ('for the purpose of determining an input tax credit or an eligible amount, as defined in subsection 261.01(1), of the qualifying taxpayer')."
+        },
+        "defLinks": {
+          "statutoryAnchor": "of qualifying consideration, or of an external charge, of a qualifying taxpayer in respect of an outlay made, or expense incurred, outside Canada",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`) and `ITS-217.1-2` (`outlay made, or expense incurred, outside Canada`), both defined in s. 217.1 and used in the chapeau."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.1-7",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "missing",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "conditions": "Section 217.1(7) requires internal tax to be payable/paid and says \"the internal charge is determined based in whole or in part on the inclusion of an outlay made, or an expense incurred, outside Canada\"; conditions are empty."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "the following rules apply for the purpose of determining an input tax credit or an eligible amount, as defined in subsection 261.01(1), of the qualifying taxpayer:",
+          "independentReason": "Omits 'without having become payable', omits the express statutory purpose limitation ('for the purpose of determining an input tax credit or an eligible amount, as defined in subsection 261.01(1), of the qualifying taxpayer'), and softens 'can reasonably be attributed' to 'the attributable portion'."
+        },
+        "overrides": {
+          "statutoryAnchor": "and the attributed tax is deemed to have become payable at the time the internal tax becomes payable by the qualifying taxpayer or is paid by the qualifying taxpayer without having become payable",
+          "independentReason": "Misses the fourth deeming in s. 217.1(7) — the second deeming in para. (b), which deems the attributed tax to have become payable at the time the internal tax becomes payable or is paid without having become payable. Under rule-shape.md, every deeming in a provision requires its own `deeming` edge."
+        },
+        "defLinks": {
+          "statutoryAnchor": "in respect of an internal charge becomes payable by a qualifying taxpayer, or is paid by the qualifying taxpayer without having become payable, and the internal charge is determined based in whole or in part on the inclusion of an outlay made, or an expense incurred, outside Canada by the qualifying taxpayer",
+          "independentReason": "Omits `ITS-217.1-1` (`qualifying taxpayer`), `ITS-217.1-2` (`outlay made, or an expense incurred, outside Canada`), and `ITS-217.1-4` (`internal charge`), all defined in s. 217.1 and used in this subsection."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.1-8",
+      "fields": {
+        "kind": "wrong",
+        "actor": "ok",
+        "statement": "wrong",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "missing",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "statement": "The statement covers (a) but omits (b): \"in respect of internal property or an internal service, the reference in that section to ‘property or a service’ is to be read as a reference to ‘internal property or an internal service’\".",
+        "defLinks": "Paragraphs 217.1(6)(a) and (7)(a) are expressly referenced; no definition links are recorded.",
+        "overrides": "the reference in that section to “property or a service” is to be read as a reference to “attributable property or an attributable service”"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "kind": {
+          "statutoryAnchor": "For the purpose of determining an input tax credit of a qualifying taxpayer under section 169",
+          "independentReason": "Encoded as `applicationGate`, but s. 217.1(8) does not establish a gating condition for when s. 169 applies; it is an unconditional statutory reading/substitution rule directing how a phrase in s. 169 is to be read for ITCs of a qualifying taxpayer, closer to `definition` under rule-shape.md."
+        },
+        "overrides": {
+          "statutoryAnchor": "the reference in that section to “property or a service” is to be read as a reference to “attributable property or an attributable service, within the meaning of those terms in paragraph 217.1(6)(a)”",
+          "independentReason": "`overrides` is empty (`[]`), omitting two `deeming` edges (for paras. (a) and (b)) where s. 217.1(8) directs that the reference in s. 169 to 'property or a service' is to be read as a reference to attributable property/service or internal property/service."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.2-1",
+      "fields": {
+        "kind": "contestable",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "kind": "The taxpayer \"may elect\"; this is a permission to choose under the rule-shape definition, rather than a power authorizing action on the world."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "A qualifying taxpayer that is resident in Canada may elect",
+          "independentReason": "Links 'specified year' (ITS-217-SY) but omits 'qualifying taxpayer', a Division IV defined term (s. 217.1(1)) within the block scope."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.2-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "statement": "Paragraph (c) applies \"for all specified years\" during the election; paragraph (d) requires filing by the return due date under s. 219, rather than a generic filing day."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "in determining the internal charges for all specified years of the qualifying taxpayer",
+          "independentReason": "Links 'specified year' (ITS-217-SY) but omits Division IV defined terms 'qualifying taxpayer' and 'internal charge' (s. 217.1)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.2-3",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "An election made under subsection (1) by a qualifying taxpayer shall become effective on the first day of the specified year set out in the form.",
+          "independentReason": "Omits 'qualifying taxpayer' (used in EN text and defined in Division IV, s. 217.1(1))."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.2-4",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "An election made under subsection (1) by a qualifying taxpayer ceases to have effect on the earlier of",
+          "independentReason": "Omits 'qualifying taxpayer' (defined in Division IV, s. 217.1(1))."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.2-5",
+      "fields": {
+        "kind": "contestable",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "amounts": "contestable",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "kind": "The taxpayer \"may revoke\" an election, which is permissive under rule-shape rather than a power over another actor.",
+        "amounts": "The two-year period is present as metadata, though it is also a condition in the prose rule."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "conditions": {
+          "statutoryAnchor": "by filing in prescribed manner with the Minister a notice of revocation in prescribed form containing prescribed information not later than the day on which the revocation is to become effective.",
+          "independentReason": "Leaves conditions empty despite three express statutory conditions: prior s. 217.2(1) election, specified year starting at least two years after election took effect, and timely filing of prescribed notice of revocation with prescribed information to the Minister not later than the effective date."
+        },
+        "defLinks": {
+          "statutoryAnchor": "A qualifying taxpayer that has made an election under subsection (1) may revoke the election",
+          "independentReason": "Omits 'qualifying taxpayer' (defined in Division IV, s. 217.1(1))."
+        }
+      }
+    },
+    {
+      "rule": "ITS-217.2-6",
+      "fields": {
+        "kind": "wrong",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "evidence": {
+        "kind": "The provision sets validity of a later election: \"any subsequent election … is not a valid election unless\" the two-year condition is met. That is an application/validity gate, not a prohibition."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "conditions": {
+          "statutoryAnchor": "If a revocation of an election made under subsection (1) becomes effective on a particular date, any subsequent election under that subsection is not a valid election unless the first day of the specified year set out in the subsequent election is at least two years after the day on which the revocation became effective.",
+          "independentReason": "Leaves conditions empty despite both the trigger ('If a revocation ... becomes effective on a particular date') and the statutory 'unless' carve-out (at least two years after revocation effective date)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-218-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree on 5% charge, subject-to scope and taxable-supply definition"
+    },
+    {
+      "rule": "ITS-218.01-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "contestable",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "statement": "The non-election qualifying-consideration total remains prose; the statement identifies that as uncovered formula debt.",
+        "formula": "The formula records the elected A+B branch only; non-election branch is disclosed as prose rather than typed."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "an internal charge for the specified year that is greater than zero",
+          "independentReason": "Links external charge (ITS-217-EC), qualifying consideration (ITS-217-QC), and specified year (ITS-217-SY), but omits 'internal charge' (s. 217.1(4)) and 'qualifying taxpayer' (s. 217.1(1))."
+        }
+      }
+    },
+    {
+      "rule": "ITS-218.1-1A",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "for each time an amount of consideration for the supply becomes due or is paid without having become due and for each participating province",
+          "independentReason": "Shortens 'becomes due or is paid without having become due' to 'becomes due or is paid', omitting the legally material qualifier 'without having become due' that prevents double imposition on subsequent payment of an already-due amount."
+        }
+      }
+    },
+    {
+      "rule": "ITS-218.1-1B",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "missing",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "wrong",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "evidence": {
+        "statement": "The rule omits the due/paid timing: tax is payable \"each time an amount of consideration … becomes due or is paid without having become due\".",
+        "formula": "The statutory C is 100% for tangible personal property, otherwise extent acquired for use/supply in the province; formula always multiplies by extentPercent without enforcing this branch."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "conditions": {
+          "statutoryAnchor": "is the recipient of a supply, included in any of paragraphs (b.01) to (b.3) of the definition imported taxable supply in section 217, of property that is delivered or made available to the person in a particular participating province and is either resident in that province or is a registrant",
+          "independentReason": "Merely cites 'One of subparagraphs (1)(b)(i) to (iii) holds' instead of stating the three disjunctive statutory conditions (registrant + physical possession transfer in particular participating province for para. (b); resident or registrant + delivery/availability in particular participating province for paras. (b.01)-(b.3); recipient of para. (c.1)/(d)/(e) supply made in particular participating province)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-218.1-1.1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "evidence": {
+        "statement": "The phrase ‘delivery in a province’ is explanatory gloss; the statute says Schedule IX Part II s. 3 applies for subpara. (1)(b)(ii)."
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-218.1-1.2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "missing",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "statement": "Each amount in the statutory totals must be \"greater than zero\"; that limit is omitted from the statement. The nested arithmetic is disclosed as prose debt."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "conditions": {
+          "statutoryAnchor": "every qualifying taxpayer that is resident in a participating province shall, for each specified year of the qualifying taxpayer and for each particular participating province",
+          "independentReason": "Records only 'Subject to Part IX', omitting that the qualifying taxpayer must be resident in a participating province (also omitted from actor), that para. (a) requires a s. 217.2(1) election in effect, and that each charge/qualifying consideration must be greater than zero."
+        },
+        "defLinks": {
+          "statutoryAnchor": "an amount in respect of an internal charge for the specified year that is greater than zero",
+          "independentReason": "Links external charge, qualifying consideration, specified year, and qualifying service, but omits 'internal charge' (s. 217.1(4)) and 'qualifying taxpayer' (s. 217.1(1))."
+        }
+      }
+    },
+    {
+      "rule": "ITS-218.1-1.3",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "conditions": {
+          "statutoryAnchor": "a corporation incorporated or continued under the laws of the province and not continued elsewhere",
+          "independentReason": "Leaves conditions empty and omits the substantive tests of para. (b)(i) (incorporation/continuance in province and not continued elsewhere), (b)(ii) (majority of managing/controlling members resident in province), and (b)(iii) (trust carrying on activities with local office/branch in province) from both statement and conditions."
+        },
+        "defLinks": {
+          "statutoryAnchor": "a qualifying taxpayer is deemed to be resident in a province at any time if",
+          "independentReason": "Links qualifying establishment (ITS-217-QE) but omits 'qualifying taxpayer' (s. 217.1(1))."
+        }
+      }
+    },
+    {
+      "rule": "ITS-218.1-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "missing",
+        "defLinks": "ok"
+      },
+      "evidence": {
+        "overrides": "The carve-out applies to tax under subsections \"(1) or (1.2)\"; the edge names only subsection 218.1(1)."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "conditions": {
+          "statutoryAnchor": "that tax is not payable unless it is an amount of tax that",
+          "independentReason": "Leaves conditions empty, omitting both the status-timing condition ('when the person is a selected listed financial institution') and the three 'unless' carve-outs in paras. (a), (b), and (c)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-218.1-3",
+      "fields": {
+        "kind": "ok",
+        "actor": "wrong",
+        "statement": "wrong",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "actor": {
+          "statutoryAnchor": "an imported taxable supply of tangible personal property the physical possession of which is transferred, or that is delivered or made available, to the recipient of the supply in the Nova Scotia offshore area or the Newfoundland offshore area",
+          "independentReason": "Restricts the actor to 'a person resident in the Nova Scotia offshore area or the Newfoundland offshore area', which applies only to para. (a); para. (b) exempts tangible personal property transferred, delivered, or made available in either offshore area regardless of the recipient's residence."
+        },
+        "statement": {
+          "statutoryAnchor": "the physical possession of which is transferred, or that is delivered or made available, to the recipient of the supply in the Nova Scotia offshore area or the Newfoundland offshore area unless the property is acquired by the recipient for consumption, use or supply in the course of an offshore activity.",
+          "independentReason": "Reduces para. (b)'s 'physical possession of which is transferred, or that is delivered or made available' to merely 'delivered', and omits the operative 'unless' exceptions in both para. (a) (offshore activity or dual residence in a non-offshore participating province) and para. (b) (offshore activity)."
+        },
+        "conditions": {
+          "statutoryAnchor": "unless the property or service is acquired by the person for consumption, use or supply in the course of an offshore activity or the person is also resident in a participating province that is not an offshore area;",
+          "independentReason": "Leaves conditions empty, omitting both statutory 'unless' carve-outs in paras. (a) and (b) as well as the para. (b) transfer/delivery/made-available conditions."
+        }
+      },
+      "evidence": {
+        "actor": "tangible personal property, the physical possession of which is transferred, or that is delivered or made available, to the recipient"
+      }
+    },
+    {
+      "rule": "ITS-218.1-4",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "conditions": {
+          "statutoryAnchor": "only to the extent that it is acquired for consumption, use or supply in that area in the course of an offshore activity.",
+          "independentReason": "Leaves conditions empty despite the explicit statutory extent limit ('only to the extent that it is acquired for consumption, use or supply in that area in the course of an offshore activity'), which docs/rule-shape.md requires recording in conditions."
+        }
+      },
+      "evidence": {
+        "conditions": "only to the extent that it is acquired for consumption, use or supply in that area in the course of an offshore activity"
+      }
+    },
+    {
+      "rule": "ITS-218.2-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "missing",
+        "defLinks": "ok"
+      },
+      "evidence": {
+        "overrides": "The exception includes both s. 218.01 and s. 218.1(1.2), but only s. 218.01 is targeted."
+      },
+      "bilingual": "agree"
+    },
+    {
+      "rule": "ITS-218.3-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree on return due date and six-month fallback",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "if the specified year is a taxation year of the qualifying taxpayer for the purposes of the Income Tax Act and the qualifying taxpayer is required under Division I of that Act to file a return of income for the specified year, the filing-due date for the specified year for the purposes of that Act;",
+          "independentReason": "Refers to 'the para. (a) case' without stating the two conjunctive conditions that trigger the Income Tax Act filing-due date (specified year is an ITA taxation year AND taxpayer is required under Division I of the ITA to file an income tax return)."
+        },
+        "conditions": {
+          "statutoryAnchor": "if the specified year is a taxation year of the qualifying taxpayer for the purposes of the Income Tax Act and the qualifying taxpayer is required under Division I of that Act to file a return of income for the specified year",
+          "independentReason": "Leaves conditions empty, omitting the two conjunctive conditions for para. (a) and the default trigger ('in any other case') for para. (b)."
+        },
+        "defLinks": {
+          "statutoryAnchor": "that is determined for a specified year of a qualifying taxpayer becomes payable by the qualifying taxpayer",
+          "independentReason": "Links 'specified year' (ITS-217-SY) but omits 'qualifying taxpayer' (s. 217.1(1))."
+        }
+      }
+    },
+    {
+      "rule": "ITS-219-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "if the person is a qualifying taxpayer, file with the Minister in prescribed manner",
+          "independentReason": "Leaves defLinks empty despite s. 219(a)(i) and (ii) turning on whether the registrant is a 'qualifying taxpayer' (defined in Division IV, s. 217.1(1))."
+        }
+      }
+    },
+    {
+      "rule": "ITS-220-IC",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "evidence": {
+        "defLinks": "The statement uses paragraph (a) of intangible resource; link ITS-220-IR is absent."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "all or part of property (other than intangible personal property described in paragraph (a) of the definition intangible resource);",
+          "independentReason": "Says 'other than the para. (a) intangible personal property' without specifying 'of the definition intangible resource', making the reference ambiguous against para. (a) of intangible capital itself."
+        }
+      }
+    },
+    {
+      "rule": "ITS-220-IR",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "wrong",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "that is not support capital of the specified person;(b)intangible capital of the specified person; or(c)any combination of the items referred to in paragraphs (a) and (b).",
+          "independentReason": "Flattens paras. (a)-(c) into 'that is not support capital of the person, intangible capital of the person, or any combination of those items', causing 'not' to read across 'intangible capital' and 'any combination', inverting para. (b) (which includes intangible capital) and para. (c)."
+        },
+        "defLinks": {
+          "statutoryAnchor": "intangible resource of a specified person means",
+          "independentReason": "Links ITS-220-IC and ITS-220-SC but omits 'specified person' (ITS-220-2)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-220-LA",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "labour activity of a specified person means anything done by an employee of the specified person",
+          "independentReason": "Links employee (ITS-217-EMP) but omits 'specified person' (ITS-220-2)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-220-SC",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "defLinks": {
+          "statutoryAnchor": "support capital of a specified person means all or part of intangible personal property",
+          "independentReason": "Links labour activity (ITS-220-LA) but omits 'specified person' (ITS-220-2)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-220-SR",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "wrong",
+        "conditions": "ok",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "missing"
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "all or part of property (other than intangible personal property) supplied to, or created, developed or brought into existence by, the specified person that is not intangible capital of the specified person;",
+          "independentReason": "States 'property and services that are not intangible capital', dropping the critical exclusion '(other than intangible personal property)' in para. (a) (plus 'all or part of' and 'supplied to, or created, developed or brought into existence by'), which collapses the statutory boundary between support resource (s. 220(4)) and intangible resource (s. 220(5))."
+        },
+        "defLinks": {
+          "statutoryAnchor": "support resource of a specified person means",
+          "independentReason": "Links ITS-220-IC, ITS-220-LA, and ITS-220-SC, but omits 'specified person' (ITS-220-2)."
+        }
+      }
+    },
+    {
+      "rule": "ITS-220-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "wrong"
+      },
+      "bilingual": "agree; permanent-establishment terms remain outside selected definitions",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "For the purposes of this section,(a)a person (other than a financial institution) is a specified person throughout a taxation year of the person if the person(i)carries on, at any time in the taxation year, a business through a permanent establishment of the person outside Canada, and(ii)carries on, at any time in the taxation year, a business through a permanent establishment of the person in Canada;",
+          "independentReason": "Omits the section-scoped limitation 'For the purposes of this section' and collapses 'carries on ... a business through a PE outside Canada, and carries on ... a business through a PE in Canada' into a single 'a business', which suggests the same business must be carried on in both places whereas the statute allows two separate businesses."
+        },
+        "conditions": {
+          "statutoryAnchor": "a person (other than a financial institution) is a specified person throughout a taxation year of the person if the person",
+          "independentReason": "Leaves conditions empty despite the explicit exclusion '(other than a financial institution)' and the conjunctive PE conditions in (a)(i)-(ii) and (b)."
+        },
+        "defLinks": {
+          "statutoryAnchor": "throughout a taxation year of the person",
+          "independentReason": "Erroneously links ITS-217-SY ('specified year'), which never appears in s. 220(2); s. 220(2) uses 'taxation year'."
+        }
+      }
+    },
+    {
+      "rule": "ITS-220-3",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "ok",
+        "defLinks": "wrong"
+      },
+      "evidence": {
+        "defLinks": "The provision uses ‘specified business’, defined in subsection (2); link ITS-220-2 is absent."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "statement": {
+          "statutoryAnchor": "any part of an outlay made, or expense incurred, by the specified person in respect of any part of the resource, or(ii)any part of an allowance, or allocation for a reserve, in respect of any part of such an outlay or expense.",
+          "independentReason": "Omits the section scope 'For the purposes of this section' and leaves subparas. (b)(i) (outlay made or expense incurred in respect of any part of the resource) and (b)(ii) (allowance or allocation for a reserve in respect of such outlay/expense) unstated as 'as described in para. (b)'."
+        },
+        "conditions": {
+          "statutoryAnchor": "the specified person at any time in the taxation year uses outside Canada any part of the resource in relation to the carrying on of a specified business of the specified person;",
+          "independentReason": "Leaves conditions empty despite the disjunctive statutory conditions in para. (a) (outside-Canada use in relation to carrying on a specified business) and para. (b)(i)-(ii) (ITA allocation permission)."
+        },
+        "defLinks": {
+          "statutoryAnchor": "internal use of a support resource, or of an intangible resource, of a specified person occurs during a taxation year of the specified person",
+          "independentReason": "Erroneously links ITS-217-SY ('specified year'), which never appears in s. 220(3) (which uses 'taxation year'), and omits ITS-220-2 ('specified person' and 'specified business')."
+        }
+      }
+    },
+    {
+      "rule": "ITS-220-4",
+      "fields": {
+        "kind": "wrong",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "missing",
+        "defLinks": "wrong"
+      },
+      "evidence": {
+        "kind": "The conditional bundle begins \"If internal use of a support resource … occurs\" followed by \"the following rules apply\" and several deemings; definition/deeming convention may fit better than applicationGate.",
+        "statement": "The statute separately deems recipient status and Canadian residence and fixes valuation time by whether subsection (3)(a) is the only route; these distinctions are omitted.",
+        "overrides": "for the purposes of section 217 and of determining an input tax credit of the specified person under this Part, the specified person is deemed to have acquired the service for the same purpose",
+        "defLinks": "The internal-use trigger refers to subsection (3), but no ITS-220-3 link is present."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "kind": {
+          "statutoryAnchor": "If internal use of a support resource of a specified person occurs during a taxation year of the specified person, the following rules apply:",
+          "independentReason": "Classified as applicationGate instead of definition. Section 220(4) does not gate when another rule applies; it is a substantive five-paragraph self-supply deeming provision (paras. (a)-(e)), which under docs/rule-shape.md is carried as kind 'definition' with deeming override edges (consistent with ITS-218.1-1.3 and ITS-218.1-4)."
+        },
+        "statement": {
+          "statutoryAnchor": "for the purposes of section 217 and of determining an input tax credit of the specified person under this Part, the specified person is deemed to have acquired the service for the same purpose",
+          "independentReason": "Omits the scope of paras. (a)-(d) ('for the purposes of this Division') and the crucial scope of para. (e) ('for the purposes of section 217 and of determining an input tax credit of the specified person under this Part'), as well as para. (b)(ii)'s 'at the time the service is performed' and para. (c)'s valuation-timing split between (c)(i) and (c)(ii)."
+        },
+        "conditions": {
+          "statutoryAnchor": "If internal use of a support resource of a specified person occurs during a taxation year of the specified person",
+          "independentReason": "Leaves conditions empty despite the operative trigger ('If internal use of a support resource of a specified person occurs during a taxation year of the specified person'), the non-resident condition in (a)(iii), and the (c)(i)/(c)(ii) timing conditions."
+        },
+        "overrides": {
+          "statutoryAnchor": "the specified person is deemed to have acquired the service for the same purpose as that for which the part of the support resource referred to in subsection (3) was acquired, consumed or used by the specified person.",
+          "independentReason": "Omits the fifth deeming edge for para. (e) (deeming acquisition of the service for the same purpose for s. 217 and ITC determination), and compresses para. (a)(i)-(iii) into one edge that omits the distinct para. (a)(iii) deeming of Canadian residence for a non-resident specified person."
+        },
+        "defLinks": {
+          "statutoryAnchor": "If internal use of a support resource of a specified person occurs during a taxation year of the specified person",
+          "independentReason": "Erroneously links ITS-217-SY ('specified year'), which never appears in s. 220(4) (which uses 'taxation year'), and omits ITS-220-2 ('specified person', 'specified business') and ITS-220-3 ('internal use')."
+        }
+      }
+    },
+    {
+      "rule": "ITS-220-5",
+      "fields": {
+        "kind": "wrong",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "missing",
+        "amounts": "ok",
+        "formula": "ok",
+        "overrides": "missing",
+        "defLinks": "wrong"
+      },
+      "evidence": {
+        "kind": "The conditional bundle begins \"If internal use of an intangible resource … occurs\" followed by \"the following rules apply\" and several deemings; definition/deeming convention may fit better than applicationGate.",
+        "statement": "The statute separately deems recipient status and Canadian residence and distinguishes valuation time in subparas. (c)(i)–(ii); these are omitted.",
+        "overrides": "for the purposes of section 217 and of determining an input tax credit of the specified person under this Part, the specified person is deemed to have acquired the property for the same purpose",
+        "defLinks": "The internal-use trigger refers to subsection (3), but no ITS-220-3 link is present."
+      },
+      "bilingual": "agree",
+      "crossCheckEvidence": {
+        "kind": {
+          "statutoryAnchor": "If internal use of an intangible resource of a specified person occurs during a taxation year of the specified person, the following rules apply:",
+          "independentReason": "Classified as applicationGate instead of definition. Section 220(5) is a substantive five-paragraph self-supply deeming provision for intangible resources (paras. (a)-(e)), not an application gate; under docs/rule-shape.md deeming rules carry kind 'definition'."
+        },
+        "statement": {
+          "statutoryAnchor": "for the purposes section 217 and of determining an input tax credit of the specified person under this Part, the specified person is deemed to have acquired the property for the same purpose",
+          "independentReason": "Omits the scope of paras. (a)-(d) ('for the purposes of this Division') and para. (e) ('for the purposes [of] section 217 and of determining an input tax credit of the specified person under this Part'), compresses para. (b) to 'the listed outside-Canada matters' without naming real property, services performed wholly outside Canada, or tangible personal property, and omits para. (c)'s (c)(i)/(c)(ii) timing rule."
+        },
+        "conditions": {
+          "statutoryAnchor": "If internal use of an intangible resource of a specified person occurs during a taxation year of the specified person",
+          "independentReason": "Leaves conditions empty despite the operative trigger ('If internal use of an intangible resource of a specified person occurs during a taxation year of the specified person'), the non-resident condition in (a)(iii), and the (c)(i)/(c)(ii) valuation timing conditions."
+        },
+        "overrides": {
+          "statutoryAnchor": "the specified person is deemed to have acquired the property for the same purpose as that for which the part of the intangible resource referred to in subsection (3) was acquired, consumed or used by the specified person.",
+          "independentReason": "Omits the fifth deeming edge for para. (e) (deeming acquisition of the property for the same purpose for s. 217 and ITC determination), and compresses para. (a)(i)-(iii) into one edge that omits the distinct para. (a)(iii) deeming of Canadian residence for a non-resident specified person."
+        },
+        "defLinks": {
+          "statutoryAnchor": "If internal use of an intangible resource of a specified person occurs during a taxation year of the specified person",
+          "independentReason": "Erroneously links ITS-217-SY ('specified year'), which never appears in s. 220(5) (which uses 'taxation year'), and omits ITS-220-2 ('specified person', 'specified business') and ITS-220-3 ('internal use')."
+        }
+      }
+    }
+  ],
+  "gapCalls": [
+    {
+      "what": "The §217 Division/section scope wording differs between the official English and French texts.",
+      "where": "E-15 §217 EN and FR.",
+      "limits": "ITS-217-CA statement; legal shared meaning needs adjudication."
+    },
+    {
+      "what": "The nested totals and prescribed extent/person/amount inputs incorporated by ss. 218.01(b), 218.1(1.2), Schedule VI and Schedule IX are outside the closed typed Expr/domain packet.",
+      "where": "E-15 ss. 218.01, 218.1 and referenced Schedules/Regulations.",
+      "limits": "Formula/condition completeness beyond encoded rule shape."
+    },
+    {
+      "what": "Provisions outside the encoded closure and external Acts/Regulations are not treated as authority for this run.",
+      "where": "Named closure gaps in block notes.",
+      "limits": "External definition and prescribed-value fields."
+    }
+  ],
+  "escalations": [
+    {
+      "question": "Does §217’s ‘this Division’ / ‘la présente section’ divergence narrow the intended scope of ITS-217 definitions?",
+      "readingA": "EN’s Division wording supports Division IV; anchored by ‘apply in this Division’. ",
+      "readingB": "FR’s section wording supports a different scope; anchored by ‘s’appliquent à la présente section’. ",
+      "whatTurns": "scope of definitions in ITS-217-CA."
+    },
+    {
+      "question": "Should the conditional deeming bundles in ss. 217.1(5), 220(4) and 220(5) be encoded as definition/computation rules or application gates?",
+      "readingA": "They set when a bundle applies (‘the following rules apply’), supporting applicationGate.",
+      "readingB": "Their operative clauses deem enterprises, persons, property or purposes, supporting definition/deeming convention.",
+      "whatTurns": "kind classification; preserve separate deeming results and triggers."
+    }
+  ],
+  "guidanceNotes": [],
+  "priorRunComparison": "Compared after writing this run to the 2026-12-13 Google Gemini 4 Neon cross-family run. Disagreements were field-by-field reviewed. This run agrees on numerous earlier missing-field findings after checking their cited operative clauses and links; remaining disagreements are listed in the matching summary.",
+  "reviewMethod": "Three bounded independent readings of 19 rules each, blind to earlier raw verdicts. Full EN and FR statutory text read for every selected provision; all eight fields considered. Error-pattern library was reviewed as part of the packet. No case-law or guidance authority used."
+}

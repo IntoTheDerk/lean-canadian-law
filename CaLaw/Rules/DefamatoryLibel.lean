@@ -25,7 +25,8 @@ def rule_CC_297 : Rule :=
     quote := "In sections 303, 304 and 308, newspaper means any paper, magazine or periodical containing public news, intelligence or reports of events, or any remarks or observations thereon, printed for sale and published periodically or in parts or numbers, at intervals not exceeding thirty-one days between the publication of any two such papers, parts or numbers, and any paper, magazine or periodical printed in order to be dispersed and made public, weekly or more often, or at intervals not exceeding thirty-one days, that contains advertisements, exclusively or principally.",
     formula := none,
     amounts := [("maximum interval between publications, days", ⟨31, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccDlCond := some (.and (.and (.atom .isPaperMagazineOrPeriodical) (.publicationIntervalDaysAtMost 31)) (.or (.and (.and (.atom .containsPublicNewsIntelligenceEventsOrRemarks) (.atom .printedForSale)) (.atom .publishedPeriodicallyOrInParts)) (.and (.atom .printedToBeDispersedAndMadePublic) (.atom .containsAdvertisementsExclusivelyOrPrincipally)))) }
 
 def rule_CC_298_1 : Rule :=
   { id := "CC-298-1",
@@ -39,7 +40,8 @@ def rule_CC_298_1 : Rule :=
     quote := "(1) A defamatory libel is matter published, without lawful justification or excuse, that is likely to injure the reputation of any person by exposing him to hatred, contempt or ridicule, or that is designed to insult the person of or concerning whom it is published.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-299"] }
+    defLinks := ["CC-299"],
+    ccDlCond := some (.and (.and (.atom .matterPublished) (.not (.atom .hasLawfulJustificationOrExcuse))) (.or (.atom .likelyToInjureReputationByHatredContemptOrRidicule) (.atom .designedToInsultSubject))) }
 
 def rule_CC_298_2 : Rule :=
   { id := "CC-298-2",
@@ -53,7 +55,8 @@ def rule_CC_298_2 : Rule :=
     quote := "(2) A defamatory libel may be expressed directly or by insinuation or irony (a) in words legibly marked on any substance; or (b) by any object signifying a defamatory libel otherwise than by words.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := none }
 
 def rule_CC_299 : Rule :=
   { id := "CC-299",
@@ -67,7 +70,8 @@ def rule_CC_299 : Rule :=
     quote := "A person publishes a libel when he (a) exhibits it in public; (b) causes it to be read or seen; or (c) shows or delivers it, or causes it to be shown or delivered, with intent that it should be read or seen by any person other than the person whom it defames.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDlCond := some (.or (.or (.atom .exhibitsLibelInPublic) (.atom .causesLibelToBeReadOrSeen)) (.and (.atom .showsOrDeliversOrCausesShownOrDelivered) (.atom .intendsReadOrSeenByOtherThanDefamed))) }
 
 def rule_CC_300 : Rule :=
   { id := "CC-300",
@@ -81,7 +85,8 @@ def rule_CC_300 : Rule :=
     quote := "Every person who publishes a defamatory libel that they know is false is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1", "CC-299"] }
+    defLinks := ["CC-298-1", "CC-299"],
+    ccDlCond := some (.and (.atom .publishesDefamatoryLibel) (.atom .knowsLibelIsFalse)) }
 
 def rule_CC_301 : Rule :=
   { id := "CC-301",
@@ -95,7 +100,8 @@ def rule_CC_301 : Rule :=
     quote := "Every person who publishes a defamatory libel is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than two years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1", "CC-299"] }
+    defLinks := ["CC-298-1", "CC-299"],
+    ccDlCond := some (.atom .publishesDefamatoryLibel) }
 
 def rule_CC_302_1 : Rule :=
   { id := "CC-302-1",
@@ -109,7 +115,8 @@ def rule_CC_302_1 : Rule :=
     quote := "(1) Every one commits an offence who, with intent (a) to extort money from any person, or (b) to induce a person to confer on or procure for another person an appointment or office of profit or trust, publishes or threatens to publish or offers to abstain from publishing or to prevent the publication of a defamatory libel.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1", "CC-299"] }
+    defLinks := ["CC-298-1", "CC-299"],
+    ccDlCond := some (.and (.or (.or (.or (.atom .publishesDefamatoryLibel) (.atom .threatensToPublishDefamatoryLibel)) (.atom .offersToAbstainFromPublishingDefamatoryLibel)) (.atom .offersToPreventPublicationOfDefamatoryLibel)) (.or (.atom .intendsToExtortMoney) (.atom .intendsToInduceAppointmentOrOfficeOfProfitOrTrust))) }
 
 def rule_CC_302_2 : Rule :=
   { id := "CC-302-2",
@@ -123,7 +130,8 @@ def rule_CC_302_2 : Rule :=
     quote := "(2) Every one commits an offence who, as the result of the refusal of any person to permit money to be extorted or to confer or procure an appointment or office of profit or trust, publishes or threatens to publish a defamatory libel.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1", "CC-299"] }
+    defLinks := ["CC-298-1", "CC-299"],
+    ccDlCond := some (.and (.and (.or (.atom .personRefusedMoneyExtortion) (.atom .personRefusedAppointmentOrOffice)) (.atom .actsAsResultOfRefusal)) (.or (.atom .publishesDefamatoryLibel) (.atom .threatensToPublishDefamatoryLibel))) }
 
 def rule_CC_302_3 : Rule :=
   { id := "CC-302-3",
@@ -137,7 +145,8 @@ def rule_CC_302_3 : Rule :=
     quote := "(3) Every person who commits an offence under this section is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDlCond := some (.or (.and (.or (.or (.or (.atom .publishesDefamatoryLibel) (.atom .threatensToPublishDefamatoryLibel)) (.atom .offersToAbstainFromPublishingDefamatoryLibel)) (.atom .offersToPreventPublicationOfDefamatoryLibel)) (.or (.atom .intendsToExtortMoney) (.atom .intendsToInduceAppointmentOrOfficeOfProfitOrTrust))) (.and (.and (.or (.atom .personRefusedMoneyExtortion) (.atom .personRefusedAppointmentOrOffice)) (.atom .actsAsResultOfRefusal)) (.or (.atom .publishesDefamatoryLibel) (.atom .threatensToPublishDefamatoryLibel)))) }
 
 def rule_CC_303_1 : Rule :=
   { id := "CC-303-1",
@@ -153,7 +162,8 @@ def rule_CC_303_1 : Rule :=
     quote := "(1) The proprietor of a newspaper shall be deemed to publish defamatory matter that is inserted and published therein, unless he proves that the defamatory matter was inserted in the newspaper without his knowledge and without negligence on his part.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-297"] }
+    defLinks := ["CC-297"],
+    ccDlCond := some (.and (.and (.atom .isNewspaperProprietor) (.atom .defamatoryMatterInsertedAndPublishedInNewspaper)) (.not (.and (.atom .proprietorProvesInsertedWithoutKnowledge) (.atom .proprietorProvesInsertedWithoutNegligence)))) }
 
 def rule_CC_303_2 : Rule :=
   { id := "CC-303-2",
@@ -169,7 +179,8 @@ def rule_CC_303_2 : Rule :=
     quote := "(2) Where the proprietor of a newspaper gives to a person general authority to manage or conduct the newspaper as editor or otherwise, the insertion by that person of defamatory matter in the newspaper shall, for the purposes of subsection (1), be deemed not to be negligence on the part of the proprietor unless it is proved that (a) he intended the general authority to include authority to insert defamatory matter in the newspaper; or (b) he continued to confer general authority after he knew that it had been exercised by the insertion of defamatory matter in the newspaper.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-297"] }
+    defLinks := ["CC-297"],
+    ccDlCond := some (.and (.and (.atom .proprietorGivesGeneralAuthorityToManageNewspaper) (.atom .authorizedManagerInsertsDefamatoryMatter)) (.not (.or (.atom .provedProprietorIntendedAuthorityToIncludeDefamatoryMatter) (.atom .provedProprietorContinuedAuthorityAfterKnowingInsertion)))) }
 
 def rule_CC_303_3 : Rule :=
   { id := "CC-303-3",
@@ -185,7 +196,8 @@ def rule_CC_303_3 : Rule :=
     quote := "(3) No person shall be deemed to publish a defamatory libel by reason only that he sells a number or part of a newspaper that contains a defamatory libel, unless he knows that the number or part contains defamatory matter or that defamatory matter is habitually contained in the newspaper.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1", "CC-297"] }
+    defLinks := ["CC-298-1", "CC-297"],
+    ccDlCond := some (.and (.and (.atom .sellsNumberOrPartOfNewspaperContainingLibel) (.not (.or (.atom .knowsNumberOrPartContainsDefamatoryMatter) (.atom .knowsDefamatoryMatterHabituallyContainedInNewspaper)))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_304_1 : Rule :=
   { id := "CC-304-1",
@@ -201,7 +213,8 @@ def rule_CC_304_1 : Rule :=
     quote := "(1) No person shall be deemed to publish a defamatory libel by reason only that he sells a book, magazine, pamphlet or other thing, other than a newspaper that contains defamatory matter, if, at the time of the sale, he does not know that it contains the defamatory matter.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1", "CC-297"] }
+    defLinks := ["CC-298-1", "CC-297"],
+    ccDlCond := some (.and (.and (.atom .sellsNonNewspaperItemContainingDefamatoryMatter) (.not (.atom .knowsAtTimeOfSaleItemContainsDefamatoryMatter))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_304_2 : Rule :=
   { id := "CC-304-2",
@@ -217,7 +230,8 @@ def rule_CC_304_2 : Rule :=
     quote := "(2) Where a servant, in the course of his employment, sells a book, magazine, pamphlet or other thing, other than a newspaper, the employer shall be deemed not to publish any defamatory matter contained therein unless it is proved that the employer authorized the sale knowing that (a) defamatory matter was contained therein; or (b) defamatory matter was habitually contained therein, in the case of a periodical.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-297"] }
+    defLinks := ["CC-297"],
+    ccDlCond := some (.and (.atom .servantInCourseOfEmploymentSellsNonNewspaperItem) (.not (.or (.atom .provedEmployerAuthorizedSaleKnowingDefamatoryMatterContained) (.and (.atom .itemIsPeriodical) (.atom .provedEmployerAuthorizedSaleKnowingHabituallyContained))))) }
 
 def rule_CC_305_a : Rule :=
   { id := "CC-305-a",
@@ -233,7 +247,8 @@ def rule_CC_305_a : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel by reason only that he publishes defamatory matter (a) in a proceeding held before or under the authority of a court exercising judicial authority; or",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.atom .publishesInJudicialCourtProceeding) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_305_b : Rule :=
   { id := "CC-305-b",
@@ -249,7 +264,8 @@ def rule_CC_305_b : Rule :=
     quote := "(b) in an inquiry made under the authority of an Act or by order of Her Majesty, or under the authority of a public department or a department of the government of a province.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.and (.atom .publishesInInquiry) (.or (.or (.atom .inquiryUnderAuthorityOfAct) (.atom .inquiryByOrderOfHerMajesty)) (.atom .inquiryUnderPublicOrProvincialDepartment))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_306_a : Rule :=
   { id := "CC-306-a",
@@ -265,7 +281,8 @@ def rule_CC_306_a : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel by reason only that he (a) publishes to the Senate or House of Commons or to the legislature of a province defamatory matter contained in a petition to the Senate or House of Commons or to the legislature of a province, as the case may be;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.atom .publishesPetitionMatterToLegislature) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_306_b : Rule :=
   { id := "CC-306-b",
@@ -281,7 +298,8 @@ def rule_CC_306_b : Rule :=
     quote := "(b) publishes by order or under the authority of the Senate or House of Commons or of the legislature of a province a paper containing defamatory matter; or",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.atom .publishesPaperByOrderOrAuthorityOfLegislature) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_306_c : Rule :=
   { id := "CC-306-c",
@@ -297,7 +315,8 @@ def rule_CC_306_c : Rule :=
     quote := "(c) publishes, in good faith and without ill-will to the person defamed, an extract from or abstract of a petition or paper mentioned in paragraph (a) or (b).",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.and (.and (.atom .publishesExtractOrAbstractOfS306Paper) (.atom .publishesInGoodFaith)) (.not (.atom .hasIllWillToPersonDefamed))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_307_1 : Rule :=
   { id := "CC-307-1",
@@ -313,7 +332,8 @@ def rule_CC_307_1 : Rule :=
     quote := "(1) No person shall be deemed to publish a defamatory libel by reason only that he publishes in good faith, for the information of the public, a fair report of the proceedings of the Senate or House of Commons or the legislature of a province, or a committee thereof, or of the public proceedings before a court exercising judicial authority, or publishes, in good faith, any fair comment on any such proceedings.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.and (.and (.atom .publishesInGoodFaith) (.or (.and (.atom .forInformationOfPublic) (.atom .fairReportOfParliamentaryOrPublicCourtProceedings)) (.atom .fairCommentOnParliamentaryOrPublicCourtProceedings))) (.not (.and (.atom .publishesReportOfParliamentaryMarriageOrDivorceEvidence) (.or (.not (.atom .hasAuthorityOrLeaveOfHouse)) (.atom .contraryToRuleOrderOrPracticeOfHouse))))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_307_2 : Rule :=
   { id := "CC-307-2",
@@ -329,7 +349,8 @@ def rule_CC_307_2 : Rule :=
     quote := "(2) This section does not apply to a person who publishes a report of evidence taken or offered in any proceeding before the Senate or House of Commons or any committee thereof, on a petition or bill relating to any matter of marriage or divorce, if the report is published without authority from or leave of the House in which the proceeding is held or is contrary to any rule, order or practice of that House.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDlCond := some (.and (.atom .publishesReportOfParliamentaryMarriageOrDivorceEvidence) (.or (.not (.atom .hasAuthorityOrLeaveOfHouse)) (.atom .contraryToRuleOrderOrPracticeOfHouse))) }
 
 def rule_CC_308 : Rule :=
   { id := "CC-308",
@@ -345,7 +366,8 @@ def rule_CC_308 : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel by reason only that he publishes in good faith, in a newspaper, a fair report of the proceedings of any public meeting if (a) the meeting is lawfully convened for a lawful purpose and is open to the public; (b) the report is fair and accurate; (c) the publication of the matter complained of is for the public benefit; and (d) he does not refuse to publish in a conspicuous place in the newspaper a reasonable explanation or contradiction by the person defamed in respect of the defamatory matter.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1", "CC-297"] }
+    defLinks := ["CC-298-1", "CC-297"],
+    ccDlCond := some (.and (.and (.and (.and (.and (.and (.and (.atom .publishesInGoodFaith) (.atom .publishedInNewspaper)) (.atom .fairAndAccurateReportOfPublicMeeting)) (.atom .meetingLawfullyConvenedForLawfulPurpose)) (.atom .meetingOpenToPublic)) (.atom .publicationForPublicBenefit)) (.not (.atom .refusedConspicuousReasonableExplanationOrContradiction))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_309 : Rule :=
   { id := "CC-309",
@@ -361,7 +383,8 @@ def rule_CC_309 : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel by reason only that he publishes defamatory matter that, on reasonable grounds, he believes is true, and that is relevant to any subject of public interest, the public discussion of which is for the public benefit.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.and (.and (.and (.atom .publishesDefamatoryMatter) (.atom .believesMatterIsTrue)) (.atom .beliefOfTruthOnReasonableGrounds)) (.atom .relevantToPublicInterestDiscussionForPublicBenefit)) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_310_a : Rule :=
   { id := "CC-310-a",
@@ -377,7 +400,8 @@ def rule_CC_310_a : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel by reason only that he publishes fair comments (a) on the public conduct of a person who takes part in public affairs; or",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.atom .publishesFairCommentsOnPublicConductOfPublicAffairsPerson) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_310_b : Rule :=
   { id := "CC-310-b",
@@ -393,7 +417,8 @@ def rule_CC_310_b : Rule :=
     quote := "(b) on a published book or other literary production, or on any composition or work of art or performance publicly exhibited, or on any other communication made to the public on any subject, if the comments are confined to criticism thereof.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.and (.atom .publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication) (.atom .commentsConfinedToCriticismOfIt)) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_311 : Rule :=
   { id := "CC-311",
@@ -409,7 +434,8 @@ def rule_CC_311 : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel where he proves that the publication of the defamatory matter in the manner in which it was published was for the public benefit at the time when it was published and that the matter itself was true.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.atom .provesPublicationMannerForPublicBenefitAtTime) (.atom .provesMatterItselfWasTrue)) }
 
 def rule_CC_312 : Rule :=
   { id := "CC-312",
@@ -425,7 +451,8 @@ def rule_CC_312 : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel by reason only that he publishes defamatory matter (a) on the invitation or challenge of the person in respect of whom it is published, or (b) that it is necessary to publish in order to refute defamatory matter published in respect of him by another person, if he believes that the defamatory matter is true and it is relevant to the invitation, challenge or necessary refutation, as the case may be, and does not in any respect exceed what is reasonably sufficient in the circumstances.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.and (.and (.and (.or (.atom .publishesOnInvitationOrChallengeOfSubject) (.atom .publishesAsNecessaryToRefuteSubjectsDefamation)) (.atom .believesMatterIsTrue)) (.atom .relevantToInvitationChallengeOrRefutation)) (.not (.atom .exceedsWhatIsReasonablySufficientInCircumstances))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_313 : Rule :=
   { id := "CC-313",
@@ -441,7 +468,8 @@ def rule_CC_313 : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel by reason only that he publishes, in answer to inquiries made to him, defamatory matter relating to a subject-matter in respect of which the person by whom or on whose behalf the inquiries are made has an interest in knowing the truth or who, on reasonable grounds, the person who publishes the defamatory matter believes has such an interest, if (a) the matter is published, in good faith, for the purpose of giving information in answer to the inquiries; (b) the person who publishes the defamatory matter believes that it is true; (c) the defamatory matter is relevant to the inquiries; and (d) the defamatory matter does not in any respect exceed what is reasonably sufficient in the circumstances.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.and (.and (.and (.and (.and (.and (.atom .publishesInAnswerToInquiries) (.or (.atom .inquirerHasInterestInKnowingTruth) (.atom .publisherBelievesOnReasonableGroundsInquirerHasInterest))) (.atom .publishesInGoodFaith)) (.atom .forPurposeOfGivingInfoInAnswerToInquiries)) (.atom .believesMatterIsTrue)) (.atom .relevantToInquiries)) (.not (.atom .exceedsWhatIsReasonablySufficientInCircumstances))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_314 : Rule :=
   { id := "CC-314",
@@ -457,7 +485,8 @@ def rule_CC_314 : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel by reason only that he publishes to another person defamatory matter for the purpose of giving information to that person with respect to a subject-matter in which the person to whom the information is given has, or is believed on reasonable grounds by the person who gives it to have, an interest in knowing the truth with respect to that subject-matter if (a) the conduct of the person who gives the information is reasonable in the circumstances; (b) the defamatory matter is relevant to the subject-matter; and (c) the defamatory matter is true, or if it is not true, is made without ill-will toward the person who is defamed and is made in the belief, on reasonable grounds, that it is true.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.and (.and (.and (.and (.atom .publishesToAnotherForPurposeOfGivingInfo) (.or (.atom .recipientHasInterestInKnowingTruth) (.atom .publisherBelievesOnReasonableGroundsRecipientHasInterest))) (.atom .giversConductReasonableInCircumstances)) (.atom .relevantToSubjectMatter)) (.or (.atom .matterIsTrue) (.and (.and (.not (.atom .hasIllWillToPersonDefamed)) (.atom .believesMatterIsTrue)) (.atom .beliefOfTruthOnReasonableGrounds)))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_315 : Rule :=
   { id := "CC-315",
@@ -473,7 +502,8 @@ def rule_CC_315 : Rule :=
     quote := "No person shall be deemed to publish a defamatory libel by reason only that he publishes defamatory matter in good faith for the purpose of seeking remedy or redress for a private or public wrong or grievance from a person who has, or who on reasonable grounds he believes has, the right or is under an obligation to remedy or redress the wrong or grievance, if (a) he believes that the defamatory matter is true; (b) the defamatory matter is relevant to the remedy or redress that is sought; and (c) the defamatory matter does not in any respect exceed what is reasonably sufficient in the circumstances.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1"] }
+    defLinks := ["CC-298-1"],
+    ccDlCond := some (.and (.and (.and (.and (.and (.and (.atom .publishesInGoodFaith) (.atom .forPurposeOfSeekingRedressForWrongOrGrievance)) (.or (.atom .recipientHasRightOrObligationToRedress) (.atom .publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation))) (.atom .believesMatterIsTrue)) (.atom .relevantToRedressSought)) (.not (.atom .exceedsWhatIsReasonablySufficientInCircumstances))) (.atom .noOtherGroundForLibel)) }
 
 def rule_CC_316_1 : Rule :=
   { id := "CC-316-1",
@@ -487,7 +517,8 @@ def rule_CC_316_1 : Rule :=
     quote := "(1) An accused who is alleged to have published a defamatory libel may, at any stage of the proceedings, adduce evidence to prove that the matter that is alleged to be defamatory was contained in a paper published by order or under the authority of the Senate or House of Commons or the legislature of a province.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-316-3"] }
+    defLinks := ["CC-316-3"],
+    ccDlCond := some (.atom .accusedAllegedToHavePublishedDefamatoryLibel) }
 
 def rule_CC_316_2 : Rule :=
   { id := "CC-316-2",
@@ -501,7 +532,8 @@ def rule_CC_316_2 : Rule :=
     quote := "(2) Where at any stage in proceedings referred to in subsection (1) the court, judge, justice or provincial court judge is satisfied that the matter alleged to be defamatory was contained in a paper published by order or under the authority of the Senate or House of Commons or the legislature of a province, he shall direct a verdict of not guilty to be entered and shall discharge the accused.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-316-3"] }
+    defLinks := ["CC-316-3"],
+    ccDlCond := some (.and (.atom .accusedAllegedToHavePublishedDefamatoryLibel) (.atom .courtSatisfiedMatterInLegislaturePaper)) }
 
 def rule_CC_316_3 : Rule :=
   { id := "CC-316-3",
@@ -515,7 +547,8 @@ def rule_CC_316_3 : Rule :=
     quote := "(3) For the purposes of this section, a certificate under the hand of the Speaker or clerk of the Senate or House of Commons or the legislature of a province to the effect that the matter that is alleged to be defamatory was contained in a paper published by order or under the authority of the Senate, House of Commons or the legislature of a province, as the case may be, is conclusive evidence thereof.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccDlCond := none }
 
 def rule_CC_317_JURY : Rule :=
   { id := "CC-317-JURY",
@@ -529,7 +562,8 @@ def rule_CC_317_JURY : Rule :=
     quote := "Where, on the trial of an indictment for publishing a defamatory libel, a plea of not guilty is pleaded, the jury that is sworn to try the issue may give a general verdict of guilty or not guilty on the whole matter put in issue on the indictment, and shall not be required or directed by the judge to find the defendant guilty merely on proof of publication by the defendant of the alleged defamatory libel, and of the sense ascribed thereto in the indictment, but the judge may, in his discretion, give a direction or opinion to the jury on the matter in issue as in other criminal proceedings, and the jury may, on the issue, find a special verdict.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1", "CC-299"] }
+    defLinks := ["CC-298-1", "CC-299"],
+    ccDlCond := some (.and (.atom .trialOfIndictmentForPublishingDefamatoryLibel) (.atom .pleaOfNotGuiltyPleaded)) }
 
 def rule_CC_317_JUDGE : Rule :=
   { id := "CC-317-JUDGE",
@@ -543,7 +577,8 @@ def rule_CC_317_JUDGE : Rule :=
     quote := "and shall not be required or directed by the judge to find the defendant guilty merely on proof of publication by the defendant of the alleged defamatory libel, and of the sense ascribed thereto in the indictment, but the judge may, in his discretion, give a direction or opinion to the jury on the matter in issue as in other criminal proceedings,",
     formula := none,
     amounts := [],
-    defLinks := ["CC-298-1", "CC-299"] }
+    defLinks := ["CC-298-1", "CC-299"],
+    ccDlCond := some (.and (.atom .trialOfIndictmentForPublishingDefamatoryLibel) (.atom .pleaOfNotGuiltyPleaded)) }
 
 def rules : List Rule := [rule_CC_297, rule_CC_298_1, rule_CC_298_2, rule_CC_299, rule_CC_300, rule_CC_301, rule_CC_302_1, rule_CC_302_2, rule_CC_302_3, rule_CC_303_1, rule_CC_303_2, rule_CC_303_3, rule_CC_304_1, rule_CC_304_2, rule_CC_305_a, rule_CC_305_b, rule_CC_306_a, rule_CC_306_b, rule_CC_306_c, rule_CC_307_1, rule_CC_307_2, rule_CC_308, rule_CC_309, rule_CC_310_a, rule_CC_310_b, rule_CC_311, rule_CC_312, rule_CC_313, rule_CC_314, rule_CC_315, rule_CC_316_1, rule_CC_316_2, rule_CC_316_3, rule_CC_317_JURY, rule_CC_317_JUDGE]
 
@@ -566,5 +601,273 @@ theorem golden_proprietor_deeming_not_encoded : (rule_CC_303_1.overrides.all (·
 theorem golden_publication_defences_carve_out_of_publishing : ([rule_CC_303_3, rule_CC_304_1, rule_CC_305_a, rule_CC_305_b, rule_CC_306_a, rule_CC_306_b, rule_CC_306_c, rule_CC_307_1, rule_CC_308, rule_CC_309, rule_CC_310_a, rule_CC_310_b, rule_CC_311, rule_CC_312, rule_CC_313, rule_CC_314, rule_CC_315].all (fun r => r.kind == .exemption && r.overrides.length == 1 && r.overrides.all (fun o => o.target == "299" && o.kind == .exception && o.targetEncoded))) = true := by decide
 theorem golden_307_divorce_reports_gate : (rule_CC_307_2.kind == .applicationGate && rule_CC_307_2.overrides.length == 1 && edgeExists rules "CC-307-2" "307(1)" .exception && rule_CC_307_2.overrides.all (·.targetEncoded)) = true := by decide
 theorem golden_316_legislature_paper_verdict : (rule_CC_316_1.kind == .permission && rule_CC_316_2.kind == .duty && rule_CC_316_3.kind == .definition && rule_CC_316_1.defLinks == ["CC-316-3"] && rule_CC_316_2.defLinks == ["CC-316-3"]) = true := by decide
+
+-- Stage 4 Lift: witness theorems (100% single-node AST mutation kill)
+theorem lift_CC_297_pos_1 : evalRuleCcDlCond rule_CC_297 { facts := fun | .containsAdvertisementsExclusivelyOrPrincipally => true | .isPaperMagazineOrPeriodical => true | .printedToBeDispersedAndMadePublic => true | _ => false, publicationIntervalDays := 31 } = true := by decide
+theorem lift_CC_297_pos_2 : evalRuleCcDlCond rule_CC_297 { facts := fun | .containsPublicNewsIntelligenceEventsOrRemarks => true | .isPaperMagazineOrPeriodical => true | .printedForSale => true | .publishedPeriodicallyOrInParts => true | _ => false, publicationIntervalDays := 31 } = true := by decide
+theorem lift_CC_297_neg_1 : evalRuleCcDlCond rule_CC_297 { facts := fun | .containsAdvertisementsExclusivelyOrPrincipally => true | .printedToBeDispersedAndMadePublic => true | _ => false, publicationIntervalDays := 31 } = false := by decide
+theorem lift_CC_297_neg_2 : evalRuleCcDlCond rule_CC_297 { facts := fun | .isPaperMagazineOrPeriodical => true | .printedForSale => true | .publishedPeriodicallyOrInParts => true | _ => false, publicationIntervalDays := 31 } = false := by decide
+theorem lift_CC_297_neg_3 : evalRuleCcDlCond rule_CC_297 { facts := fun | .containsAdvertisementsExclusivelyOrPrincipally => true | .isPaperMagazineOrPeriodical => true | .printedToBeDispersedAndMadePublic => true | _ => false, publicationIntervalDays := 32 } = false := by decide
+theorem lift_CC_297_neg_4 : evalRuleCcDlCond rule_CC_297 { facts := fun | .containsAdvertisementsExclusivelyOrPrincipally => true | .containsPublicNewsIntelligenceEventsOrRemarks => true | .isPaperMagazineOrPeriodical => true | .publishedPeriodicallyOrInParts => true | _ => false, publicationIntervalDays := 31 } = false := by decide
+theorem lift_CC_297_neg_5 : evalRuleCcDlCond rule_CC_297 { facts := fun | .containsPublicNewsIntelligenceEventsOrRemarks => true | .isPaperMagazineOrPeriodical => true | .printedForSale => true | .printedToBeDispersedAndMadePublic => true | _ => false, publicationIntervalDays := 31 } = false := by decide
+theorem lift_CC_298_1_pos_1 : evalRuleCcDlCond rule_CC_298_1 { facts := fun | .designedToInsultSubject => true | .matterPublished => true | _ => false } = true := by decide
+theorem lift_CC_298_1_pos_2 : evalRuleCcDlCond rule_CC_298_1 { facts := fun | .likelyToInjureReputationByHatredContemptOrRidicule => true | .matterPublished => true | _ => false } = true := by decide
+theorem lift_CC_298_1_neg_1 : evalRuleCcDlCond rule_CC_298_1 { facts := fun | .designedToInsultSubject => true | _ => false } = false := by decide
+theorem lift_CC_298_1_neg_2 : evalRuleCcDlCond rule_CC_298_1 { facts := fun | .matterPublished => true | _ => false } = false := by decide
+theorem lift_CC_298_1_neg_3 : evalRuleCcDlCond rule_CC_298_1 { facts := fun | .designedToInsultSubject => true | .hasLawfulJustificationOrExcuse => true | .matterPublished => true | _ => false } = false := by decide
+theorem lift_CC_299_pos_1 : evalRuleCcDlCond rule_CC_299 { facts := fun | .causesLibelToBeReadOrSeen => true | _ => false } = true := by decide
+theorem lift_CC_299_pos_2 : evalRuleCcDlCond rule_CC_299 { facts := fun | .exhibitsLibelInPublic => true | _ => false } = true := by decide
+theorem lift_CC_299_pos_3 : evalRuleCcDlCond rule_CC_299 { facts := fun | .intendsReadOrSeenByOtherThanDefamed => true | .showsOrDeliversOrCausesShownOrDelivered => true | _ => false } = true := by decide
+theorem lift_CC_299_neg_1 : evalRuleCcDlCond rule_CC_299 { facts := fun | .intendsReadOrSeenByOtherThanDefamed => true | _ => false } = false := by decide
+theorem lift_CC_299_neg_2 : evalRuleCcDlCond rule_CC_299 { facts := fun | .showsOrDeliversOrCausesShownOrDelivered => true | _ => false } = false := by decide
+theorem lift_CC_300_pos_1 : evalRuleCcDlCond rule_CC_300 { facts := fun | .knowsLibelIsFalse => true | .publishesDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_300_neg_1 : evalRuleCcDlCond rule_CC_300 { facts := fun | .knowsLibelIsFalse => true | _ => false } = false := by decide
+theorem lift_CC_300_neg_2 : evalRuleCcDlCond rule_CC_300 { facts := fun | .publishesDefamatoryLibel => true | _ => false } = false := by decide
+theorem lift_CC_301_pos_1 : evalRuleCcDlCond rule_CC_301 { facts := fun | .publishesDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_301_neg_1 : evalRuleCcDlCond rule_CC_301 { facts := fun _ => false } = false := by decide
+theorem lift_CC_302_1_pos_1 : evalRuleCcDlCond rule_CC_302_1 { facts := fun | .intendsToExtortMoney => true | .offersToPreventPublicationOfDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_1_pos_2 : evalRuleCcDlCond rule_CC_302_1 { facts := fun | .intendsToExtortMoney => true | .publishesDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_1_pos_3 : evalRuleCcDlCond rule_CC_302_1 { facts := fun | .intendsToExtortMoney => true | .threatensToPublishDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_1_pos_4 : evalRuleCcDlCond rule_CC_302_1 { facts := fun | .intendsToInduceAppointmentOrOfficeOfProfitOrTrust => true | .offersToAbstainFromPublishingDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_1_neg_1 : evalRuleCcDlCond rule_CC_302_1 { facts := fun | .intendsToExtortMoney => true | _ => false } = false := by decide
+theorem lift_CC_302_1_neg_2 : evalRuleCcDlCond rule_CC_302_1 { facts := fun | .offersToAbstainFromPublishingDefamatoryLibel => true | _ => false } = false := by decide
+theorem lift_CC_302_2_pos_1 : evalRuleCcDlCond rule_CC_302_2 { facts := fun | .actsAsResultOfRefusal => true | .personRefusedAppointmentOrOffice => true | .publishesDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_2_pos_2 : evalRuleCcDlCond rule_CC_302_2 { facts := fun | .actsAsResultOfRefusal => true | .personRefusedMoneyExtortion => true | .threatensToPublishDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_2_neg_1 : evalRuleCcDlCond rule_CC_302_2 { facts := fun | .actsAsResultOfRefusal => true | .personRefusedAppointmentOrOffice => true | _ => false } = false := by decide
+theorem lift_CC_302_2_neg_2 : evalRuleCcDlCond rule_CC_302_2 { facts := fun | .actsAsResultOfRefusal => true | .publishesDefamatoryLibel => true | _ => false } = false := by decide
+theorem lift_CC_302_2_neg_3 : evalRuleCcDlCond rule_CC_302_2 { facts := fun | .personRefusedAppointmentOrOffice => true | .publishesDefamatoryLibel => true | _ => false } = false := by decide
+theorem lift_CC_302_3_pos_1 : evalRuleCcDlCond rule_CC_302_3 { facts := fun | .intendsToExtortMoney => true | .offersToPreventPublicationOfDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_3_pos_2 : evalRuleCcDlCond rule_CC_302_3 { facts := fun | .intendsToExtortMoney => true | .publishesDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_3_pos_3 : evalRuleCcDlCond rule_CC_302_3 { facts := fun | .intendsToExtortMoney => true | .threatensToPublishDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_3_pos_4 : evalRuleCcDlCond rule_CC_302_3 { facts := fun | .intendsToInduceAppointmentOrOfficeOfProfitOrTrust => true | .offersToAbstainFromPublishingDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_3_pos_5 : evalRuleCcDlCond rule_CC_302_3 { facts := fun | .actsAsResultOfRefusal => true | .personRefusedAppointmentOrOffice => true | .publishesDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_3_pos_6 : evalRuleCcDlCond rule_CC_302_3 { facts := fun | .actsAsResultOfRefusal => true | .personRefusedMoneyExtortion => true | .threatensToPublishDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_302_3_neg_1 : evalRuleCcDlCond rule_CC_302_3 { facts := fun | .actsAsResultOfRefusal => true | .publishesDefamatoryLibel => true | _ => false } = false := by decide
+theorem lift_CC_302_3_neg_2 : evalRuleCcDlCond rule_CC_302_3 { facts := fun | .personRefusedAppointmentOrOffice => true | .publishesDefamatoryLibel => true | _ => false } = false := by decide
+theorem lift_CC_302_3_neg_3 : evalRuleCcDlCond rule_CC_302_3 { facts := fun | .actsAsResultOfRefusal => true | .intendsToExtortMoney => true | .personRefusedAppointmentOrOffice => true | _ => false } = false := by decide
+theorem lift_CC_303_1_pos_1 : evalRuleCcDlCond rule_CC_303_1 { facts := fun | .defamatoryMatterInsertedAndPublishedInNewspaper => true | .isNewspaperProprietor => true | .proprietorProvesInsertedWithoutKnowledge => true | _ => false } = true := by decide
+theorem lift_CC_303_1_pos_2 : evalRuleCcDlCond rule_CC_303_1 { facts := fun | .defamatoryMatterInsertedAndPublishedInNewspaper => true | .isNewspaperProprietor => true | .proprietorProvesInsertedWithoutNegligence => true | _ => false } = true := by decide
+theorem lift_CC_303_1_neg_1 : evalRuleCcDlCond rule_CC_303_1 { facts := fun | .defamatoryMatterInsertedAndPublishedInNewspaper => true | _ => false } = false := by decide
+theorem lift_CC_303_1_neg_2 : evalRuleCcDlCond rule_CC_303_1 { facts := fun | .isNewspaperProprietor => true | _ => false } = false := by decide
+theorem lift_CC_303_1_neg_3 : evalRuleCcDlCond rule_CC_303_1 { facts := fun | .defamatoryMatterInsertedAndPublishedInNewspaper => true | .isNewspaperProprietor => true | .proprietorProvesInsertedWithoutKnowledge => true | .proprietorProvesInsertedWithoutNegligence => true | _ => false } = false := by decide
+theorem lift_CC_303_2_pos_1 : evalRuleCcDlCond rule_CC_303_2 { facts := fun | .authorizedManagerInsertsDefamatoryMatter => true | .proprietorGivesGeneralAuthorityToManageNewspaper => true | _ => false } = true := by decide
+theorem lift_CC_303_2_neg_1 : evalRuleCcDlCond rule_CC_303_2 { facts := fun | .authorizedManagerInsertsDefamatoryMatter => true | _ => false } = false := by decide
+theorem lift_CC_303_2_neg_2 : evalRuleCcDlCond rule_CC_303_2 { facts := fun | .proprietorGivesGeneralAuthorityToManageNewspaper => true | _ => false } = false := by decide
+theorem lift_CC_303_2_neg_3 : evalRuleCcDlCond rule_CC_303_2 { facts := fun | .authorizedManagerInsertsDefamatoryMatter => true | .proprietorGivesGeneralAuthorityToManageNewspaper => true | .provedProprietorContinuedAuthorityAfterKnowingInsertion => true | _ => false } = false := by decide
+theorem lift_CC_303_2_neg_4 : evalRuleCcDlCond rule_CC_303_2 { facts := fun | .authorizedManagerInsertsDefamatoryMatter => true | .proprietorGivesGeneralAuthorityToManageNewspaper => true | .provedProprietorIntendedAuthorityToIncludeDefamatoryMatter => true | _ => false } = false := by decide
+theorem lift_CC_303_3_pos_1 : evalRuleCcDlCond rule_CC_303_3 { facts := fun | .noOtherGroundForLibel => true | .sellsNumberOrPartOfNewspaperContainingLibel => true | _ => false } = true := by decide
+theorem lift_CC_303_3_neg_1 : evalRuleCcDlCond rule_CC_303_3 { facts := fun | .noOtherGroundForLibel => true | _ => false } = false := by decide
+theorem lift_CC_303_3_neg_2 : evalRuleCcDlCond rule_CC_303_3 { facts := fun | .sellsNumberOrPartOfNewspaperContainingLibel => true | _ => false } = false := by decide
+theorem lift_CC_303_3_neg_3 : evalRuleCcDlCond rule_CC_303_3 { facts := fun | .knowsDefamatoryMatterHabituallyContainedInNewspaper => true | .noOtherGroundForLibel => true | .sellsNumberOrPartOfNewspaperContainingLibel => true | _ => false } = false := by decide
+theorem lift_CC_303_3_neg_4 : evalRuleCcDlCond rule_CC_303_3 { facts := fun | .knowsNumberOrPartContainsDefamatoryMatter => true | .noOtherGroundForLibel => true | .sellsNumberOrPartOfNewspaperContainingLibel => true | _ => false } = false := by decide
+theorem lift_CC_304_1_pos_1 : evalRuleCcDlCond rule_CC_304_1 { facts := fun | .noOtherGroundForLibel => true | .sellsNonNewspaperItemContainingDefamatoryMatter => true | _ => false } = true := by decide
+theorem lift_CC_304_1_neg_1 : evalRuleCcDlCond rule_CC_304_1 { facts := fun | .noOtherGroundForLibel => true | _ => false } = false := by decide
+theorem lift_CC_304_1_neg_2 : evalRuleCcDlCond rule_CC_304_1 { facts := fun | .sellsNonNewspaperItemContainingDefamatoryMatter => true | _ => false } = false := by decide
+theorem lift_CC_304_1_neg_3 : evalRuleCcDlCond rule_CC_304_1 { facts := fun | .knowsAtTimeOfSaleItemContainsDefamatoryMatter => true | .noOtherGroundForLibel => true | .sellsNonNewspaperItemContainingDefamatoryMatter => true | _ => false } = false := by decide
+theorem lift_CC_304_2_pos_1 : evalRuleCcDlCond rule_CC_304_2 { facts := fun | .itemIsPeriodical => true | .servantInCourseOfEmploymentSellsNonNewspaperItem => true | _ => false } = true := by decide
+theorem lift_CC_304_2_pos_2 : evalRuleCcDlCond rule_CC_304_2 { facts := fun | .provedEmployerAuthorizedSaleKnowingHabituallyContained => true | .servantInCourseOfEmploymentSellsNonNewspaperItem => true | _ => false } = true := by decide
+theorem lift_CC_304_2_neg_1 : evalRuleCcDlCond rule_CC_304_2 { facts := fun _ => false } = false := by decide
+theorem lift_CC_304_2_neg_2 : evalRuleCcDlCond rule_CC_304_2 { facts := fun | .provedEmployerAuthorizedSaleKnowingDefamatoryMatterContained => true | .servantInCourseOfEmploymentSellsNonNewspaperItem => true | _ => false } = false := by decide
+theorem lift_CC_304_2_neg_3 : evalRuleCcDlCond rule_CC_304_2 { facts := fun | .itemIsPeriodical => true | .provedEmployerAuthorizedSaleKnowingHabituallyContained => true | .servantInCourseOfEmploymentSellsNonNewspaperItem => true | _ => false } = false := by decide
+theorem lift_CC_305_a_pos_1 : evalRuleCcDlCond rule_CC_305_a { facts := fun | .noOtherGroundForLibel => true | .publishesInJudicialCourtProceeding => true | _ => false } = true := by decide
+theorem lift_CC_305_a_neg_1 : evalRuleCcDlCond rule_CC_305_a { facts := fun | .noOtherGroundForLibel => true | _ => false } = false := by decide
+theorem lift_CC_305_a_neg_2 : evalRuleCcDlCond rule_CC_305_a { facts := fun | .publishesInJudicialCourtProceeding => true | _ => false } = false := by decide
+theorem lift_CC_305_b_pos_1 : evalRuleCcDlCond rule_CC_305_b { facts := fun | .inquiryByOrderOfHerMajesty => true | .noOtherGroundForLibel => true | .publishesInInquiry => true | _ => false } = true := by decide
+theorem lift_CC_305_b_pos_2 : evalRuleCcDlCond rule_CC_305_b { facts := fun | .inquiryUnderAuthorityOfAct => true | .noOtherGroundForLibel => true | .publishesInInquiry => true | _ => false } = true := by decide
+theorem lift_CC_305_b_pos_3 : evalRuleCcDlCond rule_CC_305_b { facts := fun | .inquiryUnderPublicOrProvincialDepartment => true | .noOtherGroundForLibel => true | .publishesInInquiry => true | _ => false } = true := by decide
+theorem lift_CC_305_b_neg_1 : evalRuleCcDlCond rule_CC_305_b { facts := fun | .inquiryByOrderOfHerMajesty => true | .noOtherGroundForLibel => true | _ => false } = false := by decide
+theorem lift_CC_305_b_neg_2 : evalRuleCcDlCond rule_CC_305_b { facts := fun | .inquiryByOrderOfHerMajesty => true | .publishesInInquiry => true | _ => false } = false := by decide
+theorem lift_CC_305_b_neg_3 : evalRuleCcDlCond rule_CC_305_b { facts := fun | .noOtherGroundForLibel => true | .publishesInInquiry => true | _ => false } = false := by decide
+theorem lift_CC_306_a_pos_1 : evalRuleCcDlCond rule_CC_306_a { facts := fun | .noOtherGroundForLibel => true | .publishesPetitionMatterToLegislature => true | _ => false } = true := by decide
+theorem lift_CC_306_a_neg_1 : evalRuleCcDlCond rule_CC_306_a { facts := fun | .noOtherGroundForLibel => true | _ => false } = false := by decide
+theorem lift_CC_306_a_neg_2 : evalRuleCcDlCond rule_CC_306_a { facts := fun | .publishesPetitionMatterToLegislature => true | _ => false } = false := by decide
+theorem lift_CC_306_b_pos_1 : evalRuleCcDlCond rule_CC_306_b { facts := fun | .noOtherGroundForLibel => true | .publishesPaperByOrderOrAuthorityOfLegislature => true | _ => false } = true := by decide
+theorem lift_CC_306_b_neg_1 : evalRuleCcDlCond rule_CC_306_b { facts := fun | .noOtherGroundForLibel => true | _ => false } = false := by decide
+theorem lift_CC_306_b_neg_2 : evalRuleCcDlCond rule_CC_306_b { facts := fun | .publishesPaperByOrderOrAuthorityOfLegislature => true | _ => false } = false := by decide
+theorem lift_CC_306_c_pos_1 : evalRuleCcDlCond rule_CC_306_c { facts := fun | .noOtherGroundForLibel => true | .publishesExtractOrAbstractOfS306Paper => true | .publishesInGoodFaith => true | _ => false } = true := by decide
+theorem lift_CC_306_c_neg_1 : evalRuleCcDlCond rule_CC_306_c { facts := fun | .noOtherGroundForLibel => true | .publishesExtractOrAbstractOfS306Paper => true | _ => false } = false := by decide
+theorem lift_CC_306_c_neg_2 : evalRuleCcDlCond rule_CC_306_c { facts := fun | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_306_c_neg_3 : evalRuleCcDlCond rule_CC_306_c { facts := fun | .publishesExtractOrAbstractOfS306Paper => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_306_c_neg_4 : evalRuleCcDlCond rule_CC_306_c { facts := fun | .hasIllWillToPersonDefamed => true | .noOtherGroundForLibel => true | .publishesExtractOrAbstractOfS306Paper => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_307_1_pos_1 : evalRuleCcDlCond rule_CC_307_1 { facts := fun | .fairCommentOnParliamentaryOrPublicCourtProceedings => true | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | _ => false } = true := by decide
+theorem lift_CC_307_1_pos_2 : evalRuleCcDlCond rule_CC_307_1 { facts := fun | .fairReportOfParliamentaryOrPublicCourtProceedings => true | .forInformationOfPublic => true | .hasAuthorityOrLeaveOfHouse => true | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | .publishesReportOfParliamentaryMarriageOrDivorceEvidence => true | _ => false } = true := by decide
+theorem lift_CC_307_1_neg_1 : evalRuleCcDlCond rule_CC_307_1 { facts := fun | .fairCommentOnParliamentaryOrPublicCourtProceedings => true | .noOtherGroundForLibel => true | _ => false } = false := by decide
+theorem lift_CC_307_1_neg_2 : evalRuleCcDlCond rule_CC_307_1 { facts := fun | .fairCommentOnParliamentaryOrPublicCourtProceedings => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_307_1_neg_3 : evalRuleCcDlCond rule_CC_307_1 { facts := fun | .fairReportOfParliamentaryOrPublicCourtProceedings => true | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_307_1_neg_4 : evalRuleCcDlCond rule_CC_307_1 { facts := fun | .forInformationOfPublic => true | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_307_1_neg_5 : evalRuleCcDlCond rule_CC_307_1 { facts := fun | .fairCommentOnParliamentaryOrPublicCourtProceedings => true | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | .publishesReportOfParliamentaryMarriageOrDivorceEvidence => true | _ => false } = false := by decide
+theorem lift_CC_307_1_neg_6 : evalRuleCcDlCond rule_CC_307_1 { facts := fun | .contraryToRuleOrderOrPracticeOfHouse => true | .fairCommentOnParliamentaryOrPublicCourtProceedings => true | .hasAuthorityOrLeaveOfHouse => true | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | .publishesReportOfParliamentaryMarriageOrDivorceEvidence => true | _ => false } = false := by decide
+theorem lift_CC_307_2_pos_1 : evalRuleCcDlCond rule_CC_307_2 { facts := fun | .publishesReportOfParliamentaryMarriageOrDivorceEvidence => true | _ => false } = true := by decide
+theorem lift_CC_307_2_pos_2 : evalRuleCcDlCond rule_CC_307_2 { facts := fun | .contraryToRuleOrderOrPracticeOfHouse => true | .hasAuthorityOrLeaveOfHouse => true | .publishesReportOfParliamentaryMarriageOrDivorceEvidence => true | _ => false } = true := by decide
+theorem lift_CC_307_2_neg_1 : evalRuleCcDlCond rule_CC_307_2 { facts := fun _ => false } = false := by decide
+theorem lift_CC_307_2_neg_2 : evalRuleCcDlCond rule_CC_307_2 { facts := fun | .hasAuthorityOrLeaveOfHouse => true | .publishesReportOfParliamentaryMarriageOrDivorceEvidence => true | _ => false } = false := by decide
+theorem lift_CC_308_pos_1 : evalRuleCcDlCond rule_CC_308 { facts := fun | .fairAndAccurateReportOfPublicMeeting => true | .meetingLawfullyConvenedForLawfulPurpose => true | .meetingOpenToPublic => true | .noOtherGroundForLibel => true | .publicationForPublicBenefit => true | .publishedInNewspaper => true | .publishesInGoodFaith => true | _ => false } = true := by decide
+theorem lift_CC_308_neg_1 : evalRuleCcDlCond rule_CC_308 { facts := fun | .fairAndAccurateReportOfPublicMeeting => true | .meetingLawfullyConvenedForLawfulPurpose => true | .meetingOpenToPublic => true | .noOtherGroundForLibel => true | .publicationForPublicBenefit => true | .publishedInNewspaper => true | _ => false } = false := by decide
+theorem lift_CC_308_neg_2 : evalRuleCcDlCond rule_CC_308 { facts := fun | .fairAndAccurateReportOfPublicMeeting => true | .meetingLawfullyConvenedForLawfulPurpose => true | .meetingOpenToPublic => true | .noOtherGroundForLibel => true | .publicationForPublicBenefit => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_308_neg_3 : evalRuleCcDlCond rule_CC_308 { facts := fun | .fairAndAccurateReportOfPublicMeeting => true | .meetingLawfullyConvenedForLawfulPurpose => true | .meetingOpenToPublic => true | .noOtherGroundForLibel => true | .publishedInNewspaper => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_308_neg_4 : evalRuleCcDlCond rule_CC_308 { facts := fun | .fairAndAccurateReportOfPublicMeeting => true | .meetingLawfullyConvenedForLawfulPurpose => true | .meetingOpenToPublic => true | .publicationForPublicBenefit => true | .publishedInNewspaper => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_308_neg_5 : evalRuleCcDlCond rule_CC_308 { facts := fun | .fairAndAccurateReportOfPublicMeeting => true | .meetingLawfullyConvenedForLawfulPurpose => true | .noOtherGroundForLibel => true | .publicationForPublicBenefit => true | .publishedInNewspaper => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_308_neg_6 : evalRuleCcDlCond rule_CC_308 { facts := fun | .fairAndAccurateReportOfPublicMeeting => true | .meetingOpenToPublic => true | .noOtherGroundForLibel => true | .publicationForPublicBenefit => true | .publishedInNewspaper => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_308_neg_7 : evalRuleCcDlCond rule_CC_308 { facts := fun | .meetingLawfullyConvenedForLawfulPurpose => true | .meetingOpenToPublic => true | .noOtherGroundForLibel => true | .publicationForPublicBenefit => true | .publishedInNewspaper => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_308_neg_8 : evalRuleCcDlCond rule_CC_308 { facts := fun | .fairAndAccurateReportOfPublicMeeting => true | .meetingLawfullyConvenedForLawfulPurpose => true | .meetingOpenToPublic => true | .noOtherGroundForLibel => true | .publicationForPublicBenefit => true | .publishedInNewspaper => true | .publishesInGoodFaith => true | .refusedConspicuousReasonableExplanationOrContradiction => true | _ => false } = false := by decide
+theorem lift_CC_309_pos_1 : evalRuleCcDlCond rule_CC_309 { facts := fun | .beliefOfTruthOnReasonableGrounds => true | .believesMatterIsTrue => true | .noOtherGroundForLibel => true | .publishesDefamatoryMatter => true | .relevantToPublicInterestDiscussionForPublicBenefit => true | _ => false } = true := by decide
+theorem lift_CC_309_neg_1 : evalRuleCcDlCond rule_CC_309 { facts := fun | .beliefOfTruthOnReasonableGrounds => true | .believesMatterIsTrue => true | .noOtherGroundForLibel => true | .publishesDefamatoryMatter => true | _ => false } = false := by decide
+theorem lift_CC_309_neg_2 : evalRuleCcDlCond rule_CC_309 { facts := fun | .beliefOfTruthOnReasonableGrounds => true | .believesMatterIsTrue => true | .noOtherGroundForLibel => true | .relevantToPublicInterestDiscussionForPublicBenefit => true | _ => false } = false := by decide
+theorem lift_CC_309_neg_3 : evalRuleCcDlCond rule_CC_309 { facts := fun | .beliefOfTruthOnReasonableGrounds => true | .believesMatterIsTrue => true | .publishesDefamatoryMatter => true | .relevantToPublicInterestDiscussionForPublicBenefit => true | _ => false } = false := by decide
+theorem lift_CC_309_neg_4 : evalRuleCcDlCond rule_CC_309 { facts := fun | .beliefOfTruthOnReasonableGrounds => true | .noOtherGroundForLibel => true | .publishesDefamatoryMatter => true | .relevantToPublicInterestDiscussionForPublicBenefit => true | _ => false } = false := by decide
+theorem lift_CC_309_neg_5 : evalRuleCcDlCond rule_CC_309 { facts := fun | .believesMatterIsTrue => true | .noOtherGroundForLibel => true | .publishesDefamatoryMatter => true | .relevantToPublicInterestDiscussionForPublicBenefit => true | _ => false } = false := by decide
+theorem lift_CC_310_a_pos_1 : evalRuleCcDlCond rule_CC_310_a { facts := fun | .noOtherGroundForLibel => true | .publishesFairCommentsOnPublicConductOfPublicAffairsPerson => true | _ => false } = true := by decide
+theorem lift_CC_310_a_neg_1 : evalRuleCcDlCond rule_CC_310_a { facts := fun | .noOtherGroundForLibel => true | _ => false } = false := by decide
+theorem lift_CC_310_a_neg_2 : evalRuleCcDlCond rule_CC_310_a { facts := fun | .publishesFairCommentsOnPublicConductOfPublicAffairsPerson => true | _ => false } = false := by decide
+theorem lift_CC_310_b_pos_1 : evalRuleCcDlCond rule_CC_310_b { facts := fun | .commentsConfinedToCriticismOfIt => true | .noOtherGroundForLibel => true | .publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication => true | _ => false } = true := by decide
+theorem lift_CC_310_b_neg_1 : evalRuleCcDlCond rule_CC_310_b { facts := fun | .commentsConfinedToCriticismOfIt => true | .noOtherGroundForLibel => true | _ => false } = false := by decide
+theorem lift_CC_310_b_neg_2 : evalRuleCcDlCond rule_CC_310_b { facts := fun | .commentsConfinedToCriticismOfIt => true | .publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication => true | _ => false } = false := by decide
+theorem lift_CC_310_b_neg_3 : evalRuleCcDlCond rule_CC_310_b { facts := fun | .noOtherGroundForLibel => true | .publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication => true | _ => false } = false := by decide
+theorem lift_CC_311_pos_1 : evalRuleCcDlCond rule_CC_311 { facts := fun | .provesMatterItselfWasTrue => true | .provesPublicationMannerForPublicBenefitAtTime => true | _ => false } = true := by decide
+theorem lift_CC_311_neg_1 : evalRuleCcDlCond rule_CC_311 { facts := fun | .provesMatterItselfWasTrue => true | _ => false } = false := by decide
+theorem lift_CC_311_neg_2 : evalRuleCcDlCond rule_CC_311 { facts := fun | .provesPublicationMannerForPublicBenefitAtTime => true | _ => false } = false := by decide
+theorem lift_CC_312_pos_1 : evalRuleCcDlCond rule_CC_312 { facts := fun | .believesMatterIsTrue => true | .noOtherGroundForLibel => true | .publishesAsNecessaryToRefuteSubjectsDefamation => true | .relevantToInvitationChallengeOrRefutation => true | _ => false } = true := by decide
+theorem lift_CC_312_pos_2 : evalRuleCcDlCond rule_CC_312 { facts := fun | .believesMatterIsTrue => true | .noOtherGroundForLibel => true | .publishesOnInvitationOrChallengeOfSubject => true | .relevantToInvitationChallengeOrRefutation => true | _ => false } = true := by decide
+theorem lift_CC_312_neg_1 : evalRuleCcDlCond rule_CC_312 { facts := fun | .believesMatterIsTrue => true | .noOtherGroundForLibel => true | .publishesAsNecessaryToRefuteSubjectsDefamation => true | _ => false } = false := by decide
+theorem lift_CC_312_neg_2 : evalRuleCcDlCond rule_CC_312 { facts := fun | .believesMatterIsTrue => true | .noOtherGroundForLibel => true | .relevantToInvitationChallengeOrRefutation => true | _ => false } = false := by decide
+theorem lift_CC_312_neg_3 : evalRuleCcDlCond rule_CC_312 { facts := fun | .believesMatterIsTrue => true | .publishesAsNecessaryToRefuteSubjectsDefamation => true | .relevantToInvitationChallengeOrRefutation => true | _ => false } = false := by decide
+theorem lift_CC_312_neg_4 : evalRuleCcDlCond rule_CC_312 { facts := fun | .noOtherGroundForLibel => true | .publishesAsNecessaryToRefuteSubjectsDefamation => true | .relevantToInvitationChallengeOrRefutation => true | _ => false } = false := by decide
+theorem lift_CC_312_neg_5 : evalRuleCcDlCond rule_CC_312 { facts := fun | .believesMatterIsTrue => true | .exceedsWhatIsReasonablySufficientInCircumstances => true | .noOtherGroundForLibel => true | .publishesAsNecessaryToRefuteSubjectsDefamation => true | .relevantToInvitationChallengeOrRefutation => true | _ => false } = false := by decide
+theorem lift_CC_313_pos_1 : evalRuleCcDlCond rule_CC_313 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfGivingInfoInAnswerToInquiries => true | .inquirerHasInterestInKnowingTruth => true | .noOtherGroundForLibel => true | .publishesInAnswerToInquiries => true | .publishesInGoodFaith => true | .relevantToInquiries => true | _ => false } = true := by decide
+theorem lift_CC_313_pos_2 : evalRuleCcDlCond rule_CC_313 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfGivingInfoInAnswerToInquiries => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsInquirerHasInterest => true | .publishesInAnswerToInquiries => true | .publishesInGoodFaith => true | .relevantToInquiries => true | _ => false } = true := by decide
+theorem lift_CC_313_neg_1 : evalRuleCcDlCond rule_CC_313 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfGivingInfoInAnswerToInquiries => true | .inquirerHasInterestInKnowingTruth => true | .noOtherGroundForLibel => true | .publishesInAnswerToInquiries => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_313_neg_2 : evalRuleCcDlCond rule_CC_313 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfGivingInfoInAnswerToInquiries => true | .inquirerHasInterestInKnowingTruth => true | .noOtherGroundForLibel => true | .publishesInAnswerToInquiries => true | .relevantToInquiries => true | _ => false } = false := by decide
+theorem lift_CC_313_neg_3 : evalRuleCcDlCond rule_CC_313 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfGivingInfoInAnswerToInquiries => true | .inquirerHasInterestInKnowingTruth => true | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | .relevantToInquiries => true | _ => false } = false := by decide
+theorem lift_CC_313_neg_4 : evalRuleCcDlCond rule_CC_313 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfGivingInfoInAnswerToInquiries => true | .inquirerHasInterestInKnowingTruth => true | .publishesInAnswerToInquiries => true | .publishesInGoodFaith => true | .relevantToInquiries => true | _ => false } = false := by decide
+theorem lift_CC_313_neg_5 : evalRuleCcDlCond rule_CC_313 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfGivingInfoInAnswerToInquiries => true | .noOtherGroundForLibel => true | .publishesInAnswerToInquiries => true | .publishesInGoodFaith => true | .relevantToInquiries => true | _ => false } = false := by decide
+theorem lift_CC_313_neg_6 : evalRuleCcDlCond rule_CC_313 { facts := fun | .believesMatterIsTrue => true | .inquirerHasInterestInKnowingTruth => true | .noOtherGroundForLibel => true | .publishesInAnswerToInquiries => true | .publishesInGoodFaith => true | .relevantToInquiries => true | _ => false } = false := by decide
+theorem lift_CC_313_neg_7 : evalRuleCcDlCond rule_CC_313 { facts := fun | .forPurposeOfGivingInfoInAnswerToInquiries => true | .inquirerHasInterestInKnowingTruth => true | .noOtherGroundForLibel => true | .publishesInAnswerToInquiries => true | .publishesInGoodFaith => true | .relevantToInquiries => true | _ => false } = false := by decide
+theorem lift_CC_313_neg_8 : evalRuleCcDlCond rule_CC_313 { facts := fun | .believesMatterIsTrue => true | .exceedsWhatIsReasonablySufficientInCircumstances => true | .forPurposeOfGivingInfoInAnswerToInquiries => true | .inquirerHasInterestInKnowingTruth => true | .noOtherGroundForLibel => true | .publishesInAnswerToInquiries => true | .publishesInGoodFaith => true | .relevantToInquiries => true | _ => false } = false := by decide
+theorem lift_CC_314_pos_1 : evalRuleCcDlCond rule_CC_314 { facts := fun | .giversConductReasonableInCircumstances => true | .matterIsTrue => true | .noOtherGroundForLibel => true | .publishesToAnotherForPurposeOfGivingInfo => true | .recipientHasInterestInKnowingTruth => true | .relevantToSubjectMatter => true | _ => false } = true := by decide
+theorem lift_CC_314_pos_2 : evalRuleCcDlCond rule_CC_314 { facts := fun | .beliefOfTruthOnReasonableGrounds => true | .believesMatterIsTrue => true | .giversConductReasonableInCircumstances => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasInterest => true | .publishesToAnotherForPurposeOfGivingInfo => true | .relevantToSubjectMatter => true | _ => false } = true := by decide
+theorem lift_CC_314_neg_1 : evalRuleCcDlCond rule_CC_314 { facts := fun | .giversConductReasonableInCircumstances => true | .matterIsTrue => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasInterest => true | .publishesToAnotherForPurposeOfGivingInfo => true | _ => false } = false := by decide
+theorem lift_CC_314_neg_2 : evalRuleCcDlCond rule_CC_314 { facts := fun | .giversConductReasonableInCircumstances => true | .matterIsTrue => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasInterest => true | .relevantToSubjectMatter => true | _ => false } = false := by decide
+theorem lift_CC_314_neg_3 : evalRuleCcDlCond rule_CC_314 { facts := fun | .giversConductReasonableInCircumstances => true | .matterIsTrue => true | .noOtherGroundForLibel => true | .publishesToAnotherForPurposeOfGivingInfo => true | .relevantToSubjectMatter => true | _ => false } = false := by decide
+theorem lift_CC_314_neg_4 : evalRuleCcDlCond rule_CC_314 { facts := fun | .giversConductReasonableInCircumstances => true | .matterIsTrue => true | .publisherBelievesOnReasonableGroundsRecipientHasInterest => true | .publishesToAnotherForPurposeOfGivingInfo => true | .relevantToSubjectMatter => true | _ => false } = false := by decide
+theorem lift_CC_314_neg_5 : evalRuleCcDlCond rule_CC_314 { facts := fun | .matterIsTrue => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasInterest => true | .publishesToAnotherForPurposeOfGivingInfo => true | .relevantToSubjectMatter => true | _ => false } = false := by decide
+theorem lift_CC_314_neg_6 : evalRuleCcDlCond rule_CC_314 { facts := fun | .beliefOfTruthOnReasonableGrounds => true | .giversConductReasonableInCircumstances => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasInterest => true | .publishesToAnotherForPurposeOfGivingInfo => true | .relevantToSubjectMatter => true | _ => false } = false := by decide
+theorem lift_CC_314_neg_7 : evalRuleCcDlCond rule_CC_314 { facts := fun | .believesMatterIsTrue => true | .giversConductReasonableInCircumstances => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasInterest => true | .publishesToAnotherForPurposeOfGivingInfo => true | .relevantToSubjectMatter => true | _ => false } = false := by decide
+theorem lift_CC_314_neg_8 : evalRuleCcDlCond rule_CC_314 { facts := fun | .beliefOfTruthOnReasonableGrounds => true | .believesMatterIsTrue => true | .giversConductReasonableInCircumstances => true | .hasIllWillToPersonDefamed => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasInterest => true | .publishesToAnotherForPurposeOfGivingInfo => true | .relevantToSubjectMatter => true | _ => false } = false := by decide
+theorem lift_CC_315_pos_1 : evalRuleCcDlCond rule_CC_315 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfSeekingRedressForWrongOrGrievance => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation => true | .publishesInGoodFaith => true | .relevantToRedressSought => true | _ => false } = true := by decide
+theorem lift_CC_315_pos_2 : evalRuleCcDlCond rule_CC_315 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfSeekingRedressForWrongOrGrievance => true | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | .recipientHasRightOrObligationToRedress => true | .relevantToRedressSought => true | _ => false } = true := by decide
+theorem lift_CC_315_neg_1 : evalRuleCcDlCond rule_CC_315 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfSeekingRedressForWrongOrGrievance => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation => true | .publishesInGoodFaith => true | _ => false } = false := by decide
+theorem lift_CC_315_neg_2 : evalRuleCcDlCond rule_CC_315 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfSeekingRedressForWrongOrGrievance => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation => true | .relevantToRedressSought => true | _ => false } = false := by decide
+theorem lift_CC_315_neg_3 : evalRuleCcDlCond rule_CC_315 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfSeekingRedressForWrongOrGrievance => true | .noOtherGroundForLibel => true | .publishesInGoodFaith => true | .relevantToRedressSought => true | _ => false } = false := by decide
+theorem lift_CC_315_neg_4 : evalRuleCcDlCond rule_CC_315 { facts := fun | .believesMatterIsTrue => true | .forPurposeOfSeekingRedressForWrongOrGrievance => true | .publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation => true | .publishesInGoodFaith => true | .relevantToRedressSought => true | _ => false } = false := by decide
+theorem lift_CC_315_neg_5 : evalRuleCcDlCond rule_CC_315 { facts := fun | .believesMatterIsTrue => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation => true | .publishesInGoodFaith => true | .relevantToRedressSought => true | _ => false } = false := by decide
+theorem lift_CC_315_neg_6 : evalRuleCcDlCond rule_CC_315 { facts := fun | .forPurposeOfSeekingRedressForWrongOrGrievance => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation => true | .publishesInGoodFaith => true | .relevantToRedressSought => true | _ => false } = false := by decide
+theorem lift_CC_315_neg_7 : evalRuleCcDlCond rule_CC_315 { facts := fun | .believesMatterIsTrue => true | .exceedsWhatIsReasonablySufficientInCircumstances => true | .forPurposeOfSeekingRedressForWrongOrGrievance => true | .noOtherGroundForLibel => true | .publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation => true | .publishesInGoodFaith => true | .relevantToRedressSought => true | _ => false } = false := by decide
+theorem lift_CC_316_1_pos_1 : evalRuleCcDlCond rule_CC_316_1 { facts := fun | .accusedAllegedToHavePublishedDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_316_1_neg_1 : evalRuleCcDlCond rule_CC_316_1 { facts := fun _ => false } = false := by decide
+theorem lift_CC_316_2_pos_1 : evalRuleCcDlCond rule_CC_316_2 { facts := fun | .accusedAllegedToHavePublishedDefamatoryLibel => true | .courtSatisfiedMatterInLegislaturePaper => true | _ => false } = true := by decide
+theorem lift_CC_316_2_neg_1 : evalRuleCcDlCond rule_CC_316_2 { facts := fun | .accusedAllegedToHavePublishedDefamatoryLibel => true | _ => false } = false := by decide
+theorem lift_CC_316_2_neg_2 : evalRuleCcDlCond rule_CC_316_2 { facts := fun | .courtSatisfiedMatterInLegislaturePaper => true | _ => false } = false := by decide
+theorem lift_CC_317_JURY_pos_1 : evalRuleCcDlCond rule_CC_317_JURY { facts := fun | .pleaOfNotGuiltyPleaded => true | .trialOfIndictmentForPublishingDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_317_JURY_neg_1 : evalRuleCcDlCond rule_CC_317_JURY { facts := fun | .pleaOfNotGuiltyPleaded => true | _ => false } = false := by decide
+theorem lift_CC_317_JURY_neg_2 : evalRuleCcDlCond rule_CC_317_JURY { facts := fun | .trialOfIndictmentForPublishingDefamatoryLibel => true | _ => false } = false := by decide
+theorem lift_CC_317_JUDGE_pos_1 : evalRuleCcDlCond rule_CC_317_JUDGE { facts := fun | .pleaOfNotGuiltyPleaded => true | .trialOfIndictmentForPublishingDefamatoryLibel => true | _ => false } = true := by decide
+theorem lift_CC_317_JUDGE_neg_1 : evalRuleCcDlCond rule_CC_317_JUDGE { facts := fun | .pleaOfNotGuiltyPleaded => true | _ => false } = false := by decide
+theorem lift_CC_317_JUDGE_neg_2 : evalRuleCcDlCond rule_CC_317_JUDGE { facts := fun | .trialOfIndictmentForPublishingDefamatoryLibel => true | _ => false } = false := by decide
+
+-- Stage 4 Lift: structural and boundary theorems
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty != r.ccDlCond.isSome) = true := by decide
+
+theorem s297_interval_31_32_boundary_branch1 :
+    let baseFacts : CcDlFact → Bool := fun
+      | .isPaperMagazineOrPeriodical => true
+      | .containsPublicNewsIntelligenceEventsOrRemarks => true
+      | .printedForSale => true
+      | .publishedPeriodicallyOrInParts => true
+      | _ => false
+    evalRuleCcDlCond rule_CC_297 { facts := baseFacts, publicationIntervalDays := 31 } = true ∧
+    evalRuleCcDlCond rule_CC_297 { facts := baseFacts, publicationIntervalDays := 32 } = false := by decide
+
+theorem s297_interval_31_32_boundary_branch2 :
+    let baseFacts : CcDlFact → Bool := fun
+      | .isPaperMagazineOrPeriodical => true
+      | .printedToBeDispersedAndMadePublic => true
+      | .containsAdvertisementsExclusivelyOrPrincipally => true
+      | _ => false
+    evalRuleCcDlCond rule_CC_297 { facts := baseFacts, publicationIntervalDays := 31 } = true ∧
+    evalRuleCcDlCond rule_CC_297 { facts := baseFacts, publicationIntervalDays := 32 } = false := by decide
+
+theorem s300_implies_s301 :
+    ∀ c : CcDlCase, evalRuleCcDlCond rule_CC_300 c = true → evalRuleCcDlCond rule_CC_301 c = true := by
+  intro c
+  dsimp only [evalRuleCcDlCond, rule_CC_300, rule_CC_301, evalCcDlCond]
+  cases c.facts .publishesDefamatoryLibel <;> cases c.facts .knowsLibelIsFalse <;> decide
+
+theorem s302_3_iff_s302_1_or_s302_2 :
+    ∀ c : CcDlCase, evalRuleCcDlCond rule_CC_302_3 c =
+      (evalRuleCcDlCond rule_CC_302_1 c || evalRuleCcDlCond rule_CC_302_2 c) := by
+  intro c
+  rfl
+
+theorem s303_1_de_morgan_shield :
+    let mk (k n : Bool) : CcDlCase := { facts := fun
+      | .isNewspaperProprietor => true
+      | .defamatoryMatterInsertedAndPublishedInNewspaper => true
+      | .proprietorProvesInsertedWithoutKnowledge => k
+      | .proprietorProvesInsertedWithoutNegligence => n
+      | _ => false }
+    evalRuleCcDlCond rule_CC_303_1 (mk true false) = true ∧
+    evalRuleCcDlCond rule_CC_303_1 (mk false true) = true ∧
+    evalRuleCcDlCond rule_CC_303_1 (mk true true) = false := by decide
+
+theorem s304_2_periodical_gate :
+    let mk (p : Bool) : CcDlCase := { facts := fun
+      | .servantInCourseOfEmploymentSellsNonNewspaperItem => true
+      | .itemIsPeriodical => p
+      | .provedEmployerAuthorizedSaleKnowingHabituallyContained => true
+      | _ => false }
+    evalRuleCcDlCond rule_CC_304_2 (mk false) = true ∧
+    evalRuleCcDlCond rule_CC_304_2 (mk true) = false := by decide
+
+theorem s307_1_and_s307_2_disjoint :
+    ∀ c : CcDlCase, ¬(evalRuleCcDlCond rule_CC_307_1 c = true ∧ evalRuleCcDlCond rule_CC_307_2 c = true) := by
+  intro c
+  dsimp only [evalRuleCcDlCond, rule_CC_307_1, rule_CC_307_2, evalCcDlCond]
+  cases c.facts .publishesInGoodFaith <;>
+    cases c.facts .forInformationOfPublic <;>
+    cases c.facts .fairReportOfParliamentaryOrPublicCourtProceedings <;>
+    cases c.facts .fairCommentOnParliamentaryOrPublicCourtProceedings <;>
+    cases c.facts .publishesReportOfParliamentaryMarriageOrDivorceEvidence <;>
+    cases c.facts .hasAuthorityOrLeaveOfHouse <;>
+    cases c.facts .contraryToRuleOrderOrPracticeOfHouse <;>
+    cases c.facts .noOtherGroundForLibel <;> decide
+
+theorem s314_truth_overrides_ill_will :
+    let mk (isTrue illWill : Bool) : CcDlCase := { facts := fun
+      | .publishesToAnotherForPurposeOfGivingInfo => true
+      | .recipientHasInterestInKnowingTruth => true
+      | .giversConductReasonableInCircumstances => true
+      | .relevantToSubjectMatter => true
+      | .matterIsTrue => isTrue
+      | .hasIllWillToPersonDefamed => illWill
+      | .believesMatterIsTrue => true
+      | .beliefOfTruthOnReasonableGrounds => true
+      | .noOtherGroundForLibel => true
+      | _ => false }
+    evalRuleCcDlCond rule_CC_314 (mk true true) = true ∧
+    evalRuleCcDlCond rule_CC_314 (mk false true) = false ∧
+    evalRuleCcDlCond rule_CC_314 (mk false false) = true := by decide
+
+theorem s316_2_implies_s316_1 :
+    ∀ c : CcDlCase, evalRuleCcDlCond rule_CC_316_2 c = true → evalRuleCcDlCond rule_CC_316_1 c = true := by
+  intro c
+  dsimp only [evalRuleCcDlCond, rule_CC_316_2, rule_CC_316_1, evalCcDlCond]
+  cases c.facts .accusedAllegedToHavePublishedDefamatoryLibel <;>
+    cases c.facts .courtSatisfiedMatterInLegislaturePaper <;> decide
+
+theorem s317_jury_iff_judge :
+    ∀ c : CcDlCase, evalRuleCcDlCond rule_CC_317_JURY c = evalRuleCcDlCond rule_CC_317_JUDGE c := by
+  intro c
+  rfl
 
 end CaLaw.Rules.DefamatoryLibel

@@ -181,13 +181,20 @@ DATA += [
 
 # ---------------- ss. 105 to 115.1: conduct of meetings and voting ----------------
 DATA += [
-    R("BIA-105-1", "105(1)", "105", "power", "the official receiver or its nominee",
-      "The official receiver or its nominee chairs the first meeting and "
-      "decides questions and disputes arising at it; any creditor may "
-      "appeal a decision to the court.",
+    R("BIA-105-1A", "105(1)", "105", "duty", "the official receiver or his nominee",
+      "The official receiver or his nominee shall chair the first meeting "
+      "of creditors and decide any questions or disputes arising at the "
+      "meeting.",
       ["At the first meeting of creditors"],
       "shall be the chair at the first meeting of creditors and shall "
       "decide any questions or disputes arising at the meeting"),
+
+    R("BIA-105-1B", "105(1)", "105", "permission", "any creditor",
+      "Any creditor may appeal to the court from any decision of the chair "
+      "on a question or dispute arising at the first meeting of creditors.",
+      ["Where the chair makes a decision on any question or dispute "
+       "arising at the first meeting of creditors"],
+      "from any such decision any creditor may appeal to the court"),
     R("BIA-105-2", "105(2)", "105", "definition", "the Act",
       "At meetings other than the first, the trustee is the chair unless "
       "the meeting appoints another person by resolution.",
@@ -1589,14 +1596,16 @@ DATA += [
     R("BIA-156.1", "156.1", "156.1", "permission", "an individual bankrupt",
       "A first-time individual bankrupt not required to make s. 68 "
       "payments may agree with the trustee to pay its fees and "
-      "disbursements, if the total is not more than the prescribed amount "
-      "and is paid within 12 months after discharge; the agreement is "
+      "disbursements, if the total amount required to be paid under the "
+      "agreement is not more than the prescribed amount and the agreement "
+      "provides that that total amount is to be paid before the expiry of "
+      "the 12-month period after the bankrupt's discharge; the agreement is "
       "enforceable after discharge." + PRESC,
       ["Never before bankrupt under the laws of Canada or a prescribed "
        "jurisdiction",
        "Not required to make payments under s. 68",
-       "Total not more than the prescribed amount",
-       "Paid before the end of the 12 months after discharge"],
+       "Total amount required under the agreement is not more than the prescribed amount",
+       "Agreement provides that the total amount is to be paid before the expiry of 12 months after discharge"],
       "may enter into an agreement with the trustee to pay the trustee’s "
       "fees and disbursements",
       amounts=[("months after discharge to pay", 12, 1)]),

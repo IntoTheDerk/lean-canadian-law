@@ -1,0 +1,1115 @@
+{
+  "run": {
+    "agentRole": "lawyer agent, independent cross-family judge",
+    "modelFamilyVersion": "OpenAI Codex (GPT-6 Luna runner)",
+    "date": "2026-12-14",
+    "layer": "cross-family-judge",
+    "drafterFamily": "Google Gemini, as recorded in docs/rules-blocks.json on upstream/main",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+    "scope": "All 24 rules; kind, actor, statement, conditions, amounts, formula, overrides, and defLinks for each rule; EN/FR operative text",
+    "packet": "verifications/eta-admin-offences/packet-2026-12-14.json",
+    "authorities": [
+      "official EN/FR XML in packet",
+      "docs/rule-shape.md",
+      "docs/error-patterns.md"
+    ],
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "mechanical": {
+      "golden": "PASS: check_golden.py --committed-only; 0 faults moved to table class",
+      "counts": "PASS: check_counts.py; counts.json agrees with every recountable CSV",
+      "accounting": "PASS: 24 rules, 0 unaccounted items",
+      "comparators": "PASS: 0 typed formula rules, 0 unaccounted items (EN/FR)",
+      "boundary": "not-applicable: no typed formulas",
+      "lean": "PASS: lake build CaLaw completed successfully (127 jobs; existing warnings only)"
+    },
+    "packetContext": {
+      "definitionsClosure": "Per registry notes: 3 in-block cross-reference definition rules; 9 terms relied on by reference outside this block; 6 named gaps. ETA-327.1-1 incorporates ETA 285.01(1); ETA-328(3) incorporates official and confidential information meanings from ETA 295(1).",
+      "overrideNeighbourhood": "The rule records and their edges are included in each packet item; registry reports 7 edges, 0 encoded targets and 7 unencoded targets.",
+      "goldens": "Three committed golden theorems are identified in tools/rules_eta-admin-offences.py; outcomes checked by check_golden.py.",
+      "errorPatterns": "docs/error-patterns.md version in this worktree"
+    },
+    "notCheckedMenu": {
+      "French version": "checked for all 24 rules",
+      "case law": "not checked",
+      "guidance divergence": "not checked",
+      "provisions outside the closure": "not checked except expressly named definition/meaning gaps",
+      "versions after the pinned date": "not checked"
+    }
+  },
+  "findings": [
+    {
+      "rule": "ETA-326-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection creates an offence; prohibition fits its prohibited failures."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text begins ‘Every person who fails’; actor matches the liable person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures both failure alternatives, offence, other-penalty relationship and fine/imprisonment alternatives; EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both return and compliance-order triggers are listed; the remaining prose condition debt is marked."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 12-month maximum is encoded; fine range is accurately stated in the prose rule as permitted for prose rules."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No statutory computation formula; prose penalty amounts are used."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No separate override edge is expressed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term link is needed for this offence."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on the failures, fine range and 12-month maximum."
+    },
+    {
+      "rule": "ETA-326-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision authorizes the court to order compliance; power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The operative text says ‘the court may make’; actor is the convicting court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The conviction trigger and compliance purpose match the text; EN/FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conviction for failure to comply with Part IX or its regulation is captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is enacted."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on the court's post-conviction compliance-order power."
+    },
+    {
+      "rule": "ETA-326-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an exemption from overlapping penalties, matching the operative ‘is not liable’ rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person convicted is the person relieved from penalty liability."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the prior-assessment exception and same-failure limitation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conviction/same failure and prior assessment timing are accurately structured; FR ‘n’est passible ... que si’ conveys the same exception as EN ‘unless’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge quotes the statutory bar on the listed penalties for the same failure."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on penalty categories, same-failure scope and prior-assessment exception."
+    },
+    {
+      "rule": "ETA-327-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection creates an offence; prohibition is an apt norm kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘Every person who has’ performed the listed acts is the offender."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement separately describes (a)-(e), the summary fine alternatives, and two-year maximum; EN/FR list the same acts and sanctions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The listed act trigger covers each statutory paragraph; wilfulness and false/deceptive meaning are recorded as gaps."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Two-year maximum is encoded; fine percentages and fallback range appear in the prose statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed or statutory computational formula is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision does not override another encoded rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition link is needed; named mens rea/meaning gaps are retained."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of wilfully and false or deceptive",
+          "where": "case law / provisions outside the closure",
+          "limits": "statement and conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on the separate acts, 50–200% measure, fallback fine and two-year maximum."
+    },
+    {
+      "rule": "ETA-327-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection imposes the indictable penalty for the offence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The charged person is the subject of the indictable-prosecution and penalty provisions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Attorney General election, conviction, 100–200%/fallback fines and five-year maximum are captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Charge, election and conviction prerequisites are all listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year maximum is encoded; the fine measures and fallback amounts appear in the prose statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fine is stated in prose, not encoded as a typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge in this subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms need linking."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on election, fine range and fallback, and five-year maximum."
+    },
+    {
+      "rule": "ETA-327-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection exempts a convicted person from specified penalties subject to its exception."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The convicted person bears the penalty liability being displaced."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Penalty list, same evasion/attempt scope and prior-assessment exception match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conviction and prior assessment timing are recorded; EN ‘unless’ aligns with FR ‘que si’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge tracks ‘is not liable ... for the same evasion or attempt’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on the exception and penalty scope."
+    },
+    {
+      "rule": "ETA-327-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is empowered to request/file a stay."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the named actor in both official versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Substantially same facts, Part IX appeal, Tax Court stay and pending prosecution outcome are represented."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The appeal/prosecution same-facts trigger is captured; FR ‘pour la plupart les mêmes’ accords with the substantially-same-facts formulation."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This is a stay power, not an override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of substantially the same facts",
+          "where": "case law / provisions outside the closure",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on the Minister's stay authority and fact comparison."
+    },
+    {
+      "rule": "ETA-327.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision incorporates definitions for the section; definition kind fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule actor follows the rule-shape convention ‘the Act’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states definitions in ETA 285.01(1) apply; the parenthetical example is illustrative, not exclusive."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional incorporation; no trigger omitted."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override; this is a definition incorporation."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The encoded rule explicitly links the encoded electronic-suppression definition; other incorporated meanings are outside the block and remain named closure gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Remaining definitions incorporated from ETA 285.01(1)",
+          "where": "ETA 285.01(1), outside this block",
+          "limits": "definition statement/defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "Both versions incorporate ETA 285.01(1) definitions."
+    },
+    {
+      "rule": "ETA-327.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection creates offences for listed conduct."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘Every person’ / ‘toute personne’ is the offender subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Conduct limbs, lawful-excuse burden, record nexus and fine/imprisonment alternatives match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No lawful excuse and the statutory conduct paragraphs are both stated; paragraph (e) participation/conspiracy coverage matches EN/FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Two-year maximum is in amounts; $10,000–$500,000 is in the prose statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked definition rule supplies electronic suppression of sales device meaning."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of without lawful excuse",
+          "where": "case law / provisions outside the closure",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on conduct limbs, lawful excuse burden and penalties."
+    },
+    {
+      "rule": "ETA-327.1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is an indictable penalty provision."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The charged person is subject to prosecution and punishment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Election, conviction, fine range, five-year imprisonment maximum and either/both alternatives match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Charge under (2), Attorney General election and conviction are all present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year maximum is encoded; monetary range is accurately in the statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional in-block definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on election and sanctions."
+    },
+    {
+      "rule": "ETA-327.1-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exempts the convicted person from specified penalties, subject to prior assessment."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The convicted person is relieved of penalty liability."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Specified penalties, same-action scope and prior-assessment exception match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conviction and notice timing are represented; English ‘unless’ matches French ‘que si’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge quotes the statutory penalty bar and same-action limit."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree."
+    },
+    {
+      "rule": "ETA-327.1-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection authorizes a stay."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the express actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Appeal, substantially same facts, Tax Court and prosecution-outcome stay are covered."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Same-facts trigger is included; French ‘pour la plupart les mêmes’ confirms the intended threshold."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of substantially the same facts",
+          "where": "case law / provisions outside the closure",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on stay power."
+    },
+    {
+      "rule": "ETA-328-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection criminalizes both forms of contravention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘Every person’ / ‘quiconque’ is the offender."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both contravention limbs, knowledge requirement for order, fine and imprisonment alternatives match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The separate 295(2) and knowing 295(5.1) order triggers are preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Twelve-month maximum is encoded; $5,000 is stated in the prose rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block link needed for the referenced external section."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of knowingly",
+          "where": "case law / provisions outside the closure",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree."
+    },
+    {
+      "rule": "ETA-328-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision creates an offence for knowing use, disclosure or access for another purpose; prohibition fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both recipient classes, person and official, are named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Paragraph-specific recipients, knowing conduct, other-purpose limit and sanctions match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Recipient paragraph classes and knowing other-purpose conduct are separately captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Twelve-month maximum is encoded; $5,000 is stated in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both linked rules capture the meanings of official and confidential information supplied by ETA 295(1)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of knowingly and meanings supplied by ETA 295(1)",
+          "where": "case law and ETA 295(1), outside this block",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on recipient groups and knowing-use/disclosure limbs."
+    },
+    {
+      "rule": "ETA-328-3-OFF",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This rule records statutory incorporated meanings."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the actor under the definition convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It gives ‘official’ its ETA 295(1) meaning."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional incorporation for subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The external ETA 295(1) meaning is appropriately named as a closure gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of official under ETA 295(1)",
+          "where": "ETA 295(1), outside this block",
+          "limits": "statement/defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR assign meanings under ETA 295(1)."
+    },
+    {
+      "rule": "ETA-328-3-CI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This rule records the incorporated meaning of confidential information."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the actor under the definition convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It gives ‘confidential information’ its ETA 295(1) meaning."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional incorporation for subsections (1) and (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The external ETA 295(1) meaning is named as a closure gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of confidential information under ETA 295(1)",
+          "where": "ETA 295(1), outside this block",
+          "limits": "statement/defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR assign meanings under ETA 295(1)."
+    },
+    {
+      "rule": "ETA-329-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection creates an offence for wilful failure to pay, collect or remit."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘Every person’ is the person subject to the offence."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Wilfulness, tax/net tax, timing, aggregate fine and 20% addition, and six-month alternative match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger describes all three duties and the as-and-when-required limit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Six-month maximum is encoded; $1,000 plus 20% is accurately retained in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fine computation remains prose under this prose rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms are missing."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of wilfully",
+          "where": "case law / provisions outside the closure",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on wilfulness, duties, amount and six-month maximum."
+    },
+    {
+      "rule": "ETA-329-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection prohibits non-compliance where no other Subdivision F penalty applies."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘Every person’ is the regulated actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Part IX non-compliance and absence of another Subdivision penalty are both included."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both statutory trigger and no-other-penalty limitation are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The $1,000 maximum is accurately stated in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No separate edge is expressed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on residual-offence scope and $1,000 maximum."
+    },
+    {
+      "rule": "ETA-330",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection prohibits conduct and attributes guilt; prohibition is a defensible single kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The officer, director or agent is expressly liable for participation."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Entity status, enumerated participation, party/guilt effect, punishment and no-prosecution prerequisite all match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Entity offence and the individual's listed involvement are structured separately."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Punishment is the punishment provided for the offence; no numeric value is specified here."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on liable officers/directors/agents and derivative offence liability."
+    },
+    {
+      "rule": "ETA-331",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision limits the sentencing court's authority."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court bears the express restriction on its sentencing power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Notwithstanding clause, statutory minimums and bar on suspension are captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The limit applies to any Part IX prosecution or proceeding; the statement retains this scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No particular number is set; minimums are those fixed elsewhere in Part IX."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge quotes and points to Criminal Code or other law as the displaced general law."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on minimum-sentence and no-suspension limitations."
+    },
+    {
+      "rule": "ETA-332-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection authorizes laying/making and deems authority; power is apt."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The listed officers, RCMP member and Minister-authorized person are represented."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Authorized filers, deeming and restricted challenge to authority are all captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The deemed authority attaches to an information/complaint purporting to be under Part IX; the challenge exception is included in the edge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming and exception edges track the express deeming and ‘except by’ clauses."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition link required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on authorized informants, deeming and who may challenge authority."
+    },
+    {
+      "rule": "ETA-332-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission accurately describes laying an information for one or more offences."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The recorded actor ‘an informant or complainant’ fits the permission limb, but the subsection also governs sufficiency of proceedings. EN says ‘no information, complaint, warrant, conviction or other proceeding ... is objectionable or insufficient’; FR likewise says ‘Aucune dénonciation, plainte, mandat, déclaration de culpabilité ou autre procédure ... n’est susceptible d’opposition ou n’est insuffisante’. A broader actor or separate rule may better represent that second norm."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement combines authorization of one-or-more offences and a distinct protection against objection/insufficiency. The statutory text separates them with ‘and no information ... is objectionable or insufficient’; FR has the corresponding separate sentence ‘Aucune dénonciation ... n’est susceptible d’opposition ou n’est insuffisante’. This is a plausible compression but may collapse distinct operative norms."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one-or-more-offences scope is stated; the no-objection limb is stated in the statement, though condition structuring is not implicated by a limiting trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Neither clause overrides another rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should the permission and no-objection/sufficiency clauses be separate rules with different actors?",
+          "readingA": "One procedural permission rule can summarize both connected consequences under actor informant/complainant.",
+          "basisA": "‘An information or complaint ... may be for one or more offences and no information ... is objectionable or insufficient’.",
+          "readingB": "They state distinct norms, and the no-objection rule applies to a wider list of actors/proceedings than the filing permission.",
+          "basisB": "‘no information, complaint, warrant, conviction or other proceeding’ and French ‘Aucune dénonciation, plainte, mandat, déclaration de culpabilité ou autre procédure’.",
+          "whatTurnsOnIt": "Actor and statement granularity."
+        }
+      ],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR both state the filing permission and a separate no-objection consequence."
+    },
+    {
+      "rule": "ETA-332-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection grants a territorial venue power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Any court with territorial jurisdiction over the accused can hear and determine the matter."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All presence/activity bases and the notwithstanding-origin rule are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Residence, commercial activity, found, apprehended or custody within jurisdiction are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge captures the no-origin-within-jurisdiction clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on venue bases and the exception to offence-location venue."
+    },
+    {
+      "rule": "ETA-332-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes when summary proceedings may be brought; applicationGate is apt."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The informant/complainant brings the information or complaint."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Criminal Code summary procedure and eight-year limit from the matter's arising are captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The on-or-before deadline and starting day are explicit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Eight-year period is encoded and stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; period is a fixed prose duration."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No other rule is expressly modified."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definitions required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "EN/FR agree on the summary-conviction route and eight-year deadline."
+    }
+  ],
+  "aggregate": {
+    "rules": 24,
+    "fields": 192,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 2,
+    "contestableFields": [
+      "ETA-332-2.actor",
+      "ETA-332-2.statement"
+    ],
+    "disagreementsWithPriorRuns": [
+      "ETA-332-2 actor and statement are flagged as contestable; the prior same-family reading recorded no such concern in its published summary."
+    ],
+    "adjudication": "Escalated rule-shape question for independent Layer 6 adjudication."
+  }
+}

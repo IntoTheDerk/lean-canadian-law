@@ -125,8 +125,10 @@ def label_of(el):
 
 
 def find_labelled(scope, component):
-    """First element in document order inside scope whose own Label
-    matches the provision path component (e.g. '1.3' or 'a')."""
+    """Prefer a direct labelled child before searching wrapped descendants."""
+    for child in scope:
+        if label_of(child) == component:
+            return child
     for el in scope.iter():
         if el is scope:
             continue
@@ -573,6 +575,11 @@ def run_checks(rules, packets, texts, term_rules, varmap, parent):
             carried |= formula_numbers(r.get("formula"), set())
             for a in (r.get("amounts") or []):
                 vals = a if isinstance(a, (list, tuple)) else [a]
+                if (len(vals) == 3 and isinstance(vals[0], str)
+                        and type(vals[1]) is int and type(vals[2]) is int
+                        and vals[2] > 0):
+                    carried.add(Fraction(vals[1], vals[2]))
+                    continue
                 for x in vals:
                     if isinstance(x, (int, float)):
                         carried.add(Fraction(x).limit_denominator(10**9))
