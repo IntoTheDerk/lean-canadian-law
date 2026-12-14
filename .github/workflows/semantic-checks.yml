@@ -31,11 +31,10 @@
 # A fresh checkout carries no stored envelopes under
 # semantic/envelopes/, so `semantica check --changed` verifies
 # every binding in full on every run; nothing is skipped as
-# fresh. The checker's own step builds the project with its
-# default target (CaLaw), and the checker modules import
-# CaLaw.Semantics, so the semantics library is built first,
-# below, with the same lean-action setup (and caching) lean.yml
-# uses.
+# fresh. Build both targets here so Semantica's internal
+# `lake build` finds the default CaLaw target up to date even on
+# a cold runner. Its 900-second timeout can expire on a full build.
+# The checker modules also need the optional CaLawSemantics target.
 
 name: semantic-checks
 
@@ -52,11 +51,13 @@ on:
       - "CaLaw/Rules/**"
       - "CaLaw/Semantics/**"
       - "semantic/**"
+      - ".github/workflows/semantic-checks.yml"
   pull_request:
     paths:
       - "CaLaw/Rules/**"
       - "CaLaw/Semantics/**"
       - "semantic/**"
+      - ".github/workflows/semantic-checks.yml"
   workflow_dispatch:
 
 jobs:
@@ -68,7 +69,7 @@ jobs:
       - name: Build the library and the semantics library
         uses: leanprover/lean-action@v1
         with:
-          build-args: "CaLawSemantics"
+          build-args: "CaLaw CaLawSemantics"
       - name: Semantica binding checks
         id: semantica
         continue-on-error: true

@@ -1365,6 +1365,21 @@
           "scope": "All 196 rules of ita-partnerships-trusts across both English and French I-3.3.xml (Pass 1: 5 blind sittings over all 196 rules; Pass 2: 2 blind re-judgment sittings over all 72 modified rules)",
           "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-06-18 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
           "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex (GPT-6)",
+          "date": "2026-12-14",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-06-18 (lims:pit-date 2026-06-18, current-date 2026-10-29), Justice Canada laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "All 196 rules, 1,568 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); English and French texts; statement hash stmt-06a3479a",
+          "found": "47 non-ok fields across 32 rules: actor wrong 1; statement wrong 3 and contestable 13; conditions wrong 1, missing 10, contestable 5; formula contestable 4; overrides wrong 2, missing 5, contestable 3. 12 gap calls and 14 escalations. Raw verdicts record each anchor, bilingual result, and prior-run comparison. Golden and count checks passed. Accounting 251 and comparator 5 flags fall within the registry-documented false-positive classes. Boundary generated 106 theorems; the targeted Lean evaluation and single full CaLaw build completed after acquiring the shared Lake slot, with no compiler diagnostics.",
+          "artifact": "verifications/ita-partnerships-trusts/openai-codex-2026-12-14.md and verifications/ita-partnerships-trusts/openai-codex-2026-12-14.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
@@ -3247,6 +3262,14 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "kind": "cross-family-judge",
+          "model": "google/gemini-4-neon",
+          "date": "2026-12-14",
+          "bilingual": true,
+          "report": "verifications/cpp-survivor-death-amounts/google-gemini-4-neon-2026-12-14.json",
+          "summary": "38 rules (31 all-ok, 7 with findings: 7 missing overrides on s. 51 deeming / ss. 46(3)-(6) exclusions, 0 wrong, 0 unclear; 5 Daoust diverge-shared-meaning catches)"
         }
       ],
       "comparators": "run-with-findings",
@@ -3381,6 +3404,14 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "kind": "cross-family-judge",
+          "model": "google/gemini-4-neon",
+          "date": "2026-12-14",
+          "bilingual": true,
+          "report": "verifications/cpp-admin-core/google-gemini-4-neon-2026-12-14.json",
+          "summary": "47 rules (42 all-ok, 5 with findings: 2 wrong defLinks violating s. 104(2) on CPP-106-1/2, 4 missing overrides, 0 unclear; 7 Daoust diverge-shared-meaning catches)"
         }
       ]
     },
@@ -3999,6 +4030,22 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-10-29)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna); cross-family to the Anthropic Claude / Muse Spark drafter recorded in the block notes and prior verification record on main",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French E-15.xml, lims:pit-date 2026-10-29, lims:current-date 2026-10-29",
+          "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual EN/FR pass for every provision; three bounded sittings of 19 rules each",
+          "found": "23 wrong, 50 missing, 26 contestable fields across 456: kind wrong 5/contestable 2; actor wrong 1; statement wrong 7/missing 2/contestable 19; conditions wrong 2/missing 15; amounts contestable 3; formula wrong 3/contestable 1; overrides missing 6/contestable 1; defLinks wrong 5/missing 27. Principal classes: omitted conditions and scope, definition closure, kind classification, override coverage, formula semantics, and actor scope. 8 residual accounting flags match documented/adjudicated cases. Golden and counts checks pass; comparators clean (6 formulas, 0 flags); boundary generator emits 12 cases but Lean evaluation unavailable because the shared Lake slot was occupied. See raw artifact for quoted bases, gaps, escalations, and prior-run comparison.",
+          "artifact": "verifications/eta-imported-taxable-supplies/openai-codex-gpt-6-luna-2026-12-14.json; summary: verifications/eta-imported-taxable-supplies/openai-codex-gpt-6-luna-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-10-29)",
+            "Lean compilation: shared Lake slot was occupied by a build in another worktree"
+          ]
         }
       ]
     },
@@ -4031,6 +4078,14 @@
           "scope": "All 31 rules of eta-interprovincial-imports across both English and French E-15.xml (ss. 220.01-220.09)",
           "sourceVersion": "Excise Tax Act (E-15) as consolidated 2026-10-29 (lims:pit-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/E-15.xml",
           "who": "Anthropic Claude, Muse Spark (second reading, same family as the drafter, separate pass filed openly as a second reading; no cross-family judge yet)"
+        },
+        {
+          "kind": "cross-family-judge",
+          "model": "google/gemini-4-neon",
+          "date": "2026-12-14",
+          "bilingual": true,
+          "report": "verifications/eta-interprovincial-imports/google-gemini-4-neon-2026-12-14.json",
+          "summary": "31 rules (29 all-ok, 2 with findings: 1 missing override on IPI-220.09-4, 2 unclear on IPI-220.09-2 kind/actor, 0 wrong; 3 Daoust diverge-shared-meaning catches)"
         }
       ],
       "boundary": "suite-passing",
@@ -4064,6 +4119,21 @@
           "scope": "all 19 rules (114 core fields + amounts and defLinks) against full EN/FR text of ss. 275 to 277.1 and docs/rule-shape.md",
           "found": "Round 1: 107 ok, 1 wrong (ETA-277.1-3 statement; fixed), 6 contestable (3 taken up, 3 kept). Round 2 on 4 modified rules (24 core fields): 24 ok, 0 wrong, 0 contestable.",
           "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, cross-family judge: OpenAI Codex (gpt-6-luna)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French; justicecanada/laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "All 19 rules, all eight fields per rule (152 field verdicts), against full EN/FR text of ss. 275, 276, 277 and 277.1",
+          "found": "148 ok, 2 wrong statements, 2 contestable fields, 0 missing. Wrong statements: ETA-277-1 omits matters determined by regulation and prescribed return parts; ETA-277.1-1 omits paid-as and paid-or-deemed-paid qualifications. Contestable: ETA-275-2 actor is inferred from a passive duty; ETA-275-4 bilingual purpose scope (‘for the purposes of’ / ‘exigés’) escalated. Two escalations and provision-specific gap calls are in the raw verdicts. Mechanical: golden and counts passed; block quote/override/section/defLink check passed; accounting had only the two documented non-operative-trigger false positives; no typed formulas; lake build CaLaw passed (127 jobs). No rules were modified.",
+          "artifact": "verifications/eta-admin-general/openai-codex-2026-12-14.json; verifications/eta-admin-general/openai-codex-2026-12-14.md; packet: verifications/eta-admin-general/openai-codex-2026-12-14-packet.json",
           "notChecked": [
             "case law",
             "guidance divergence",
@@ -4231,6 +4301,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (GPT-6)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 52 rules (eight fields each) against official EN/FR text of ETA ss. 321–325, rule-shape and error-pattern library",
+          "found": "14 wrong fields (kind 2, actor 3, statement 4, conditions 5); 2 contestable fields (statement 1, conditions 1). Findings include collapsed norms/actors in ETA-322-1, ETA-323-7 and ETA-325-3; incomplete structured scope/prerequisite conditions; loss of hearing-date fiscal-quarter anchor; and bilingual officer-list divergence in ETA-324-1.",
+          "artifact": "verifications/eta-admin-collection-liability/openai-codex-gpt-6-2026-12-14.json; packets: verifications/eta-admin-collection-liability/packets-openai-codex-gpt-6-2026-12-14.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
@@ -4267,6 +4352,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, independent cross-family judge: OpenAI Codex (GPT-6 Luna runner)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "All 24 rules; all eight fields per rule (192 field verdicts), against the official EN/FR text, rule-shape contract and error-pattern library.",
+          "found": "0 wrong, 0 missing, 2 contestable (ETA-332-2 actor and statement: the second no-objection/sufficiency norm may require a broader actor or separate rule); 1 escalation to Layer 6 on rule granularity.",
+          "artifact": "verifications/eta-admin-offences/openai-codex-2026-12-14.json; packet: verifications/eta-admin-offences/packet-2026-12-14.json; summary: verifications/eta-admin-offences/openai-codex-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
@@ -4297,6 +4397,21 @@
           "scope": "all 23 rules (138 core fields + amounts and defLinks) against full EN/FR text of ss. 333 to 335 and docs/rule-shape.md",
           "found": "Round 1: 133 ok, 1 wrong (ETA-335-12.1 conditions 'conclusive proof'->'prima facie proof'; fixed), 4 contestable (1 taken up on ETA-335-10.1 overrides + FR note on ETA-335-12.1 statement; 3 kept). Round 2 on 2 modified rules (12 core fields): 10 ok, 0 wrong, 2 contestable.",
           "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex (GPT-6; exact deployment version not surfaced)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, lims:pit-date 2026-10-29, English and French",
+          "scope": "All 23 rules and all eight fields against full EN/FR text of ss. 333-335; operative phrases, edge direction, definitions, and golden coverage; independent Layer 6 adjudication on ss. 335(8), (8.1).",
+          "found": "180 ok field verdicts; 4 contestable (statement and conditions on ETA-335-8 and ETA-335-8.1, bilingual scope divergence); 0 wrong or missing. Layer 6 leaves the English “over the name in writing” / French “au nom ou sous l’autorité” scope issue contestable. Gap calls: adult-person age threshold, mail equivalence, secure-account/Minister-specified procedures, and external s. 278.1 filing mechanism.",
+          "artifact": "verifications/eta-admin-service/openai-codex-2026-12-14.json and .md",
           "notChecked": [
             "case law",
             "guidance divergence",
