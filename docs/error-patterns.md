@@ -794,19 +794,6 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
-### 47. Statutory qualifiers dropped from rule statements and conditions
-
-A rule retained the broad calculation but omitted limitations on when
-an expenditure was incurred or to whom salary or wages were paid.
-Instance: Income Tax Act s. 37(1.5)(a) requires an expense incurred
-in the taxation year and salary or wages paid to the taxpayer's
-employee; paragraph (b) requires an expense incurred in the year and
-salary or wages paid to an employee. `ITA-37-1-5` initially omitted
-these distinctions from both its statement and conditions. Check:
-compare every operative qualifier in the provision with both the
-statement and conditions, including separately worded paragraphs;
-the generator's quote checks alone do not establish that all
-qualifiers are represented.
 ### 46. Penalty rules naming the sentencing court as actor instead of the person liable
 
 A penalty rule records the court that imposes the sentence as its `actor`,
@@ -820,3 +807,17 @@ paragraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,
 mechanical form. Compare the `actor` field to the provision's grammatical
 and legal subject of liability, distinguishing that person from the court
 authorized to impose the punishment.
+
+### 47. Statutory qualifiers dropped from rule statements and conditions
+
+A rule retained the broad calculation but omitted limitations on when
+an expenditure was incurred or to whom salary or wages were paid.
+Instance: Income Tax Act s. 37(1.5)(a) requires an expense incurred
+in the taxation year and salary or wages paid to the taxpayer's
+employee; paragraph (b) requires an expense incurred in the year and
+salary or wages paid to an employee. `ITA-37-1-5` initially omitted
+these distinctions from both its statement and conditions. Check:
+compare every operative qualifier in the provision with both the
+statement and conditions, including separately worded paragraphs;
+the generator's quote checks alone do not establish that all
+qualifiers are represented.
