@@ -1,0 +1,119 @@
+{
+  "run": {
+    "role": "Layer 5 adversarial re-reading (partial; targeted statutory and error-pattern checks)",
+    "modelFamily": "OpenAI Codex",
+    "model": "GPT-6",
+    "date": "2026-12-15",
+    "block": "bia-proposals",
+    "statementHash": "stmt-25b352e1",
+    "drafterFamily": "Anthropic Claude (claude-opus-5-5), as recorded in docs/rules-blocks.json",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; BIA B-3 EN sha256 4dabd032b1bfda6cd942834ce46732d7a7cbb74845d9058377bb93c2cb58dcc8; FR sha256 f28367fe27d210f48d3d2c499b762e7ab691cda45c0e856661d57693b98532f0; pit-date 2026-06-20; consolidation 2026-06-22",
+    "scope": "Targeted independent bilingual readings: BIA 50(1.6), 50.4(4), 60(1.1), 65.12(5), selected reported kind/formula findings at 65.1(5), 65.11(10), 65.22, 66(1.4), 66.32(2), 66.34(5), and 66.35(1). Not a complete 271-rule Layer 5 pass."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED: 0 faults moved to table class",
+    "countsCheck": "PASSED",
+    "blockChecker": "PASSED: 271 rules, 161 override edges, 166 definition links; quote, override-words, section, definition-link and formula checks passed. The checker rewrote generated CaLaw/Rules/BiaProposals.lean during the run; that generated-file change was restored immediately.",
+    "comparators": "13 formula rules; 5 flags (65.22 EN/FR C3, 66.32(2) EN/FR C3, 66.11 consumer debt ceiling EN C2). The four C3 items remain contestable; the C2 is an eligibility threshold checked by the consumerEligible golden cases.",
+    "accounting": "271 rules; 20 flags. The flags and their adjudications match the explanations recorded in the registry; raw flags are not treated as defects.",
+    "boundarySuite": "The existing registry records 26 theorems passing; this run did not independently regenerate or evaluate the suite.",
+    "lakeBuild": "Queued behind the LeanLawBar global build throttle at report time; no result yet."
+  },
+  "totals": {
+    "rulesJudged": 7,
+    "rulesTotal": 271,
+    "fieldsJudged": 7,
+    "wrong": 3,
+    "missing": 0,
+    "contestable": 4,
+    "scopeComplete": false,
+    "byField": {
+      "overrides": {"wrong": 1},
+      "statement": {"wrong": 1},
+      "conditions": {"wrong": 1},
+      "kind": {"contestable": 1},
+      "formula": {"contestable": 2},
+      "bilingualPass": {"contestable": 1}
+    }
+  },
+  "findings": [
+    {
+      "rule": "BIA-50-1.6",
+      "provision": "50(1.6)",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The existing subjectTo edge to 124 based on 'sections 124 to 126' treats an incorporated voting procedure as an override, while the rule omits the separate secured-creditor procedure. English says 'in the manner provided for in (a) sections 124 to 126, in the case of unsecured creditors; or (b) sections 124 to 134, in the case of secured creditors'; French says 'de la manière prévue : a) aux articles 124 à 126, dans le cas des créanciers non garantis; b) aux articles 124 à 134, dans le cas des créanciers garantis.' The rule-shape contract uses override edges for displacement/override, not procedural incorporation."
+    },
+    {
+      "rule": "BIA-60-1.1",
+      "provision": "60(1.1)(c)",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement narrows and omits part of the provincial-claims branch. English limits it 'to the extent that it provides for the collection of a sum, and of any related interest, penalties or other amounts' and distinguishes a sum withheld/deducted from one 'of the same nature as a contribution under the Canada Pension Plan'. French has the corresponding limits 'dans la mesure où elle prévoit la perception d’une somme, et des intérêts, pénalités ou autres montants y afférents' and distinguishes a sum 'retenue ... ou déduite' from one 'de même nature qu’une cotisation prévue par le Régime de pensions du Canada'."
+    },
+    {
+      "rule": "BIA-65.12-5",
+      "provision": "65.12(5)",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement omits that the information must be in the responding person's possession or control and that the court may impose terms. English: 'on notice to the person to whom the application relates', 'subject to any terms and conditions it specifies', and 'in the person’s possession or control'. French: 'sur avis aux personnes intéressées', 'aux conditions qu’il précise', and 'tous renseignements qu’elles ont en leur possession ou à leur disposition'."
+    },
+    {
+      "rule": "BIA-50.4-4",
+      "provision": "50.4(4)",
+      "field": "bilingualPass",
+      "verdict": "contestable",
+      "reason": "An earlier run alleged an EN/FR connector divergence, but the official French text does not contain the reported 'ou encore'. EN sets out (a) 'such release would unduly prejudice the insolvent person; and (b) non-release would not unduly prejudice the creditor or creditors in question'; FR sets out 'a) la communication [...] causerait un préjudice indu à la personne insolvable; b) la non-communication [...] ne causerait pas de préjudice indu au créancier ou aux créanciers en question.' Both present the two conjunctive conditions. The bilingual divergence allegation is unsupported by the pinned XML; no substantive conditions defect is found."
+    },
+    {
+      "rule": "BIA-66.35-1",
+      "provision": "66.35(1)",
+      "field": "kind",
+      "verdict": "contestable",
+      "reason": "Prior review classified this as a definition because the assignment 'has no effect'; the independent adversarial reading considers prohibition defensible because the operative consequence is expressly 'is of no effect in respect of wages earned after the filing' / 'est sans effet sur les salaires gagnés après cette date'. The current rule-shape contract does not expressly settle the kind for this invalidity formulation, so the prior wrong-kind claim is not resolved as a definite defect here."
+    },
+    {
+      "rule": "BIA-65.22",
+      "provision": "65.22",
+      "field": "formula",
+      "verdict": "contestable",
+      "reason": "The encoded excess floors the reduced claim at zero, but EN says the claim 'shall be reduced by the amount of compensation paid' and FR says it 'est réduite du montant de l’indemnité ... payée'; neither expressly states a floor. A zero floor may be implied by the nature of a claim, but is not explicit in the paired statutory wording."
+    },
+    {
+      "rule": "BIA-66.32-2",
+      "provision": "66.32(2)",
+      "field": "formula",
+      "verdict": "contestable",
+      "reason": "The encoded excess floors revived rights at zero, but EN says 'the amount of their claims less any dividends received' and FR says 'jusqu’à concurrence du montant de leurs réclamations, déduction faite toutefois des dividendes reçus'; neither expressly states a zero floor. A nonnegative revived claim is plausible, but the floor is not express."
+    }
+  ],
+  "adversarialPatterns": {
+    "status": "incomplete",
+    "coverage": "Mechanical pre-pass run for golden/counts/rule-shape/accounting/comparator checks. Targeted reading assessed rule-kind, operative-scope, override-direction, bilingual-parity, and floor/comparator risks on the named provisions. The full error-pattern library was not cleared across the complete block.",
+    "newFindingPattern": "Potential procedural cross-reference misclassified as an override edge at BIA-50-1.6; no new library entry proposed pending maintainer adjudication."
+  },
+  "escalations": [
+    {
+      "question": "Does the legal-invalidity language in BIA 66.35(1) warrant prohibition or definition under the current rule-kind convention?",
+      "readingA": "Prohibition: assignment 'is of no effect' / 'est sans effet' as to post-filing wages.",
+      "readingB": "Definition: prior cross-family report classified statutory invalidity as definition, comparing 66.35(1) with 66.35(3).",
+      "whatTurnsOnIt": "kind for BIA-66.35-1"
+    },
+    {
+      "question": "Are the zero floors in BIA 65.22 and 66.32(2) express statutory formula requirements?",
+      "readingA": "A zero floor is legally meaningful and supports a nonnegative reduced or revived claim.",
+      "readingB": "Neither language expressly says 'if any' or 'not less than zero'; the text says 'shall be reduced by' / 'est réduite du montant' and 'less any dividends received' / 'déduction faite toutefois des dividendes reçus'.",
+      "whatTurnsOnIt": "formula shape for BIA-65.22 and BIA-66.32(2); remains contestable"
+    }
+  ],
+  "notChecked": [
+    "Complete field-by-field review of the remaining rules and fields",
+    "Full adversarial application of every entry in docs/error-patterns.md across all 271 rules",
+    "Case law",
+    "Guidance divergence",
+    "Provisions outside the closure",
+    "Versions after the pinned source date",
+    "Commencement, savings, transitions, applicable-interval boundary cases, and external dependency verification under docs/law-sources.md"
+  ]
+}
