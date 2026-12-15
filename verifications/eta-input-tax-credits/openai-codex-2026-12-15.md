@@ -9,6 +9,8 @@
 
 ## Scope and result
 
+Jurisdiction: Federal (Canada). Priority: GST/HST and Excise Tax Act compliance. No CBCA or provincial Securities Act intersection was identified in the three provisions reviewed.
+
 This is a targeted adversarial pass on `ITC-225.1-11`, `ITC-141-5`, and `ITC-169-1.1C`, with bilingual reading and focused application of the relevant error-pattern checks. It is not a full field-by-field review of all 205 rules. The independent reading also sampled provisions but did not complete a full block pass. No clean block-wide Layer 5 verdict is claimed.
 
 ### Findings
