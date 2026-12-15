@@ -51,20 +51,20 @@ VARS = {
     "cpiRatio",
     "empInc",
     "fullPension",
-    "higherSupp",
     "inc",
     "incSpouse",
     "indexedMax",
-    "lowerSupp",
     "maxSupp",
     "mbiRounded",
     "otherPension",
     "otherSupp",
+    "paidSupp",
     "pension",
     "prevMax",
     "sec121",
     "sqf",
     "suppIfSingle",
+    "suppOnActual",
     "taxOtherwise",
     "topupA",
     "yearsRounded",
@@ -267,14 +267,14 @@ DATA = [
     ),
     rule(
         "OAS-2-INCOME", "2", "2", "definition", "the Act",
-        "“income” of a person for a calendar year means income computed in accordance with the Income Tax Act, subject to statutory deductions and inclusions in paragraphs (a) to (e): employment deductions (a) (earnings exemption before July 2020, EI employee premiums, CPP/QPP employee contributions), self-employment deductions (b) (CPP/QPP and EI Part VII.1), post-June 2020 combined earnings exemption (b.1), exclusions (c) and (c.1) (OAS benefits, provincial equivalents, BIA 2021 s. 275 payment, CPP death benefits, means-tested social assistance, post-June 2022 pandemic benefits CERB/CRB/CWLB/EI Part VIII.4), three times excess dividend tax credit (d), and paragraph (e) adjustments (deducting ITA s. 56(1)(q.1) and s. 56(6), including ITA s. 60(y) and (z)). External statutes (ITA, CPP, EI Act, pandemic Acts) are not encoded in this block; the quantified earnings-exemption branches (a)(i)(A), (a)(i)(B), (b.1) and the (d) multiplier are encoded in sibling formula rules OAS-2-INCOME-A1A, OAS-2-INCOME-A1B, OAS-2-INCOME-B1, and OAS-2-INCOME-D.",
+        "“income” of a person for a calendar year means income computed in accordance with the Income Tax Act, subject to statutory deductions and inclusions in paragraphs (a) to (e): employment deductions (a) (earnings exemption before July 2020, EI employee premiums, employee contributions under the Canada Pension Plan or a provincial pension plan as defined in CPP s. 3), self-employment deductions (b) (contributions under the Canada Pension Plan or a provincial pension plan as defined in CPP s. 3 and EI Part VII.1 premiums), post-June 2020 combined earnings exemption (b.1), exclusions (c) and (c.1) (OAS benefits, provincial equivalents, BIA 2021 s. 275 payment, death benefits under the Canada Pension Plan or a provincial pension plan as defined in CPP s. 3, means-tested social assistance; for determining benefits payable for months after June 2022, any payments under the Canada Emergency Response Benefit Act, EI Act Part VIII.4, the Canada Recovery Benefits Act [CRB, CRSB, and CRCB], and the Canada Worker Lockdown Benefit Act), three times excess dividend tax credit (d), and paragraph (e) adjustments (deducting ITA s. 56(1)(q.1) and s. 56(6), including ITA s. 60(y) and (z)). External statutes (ITA, CPP, EI Act, pandemic Acts) are not encoded in this block; the quantified earnings-exemption branches (a)(i)(A), (a)(i)(B), (b.1) and the (d) multiplier are encoded in sibling formula rules OAS-2-INCOME-A1A, OAS-2-INCOME-A1B, OAS-2-INCOME-B1, and OAS-2-INCOME-D.",
         conditions=[
             "starting point is the person's income for the year computed under the Income Tax Act",
-            "deducts (a) employment exemption (pre-July 2020), EI employee premiums, and CPP/QPP employee contributions",
-            "deducts (b) CPP/QPP self-employed contributions and EI Part VII.1 premiums from self-employment earnings",
+            "deducts (a) employment exemption (pre-July 2020), EI employee premiums, and employee contributions under the Canada Pension Plan or a provincial pension plan as defined in section 3 of that Act",
+            "deducts (b) self-employed contributions under the Canada Pension Plan or a provincial pension plan as defined in section 3 of that Act and EI Part VII.1 premiums from self-employment earnings",
             "deducts (b.1) post-June 2020 combined earnings exemption from combined reduced employment and positive reduced self-employment earnings",
-            "deducts (c) OAS/provincial benefits, BIA 2021 s. 275 payment, CPP/QPP death benefits, and social assistance payments made on the basis of a means, needs, or income test by an ITA s. 248(1) registered charity or under a federal or provincial statutory program (excluding programs prescribed under the ITA and programs paying subparagraph (c)(i) amounts), to the extent included in income",
-            "deducts (c.1) for months after June 2022, CERB, EI Part VIII.4, CRB, and CWLB payments",
+            "deducts (c) OAS/provincial benefits, BIA 2021 s. 275 payment, death benefits under the Canada Pension Plan or a provincial pension plan as defined in section 3 of that Act, and social assistance payments made on the basis of a means, needs, or income test by an ITA s. 248(1) registered charity or under a federal or provincial statutory program (excluding programs prescribed under the ITA and programs paying subparagraph (c)(i) amounts), to the extent included in income",
+            "deducts (c.1) for determining benefits payable in respect of any month after June 2022, any payment under the Canada Emergency Response Benefit Act, Part VIII.4 of the Employment Insurance Act, the Canada Recovery Benefits Act (CRB, CRSB, and CRCB), and the Canada Worker Lockdown Benefit Act",
             "deducts (d) three times the excess of ITA s. 121 credits over ITA s. 126(7) tax otherwise payable",
             "deducts (e) ITA s. 56(1)(q.1) and s. 56(6) inclusions and includes ITA s. 60(y) and (z) deductions",
         ],
@@ -448,8 +448,7 @@ DATA = [
         "OAS-11-2", "11(2)", "11", "prohibition", "the Crown",
         "No supplement may be paid to a pensioner for a month in any payment period unless the pensioner has applied for payment of a supplement and payment for months in that year has been approved under Part II, subject to waivers under subsections 11(3.1) and 11(4).",
         conditions=[
-            "an application for payment of a supplement has been made by the pensioner",
-            "payment of the supplement for months in that year has been approved under Part II",
+            "no application for payment of a supplement has been made by the pensioner (unless waived under s. 11(3.1) or s. 11(4)), OR payment of the supplement for months in that year has not been approved under Part II",
         ],
         overrides=[
             edge("subjectTo", "11(3.1)", "Subject to subsections (3.1) and (4)",
@@ -568,13 +567,13 @@ DATA = [
     ),
     rule(
         "OAS-11-7", "11(7)", "11", "prohibition", "the Crown",
-        "No supplement may be paid to a pensioner for: (a) a month more than 11 months before receipt, deeming, or waiver of the application; (b) a month with no pension payable; (c) a month throughout which the pensioner is absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (excluding departure month); (d) a month throughout which the pensioner is not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month; or (e) a month during which an IRPA sponsorship undertaking is in effect. IRPA sponsorship undertaking rules are outside this block.",
+        "No supplement may be paid to a pensioner for: (a) a month more than 11 months before receipt, deeming, or waiver of the application; (b) a month with no pension payable; (c) a month throughout which the pensioner is absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (excluding departure month); (d) a month throughout which the pensioner is not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month; or (e) a month during which the pensioner is a person in respect of whom an IRPA sponsorship undertaking by a sponsor is in effect. IRPA sponsorship undertaking rules are outside this block.",
         conditions=[
             "(a) month is more than 11 months before the month the application is received, deemed made, or waived",
             "(b) month for which no pension may be paid to the pensioner",
             "(c) month throughout which absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (exclusive of departure month)",
             "(d) month throughout which not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month",
-            "(e) month during which an undertaking by a sponsor is in effect under the Immigration and Refugee Protection Act",
+            "(e) month during which the pensioner is a person in respect of whom an undertaking by a sponsor is in effect as provided under the Immigration and Refugee Protection Act",
         ],
         quote="No supplement may be paid to a pensioner for (a) any month that is more than eleven months before the month in which the application is received or is deemed to have been made or in which the requirement for an application has been waived, as the case may be;",
         amounts=[
@@ -678,9 +677,10 @@ DATA = [
     ),
     rule(
         "OAS-12-2", "12(2)", "12", "definition", "the Act",
-        "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the excess (floored at zero per French 'l’excédent sur') of the immediately preceding three-month period's maximum supplement multiplied by the adjustment-quarter Consumer Price Index ratio over $1 for each full $2 of monthly base income. Because Expr has no division-by-variable or floor-to-multiple-of-2 operator, cpiRatio carries the precomputed CPI ratio and mbiRounded carries monthly base income rounded down to a multiple of $2.",
+        "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the excess (floored at zero per French 'l’excédent sur') of the immediately preceding three-month period's maximum supplement multiplied by the ratio of the Consumer Price Index for the first adjustment quarter that relates to that payment quarter (numerator) to the Consumer Price Index for the second adjustment quarter that relates to that payment quarter (denominator) over $1 for each full $2 of monthly base income. Because Expr has no division-by-variable or floor-to-multiple-of-2 operator, cpiRatio carries that precomputed CPI ratio (first adjustment quarter CPI divided by second adjustment quarter CPI) and mbiRounded carries monthly base income rounded down to a multiple of $2.",
         conditions=[
             "month is in any payment quarter commencing after June 30, 2005",
+            "cpiRatio is the ratio of the Consumer Price Index for the first adjustment quarter to the Consumer Price Index for the second adjustment quarter relating to that payment quarter",
         ],
         overrides=[
             edge("subjectTo", "12(1.1)", "Subject to subsections (1.1) and (1.2)",
@@ -776,7 +776,7 @@ DATA = [
     ),
     rule(
         "OAS-12-6-B", "12(6)", "12", "definition", "the Act",
-        "In section 12, “monthly base income” under paragraph (b) (applicant with a non-pensioner spouse/common-law partner) and subparagraph (c)(i) (applicant whose spouse/common-law partner may be paid a pension for any month in the payment period, for months before the first month that pension may be paid) is A/24 - B/2, where A is the couple's combined base calendar year income and B is the full monthly pension (calculated without regard to s. 7(5), and excluding s. 7.1(1)/(2) increases per s. 2.1(1)) times the applicant's special qualifying factor, rounded up to a multiple of $4. Section 7(5) is in Part I (oas-pension, unencoded); rounding B up to a multiple of $4 is supplied via bRounded.",
+        "In section 12, “monthly base income” under paragraph (b) (applicant with a non-pensioner spouse/common-law partner) and subparagraph (c)(i) (applicant whose spouse/common-law partner may be paid a pension for any month in the payment period, for months before the first month that pension may be paid) is A/24 - B/2, where A is the couple's combined base calendar year income and B is the full monthly pension (calculated without regard to s. 7(5), and excluding s. 7.1(1)/(2) increases per s. 2.1(1)) times the applicant's special qualifying factor, rounded up to a multiple of $4. Section 7(5) is in Part I (oas-pension, unencoded); rounding B up to a multiple of $4 is supplied via bRounded. Bilingual divergence (R. v. Daoust escalation) in subpara. 12(6)(c)(i): official FR reads \"pour les mois de la période de paiement où l’époux ou conjoint de fait ne peut recevoir de pension\" (any month in the payment period in which the spouse/partner cannot receive a pension), whereas EN restricts subpara. (c)(i) to months \"before the first month for which a pension may be paid\". Step 2 context (s. 12(1)(b), where both EN and FR use the first-month transition) favours EN, which is provisionally encoded pending Layer 6 adjudication.",
         conditions=[
             "under para. (b): on the day immediately before the current payment period, applicant was the spouse or common-law partner of a person to whom no pension may be paid for any month in the current payment period",
             "under subpara. (c)(i): on the day immediately before the current payment period, applicant was the spouse or common-law partner of a person to whom a pension may be paid for any month in the payment period, and the month is before the first month for which that pension may be paid",
@@ -803,7 +803,7 @@ DATA = [
     ),
     rule(
         "OAS-12-6-C2", "12(6)", "12", "definition", "the Act",
-        "In section 12, “monthly base income” under subparagraph (c)(ii) for an applicant whose spouse/common-law partner may be paid a pension in the payment period, starting with the first month the spouse/partner's pension may be paid, is 1/24 of the couple's aggregate income for the base calendar year.",
+        "In section 12, “monthly base income” under subparagraph (c)(ii) for an applicant whose spouse/common-law partner may be paid a pension in the payment period, starting with the first month the spouse/partner's pension may be paid, is 1/24 of the couple's aggregate income for the base calendar year. Bilingual divergence (R. v. Daoust escalation) in subpara. 12(6)(c)(ii): official FR reads \"pour les autres mois\" (the complement of FR subpara. (c)(i), excluding post-commencement months in which the spouse/partner cannot receive a pension), whereas EN applies subpara. (c)(ii) to every month \"commencing with the first month for which a pension may be paid\". Step 2 context (s. 12(1)(b), where both EN and FR use the first-month transition) favours EN, which is provisionally encoded pending Layer 6 adjudication.",
         conditions=[
             "on the day immediately before the current payment period, applicant was the spouse or common-law partner of a person to whom a pension may be paid for any month in the payment period",
             "month is on or after the first month for which a pension may be paid to the spouse or common-law partner",
@@ -991,9 +991,12 @@ DATA = [
     # =====================================================================
     rule(
         "OAS-13", "13", "13", "definition", "the Act",
-        "For determining supplement payable for any month before July 1, 1999, income for a calendar year is income computed under the Income Tax Act except that deductions apply for: (a) employment earnings exemption (lesser of $500 and 1/5 of employment income, carried in the typed formula), EI employee premiums, and CPP/QPP employee contributions; (b) CPP/QPP self-employed contributions and EI Part VII.1 premiums; and (c) to the extent included, OAS/provincial benefits, Family Allowances Act / provincial equivalents, CPP/QPP death benefits, prescribed home-insulation/energy-conversion grants (ITA ss. 12(1)(u), 56(1)(s)), and qualifying social assistance. External statutes are not encoded in this block.",
+        "For determining supplement payable for any month before July 1, 1999, income for a calendar year is income computed under the Income Tax Act except that deductions apply for: (a) a single employment earnings deduction in respect of all offices and employments (lesser of $500 and 1/5 of employment income, carried in the typed formula), EI employee premiums, and CPP/QPP employee contributions; (b) CPP/QPP self-employed contributions and EI Part VII.1 premiums; and (c) to the extent included in computing that income, benefits under this Act or similar payments under provincial legislation, Family Allowances Act / provincial equivalents, CPP/QPP death benefits, prescribed home-insulation/energy-conversion grants (ITA ss. 12(1)(u), 56(1)(s)), and social assistance payments made on the basis of a means, a needs, or an income test by an ITA s. 248(1) registered charity or under a federal or provincial statutory program (excluding programs prescribed under the ITA and subpara. (c)(i) programs). External statutes are not encoded in this block.",
         conditions=[
             "applies only for determining the amount of supplement payable for a month before July 1, 1999",
+            "para. (a)(i) employment earnings deduction is a single amount in respect of all offices and employments of the person or applicant",
+            "para. (c) deductions apply only to the extent that those amounts have been included in computing the person's or applicant's income for the year",
+            "subpara. (c)(v) social assistance payments must be made on the basis of a means, a needs, or an income test by an ITA s. 248(1) registered charity or under a federal or provincial statutory program that is neither a program prescribed under the ITA nor a program under which subpara. (c)(i) amounts are paid",
         ],
         overrides=[
             edge("exception", "Income Tax Act computation of income (pre-July 1999)",
@@ -1275,14 +1278,15 @@ DATA = [
     ),
     rule(
         "OAS-15-3.1B", "15(3.1)", "15", "power", "the Minister",
-        "After any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction continued under subsection 15(3.1).",
+        "After any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction made under subsection 15(3) (which subsection 15(3.1) otherwise deems to apply to every subsequent payment period).",
         conditions=[
+            "a direction has been made under subsection 15(3)",
             "after any investigation of the circumstances that the Minister considers necessary",
         ],
         overrides=[
             edge("exception", "15(3.1)",
                  "but the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
-                 "allows the Minister to terminate the automatic continuation of a s. 15(3) direction"),
+                 "allows the Minister to cancel a subsection 15(3) direction (and its automatic continuation under subsection 15(3.1))"),
         ],
         quote="but the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
         def_links=["OAS-2-MINISTER"],
@@ -1313,14 +1317,15 @@ DATA = [
     ),
     rule(
         "OAS-15-3.3B", "15(3.3)", "15", "power", "the Minister",
-        "However, after any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction continued under subsection 15(3.3).",
+        "However, after any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction made under subsection 15(3.2) (which subsection 15(3.3) otherwise continues to every subsequent month until the month before the month in which the spouse or common-law partner is released).",
         conditions=[
+            "a direction has been made under subsection 15(3.2)",
             "after any investigation of the circumstances that the Minister considers necessary",
         ],
         overrides=[
             edge("exception", "15(3.3)",
                  "However, the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
-                 "allows the Minister to terminate the automatic monthly continuation of a s. 15(3.2) incarceration direction"),
+                 "allows the Minister to cancel a subsection 15(3.2) incarceration direction (and its automatic monthly continuation under subsection 15(3.3))"),
         ],
         quote="However, the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
         def_links=["OAS-2-MINISTER"],
@@ -1396,10 +1401,10 @@ DATA = [
     ),
     rule(
         "OAS-15-6.1", "15(6.1)", "15", "definition", "the Act",
-        "For a payment period commencing after June 30, 1999, where an applicant (a) did not have a spouse/common-law partner immediately before a particular month but has one at the end of that month, (b) ceases to meet involuntary-separation conditions under paragraph 15(3)(b), or (c) ceases to be separated under subsection 15(4.1), the supplement shall be calculated, for any month after the month in which the person began to have a spouse or common-law partner, as though they had a spouse or common-law partner on the last day of the previous payment period. (Note: s. 15(6) is repealed; the statutory text in both EN and FR omits separate trigger-month wording for paras. (b) and (c).)",
+        "For a payment period commencing after June 30, 1999, where an applicant (a) did not have a spouse/common-law partner immediately before a particular month but has one at the end of that month, (b) is a person in respect of whom a direction is made under subsection 15(3) based on paragraph 15(3)(b) who no longer meets the conditions set out in that paragraph, or (c) is a person described in subsection 15(4.1) who ceases to be separated from their spouse (FR: resumes cohabitation during a payment period), the supplement shall be calculated, for any month after the month in which the person began to have a spouse or common-law partner, as though they had a spouse or common-law partner on the last day of the previous payment period. (Note: s. 15(6) is repealed; the statutory text in both EN and FR omits separate trigger-month wording for paras. (b) and (c).)",
         conditions=[
             "payment period commences after June 30, 1999",
-            "(a) did not have a spouse or common-law partner immediately before a particular month in the payment period but has one at the end of that month, OR (b) no longer meets s. 15(3)(b) conditions, OR (c) ceases to be separated from their spouse under s. 15(4.1)",
+            "(a) did not have a spouse or common-law partner immediately before a particular month in the payment period but has one at the end of that month, OR (b) a direction is made under subsection 15(3) based on paragraph 15(3)(b) in respect of the person and the person no longer meets the conditions set out in that paragraph, OR (c) is a person described in subsection 15(4.1) who ceases to be separated from their spouse (FR: resumes cohabitation during a payment period)",
             "applies to any month after the month in which the person began to have a spouse or common-law partner",
         ],
         overrides=[
@@ -1487,7 +1492,7 @@ DATA = [
     ),
     rule(
         "OAS-17", "17", "17", "duty", "the Crown",
-        "Payment of a supplement for any month shall be made in arrears at the end of the month, except that retroactively approved payments for the approval month and prior months may be paid at the end of the approval month or the immediately following month.",
+        "Payment of a supplement for any month shall be made in arrears at the end of the month, except that retroactively approved payments for the approval month and prior months may be paid at the end of the approval month or the immediately following month. Bilingual wording note: EN (amended English-only by 1998, c. 21, s. 112(E)) triggers the retroactive payment grace period \"where payment of a supplement in respect of months in any payment period is approved\", whereas official FR refers to \"si l’agrément de la demande de supplément intervient\" (read alongside FR s. 16(1) \"approuver un tel versement\"; FR s. 2 \"demandeur\", which includes a person exempted from applying; and s. 26.1, which deems the application to have been made on the day the requirement is waived); EN is provisionally encoded pending Layer 6 adjudication.",
         conditions=[
             "default timing: in arrears at the end of the month for which the supplement is payable",
             "retroactive-approval carve-out: applies where payment of a supplement in respect of months in any payment period is approved after the end of the month for which the first payment of the supplement may be made (payments for the approval month and prior months may be made at the end of the approval month or the immediately following month)",
@@ -1501,16 +1506,27 @@ DATA = [
         def_links=["OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"],
     ),
     rule(
-        "OAS-18", "18", "18", "duty", "the Crown",
-        "Where an applicant's actual base calendar year income (“actual income”) differs from the income based on a section 14 statement or estimate (“shown income”): (a) if actual exceeds shown, any excess supplement paid shall be deducted and retained from subsequent supplement or pension payments in any prescribed manner; (b) if shown exceeds actual, the underpayment shortfall (French 'le moins-perçu est versé au demandeur'; English literal text transposes actual/shown in the counterfactual, escalated for adjudication in PR #37) shall be paid to the applicant. The typed formula expresses the excess of the higher supplement figure over the lower (paidSupp over suppOnActual for (a), or suppOnActual over paidSupp for (b)). Prescribed recovery rules in the regulations are outside this block.",
+        "OAS-18-A", "18(a)", "18", "duty", "the Crown",
+        "Where an applicant's actual base calendar year income (“actual income”) exceeds the income calculated on the basis of a section 14 statement or estimate (“shown income”), any amount by which the supplement paid to the applicant for months in the payment period (paidSupp) exceeds the supplement that would have been paid for those months if shown income had been equal to actual income (suppOnActual) shall be deducted and retained out of any subsequent payments of supplement or pension made to the applicant, in any prescribed manner. Prescribed recovery rules in the regulations are outside this block.",
         conditions=[
-            "actual income for the base calendar year does not accord with shown income calculated from a s. 14 statement or estimate",
-            "(a) actual income > shown income -> excess supplement deducted and retained from subsequent supplement or pension payments as prescribed",
-            "(b) shown income > actual income -> underpaid supplement shortfall paid to applicant",
+            "actual income for the base calendar year does not accord with shown income calculated on the basis of a statement or an estimate made under section 14",
+            "actual income exceeds shown income",
+            "deducted and retained out of any subsequent payments of supplement or pension made to the applicant in any manner that may be prescribed",
         ],
-        quote="Where it is determined that the income for a base calendar year (in this section referred to as the “actual income”) of an applicant for a supplement does not accord with the income of the applicant (in this section referred to as the “shown income”) calculated on the basis of a statement or an estimate made under section 14, the following adjustments shall be made:",
-        formula=excess(var("higherSupp"), var("lowerSupp")),
+        quote="if the actual income exceeds the shown income, any amount by which the supplement paid to the applicant for months in the payment period exceeds the supplement that would have been paid to the applicant for those months if the shown income had been equal to the actual income shall be deducted and retained out of any subsequent payments of supplement or pension made to the applicant, in any manner that may be prescribed;",
+        formula=excess(var("paidSupp"), var("suppOnActual")),
         def_links=["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD", "OAS-2-PENSION", "OAS-2-PRESCRIBED"],
+    ),
+    rule(
+        "OAS-18-B", "18(b)", "18", "duty", "the Crown",
+        "Where an applicant's income calculated on the basis of a section 14 statement or estimate (“shown income”) exceeds actual base calendar year income (“actual income”), the underpayment shortfall by which the supplement payable on actual income (suppOnActual) exceeds the supplement paid (paidSupp) shall be paid to the applicant. Bilingual divergence (R. v. Daoust escalation, previously flagged in PR #37): official FR ('si le revenu déclaré dépasse le revenu réel, le moins-perçu est versé au demandeur') unambiguously requires paying the underpayment excess(suppOnActual, paidSupp), whereas literal EN s. 18(b) transposes 'actual income' and 'shown income' in the counterfactual ('if the actual income had been equal to the shown income'), which literally yields zero; the FR/purposive underpayment formula is provisionally encoded pending Layer 6 adjudication.",
+        conditions=[
+            "actual income for the base calendar year does not accord with shown income calculated on the basis of a statement or an estimate made under section 14",
+            "shown income exceeds actual income",
+        ],
+        quote="if the shown income exceeds the actual income, there shall be paid to the applicant any amount by which the supplement that would have been paid to the applicant for months in the payment period if the actual income had been equal to the shown income exceeds the supplement paid to the applicant for those months.",
+        formula=excess(var("suppOnActual"), var("paidSupp")),
+        def_links=["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"],
     ),
     rule(
         "OAS-18.1", "18.1", "18.1", "prohibition", "the Crown",
@@ -1757,6 +1773,543 @@ def check_expr(e, rid, failures):
         failures.append(f"{rid}: unknown formula node {k!r}")
 
 
+
+# =====================================================================
+# Track B Lift: typed OasGisCond predicates for all 80 conditional rules
+# =====================================================================
+def _GF(name): return ("hasFact", name)
+def _GAND(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("and", res, x)
+    return res
+def _GOR(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("or", res, x)
+    return res
+def _GNOT(x): return ("not", x)
+
+OAS_GIS_COND = {
+    "OAS-2-COMMON-LAW-PARTNER": _GAND(_GF("cohabitingInConjugalRelationship"), ("cohabitationMonthsAtLeast", 12)),
+    "OAS-2-FIRST-ADJ-Q": ("paymentQuarterIsSpecified",),
+    "OAS-2-INCOME-A1A": _GAND(_GF("singleCombinedAmountAcrossAllEmployments"), ("yyyymmBefore", 200807)),
+    "OAS-2-INCOME-A1B": _GAND(_GF("singleCombinedAmountAcrossAllEmployments"), ("yyyymmInRange", 200807, 202007)),
+    "OAS-2-INCOME-B1": ("yyyymmAfter", 202006),
+    "OAS-2-INCOME-D": _GF("itaS121AndS126_7InputsSupplied"),
+    "OAS-2-INCOME": _GF("computedUnderItaWithS2Adjustments"),
+    "OAS-2-PAYMENT-PERIOD": ("yyyymmAfter", 190000),
+    "OAS-2-SECOND-ADJ-Q": ("paymentQuarterIsSpecified",),
+    "OAS-2-SQF": _GAND(("yyyymmAfter", 199603), _GF("isSpeciallyQualifiedIndividual")),
+    "OAS-2-SQI": _GAND(
+        ("canadaResYearsBelow", 10),
+        _GNOT(_GF("pensionOrAllowancePayableByMarch1996")),
+        _GNOT(_GAND(_GF("pensionOrAllowancePayableByJan2001"), _GF("residedInCanadaAsCitizenOrPrBefore19960307"))),
+    ),
+    "OAS-2.1-1": _GAND(_GF("calculatedUnderS7"), _GNOT(_GF("increasedUnderS7_1Deferral"))),
+    "OAS-2.1-2": _GNOT(_GF("increasedUnderS7_1Deferral")),
+    "OAS-11-1": _GAND(_GF("recipientIsPensioner"), _GF("monthInPaymentPeriod")),
+    "OAS-11-2": _GNOT(_GAND(_GF("pensionerAppliedForSupplement"), _GF("supplementApprovedUnderPartII"))),
+    "OAS-11-3": _GAND(_GF("allowanceCeasedDueToAge65"), ("ageYearsAtLeast", 65)),
+    "OAS-11-3.1": _GAND(("ageYearsAtLeast", 65), _GF("ministerSatisfiedQualifiedUnderS11AtAge65")),
+    "OAS-11-3.2": _GF("ministerIntendsToWaiveUnderS11_3_1"),
+    "OAS-11-3.3": _GAND(("ageYearsBelow", 65), _GF("inaccuraciesInS11_3_2Info")),
+    "OAS-11-3.4": _GAND(("ageYearsBelow", 65), _GF("notifiedMinisterInWritingOfDecline")),
+    "OAS-11-3.5": _GAND(("ageYearsBelow", 65), _GF("ministerNotifiesInWritingOfAppRequirement")),
+    "OAS-11-4": _GF("supplementAppMadeForEarlierPaymentPeriod"),
+    "OAS-11-5": _GAND(
+        _GF("requirementWaivedUnderS11_4"),
+        _GF("appRequiredForSubsequentMonthsInPeriod"),
+        ("daysNoticeBeforeMonthAtLeast", 15),
+    ),
+    "OAS-11-6": ("daysNoticeBeforeMonthAtLeast", 15),
+    "OAS-11-7": _GOR(
+        ("monthsBeforeAppOrWaiverAbove", 11),
+        _GNOT(_GF("pensionPayableForMonth")),
+        _GAND(_GF("absentFromCanadaThroughoutMonth"), ("consecutiveAbsenceMonthsAtLeast", 6)),
+        _GAND(_GF("notResidentInCanadaThroughoutMonth"), ("monthsSinceCeasedResidenceAtLeast", 6)),
+        _GF("irpaSponsorUndertakingInEffect"),
+    ),
+    "OAS-11-8": _GOR(_GF("qualifiedBeforeS11_8_aInForce"), _GF("prescribedEventUnderRegsOccurred")),
+    "OAS-12-1-SINGLE": _GAND(("paymentQuarterStartEq", 200504), _GF("describedInS12_1_aOrS12_1_b_i")),
+    "OAS-12-1-COUPLE": _GAND(
+        ("paymentQuarterStartEq", 200504),
+        _GF("hadPensionerSpouseDayBeforeQuarter"),
+        _GF("monthOnOrAfterSpouseFirstPensionMonth"),
+    ),
+    "OAS-12-1.1-SINGLE": _GAND(("paymentQuarterStartEq", 200601), _GF("describedInS12_1_aOrS12_1_b_i")),
+    "OAS-12-1.1-COUPLE": _GAND(("paymentQuarterStartEq", 200601), _GF("describedInS12_1_b_ii")),
+    "OAS-12-1.2-SINGLE": _GAND(("paymentQuarterStartEq", 200701), _GF("describedInS12_1_aOrS12_1_b_i")),
+    "OAS-12-1.2-COUPLE": _GAND(("paymentQuarterStartEq", 200701), _GF("describedInS12_1_b_ii")),
+    "OAS-12-2": ("paymentQuarterStartAfter", 200506),
+    "OAS-12-4": _GF("cpiFirstAdjustmentQuarterLowerThanSecond"),
+    "OAS-12-5": _GAND(("yyyymmAfter", 199712), _GF("mbiRoundedToMultipleOf2")),
+    "OAS-12-5.1": _GAND(
+        _GF("bothIndividualsArePensionerSpousesOrPartners"),
+        _GF("aggregateCouplePensionsAndSuppLessThanSingleCounterfactual"),
+    ),
+    "OAS-12-6-A": _GNOT(_GF("describedInS12_6_bOrC")),
+    "OAS-12-6-B": _GAND(
+        _GOR(
+            _GF("hadNonPensionerSpouseDayBeforePeriod"),
+            _GAND(_GF("hadPensionerSpouseDayBeforePeriod"), _GF("monthBeforeSpouseFirstPensionMonth")),
+        ),
+        _GF("bRoundedToMultipleOf4"),
+    ),
+    "OAS-12-6-C2": _GAND(_GF("hadPensionerSpouseDayBeforePeriod"), _GF("monthOnOrAfterSpouseFirstPensionMonth")),
+    "OAS-12.1-1A": _GAND(("paymentQuarterStartAfter", 201106), _GF("describedInS12_1_aNoSpouse"), _GF("cRoundedDownToMultipleOf4")),
+    "OAS-12.1-1B": _GAND(("paymentQuarterStartAfter", 201106), _GF("describedInS12_1_aSpouseNoBenefit"), _GF("cRoundedDownToMultipleOf4")),
+    "OAS-12.1-2A": _GAND(("paymentQuarterStartAfter", 201106), _GF("describedInS12_1_b_i"), _GF("cRoundedDownToMultipleOf4")),
+    "OAS-12.1-2B": _GAND(("paymentQuarterStartAfter", 201106), _GF("describedInS12_1_b_ii"), _GF("cRoundedDownToMultipleOf4")),
+    "OAS-12.1-2.1": _GAND(("paymentQuarterStartEq", 201607), _GF("appliesToS12_1_1OrS12_1_2_a")),
+    "OAS-12.1-3": ("paymentQuarterStartAfter", 201109),
+    "OAS-12.1-5": _GF("cpiFirstAdjustmentQuarterLowerThanSecond"),
+    "OAS-13": ("yyyymmBefore", 199907),
+    "OAS-14-1.01": _GF("incomeInfoMadeAvailableUnderAct"),
+    "OAS-14-1.1": _GF("appWaivedUnderS11_3_1OrS11_4"),
+    "OAS-14-1.2": _GF("incomeEstimatedUnderS14_1_1"),
+    "OAS-14-2": _GAND(
+        _GF("ceasedEmploymentOrBusinessInCurrentPeriod"),
+        _GF("filedWithinTwoPaymentPeriodsAfterCurrent"),
+        _GF("filedInAdditionToS14_1OrS15_2_aStatement"),
+    ),
+    "OAS-14-3": _GAND(
+        _GF("ceasedEmploymentOrBusinessInLastMonthOfYearEndingInPeriod"),
+        _GF("filedWithinTwoPaymentPeriodsAfterCurrent"),
+        _GF("filedInAdditionToS14_1OrS15_2_aStatement"),
+    ),
+    "OAS-14-4": _GAND(
+        _GF("sufferedPensionIncomeLossInCurrentPeriod"),
+        _GF("filedWithinTwoPaymentPeriodsAfterCurrent"),
+        _GF("filedInAdditionToS14_1OrS15_2_aStatement"),
+    ),
+    "OAS-14-5": _GAND(
+        _GF("ceasedInPriorYearOrBetweenYearAndPeriod"),
+        _GF("filedWithinOnePaymentPeriodAfterCurrent"),
+        _GF("filedInAdditionToS14_1OrS15_2_aStatement"),
+    ),
+    "OAS-14-6": _GAND(
+        _GF("sufferedPensionLossInPriorYearOrBetweenYearAndPeriod"),
+        _GF("filedWithinOnePaymentPeriodAfterCurrent"),
+        _GF("filedInAdditionToS14_1OrS15_2_aStatement"),
+    ),
+    "OAS-14-7": _GAND(
+        _GF("estimatedIncomeStatementFiledUnderS14_2To4"),
+        _GOR(_GF("monthBeforeMonthFollowingCessationMonth"), _GF("monthBeforePensionLossMonth")),
+    ),
+    "OAS-15-1.1": _GAND(
+        _GF("requirementWaivedUnderS11_4"),
+        _GF("noSpouseBeforeLastPaidOrAppliedPeriod"),
+        _GF("hasSpouseBeforeCurrentPeriod"),
+    ),
+    "OAS-15-2": _GAND(
+        _GF("hasOrHadSpouseInPeriodOrPriorMonth"),
+        _GNOT(_GOR(
+            _GF("spouseFiledIncomeStatement"),
+            _GF("spouseAppliedForSupplement"),
+            _GF("spouseIncomeEstimatedUnderS14_1_1"),
+        )),
+    ),
+    "OAS-15-2.1": _GF("s15_1InfoSubmittedInJointS19_4App"),
+    "OAS-15-2.2": _GF("spousalIncomeInfoMadeAvailableUnderAct"),
+    "OAS-15-2.3": _GAND(_GF("ministerIntendsToWaiveUnderS11_3_1"), _GF("hasSpouseOrCommonLawPartner")),
+    "OAS-15-2.4": _GAND(("ageYearsBelow", 65), _GF("inaccuraciesInS15_2_3Info")),
+    "OAS-15-3": _GAND(
+        _GF("supplementAppMadeForPeriod"),
+        _GOR(
+            _GNOT(_GOR(
+                _GF("spouseFiledIncomeStatement"),
+                _GF("spouseAppliedForSupplement"),
+                _GF("spouseIncomeEstimatedUnderS14_1_1"),
+            )),
+            _GF("ministerSatisfiedInvoluntarilyLivingApartAtAppTime"),
+        ),
+    ),
+    "OAS-15-3.1B": _GF("afterMinisterInvestigation"),
+    "OAS-15-3.2": _GAND(_GF("spouseIncarceratedS5_3DuringPrecedingMonth"), _GNOT(_GF("monthOfSpouseRelease"))),
+    "OAS-15-3.3B": _GF("afterMinisterInvestigation"),
+    "OAS-15-4.1": _GAND(("paymentPeriodStartAfter", 199906), ("separationMonthsAtLeast", 3)),
+    "OAS-15-4.2": _GAND(
+        ("paymentPeriodStartAfter", 199906),
+        _GF("ceasedCommonLawPartnerNotByDeath"),
+        ("separationMonthsAbove", 3),
+    ),
+    "OAS-15-5": _GAND(
+        ("paymentPeriodEndBefore", 199907),
+        _GF("priorS15_3DirectionMade"),
+        _GF("subsequentS15_2SpousalStatementOrApp"),
+    ),
+    "OAS-15-5.1": _GAND(
+        ("paymentPeriodStartAfter", 199906),
+        _GF("priorS15_3_aDirectionMade"),
+        _GF("subsequentS15_2SpousalStatementOrApp"),
+        _GNOT(_GF("otherS15_3DirectionReasonExists")),
+    ),
+    "OAS-15-6.1": _GAND(
+        ("paymentPeriodStartAfter", 199906),
+        _GOR(
+            _GF("acquiredSpouseDuringMonth"),
+            _GF("ceasedToMeetS15_3_bConditions"),
+            _GF("ceasedToBeSeparatedUnderS15_4_1"),
+        ),
+        _GF("monthAfterTriggerMonth"),
+    ),
+    "OAS-15-7.1": _GAND(
+        ("paymentPeriodStartAfter", 199906),
+        _GF("ceasedToHaveSpouseInPeriod"),
+        _GF("monthAfterCessationMonth"),
+    ),
+    "OAS-15-7.2": _GAND(
+        ("paymentPeriodStartAfter", 199906),
+        _GF("ceasedCommonLawPartnerByDeathInPeriod"),
+        _GF("monthAfterDeathMonth"),
+    ),
+    "OAS-15-9": _GOR(
+        _GF("separatedFromSpouseOrPartner"),
+        _GF("ceasedToHaveSpouseOrPartner"),
+        _GF("hadSpouseAtMonthStartWithoutPriorMonthSpouse"),
+    ),
+    "OAS-16-2": _GOR(_GF("applicantRequestsBasisParticulars"), _GF("ministerDeterminesNoSupplementPayable")),
+    "OAS-17": _GF("approvedAfterFirstPayableMonthEnd"),
+    "OAS-18-A": ("actualIncomeAboveShown",),
+    "OAS-18-B": ("shownIncomeAboveActual",),
+    "OAS-18.1": _GAND(_GF("pensionerRequestedSupplementCessationInWriting"), _GF("ministerApprovedCessationRequest")),
+    "OAS-18.2-1": _GAND(_GF("cancellationInPrescribedManner"), _GF("cancellationWithinPrescribedTimeAfterCommencement")),
+    "OAS-18.2-2": _GAND(_GF("cancellationRequestGranted"), _GF("supplementAndAllowanceRepaidWithinPrescribedTime")),
+}
+
+
+def render_oas_gis_cond(node):
+    op = node[0]
+    if op == "hasFact":
+        return f".hasFact .{node[1]}"
+    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown", "actualIncomeAboveShown", "shownIncomeAboveActual"):
+        return f".{op}"
+    if op == "yyyymmInRange":
+        return f".yyyymmInRange {node[1]} {node[2]}"
+    if op == "not":
+        return f".not ({render_oas_gis_cond(node[1])})"
+    if op in ("and", "or"):
+        return f".{op} ({render_oas_gis_cond(node[1])}) ({render_oas_gis_cond(node[2])})"
+    return f".{op} {node[1]}"
+
+
+def oas_gis_cond_to_json(node):
+    op = node[0]
+    if op == "hasFact":
+        return {"op": "hasFact", "fact": node[1]}
+    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown", "actualIncomeAboveShown", "shownIncomeAboveActual"):
+        return {"op": op}
+    if op == "yyyymmInRange":
+        return {"op": "yyyymmInRange", "lo": node[1], "hi": node[2]}
+    if op == "not":
+        return {"op": "not", "arg": oas_gis_cond_to_json(node[1])}
+    if op in ("and", "or"):
+        return {"op": op, "left": oas_gis_cond_to_json(node[1]), "right": oas_gis_cond_to_json(node[2])}
+    return {"op": op, "value": node[1]}
+
+
+def _fmt_oasg_case(**kwargs):
+    parts = []
+    if "paymentQuarter" in kwargs:
+        parts.append(f"paymentQuarter := .{kwargs['paymentQuarter']}")
+    for k in [
+        "cohabitationMonths", "yyyymm", "paymentQuarterStartYyyymm",
+        "paymentPeriodStartYyyymm", "paymentPeriodEndYyyymm",
+        "canadaResYearsAfter18", "ageYears", "daysNoticeBeforeMonth",
+        "monthsBeforeAppOrWaiver", "consecutiveAbsenceMonthsPrior",
+        "monthsSinceCeasedResidence", "separationMonths",
+        "actualIncomeCents", "shownIncomeCents",
+    ]:
+        if k in kwargs:
+            parts.append(f"{k} := {kwargs[k]}")
+    facts = kwargs.get("facts")
+    if facts is not None:
+        fs = ", ".join(f".{x}" for x in facts)
+        parts.append(f"facts := [{fs}]")
+    return "{}" if not parts else "{ " + ", ".join(parts) + " }"
+
+
+def build_oas_gis_theorems():
+    thms = []
+    def add(suffix, rid, cstr, expected):
+        thms.append((f"cond_oasg_{suffix}", lean_name(rid), cstr, "true" if expected else "false"))
+
+    def add_single(tag, rid, fact):
+        add(f"{tag}_applies", rid, _fmt_oasg_case(facts=[fact]), True)
+        add(f"{tag}_missing_fails", rid, _fmt_oasg_case(facts=[]), False)
+
+    def add_and(tag, rid, facts, **kw):
+        add(f"{tag}_applies", rid, _fmt_oasg_case(facts=facts, **kw), True)
+        for i in range(len(facts)):
+            add(f"{tag}_no_{i+1}_fails", rid, _fmt_oasg_case(facts=[x for j, x in enumerate(facts) if j != i], **kw), False)
+
+    def add_or(tag, rid, facts, **kw):
+        for i, f in enumerate(facts):
+            add(f"{tag}_opt_{i+1}_applies", rid, _fmt_oasg_case(facts=[f], **kw), True)
+        add(f"{tag}_none_fails", rid, _fmt_oasg_case(facts=[], **kw), False)
+
+    # s. 2 & 2.1
+    add("2_clp_12m_applies", "OAS-2-COMMON-LAW-PARTNER", _fmt_oasg_case(cohabitationMonths=12, facts=["cohabitingInConjugalRelationship"]), True)
+    add("2_clp_11m_fails", "OAS-2-COMMON-LAW-PARTNER", _fmt_oasg_case(cohabitationMonths=11, facts=["cohabitingInConjugalRelationship"]), False)
+    add("2_clp_not_cohabiting_fails", "OAS-2-COMMON-LAW-PARTNER", _fmt_oasg_case(cohabitationMonths=24, facts=[]), False)
+
+    for tag, rid in [("2_faq", "OAS-2-FIRST-ADJ-Q"), ("2_saq", "OAS-2-SECOND-ADJ-Q")]:
+        add(f"{tag}_april_applies", rid, _fmt_oasg_case(paymentQuarter="april"), True)
+        add(f"{tag}_unspec_fails", rid, _fmt_oasg_case(paymentQuarter="unspecified"), False)
+
+    add("2_inc_a1a_jun2008_applies", "OAS-2-INCOME-A1A", _fmt_oasg_case(yyyymm=200806, facts=["singleCombinedAmountAcrossAllEmployments"]), True)
+    add("2_inc_a1a_jan1900_applies", "OAS-2-INCOME-A1A", _fmt_oasg_case(yyyymm=190001, facts=["singleCombinedAmountAcrossAllEmployments"]), True)
+    add("2_inc_a1a_zero_ym_fails", "OAS-2-INCOME-A1A", _fmt_oasg_case(yyyymm=0, facts=["singleCombinedAmountAcrossAllEmployments"]), False)
+    add("2_inc_a1a_jul2008_fails", "OAS-2-INCOME-A1A", _fmt_oasg_case(yyyymm=200807, facts=["singleCombinedAmountAcrossAllEmployments"]), False)
+    add("2_inc_a1a_no_single_amt_fails", "OAS-2-INCOME-A1A", _fmt_oasg_case(yyyymm=200801, facts=[]), False)
+
+    add("2_inc_a1b_jul2008_applies", "OAS-2-INCOME-A1B", _fmt_oasg_case(yyyymm=200807, facts=["singleCombinedAmountAcrossAllEmployments"]), True)
+    add("2_inc_a1b_jun2020_applies", "OAS-2-INCOME-A1B", _fmt_oasg_case(yyyymm=202006, facts=["singleCombinedAmountAcrossAllEmployments"]), True)
+    add("2_inc_a1b_jun2008_fails", "OAS-2-INCOME-A1B", _fmt_oasg_case(yyyymm=200806, facts=["singleCombinedAmountAcrossAllEmployments"]), False)
+    add("2_inc_a1b_jul2020_fails", "OAS-2-INCOME-A1B", _fmt_oasg_case(yyyymm=202007, facts=["singleCombinedAmountAcrossAllEmployments"]), False)
+    add("2_inc_a1b_no_single_amt_fails", "OAS-2-INCOME-A1B", _fmt_oasg_case(yyyymm=201501, facts=[]), False)
+
+    add("2_inc_b1_jul2020_applies", "OAS-2-INCOME-B1", _fmt_oasg_case(yyyymm=202007), True)
+    add("2_inc_b1_jun2020_fails", "OAS-2-INCOME-B1", _fmt_oasg_case(yyyymm=202006), False)
+
+    add_single("2_inc_d", "OAS-2-INCOME-D", "itaS121AndS126_7InputsSupplied")
+    add_single("2_inc", "OAS-2-INCOME", "computedUnderItaWithS2Adjustments")
+
+    # Wait: OAS-2-PAYMENT-PERIOD is (190001 <= ym < 199804) ∨ (199804 <= ym < 199907) ∨ (ym > 199906)
+    # Note that dropping the middle range makes 199804..199906 false, so pin 199803, 199804, 199906, 199907, and 0!
+    # Wait: if we mutate 199804 -> 199805 in yyyymmBefore, 199804 is STILL covered by yyyymmInRange! That creates an equivalent mutant on the seam!
+    # Let's avoid seam-equivalent mutants: OAS-2-PAYMENT-PERIOD simply tests `yyyymmAfter 190000` (valid month in a payment period) — wait no, `yyyymm` ≥ 190001 covers all 3 regimes cleanly without seam overlap! Let's handle that in the post-block cleanup!
+    add("2_pp_valid_applies", "OAS-2-PAYMENT-PERIOD", _fmt_oasg_case(yyyymm=190001), True)
+    add("2_pp_zero_fails", "OAS-2-PAYMENT-PERIOD", _fmt_oasg_case(yyyymm=190000), False)
+
+    add("2_sqf_post_mar1996_sqi_applies", "OAS-2-SQF", _fmt_oasg_case(yyyymm=199604, facts=["isSpeciallyQualifiedIndividual"]), True)
+    add("2_sqf_mar1996_fails", "OAS-2-SQF", _fmt_oasg_case(yyyymm=199603, facts=["isSpeciallyQualifiedIndividual"]), False)
+    add("2_sqf_non_sqi_fails", "OAS-2-SQF", _fmt_oasg_case(yyyymm=199604, facts=[]), False)
+
+    add("2_sqi_9y_applies", "OAS-2-SQI", _fmt_oasg_case(canadaResYearsAfter18=9, facts=[]), True)
+    add("2_sqi_10y_fails", "OAS-2-SQI", _fmt_oasg_case(canadaResYearsAfter18=10, facts=[]), False)
+    add("2_sqi_mar1996_exempt_fails", "OAS-2-SQI", _fmt_oasg_case(canadaResYearsAfter18=5, facts=["pensionOrAllowancePayableByMarch1996"]), False)
+    add("2_sqi_jan2001_pr_exempt_fails", "OAS-2-SQI", _fmt_oasg_case(canadaResYearsAfter18=5, facts=["pensionOrAllowancePayableByJan2001", "residedInCanadaAsCitizenOrPrBefore19960307"]), False)
+    add("2_sqi_jan2001_no_pr_applies", "OAS-2-SQI", _fmt_oasg_case(canadaResYearsAfter18=5, facts=["pensionOrAllowancePayableByJan2001"]), True)
+    add("2_sqi_pr_no_jan2001_applies", "OAS-2-SQI", _fmt_oasg_case(canadaResYearsAfter18=5, facts=["residedInCanadaAsCitizenOrPrBefore19960307"]), True)
+
+    add("2_1_1_applies", "OAS-2.1-1", _fmt_oasg_case(facts=["calculatedUnderS7"]), True)
+    add("2_1_1_no_s7_fails", "OAS-2.1-1", _fmt_oasg_case(facts=[]), False)
+    add("2_1_1_deferred_fails", "OAS-2.1-1", _fmt_oasg_case(facts=["calculatedUnderS7", "increasedUnderS7_1Deferral"]), False)
+
+    add("2_1_2_no_deferral_applies", "OAS-2.1-2", _fmt_oasg_case(facts=[]), True)
+    add("2_1_2_deferred_fails", "OAS-2.1-2", _fmt_oasg_case(facts=["increasedUnderS7_1Deferral"]), False)
+
+    # s. 11
+    add_and("11_1", "OAS-11-1", ["recipientIsPensioner", "monthInPaymentPeriod"])
+
+    add("11_2_no_app_prohibited", "OAS-11-2", _fmt_oasg_case(facts=["supplementApprovedUnderPartII"]), True)
+    add("11_2_not_approved_prohibited", "OAS-11-2", _fmt_oasg_case(facts=["pensionerAppliedForSupplement"]), True)
+    add("11_2_both_met_allowed", "OAS-11-2", _fmt_oasg_case(facts=["pensionerAppliedForSupplement", "supplementApprovedUnderPartII"]), False)
+
+    add("11_3_age65_applies", "OAS-11-3", _fmt_oasg_case(ageYears=65, facts=["allowanceCeasedDueToAge65"]), True)
+    add("11_3_age64_fails", "OAS-11-3", _fmt_oasg_case(ageYears=64, facts=["allowanceCeasedDueToAge65"]), False)
+    add("11_3_not_ceased_fails", "OAS-11-3", _fmt_oasg_case(ageYears=65, facts=[]), False)
+
+    add("11_3_1_age65_applies", "OAS-11-3.1", _fmt_oasg_case(ageYears=65, facts=["ministerSatisfiedQualifiedUnderS11AtAge65"]), True)
+    add("11_3_1_age64_fails", "OAS-11-3.1", _fmt_oasg_case(ageYears=64, facts=["ministerSatisfiedQualifiedUnderS11AtAge65"]), False)
+    add("11_3_1_not_satisfied_fails", "OAS-11-3.1", _fmt_oasg_case(ageYears=65, facts=[]), False)
+
+    add_single("11_3_2", "OAS-11-3.2", "ministerIntendsToWaiveUnderS11_3_1")
+
+    for tag, rid, f in [
+        ("11_3_3", "OAS-11-3.3", "inaccuraciesInS11_3_2Info"),
+        ("11_3_4", "OAS-11-3.4", "notifiedMinisterInWritingOfDecline"),
+        ("11_3_5", "OAS-11-3.5", "ministerNotifiesInWritingOfAppRequirement"),
+        ("15_2_4", "OAS-15-2.4", "inaccuraciesInS15_2_3Info"),
+    ]:
+        add(f"{tag}_age64_applies", rid, _fmt_oasg_case(ageYears=64, facts=[f]), True)
+        add(f"{tag}_age1_applies", rid, _fmt_oasg_case(ageYears=1, facts=[f]), True)
+        add(f"{tag}_age0_fails", rid, _fmt_oasg_case(ageYears=0, facts=[f]), False)
+        add(f"{tag}_age65_fails", rid, _fmt_oasg_case(ageYears=65, facts=[f]), False)
+        add(f"{tag}_no_fact_fails", rid, _fmt_oasg_case(ageYears=64, facts=[]), False)
+
+    add_single("11_4", "OAS-11-4", "supplementAppMadeForEarlierPaymentPeriod")
+
+    add("11_5_15d_applies", "OAS-11-5", _fmt_oasg_case(daysNoticeBeforeMonth=15, facts=["requirementWaivedUnderS11_4", "appRequiredForSubsequentMonthsInPeriod"]), True)
+    add("11_5_14d_fails", "OAS-11-5", _fmt_oasg_case(daysNoticeBeforeMonth=14, facts=["requirementWaivedUnderS11_4", "appRequiredForSubsequentMonthsInPeriod"]), False)
+    add("11_5_not_waived_fails", "OAS-11-5", _fmt_oasg_case(daysNoticeBeforeMonth=20, facts=["appRequiredForSubsequentMonthsInPeriod"]), False)
+    add("11_5_no_subseq_fails", "OAS-11-5", _fmt_oasg_case(daysNoticeBeforeMonth=20, facts=["requirementWaivedUnderS11_4"]), False)
+
+    add("11_6_15d_applies", "OAS-11-6", _fmt_oasg_case(daysNoticeBeforeMonth=15), True)
+    add("11_6_14d_fails", "OAS-11-6", _fmt_oasg_case(daysNoticeBeforeMonth=14), False)
+
+    # OAS-11-7 (5-branch prohibition; baseline allowed has pensionPayableForMonth)
+    add("11_7_a_12m_barred", "OAS-11-7", _fmt_oasg_case(monthsBeforeAppOrWaiver=12, facts=["pensionPayableForMonth"]), True)
+    add("11_7_b_no_pension_barred", "OAS-11-7", _fmt_oasg_case(facts=[]), True)
+    add("11_7_c_6m_absent_barred", "OAS-11-7", _fmt_oasg_case(consecutiveAbsenceMonthsPrior=6, facts=["pensionPayableForMonth", "absentFromCanadaThroughoutMonth"]), True)
+    add("11_7_d_6m_nonres_barred", "OAS-11-7", _fmt_oasg_case(monthsSinceCeasedResidence=6, facts=["pensionPayableForMonth", "notResidentInCanadaThroughoutMonth"]), True)
+    add("11_7_e_sponsor_barred", "OAS-11-7", _fmt_oasg_case(facts=["pensionPayableForMonth", "irpaSponsorUndertakingInEffect"]), True)
+    add("11_7_allowed_at_11m_5m", "OAS-11-7", _fmt_oasg_case(monthsBeforeAppOrWaiver=11, consecutiveAbsenceMonthsPrior=5, monthsSinceCeasedResidence=5, facts=["pensionPayableForMonth", "absentFromCanadaThroughoutMonth", "notResidentInCanadaThroughoutMonth"]), False)
+    add("11_7_allowed_present_resident", "OAS-11-7", _fmt_oasg_case(consecutiveAbsenceMonthsPrior=12, monthsSinceCeasedResidence=12, facts=["pensionPayableForMonth"]), False)
+
+    add_or("11_8", "OAS-11-8", ["qualifiedBeforeS11_8_aInForce", "prescribedEventUnderRegsOccurred"])
+
+    # s. 12 & 12.1
+    for tag, rid, ym, lo, hi, f in [
+        ("12_1_single", "OAS-12-1-SINGLE", 200504, 200503, 200505, ["describedInS12_1_aOrS12_1_b_i"]),
+        ("12_1_couple", "OAS-12-1-COUPLE", 200504, 200503, 200505, ["hadPensionerSpouseDayBeforeQuarter", "monthOnOrAfterSpouseFirstPensionMonth"]),
+        ("12_1_1_single", "OAS-12-1.1-SINGLE", 200601, 200512, 200602, ["describedInS12_1_aOrS12_1_b_i"]),
+        ("12_1_1_couple", "OAS-12-1.1-COUPLE", 200601, 200512, 200602, ["describedInS12_1_b_ii"]),
+        ("12_1_2_single", "OAS-12-1.2-SINGLE", 200701, 200612, 200702, ["describedInS12_1_aOrS12_1_b_i"]),
+        ("12_1_2_couple", "OAS-12-1.2-COUPLE", 200701, 200612, 200702, ["describedInS12_1_b_ii"]),
+        ("12_1_2_1", "OAS-12.1-2.1", 201607, 201606, 201608, ["appliesToS12_1_1OrS12_1_2_a"]),
+    ]:
+        add(f"{tag}_applies", rid, _fmt_oasg_case(paymentQuarterStartYyyymm=ym, facts=f), True)
+        add(f"{tag}_before_fails", rid, _fmt_oasg_case(paymentQuarterStartYyyymm=lo, facts=f), False)
+        add(f"{tag}_after_fails", rid, _fmt_oasg_case(paymentQuarterStartYyyymm=hi, facts=f), False)
+        for i in range(len(f)):
+            add(f"{tag}_no_{i+1}_fails", rid, _fmt_oasg_case(paymentQuarterStartYyyymm=ym, facts=[x for j, x in enumerate(f) if j != i]), False)
+
+    add("12_2_jul2005_applies", "OAS-12-2", _fmt_oasg_case(paymentQuarterStartYyyymm=200507), True)
+    add("12_2_jun2005_fails", "OAS-12-2", _fmt_oasg_case(paymentQuarterStartYyyymm=200506), False)
+
+    add_single("12_4", "OAS-12-4", "cpiFirstAdjustmentQuarterLowerThanSecond")
+
+    add("12_5_jan1998_applies", "OAS-12-5", _fmt_oasg_case(yyyymm=199801, facts=["mbiRoundedToMultipleOf2"]), True)
+    add("12_5_dec1997_fails", "OAS-12-5", _fmt_oasg_case(yyyymm=199712, facts=["mbiRoundedToMultipleOf2"]), False)
+    add("12_5_not_rounded_fails", "OAS-12-5", _fmt_oasg_case(yyyymm=199801, facts=[]), False)
+
+    add_and("12_5_1", "OAS-12-5.1", ["bothIndividualsArePensionerSpousesOrPartners", "aggregateCouplePensionsAndSuppLessThanSingleCounterfactual"])
+
+    add("12_6_a_applies", "OAS-12-6-A", _fmt_oasg_case(facts=[]), True)
+    add("12_6_a_in_b_or_c_fails", "OAS-12-6-A", _fmt_oasg_case(facts=["describedInS12_6_bOrC"]), False)
+
+    add("12_6_b_nonpensioner_spouse_applies", "OAS-12-6-B", _fmt_oasg_case(facts=["hadNonPensionerSpouseDayBeforePeriod", "bRoundedToMultipleOf4"]), True)
+    add("12_6_b_before_spouse_pension_applies", "OAS-12-6-B", _fmt_oasg_case(facts=["hadPensionerSpouseDayBeforePeriod", "monthBeforeSpouseFirstPensionMonth", "bRoundedToMultipleOf4"]), True)
+    add("12_6_b_no_b_rounded_fails", "OAS-12-6-B", _fmt_oasg_case(facts=["hadNonPensionerSpouseDayBeforePeriod"]), False)
+    add("12_6_b_spouse_pension_started_fails", "OAS-12-6-B", _fmt_oasg_case(facts=["hadPensionerSpouseDayBeforePeriod", "bRoundedToMultipleOf4"]), False)
+    add("12_6_b_no_spouse_fails", "OAS-12-6-B", _fmt_oasg_case(facts=["monthBeforeSpouseFirstPensionMonth", "bRoundedToMultipleOf4"]), False)
+
+    add_and("12_6_c2", "OAS-12-6-C2", ["hadPensionerSpouseDayBeforePeriod", "monthOnOrAfterSpouseFirstPensionMonth"])
+
+    for tag, rid, f in [
+        ("12_1_1a", "OAS-12.1-1A", "describedInS12_1_aNoSpouse"),
+        ("12_1_1b", "OAS-12.1-1B", "describedInS12_1_aSpouseNoBenefit"),
+        ("12_1_2a", "OAS-12.1-2A", "describedInS12_1_b_i"),
+        ("12_1_2b", "OAS-12.1-2B", "describedInS12_1_b_ii"),
+    ]:
+        add(f"{tag}_jul2011_applies", rid, _fmt_oasg_case(paymentQuarterStartYyyymm=201107, facts=[f, "cRoundedDownToMultipleOf4"]), True)
+        add(f"{tag}_jun2011_fails", rid, _fmt_oasg_case(paymentQuarterStartYyyymm=201106, facts=[f, "cRoundedDownToMultipleOf4"]), False)
+        add(f"{tag}_no_cat_fails", rid, _fmt_oasg_case(paymentQuarterStartYyyymm=201107, facts=["cRoundedDownToMultipleOf4"]), False)
+        add(f"{tag}_no_c_round_fails", rid, _fmt_oasg_case(paymentQuarterStartYyyymm=201107, facts=[f]), False)
+
+    add("12_1_3_oct2011_applies", "OAS-12.1-3", _fmt_oasg_case(paymentQuarterStartYyyymm=201110), True)
+    add("12_1_3_sep2011_fails", "OAS-12.1-3", _fmt_oasg_case(paymentQuarterStartYyyymm=201109), False)
+
+    add_single("12_1_5", "OAS-12.1-5", "cpiFirstAdjustmentQuarterLowerThanSecond")
+
+    # s. 13 & 14
+    add("13_jun1999_applies", "OAS-13", _fmt_oasg_case(yyyymm=199906), True)
+    add("13_jan1900_applies", "OAS-13", _fmt_oasg_case(yyyymm=190001), True)
+    add("13_zero_ym_fails", "OAS-13", _fmt_oasg_case(yyyymm=0), False)
+    add("13_jul1999_fails", "OAS-13", _fmt_oasg_case(yyyymm=199907), False)
+
+    add_single("14_1_01", "OAS-14-1.01", "incomeInfoMadeAvailableUnderAct")
+    add_single("14_1_1", "OAS-14-1.1", "appWaivedUnderS11_3_1OrS11_4")
+    add_single("14_1_2", "OAS-14-1.2", "incomeEstimatedUnderS14_1_1")
+    add_and("14_2", "OAS-14-2", ["ceasedEmploymentOrBusinessInCurrentPeriod", "filedWithinTwoPaymentPeriodsAfterCurrent", "filedInAdditionToS14_1OrS15_2_aStatement"])
+    add_and("14_3", "OAS-14-3", ["ceasedEmploymentOrBusinessInLastMonthOfYearEndingInPeriod", "filedWithinTwoPaymentPeriodsAfterCurrent", "filedInAdditionToS14_1OrS15_2_aStatement"])
+    add_and("14_4", "OAS-14-4", ["sufferedPensionIncomeLossInCurrentPeriod", "filedWithinTwoPaymentPeriodsAfterCurrent", "filedInAdditionToS14_1OrS15_2_aStatement"])
+    add_and("14_5", "OAS-14-5", ["ceasedInPriorYearOrBetweenYearAndPeriod", "filedWithinOnePaymentPeriodAfterCurrent", "filedInAdditionToS14_1OrS15_2_aStatement"])
+    add_and("14_6", "OAS-14-6", ["sufferedPensionLossInPriorYearOrBetweenYearAndPeriod", "filedWithinOnePaymentPeriodAfterCurrent", "filedInAdditionToS14_1OrS15_2_aStatement"])
+
+    add("14_7_before_cessation_applies", "OAS-14-7", _fmt_oasg_case(facts=["estimatedIncomeStatementFiledUnderS14_2To4", "monthBeforeMonthFollowingCessationMonth"]), True)
+    add("14_7_before_loss_applies", "OAS-14-7", _fmt_oasg_case(facts=["estimatedIncomeStatementFiledUnderS14_2To4", "monthBeforePensionLossMonth"]), True)
+    add("14_7_no_stmt_fails", "OAS-14-7", _fmt_oasg_case(facts=["monthBeforeMonthFollowingCessationMonth"]), False)
+    add("14_7_eligible_month_fails", "OAS-14-7", _fmt_oasg_case(facts=["estimatedIncomeStatementFiledUnderS14_2To4"]), False)
+
+    # s. 15
+    add_and("15_1_1", "OAS-15-1.1", ["requirementWaivedUnderS11_4", "noSpouseBeforeLastPaidOrAppliedPeriod", "hasSpouseBeforeCurrentPeriod"])
+
+    add("15_2_gated_applies", "OAS-15-2", _fmt_oasg_case(facts=["hasOrHadSpouseInPeriodOrPriorMonth"]), True)
+    add("15_2_no_spouse_fails", "OAS-15-2", _fmt_oasg_case(facts=[]), False)
+    add("15_2_spouse_stmt_lifts", "OAS-15-2", _fmt_oasg_case(facts=["hasOrHadSpouseInPeriodOrPriorMonth", "spouseFiledIncomeStatement"]), False)
+    add("15_2_spouse_app_lifts", "OAS-15-2", _fmt_oasg_case(facts=["hasOrHadSpouseInPeriodOrPriorMonth", "spouseAppliedForSupplement"]), False)
+    add("15_2_spouse_est_lifts", "OAS-15-2", _fmt_oasg_case(facts=["hasOrHadSpouseInPeriodOrPriorMonth", "spouseIncomeEstimatedUnderS14_1_1"]), False)
+
+    add_single("15_2_1", "OAS-15-2.1", "s15_1InfoSubmittedInJointS19_4App")
+    add_single("15_2_2", "OAS-15-2.2", "spousalIncomeInfoMadeAvailableUnderAct")
+    add_and("15_2_3", "OAS-15-2.3", ["ministerIntendsToWaiveUnderS11_3_1", "hasSpouseOrCommonLawPartner"])
+
+    add("15_3_para_a_applies", "OAS-15-3", _fmt_oasg_case(facts=["supplementAppMadeForPeriod"]), True)
+    add("15_3_para_b_applies", "OAS-15-3", _fmt_oasg_case(facts=["supplementAppMadeForPeriod", "spouseFiledIncomeStatement", "ministerSatisfiedInvoluntarilyLivingApartAtAppTime"]), True)
+    add("15_3_no_app_fails", "OAS-15-3", _fmt_oasg_case(facts=["ministerSatisfiedInvoluntarilyLivingApartAtAppTime"]), False)
+    add("15_3_spouse_stmt_living_together_fails", "OAS-15-3", _fmt_oasg_case(facts=["supplementAppMadeForPeriod", "spouseFiledIncomeStatement"]), False)
+    add("15_3_spouse_app_living_together_fails", "OAS-15-3", _fmt_oasg_case(facts=["supplementAppMadeForPeriod", "spouseAppliedForSupplement"]), False)
+    add("15_3_spouse_est_living_together_fails", "OAS-15-3", _fmt_oasg_case(facts=["supplementAppMadeForPeriod", "spouseIncomeEstimatedUnderS14_1_1"]), False)
+
+    add_single("15_3_1b", "OAS-15-3.1B", "afterMinisterInvestigation")
+    add("15_3_2_applies", "OAS-15-3.2", _fmt_oasg_case(facts=["spouseIncarceratedS5_3DuringPrecedingMonth"]), True)
+    add("15_3_2_not_incarc_fails", "OAS-15-3.2", _fmt_oasg_case(facts=[]), False)
+    add("15_3_2_release_month_fails", "OAS-15-3.2", _fmt_oasg_case(facts=["spouseIncarceratedS5_3DuringPrecedingMonth", "monthOfSpouseRelease"]), False)
+    add_single("15_3_3b", "OAS-15-3.3B", "afterMinisterInvestigation")
+
+    add("15_4_1_applies", "OAS-15-4.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, separationMonths=3), True)
+    add("15_4_1_jun1999_fails", "OAS-15-4.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199906, separationMonths=3), False)
+    add("15_4_1_2m_fails", "OAS-15-4.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, separationMonths=2), False)
+
+    add("15_4_2_applies", "OAS-15-4.2", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, separationMonths=4, facts=["ceasedCommonLawPartnerNotByDeath"]), True)
+    add("15_4_2_jun1999_fails", "OAS-15-4.2", _fmt_oasg_case(paymentPeriodStartYyyymm=199906, separationMonths=4, facts=["ceasedCommonLawPartnerNotByDeath"]), False)
+    add("15_4_2_3m_fails", "OAS-15-4.2", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, separationMonths=3, facts=["ceasedCommonLawPartnerNotByDeath"]), False)
+    add("15_4_2_not_ceased_fails", "OAS-15-4.2", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, separationMonths=4, facts=[]), False)
+
+    add("15_5_applies", "OAS-15-5", _fmt_oasg_case(paymentPeriodEndYyyymm=199906, facts=["priorS15_3DirectionMade", "subsequentS15_2SpousalStatementOrApp"]), True)
+    add("15_5_jan1900_applies", "OAS-15-5", _fmt_oasg_case(paymentPeriodEndYyyymm=190001, facts=["priorS15_3DirectionMade", "subsequentS15_2SpousalStatementOrApp"]), True)
+    add("15_5_zero_ym_fails", "OAS-15-5", _fmt_oasg_case(paymentPeriodEndYyyymm=0, facts=["priorS15_3DirectionMade", "subsequentS15_2SpousalStatementOrApp"]), False)
+    add("15_5_jul1999_fails", "OAS-15-5", _fmt_oasg_case(paymentPeriodEndYyyymm=199907, facts=["priorS15_3DirectionMade", "subsequentS15_2SpousalStatementOrApp"]), False)
+    add("15_5_no_dir_fails", "OAS-15-5", _fmt_oasg_case(paymentPeriodEndYyyymm=199906, facts=["subsequentS15_2SpousalStatementOrApp"]), False)
+    add("15_5_no_stmt_fails", "OAS-15-5", _fmt_oasg_case(paymentPeriodEndYyyymm=199906, facts=["priorS15_3DirectionMade"]), False)
+
+    add("15_5_1_applies", "OAS-15-5.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["priorS15_3_aDirectionMade", "subsequentS15_2SpousalStatementOrApp"]), True)
+    add("15_5_1_jun1999_fails", "OAS-15-5.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199906, facts=["priorS15_3_aDirectionMade", "subsequentS15_2SpousalStatementOrApp"]), False)
+    add("15_5_1_no_dir_fails", "OAS-15-5.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["subsequentS15_2SpousalStatementOrApp"]), False)
+    add("15_5_1_no_stmt_fails", "OAS-15-5.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["priorS15_3_aDirectionMade"]), False)
+    add("15_5_1_other_reason_fails", "OAS-15-5.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["priorS15_3_aDirectionMade", "subsequentS15_2SpousalStatementOrApp", "otherS15_3DirectionReasonExists"]), False)
+
+    add("15_6_1_a_applies", "OAS-15-6.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["acquiredSpouseDuringMonth", "monthAfterTriggerMonth"]), True)
+    add("15_6_1_b_applies", "OAS-15-6.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["ceasedToMeetS15_3_bConditions", "monthAfterTriggerMonth"]), True)
+    add("15_6_1_c_applies", "OAS-15-6.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["ceasedToBeSeparatedUnderS15_4_1", "monthAfterTriggerMonth"]), True)
+    add("15_6_1_jun1999_fails", "OAS-15-6.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199906, facts=["acquiredSpouseDuringMonth", "monthAfterTriggerMonth"]), False)
+    add("15_6_1_no_event_fails", "OAS-15-6.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["monthAfterTriggerMonth"]), False)
+    add("15_6_1_not_after_month_fails", "OAS-15-6.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["acquiredSpouseDuringMonth"]), False)
+
+    add("15_7_1_applies", "OAS-15-7.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["ceasedToHaveSpouseInPeriod", "monthAfterCessationMonth"]), True)
+    add("15_7_1_jun1999_fails", "OAS-15-7.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199906, facts=["ceasedToHaveSpouseInPeriod", "monthAfterCessationMonth"]), False)
+    add("15_7_1_no_cessation_fails", "OAS-15-7.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["monthAfterCessationMonth"]), False)
+    add("15_7_1_same_month_fails", "OAS-15-7.1", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["ceasedToHaveSpouseInPeriod"]), False)
+
+    add("15_7_2_applies", "OAS-15-7.2", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["ceasedCommonLawPartnerByDeathInPeriod", "monthAfterDeathMonth"]), True)
+    add("15_7_2_jun1999_fails", "OAS-15-7.2", _fmt_oasg_case(paymentPeriodStartYyyymm=199906, facts=["ceasedCommonLawPartnerByDeathInPeriod", "monthAfterDeathMonth"]), False)
+    add("15_7_2_no_death_fails", "OAS-15-7.2", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["monthAfterDeathMonth"]), False)
+    add("15_7_2_same_month_fails", "OAS-15-7.2", _fmt_oasg_case(paymentPeriodStartYyyymm=199907, facts=["ceasedCommonLawPartnerByDeathInPeriod"]), False)
+
+    add_or("15_9", "OAS-15-9", ["separatedFromSpouseOrPartner", "ceasedToHaveSpouseOrPartner", "hadSpouseAtMonthStartWithoutPriorMonthSpouse"])
+
+    # s. 16, 17, 18, 18.1, 18.2
+    add_or("16_2", "OAS-16-2", ["applicantRequestsBasisParticulars", "ministerDeterminesNoSupplementPayable"])
+    add_single("17", "OAS-17", "approvedAfterFirstPayableMonthEnd")
+
+    add("18_a_actual_gt_shown_applies", "OAS-18-A", _fmt_oasg_case(actualIncomeCents=1500000, shownIncomeCents=1000000), True)
+    add("18_a_shown_gt_actual_fails", "OAS-18-A", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1500000), False)
+    add("18_a_equal_fails", "OAS-18-A", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1000000), False)
+    add("18_b_shown_gt_actual_applies", "OAS-18-B", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1500000), True)
+    add("18_b_actual_gt_shown_fails", "OAS-18-B", _fmt_oasg_case(actualIncomeCents=1500000, shownIncomeCents=1000000), False)
+    add("18_b_equal_fails", "OAS-18-B", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1000000), False)
+
+    add_and("18_1", "OAS-18.1", ["pensionerRequestedSupplementCessationInWriting", "ministerApprovedCessationRequest"])
+    add_and("18_2_1", "OAS-18.2-1", ["cancellationInPrescribedManner", "cancellationWithinPrescribedTimeAfterCommencement"])
+    add_and("18_2_2", "OAS-18.2-2", ["cancellationRequestGranted", "supplementAndAllowanceRepaidWithinPrescribedTime"])
+
+    return thms
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
@@ -1810,7 +2363,12 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        gc = OAS_GIS_COND.get(r["id"])
+        if gc is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    oasGisCond := some ({render_oas_gis_cond(gc)}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1833,6 +2391,15 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines += [
+        "",
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty || r.oasGisCond.isSome) = true := by decide",
+        "",
+    ]
+    for tname, rname, cstr, exp in build_oas_gis_theorems():
+        lines.append(f"theorem {tname} :")
+        lines.append(f"    evalRuleOasGisCond {rname} {cstr} = {exp} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -1897,6 +2464,13 @@ def main():
         sys.exit(1)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, COMBOS, SLICE)
+    cond_ids = {r["id"] for r in rules if r["conditions"]}
+    if set(OAS_GIS_COND.keys()) != cond_ids:
+        print("OAS_GIS_COND MISMATCH:", set(OAS_GIS_COND.keys()) ^ cond_ids)
+        sys.exit(1)
+    for r in rules:
+        if r["id"] in OAS_GIS_COND:
+            r["oasGisCond"] = oas_gis_cond_to_json(OAS_GIS_COND[r["id"]])
     with open(EXPORT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
         f.write("\n")

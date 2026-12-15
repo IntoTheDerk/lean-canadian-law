@@ -1,0 +1,2710 @@
+{
+  "run": {
+    "block": "oas-pension-eligibility-amount",
+    "role": "independent lawyer agent",
+    "modelFamilyVersion": "OpenAI Codex (gpt-6-luna)",
+    "date": "2026-12-12",
+    "layer": "cross-family-judge",
+    "sourceVersion": "Old Age Security Act (O-9), Justice Canada laws-lois-xml snapshot; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14; English and French",
+    "sourceFiles": [
+      "src-data/laws-lois-xml/eng/acts/O-9.xml",
+      "src-data/laws-lois-xml/fra/lois/O-9.xml"
+    ],
+    "packet": "/tmp/oas-pension-packet-codex.json",
+    "statementHash": "stmt-cbe338fd",
+    "mainRegistryDrafterFamily": "Google Gemini (main registry notes say drafter and prior blind judges share family); judge family differs",
+    "scope": "48 of 48 rules, all eight fields per rule (384 fields), English and French, operative phrases, definition links, override direction, and applicable golden coverage.",
+    "mechanical": {
+      "golden": "PASS: python3 tools/check_golden.py --committed-only; committed-file expectations reproduced.",
+      "counts": "PASS: python3 tools/check_counts.py; counts.json agrees with recountable CSVs.",
+      "accounting": "3 flags, all documented false positives in main registry: OASP-2-APPLICANT T1 cross-provision deeming; OASP-3-5 D1 marginal-note “pensioner”; OASP-5-3 T1 status phrase “subject to a sentence of imprisonment”.",
+      "comparators": "PASS: 10 formula rules, 0 unaccounted EN/FR items.",
+      "boundary": "PASS: tools/boundary.py generated 19 theorems over 10 formula rules; committed tests/boundary/BoundaryOasPensionEligibilityAmount.lean passed lake env lean.",
+      "lake": "PASS: lake build CaLaw, 89 jobs."
+    },
+    "found": {
+      "fieldAndVerdictCounts": {
+        "actor.contestable": 3,
+        "conditions.contestable": 3,
+        "conditions.wrong": 3,
+        "defLinks.contestable": 1,
+        "formula.contestable": 1,
+        "kind.contestable": 1,
+        "kind.wrong": 3,
+        "overrides.contestable": 2,
+        "statement.contestable": 9,
+        "statement.wrong": 1
+      },
+      "nonOkFields": 27,
+      "rulesWithAllFieldsOk": 33
+    },
+    "disagreementsWithPrior": [
+      {
+        "rule": "OASP-2.1-1",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-2.1-1",
+        "field": "defLinks",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-3-1A",
+        "field": "kind",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-3-1A",
+        "field": "actor",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-3-1A",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-4-1",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-4-1",
+        "field": "statement",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-4-2",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-5-1A",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-5-1A",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-5-6",
+        "field": "conditions",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-5.1-2",
+        "field": "actor",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-6",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7-2",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7-4",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7-4",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7.1-1",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7.1-2",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7.1-2",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7.1-3",
+        "field": "actor",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7.1-3",
+        "field": "statement",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7.1-3",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7.1-3",
+        "field": "formula",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7.1-4",
+        "field": "kind",
+        "thisRun": "wrong",
+        "priorRun": "ok"
+      },
+      {
+        "rule": "OASP-7.1-4",
+        "field": "overrides",
+        "thisRun": "contestable",
+        "priorRun": "ok"
+      }
+    ],
+    "notCheckedMenu": [
+      "French version",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "bilingual": "French text read for all 48 rules. Divergences and unresolved issues are recorded in the relevant bilingualSummary/escalations.",
+    "priorityIntersections": "No intersection with CBCA, Securities Acts, ITA, ETA, BIA, or Criminal Code identified; this block concerns OAS federal benefits.",
+    "escalationCount": 4,
+    "method": "Three bounded 16-rule sittings used isolated fresh agents on the current runner model (gpt-6-luna), because gpt-6.2-sol was unavailable. A second fresh three-sitting pass then reviewed the completed per-rule packet only. The primary reviewer reconciled the readings; packet-pass suggestions that duplicated gate/override semantics or computation already represented by explicit edges/inputs were not treated as defects."
+  },
+  "rules": [
+    {
+      "bilingualSummary": "French s. 2 defines “allocation” as payable under Part III, consistent in substance.",
+      "gapCalls": [
+        {
+          "what": "Part III is outside this block.",
+          "where": "Part III is outside this block.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-ALLOWANCE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately says allowance is authorized under Part III and marks that Part III is outside this block."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition adds no conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition is needed for the Part III reference."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "English says “is deemed to have applied”; French says “dont la demande de prestation est réputée reçue.” The note correctly identifies the difference and the waived-application limb.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-APPLICANT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures applied, deemed applied, and waived application. The interpretive note is identified as a bilingual note."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions are added by the definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Benefit and application are relevant defined terms."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The English-only defined term is correctly identified; French s. 2 has no separate “application” entry.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-APPLICATION",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the English definition and notes that French s. 2 has no separate equivalent entry."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition adds no conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Benefit is the term used in the definition."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "French “prestation” likewise covers pension, supplément, and allocation.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-BENEFIT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately lists pension, supplement, and allowance."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition adds no conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "All three listed terms are linked."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "French describes the average of CPI values for each month of the adjustment quarter, consistent in substance.",
+      "gapCalls": [
+        {
+          "what": "Statistics Act publication machinery and s. 34(b) regulations are outside the block, as the statement notes.",
+          "where": "Statistics Act publication machinery and s. 34(b) regulations are outside the block, as the statement notes.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-CPI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately describes the average of monthly Canadian CPI values published by Statistics Canada under the Statistics Act. The stated external-material caveat is appropriately scoped."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other encoded definition is required."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The mappings agree with French s. 2. “Immediately preceding” compresses the source’s named dates; English says, for example, “the first day of November immediately before that first day of April.”",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-FIRST-ADJ-Q",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The four payment-quarter to adjustment-quarter mappings are accurate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The four mappings accurately reflect the provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The three-month duration is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Payment quarter and payment period are relevant definitions."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "French names “le ministre de l’Emploi et du Développement social,” consistent with the statement.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-MINISTER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the Minister of Employment and Social Development."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition adds no conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded dependency is necessary."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The French definition has the same three temporal cases.",
+      "gapCalls": [
+        {
+          "what": "The Interpretation Act meaning of fiscal year is outside the block, as the statement notes.",
+          "where": "The Interpretation Act meaning of fiscal year is outside the block, as the statement notes.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-PAYMENT-PERIOD",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the pre-April 1998 fiscal year, the transition period, and the July-to-June period after June 30, 1999; it flags the external fiscal-year meaning."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three temporal cases are captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other encoded definition is needed."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "French likewise specifies three months commencing in April, July, October, or January within a payment period.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-PAYMENT-QUARTER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately gives the three-month period and four possible start dates within a payment period."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions are omitted."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The three-month duration is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Payment period is a relevant definition."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "French defines pension as a monthly pension authorized under Part I, consistent in substance.",
+      "gapCalls": [
+        {
+          "what": "Part I ss. 8–9.3 are assigned to the sibling pension-payment block.",
+          "where": "Part I ss. 8–9.3 are assigned to the sibling pension-payment block.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-PENSION",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the Part I reference and identifies ss. 8–9.3 as the sibling block’s scope."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition adds no conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No linked definition is necessary."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "French says “personne dont la demande de pension a été agréée,” consistent with the statement.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-PENSIONER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately says the person’s pension application has been approved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions are added."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Application and pension are relevant terms."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The English-only entry is correctly noted; French uses wording such as “prévus par règlement.”",
+      "gapCalls": [
+        {
+          "what": "The Old Age Security Regulations are outside the block, as the statement notes.",
+          "where": "The Old Age Security Regulations are outside the block, as the statement notes.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-PRESCRIBED",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the English definition and notes French regulatory phrasing without a separate defined-term entry."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition adds no conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Regulations are outside the encoded definitions."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The mappings agree with French s. 2. “Immediately preceding” compresses the source’s named dates; English says, for example, “the first day of August immediately before that first day of April.”",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-SECOND-ADJ-Q",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The four payment-quarter to adjustment-quarter mappings are accurate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The four mappings accurately reflect the provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The three-month duration is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Payment quarter and payment period are relevant definitions."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "French defines supplément as a monthly guaranteed income supplement authorized under Part II, consistent in substance.",
+      "gapCalls": [
+        {
+          "what": "Part II is outside this block.",
+          "where": "Part II is outside this block.",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-2-SUPPLEMENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the monthly guaranteed income supplement authorized under Part II and marks Part II as outside this block."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition adds no conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Part II is not encoded in this block."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "French states “calculé conformément à l’article 7, mais non majoré au titre des paragraphes 7.1(1) ou (2),” conveying the same rule.",
+      "gapCalls": [],
+      "escalations": [],
+      "rule": "OASP-2.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/computation convention is appropriate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is appropriate for a definition."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The parenthetical supplies detail not stated in s. 2.1(1): “including the s. 7(5) age-75 10% enhancement where applicable”. The subsection only says “as it is calculated in accordance with section 7”; the added gloss is reasonable but should be identified as explanatory. Statutory anchor: “as it is calculated in accordance with section 7”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures calculation under s. 7 and exclusion of increases under s. 7.1(1) or (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated in this subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection states no override."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "OASP-7-1, -7-2, and -7-3 relate to the stated excluded increases. OASP-7-5 is an explanatory link based on s. 7, not a term or express cross-reference in s. 2.1(1), which says “calculated in accordance with section 7.” Statutory anchor: “as it is calculated in accordance with section 7”."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Keep the s. 7(5) explanation clearly distinguished from the text of s. 2.1(1)."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "The note correctly flags the divergence: English “may be paid” versus French “est payable,” with the French clause subject to “Sous réserve des autres dispositions de la présente loi.”",
+      "gapCalls": [
+        {
+          "what": "The rest of the Act and regulations remain outside the encoded rule’s slice.",
+          "where": "The rest of the Act and regulations remain outside the encoded rule’s slice.",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the English “may be paid” and French “est payable” support the same rule kind and statement?",
+          "readingA": {
+            "view": "The provision is a permission to pay.",
+            "basis": "English: “a full monthly pension may be paid.”"
+          },
+          "readingB": {
+            "view": "The provision states pension entitlement/eligibility.",
+            "basis": "French: “la pleine pension est payable.”"
+          },
+          "whatTurns": "Rule kind and whether the statement describes permissive payment or eligibility."
+        }
+      ],
+      "rule": "OASP-3-1A",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "“permission” tracks the English modal but may understate the French entitlement wording. Exact English: “a full monthly pension may be paid”; exact French: “la pleine pension est payable”. Consider whether the shared effect is better represented as an entitlement or definition-style rule. Statutory anchor: “a full monthly pension may be paid”."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "“the Crown” is inferred from passive wording; neither language names the payer. The clause says “a full monthly pension may be paid” / “la pleine pension est payable”. Statutory anchor: “a full monthly pension may be paid”."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The paraphrase follows English, but “shared meaning confers full-pension eligibility” is interpretive. French says “la pleine pension est payable”; English says “a full monthly pension may be paid.” Statutory anchor: “a full monthly pension may be paid”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Pensioner status on July 1, 1977 is the express class condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified here."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subject-to edges accurately reflect “Subject to this Act and the regulations”; both targets are marked outside the slice."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner are relevant defined terms."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Actor is implicit because the provision uses passive wording."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "The eligibility criteria align across the texts. EN says ‘may be paid’; FR says ‘est payable.’",
+      "rule": "OASP-3-1B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission matches the provision’s ‘may be paid’ wording."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Crown is the recipient of the permission to pay."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the subsection’s eligibility limbs and the subject-to chapeau."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions preserve the July 1, 1977 cohort, age, residence, presence, and absence criteria."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The encoded ages, periods, and multiplier match the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated in this provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The chapeau says ‘Subject to this Act and the regulations.’"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links correspond to pension, pensioner, and application terms used in the rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The eligibility criteria align across the texts. EN says ‘may be paid’; FR says ‘est payable.’",
+      "rule": "OASP-3-1C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission matches the statutory payment language."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Crown is the recipient of the permission to pay."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the cohort, age, and 40-year residence criteria."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions track the statutory eligibility limbs."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The encoded ages and 40-year period match the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated in this provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The chapeau says ‘Subject to this Act and the regulations.’"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked terms are used in the rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN says ‘for any month in a payment quarter’ and refers to subsection (1); FR omits those phrases. The statement identifies this difference and records the shared partial-pension eligibility.",
+      "rule": "OASP-3-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission matches the statutory payment language."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Crown is the recipient of the permission to pay."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the partial-pension eligibility criteria."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions preserve the full-pension exclusion, age, residence range, and under-20-year residence requirement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The encoded age and residence thresholds match the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated in this provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The chapeau says ‘Subject to this Act and the regulations.’"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked pension, payment-quarter, and application concepts are used in the rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN states the ratio verbally; FR states ‘n/40.’ EN says ‘before the day on which the application is approved’; FR says ‘jusqu’à la date d’agrément de la demande.’ The rule flags this date wording and explains its reading with subsection 3(2)(b).",
+      "gapCalls": [
+        {
+          "what": "The whole-year rounding input is supplied as yearsResidedRounded; subsection 3(4) rounding remains prose because the expression type has no floor operator.",
+          "where": "The whole-year rounding input is supplied as yearsResidedRounded; subsection 3(4) rounding remains prose because the expression type has no floor operator.",
+          "limits": [
+            "formula",
+            "conditions"
+          ]
+        }
+      ],
+      "rule": "OASP-3-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the contract’s kind for a computation provision."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the appropriate actor for a computation rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement records the proportional computation and subsection 7.1(3) qualification. The quoted source says ‘the amount of the full monthly pension for that month’ and ‘Subject to subsection 7.1(3).’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The inputs reflect the residence period and full monthly pension used by the provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 18-year age and 40-year denominator match the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The expression computes the stated residence-period-to-40-year ratio times the full monthly pension."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision expressly begins ‘Subject to subsection 7.1(3).’"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked terms support the computation and its referenced rounding subsection."
+        }
+      },
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN says ‘rounded to the lower multiple of a year when it is not a multiple of a year’; FR says ‘est arrondi au chiffre inférieur.’ The integer-floor interpretation is consistent with those phrases.",
+      "gapCalls": [
+        {
+          "what": "Floor rounding remains in prose because the expression type has no floor operator.",
+          "where": "Floor rounding remains in prose because the expression type has no floor operator.",
+          "limits": [
+            "formula"
+          ]
+        }
+      ],
+      "rule": "OASP-3-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the contract’s kind for a computation provision."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the appropriate actor for a computation rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the rounding instruction. The provision says ‘rounded to the lower multiple of a year when it is not a multiple of a year.’"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions identify the calculation purpose and the non-whole-year case."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is separately encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The rounding computation remains in prose, as permitted by the contract."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No unsupported link is established by the text or contract."
+        }
+      },
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN says ‘under this Part’ and ‘subsequent periods of residence in Canada.’ FR says ‘Les années de résidence postérieures à l’agrément ... ne peuvent influer sur le montant de celle-ci.’ The statement records the shared effect.",
+      "rule": "OASP-3-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches ‘may not be increased.’"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Crown is the recipient of the prohibition on increasing the pension."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the post-approval bar on increases based on later residence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions reflect approval of the application and subsequent residence as the basis for an increase."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The application and pension links match concepts in the operative text."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN frames the gate as ‘A person who was not a pensioner on July 1, 1977’; FR opens ‘Sauf en ce qui concerne les personnes qui avaient la qualité de pensionné au 1er juillet 1977.’ The carve-out is reflected in the rule.",
+      "gapCalls": [
+        {
+          "what": "The gate is carried as an `applicationGate` kind, which the contract does not allow.",
+          "where": "The gate is carried as an `applicationGate` kind, which the contract does not allow.",
+          "limits": [
+            "kind",
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "rule": "OASP-4-1",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The contract says an application gate must be carried as `definition` until a new kind is proposed. The current kind is `applicationGate`. Section 4(1) states ‘A person who was not a pensioner on July 1, 1977 is eligible ... only if.’ Statutory anchor: “only if”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision sets the Act’s eligibility gate."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The gate is encoded under a kind the contract does not provide; the contract requires the gate strain and reach to be stated under `definition`. Statutory anchor: “only if”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The July 1, 1977 carve-out and alternative citizenship/legal-residence tests reflect the provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subject-to edges express the gate’s reach over the cited eligibility rules under the contract’s gate convention."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked pensioner, pension, and application concepts are used in the rule."
+        }
+      },
+      "escalations": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Re-encode as `definition` and state that the provision functions as an application gate."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "EN says ‘respecting the meaning of legal residence’; FR says ‘définir par règlement résident légal.’ Both grant the regulatory power.",
+      "rule": "OASP-4-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches the Governor in Council’s authority to make regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names the Governor in Council."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the authority to regulate the meaning of legal residence."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "‘regulations are made for the purposes of subsection 4(1)’ makes the rule conditional on an outcome. The provision instead grants authority ‘to make regulations respecting the meaning of legal residence for the purposes of subsection (1).’ Statutory anchor: “may make regulations respecting the meaning of legal residence”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined-term link is required by the quoted provision."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Remove the condition that regulations are made; retain the subsection 4(1) purpose as the scope of the power."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "The statement and conditions track the waiver, information, rebuttable presumption, and listed requirements in both texts.",
+      "rule": "OASP-4.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is appropriate for this presumption/deeming provision under the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the appropriate actor for the statutory presumption."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the waiver context, prescribed-information trigger, rebuttable presumption, and two categories of requirements."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions match the waiver intent, prescribed information, and absence of contrary evidence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The two deeming edges reflect the provision’s paragraphs (a) and (b), introduced by ‘the person is presumed, in the absence of evidence to the contrary, to have met the requirements of.’"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Minister, application, and prescribed-information links are used in the provision."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN says ‘No pension may be paid ... unless’; FR says ‘Pour toucher la pension, la personne qui y a droit ... doit faire agréer la demande.’ Both state prerequisites to payment.",
+      "rule": "OASP-5-1A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches ‘No pension may be paid ... unless.’"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Crown is the recipient of the payment prohibition."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The parenthetical adds application routes under ss. 5(2) and 5(4), which are outside the quoted subsection. The quoted text requires that ‘an application therefor has been made by or on behalf of that person and the application has been approved.’ Statutory anchor: “an application therefor has been made by or on behalf of that person and the application has been approved”."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition treats a subsection 5(4) waiver as failure of the application prerequisite. Section 5(4) authorizes the Minister to ‘waive the requirement referred to in subsection (1) for an application’; it therefore must be reflected as a waiver of that prerequisite, not as an unqualified failure to meet it. Statutory anchor: “an application therefor has been made by or on behalf of that person and the application has been approved”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in subsection 5(1); no edge is encoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and application are the relevant linked terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "If recording the subsection 5(4) waiver route, encode its effect as an exception/waiver interaction rather than making waiver a failure condition."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "EN specifies ‘any period prior to the day on which that person’s application is approved’; FR says ‘Le paiement de la pension n’est rétroactif que dans la mesure prévue par la présente loi.’ The rule notes the difference.",
+      "rule": "OASP-5-1B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches ‘no pension may be paid.’"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Crown is the recipient of the payment prohibition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the pre-approval-period bar and statutory exception."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions identify the prior period and the availability of a statutory exception."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge quotes ‘except as provided in this Act.’"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and application are relevant terms in the provision."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The rule’s allowance-ending trigger and deemed application and approval date follow the statutory text.",
+      "rule": "OASP-5-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches ‘the Minister may deem.’"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names the Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures cessation of the allowance at age 65 and the deemed application and approval date."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions reflect an allowance ceasing because the person reached age 65."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 65 matches ‘sixty-five years of age.’"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision deems an application ‘to have been made ... and approved’ on the stated date; both edges are supported."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Allowance, Minister, and application concepts are used in the provision."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The listed incarceration and sentence conditions reflect the statutory text. The statement correctly treats sentence status as a condition.",
+      "rule": "OASP-5-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches ‘No pension may be paid.’"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Crown is the recipient of the payment prohibition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the first-month exclusion and the federal and provincial sentence cases."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions track the incarceration period, sentence, prison type, duration, and agreement requirements."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The first-month exclusion and ‘exceeds 90 days’ threshold match the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘subject to a sentence of imprisonment’ states status, not an override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension is the relevant linked term."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "There is a timing attachment difference between EN ‘on the day ... waive’ and FR ‘si, le jour ... il est convaincu.’ The encoded shared-intersection reading is an interpretation, not an unambiguous shared condition.",
+      "escalations": [
+        {
+          "question": "Does the age-65 date attach to the Minister’s waiver, the satisfaction condition, or both?",
+          "readingA": {
+            "view": "The waiver must occur on the birthday; satisfaction may be earlier.",
+            "basis": "English: “The Minister may, on the day on which a person attains 65 years of age, waive ... if the Minister is satisfied.”"
+          },
+          "readingB": {
+            "view": "The Minister must be satisfied on the birthday; waiver timing is not as clearly attached.",
+            "basis": "French: “si, le jour où la personne atteint l’âge de soixante-cinq ans, il est convaincu.”"
+          },
+          "whatTurns": "Whether waiver and qualification satisfaction must both occur on the birthday."
+        }
+      ],
+      "rule": "OASP-5-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches the Minister’s authority to waive the application requirement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names the Minister."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The rule requires both waiver execution and satisfaction on the 65th birthday. EN says ‘The Minister may, on the day on which a person attains 65 years of age, waive ... if the Minister is satisfied’; FR attaches the date to satisfaction: ‘si, le jour où la personne atteint l’âge de soixante-cinq ans, il est convaincu.’ The shared timing is ambiguous. Statutory anchor: “The Minister may, on the day on which a person attains 65 years of age, waive”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The birthday requirement for satisfaction is explicit in FR, while EN places the date with the waiver. Exact phrases: EN ‘may, on the day ... waive’; FR ‘si, le jour ... il est convaincu.’ Statutory anchor: “The Minister may, on the day on which a person attains 65 years of age, waive”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 65 matches the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The waiver of the subsection 5(1) application requirement operates as an exception edge under the contract."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, application, and pension concepts appear in the provision."
+        }
+      },
+      "gapCalls": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The notice duty and the information to be provided are consistent with the statutory text.",
+      "rule": "OASP-5-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty matches ‘the Minister shall notify.’"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names the Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures written notice of the intent and the information to be relied on."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The duty applies if the Minister intends to waive the application requirement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked Minister, application, and pension concepts are used in the provision."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "The stated deadline and filing duty match the provision. The condition concerning whether inaccuracies exist is the encoding issue.",
+      "rule": "OASP-5-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty matches ‘The person shall ... file.’"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the person notified under subsection 5(5)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the filing deadline and correction of inaccuracies."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The added condition ‘there are inaccuracies’ makes the filing duty conditional. The statute says ‘The person shall ... file ... a statement in which the person corrects any inaccuracies’; the duty is to file before the deadline, and the statement corrects any inaccuracies. Statutory anchor: “file with the Minister a statement in which the person corrects any inaccuracies”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 65 matches the provision’s deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The actor’s notice under subsection 5(5) is already identified in the actor field; no further linked defined term is required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "FR ‘Elle peut… refuser… auquel cas elle en avise le ministre par écrit’ agrees with EN.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-5-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The person may decline the waiver."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person notified under subsection 5(5) is the subject of ‘The person may’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Before age 65, the person may decline by notifying the Minister in writing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches before attaining 65 and written notice to the Minister."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision specifies 65 years of age."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Application and Minister concepts are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "FR ‘ne l’empêche pas d’exiger… qu’elle présente une demande’ expresses the same power despite an intended waiver.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-5-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister may require an application."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the application requirement, timing, and written notice."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Before age 65; if exercised, written notice is mandatory."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision specifies 65 years of age."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Even if the requirement… is intended to be waived… under subsection (4)’ supports the edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked concepts appear in the provision."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "FR ‘retirer la demande… en avisant le ministre par écrit avant le début du paiement’ agrees with EN.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-5.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An applicant may withdraw the application."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘An applicant’ is expressly named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches written notice to the Minister before pension payment commences."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Notice must be written and given before payment commences."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Applicant, application, pension, and Minister are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "FR ‘ne peut, par la suite, servir à déterminer’ agrees and likewise does not identify an actor.",
+      "gapCalls": [
+        {
+          "what": "The provision does not expressly identify who may not use the withdrawn application.",
+          "where": "The provision does not expressly identify who may not use the withdrawn application.",
+          "limits": [
+            "actor"
+          ]
+        }
+      ],
+      "escalations": [],
+      "rule": "OASP-5.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision prohibits use: ‘shall not after that time be used’."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "‘The Crown’ is not named. The text says the withdrawn application ‘shall not… be used’ without identifying who must refrain from using it. Statutory anchor: “shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the prohibition on using the withdrawn application to determine eligibility."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prohibition applies after withdrawal and to use for determining eligibility."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Application, applicant, and pension are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Consider a neutral actor description or mark the actor as inferred."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "EN confines information to age-related information in census returns and anchors the cutoff to ‘the date of the request.’ FR says ‘tous les renseignements pertinents recueillis lors de recensements’ and ‘la date de la demande’; the packet does not resolve these differences.",
+      "gapCalls": [
+        {
+          "what": "Regulatory conditions are outside this block.",
+          "where": "Regulatory conditions are outside this block.",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "What information may be requested, and which request date starts the 30-year lookback?",
+          "readingA": {
+            "view": "Only information respecting age contained in census returns; cutoff is the date of the Minister’s request.",
+            "basis": "English: “on request, any information respecting the age ... that is contained in the returns of any census taken more than thirty years before the date of the request.”"
+          },
+          "readingB": {
+            "view": "All relevant information collected at censuses; the date of “the application/request” is less clear.",
+            "basis": "French: “tous les renseignements pertinents recueillis lors de recensements” and “la date de la demande.”"
+          },
+          "whatTurns": "The scope of information available and the temporal cutoff."
+        }
+      ],
+      "rule": "OASP-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is entitled to obtain information."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly named."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The text authorizes obtaining ‘any information respecting the age… that is contained in the returns of any census’ and says ‘on request.’ ‘Any age information’ is a reasonable paraphrase but omits the express request mechanism. Statutory anchor: “on request, any information respecting the age of a pensioner or applicant”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches purpose, census-return source, more-than-30-year cutoff, and regulatory conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "‘More than thirty years’ is captured as the 30-year threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Subject to the conditions specified in the regulations’ supports the subjectTo edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked concepts appear in the provision."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Keep both enacted formulations visible; do not rely on the record’s Daoust conclusion absent that authority in the packet."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "EN and FR state the same amount: 273 dollars and 80 cents.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-7-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision fixes a pension amount, carried as definition under the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a computation rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The amount and applicable payment quarter match the text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies to a month in the quarter commencing January 1, 1985."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$273.80 is encoded exactly as 27380/100."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The literal 27380/100 represents the enacted amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and payment quarter are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN says immediately preceding three-month period; FR says ‘trimestre de paiement précédent.’ Both describe quarterly CPI adjustment.",
+      "gapCalls": [
+        {
+          "what": "Regulatory rounding is outside the encoded formula.",
+          "where": "Regulatory rounding is outside the encoded formula.",
+          "limits": [
+            "formula",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-7-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision computes an adjusted pension amount, carried as definition under the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a computation rule."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement gives the multiplication but omits that the pension ‘shall be adjusted quarterly, in such manner as may be prescribed by regulation.’ That qualification appears in conditions, not the statement. Statutory anchor: “shall be adjusted quarterly, in such manner as may be prescribed by regulation”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes post-March 31, 1985 scope and prescribed manner."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The immediately preceding three-month period is captured."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Previous amount multiplied by the supplied CPI ratio represents the calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension, regulation, quarter, CPI, and subsection 7(1) are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN states a notwithstanding floor; FR says subsection (2) does not apply where adjustment would reduce the pension. The effect is consistent.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-7-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision fixes a minimum pension amount, carried as definition under the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a computation rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the floor at the preceding period’s full monthly pension."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition beyond the comparison is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The three-month comparison period is captured."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The greater of indexed amount and previous amount represents the statutory floor."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Notwithstanding subsection (2)’ supports the edge to 7(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension, pensioner, quarter, and 7(2) are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "FR likewise suspends adjustment when the first CPI is lower and resumes when it is higher, then deems the earlier second adjustment quarter to be the baseline.",
+      "gapCalls": [],
+      "escalations": [],
+      "rule": "OASP-7-4",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "‘applicationGate’ is not an allowed kind. The contract requires an application gate to be carried as definition, with the gate strain stated and a subjectTo edge on the gate provision. Statutory anchor: “no pension adjustment shall be made pursuant to subsection (2)”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a provision governing the calculation regime."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "No-adjustment periods and deemed second adjustment quarter are captured; ‘lower than’ and ‘higher than’ correctly express strict comparisons."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures suspension periods and recovery condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is supplied for this gate."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The no-adjustment phrases are exception edges. The contract directs that a gate be represented as definition with a subjectTo edge; assess whether these edges should express that gating relationship. The deeming edge is supported by ‘shall be deemed to be the second adjustment quarter.’ Statutory anchor: “no pension adjustment shall be made pursuant to subsection (2)”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Quarter, CPI, and pension concepts appear in the provision."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Apply the contract’s gate convention and retain the separate deeming edge."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "EN and FR agree on the July 1, 2022 quarter, age period, and 10% increase.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-7-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision computes an increased pension amount, carried as definition under the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a computation rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures effective quarter, age period, base amount, and 10% increase."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches period beginning after age 75 and base under subsections (1) to (4)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age threshold and 10% rate are exact."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Base plus 10% of base represents the increase."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Payment quarter, pension, and subsections (1) to (4) are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN and FR provide a 0.6% increase per month from the month after qualification through the month the application is approved.",
+      "gapCalls": [
+        {
+          "what": "Subsection (4) exclusions and age limit are outside this rule’s operative text.",
+          "where": "Subsection (4) exclusions and age limit are outside this rule’s operative text.",
+          "limits": [
+            "statement",
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "rule": "OASP-7.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision computes an increased pension amount, carried as definition under the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a computation rule."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The ‘effectively capping deferral at 60 months / +36% between ages 65 and 70’ is not expressed in subsection (1); it depends on subsection (4) and an assumed qualification age. Statutory anchor: “for each month in the period”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Full-pension qualification and approval-period endpoint are stated. Reference to subsection (4) describes the combined operation of provisions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The statutory rate is 0.6% per month."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Base plus 0.6% of base for each supplied deferral month represents the calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (1) contains no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension, application, and subsections (1) to (4) are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Keep the statutory rule distinct from the combined effect of subsections (1) and (4)."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "EN and FR both exclude the subsection 7(5) increase from the base and provide a 0.6% monthly increase.",
+      "gapCalls": [
+        {
+          "what": "The interaction with subsection 7.1(4) is outside subsection (2).",
+          "where": "The interaction with subsection 7.1(4) is outside subsection (2).",
+          "limits": [
+            "statement",
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "rule": "OASP-7.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision computes an increased pension amount, carried as definition under the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a computation rule."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The ‘subject to s. 7.1(4) exclusions’ and double-counting explanation are not stated in subsection (2). The text says ‘without regard to subsection 7(5)’ and provides a 0.6% monthly increase. Statutory anchor: “without regard to subsection 7(5)”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Excluding months barred by subsection 7.1(4) describes interaction with another subsection, not a condition expressed in subsection (2). Statutory anchor: “without regard to subsection 7(5)”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The statutory rate is 0.6% per month."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Base plus 0.6% of base for each supplied deferral month represents the calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Without regard to subsection 7(5)’ supports the exception edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension, application, and subsection 3(3) are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Present the double-counting explanation as commentary, not statutory text."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "EN and FR require the greatest listed amount unless the person decides otherwise; both make the full-pension amount conditional on full-pension qualification.",
+      "gapCalls": [
+        {
+          "what": "The text does not specify a numerical substitute for paragraph (a) when the person is not full-qualified.",
+          "where": "The text does not specify a numerical substitute for paragraph (a) when the person is not full-qualified.",
+          "limits": [
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "rule": "OASP-7.1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Shall… receive’ imposes a duty under the contract’s rule-kind convention."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The record assigns ‘the Crown,’ but the text names a qualified person as the subject who ‘shall… receive’; it does not expressly name the payer. Statutory anchor: “if the person is qualified to receive a full monthly pension”."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The text makes paragraph (a) conditional: ‘if the person is qualified to receive a full monthly pension.’ Assigning zero otherwise is an encoding assumption, not statutory text. Statutory anchor: “if the person is qualified to receive a full monthly pension”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text requires qualification for a monthly pension and no decision otherwise. Assigning deferredFull = 0 when not full-qualified is unstated. Statutory anchor: “if the person is qualified to receive a full monthly pension”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The max formula always includes deferredFull, while the text includes paragraph (a) only if qualified for a full monthly pension. The zero convention is not in the provision. Statutory anchor: “if the person is qualified to receive a full monthly pension”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension, application, deferral provisions, and subsection 3(3) are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Avoid assigning zero to an inapplicable alternative unless the encoding convention authorizes it."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "EN expressly says ‘if the person were a pensioner’; FR says ‘dans le cas d’un pensionné’ with conditional forms. The packet does not establish a harmonizing rule.",
+      "gapCalls": [
+        {
+          "what": "Subsections 9(1) and 9(3) are outside this block.",
+          "where": "Subsections 9(1) and 9(3) are outside this block.",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does paragraph 7.1(4)(c) cover hypothetical suspension months for an applicant who is not yet a pensioner?",
+          "readingA": {
+            "view": "The counterfactual applies to the person even before pensioner status.",
+            "basis": "English: “if the person were a pensioner.”"
+          },
+          "readingB": {
+            "view": "The limitation is expressed for a pensioner; the conditional phrasing may or may not reach a deferring applicant.",
+            "basis": "French: “dans le cas d’un pensionné” with conditional forms “ne serait pas versée” / “serait suspendu.”"
+          },
+          "whatTurns": "Whether months of hypothetical incarceration or suspension reduce the deferral-month count."
+        }
+      ],
+      "rule": "OASP-7.1-4",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "‘applicationGate’ is not an allowed kind; the contract requires gates to be encoded as definition with the gate strain stated. Statutory anchor: “Despite subsections (1) and (2), the amount of a pension is not increased for any month”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a provision limiting the amount calculation."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches ‘the amount of a pension is not increased’ for the enumerated months."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three exclusions are represented, including the counterfactual ‘if the person were a pensioner.’"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision specifies age 70."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is prescribed by subsection (4)."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "‘Despite subsections (1) and (2)’ supports notwithstanding edges, but the gate convention calls for a subjectTo edge on the gate provision. Targets and quoted words otherwise match. Statutory anchor: “Despite subsections (1) and (2), the amount of a pension is not increased for any month”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension and pensioner concepts are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "reviewNotes": [
+        "Use the gate convention. ‘Despite’ itself can be represented by a notwithstanding edge."
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "bilingualSummary": "EN and FR agree on date, age period, full-pension base, and 10% increase.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-7.1-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision computes an increased pension amount, carried as definition under the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a computation rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures effective quarter, age period, base amount, and 10% increase."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches the period and full pension as increased under subsection (1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age threshold and 10% rate are exact."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Base plus 10% of base represents the increase."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Payment quarter, pension, and subsection (1) are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "bilingualSummary": "EN and FR agree on date, age period, partial-pension base, and 10% increase.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "rule": "OASP-7.1-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision computes an increased pension amount, carried as definition under the contract."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is appropriate for a computation rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures effective quarter, age period, base amount, and 10% increase."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches the period and partial pension as increased under subsection (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age threshold and 10% rate are exact."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Base plus 10% of base represents the increase."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Payment quarter, pension, and subsection (2) are relevant."
+        }
+      },
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

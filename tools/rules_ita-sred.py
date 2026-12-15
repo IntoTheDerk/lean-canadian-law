@@ -51,7 +51,18 @@ CACHE = os.path.join(ROOT, "src-data", "cache.json")
 XML_DIR = os.path.join(ROOT, "src-data", "laws-lois-xml", "eng", "acts")
 
 DATA = [
-{'id': 'ITA-37-1', 'provision': '37(1)', 'section': '37', 'kind': 'permission', 'actor': 'a taxpayer who carried on a business in Canada in a taxation year', 'statement': "In computing the taxpayer's income from a business for the year, there may be deducted such amount as the taxpayer claims, not exceeding the amount, if any, by which the total of the paragraph (a) to (c.3) amounts exceeds the total of the paragraph (d) to (h) amounts. The first total is: current-nature SR&ED expenditures (paragraph (a)), capital-nature SR&ED expenditures on depreciable property other than land (paragraph (b)), repayments of assistance (paragraph (c)), amounts included under paragraph 12(1)(v) (paragraph (c.1)), amounts added to tax under subsections 127(27), (29) or (34) (paragraph (c.2)), and, for a partnership, subsection 127(30) excess amounts (paragraph (c.3)). The second total is: government and non-government assistance (paragraph (d)), super-allowance benefit amounts (paragraph (d.1)), prior subsection 127(5) deductions attributable to a proxy amount, to qualified expenditures or to paragraph 127(13)(e) pool amounts (paragraph (e)), prior deductions under this subsection except subsection 37(6) amounts (paragraph (f)), the subsection 61.3 lesser amounts (paragraph (f.1)), twice the amounts claimed under subparagraph 194(2)(a)(ii) (paragraph (g)), and, where the taxpayer was subject to a loss restriction event, the subsection 37(6.1) amount (paragraph (h)). The formula computes the cap: the lesser of the amount claimed and the excess of the first total over the second.", 'conditions': ['The taxpayer carried on a business in Canada in the taxation year', 'The deduction is the amount the taxpayer claims, up to the computed excess', 'Paragraph (a) expenditures are of a current nature, made in the year or a preceding year ending after 1973, on SR&ED carried on in Canada related to a business of the taxpayer', 'Paragraph (b) expenditures are of a capital nature, in respect of property that would be depreciable property if this section did not apply, other than land or a leasehold interest in land', 'Paragraph (d) assistance is counted at the filing-due date for the year: received, entitled to receive, or reasonably expected to be received'], 'overrides': [], 'quote': 'there may be deducted in computing the taxpayer’s income from the business for the year such amount as the taxpayer claims not exceeding the amount, if any, by which the total of', 'formula': {'lesser': [{'var': 'claim'}, {'excess': [{'var': 'incl'}, {'var': 'red'}]}]}, 'amounts': [], 'defLinks': ['ITA-127-9-GA', 'ITA-127-9-NGA', 'ITA-127-9-SAB', 'ITA-127-9-POOL', 'ITA-37-7-APPR', 'ITA-127-9-QE']},
+{'id': 'ITA-37-1',
+ 'provision': '37(1)',
+ 'section': '37',
+ 'kind': 'permission',
+ 'actor': 'a taxpayer who carried on a business in Canada in a taxation year',
+ 'statement': "In computing the taxpayer's income from the business for the year, the deduction claimed cannot exceed the excess of the paragraph (a) to (c.3) amounts over the paragraph (d) to (h) amounts. Paragraph (a) covers current-nature expenditures made in the year or a preceding taxation year ending after 1973 for SR&ED carried on in Canada and related to a business of the taxpayer: SR&ED directly undertaken by the taxpayer (subparagraph (i)); directly undertaken on the taxpayer's behalf (subparagraph (i.01)); payments to a corporation resident in Canada for SR&ED (subparagraph (i.1)); payments under clauses (A) to (C) to an approved association, an approved university, college, research institute or similar institution, or a corporation resident in Canada and exempt under paragraph 149(1)(j), and payments under clause (E) to an approved organization that pays one of those entities for the SR&ED; and, where the taxpayer is a corporation, payments to a corporation resident in Canada and exempt under paragraph 149(1)(j) for basic or applied research (subparagraph (iii)). The taxpayer must be entitled to exploit the results for payments under subparagraphs (i.1) and (ii). Subparagraph (iii) instead requires that the primary purpose be use of the results by the taxpayer with other business-related SR&ED activities, and that the research have technological potential for application to unrelated types of businesses. Paragraph (b) covers capital-nature expenditures for SR&ED carried on in Canada, directly undertaken by or on behalf of the taxpayer and related to a business, in respect of depreciable property other than land or a leasehold interest in land. The other amounts added are repayments of assistance (paragraph (c)), amounts included under paragraph 12(1)(v) (paragraph (c.1)), amounts added to tax under subsections 127(27), (29) or (34) (paragraph (c.2)), and, for a partnership, subsection 127(30) excess amounts (paragraph (c.3)). The subtracted amounts are government and non-government assistance (paragraph (d)), super-allowance benefit amounts (paragraph (d.1)), prior subsection 127(5) deductions attributable to a prescribed proxy amount, to qualified expenditures of a current nature incurred in a preceding taxation year and related to SR&ED for the purposes of section 127, or to paragraph 127(13)(e) pool amounts (paragraph (e)), prior deductions under this subsection except subsection 37(6) amounts (paragraph (f)), the subsection 61.3 lesser amounts (paragraph (f.1)), twice the amounts claimed under subparagraph 194(2)(a)(ii) (paragraph (g)), and, where the taxpayer was subject to a loss restriction event before the end of the year, the subsection 37(6.1) amount (paragraph (h)). The formula is the lesser of the amount claimed and the excess of the first total over the second.",
+ 'conditions': ['The taxpayer carried on a business in Canada in the taxation year', 'The deduction is the amount the taxpayer claims, up to the computed excess', 'Paragraph (a) expenditures are of a current nature, made in the year or a preceding taxation year ending after 1973, for SR&ED carried on in Canada and related to a business of the taxpayer', 'Under subparagraph 37(1)(a)(i), the SR&ED is directly undertaken by the taxpayer', 'Under subparagraph 37(1)(a)(i.01), the SR&ED is directly undertaken on behalf of the taxpayer', 'Under subparagraph 37(1)(a)(i.1), the payment is to a corporation resident in Canada for SR&ED carried on in Canada related to a business of the taxpayer, and the taxpayer is entitled to exploit the results', 'Under subparagraph 37(1)(a)(ii), the payment is to an eligible association, institution, corporation or organization listed in that subparagraph for SR&ED carried on in Canada related to a business of the taxpayer, and the taxpayer is entitled to exploit the results', 'Under subparagraph 37(1)(a)(iii), the taxpayer is a corporation and pays a corporation resident in Canada and exempt under paragraph 149(1)(j) for basic or applied SR&ED carried on in Canada; the primary purpose is use of its results by the taxpayer with other SR&ED activities undertaken or to be undertaken by or on behalf of the taxpayer and related to a business of the taxpayer, and the research has technological potential for application to unrelated types of businesses', 'Paragraph (b) expenditures are of a capital nature, made in the year or a preceding taxation year for SR&ED carried on in Canada, directly undertaken by or on behalf of the taxpayer and related to a business of the taxpayer, in respect of property that would be depreciable property if this section did not apply, other than land or a leasehold interest in land', 'Paragraph (c) repayment expenditures are made in the year or a preceding taxation year ending after 1973 and repay amounts described in paragraph (d)', 'Paragraph (d) assistance is counted at the filing-due date for the year: received, entitled to receive, or reasonably expected to be received', 'Paragraph (h) applies only if the taxpayer was subject to a loss restriction event before the end of the year'],
+ 'overrides': [],
+ 'quote': 'there may be deducted in computing the taxpayer’s income from the business for the year such amount as the taxpayer claims not exceeding the amount, if any, by which the total of',
+ 'formula': {'lesser': [{'var': 'claim'}, {'excess': [{'var': 'incl'}, {'var': 'red'}]}]},
+ 'amounts': [],
+ 'defLinks': ['ITA-127-9-GA', 'ITA-127-9-NGA', 'ITA-127-9-SAB', 'ITA-127-9-POOL', 'ITA-37-7-APPR', 'ITA-127-9-QE']},
 {'id': 'ITA-37-1-1', 'provision': '37(1.1)', 'section': '37', 'kind': 'definition', 'actor': 'a corporation', 'statement': 'Notwithstanding paragraph 37(8)(c), for the purposes of subsection 37(1), SR&ED related to a business carried on by another corporation to which the taxpayer is related (otherwise than by reason of a right referred to in paragraph 251(5)(b)) and in which that other corporation is actively engaged is considered to be related to a business of the taxpayer, at the time an expenditure or payment in respect of the SR&ED is made by the taxpayer.', 'conditions': ['The taxpayer is a corporation', 'The other corporation is one to which the taxpayer is related, otherwise than by reason of a right referred to in paragraph 251(5)(b)', 'The other corporation is actively engaged in the business at the time the expenditure or payment is made'], 'overrides': [{'kind': 'notwithstanding', 'target': '37(8)(c)', 'words': 'Notwithstanding paragraph 37(8)(c)', 'note': 'The deeming in this subsection operates despite the paragraph 37(8)(c) rule that SR&ED is generally not related to a business of the taxpayer.'}, {'kind': 'deeming', 'target': 'scientific research and experimental development related to a business of a corporation to which the taxpayer is related', 'words': 'shall be considered to be related to a business of the taxpayer at that time', 'note': ''}], 'quote': 'for the purposes of subsection 37(1), where a taxpayer is a corporation, scientific research and experimental development, related to a business carried on by another corporation to which the taxpayer is related', 'formula': None, 'amounts': [], 'defLinks': ['ITA-37-8']},
 {'id': 'ITA-37-1-2', 'provision': '37(1.2)', 'section': '37', 'kind': 'definition', 'actor': 'a taxpayer who made an expenditure in respect of property', 'statement': 'For the purposes of paragraph 37(1)(b), an expenditure made by a taxpayer in respect of property is deemed not to have been made before the property is considered to have become available for use by the taxpayer.', 'conditions': ['The expenditure is in respect of property', 'The deeming applies for the purposes of paragraph 37(1)(b)'], 'overrides': [{'kind': 'deeming', 'target': 'the time at which an expenditure in respect of property is made', 'words': 'shall be deemed not to have been made before the property is considered to have become available for use by the taxpayer', 'note': ''}], 'quote': 'For the purposes of paragraph 37(1)(b), an expenditure made by a taxpayer in respect of property shall be deemed not to have been made before the property is considered to have become available for use by the taxpayer.', 'formula': None, 'amounts': [], 'defLinks': []},
 {'id': 'ITA-37-1-3', 'provision': '37(1.3)', 'section': '37', 'kind': 'definition', 'actor': 'a taxpayer who made an expenditure in the exclusive economic zone of Canada', 'statement': 'For the purposes of section 37, section 127 and Part XXIX of the Income Tax Regulations, an expenditure is deemed to have been made by a taxpayer in Canada if it is made in the course of a business carried on by the taxpayer in Canada and is made for the prosecution of SR&ED in the exclusive economic zone of Canada (within the meaning of the Oceans Act), or in the airspace above that zone or the seabed or subsoil below it.', 'conditions': ['The expenditure is made in the course of a business carried on by the taxpayer in Canada', 'The expenditure is made for the prosecution of SR&ED in the exclusive economic zone of Canada, or in the airspace above it or the seabed or subsoil below it'], 'overrides': [{'kind': 'deeming', 'target': 'the place at which an expenditure for SR&ED in the exclusive economic zone is made', 'words': 'an expenditure is deemed to have been made by a taxpayer in Canada if', 'note': ''}], 'quote': 'an expenditure is deemed to have been made by a taxpayer in Canada if the expenditure is (a) made by the taxpayer in the course of a business carried on by the taxpayer in Canada', 'formula': None, 'amounts': [], 'defLinks': []},
@@ -64,7 +75,7 @@ DATA = [
 {'id': 'ITA-37-6', 'provision': '37(6)', 'section': '37', 'kind': 'definition', 'actor': 'a taxpayer who claimed an amount under subsection 37(1) in respect of a paragraph 37(1)(b) property', 'statement': 'For the purpose of section 13, an amount claimed under subsection 37(1) that may reasonably be considered to be in respect of a property described in paragraph 37(1)(b) is deemed to be an amount allowed to the taxpayer in respect of the property under regulations made under paragraph 20(1)(a), and for that purpose the property is deemed to be of a separate prescribed class. Paragraph 37(1)(f) excludes amounts described in this subsection from the prior-deductions total.', 'conditions': ['The amount claimed under subsection 37(1) may reasonably be considered to be in respect of a paragraph 37(1)(b) property'], 'overrides': [{'kind': 'deeming', 'target': 'an amount claimed under subsection 37(1) in respect of a paragraph 37(1)(b) property, as an amount allowed under paragraph 20(1)(a) regulations', 'words': 'is deemed to be an amount allowed to the taxpayer in respect of the property under regulations made under paragraph 20(1)(a), and for that purpose the property is deemed to be of a separate prescribed class', 'note': ''}], 'quote': 'an amount claimed under subsection (1) that may reasonably be considered to be in respect of a property described in paragraph (1)(b) is deemed to be an amount allowed to the taxpayer in respect of the property under regulations made under paragraph 20(1)(a), and for that purpose the property is deemed to be of a separate prescribed class.', 'formula': None, 'amounts': [], 'defLinks': []},
 {'id': 'ITA-37-6-1', 'provision': '37(6.1)', 'section': '37', 'kind': 'definition', 'actor': 'a taxpayer who was subject to a loss restriction event', 'statement': "If a taxpayer was, at a time before the end of a taxation year, last subject to a loss restriction event, the amount determined for the purposes of paragraph 37(1)(h) for the year in respect of a business is the amount, if any, by which (a) exceeds (b), where (a) is itself the amount, if any, by which (i) the total of (A) expenditures described in paragraph 37(1)(a) or (c) made by the taxpayer before that time, (B) the amount determined immediately before that time in respect of the taxpayer under paragraph 37(1)(b), and (C) an amount determined in respect of the taxpayer under paragraph 37(1)(c.1) for its taxation year that ended immediately before that time, exceeds (ii) and (iii) the total of the amounts determined in respect of the taxpayer under paragraphs 37(1)(d) to (g) for that year and the amount deducted under subsection 37(1) in computing the taxpayer's income for that year; and (b) is the total of (i) where the business was carried on by the taxpayer for profit or with a reasonable expectation of profit throughout the year, the taxpayer's income for the year from the business (and from any other business substantially all of whose income was from similar properties or services) before making any deduction under subsection 37(1), and (ii) for each preceding taxation year that ended after that time, the lesser of the subparagraph (i) amount determined for that year and the amount in respect of the business deducted under subsection 37(1) for that year. The typed formula nests the two excesses as the text does.", 'conditions': ['The taxpayer was, before the end of the taxation year, last subject to a loss restriction event', 'The amount is determined in respect of a business of the taxpayer'], 'overrides': [], 'quote': 'the amount determined for the purposes of paragraph (1)(h) for the year with respect to the taxpayer in respect of a business is the amount, if any, by which', 'formula': {'excess': [{'excess': [{'var': 'i1'}, {'var': 'i2'}]}, {'var': 'b'}]}, 'amounts': [], 'defLinks': []},
 {'id': 'ITA-37-7-APPR', 'provision': '37(7)', 'section': '37', 'kind': 'definition', 'actor': 'the Act', 'statement': "In section 37, 'approved' means approved by the Minister after the Minister has, if the Minister considers it necessary, obtained the advice of the Department of Industry or the National Research Council of Canada. The definition of 'scientific research and experimental development' formerly in this subsection was repealed in 1996; the term is defined in subsection 248(1), which is not encoded in this block (named gap).", 'conditions': [], 'overrides': [], 'quote': 'approved means approved by the Minister after the Minister has, if the Minister considers it necessary, obtained the advice of the Department of Industry or the National Research Council of Canada.', 'formula': None, 'amounts': [], 'defLinks': []},
-{'id': 'ITA-37-8', 'provision': '37(8)', 'section': '37', 'kind': 'definition', 'actor': 'the Act', 'statement': "Subsection 37(8) fixes what references to expenditures on or in respect of SR&ED include. Paragraph (a): in subsection 37(2), only expenditures incurred for and all or substantially all attributable to the prosecution of SR&ED, and current expenditures directly attributable, as determined by regulation, to its prosecution; elsewhere, only (under the traditional method) current expenditures all or substantially all attributable to the prosecution of SR&ED in Canada, or to the provision of premises, facilities or equipment for that prosecution, current expenditures directly attributable as determined by regulation, and capital expenditures for the provision of premises, facilities or equipment, where at the time they were incurred it was intended that they would be used during all or substantially all of their operating time in their expected useful life for the prosecution of SR&ED in Canada, or that all or substantially all of their value would be consumed in that prosecution, or (under the proxy election in clause (a)(ii)(B)) the listed current expenditures, including the salary or wages portion that can reasonably be considered to relate to SR&ED work, the cost of materials consumed or transformed, and 1/2 of certain other current lease expenditures. Paragraph (b): for greater certainty, SR&ED related to a business includes SR&ED that may lead to or facilitate an extension of the business. Paragraph (c): except for a taxpayer deriving all or substantially all revenue from prosecuting SR&ED, the prosecution of SR&ED is not considered to be a business of the taxpayer to which SR&ED is related. Paragraph (d): expenditures of a current nature exclude amounts for the acquisition of capital property and for the use of property that would be capital property if owned. Paragraph (e): despite paragraph (a), expenditures do not include capital expenditures for a building or a leasehold interest in it (other than a prescribed special-purpose building), outlays for the use of a building other than a prescribed special-purpose building, any payment to a corporation, or to an approved research institute or an approved association with which the taxpayer does not deal at arm's length, to the extent the payment may reasonably be considered to have been made to enable the recipient to acquire a building or a leasehold interest in a building or to pay rental expense in respect of a building, and any payment to an approved university, college or organization to the extent it may reasonably be considered to have been made to enable the recipient to acquire a building, or a leasehold interest in a building, in which the taxpayer has, or may reasonably be expected to acquire, an interest. The 1/2 lease fraction in clause (a)(ii)(B)(VI) is carried in the amounts; the subsection's classification rules are otherwise carried in prose.", 'conditions': ['The proxy-method expenditures under clause (a)(ii)(B) require an election in prescribed form in accordance with subsection 37(10) for the year', 'Paragraph (e) applies despite paragraph (a)'], 'overrides': [{'kind': 'forGreaterCertainty', 'target': 'references to scientific research and experimental development related to a business', 'words': 'for greater certainty, references to scientific research and experimental development related to a business include any scientific research and experimental development that may lead to or facilitate an extension of that business', 'note': 'Subsection 37(8)(b) speaks to references to SR&ED related to a business generally, not to subsection 37(1) in particular; the target is recorded as the subject matter.'}, {'kind': 'exception', 'target': '37(8)', 'words': 'despite paragraph (a), references to expenditures on or in respect of scientific research and experimental development must not include', 'note': 'Paragraph 37(8)(e) carves building expenditures out of the paragraph (a) inclusions, within the same subsection.'}, {'kind': 'deeming', 'target': 'the portion of an expenditure described in clause 37(8)(a)(ii)(B)(IV), as the amount of the expenditure', 'words': 'where that portion is all or substantially all of the expenditure, that portion shall be deemed to be the amount of the expenditure', 'note': '', 'targetEncoded': False}], 'quote': 'references to expenditures on or in respect of scientific research and experimental development (i) where the references occur in subsection 37(2), include only', 'formula': None, 'amounts': [['1/2 of any other current-nature lease expenditure under clause (a)(ii)(B)(VI)', 1, 2]], 'defLinks': ['ITA-37-7-APPR']},
+{'id': 'ITA-37-8', 'provision': '37(8)', 'section': '37', 'kind': 'definition', 'actor': 'the Act', 'statement': "Subsection 37(8) fixes what references to expenditures on or in respect of SR&ED include. Paragraph (a): in subsection 37(2), only expenditures incurred for and all or substantially all attributable to the prosecution of SR&ED, and current expenditures directly attributable, as determined by regulation, to its prosecution; elsewhere, only (under the traditional method) current expenditures all or substantially all attributable to the prosecution of SR&ED in Canada, or to the provision of premises, facilities or equipment for that prosecution, current expenditures directly attributable as determined by regulation, and capital expenditures for the provision of premises, facilities or equipment, where at the time they were incurred it was intended that they would be used during all or substantially all of their operating time in their expected useful life for the prosecution of SR&ED in Canada, or that all or substantially all of their value would be consumed in that prosecution, or (under the proxy election in clause (a)(ii)(B)) only expenditures incurred by the taxpayer in the year each of which is: (I) a current lease expenditure for premises, facilities or equipment all or substantially all attributable to the prosecution of SR&ED in Canada (excluding general purpose office equipment or furniture), (II) an expenditure for SR&ED in Canada directly undertaken on the taxpayer's behalf, (III) a capital expenditure described in subclause (A)(III) (excluding general purpose office equipment or furniture), (IV) the portion of an expense incurred in the year for salary or wages of an employee directly engaged in SR&ED in Canada that can reasonably be considered to relate to that work having regard to time spent (deemed the whole expenditure where all or substantially all), (V) the cost of materials consumed or transformed in the prosecution of SR&ED in Canada, or (VI) 1/2 of any other current lease expenditure for premises, facilities or equipment used primarily for the prosecution of SR&ED in Canada (excluding general purpose office equipment or furniture). Paragraph (b): for greater certainty, SR&ED related to a business includes SR&ED that may lead to or facilitate an extension of the business. Paragraph (c): except for a taxpayer deriving all or substantially all revenue from prosecuting SR&ED, the prosecution of SR&ED is not considered to be a business of the taxpayer to which SR&ED is related. Paragraph (d): expenditures of a current nature exclude amounts for the acquisition of capital property and for the use of property that would be capital property if owned. Paragraph (e): despite paragraph (a), expenditures do not include capital expenditures for a building or a leasehold interest in it (other than a prescribed special-purpose building), outlays for the use of a building other than a prescribed special-purpose building, any payment to a corporation, or to an approved research institute or an approved association with which the taxpayer does not deal at arm's length, to the extent the payment may reasonably be considered to have been made to enable the recipient to acquire a building or a leasehold interest in a building or to pay rental expense in respect of a building, and any payment to an approved university, college or organization to the extent it may reasonably be considered to have been made to enable the recipient to acquire a building, or a leasehold interest in a building, in which the taxpayer has, or may reasonably be expected to acquire, an interest. The 1/2 lease fraction in subclause (a)(ii)(B)(VI) is carried in the amounts; the subsection's classification rules are otherwise carried in prose.", 'conditions': ['The proxy-method expenditures under clause (a)(ii)(B) require an election in prescribed form in accordance with subsection 37(10) for the year', 'Paragraph (e) applies despite paragraph (a)'], 'overrides': [{'kind': 'forGreaterCertainty', 'target': 'references to scientific research and experimental development related to a business', 'words': 'for greater certainty, references to scientific research and experimental development related to a business include any scientific research and experimental development that may lead to or facilitate an extension of that business', 'note': 'Subsection 37(8)(b) speaks to references to SR&ED related to a business generally, not to subsection 37(1) in particular; the target is recorded as the subject matter.'}, {'kind': 'exception', 'target': '37(8)', 'words': 'despite paragraph (a), references to expenditures on or in respect of scientific research and experimental development must not include', 'note': 'Paragraph 37(8)(e) carves building expenditures out of the paragraph (a) inclusions, within the same subsection.'}, {'kind': 'deeming', 'target': 'the portion of an expenditure described in subclause 37(8)(a)(ii)(B)(IV), as the amount of the expenditure', 'words': 'where that portion is all or substantially all of the expenditure, that portion shall be deemed to be the amount of the expenditure', 'note': '', 'targetEncoded': False}], 'quote': 'references to expenditures on or in respect of scientific research and experimental development (i) where the references occur in subsection 37(2), include only', 'formula': None, 'amounts': [['1/2 of any other current-nature lease expenditure under subclause (a)(ii)(B)(VI)', 1, 2]], 'defLinks': ['ITA-37-7-APPR']},
 {'id': 'ITA-37-9', 'provision': '37(9)', 'section': '37', 'kind': 'definition', 'actor': 'a taxpayer paying remuneration to a specified employee', 'statement': "An expenditure of a taxpayer (a) does not include, for the purposes of clauses 37(8)(a)(ii)(A) and (B), remuneration based on profits or a bonus, where the remuneration or bonus is in respect of a specified employee of the taxpayer, and (b) includes, for the purpose of paragraph 37(1.5)(a), an amount paid in respect of an expense incurred for salary or wages paid to an employee only if the taxpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed, because of the employee's presence or activity in a country other than Canada, by a government of that other country (only the head of paragraph (b) is encoded; the balance of the paragraph is not). 'Specified employee' is defined in subsection 248(1), which is not encoded in this block (named gap).", 'conditions': ['Paragraph (a) applies to remuneration based on profits or a bonus in respect of a specified employee'], 'overrides': [], 'quote': 'An expenditure of a taxpayer (a) does not include, for the purposes of clauses (8)(a)(ii)(A) and (B), remuneration based on profits or a bonus, where the remuneration or bonus, as the case may be, is in respect of a specified employee of the taxpayer', 'formula': None, 'amounts': [], 'defLinks': ['ITA-37-1-5']},
 {'id': 'ITA-37-9-1', 'provision': '37(9.1)', 'section': '37', 'kind': 'definition', 'actor': 'a taxpayer with a specified employee', 'statement': "For the purposes of clauses 37(8)(a)(ii)(A) and (B), expenditures incurred by a taxpayer in a taxation year do not include expenses incurred in the year in respect of salary or wages of a specified employee of the taxpayer to the extent those expenses exceed the amount determined by the formula A x B/365, where A is 5 times the Year's Maximum Pensionable Earnings (as determined under section 18 of the Canada Pension Plan) for the calendar year in which the year ends, and B is the number of days in the year on which the individual was a specified employee of the taxpayer (the description of B is taken from the subsection's full text; the formula and the value of A are as quoted). The Year's Maximum Pensionable Earnings is set under the Canada Pension Plan, not this Act (named gap).", 'conditions': ['The cap applies for the purposes of clauses 37(8)(a)(ii)(A) and (B)', 'Only the excess over the formula amount is excluded'], 'overrides': [], 'quote': 'expenditures incurred by a taxpayer in a taxation year do not include expenses incurred in the year in respect of salary or wages of a specified employee of the taxpayer to the extent that those expenses exceed the amount determined by the formula A × B/365 where A is 5 times the Year’s Maximum Pensionable Earnings (as determined under section 18 of the Canada Pension Plan )', 'formula': {'mul': [{'rate': ['5/1', {'var': 'ympe'}]}, {'rate': ['1/365', {'var': 'days'}]}]}, 'amounts': [['5 times the Year’s Maximum Pensionable Earnings (variable A)', 5, 1], ['divisor of 365 days (in the formula A × B/365)', 365, 1]], 'defLinks': []},
 {'id': 'ITA-37-9-2', 'provision': '37(9.2)', 'section': '37', 'kind': 'definition', 'actor': 'a corporation that employs a specified employee and is associated with another corporation', 'statement': 'Where (a) in a taxation year of a corporation that ends in a calendar year the corporation employs an individual who is a specified employee of the corporation, (b) the corporation is associated with another corporation in a taxation year of the associated corporation that ends in the calendar year, and (c) the individual is a specified employee of the associated corporation in that year, then, for the purposes of clauses 37(8)(a)(ii)(A) and (B), the expenditures incurred by the corporation and by each associated corporation in their taxation years that end in the calendar year do not include expenses incurred in those years in respect of salary or wages of the specified employee, unless the corporation and all of the associated corporations have filed with the Minister an agreement referred to in subsection 37(9.3) in respect of those years. Association is determined under section 256, which is not encoded in this block (named gap).', 'conditions': ['The corporation employs an individual who is its specified employee in a taxation year ending in the calendar year', 'The corporation is associated with another corporation in a taxation year ending in the same calendar year', 'The individual is also a specified employee of the associated corporation in that year', 'The exclusion does not apply if the corporation and all of the associated corporations have filed a subsection 37(9.3) agreement in respect of those years'], 'overrides': [], 'quote': 'the expenditures incurred by the corporation in its taxation year or years that end in the calendar year and by each associated corporation in its taxation year or years that end in the calendar year do not include expenses incurred in those taxation years in respect of salary or wages of the specified employee unless the corporation and all of the associated corporations have filed with the Minister an agreement referred to in subsection 37(9.3) in respect of those years', 'formula': None, 'amounts': [], 'defLinks': ['ITA-37-9-1', 'ITA-37-9-3']},
@@ -112,6 +123,482 @@ DATA = [
 {'id': 'ITA-127.1-3', 'provision': '127.1(3)', 'section': '127.1', 'kind': 'definition', 'actor': 'a taxpayer with an amount deemed paid under subsection 127.1(1)', 'statement': 'For the purposes of this Act, the amount deemed under subsection 127.1(1) to have been paid by a taxpayer for a taxation year shall be deemed to have been deducted by the taxpayer under subsection 127(5) for the year.', 'conditions': [], 'overrides': [{'kind': 'deeming', 'target': 'the amount deemed paid under subsection 127.1(1), as deducted under subsection 127(5)', 'words': 'shall be deemed to have been deducted by the taxpayer under subsection 127(5) for the year', 'note': ''}], 'quote': 'For the purposes of this Act, the amount deemed under subsection 127.1(1) to have been paid by a taxpayer for a taxation year shall be deemed to have been deducted by the taxpayer under subsection 127(5) for the year.', 'formula': None, 'amounts': [], 'defLinks': ['ITA-127.1-1']},
 {'id': 'ITA-127.1-4', 'provision': '127.1(4)', 'section': '127.1', 'kind': 'definition', 'actor': 'a Canadian-controlled private corporation with a short taxation year', 'statement': "For the purpose of the definition 'qualifying corporation' in subsection 127.1(2), where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, the taxable income of the corporation for the year shall be determined by multiplying that amount by the ratio that 365 is of the number of days in that year. The computation is a ratio with a variable denominator, which the typed expression language cannot state (it has no division by a variable); it is carried in prose.", 'conditions': ['The taxation year is less than 51 weeks', 'The gross-up applies only for the purpose of the qualifying corporation definition'], 'overrides': [], 'quote': 'where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, the taxable income of the corporation for the year shall be determined by multiplying that amount by the ratio that 365 is of the number of days in that year.', 'formula': None, 'amounts': [['51 weeks (the short-year threshold)', 51, 1], ['365 (the numerator of the gross-up ratio)', 365, 1]], 'defLinks': ['ITA-127.1-2-QC', 'ITA-127.1-2-QIL']}
 ]
+
+
+def F(name):
+    return {"fact": name}
+
+
+def DATE_GT(d):
+    return {"dateGt": d}
+
+
+def MONTHS_LE(n):
+    return {"monthsLe": n}
+
+
+def DAYS_LE(n):
+    return {"daysLe": n}
+
+
+def ACQ_YEARS_LE(n):
+    return {"acqYearsLe": n}
+
+
+def WEEKS_LT(n):
+    return {"weeksLt": n}
+
+
+def AND(*xs):
+    assert len(xs) >= 2
+    res = xs[0]
+    for x in xs[1:]:
+        res = {"and": [res, x]}
+    return res
+
+
+def OR(*xs):
+    assert len(xs) >= 2
+    res = xs[0]
+    for x in xs[1:]:
+        res = {"or": [res, x]}
+    return res
+
+
+def NOT(x):
+    return {"not": x}
+
+
+SRED_CONDS = {
+    "ITA-37-1": F("carriedOnBusinessInCanadaInYear"),
+    "ITA-37-1-1": AND(F("taxpayerIsCorporation"), F("relatedToOtherCorpIgnoringS251_5_b"), F("otherCorpActivelyEngagedInBusinessAtExpenditureTime")),
+    "ITA-37-1-2": AND(F("forPara37_1_bPurposes"), F("expenditureInRespectOfProperty")),
+    "ITA-37-1-3": AND(F("expenditureInCourseOfCanadianBusiness"), F("forSredInExclusiveEconomicZoneAirspaceOrSeabed")),
+    "ITA-37-1-4": F("hasS37_1_5DeterminedAmount"),
+    "ITA-37-1-5": AND(DATE_GT(20080225), F("employeeResidentInCanadaWhenExpenseIncurred"), F("outsideCanadaSredDirectlyUndertakenRelatedToBusiness"), F("solelyInSupportOfCanadianSred")),
+    "ITA-37-2": AND(
+        F("currentNatureExpenditureInYear"),
+        F("outsideCanadaSredRelatedToBusiness"),
+        OR(
+            AND(F("directlyUndertakenByOrOnBehalfOfTaxpayer"), NOT(F("deemedMadeInCanadaByS37_1_4"))),
+            AND(F("paidToApprovedOutsideCanadaInstitution"), F("entitledToExploitSredResults")),
+        ),
+    ),
+    "ITA-37-4": F("expenditureToAcquireRightsInOrArisingOutOfSred"),
+    "ITA-37-5": AND(F("otherwiseDeductibleUnderS37"), F("otherwiseDeductibleUnderS110_1Or118_1")),
+    "ITA-37-6": AND(F("amountClaimedUnderS37_1"), F("reasonablyAttributableToPara37_1_bProperty")),
+    "ITA-37-6-1": AND(F("subjectToLossRestrictionEventBeforeYearEnd"), F("determinedInRespectOfBusiness")),
+    "ITA-37-8": AND(
+        NOT(F("excludedBuildingExpenditureUnderS37_8_e")),
+        OR(F("forS37_2OutsideCanada"), F("usesTraditionalMethodUnderS37_8_a_ii_A"), F("electedProxyMethodInPrescribedFormUnderS37_10")),
+    ),
+    "ITA-37-9": OR(
+        AND(F("forClauses37_8_a_ii_AOrB"), F("profitBasedRemunerationOrBonusForSpecifiedEmployee")),
+        AND(F("forPara37_1_5_a"), NOT(F("reasonablyBelievesNotSubjectToForeignIncomeOrProfitsTax"))),
+    ),
+    "ITA-37-9-1": AND(F("forClauses37_8_a_ii_AOrB"), F("specifiedEmployeeSalaryExceeds5xYmpeProRata")),
+    "ITA-37-9-2": AND(
+        F("taxpayerIsCorporation"),
+        F("employsSpecifiedEmployeeInCalendarYear"),
+        F("associatedWithAnotherCorpInSameCalendarYear"),
+        F("individualAlsoSpecifiedEmployeeOfAssociatedCorp"),
+        NOT(F("allAssociatedCorpsFiledS37_9_3Agreement")),
+    ),
+    "ITA-37-9-3": AND(F("allAssociatedGroupMembersFiledS37_9_3Agreement"), F("satisfiesS37_9_4FilingRules"), F("allocatedTotalWithin5xYmpeProRataCap")),
+    "ITA-37-9-4": AND(F("agreementInPrescribedForm"), OR(NOT(F("taxpayerIsCorporation")), F("accompaniedByCertifiedAuthorizingResolutionOrDocument"))),
+    "ITA-37-9-5": AND(
+        F("forS37_9_2_Or_9_3_Or_9_5Purposes"),
+        OR(
+            F("individualRelatedToParticularCorp"),
+            F("partnershipWithRelatedOrAssociatedMajorityPartner"),
+            F("limitedPartnershipWithRelatedOrAssociatedGeneralPartner"),
+        ),
+    ),
+    "ITA-37-10": AND(F("electedProxyMethodUnderS37_8_a_ii_B"), F("filedOnFirstS37_11FormFilingDay")),
+    "ITA-37-11": AND(
+        F("expenditureClaimedUnderS37InPost1995Year"),
+        MONTHS_LE(12),
+        F("formContainsPrescribedExpenditureInfo"),
+        F("formContainsClaimPreparerInfo"),
+    ),
+    "ITA-37-11-1": NOT(F("formContainsPrescribedExpenditureInfo")),
+    "ITA-37-12": NOT(F("filedPrescribedFormInAccordanceWithS37_11")),
+    "ITA-37-13": AND(F("workPerformedForNonArmsLengthPersonOrPartnership"), F("workWouldBeSredIfPerformedByRecipient")),
+    "ITA-127-9-QE": AND(
+        OR(F("isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount"), F("isS37_1_a_i01ToIiiContractExpenditure")),
+        NOT(F("isPrescribedExpenditure")),
+        NOT(F("isNonArmsLengthPerformedNonSalaryExpenditure")),
+        NOT(F("isPaidToNonTaxableSupplierNonDirect")),
+    ),
+    "ITA-127-9-POOL": OR(
+        F("hasQualifiedExpenditureOrS127_13_d_Adjustment"),
+        AND(F("hasS127_13_eTransferIn"), F("filedPrescribedFormForS127_13_e"), MONTHS_LE(12)),
+    ),
+    "ITA-127-9-SAB": AND(F("taxpayerIsCorporation"), F("hasProvincialSredDeduction")),
+    "ITA-127-9-ITC": AND(NOT(F("incomeIsExemptUnderPartI")), F("filedPrescribedItcFormWithin12Months")),
+    "ITA-127-5": AND(F("hasTaxOtherwisePayableUnderPartI"), F("hasEligibleItcForYearOrCarryover")),
+    "ITA-127-6": AND(F("isCooperativeCorpUnderS136_2"), F("withheldPatronageAmountUnderS135_3")),
+    "ITA-127-7": AND(
+        OR(F("trustIsGraduatedRateEstate"), F("trustDeemedByS143")),
+        F("portionReasonablyAttributableToBeneficiary"),
+        NOT(F("portionDesignatedToOtherBeneficiary")),
+    ),
+    "ITA-127-10-1": F("ccpcOrEcpcThroughoutYear"),
+    "ITA-127-10-2": F("isCcpcInParticularYear"),
+    "ITA-127-10-21": AND(F("associatedWithOtherCcpcInYear"), NOT(F("otherwiseProvidedInS127"))),
+    "ITA-127-10-22": AND(
+        F("associatedOnlyDueToPara256_1_2_a"),
+        F("hasCommonShareholder"),
+        F("hasNonCommonShareholderOnEitherSide"),
+        F("ministerSatisfiedS127_10_23"),
+    ),
+    "ITA-127-10-3": AND(F("allAssociatedCcpcsFiledPrescribedAgreement"), F("allocatedExpenditureLimitWithinCap")),
+    "ITA-127-10-6": F("isEligibleCanadianPublicCorpInYear"),
+    "ITA-127-13": AND(
+        F("transferorAndTransfereeFiledS127_13Agreement"),
+        OR(F("sredPerformedWhileNonArmsLength"), F("transferredAmountAddedUnderS127_13")),
+        DAYS_LE(180),
+    ),
+    "ITA-127-27": AND(ACQ_YEARS_LE(10), F("costWasQualifiedExpenditureInItc"), F("convertedOrDisposedWithoutPriorCommercialUse"), DATE_GT(19980223)),
+    "ITA-127-29": AND(ACQ_YEARS_LE(10), F("qualifiedExpenditureSubjectToS127_13Agreement"), F("convertedOrDisposedWithoutPriorCommercialUse"), DATE_GT(19980223)),
+    "ITA-127-30": F("memberOfPartnershipAtFiscalPeriodEnd"),
+    "ITA-127-34": AND(
+        NOT(F("purchaserIsPartnership")),
+        DATE_GT(19980223),
+        F("convertedOrDisposedWithoutPriorCommercialUse"),
+        F("acquiredInS127_33Circumstances"),
+        F("purchaserNonArmsLengthWithOriginalUser"),
+        ACQ_YEARS_LE(10),
+    ),
+    "ITA-127.1-1": AND(NOT(F("exemptUnderS149")), F("filedS127_1PrescribedFormWithQualifyingOrAmendedReturn")),
+    "ITA-127.1-2-QC": AND(F("isCcpcInParticularYear"), F("priorYearCombinedTaxableIncomeWithinQil")),
+    "ITA-127.1-2-QIL": F("taxpayerIsCorporation"),
+    "ITA-127.1-2-RITC": OR(F("isQualifyingCorporation"), F("isIndividualOtherThanTrust"), F("isTrustAllBeneficiariesQualifyingOrIndividual")),
+    "ITA-127.1-2-01": AND(
+        OR(F("isCcpcInParticularYear"), F("isEligibleCanadianPublicCorpInYear")),
+        NOT(F("isQualifyingCorporation")),
+        NOT(F("isExcludedCorporation")),
+    ),
+    "ITA-127.1-2-2": AND(
+        F("associatedOnlyDueToPara256_1_2_a"),
+        F("hasCommonShareholder"),
+        F("hasNonCommonShareholderOnEitherSide"),
+        F("ministerSatisfiedNotOtherwiseAssociated"),
+        F("ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22"),
+    ),
+    "ITA-127.1-2-3": AND(
+        F("ministerSatisfiedNotOtherwiseAssociated"),
+        F("ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22"),
+    ),
+    "ITA-127.1-4": AND(F("isCcpcInParticularYear"), WEEKS_LT(51)),
+}
+
+for _r in DATA:
+    if _r["id"] in SRED_CONDS:
+        _r["sredCond"] = SRED_CONDS[_r["id"]]
+
+
+def render_sred_cond(c):
+    if "fact" in c:
+        return f".hasFact .{c['fact']}"
+    if "dateGt" in c:
+        return f".dateAfter {c['dateGt']}"
+    if "monthsLe" in c:
+        return f".monthsAfterFilingDueDateAtMost {c['monthsLe']}"
+    if "daysLe" in c:
+        return f".daysAfterYearEndAtMost {c['daysLe']}"
+    if "acqYearsLe" in c:
+        return f".acquisitionYearsAgoAtMost {c['acqYearsLe']}"
+    if "weeksLt" in c:
+        return f".taxationYearWeeksBelow {c['weeksLt']}"
+    if "and" in c:
+        a, b = c["and"]
+        return f".and ({render_sred_cond(a)}) ({render_sred_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f".or ({render_sred_cond(a)}) ({render_sred_cond(b)})"
+    if "not" in c:
+        return f".not ({render_sred_cond(c['not'])})"
+    raise ValueError(f"unknown sredCond {c}")
+
+
+def _sred_rule_var(rid):
+    return "rule_" + rid.replace("-", "_").replace(".", "_")
+
+
+def _fmt_case(yyyymmdd=None, months=None, days=None, acq=None, weeks=None, facts=()):
+    parts = []
+    if yyyymmdd is not None:
+        parts.append(f"yyyymmdd := {yyyymmdd}")
+    if months is not None:
+        parts.append(f"monthsAfterFilingDueDate := {months}")
+    if days is not None:
+        parts.append(f"daysAfterYearEnd := {days}")
+    if acq is not None:
+        parts.append(f"acquisitionYearsAgo := {acq}")
+    if weeks is not None:
+        parts.append(f"taxationYearWeeks := {weeks}")
+    flist = ", ".join(f".{f}" for f in facts)
+    parts.append(f"facts := [{flist}]")
+    return "{ " + ", ".join(parts) + " }"
+
+
+def generate_lift_theorems():
+    out = [
+        "",
+        "/-! ## Typed condition evaluation theorems (kernel-checked by decide) -/",
+        "",
+        "private def evalRuleSredCond (r : Rule) (c : SredCase) : Bool :=",
+        "  match r.sredCond with",
+        "  | some cond => evalSredCond c cond",
+        "  | none => false",
+        "",
+        "/-- Every rule in `ita-sred` with non-empty prose `conditions` carries",
+        "    a typed `SredCond` predicate (`0` conditional rules remaining as prose debt). -/",
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty || r.sredCond.isSome) = true := by",
+        "  decide",
+        "",
+    ]
+
+    def add_thm(name, rid, case_str, expected):
+        val = "true" if expected else "false"
+        out.append(f"theorem cond_sred_{name} :")
+        out.append(f"    evalRuleSredCond {_sred_rule_var(rid)} {case_str} = {val} := by decide")
+
+    # 1. ITA-37-1
+    add_thm("37_1_applies", "ITA-37-1", _fmt_case(facts=["carriedOnBusinessInCanadaInYear"]), True)
+    add_thm("37_1_no_canadian_business_fails", "ITA-37-1", _fmt_case(facts=[]), False)
+    # 2. ITA-37-1-1
+    f2 = ["taxpayerIsCorporation", "relatedToOtherCorpIgnoringS251_5_b", "otherCorpActivelyEngagedInBusinessAtExpenditureTime"]
+    add_thm("37_1_1_applies", "ITA-37-1-1", _fmt_case(facts=f2), True)
+    for k, drop in [("not_corp", 0), ("not_related", 1), ("not_actively_engaged", 2)]:
+        add_thm(f"37_1_1_{k}_fails", "ITA-37-1-1", _fmt_case(facts=[x for i, x in enumerate(f2) if i != drop]), False)
+    # 3. ITA-37-1-2
+    add_thm("37_1_2_applies", "ITA-37-1-2", _fmt_case(facts=["forPara37_1_bPurposes", "expenditureInRespectOfProperty"]), True)
+    add_thm("37_1_2_not_para_b_fails", "ITA-37-1-2", _fmt_case(facts=["expenditureInRespectOfProperty"]), False)
+    add_thm("37_1_2_not_property_fails", "ITA-37-1-2", _fmt_case(facts=["forPara37_1_bPurposes"]), False)
+    # 4. ITA-37-1-3
+    add_thm("37_1_3_applies", "ITA-37-1-3", _fmt_case(facts=["expenditureInCourseOfCanadianBusiness", "forSredInExclusiveEconomicZoneAirspaceOrSeabed"]), True)
+    add_thm("37_1_3_not_canadian_business_fails", "ITA-37-1-3", _fmt_case(facts=["forSredInExclusiveEconomicZoneAirspaceOrSeabed"]), False)
+    add_thm("37_1_3_not_eez_fails", "ITA-37-1-3", _fmt_case(facts=["expenditureInCourseOfCanadianBusiness"]), False)
+    # 5. ITA-37-1-4
+    add_thm("37_1_4_applies", "ITA-37-1-4", _fmt_case(facts=["hasS37_1_5DeterminedAmount"]), True)
+    add_thm("37_1_4_no_amount_fails", "ITA-37-1-4", _fmt_case(facts=[]), False)
+    # 6. ITA-37-1-5
+    f6 = ["employeeResidentInCanadaWhenExpenseIncurred", "outsideCanadaSredDirectlyUndertakenRelatedToBusiness", "solelyInSupportOfCanadianSred"]
+    add_thm("37_1_5_after_20080225_applies", "ITA-37-1-5", _fmt_case(yyyymmdd=20080226, facts=f6), True)
+    add_thm("37_1_5_on_20080225_fails", "ITA-37-1-5", _fmt_case(yyyymmdd=20080225, facts=f6), False)
+    for k, drop in [("nonresident_employee", 0), ("not_directly_undertaken", 1), ("not_solely_in_support", 2)]:
+        add_thm(f"37_1_5_{k}_fails", "ITA-37-1-5", _fmt_case(yyyymmdd=20080226, facts=[x for i, x in enumerate(f6) if i != drop]), False)
+    # 7. ITA-37-2
+    add_thm("37_2_para_a_applies", "ITA-37-2", _fmt_case(facts=["currentNatureExpenditureInYear", "outsideCanadaSredRelatedToBusiness", "directlyUndertakenByOrOnBehalfOfTaxpayer"]), True)
+    add_thm("37_2_para_b_applies", "ITA-37-2", _fmt_case(facts=["currentNatureExpenditureInYear", "outsideCanadaSredRelatedToBusiness", "paidToApprovedOutsideCanadaInstitution", "entitledToExploitSredResults"]), True)
+    add_thm("37_2_not_current_fails", "ITA-37-2", _fmt_case(facts=["outsideCanadaSredRelatedToBusiness", "directlyUndertakenByOrOnBehalfOfTaxpayer"]), False)
+    add_thm("37_2_not_outside_canada_fails", "ITA-37-2", _fmt_case(facts=["currentNatureExpenditureInYear", "directlyUndertakenByOrOnBehalfOfTaxpayer"]), False)
+    add_thm("37_2_deemed_in_canada_s37_1_4_fails", "ITA-37-2", _fmt_case(facts=["currentNatureExpenditureInYear", "outsideCanadaSredRelatedToBusiness", "directlyUndertakenByOrOnBehalfOfTaxpayer", "deemedMadeInCanadaByS37_1_4"]), False)
+    add_thm("37_2_para_b_no_exploit_right_fails", "ITA-37-2", _fmt_case(facts=["currentNatureExpenditureInYear", "outsideCanadaSredRelatedToBusiness", "paidToApprovedOutsideCanadaInstitution"]), False)
+    add_thm("37_2_para_b_not_approved_inst_fails", "ITA-37-2", _fmt_case(facts=["currentNatureExpenditureInYear", "outsideCanadaSredRelatedToBusiness", "entitledToExploitSredResults"]), False)
+    add_thm("37_2_neither_a_nor_b_fails", "ITA-37-2", _fmt_case(facts=["currentNatureExpenditureInYear", "outsideCanadaSredRelatedToBusiness"]), False)
+    # 8. ITA-37-4
+    add_thm("37_4_applies", "ITA-37-4", _fmt_case(facts=["expenditureToAcquireRightsInOrArisingOutOfSred"]), True)
+    add_thm("37_4_not_rights_fails", "ITA-37-4", _fmt_case(facts=[]), False)
+    # 9. ITA-37-5
+    add_thm("37_5_applies", "ITA-37-5", _fmt_case(facts=["otherwiseDeductibleUnderS37", "otherwiseDeductibleUnderS110_1Or118_1"]), True)
+    add_thm("37_5_not_s37_fails", "ITA-37-5", _fmt_case(facts=["otherwiseDeductibleUnderS110_1Or118_1"]), False)
+    add_thm("37_5_not_gift_fails", "ITA-37-5", _fmt_case(facts=["otherwiseDeductibleUnderS37"]), False)
+    # 10. ITA-37-6
+    add_thm("37_6_applies", "ITA-37-6", _fmt_case(facts=["amountClaimedUnderS37_1", "reasonablyAttributableToPara37_1_bProperty"]), True)
+    add_thm("37_6_not_claimed_fails", "ITA-37-6", _fmt_case(facts=["reasonablyAttributableToPara37_1_bProperty"]), False)
+    add_thm("37_6_not_para_b_prop_fails", "ITA-37-6", _fmt_case(facts=["amountClaimedUnderS37_1"]), False)
+    # 11. ITA-37-6-1
+    add_thm("37_6_1_applies", "ITA-37-6-1", _fmt_case(facts=["subjectToLossRestrictionEventBeforeYearEnd", "determinedInRespectOfBusiness"]), True)
+    add_thm("37_6_1_no_lre_fails", "ITA-37-6-1", _fmt_case(facts=["determinedInRespectOfBusiness"]), False)
+    add_thm("37_6_1_not_business_fails", "ITA-37-6-1", _fmt_case(facts=["subjectToLossRestrictionEventBeforeYearEnd"]), False)
+    # 12. ITA-37-8
+    add_thm("37_8_s37_2_applies", "ITA-37-8", _fmt_case(facts=["forS37_2OutsideCanada"]), True)
+    add_thm("37_8_traditional_applies", "ITA-37-8", _fmt_case(facts=["usesTraditionalMethodUnderS37_8_a_ii_A"]), True)
+    add_thm("37_8_proxy_applies", "ITA-37-8", _fmt_case(facts=["electedProxyMethodInPrescribedFormUnderS37_10"]), True)
+    add_thm("37_8_building_excluded", "ITA-37-8", _fmt_case(facts=["excludedBuildingExpenditureUnderS37_8_e", "usesTraditionalMethodUnderS37_8_a_ii_A"]), False)
+    add_thm("37_8_no_branch_fails", "ITA-37-8", _fmt_case(facts=[]), False)
+    # 13. ITA-37-9
+    add_thm("37_9_para_a_applies", "ITA-37-9", _fmt_case(facts=["forClauses37_8_a_ii_AOrB", "profitBasedRemunerationOrBonusForSpecifiedEmployee"]), True)
+    add_thm("37_9_para_b_missing_belief_applies", "ITA-37-9", _fmt_case(facts=["forPara37_1_5_a"]), True)
+    add_thm("37_9_para_a_missing_context_fails", "ITA-37-9", _fmt_case(facts=["profitBasedRemunerationOrBonusForSpecifiedEmployee"]), False)
+    add_thm("37_9_para_a_missing_bonus_fails", "ITA-37-9", _fmt_case(facts=["forClauses37_8_a_ii_AOrB"]), False)
+    add_thm("37_9_para_b_missing_context_fails", "ITA-37-9", _fmt_case(facts=[]), False)
+    add_thm("37_9_para_b_with_belief_fails", "ITA-37-9", _fmt_case(facts=["forPara37_1_5_a", "reasonablyBelievesNotSubjectToForeignIncomeOrProfitsTax"]), False)
+    # 14. ITA-37-9-1
+    add_thm("37_9_1_applies", "ITA-37-9-1", _fmt_case(facts=["forClauses37_8_a_ii_AOrB", "specifiedEmployeeSalaryExceeds5xYmpeProRata"]), True)
+    add_thm("37_9_1_wrong_context_fails", "ITA-37-9-1", _fmt_case(facts=["specifiedEmployeeSalaryExceeds5xYmpeProRata"]), False)
+    add_thm("37_9_1_within_cap_fails", "ITA-37-9-1", _fmt_case(facts=["forClauses37_8_a_ii_AOrB"]), False)
+    # 15. ITA-37-9-2
+    f15 = ["taxpayerIsCorporation", "employsSpecifiedEmployeeInCalendarYear", "associatedWithAnotherCorpInSameCalendarYear", "individualAlsoSpecifiedEmployeeOfAssociatedCorp"]
+    add_thm("37_9_2_applies", "ITA-37-9-2", _fmt_case(facts=f15), True)
+    for k, drop in [("not_corp", 0), ("not_specified_emp", 1), ("not_associated", 2), ("not_assoc_specified_emp", 3)]:
+        add_thm(f"37_9_2_{k}_fails", "ITA-37-9-2", _fmt_case(facts=[x for i, x in enumerate(f15) if i != drop]), False)
+    add_thm("37_9_2_agreement_filed_carveout", "ITA-37-9-2", _fmt_case(facts=f15 + ["allAssociatedCorpsFiledS37_9_3Agreement"]), False)
+    # 16. ITA-37-9-3
+    f16 = ["allAssociatedGroupMembersFiledS37_9_3Agreement", "satisfiesS37_9_4FilingRules", "allocatedTotalWithin5xYmpeProRataCap"]
+    add_thm("37_9_3_applies", "ITA-37-9-3", _fmt_case(facts=f16), True)
+    for k, drop in [("not_all_filed", 0), ("fails_9_4", 1), ("exceeds_cap", 2)]:
+        add_thm(f"37_9_3_{k}_fails", "ITA-37-9-3", _fmt_case(facts=[x for i, x in enumerate(f16) if i != drop]), False)
+    # 17. ITA-37-9-4
+    add_thm("37_9_4_noncorp_applies", "ITA-37-9-4", _fmt_case(facts=["agreementInPrescribedForm"]), True)
+    add_thm("37_9_4_corp_with_resolution_applies", "ITA-37-9-4", _fmt_case(facts=["agreementInPrescribedForm", "taxpayerIsCorporation", "accompaniedByCertifiedAuthorizingResolutionOrDocument"]), True)
+    add_thm("37_9_4_not_prescribed_form_fails", "ITA-37-9-4", _fmt_case(facts=["accompaniedByCertifiedAuthorizingResolutionOrDocument"]), False)
+    add_thm("37_9_4_corp_missing_resolution_fails", "ITA-37-9-4", _fmt_case(facts=["agreementInPrescribedForm", "taxpayerIsCorporation"]), False)
+    # 18. ITA-37-9-5
+    for k, f in [("individual", "individualRelatedToParticularCorp"), ("partnership", "partnershipWithRelatedOrAssociatedMajorityPartner"), ("limited_partnership", "limitedPartnershipWithRelatedOrAssociatedGeneralPartner")]:
+        add_thm(f"37_9_5_{k}_applies", "ITA-37-9-5", _fmt_case(facts=["forS37_9_2_Or_9_3_Or_9_5Purposes", f]), True)
+    add_thm("37_9_5_wrong_purpose_fails", "ITA-37-9-5", _fmt_case(facts=["individualRelatedToParticularCorp"]), False)
+    add_thm("37_9_5_no_entity_match_fails", "ITA-37-9-5", _fmt_case(facts=["forS37_9_2_Or_9_3_Or_9_5Purposes"]), False)
+    # 19. ITA-37-10
+    add_thm("37_10_applies", "ITA-37-10", _fmt_case(facts=["electedProxyMethodUnderS37_8_a_ii_B", "filedOnFirstS37_11FormFilingDay"]), True)
+    add_thm("37_10_no_proxy_election_fails", "ITA-37-10", _fmt_case(facts=["filedOnFirstS37_11FormFilingDay"]), False)
+    add_thm("37_10_wrong_day_fails", "ITA-37-10", _fmt_case(facts=["electedProxyMethodUnderS37_8_a_ii_B"]), False)
+    # 20. ITA-37-11
+    f20 = ["expenditureClaimedUnderS37InPost1995Year", "formContainsPrescribedExpenditureInfo", "formContainsClaimPreparerInfo"]
+    add_thm("37_11_at_12m_applies", "ITA-37-11", _fmt_case(months=12, facts=f20), True)
+    add_thm("37_11_at_13m_fails", "ITA-37-11", _fmt_case(months=13, facts=f20), False)
+    for k, drop in [("not_claimed_post1995", 0), ("missing_exp_info", 1), ("missing_preparer_info", 2)]:
+        add_thm(f"37_11_{k}_fails", "ITA-37-11", _fmt_case(months=12, facts=[x for i, x in enumerate(f20) if i != drop]), False)
+    # 21. ITA-37-11-1
+    add_thm("37_11_1_missing_info_prohibits", "ITA-37-11-1", _fmt_case(facts=[]), True)
+    add_thm("37_11_1_info_present_allows", "ITA-37-11-1", _fmt_case(facts=["formContainsPrescribedExpenditureInfo"]), False)
+    # 22. ITA-37-12
+    add_thm("37_12_not_filed_deems_non_sred", "ITA-37-12", _fmt_case(facts=[]), True)
+    add_thm("37_12_filed_in_accordance_not_deemed", "ITA-37-12", _fmt_case(facts=["filedPrescribedFormInAccordanceWithS37_11"]), False)
+    # 23. ITA-37-13
+    add_thm("37_13_applies", "ITA-37-13", _fmt_case(facts=["workPerformedForNonArmsLengthPersonOrPartnership", "workWouldBeSredIfPerformedByRecipient"]), True)
+    add_thm("37_13_arms_length_fails", "ITA-37-13", _fmt_case(facts=["workWouldBeSredIfPerformedByRecipient"]), False)
+    add_thm("37_13_not_sred_fails", "ITA-37-13", _fmt_case(facts=["workPerformedForNonArmsLengthPersonOrPartnership"]), False)
+    # 24. ITA-127-9-QE
+    add_thm("127_9_qe_direct_applies", "ITA-127-9-QE", _fmt_case(facts=["isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount"]), True)
+    add_thm("127_9_qe_contract_80pct_applies", "ITA-127-9-QE", _fmt_case(facts=["isS37_1_a_i01ToIiiContractExpenditure"]), True)
+    add_thm("127_9_qe_neither_kind_fails", "ITA-127-9-QE", _fmt_case(facts=[]), False)
+    for k, ex in [("prescribed", "isPrescribedExpenditure"), ("non_arms_length", "isNonArmsLengthPerformedNonSalaryExpenditure"), ("non_taxable_supplier", "isPaidToNonTaxableSupplierNonDirect")]:
+        add_thm(f"127_9_qe_{k}_excluded", "ITA-127-9-QE", _fmt_case(facts=["isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount", ex]), False)
+    # 25. ITA-127-9-POOL
+    add_thm("127_9_pool_qe_applies", "ITA-127-9-POOL", _fmt_case(months=99, facts=["hasQualifiedExpenditureOrS127_13_d_Adjustment"]), True)
+    add_thm("127_9_pool_transfer_12m_applies", "ITA-127-9-POOL", _fmt_case(months=12, facts=["hasS127_13_eTransferIn", "filedPrescribedFormForS127_13_e"]), True)
+    add_thm("127_9_pool_transfer_no_transfer_fails", "ITA-127-9-POOL", _fmt_case(months=6, facts=["filedPrescribedFormForS127_13_e"]), False)
+    add_thm("127_9_pool_transfer_no_form_fails", "ITA-127-9-POOL", _fmt_case(months=6, facts=["hasS127_13_eTransferIn"]), False)
+    add_thm("127_9_pool_transfer_13m_fails", "ITA-127-9-POOL", _fmt_case(months=13, facts=["hasS127_13_eTransferIn", "filedPrescribedFormForS127_13_e"]), False)
+    # 26. ITA-127-9-SAB
+    add_thm("127_9_sab_applies", "ITA-127-9-SAB", _fmt_case(facts=["taxpayerIsCorporation", "hasProvincialSredDeduction"]), True)
+    add_thm("127_9_sab_not_corp_fails", "ITA-127-9-SAB", _fmt_case(facts=["hasProvincialSredDeduction"]), False)
+    add_thm("127_9_sab_no_prov_ded_fails", "ITA-127-9-SAB", _fmt_case(facts=["taxpayerIsCorporation"]), False)
+    # 27. ITA-127-9-ITC
+    add_thm("127_9_itc_applies", "ITA-127-9-ITC", _fmt_case(facts=["filedPrescribedItcFormWithin12Months"]), True)
+    add_thm("127_9_itc_exempt_income_fails", "ITA-127-9-ITC", _fmt_case(facts=["incomeIsExemptUnderPartI", "filedPrescribedItcFormWithin12Months"]), False)
+    add_thm("127_9_itc_no_form_fails", "ITA-127-9-ITC", _fmt_case(facts=[]), False)
+    # 28. ITA-127-5
+    add_thm("127_5_applies", "ITA-127-5", _fmt_case(facts=["hasTaxOtherwisePayableUnderPartI", "hasEligibleItcForYearOrCarryover"]), True)
+    add_thm("127_5_no_tax_fails", "ITA-127-5", _fmt_case(facts=["hasEligibleItcForYearOrCarryover"]), False)
+    add_thm("127_5_no_itc_fails", "ITA-127-5", _fmt_case(facts=["hasTaxOtherwisePayableUnderPartI"]), False)
+    # 29. ITA-127-6
+    add_thm("127_6_applies", "ITA-127-6", _fmt_case(facts=["isCooperativeCorpUnderS136_2", "withheldPatronageAmountUnderS135_3"]), True)
+    add_thm("127_6_not_coop_fails", "ITA-127-6", _fmt_case(facts=["withheldPatronageAmountUnderS135_3"]), False)
+    add_thm("127_6_no_withholding_fails", "ITA-127-6", _fmt_case(facts=["isCooperativeCorpUnderS136_2"]), False)
+    # 30. ITA-127-7
+    add_thm("127_7_gre_applies", "ITA-127-7", _fmt_case(facts=["trustIsGraduatedRateEstate", "portionReasonablyAttributableToBeneficiary"]), True)
+    add_thm("127_7_s143_applies", "ITA-127-7", _fmt_case(facts=["trustDeemedByS143", "portionReasonablyAttributableToBeneficiary"]), True)
+    add_thm("127_7_wrong_trust_fails", "ITA-127-7", _fmt_case(facts=["portionReasonablyAttributableToBeneficiary"]), False)
+    add_thm("127_7_not_attributable_fails", "ITA-127-7", _fmt_case(facts=["trustIsGraduatedRateEstate"]), False)
+    add_thm("127_7_designated_other_fails", "ITA-127-7", _fmt_case(facts=["trustIsGraduatedRateEstate", "portionReasonablyAttributableToBeneficiary", "portionDesignatedToOtherBeneficiary"]), False)
+    # 31. ITA-127-10-1
+    add_thm("127_10_1_applies", "ITA-127-10-1", _fmt_case(facts=["ccpcOrEcpcThroughoutYear"]), True)
+    add_thm("127_10_1_not_ccpc_ecpc_fails", "ITA-127-10-1", _fmt_case(facts=[]), False)
+    # 32. ITA-127-10-2
+    add_thm("127_10_2_applies", "ITA-127-10-2", _fmt_case(facts=["isCcpcInParticularYear"]), True)
+    add_thm("127_10_2_not_ccpc_fails", "ITA-127-10-2", _fmt_case(facts=[]), False)
+    # 33. ITA-127-10-21
+    add_thm("127_10_21_applies", "ITA-127-10-21", _fmt_case(facts=["associatedWithOtherCcpcInYear"]), True)
+    add_thm("127_10_21_not_associated_fails", "ITA-127-10-21", _fmt_case(facts=[]), False)
+    add_thm("127_10_21_otherwise_provided_fails", "ITA-127-10-21", _fmt_case(facts=["associatedWithOtherCcpcInYear", "otherwiseProvidedInS127"]), False)
+    # 34. ITA-127-10-22
+    f34 = ["associatedOnlyDueToPara256_1_2_a", "hasCommonShareholder", "hasNonCommonShareholderOnEitherSide", "ministerSatisfiedS127_10_23"]
+    add_thm("127_10_22_applies", "ITA-127-10-22", _fmt_case(facts=f34), True)
+    for k, drop in [("not_only_256_1_2_a", 0), ("no_common_sh", 1), ("no_non_common_sh", 2), ("minister_not_satisfied", 3)]:
+        add_thm(f"127_10_22_{k}_fails", "ITA-127-10-22", _fmt_case(facts=[x for i, x in enumerate(f34) if i != drop]), False)
+    # 35. ITA-127-10-3
+    add_thm("127_10_3_applies", "ITA-127-10-3", _fmt_case(facts=["allAssociatedCcpcsFiledPrescribedAgreement", "allocatedExpenditureLimitWithinCap"]), True)
+    add_thm("127_10_3_not_all_filed_fails", "ITA-127-10-3", _fmt_case(facts=["allocatedExpenditureLimitWithinCap"]), False)
+    add_thm("127_10_3_exceeds_cap_fails", "ITA-127-10-3", _fmt_case(facts=["allAssociatedCcpcsFiledPrescribedAgreement"]), False)
+    # 36. ITA-127-10-6
+    add_thm("127_10_6_applies", "ITA-127-10-6", _fmt_case(facts=["isEligibleCanadianPublicCorpInYear"]), True)
+    add_thm("127_10_6_not_ecpc_fails", "ITA-127-10-6", _fmt_case(facts=[]), False)
+    # 37. ITA-127-13
+    add_thm("127_13_at_180d_applies", "ITA-127-13", _fmt_case(days=180, facts=["transferorAndTransfereeFiledS127_13Agreement", "sredPerformedWhileNonArmsLength"]), True)
+    add_thm("127_13_chain_transfer_applies", "ITA-127-13", _fmt_case(days=180, facts=["transferorAndTransfereeFiledS127_13Agreement", "transferredAmountAddedUnderS127_13"]), True)
+    add_thm("127_13_no_agreement_fails", "ITA-127-13", _fmt_case(days=180, facts=["sredPerformedWhileNonArmsLength"]), False)
+    add_thm("127_13_neither_path_fails", "ITA-127-13", _fmt_case(days=180, facts=["transferorAndTransfereeFiledS127_13Agreement"]), False)
+    add_thm("127_13_at_181d_fails", "ITA-127-13", _fmt_case(days=181, facts=["transferorAndTransfereeFiledS127_13Agreement", "sredPerformedWhileNonArmsLength"]), False)
+    # 38. ITA-127-27
+    f38 = ["costWasQualifiedExpenditureInItc", "convertedOrDisposedWithoutPriorCommercialUse"]
+    add_thm("127_27_10y_after_19980223_applies", "ITA-127-27", _fmt_case(yyyymmdd=19980224, acq=10, facts=f38), True)
+    add_thm("127_27_11y_fails", "ITA-127-27", _fmt_case(yyyymmdd=19980224, acq=11, facts=f38), False)
+    add_thm("127_27_not_qe_fails", "ITA-127-27", _fmt_case(yyyymmdd=19980224, acq=5, facts=["convertedOrDisposedWithoutPriorCommercialUse"]), False)
+    add_thm("127_27_no_conversion_fails", "ITA-127-27", _fmt_case(yyyymmdd=19980224, acq=5, facts=["costWasQualifiedExpenditureInItc"]), False)
+    add_thm("127_27_on_19980223_fails", "ITA-127-27", _fmt_case(yyyymmdd=19980223, acq=5, facts=f38), False)
+    # 39. ITA-127-29
+    f39 = ["qualifiedExpenditureSubjectToS127_13Agreement", "convertedOrDisposedWithoutPriorCommercialUse"]
+    add_thm("127_29_10y_after_19980223_applies", "ITA-127-29", _fmt_case(yyyymmdd=19980224, acq=10, facts=f39), True)
+    add_thm("127_29_11y_fails", "ITA-127-29", _fmt_case(yyyymmdd=19980224, acq=11, facts=f39), False)
+    add_thm("127_29_no_s127_13_agreement_fails", "ITA-127-29", _fmt_case(yyyymmdd=19980224, acq=5, facts=["convertedOrDisposedWithoutPriorCommercialUse"]), False)
+    add_thm("127_29_no_conversion_fails", "ITA-127-29", _fmt_case(yyyymmdd=19980224, acq=5, facts=["qualifiedExpenditureSubjectToS127_13Agreement"]), False)
+    add_thm("127_29_on_19980223_fails", "ITA-127-29", _fmt_case(yyyymmdd=19980223, acq=5, facts=f39), False)
+    # 40. ITA-127-30
+    add_thm("127_30_applies", "ITA-127-30", _fmt_case(facts=["memberOfPartnershipAtFiscalPeriodEnd"]), True)
+    add_thm("127_30_not_member_fails", "ITA-127-30", _fmt_case(facts=[]), False)
+    # 41. ITA-127-34
+    f41 = ["convertedOrDisposedWithoutPriorCommercialUse", "acquiredInS127_33Circumstances", "purchaserNonArmsLengthWithOriginalUser"]
+    add_thm("127_34_10y_after_19980223_applies", "ITA-127-34", _fmt_case(yyyymmdd=19980224, acq=10, facts=f41), True)
+    add_thm("127_34_partnership_purchaser_excluded", "ITA-127-34", _fmt_case(yyyymmdd=19980224, acq=5, facts=["purchaserIsPartnership"] + f41), False)
+    add_thm("127_34_on_19980223_fails", "ITA-127-34", _fmt_case(yyyymmdd=19980223, acq=5, facts=f41), False)
+    add_thm("127_34_11y_fails", "ITA-127-34", _fmt_case(yyyymmdd=19980224, acq=11, facts=f41), False)
+    for k, drop in [("no_conversion", 0), ("not_s127_33", 1), ("arms_length_orig_user", 2)]:
+        add_thm(f"127_34_{k}_fails", "ITA-127-34", _fmt_case(yyyymmdd=19980224, acq=5, facts=[x for i, x in enumerate(f41) if i != drop]), False)
+    # 42. ITA-127.1-1
+    add_thm("127_1_1_applies", "ITA-127.1-1", _fmt_case(facts=["filedS127_1PrescribedFormWithQualifyingOrAmendedReturn"]), True)
+    add_thm("127_1_1_s149_exempt_fails", "ITA-127.1-1", _fmt_case(facts=["exemptUnderS149", "filedS127_1PrescribedFormWithQualifyingOrAmendedReturn"]), False)
+    add_thm("127_1_1_no_form_fails", "ITA-127.1-1", _fmt_case(facts=[]), False)
+    # 43. ITA-127.1-2-QC
+    add_thm("127_1_2_qc_applies", "ITA-127.1-2-QC", _fmt_case(facts=["isCcpcInParticularYear", "priorYearCombinedTaxableIncomeWithinQil"]), True)
+    add_thm("127_1_2_qc_not_ccpc_fails", "ITA-127.1-2-QC", _fmt_case(facts=["priorYearCombinedTaxableIncomeWithinQil"]), False)
+    add_thm("127_1_2_qc_exceeds_qil_fails", "ITA-127.1-2-QC", _fmt_case(facts=["isCcpcInParticularYear"]), False)
+    # 44. ITA-127.1-2-QIL
+    add_thm("127_1_2_qil_applies", "ITA-127.1-2-QIL", _fmt_case(facts=["taxpayerIsCorporation"]), True)
+    add_thm("127_1_2_qil_not_corp_fails", "ITA-127.1-2-QIL", _fmt_case(facts=[]), False)
+    # 45. ITA-127.1-2-RITC
+    for k, f in [("qualifying_corp", "isQualifyingCorporation"), ("individual", "isIndividualOtherThanTrust"), ("qualifying_trust", "isTrustAllBeneficiariesQualifyingOrIndividual")]:
+        add_thm(f"127_1_2_ritc_{k}_applies", "ITA-127.1-2-RITC", _fmt_case(facts=[f]), True)
+    add_thm("127_1_2_ritc_ineligible_fails", "ITA-127.1-2-RITC", _fmt_case(facts=[]), False)
+    # 46. ITA-127.1-2-01
+    add_thm("127_1_2_01_ccpc_applies", "ITA-127.1-2-01", _fmt_case(facts=["isCcpcInParticularYear"]), True)
+    add_thm("127_1_2_01_ecpc_applies", "ITA-127.1-2-01", _fmt_case(facts=["isEligibleCanadianPublicCorpInYear"]), True)
+    add_thm("127_1_2_01_neither_ccpc_nor_ecpc_fails", "ITA-127.1-2-01", _fmt_case(facts=[]), False)
+    add_thm("127_1_2_01_qualifying_corp_excluded", "ITA-127.1-2-01", _fmt_case(facts=["isCcpcInParticularYear", "isQualifyingCorporation"]), False)
+    add_thm("127_1_2_01_excluded_corp_excluded", "ITA-127.1-2-01", _fmt_case(facts=["isCcpcInParticularYear", "isExcludedCorporation"]), False)
+    # 47. ITA-127.1-2-2
+    f47 = ["associatedOnlyDueToPara256_1_2_a", "hasCommonShareholder", "hasNonCommonShareholderOnEitherSide", "ministerSatisfiedNotOtherwiseAssociated", "ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22"]
+    add_thm("127_1_2_2_applies", "ITA-127.1-2-2", _fmt_case(facts=f47), True)
+    for k, drop in [("not_only_256_1_2_a", 0), ("no_common_sh", 1), ("no_non_common_sh", 2), ("otherwise_associated", 3), ("purpose_fails", 4)]:
+        add_thm(f"127_1_2_2_{k}_fails", "ITA-127.1-2-2", _fmt_case(facts=[x for i, x in enumerate(f47) if i != drop]), False)
+    # 48. ITA-127.1-2-3
+    add_thm("127_1_2_3_applies", "ITA-127.1-2-3", _fmt_case(facts=["ministerSatisfiedNotOtherwiseAssociated", "ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22"]), True)
+    add_thm("127_1_2_3_otherwise_associated_fails", "ITA-127.1-2-3", _fmt_case(facts=["ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22"]), False)
+    add_thm("127_1_2_3_purpose_fails", "ITA-127.1-2-3", _fmt_case(facts=["ministerSatisfiedNotOtherwiseAssociated"]), False)
+    # 49. ITA-127.1-4
+    add_thm("127_1_4_1w_applies", "ITA-127.1-4", _fmt_case(weeks=1, facts=["isCcpcInParticularYear"]), True)
+    add_thm("127_1_4_50w_applies", "ITA-127.1-4", _fmt_case(weeks=50, facts=["isCcpcInParticularYear"]), True)
+    add_thm("127_1_4_not_ccpc_fails", "ITA-127.1-4", _fmt_case(weeks=40, facts=[]), False)
+    add_thm("127_1_4_0w_zero_guard_fails", "ITA-127.1-4", _fmt_case(weeks=0, facts=["isCcpcInParticularYear"]), False)
+    add_thm("127_1_4_51w_fails", "ITA-127.1-4", _fmt_case(weeks=51, facts=["isCcpcInParticularYear"]), False)
+
+    out.append("")
+    return out
 
 KINDS = {"duty", "prohibition", "permission", "power", "definition",
          "penalty", "exemption", "applicationGate", "saving"}
@@ -528,7 +1015,11 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("sredCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    sredCond := some ({render_sred_cond(r['sredCond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -554,6 +1045,7 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    lines.extend(generate_lift_theorems())
     lines.append("end CaLaw.Rules.SredCredits")
     lines.append("")
     lines.append("namespace CaLaw.Rules")

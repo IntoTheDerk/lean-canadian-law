@@ -164,7 +164,12 @@
   "defLinks": [
    "ITA-2-2",
    "ITA-248-CORP"
-  ]
+  ],
+  "corpCond": {
+   "not": {
+    "fact": "otherwiseProvided"
+   }
+  }
  },
  {
   "id": "ITA-123.1-SURTAX",
@@ -222,7 +227,35 @@
    "ITA-125-1A",
    "ITA-125-1B",
    "ITA-125-2"
-  ]
+  ],
+  "corpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "not": {
+          "fact": "investmentCorporationThroughoutYear"
+         }
+        },
+        {
+         "not": {
+          "fact": "nonResidentOwnedInvestmentCorporationThroughoutYear"
+         }
+        }
+       ]
+      },
+      {
+       "surtaxBranchMatches": true
+      }
+     ]
+    },
+    {
+     "surtaxWindowMatches": true
+    }
+   ]
+  }
  },
  {
   "id": "ITA-123.3",
@@ -916,7 +949,59 @@
    "ITA-125-7-SCI",
    "ITA-125-2",
    "ITA-125-1A"
-  ]
+  ],
+  "corpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "and": [
+              {
+               "and": [
+                {
+                 "fact": "firstCorporationIsCcpc"
+                },
+                {
+                 "fact": "secondCorporationIsCcpc"
+                }
+               ]
+              },
+              {
+               "fact": "secondHasSpecifiedCorporateIncomeDirectlyToFirst"
+              }
+             ]
+            },
+            {
+             "firstYearEndsInSecond": true
+            }
+           ]
+          },
+          {
+           "assignedWithinBusinessLimit": true
+          }
+         ]
+        },
+        {
+         "assignedDoesNotExceedAMinusB": true
+        }
+       ]
+      },
+      {
+       "fact": "prescribedFormFiledByFirstCorporation"
+      }
+     ]
+    },
+    {
+     "fact": "prescribedFormFiledBySecondCorporation"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-125-4",
@@ -941,14 +1026,19 @@
   "section": "125",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Special rules for business limit, paragraph (a): notwithstanding subsections (2), (3) and (4), where a Canadian-controlled private corporation has more than one taxation year ending in the same calendar year and it is associated in two or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to paragraph (b), an amount equal to the lesser of (i) its business limit determined under subsection (3) or (4) for the first such taxation year and (ii) its business limit determined under subsection (3) or (4) for the particular taxation year. The typed formula carries the lesser.",
-  "conditions": [],
+  "statement": "Special rules for business limit, paragraph (a): notwithstanding subsections (2), (3) and (4), where a Canadian-controlled private corporation has more than one taxation year ending in the same calendar year and it is associated in two or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to paragraph (b), an amount equal to the lesser of (i) its business limit determined under subsection (3) or (4) for the first such taxation year and (ii) its business limit determined under subsection (3) or (4) for the particular taxation year. The typed formula carries the lesser: `blFirst` is the first corporation's business limit determined under subsection (3) or (4) for the first such taxation year, and `blPart` is its business limit determined under subsection (3) or (4) for the particular taxation year.",
+  "conditions": [
+   "The corporation is a CCPC that has more than one taxation year ending in the same calendar year",
+   "The corporation is associated in 2 or more of those taxation years with another CCPC that has a taxation year ending in that calendar year",
+   "Applies to each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year",
+   "Subject to paragraph 125(5)(b)"
+  ],
   "overrides": [
    {
     "kind": "notwithstanding",
     "target": "125(2)",
     "words": "Notwithstanding subsections (2), (3) and (4)",
-    "note": "One quoted phrase carries the three edges to subsections (2), (3) and (4); the full note sits on this first edge.",
+    "note": "The subsection 125(5) chapeau introduces paragraph (a) and carries three edges to subsections (2), (3) and (4); the full note sits on this first edge.",
     "targetEncoded": true
    },
    {
@@ -973,7 +1063,7 @@
     "targetEncoded": false
    }
   ],
-  "quote": "where a Canadian-controlled private corporation (in this paragraph referred to as the “first corporation”) has more than one taxation year ending in the same calendar year and it is associated in 2 or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to the application of paragraph 125(5)(b), an amount equal to the lesser of",
+  "quote": "Notwithstanding subsections (2), (3) and (4), (a) where a Canadian-controlled private corporation (in this paragraph referred to as the “first corporation”) has more than one taxation year ending in the same calendar year and it is associated in 2 or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to the application of paragraph 125(5)(b), an amount equal to the lesser of",
   "formula": {
    "lesser": [
     {
@@ -984,7 +1074,13 @@
     }
    ]
   },
-  "amounts": [],
+  "amounts": [
+   [
+    "minimum associated taxation years in calendar year",
+    2,
+    1
+   ]
+  ],
   "defLinks": [
    "ITA-125-7-CCPC",
    "ITA-125-2"
@@ -1000,7 +1096,29 @@
   "conditions": [
    "The taxation year is less than 51 weeks"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "125(2)",
+    "words": "Notwithstanding subsections (2), (3) and (4)",
+    "note": "One quoted phrase carries the three edges to subsections (2), (3) and (4) from the shared s. 125(5) chapeau; the full note sits on this first edge.",
+    "targetEncoded": true
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "125(3)",
+    "words": "Notwithstanding subsections (2), (3) and (4)",
+    "note": "",
+    "targetEncoded": true
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "125(4)",
+    "words": "Notwithstanding subsections (2), (3) and (4)",
+    "note": "",
+    "targetEncoded": true
+   }
+  ],
   "quote": "where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, its business limit for the year is that proportion of its business limit for the year determined without reference to this paragraph that the number of days in the year is of 365",
   "formula": {
    "mul": [
@@ -1027,7 +1145,17 @@
   "defLinks": [
    "ITA-125-7-CCPC",
    "ITA-125-2"
-  ]
+  ],
+  "corpCond": {
+   "and": [
+    {
+     "fact": "isCcpc"
+    },
+    {
+     "daysInYearBelow": 357
+    }
+   ]
+  }
  },
  {
   "id": "ITA-125-5.1",
@@ -1180,7 +1308,12 @@
   "kind": "definition",
   "actor": "the Act",
   "statement": "Anti-avoidance: a particular corporation and another corporation are deemed to be associated with each other at a particular time for the purposes of paragraph (5.1)(b) if (a) the particular corporation lends or transfers property at any time, directly or indirectly, by means of a trust or by any other means whatever, to the other corporation, (b) the other corporation is, at the particular time, related to the particular corporation but is not associated with it, and (c) it may reasonably be considered that one of the reasons the loan or transfer was made was to reduce the amount determined for E in paragraph (5.1)(b) in respect of the particular corporation, or of any corporation with which it is associated, for a taxation year.",
-  "conditions": [],
+  "conditions": [
+   "For the purposes of paragraph 125(5.1)(b) (all of (a), (b), and (c) apply cumulatively)",
+   "(a) the particular corporation lends or transfers property at any time, either directly or indirectly, by means of a trust or by any other means whatever, to the other corporation",
+   "(b) the other corporation is, at the particular time, related to the particular corporation but is not associated with it",
+   "(c) it may reasonably be considered that one of the reasons the loan or transfer was made was to reduce the amount determined for E in paragraph 125(5.1)(b) in respect of the particular corporation, or of any corporation with which it is associated, for a taxation year"
+  ],
   "overrides": [
    {
     "kind": "deeming",
@@ -1205,7 +1338,12 @@
   "kind": "definition",
   "actor": "the Act",
   "statement": "Corporate partnerships: where in a taxation year a corporation is a member of a particular partnership and in the year the corporation or a corporation with which it is associated in the year is a member of one or more other partnerships and it may reasonably be considered that one of the main reasons for the separate existence of the partnerships is to increase the amount of a deduction of any corporation under subsection 125(1), the specified partnership income of the corporation for the year shall, for the purposes of section 125, be computed in respect of those partnerships as if all amounts each of which is the income of one of the partnerships for a fiscal period ending in the year from an active business carried on in Canada were nil except for the greatest of those amounts.",
-  "conditions": [],
+  "conditions": [
+   "For the purposes of section 125, in respect of those partnerships",
+   "In a taxation year, the corporation is a member of a particular partnership",
+   "In the year, the corporation or a corporation with which it is associated in the year is a member of one or more other partnerships",
+   "It may reasonably be considered that one of the main reasons for the separate existence of the partnerships is to increase the amount of a deduction of any corporation under subsection 125(1)"
+  ],
   "overrides": [
    {
     "kind": "deeming",
@@ -1584,7 +1722,45 @@
    "ITA-125-7-SPBL",
    "ITA-125-7-DM",
    "ITA-125-7-SPI"
-  ]
+  ],
+  "corpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "fact": "personIsMemberOfThePartnership"
+            },
+            {
+             "fact": "assigneeIsDesignatedMember"
+            }
+           ]
+          },
+          {
+           "fact": "personDescribedInDesignatedMemberParagraphB"
+          }
+         ]
+        },
+        {
+         "fiscalPeriodEndsInDesignatedMemberYear": true
+        }
+       ]
+      },
+      {
+       "fact": "prescribedFormFiledByDesignatedMember"
+      }
+     ]
+    },
+    {
+     "fact": "prescribedFormFiledByThePerson"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-125-9",

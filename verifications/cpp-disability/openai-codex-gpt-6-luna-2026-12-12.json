@@ -1,0 +1,1789 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent; second-reading judge",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna",
+    "date": "2026-12-12",
+    "layer": "second-reading",
+    "sameFamilyAsDrafter": "unknown; docs/rules-blocks.json on upstream/main does not record the drafter model family",
+    "statementHash": "stmt-207a56b5 (verify in docs/rules-blocks.json)",
+    "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc; consolidation dated 2026-10-20; lims:pit-date 2024-12-17; lims:current-date 2026-10-19; English and French.",
+    "packet": [
+      "results/cpp-disability-rules.json",
+      "official EN and FR C-8 XML",
+      "definition and override references in the rules data",
+      "golden cases and boundary suite",
+      "docs/rule-shape.md",
+      "docs/error-patterns.md"
+    ],
+    "scope": "26 of 26 rules; 208 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); full English/French provision reading.",
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "notCheckedMenu": [
+      "French version",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "bilingualPass": "Official English and French provision text was read for all 26 rules; bilingual phrases are supplied alongside every wrong or contestable anchor."
+  },
+  "mechanical": {
+    "sourceChecker": "PASS: 26 rules, 31 override edges (13 encoded, 18 unencoded), 22 definition links; all quote, override-words, section, defLink and formula checks pass.",
+    "golden": "PASS: python3 tools/check_golden.py --committed-only; every committed-file expectation reproduced.",
+    "counts": "PASS: python3 tools/check_counts.py; counts.json agrees with recountable CSVs.",
+    "accounting": "7 T1 trigger flags: 6 on CPP-44-1-DIS (deemed-onset phrases) and 1 on CPP-44-2-2 (absence-of phrase). The block registry records the same seven T1 flags as adjudicated false positives in its prior Google Gemini verification. No accounting vars file exists for this block.",
+    "comparators": "PASS: 7 formula rules, 0 unaccounted items in EN and FR.",
+    "boundary": "PASS: generated and Lean-checked 14 boundary theorems over 7 formula rules from tests/boundary/BoundaryCppDisability.lean.",
+    "lakeBuild": "PASS: \"$LEANLAWBAR_LAKE_SHIM\" build CaLaw; build completed successfully (86 jobs).",
+    "sorryNativeDecide": "PASS: rg found no sorry or native_decide in CaLaw or Rules."
+  },
+  "rules": [
+    {
+      "id": "CPP-42-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act sets the statutory meaning."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Says prescribed manner determines when disability began/ceased, rather than deemed onset/cessation. EN: “a person is deemed to have become or to have ceased to be disabled at the time that is determined in the prescribed manner”; FR: “une personne est réputée être devenue ou avoir cessé d’être invalide au moment déterminé selon les modalités prescrites.”"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Omits severe and prolonged disability requirement. EN: “only if he is determined in prescribed manner to have a severe and prolonged mental or physical disability”; FR: “que s’il est déclaré, de la manière prescrite, atteint d’une invalidité physique ou mentale grave et prolongée.”"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Includes the 15-month onset limit."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records both deemings, including the 15-month cap."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded links; other terms and prescribed manner are named gaps."
+        }
+      },
+      "gapCalls": [
+        "Prescribed manner and defined occupational terms are named as gaps."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-44-1-DIS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty to pay benefits."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Minister is not named as payer; provision is passive. EN: “a disability pension shall be paid to a contributor”; FR: “une pension d’invalidité doit être payée au cotisant.”"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Uses “under age 65”; text says “has not reached” 65. EN: “who has not reached sixty-five years of age”; FR: “qui n’a pas atteint l’âge de soixante-cinq ans.”"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Could imply child rather than contributor meets para. (e) tests. EN: “shall be paid to each child of a disabled contributor who has made base contributions”; FR: “doit être payée à chaque enfant d’un cotisant invalide qui [...] a versé des cotisations de base.”"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Includes age 65."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Accounts for “Subject to this Part” and its encoded and outside-slice scope. EN: “Subject to this Part”; FR: “Sous réserve des autres dispositions de la présente partie.”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links encoded disability and qualifying-period rules; external provisions are named gaps."
+        }
+      },
+      "gapCalls": [
+        "Sibling paragraphs and ss. 55/55.1 are identified as partial coverage."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-44-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule for MQP."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the qualifying period."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Marks para. (b) partial, without describing its period rules. EN: “the contributory period of a contributor shall be the period commencing January 1, 1966 or when he reaches eighteen years of age, whichever is the later”; FR: “la période cotisable d’un cotisant est la période qui commence le 1er janvier 1966 ou lorsqu’il atteint l’âge de dix-huit ans, selon le dernier en date.”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Contribution threshold and qualifying tests stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accounts for 4, 6, 25, 3, and age 18."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records deeming and s. 20(2) carve-out. EN: “calculated without regard to subsection 20(2)”; FR: “compte non tenu du paragraphe 20(2).”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to s. 42(2)."
+        }
+      },
+      "gapCalls": [
+        "Contributory-period details marked partial."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-44-2-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/computation rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines prorated exemption."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies late-application YBE proration and typed computation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "States late application and below-YBE earnings."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Includes 12-month divisor."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "YBE times one-twelfth of the applicable months."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links disability dating and MQP rules."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-44-2-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "MQP deeming carried as definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines when MQP is deemed met."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States child-rearing late-application deeming and conditions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes family allowance, child age, earnings, and hypothetical payability."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Includes age seven."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records MQP deeming and s. 20(2) carve-out. EN: “calculated without regard to subsection 20(2)”; FR: “compte non tenu du paragraphe 20(2).”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links disability dating and MQP rules."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-44-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule for PRDB MQP."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines qualifying period."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States three contribution tests and PRDB application."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Tests are stated in the definition rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accounts for 4, 6, 25, and 3."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records deeming and s. 20(2) carve-out. EN: “calculated without regard to subsection 20(2)”; FR: “compte non tenu du paragraphe 20(2).”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links disability test."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-56-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation carried as definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines benefit amount."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches flat rate plus 75% of aggregate of three pension components."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "75% is the numeric amount in this subsection; component rates occur elsewhere."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches flat rate plus 75% of aggregate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None stated."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Incorporated amounts under (3.1) and (3.2) lack links. EN: “the amount calculated as provided in subsection (3.1)” and “the amount calculated as provided in subsection (3.2)”; FR: “le montant calculé conformément au paragraphe (3.1)” and “celui calculé conformément au paragraphe (3.2).”"
+        }
+      },
+      "gapCalls": [
+        "Subsections 56(3.1) and (3.2) are not encoded in this set."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-56-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation carried as definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the flat-rate benefit."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States 1986/1987 amounts and later indexation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Separates applicable years."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Includes $91.06 and $233.38."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Post-1987 formula matches; historical values are in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 43 Pension Index reference named as a gap."
+        }
+      },
+      "gapCalls": [
+        "s. 43 Pension Index is outside this encoded set."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-56-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation carried as definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines this pension component."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States 25% of average monthly pensionable earnings."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None additional."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Includes 25%."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches subsection."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ss. 56(4) and (5)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-56-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation carried as definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines average monthly pensionable earnings."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers post-1997 disability, s. 48 qualifications, greater-of divisor, and notes prose formula debt."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes post-Dec. 31, 1997 condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Includes 48-month divisor floor."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Identifies statutory division and prose limitation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records both s. 48 qualifications. EN: “subject to subsections 48(2) and (4)”; FR: “sous réserve des paragraphes 48(2) et (4).”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links disability test and contributory period."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-56-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Contributory-period definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the period."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Para. (d) is marked partial but summarized without full scope and criteria. EN: “in relation to benefits payable under this Act in respect of any month after December 1977, any month during which the contributor was a family allowance recipient in a year for which the contributor’s unadjusted pensionable earnings were equal to or less than the contributor’s basic exemption”; FR: “à l’égard des prestations payables aux termes de la présente loi pour un mois postérieur à décembre 1977, tout mois au cours duquel le cotisant était bénéficiaire d’une allocation familiale dans une année pour laquelle ses gains non ajustés ouvrant droit à pension étaient égaux ou inférieurs à son exemption de base.”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Exclusions described in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Age 18 included; Jan. 1, 1966 stated in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links disability test."
+        }
+      },
+      "gapCalls": [
+        "Para. (d) partial coverage disclosed."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-59-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation carried as definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines benefit amount."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "1992 amount omits amount established for that year under (c)(ii). EN: “an amount calculated by adding to one hundred and thirteen dollars and fourteen cents the amount established for the year by subparagraph (c)(ii) plus thirty-five dollars”; FR: “un montant de cent treize dollars et quatorze cents majoré du montant fixé aux termes du sous-alinéa c)(ii) plus trente-cinq dollars.”"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Distinguishes part-time-student exception."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "Omits the additional amount established under (c)(ii). EN: “the amount established for the year by subparagraph (c)(ii)”; FR: “du montant fixé aux termes du sous-alinéa c)(ii).”"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches post-1992 indexation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records exception for dependent child described in s. 42(1)(b)(ii). EN: “Except in the case of a dependent child described in subparagraph (b)(ii)”; FR: “Sauf dans le cas d’un enfant à charge décrit au sous-alinéa b)(ii).”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 42(1) and s. 43 are named gaps."
+        }
+      },
+      "gapCalls": [
+        "s. 42(1) and s. 43 references are named gaps."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-59-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation carried as definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act defines the amount."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States 50% of full s. 59(1)(c) amount."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Identifies child described in s. 42(1)(b)(ii)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Includes 50%."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches subsection."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 59(1); s. 42(1) named as gap."
+        }
+      },
+      "gapCalls": [
+        "s. 42(1) definition is named as gap."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-59p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision carried as definition under the stated convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision defines the payable amount; the Act is the definitional actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures $485.20 times the 2019/2018 Pension Index ratio and annual prior-year indexation from 2020 onward."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Section 59.2 states no additional conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$485.20 is the fixed dollar amount; index ratios are variables, not fixed amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "priorPrdb × indexRatio represents paragraph (b); paragraph (a)'s historical base is stated separately."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge appears in s. 59.2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The statement identifies the Pension Index reference as the s. 43 gap; no missing encoded link is asserted."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-69",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Commencement computation carried as definition under the stated convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act fixes when an approved pension becomes payable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Reflects standard fourth-month commencement, five-year prior-benefit exception, and the 12-month substitution."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval is express; the five-year and repeat-benefit conditions are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Four months, five years, and twelve months correspond to the statutory periods."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies to this timing provision."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The 42(2)(b) read-as substitution is placed under an exception edge, though it is deeming/read-as-like. EN: “the reference to ‘fifteen months’ in paragraph 42(2)(b) shall be read as a reference to ‘twelve months’.” FR: “la mention de « quinze mois » à l’alinéa 42(2)b) s’interprète comme une mention de « douze mois ».” The surrounding “except that” / “sauf que” supplies exception context, so classification is debatable."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-42-2 is linked for the deemed-disabled lookback expressly adjusted by s. 69."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-70-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cessation timing carried as definition under the stated convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule states when the pension ceases to be payable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists all four statutory cessation months, including retirement-pension commencement and age 65."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision's cessation triggers are stated; no separate condition is required."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65 records the express age threshold; other triggers are event-based."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge appears in s. 70(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-42-2 is relevant to the disability status used in the cessation rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-70-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation rule carried as definition under the stated convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act deems the s. 60 application made and received."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the age-65 trigger, deemed application month, and following-month retirement-pension start."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Cessation because the person reached 65 is the express condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65 is the express age threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge records the statutory deeming and names its subject matter."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is needed for this deeming rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-70-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Ineligibility is a prohibition under the rule-shape categories."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statutory subject is a person commencing to receive a retirement pension."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States subsequent ineligibility to apply or re-apply and the s. 66.1/provincial exception."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Retirement-pension commencement and the exception are stated as scope conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or threshold occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge quotes the statutory s. 66.1/provincial saving and points outside this slice."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is needed for this eligibility rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-70p01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Commencement computation carried as definition under the stated convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act fixes when an approved PRDB becomes payable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures post-Dec. 2018 onset, standard fourth month, five-year repeat-benefit exception, and 12-month substitution."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval is express; the remaining predicates are stated from s. 70.01."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Four months, five years, and twelve months match statutory periods."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies to this timing provision."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The 42(2)(b) read-as substitution is categorized as exception, though its operation is deeming/read-as-like. EN: “the reference to ‘fifteen months’ in paragraph 42(2)(b) shall be read as a reference to ‘twelve months’.” FR: “la mention « quinze mois » à l’alinéa 42(2)b) vaut mention de « douze mois ».” The surrounding “except that” / “sauf que” supplies exception context, so classification is debatable."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-42-2 is linked for the deemed-disabled lookback expressly adjusted by s. 70.01."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-70p02",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cessation timing carried as definition under the stated convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act sets when the PRDB ceases to be payable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists disability cessation, age 65, and death, matching all clauses."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three statutory cessation events are stated; no further condition is imposed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65 is the express age threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge appears in s. 70.02."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-42-2 is relevant to the stated disability status."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-70p1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The statutory entitlement to reinstatement is encoded as permission, consistent with the available kinds."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Identifies a former disability-pension/PRDB recipient who returned to work."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the two-year recurrence window and marks later subsections as gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Return-to-work cessation and recurrence within two years track s. 70.1(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Two years is the statutory window."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Subject to this section’ supports edges to encoded subsection (2) and unencoded subsections (3)–(10)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined-term link is needed for the reinstatement entitlement."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-70p1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Shall be made’ states a duty on the requester."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The request-making person bears the procedural requirement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes the Minister, regulations, and application of listed s. 60 subsections with modifications."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "A request under s. 70.1 is the stated trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold or amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge labels an incorporation as subjectTo. EN: “Subsections 60(2), (4), (5) and (8) to (12) apply to the request, with any modifications that the circumstances require.” FR: “est assujettie, compte tenu des adaptations nécessaires, aux paragraphes 60(2), (4), (5) et (8) à (12)”. Both say the provisions apply to the request rather than expressly subordinating it; edge kind is questionable."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is required by this procedural rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-74-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision permits an application on the child's behalf."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The child/orphan and eligible person or agency fit the statutory applicant class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks application by the child/orphan or another potential payee under Part II."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Application on behalf of a child/orphan is the statutory scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or threshold occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge appears in s. 74(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is needed for who may apply."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-74-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Commencement computation carried as definition under the stated convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act fixes commencement of approved child/orphan benefits."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers child-benefit paragraph (a), later-of dates, and retroactivity cap; explicitly assigns orphan paragraph (b) to another block."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval is express and recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The twelfth-month threshold is statutory; this corresponds to at most 11 months before the application-receipt month."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Subject to section 62’ is correctly placed on this provision and targets an outside-slice provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is required for these commencement dates."
+        }
+      },
+      "gapCalls": [
+        "Orphan-benefit paragraph (b) is explicitly assigned to cpp-survivor-death; partial scope is visible."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-75-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The payee rule imposes a payment duty."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The encoded actor omits the orphan/eligible-payee class. EN: “or an orphan’s benefit is payable to an orphan of a contributor”; FR: “ou qu’une prestation d’orphelin est payable à un orphelin d’un cotisant”. Section 75(1) covers orphan benefits too."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement narrows the provision to a disabled-contributor's-child benefit and misses the parallel orphan-benefit case. EN: “or an orphan’s benefit is payable to an orphan of a contributor”; FR: “ou qu’une prestation d’orphelin est payable à un orphelin d’un cotisant”. The record does not mark this partial coverage."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Only the child-benefit condition is encoded; the statute also covers an orphan benefit payable to an orphan under 18. EN: “or an orphan’s benefit is payable to an orphan of a contributor and the child or orphan has not reached 18 years of age”; FR: “ou qu’une prestation d’orphelin est payable à un orphelin d’un cotisant, le paiement doit en être fait, si l’enfant ou l’orphelin n’a pas atteint l’âge de dix-huit ans”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "18 is the statutory age threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge appears in s. 75(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is needed for the payee rule."
+        }
+      },
+      "gapCalls": [
+        "Partial orphan-benefit coverage is not named, although the quote itself includes both benefit classes."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CPP-76-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cessation computation carried as definition under the stated convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule concerns cessation of the child's benefit."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement flags para. (e) as partial coverage but omits its limiting scope gate. EN: “if the child is a child as defined in subsection 42(1) by reason of the disabled contributor having had that parenting time or decision-making responsibility”; FR: “qui est un enfant visé par la définition de enfant au paragraphe 42(1), du fait que le cotisant invalide avait à son égard le temps parental ou les responsabilités décisionnelles”. This limits cessation to a child meeting that defined basis."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The triggers and internal limitation are part of the provision statement; no separate external condition is imposed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65 is the express age exception in paragraph (c)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge appears in s. 76(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The statement names s. 42(1) and the regulatory maintenance definition as gaps; no link is encoded."
+        }
+      },
+      "gapCalls": [
+        "Partial paragraph (e) coverage is acknowledged but should name its s. 42(1) scope gate."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "disagreementsWithPriorRuns": [
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-42-2",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-42-2",
+      "field": "conditions",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-44-1-DIS",
+      "field": "actor",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-44-1-DIS",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRunVerdict": "wrong"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-44-1-DIS",
+      "field": "conditions",
+      "thisRun": "contestable",
+      "priorRunVerdict": "wrong"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-44-1-DIS",
+      "field": "overrides",
+      "thisRun": "ok",
+      "priorRunVerdict": "missing"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-44-1-DIS",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRunVerdict": "missing"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-44-2",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRunVerdict": "wrong"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-44-2-2",
+      "field": "statement",
+      "thisRun": "ok",
+      "priorRunVerdict": "missing"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-44-4",
+      "field": "statement",
+      "thisRun": "ok",
+      "priorRunVerdict": "missing"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-56-1",
+      "field": "defLinks",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-56-5",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRunVerdict": "wrong"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-59-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-59-1",
+      "field": "amounts",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-69",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-69",
+      "field": "actor",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-69",
+      "field": "statement",
+      "thisRun": "ok",
+      "priorRunVerdict": "wrong"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-69",
+      "field": "overrides",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70-1",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70-1",
+      "field": "actor",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70-2",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRunVerdict": "missing"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70p01",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70p01",
+      "field": "actor",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70p01",
+      "field": "statement",
+      "thisRun": "ok",
+      "priorRunVerdict": "wrong"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70p01",
+      "field": "overrides",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70p02",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70p02",
+      "field": "actor",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70p1-1",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70p1-1",
+      "field": "actor",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-70p1-2",
+      "field": "overrides",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-74-2",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-74-2",
+      "field": "actor",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-75-1",
+      "field": "actor",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-75-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-75-1",
+      "field": "conditions",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-76-1",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-76-1",
+      "field": "actor",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-76-1",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRunVerdict": "wrong"
+    },
+    {
+      "priorRun": "google-gemini-4-hydrogen-2026-12-10",
+      "rule": "CPP-76-1",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRunVerdict": "missing"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-42-2",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-42-2",
+      "field": "conditions",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-44-1-DIS",
+      "field": "actor",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-44-1-DIS",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-44-1-DIS",
+      "field": "conditions",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-44-1-DIS",
+      "field": "overrides",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-44-1-DIS",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-44-2",
+      "field": "conditions",
+      "thisRun": "ok",
+      "priorRunVerdict": "missing"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-44-2",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-44-4",
+      "field": "statement",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-44-4",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-56-1",
+      "field": "defLinks",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-56-2",
+      "field": "statement",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-56-3",
+      "field": "statement",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-56-5",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRunVerdict": "wrong"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-59-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-59-1",
+      "field": "amounts",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-69",
+      "field": "conditions",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-69",
+      "field": "amounts",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-69",
+      "field": "overrides",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-70-2",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-70p01",
+      "field": "conditions",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-70p01",
+      "field": "amounts",
+      "thisRun": "ok",
+      "priorRunVerdict": "contestable"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-70p01",
+      "field": "overrides",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-74-2",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRunVerdict": "missing"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-75-1",
+      "field": "actor",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-75-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-75-1",
+      "field": "conditions",
+      "thisRun": "wrong",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-76-1",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRunVerdict": "ok"
+    },
+    {
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-11",
+      "rule": "CPP-76-1",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRunVerdict": "missing"
+    }
+  ],
+  "summary": {
+    "fieldVerdictCounts": {
+      "kind": {
+        "ok": 26
+      },
+      "actor": {
+        "ok": 24,
+        "contestable": 1,
+        "wrong": 1
+      },
+      "statement": {
+        "contestable": 5,
+        "ok": 19,
+        "wrong": 2
+      },
+      "conditions": {
+        "contestable": 2,
+        "ok": 23,
+        "wrong": 1
+      },
+      "amounts": {
+        "ok": 25,
+        "wrong": 1
+      },
+      "formula": {
+        "ok": 26
+      },
+      "overrides": {
+        "ok": 23,
+        "contestable": 3
+      },
+      "defLinks": {
+        "ok": 25,
+        "contestable": 1
+      }
+    },
+    "totalNonOkFields": 17,
+    "disagreementCount": 69
+  }
+}

@@ -28,7 +28,8 @@ def rule_BIA_102_1 : Rule :=
     quote := "it is the duty of the trustee to inquire as to the names and addresses of the creditors of a bankrupt",
     formula := none,
     amounts := [("days to send notice", ⟨5, 1⟩), ("days to hold the first meeting", ⟨21, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_102_1_OR : Rule :=
   { id := "BIA-102-1-OR",
@@ -42,7 +43,8 @@ def rule_BIA_102_1_OR : Rule :=
     quote := "the official receiver may, when the official receiver deems it expedient, authorize the meeting to be held at the office of any other official receiver",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_102_1_1 : Rule :=
   { id := "BIA-102-1.1",
@@ -56,7 +58,8 @@ def rule_BIA_102_1_1 : Rule :=
     quote := "may extend the period during which the first meeting of creditors must be held",
     formula := none,
     amounts := [("days, ordinary extension", ⟨10, 1⟩), ("days, extension in special circumstances", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_102_2 : Rule :=
   { id := "BIA-102-2",
@@ -70,7 +73,8 @@ def rule_BIA_102_2 : Rule :=
     quote := "a list of the creditors with claims amounting to twenty-five dollars or more and the amounts of their claims",
     formula := none,
     amounts := [("claim threshold for the list, dollars", ⟨25, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_102_3 : Rule :=
   { id := "BIA-102-3",
@@ -84,7 +88,8 @@ def rule_BIA_102_3 : Rule :=
     quote := "information concerning the financial situation of the bankrupt and the obligation of the bankrupt, if any, to make payments required under section 68 to the estate of the bankrupt",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_102_4 : Rule :=
   { id := "BIA-102-4",
@@ -98,7 +103,8 @@ def rule_BIA_102_4 : Rule :=
     quote := "be published in a local newspaper by the trustee",
     formula := none,
     amounts := [("days before the first meeting, at least", ⟨5, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_102_5 : Rule :=
   { id := "BIA-102-5",
@@ -112,7 +118,8 @@ def rule_BIA_102_5 : Rule :=
     quote := "The purpose of the first meeting of creditors shall be to consider the affairs of the bankrupt",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_103_1 : Rule :=
   { id := "BIA-103-1",
@@ -126,7 +133,8 @@ def rule_BIA_103_1 : Rule :=
     quote := "The trustee may at any time call a meeting of creditors and he shall do so when directed by the court",
     formula := none,
     amounts := [("per cent of creditors in number", ⟨25, 1⟩), ("per cent of proved claims in value", ⟨25, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_103_2 : Rule :=
   { id := "BIA-103-2",
@@ -140,7 +148,8 @@ def rule_BIA_103_2 : Rule :=
     quote := "A meeting of the creditors may be convened by a majority of the inspectors at any time",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_104_1 : Rule :=
   { id := "BIA-104-1",
@@ -154,7 +163,8 @@ def rule_BIA_104_1 : Rule :=
     quote := "Meetings of creditors other than the first shall be called by sending a notice of the time and place of the meeting together with an agenda",
     formula := none,
     amounts := [("days before the meeting, at least", ⟨5, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_104_2 : Rule :=
   { id := "BIA-104-2",
@@ -170,21 +180,38 @@ def rule_BIA_104_2 : Rule :=
     quote := "notice of any meeting or of any proceeding need not be given to any creditors other than those who have proved their claims",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
-def rule_BIA_105_1 : Rule :=
-  { id := "BIA-105-1",
+def rule_BIA_105_1A : Rule :=
+  { id := "BIA-105-1A",
     provision := "105(1)",
     sectionLabel := "105",
-    kind := .power,
-    actor := "the official receiver or its nominee",
-    statement := "The official receiver or its nominee chairs the first meeting and decides questions and disputes arising at it; any creditor may appeal a decision to the court.",
+    kind := .duty,
+    actor := "the official receiver or his nominee",
+    statement := "The official receiver or his nominee shall chair the first meeting of creditors and decide any questions or disputes arising at the meeting.",
     conditions := ["At the first meeting of creditors"],
     overrides := [],
     quote := "shall be the chair at the first meeting of creditors and shall decide any questions or disputes arising at the meeting",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
+
+def rule_BIA_105_1B : Rule :=
+  { id := "BIA-105-1B",
+    provision := "105(1)",
+    sectionLabel := "105",
+    kind := .permission,
+    actor := "any creditor",
+    statement := "Any creditor may appeal to the court from any decision of the chair on a question or dispute arising at the first meeting of creditors.",
+    conditions := ["Where the chair makes a decision on any question or dispute arising at the first meeting of creditors"],
+    overrides := [],
+    quote := "from any such decision any creditor may appeal to the court",
+    formula := none,
+    amounts := [],
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_105_2 : Rule :=
   { id := "BIA-105-2",
@@ -198,7 +225,8 @@ def rule_BIA_105_2 : Rule :=
     quote := "the trustee shall be the chair unless by resolution at the meeting some other person is appointed",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_105_3 : Rule :=
   { id := "BIA-105-3",
@@ -212,7 +240,8 @@ def rule_BIA_105_3 : Rule :=
     quote := "shall, in the case of a tie, have a second or casting vote",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_105_4 : Rule :=
   { id := "BIA-105-4",
@@ -226,7 +255,8 @@ def rule_BIA_105_4 : Rule :=
     quote := "cause minutes of the proceedings at the meeting to be prepared",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_105_5 : Rule :=
   { id := "BIA-105-5",
@@ -243,7 +273,8 @@ def rule_BIA_105_5 : Rule :=
     quote := "are valid, notwithstanding that some creditors had not received notice",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_106_1 : Rule :=
   { id := "BIA-106-1",
@@ -257,7 +288,8 @@ def rule_BIA_106_1 : Rule :=
     quote := "One creditor entitled to vote, or the representative of such a creditor, constitutes a quorum for a meeting of creditors.",
     formula := none,
     amounts := [("creditors for a quorum", ⟨1, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_106_2_a : Rule :=
   { id := "BIA-106-2-a",
@@ -273,7 +305,8 @@ def rule_BIA_106_2_a : Rule :=
     quote := "the appointment of the trustee shall be deemed to be confirmed",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_106_2_b : Rule :=
   { id := "BIA-106-2-b",
@@ -287,7 +320,8 @@ def rule_BIA_106_2_b : Rule :=
     quote := "the chair shall adjourn the meeting",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_106_2_1 : Rule :=
   { id := "BIA-106-2.1",
@@ -301,7 +335,8 @@ def rule_BIA_106_2_1 : Rule :=
     quote := "the chair shall adjourn the meeting to such time and place as the chair fixes",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_106_3 : Rule :=
   { id := "BIA-106-3",
@@ -315,7 +350,8 @@ def rule_BIA_106_3 : Rule :=
     quote := "may with the consent of the meeting adjourn the meeting from time to time",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_107 : Rule :=
   { id := "BIA-107",
@@ -331,7 +367,8 @@ def rule_BIA_107 : Rule :=
     quote := "be in the discretion of the court",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_108_1 : Rule :=
   { id := "BIA-108-1",
@@ -345,7 +382,8 @@ def rule_BIA_108_1 : Rule :=
     quote := "has power to admit or reject a proof of claim for the purpose of voting",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := some (ClaimProofCond.useIsVoting) }
 
 def rule_BIA_108_2 : Rule :=
   { id := "BIA-108-2",
@@ -361,7 +399,8 @@ def rule_BIA_108_2 : Rule :=
     quote := "accept any letter or printed matter transmitted by any form or mode of telecommunication as proof of the claim of a creditor",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := some (ClaimProofCond.useIsVoting) }
 
 def rule_BIA_108_3 : Rule :=
   { id := "BIA-108-3",
@@ -375,7 +414,8 @@ def rule_BIA_108_3 : Rule :=
     quote := "he shall mark the proof as objected to and allow the creditor to vote",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := some (ClaimProofCond.chairInDoubtAboutAdmission) }
 
 def rule_BIA_109_1 : Rule :=
   { id := "BIA-109-1",
@@ -389,7 +429,8 @@ def rule_BIA_109_1 : Rule :=
     quote := "A person is not entitled to vote as a creditor at any meeting of creditors unless the person has duly proved a claim provable in bankruptcy",
     formula := none,
     amounts := [],
-    defLinks := ["BIA-121-1"] }
+    defLinks := ["BIA-121-1"],
+    claimProofCond := none }
 
 def rule_BIA_109_2 : Rule :=
   { id := "BIA-109-2",
@@ -403,7 +444,8 @@ def rule_BIA_109_2 : Rule :=
     quote := "A creditor may vote either in person or by proxy.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_109_3 : Rule :=
   { id := "BIA-109-3",
@@ -417,7 +459,8 @@ def rule_BIA_109_3 : Rule :=
     quote := "A proxy is not invalid merely because it is in the form of a letter or printed matter",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_109_4 : Rule :=
   { id := "BIA-109-4",
@@ -431,7 +474,8 @@ def rule_BIA_109_4 : Rule :=
     quote := "A debtor may not be appointed a proxyholder to vote at any meeting of the debtor’s creditors.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_109_5 : Rule :=
   { id := "BIA-109-5",
@@ -445,7 +489,8 @@ def rule_BIA_109_5 : Rule :=
     quote := "A corporation may vote by an authorized proxyholder at meetings of creditors.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_109_6 : Rule :=
   { id := "BIA-109-6",
@@ -459,7 +504,8 @@ def rule_BIA_109_6 : Rule :=
     quote := "the chair shall redetermine the outcome by excluding the creditor’s vote",
     formula := none,
     amounts := [("years before the initial bankruptcy event", ⟨1, 1⟩), ("days to apply to the court", ⟨10, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_109_6_C : Rule :=
   { id := "BIA-109-6-C",
@@ -473,7 +519,8 @@ def rule_BIA_109_6_C : Rule :=
     quote := "considers it appropriate to include the creditor’s vote and determines another outcome",
     formula := none,
     amounts := [("days to apply to the court", ⟨10, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_110_1 : Rule :=
   { id := "BIA-110-1",
@@ -487,7 +534,8 @@ def rule_BIA_110_1 : Rule :=
     quote := "No person is entitled to vote on a claim acquired after the date of bankruptcy in respect of a debtor unless the entire claim is acquired.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_110_2 : Rule :=
   { id := "BIA-110-2",
@@ -503,7 +551,8 @@ def rule_BIA_110_2 : Rule :=
     quote := "Subsection (1) does not apply to persons acquiring notes, bills or other securities on which they are liable.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_111 : Rule :=
   { id := "BIA-111",
@@ -517,7 +566,8 @@ def rule_BIA_111 : Rule :=
     quote := "A creditor shall not vote in respect of any claim on or secured by a current bill of exchange or promissory note held by him",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_112 : Rule :=
   { id := "BIA-112",
@@ -531,7 +581,8 @@ def rule_BIA_112 : Rule :=
     quote := "he is entitled to vote only in respect of the balance, if any, due to him, after deducting the value of his security",
     formula := some (Expr.excess (Expr.var "securedClaim") (Expr.var "assessedValue")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_113_1 : Rule :=
   { id := "BIA-113-1",
@@ -545,7 +596,8 @@ def rule_BIA_113_1 : Rule :=
     quote := "the trustee may vote as a creditor at any meeting of creditors",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_113_2 : Rule :=
   { id := "BIA-113-2",
@@ -561,7 +613,8 @@ def rule_BIA_113_2 : Rule :=
     quote := "shall not be counted in respect of any resolution affecting the remuneration or conduct of the trustee",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_113_3 : Rule :=
   { id := "BIA-113-3",
@@ -575,7 +628,8 @@ def rule_BIA_113_3 : Rule :=
     quote := "persons are not entitled to vote on the appointment of a trustee",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_114_1 : Rule :=
   { id := "BIA-114-1",
@@ -589,7 +643,8 @@ def rule_BIA_114_1 : Rule :=
     quote := "shall be admitted in evidence without further proof",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_114_2 : Rule :=
   { id := "BIA-114-2",
@@ -606,7 +661,8 @@ def rule_BIA_114_2 : Rule :=
     quote := "shall be deemed to have been duly convened and held",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_115 : Rule :=
   { id := "BIA-115",
@@ -622,7 +678,8 @@ def rule_BIA_115 : Rule :=
     quote := "the votes of a creditor shall be calculated by counting one vote for each dollar of every claim of the creditor that is not disallowed",
     formula := none,
     amounts := [("votes per dollar of claim", ⟨1, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_115_1 : Rule :=
   { id := "BIA-115.1",
@@ -636,7 +693,8 @@ def rule_BIA_115_1 : Rule :=
     quote := "the court may make any order that it considers appropriate",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_116_1 : Rule :=
   { id := "BIA-116-1",
@@ -650,7 +708,8 @@ def rule_BIA_116_1 : Rule :=
     quote := "the creditors shall, by resolution, appoint up to five inspectors of the estate of the bankrupt or agree not to appoint any inspectors",
     formula := none,
     amounts := [("inspectors, at most", ⟨5, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_116_2 : Rule :=
   { id := "BIA-116-2",
@@ -664,7 +723,8 @@ def rule_BIA_116_2 : Rule :=
     quote := "No person is eligible to be appointed or to act as an inspector who is a party to any contested action or proceedings by or against the estate of the bankrupt.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_116_3 : Rule :=
   { id := "BIA-116-3",
@@ -678,7 +738,8 @@ def rule_BIA_116_3 : Rule :=
     quote := "The powers of the inspectors may be exercised by a majority of them.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_116_4 : Rule :=
   { id := "BIA-116-4",
@@ -692,7 +753,8 @@ def rule_BIA_116_4 : Rule :=
     quote := "may fill any vacancy on the board of inspectors",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_116_5 : Rule :=
   { id := "BIA-116-5",
@@ -706,7 +768,8 @@ def rule_BIA_116_5 : Rule :=
     quote := "revoke the appointment of any inspector and appoint another in his stead",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_117_1 : Rule :=
   { id := "BIA-117-1",
@@ -720,7 +783,8 @@ def rule_BIA_117_1 : Rule :=
     quote := "he shall do so when requested in writing by a majority of the inspectors",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_117_1_1 : Rule :=
   { id := "BIA-117-1.1",
@@ -736,7 +800,8 @@ def rule_BIA_117_1_1 : Rule :=
     quote := "is deemed for the purpose of this Act to be present at that meeting",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_117_2 : Rule :=
   { id := "BIA-117-2",
@@ -750,7 +815,8 @@ def rule_BIA_117_2 : Rule :=
     quote := "it shall be resolved by the trustee, unless it concerns his personal conduct or interest",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_118 : Rule :=
   { id := "BIA-118",
@@ -764,7 +830,8 @@ def rule_BIA_118 : Rule :=
     quote := "the trustee shall call a meeting of the creditors for the purpose of substituting other inspectors",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_119_1 : Rule :=
   { id := "BIA-119-1",
@@ -781,7 +848,8 @@ def rule_BIA_119_1 : Rule :=
     quote := "shall in case of conflict be deemed to override any directions given by the inspectors",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_119_2 : Rule :=
   { id := "BIA-119-2",
@@ -795,7 +863,8 @@ def rule_BIA_119_2 : Rule :=
     quote := "the court may revoke or vary any act or decision of the inspectors",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_120_1 : Rule :=
   { id := "BIA-120-1",
@@ -809,7 +878,8 @@ def rule_BIA_120_1 : Rule :=
     quote := "No inspector is, directly or indirectly, capable of purchasing or acquiring for himself or for another any of the property of the estate",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_120_2 : Rule :=
   { id := "BIA-120-2",
@@ -823,7 +893,8 @@ def rule_BIA_120_2 : Rule :=
     quote := "No defect or irregularity in the appointment of an inspector vitiates any act done by him in good faith.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_120_3 : Rule :=
   { id := "BIA-120-3",
@@ -839,7 +910,8 @@ def rule_BIA_120_3 : Rule :=
     quote := "the inspectors shall from time to time verify the bank balance of the estate",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_120_4 : Rule :=
   { id := "BIA-120-4",
@@ -853,7 +925,8 @@ def rule_BIA_120_4 : Rule :=
     quote := "the inspectors shall satisfy themselves that all the property has been accounted for",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_120_5 : Rule :=
   { id := "BIA-120-5",
@@ -867,7 +940,8 @@ def rule_BIA_120_5 : Rule :=
     quote := "may be repaid actual and necessary travel expenses incurred in relation to the performance of the inspector’s duties",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_120_6 : Rule :=
   { id := "BIA-120-6",
@@ -881,7 +955,8 @@ def rule_BIA_120_6 : Rule :=
     quote := "may be allowed a special fee for those services, subject to approval of the court",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_121_1 : Rule :=
   { id := "BIA-121-1",
@@ -897,7 +972,8 @@ def rule_BIA_121_1 : Rule :=
     quote := "shall be deemed to be claims provable in proceedings under this Act",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_121_2 : Rule :=
   { id := "BIA-121-2",
@@ -911,7 +987,8 @@ def rule_BIA_121_2 : Rule :=
     quote := "shall be made in accordance with section 135",
     formula := none,
     amounts := [],
-    defLinks := ["BIA-121-1"] }
+    defLinks := ["BIA-121-1"],
+    claimProofCond := none }
 
 def rule_BIA_121_3 : Rule :=
   { id := "BIA-121-3",
@@ -925,7 +1002,8 @@ def rule_BIA_121_3 : Rule :=
     quote := "deducting only thereout a rebate of interest at the rate of five per cent per annum",
     formula := none,
     amounts := [("rebate of interest, per cent a year", ⟨5, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_121_4 : Rule :=
   { id := "BIA-121-4",
@@ -939,7 +1017,8 @@ def rule_BIA_121_4 : Rule :=
     quote := "is a claim provable under this Act",
     formula := none,
     amounts := [],
-    defLinks := ["BIA-121-1"] }
+    defLinks := ["BIA-121-1"],
+    claimProofCond := none }
 
 def rule_BIA_122_1 : Rule :=
   { id := "BIA-122-1",
@@ -953,7 +1032,8 @@ def rule_BIA_122_1 : Rule :=
     quote := "provable in the bankruptcy for the full amount of the claims less any dividends paid thereon pursuant to the proposal",
     formula := some (Expr.sub (Expr.var "claimUnderProposal") (Expr.var "proposalDividendsPaid")),
     amounts := [],
-    defLinks := ["BIA-121-1"] }
+    defLinks := ["BIA-121-1"],
+    claimProofCond := none }
 
 def rule_BIA_122_2 : Rule :=
   { id := "BIA-122-2",
@@ -967,7 +1047,8 @@ def rule_BIA_122_2 : Rule :=
     quote := "the creditor may prove interest at a rate not exceeding five per cent per annum to the date of the bankruptcy",
     formula := none,
     amounts := [("interest, per cent a year, at most", ⟨5, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_123 : Rule :=
   { id := "BIA-123",
@@ -981,7 +1062,8 @@ def rule_BIA_123 : Rule :=
     quote := "shall not prevent proof, in respect of the contracts, against the properties respectively liable on the contracts",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_124_1 : Rule :=
   { id := "BIA-124-1",
@@ -995,7 +1077,8 @@ def rule_BIA_124_1 : Rule :=
     quote := "Every creditor shall prove his claim, and a creditor who does not prove his claim is not entitled to share in any distribution",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := some (ClaimProofCond.entitledToDistribution) }
 
 def rule_BIA_124_2 : Rule :=
   { id := "BIA-124-2",
@@ -1009,7 +1092,8 @@ def rule_BIA_124_2 : Rule :=
     quote := "A claim shall be proved by delivering to the trustee a proof of claim in the prescribed form.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := some (ClaimProofCond.proofDeliveredInPrescribedForm) }
 
 def rule_BIA_124_3 : Rule :=
   { id := "BIA-124-3",
@@ -1023,7 +1107,8 @@ def rule_BIA_124_3 : Rule :=
     quote := "The proof of claim may be made by the creditor himself or by a person authorized by him on behalf of the creditor",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := some (ClaimProofCond.representativeRequirementMet) }
 
 def rule_BIA_124_4 : Rule :=
   { id := "BIA-124-4",
@@ -1037,7 +1122,8 @@ def rule_BIA_124_4 : Rule :=
     quote := "The proof of claim shall contain or refer to a statement of account showing the particulars of the claim",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := some (ClaimProofCond.proofEvidenceComplete) }
 
 def rule_BIA_125 : Rule :=
   { id := "BIA-125",
@@ -1051,7 +1137,8 @@ def rule_BIA_125 : Rule :=
     quote := "the court may, in addition to any other penalty provided in this Act, disallow the claim in whole or in part",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_126_1 : Rule :=
   { id := "BIA-126-1",
@@ -1065,7 +1152,8 @@ def rule_BIA_126_1 : Rule :=
     quote := "Every creditor who has filed a proof of claim is entitled to see and examine the proofs of other creditors.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_126_2 : Rule :=
   { id := "BIA-126-2",
@@ -1079,7 +1167,8 @@ def rule_BIA_126_2 : Rule :=
     quote := "may be made in one proof by the bankrupt",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_127_1 : Rule :=
   { id := "BIA-127-1",
@@ -1093,7 +1182,8 @@ def rule_BIA_127_1 : Rule :=
     quote := "he may prove the balance due to him after deducting the net amount realized",
     formula := some (Expr.excess (Expr.var "securedClaim") (Expr.var "netRealized")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_127_2 : Rule :=
   { id := "BIA-127-2",
@@ -1107,7 +1197,8 @@ def rule_BIA_127_2 : Rule :=
     quote := "he may prove his whole claim",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_128_1 : Rule :=
   { id := "BIA-128-1",
@@ -1121,7 +1212,8 @@ def rule_BIA_128_1 : Rule :=
     quote := "require any person to file, in the prescribed form and manner, a proof of the security",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_128_1_1 : Rule :=
   { id := "BIA-128-1.1",
@@ -1135,7 +1227,8 @@ def rule_BIA_128_1_1 : Rule :=
     quote := "the trustee may thereupon, with leave of the court, sell or dispose of any property that was subject to the security, free of that security",
     formula := none,
     amounts := [("days to file a proof of security", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_128_2 : Rule :=
   { id := "BIA-128-2",
@@ -1149,7 +1242,8 @@ def rule_BIA_128_2 : Rule :=
     quote := "A creditor is entitled to receive a dividend in respect only of the balance due to him after deducting the assessed value of his security.",
     formula := some (Expr.excess (Expr.var "securedClaim") (Expr.var "assessedValue")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_128_3 : Rule :=
   { id := "BIA-128-3",
@@ -1163,7 +1257,8 @@ def rule_BIA_128_3 : Rule :=
     quote := "The trustee may redeem a security on payment to the secured creditor of the debt or the value of the security as assessed",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_129_1 : Rule :=
   { id := "BIA-129-1",
@@ -1177,7 +1272,8 @@ def rule_BIA_129_1 : Rule :=
     quote := "the trustee may require that the property the security comprises be offered for sale",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_129_2 : Rule :=
   { id := "BIA-129-2",
@@ -1191,7 +1287,8 @@ def rule_BIA_129_2 : Rule :=
     quote := "the creditor or the trustee on behalf of the estate may bid or purchase",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_129_4 : Rule :=
   { id := "BIA-129-4",
@@ -1205,7 +1302,8 @@ def rule_BIA_129_4 : Rule :=
     quote := "The costs and expenses of a sale made under this section are in the discretion of the court.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_130 : Rule :=
   { id := "BIA-130",
@@ -1222,7 +1320,8 @@ def rule_BIA_130 : Rule :=
     quote := "the creditor may, by notice in writing, require the trustee to elect whether he will exercise the power of redeeming the security or requiring it to be realized",
     formula := none,
     amounts := [("months to elect", ⟨1, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_131 : Rule :=
   { id := "BIA-131",
@@ -1238,7 +1337,8 @@ def rule_BIA_131 : Rule :=
     quote := "shall be treated in all respects as an amended valuation made by the creditor",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_132_1 : Rule :=
   { id := "BIA-132-1",
@@ -1252,7 +1352,8 @@ def rule_BIA_132_1 : Rule :=
     quote := "a creditor may at any time amend the valuation and proof",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_132_2 : Rule :=
   { id := "BIA-132-2",
@@ -1266,7 +1367,8 @@ def rule_BIA_132_2 : Rule :=
     quote := "shall be made at the cost of the creditor and on such terms as the court orders",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_132_3_a : Rule :=
   { id := "BIA-132-3-a",
@@ -1280,7 +1382,8 @@ def rule_BIA_132_3_a : Rule :=
     quote := "shall forthwith repay any surplus dividend that he may have received in excess of that to which he would have been entitled on the amended valuation",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_132_3_b : Rule :=
   { id := "BIA-132-3-b",
@@ -1294,7 +1397,8 @@ def rule_BIA_132_3_b : Rule :=
     quote := "is entitled to be paid out of any money for the time being available for dividend",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_133 : Rule :=
   { id := "BIA-133",
@@ -1308,7 +1412,8 @@ def rule_BIA_133 : Rule :=
     quote := "he shall be excluded from any dividend",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_134 : Rule :=
   { id := "BIA-134",
@@ -1324,7 +1429,8 @@ def rule_BIA_134 : Rule :=
     quote := "a creditor shall in no case receive more than one hundred cents on the dollar and interest as provided by this Act",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_135_1 : Rule :=
   { id := "BIA-135-1",
@@ -1338,7 +1444,8 @@ def rule_BIA_135_1 : Rule :=
     quote := "The trustee shall examine every proof of claim or proof of security and the grounds therefor",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_135_1_1 : Rule :=
   { id := "BIA-135-1.1",
@@ -1356,7 +1463,8 @@ def rule_BIA_135_1_1 : Rule :=
     quote := "the claim is thereafter, subject to this section, deemed a proved claim to the amount of its valuation",
     formula := none,
     amounts := [],
-    defLinks := ["BIA-121-1"] }
+    defLinks := ["BIA-121-1"],
+    claimProofCond := none }
 
 def rule_BIA_135_2 : Rule :=
   { id := "BIA-135-2",
@@ -1370,7 +1478,8 @@ def rule_BIA_135_2 : Rule :=
     quote := "The trustee may disallow, in whole or in part,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_135_3 : Rule :=
   { id := "BIA-135-3",
@@ -1384,7 +1493,8 @@ def rule_BIA_135_3 : Rule :=
     quote := "a notice in the prescribed form setting out the reasons for the determination or disallowance",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_135_4 : Rule :=
   { id := "BIA-135-4",
@@ -1398,7 +1508,8 @@ def rule_BIA_135_4 : Rule :=
     quote := "is final and conclusive unless, within a thirty day period after the service of the notice",
     formula := none,
     amounts := [("days to appeal", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_135_5 : Rule :=
   { id := "BIA-135-5",
@@ -1412,7 +1523,8 @@ def rule_BIA_135_5 : Rule :=
     quote := "The court may expunge or reduce a proof of claim or a proof of security",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1 : Rule :=
   { id := "BIA-136-1",
@@ -1428,7 +1540,8 @@ def rule_BIA_136_1 : Rule :=
     quote := "the proceeds realized from the property of a bankrupt shall be applied in priority of payment as follows",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_a : Rule :=
   { id := "BIA-136-1-a",
@@ -1442,7 +1555,8 @@ def rule_BIA_136_1_a : Rule :=
     quote := "the reasonable funeral and testamentary expenses incurred by the legal representative",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_b : Rule :=
   { id := "BIA-136-1-b",
@@ -1456,7 +1570,8 @@ def rule_BIA_136_1_b : Rule :=
     quote := "the costs of administration, in the following order",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_c : Rule :=
   { id := "BIA-136-1-c",
@@ -1470,7 +1585,8 @@ def rule_BIA_136_1_c : Rule :=
     quote := "the levy payable under section 147",
     formula := none,
     amounts := [],
-    defLinks := ["BIA-147-1"] }
+    defLinks := ["BIA-147-1"],
+    claimProofCond := none }
 
 def rule_BIA_136_1_d : Rule :=
   { id := "BIA-136-1-d",
@@ -1484,7 +1600,8 @@ def rule_BIA_136_1_d : Rule :=
     quote := "the amount of any wages, salaries, commissions, compensation or disbursements referred to in sections 81.3 and 81.4 that was not paid",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_d_01 : Rule :=
   { id := "BIA-136-1-d.01",
@@ -1498,7 +1615,8 @@ def rule_BIA_136_1_d_01 : Rule :=
     quote := "the amount equal to the difference a secured creditor would have received but for the operation of sections 81.3 and 81.4 and the amount actually received by the secured creditor",
     formula := some (Expr.sub (Expr.var "wouldHaveReceived") (Expr.var "actuallyReceived")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_d_02 : Rule :=
   { id := "BIA-136-1-d.02",
@@ -1512,7 +1630,8 @@ def rule_BIA_136_1_d_02 : Rule :=
     quote := "the amount equal to the difference a secured creditor would have received but for the operation of sections 81.5 and 81.6 and the amount actually received by the secured creditor",
     formula := some (Expr.sub (Expr.var "wouldHaveReceived") (Expr.var "actuallyReceived")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_d_1 : Rule :=
   { id := "BIA-136-1-d.1",
@@ -1526,7 +1645,8 @@ def rule_BIA_136_1_d_1 : Rule :=
     quote := "for periodic amounts accrued in the year before the date of the bankruptcy that are payable, plus any lump sum amount that is payable",
     formula := none,
     amounts := [("years of periodic amounts", ⟨1, 1⟩)],
-    defLinks := ["BIA-121-4"] }
+    defLinks := ["BIA-121-4"],
+    claimProofCond := none }
 
 def rule_BIA_136_1_e : Rule :=
   { id := "BIA-136-1-e",
@@ -1540,7 +1660,8 @@ def rule_BIA_136_1_e : Rule :=
     quote := "but not exceeding the value of the interest",
     formula := some (Expr.lesser (Expr.var "municipalTaxes") (Expr.var "declaredValue")),
     amounts := [("years before the bankruptcy", ⟨2, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_f : Rule :=
   { id := "BIA-136-1-f",
@@ -1554,7 +1675,8 @@ def rule_BIA_136_1_f : Rule :=
     quote := "but the total amount so payable shall not exceed the realization from the property on the premises under lease",
     formula := some (Expr.lesser (Expr.add (Expr.var "arrearsRent") (Expr.var "acceleratedRent")) (Expr.var "realizationOnPremises")),
     amounts := [("months of arrears", ⟨3, 1⟩), ("months of accelerated rent, at most", ⟨3, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_g : Rule :=
   { id := "BIA-136-1-g",
@@ -1568,7 +1690,8 @@ def rule_BIA_136_1_g : Rule :=
     quote := "but only to the extent of the realization from the property exigible thereunder",
     formula := some (Expr.lesser (Expr.var "costs70_2") (Expr.var "realizationExigible")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_h : Rule :=
   { id := "BIA-136-1-h",
@@ -1582,7 +1705,8 @@ def rule_BIA_136_1_h : Rule :=
     quote := "all indebtedness of the bankrupt under any Act respecting workers’ compensation",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_i : Rule :=
   { id := "BIA-136-1-i",
@@ -1596,7 +1720,8 @@ def rule_BIA_136_1_i : Rule :=
     quote := "but only to the extent of moneys received from persons guaranteeing the bankrupt against damages resulting from those injuries",
     formula := some (Expr.lesser (Expr.var "injuryClaims") (Expr.var "guarantorMoneys")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_1_j : Rule :=
   { id := "BIA-136-1-j",
@@ -1612,7 +1737,8 @@ def rule_BIA_136_1_j : Rule :=
     quote := "rateably notwithstanding any statutory preference to the contrary",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_2 : Rule :=
   { id := "BIA-136-2",
@@ -1626,7 +1752,8 @@ def rule_BIA_136_2 : Rule :=
     quote := "payment in accordance with subsection (1) shall be made as soon as funds are available for the purpose",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_136_3 : Rule :=
   { id := "BIA-136-3",
@@ -1642,7 +1769,8 @@ def rule_BIA_136_3 : Rule :=
     quote := "is entitled to rank as an unsecured creditor for any balance of claim due him",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_137_1 : Rule :=
   { id := "BIA-137-1",
@@ -1658,7 +1786,8 @@ def rule_BIA_137_1 : Rule :=
     quote := "is not entitled to claim a dividend in respect of a claim arising out of that transaction until all claims of the other creditors have been satisfied",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_139 : Rule :=
   { id := "BIA-139",
@@ -1674,7 +1803,8 @@ def rule_BIA_139 : Rule :=
     quote := "the lender of the money is not entitled to recover anything in respect of the loan until the claims of all other creditors of the borrower have been satisfied",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_140 : Rule :=
   { id := "BIA-140",
@@ -1690,7 +1820,8 @@ def rule_BIA_140 : Rule :=
     quote := "no officer or director thereof is entitled to have his claim preferred as provided by section 136",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_140_1 : Rule :=
   { id := "BIA-140.1",
@@ -1706,7 +1837,8 @@ def rule_BIA_140_1 : Rule :=
     quote := "A creditor is not entitled to a dividend in respect of an equity claim until all claims that are not equity claims have been satisfied.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_141 : Rule :=
   { id := "BIA-141",
@@ -1725,7 +1857,8 @@ def rule_BIA_141 : Rule :=
     quote := "all claims proved in a bankruptcy shall be paid rateably",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_142_1 : Rule :=
   { id := "BIA-142-1",
@@ -1739,7 +1872,8 @@ def rule_BIA_142_1 : Rule :=
     quote := "their joint property shall be applicable in the first instance in payment of their joint debts",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_142_2 : Rule :=
   { id := "BIA-142-2",
@@ -1753,7 +1887,8 @@ def rule_BIA_142_2 : Rule :=
     quote := "it shall be dealt with as part of the joint property",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_142_3 : Rule :=
   { id := "BIA-142-3",
@@ -1767,7 +1902,8 @@ def rule_BIA_142_3 : Rule :=
     quote := "in proportion to the right and interest of each partner in the joint property",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_142_4 : Rule :=
   { id := "BIA-142-4",
@@ -1781,7 +1917,8 @@ def rule_BIA_142_4 : Rule :=
     quote := "shall only rank on the other estate or estates after all the creditors of the other estate or estates have been paid in full",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_142_5 : Rule :=
   { id := "BIA-142-5",
@@ -1795,7 +1932,8 @@ def rule_BIA_142_5 : Rule :=
     quote := "the trustee may pay such costs as cannot be paid out of the joint property out of the separate property of the bankrupts",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_143 : Rule :=
   { id := "BIA-143",
@@ -1809,7 +1947,8 @@ def rule_BIA_143 : Rule :=
     quote := "it shall be applied in payment of interest from the date of the bankruptcy at the rate of five per cent per annum",
     formula := none,
     amounts := [("interest, per cent a year", ⟨5, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_144 : Rule :=
   { id := "BIA-144",
@@ -1823,7 +1962,8 @@ def rule_BIA_144 : Rule :=
     quote := "is entitled to any surplus remaining after payment in full of the bankrupt’s creditors",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_145 : Rule :=
   { id := "BIA-145",
@@ -1839,7 +1979,8 @@ def rule_BIA_145 : Rule :=
     quote := "Nothing in this Act affects the right afforded by provincial statute",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_146 : Rule :=
   { id := "BIA-146",
@@ -1857,7 +1998,8 @@ def rule_BIA_146 : Rule :=
     quote := "the rights of lessors are to be determined according to the law of the province in which the leased premises are situated",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_147_1 : Rule :=
   { id := "BIA-147-1",
@@ -1871,7 +2013,8 @@ def rule_BIA_147_1 : Rule :=
     quote := "a levy on all payments, except the costs referred to in subsection 70(2)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_147_2 : Rule :=
   { id := "BIA-147-2",
@@ -1885,7 +2028,8 @@ def rule_BIA_147_2 : Rule :=
     quote := "shall be charged proportionately against all payments and deducted therefrom by the trustee before payment is made",
     formula := some (Expr.mul (Expr.var "levyRate") (Expr.var "payment")),
     amounts := [],
-    defLinks := ["BIA-147-1"] }
+    defLinks := ["BIA-147-1"],
+    claimProofCond := none }
 
 def rule_BIA_148_1 : Rule :=
   { id := "BIA-148-1",
@@ -1899,7 +2043,8 @@ def rule_BIA_148_1 : Rule :=
     quote := "the trustee shall, from time to time as required by the inspectors, declare and distribute dividends among the unsecured creditors entitled thereto",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_148_2 : Rule :=
   { id := "BIA-148-2",
@@ -1913,7 +2058,8 @@ def rule_BIA_148_2 : Rule :=
     quote := "the trustee shall retain sufficient funds to provide for payment thereof in the event that the claim is admitted",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_148_3 : Rule :=
   { id := "BIA-148-3",
@@ -1927,7 +2073,8 @@ def rule_BIA_148_3 : Rule :=
     quote := "No action for a dividend lies against the trustee",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_148_3_C : Rule :=
   { id := "BIA-148-3-C",
@@ -1943,7 +2090,8 @@ def rule_BIA_148_3_C : Rule :=
     quote := "the court may, on the application of any creditor, order him to pay it",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_149_1 : Rule :=
   { id := "BIA-149-1",
@@ -1957,7 +2105,8 @@ def rule_BIA_149_1 : Rule :=
     quote := "The trustee may, after the first meeting of the creditors, send a notice",
     formula := none,
     amounts := [("days to prove after the notice", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_149_2 : Rule :=
   { id := "BIA-149-2",
@@ -1973,7 +2122,8 @@ def rule_BIA_149_2 : Rule :=
     quote := "the claim of that person shall, notwithstanding anything in this Act, be excluded from all share in any dividend",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_149_2_T : Rule :=
   { id := "BIA-149-2-T",
@@ -1989,7 +2139,8 @@ def rule_BIA_149_2_T : Rule :=
     quote := "the time for filing the claim shall thereupon be extended to three months or such further time as the court may allow",
     formula := none,
     amounts := [("months to file", ⟨3, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_149_3 : Rule :=
   { id := "BIA-149-3",
@@ -2005,7 +2156,8 @@ def rule_BIA_149_3 : Rule :=
     quote := "a claim may be filed for an amount payable under the following Acts or provisions within the time limit referred to in subsection (2)",
     formula := none,
     amounts := [("months after the return or evidence", ⟨3, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_149_4 : Rule :=
   { id := "BIA-149-4",
@@ -2019,7 +2171,8 @@ def rule_BIA_149_4 : Rule :=
     quote := "no dividend is to be declared until the expiry of three months after the trustee has filed all returns that the trustee is required to file",
     formula := none,
     amounts := [("months after filing returns", ⟨3, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_150 : Rule :=
   { id := "BIA-150",
@@ -2033,7 +2186,8 @@ def rule_BIA_150 : Rule :=
     quote := "is entitled on proof of his claim to be paid, out of any money for the time being in the hands of the trustee",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_151 : Rule :=
   { id := "BIA-151",
@@ -2049,7 +2203,8 @@ def rule_BIA_151 : Rule :=
     quote := "he shall prepare a final statement of receipts and disbursements and dividend sheet",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_152_1 : Rule :=
   { id := "BIA-152-1",
@@ -2063,7 +2218,8 @@ def rule_BIA_152_1 : Rule :=
     quote := "The trustee’s final statement of receipts and disbursements shall contain",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_152_2 : Rule :=
   { id := "BIA-152-2",
@@ -2077,7 +2233,8 @@ def rule_BIA_152_2 : Rule :=
     quote := "together with the dividend sheet shall be submitted to the inspectors for their approval",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_152_3 : Rule :=
   { id := "BIA-152-3",
@@ -2091,7 +2248,8 @@ def rule_BIA_152_3 : Rule :=
     quote := "The trustee shall forward a copy of the statement and dividend sheet to the Superintendent",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_152_4 : Rule :=
   { id := "BIA-152-4",
@@ -2105,7 +2263,8 @@ def rule_BIA_152_4 : Rule :=
     quote := "The Superintendent may comment as he sees fit",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_152_5 : Rule :=
   { id := "BIA-152-5",
@@ -2119,7 +2278,8 @@ def rule_BIA_152_5 : Rule :=
     quote := "a notice, in the prescribed form, of the trustee’s intention to pay a final dividend after the expiry of 15 days",
     formula := none,
     amounts := [("days before the final dividend", ⟨15, 1⟩), ("days after payment before applying for discharge, at least", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_152_6 : Rule :=
   { id := "BIA-152-6",
@@ -2133,7 +2293,8 @@ def rule_BIA_152_6 : Rule :=
     quote := "No interested person is entitled to object to the final statement and the dividend sheet unless",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_153 : Rule :=
   { id := "BIA-153",
@@ -2147,7 +2308,8 @@ def rule_BIA_153 : Rule :=
     quote := "the dividends may be declared together, and the expenses thereof shall be apportioned by the trustee",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_154_1 : Rule :=
   { id := "BIA-154-1",
@@ -2161,7 +2323,8 @@ def rule_BIA_154_1 : Rule :=
     quote := "the trustee shall forward to the Superintendent for deposit",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_154_2 : Rule :=
   { id := "BIA-154-2",
@@ -2177,7 +2340,8 @@ def rule_BIA_154_2 : Rule :=
     quote := "such payment has effect as if made by the trustee",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155 : Rule :=
   { id := "BIA-155",
@@ -2191,7 +2355,8 @@ def rule_BIA_155 : Rule :=
     quote := "The following provisions apply to the summary administration of estates under this Act",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_a : Rule :=
   { id := "BIA-155-a",
@@ -2205,7 +2370,8 @@ def rule_BIA_155_a : Rule :=
     quote := "all proceedings under this section shall be entitled",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_b : Rule :=
   { id := "BIA-155-b",
@@ -2221,7 +2387,8 @@ def rule_BIA_155_b : Rule :=
     quote := "the security to be deposited by a trustee under section 16 shall not be required unless directed by the official receiver",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_c : Rule :=
   { id := "BIA-155-c",
@@ -2237,7 +2404,8 @@ def rule_BIA_155_c : Rule :=
     quote := "a notice of the bankruptcy shall not be published in a local newspaper",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_d : Rule :=
   { id := "BIA-155-d",
@@ -2251,7 +2419,8 @@ def rule_BIA_155_d : Rule :=
     quote := "all notices, statements and other documents shall be sent in the prescribed manner",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_d_1 : Rule :=
   { id := "BIA-155-d.1",
@@ -2267,7 +2436,8 @@ def rule_BIA_155_d_1 : Rule :=
     quote := "the trustee shall call the meeting, in the prescribed form and manner, and it must be held within 21 days after being called",
     formula := none,
     amounts := [("per cent of proven claims in value, at least", ⟨25, 1⟩), ("days to hold the meeting", ⟨21, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_e : Rule :=
   { id := "BIA-155-e",
@@ -2283,7 +2453,8 @@ def rule_BIA_155_e : Rule :=
     quote := "there shall be no inspectors unless the creditors decide to appoint them",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_f : Rule :=
   { id := "BIA-155-f",
@@ -2297,7 +2468,8 @@ def rule_BIA_155_f : Rule :=
     quote := "may be dealt with as one estate",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_g : Rule :=
   { id := "BIA-155-g",
@@ -2311,7 +2483,8 @@ def rule_BIA_155_g : Rule :=
     quote := "the trustee may deposit all moneys relating to the summary administration of estates in a single trust account",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_h : Rule :=
   { id := "BIA-155-h",
@@ -2325,7 +2498,8 @@ def rule_BIA_155_h : Rule :=
     quote := "may be given in a single notice in the prescribed form",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_i : Rule :=
   { id := "BIA-155-i",
@@ -2346,7 +2520,8 @@ def rule_BIA_155_i : Rule :=
     quote := "the procedure respecting the trustee’s accounts, including the taxation thereof shall be as prescribed",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_j : Rule :=
   { id := "BIA-155-j",
@@ -2364,7 +2539,8 @@ def rule_BIA_155_j : Rule :=
     quote := "the procedure for the trustee’s discharge shall be as prescribed",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_155_k : Rule :=
   { id := "BIA-155-k",
@@ -2380,7 +2556,8 @@ def rule_BIA_155_k : Rule :=
     quote := "is required only if the creditors decide that the authorization is required",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_156 : Rule :=
   { id := "BIA-156",
@@ -2394,7 +2571,8 @@ def rule_BIA_156 : Rule :=
     quote := "The trustee shall receive such fees and disbursements as may be prescribed.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_156_1 : Rule :=
   { id := "BIA-156.1",
@@ -2402,13 +2580,14 @@ def rule_BIA_156_1 : Rule :=
     sectionLabel := "156.1",
     kind := .permission,
     actor := "an individual bankrupt",
-    statement := "A first-time individual bankrupt not required to make s. 68 payments may agree with the trustee to pay its fees and disbursements, if the total is not more than the prescribed amount and is paid within 12 months after discharge; the agreement is enforceable after discharge. What is prescribed (General Rules) is not encoded.",
-    conditions := ["Never before bankrupt under the laws of Canada or a prescribed jurisdiction", "Not required to make payments under s. 68", "Total not more than the prescribed amount", "Paid before the end of the 12 months after discharge"],
+    statement := "A first-time individual bankrupt not required to make s. 68 payments may agree with the trustee to pay its fees and disbursements, if the total amount required to be paid under the agreement is not more than the prescribed amount and the agreement provides that that total amount is to be paid before the expiry of the 12-month period after the bankrupt's discharge; the agreement is enforceable after discharge. What is prescribed (General Rules) is not encoded.",
+    conditions := ["Never before bankrupt under the laws of Canada or a prescribed jurisdiction", "Not required to make payments under s. 68", "Total amount required under the agreement is not more than the prescribed amount", "Agreement provides that the total amount is to be paid before the expiry of 12 months after discharge"],
     overrides := [],
     quote := "may enter into an agreement with the trustee to pay the trustee’s fees and disbursements",
     formula := none,
     amounts := [("months after discharge to pay", ⟨12, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
 def rule_BIA_157 : Rule :=
   { id := "BIA-157",
@@ -2424,9 +2603,10 @@ def rule_BIA_157 : Rule :=
     quote := "Except as provided in section 155, all the provisions of this Act",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    claimProofCond := none }
 
-def rules : List Rule := [rule_BIA_102_1, rule_BIA_102_1_OR, rule_BIA_102_1_1, rule_BIA_102_2, rule_BIA_102_3, rule_BIA_102_4, rule_BIA_102_5, rule_BIA_103_1, rule_BIA_103_2, rule_BIA_104_1, rule_BIA_104_2, rule_BIA_105_1, rule_BIA_105_2, rule_BIA_105_3, rule_BIA_105_4, rule_BIA_105_5, rule_BIA_106_1, rule_BIA_106_2_a, rule_BIA_106_2_b, rule_BIA_106_2_1, rule_BIA_106_3, rule_BIA_107, rule_BIA_108_1, rule_BIA_108_2, rule_BIA_108_3, rule_BIA_109_1, rule_BIA_109_2, rule_BIA_109_3, rule_BIA_109_4, rule_BIA_109_5, rule_BIA_109_6, rule_BIA_109_6_C, rule_BIA_110_1, rule_BIA_110_2, rule_BIA_111, rule_BIA_112, rule_BIA_113_1, rule_BIA_113_2, rule_BIA_113_3, rule_BIA_114_1, rule_BIA_114_2, rule_BIA_115, rule_BIA_115_1, rule_BIA_116_1, rule_BIA_116_2, rule_BIA_116_3, rule_BIA_116_4, rule_BIA_116_5, rule_BIA_117_1, rule_BIA_117_1_1, rule_BIA_117_2, rule_BIA_118, rule_BIA_119_1, rule_BIA_119_2, rule_BIA_120_1, rule_BIA_120_2, rule_BIA_120_3, rule_BIA_120_4, rule_BIA_120_5, rule_BIA_120_6, rule_BIA_121_1, rule_BIA_121_2, rule_BIA_121_3, rule_BIA_121_4, rule_BIA_122_1, rule_BIA_122_2, rule_BIA_123, rule_BIA_124_1, rule_BIA_124_2, rule_BIA_124_3, rule_BIA_124_4, rule_BIA_125, rule_BIA_126_1, rule_BIA_126_2, rule_BIA_127_1, rule_BIA_127_2, rule_BIA_128_1, rule_BIA_128_1_1, rule_BIA_128_2, rule_BIA_128_3, rule_BIA_129_1, rule_BIA_129_2, rule_BIA_129_4, rule_BIA_130, rule_BIA_131, rule_BIA_132_1, rule_BIA_132_2, rule_BIA_132_3_a, rule_BIA_132_3_b, rule_BIA_133, rule_BIA_134, rule_BIA_135_1, rule_BIA_135_1_1, rule_BIA_135_2, rule_BIA_135_3, rule_BIA_135_4, rule_BIA_135_5, rule_BIA_136_1, rule_BIA_136_1_a, rule_BIA_136_1_b, rule_BIA_136_1_c, rule_BIA_136_1_d, rule_BIA_136_1_d_01, rule_BIA_136_1_d_02, rule_BIA_136_1_d_1, rule_BIA_136_1_e, rule_BIA_136_1_f, rule_BIA_136_1_g, rule_BIA_136_1_h, rule_BIA_136_1_i, rule_BIA_136_1_j, rule_BIA_136_2, rule_BIA_136_3, rule_BIA_137_1, rule_BIA_139, rule_BIA_140, rule_BIA_140_1, rule_BIA_141, rule_BIA_142_1, rule_BIA_142_2, rule_BIA_142_3, rule_BIA_142_4, rule_BIA_142_5, rule_BIA_143, rule_BIA_144, rule_BIA_145, rule_BIA_146, rule_BIA_147_1, rule_BIA_147_2, rule_BIA_148_1, rule_BIA_148_2, rule_BIA_148_3, rule_BIA_148_3_C, rule_BIA_149_1, rule_BIA_149_2, rule_BIA_149_2_T, rule_BIA_149_3, rule_BIA_149_4, rule_BIA_150, rule_BIA_151, rule_BIA_152_1, rule_BIA_152_2, rule_BIA_152_3, rule_BIA_152_4, rule_BIA_152_5, rule_BIA_152_6, rule_BIA_153, rule_BIA_154_1, rule_BIA_154_2, rule_BIA_155, rule_BIA_155_a, rule_BIA_155_b, rule_BIA_155_c, rule_BIA_155_d, rule_BIA_155_d_1, rule_BIA_155_e, rule_BIA_155_f, rule_BIA_155_g, rule_BIA_155_h, rule_BIA_155_i, rule_BIA_155_j, rule_BIA_155_k, rule_BIA_156, rule_BIA_156_1, rule_BIA_157]
+def rules : List Rule := [rule_BIA_102_1, rule_BIA_102_1_OR, rule_BIA_102_1_1, rule_BIA_102_2, rule_BIA_102_3, rule_BIA_102_4, rule_BIA_102_5, rule_BIA_103_1, rule_BIA_103_2, rule_BIA_104_1, rule_BIA_104_2, rule_BIA_105_1A, rule_BIA_105_1B, rule_BIA_105_2, rule_BIA_105_3, rule_BIA_105_4, rule_BIA_105_5, rule_BIA_106_1, rule_BIA_106_2_a, rule_BIA_106_2_b, rule_BIA_106_2_1, rule_BIA_106_3, rule_BIA_107, rule_BIA_108_1, rule_BIA_108_2, rule_BIA_108_3, rule_BIA_109_1, rule_BIA_109_2, rule_BIA_109_3, rule_BIA_109_4, rule_BIA_109_5, rule_BIA_109_6, rule_BIA_109_6_C, rule_BIA_110_1, rule_BIA_110_2, rule_BIA_111, rule_BIA_112, rule_BIA_113_1, rule_BIA_113_2, rule_BIA_113_3, rule_BIA_114_1, rule_BIA_114_2, rule_BIA_115, rule_BIA_115_1, rule_BIA_116_1, rule_BIA_116_2, rule_BIA_116_3, rule_BIA_116_4, rule_BIA_116_5, rule_BIA_117_1, rule_BIA_117_1_1, rule_BIA_117_2, rule_BIA_118, rule_BIA_119_1, rule_BIA_119_2, rule_BIA_120_1, rule_BIA_120_2, rule_BIA_120_3, rule_BIA_120_4, rule_BIA_120_5, rule_BIA_120_6, rule_BIA_121_1, rule_BIA_121_2, rule_BIA_121_3, rule_BIA_121_4, rule_BIA_122_1, rule_BIA_122_2, rule_BIA_123, rule_BIA_124_1, rule_BIA_124_2, rule_BIA_124_3, rule_BIA_124_4, rule_BIA_125, rule_BIA_126_1, rule_BIA_126_2, rule_BIA_127_1, rule_BIA_127_2, rule_BIA_128_1, rule_BIA_128_1_1, rule_BIA_128_2, rule_BIA_128_3, rule_BIA_129_1, rule_BIA_129_2, rule_BIA_129_4, rule_BIA_130, rule_BIA_131, rule_BIA_132_1, rule_BIA_132_2, rule_BIA_132_3_a, rule_BIA_132_3_b, rule_BIA_133, rule_BIA_134, rule_BIA_135_1, rule_BIA_135_1_1, rule_BIA_135_2, rule_BIA_135_3, rule_BIA_135_4, rule_BIA_135_5, rule_BIA_136_1, rule_BIA_136_1_a, rule_BIA_136_1_b, rule_BIA_136_1_c, rule_BIA_136_1_d, rule_BIA_136_1_d_01, rule_BIA_136_1_d_02, rule_BIA_136_1_d_1, rule_BIA_136_1_e, rule_BIA_136_1_f, rule_BIA_136_1_g, rule_BIA_136_1_h, rule_BIA_136_1_i, rule_BIA_136_1_j, rule_BIA_136_2, rule_BIA_136_3, rule_BIA_137_1, rule_BIA_139, rule_BIA_140, rule_BIA_140_1, rule_BIA_141, rule_BIA_142_1, rule_BIA_142_2, rule_BIA_142_3, rule_BIA_142_4, rule_BIA_142_5, rule_BIA_143, rule_BIA_144, rule_BIA_145, rule_BIA_146, rule_BIA_147_1, rule_BIA_147_2, rule_BIA_148_1, rule_BIA_148_2, rule_BIA_148_3, rule_BIA_148_3_C, rule_BIA_149_1, rule_BIA_149_2, rule_BIA_149_2_T, rule_BIA_149_3, rule_BIA_149_4, rule_BIA_150, rule_BIA_151, rule_BIA_152_1, rule_BIA_152_2, rule_BIA_152_3, rule_BIA_152_4, rule_BIA_152_5, rule_BIA_152_6, rule_BIA_153, rule_BIA_154_1, rule_BIA_154_2, rule_BIA_155, rule_BIA_155_a, rule_BIA_155_b, rule_BIA_155_c, rule_BIA_155_d, rule_BIA_155_d_1, rule_BIA_155_e, rule_BIA_155_f, rule_BIA_155_g, rule_BIA_155_h, rule_BIA_155_i, rule_BIA_155_j, rule_BIA_155_k, rule_BIA_156, rule_BIA_156_1, rule_BIA_157]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -2510,5 +2690,110 @@ theorem golden_levy_five_per_cent : amountEq (levy ⟨5, 100⟩ (d 10000)) (d 50
 
 theorem combo_pension_matches_wage_shortfall : amountEq (pensionShortfall (d 50000) (d 47000)) (wageShortfall (d 50000) (d 47000)) = true := by decide
 theorem combo_rent_at_cap : amountEq (rentPriority (d 4500) (d 4500) (d 9000)) (d 9000) = true := by decide
+
+
+/-- Whether a rule's lifted claim-proof condition holds of a
+    case; false where the rule carries no lifted condition. -/
+def claimProofCondHolds (r : Rule) (c : ClaimProofCase) : Bool :=
+  match r.claimProofCond with
+  | some k => evalClaimProofCond c k
+  | none => false
+
+def c_none : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_voting_admitted : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := true, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_distribution_proved : ClaimProofCase :=
+  { proofUse := .distribution, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := true, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_voting_proved : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := true, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_chair_in_doubt : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := true, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_delivered_in_form : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := true, proofInPrescribedForm := true, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_delivered_no_form : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := true, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_form_no_delivery : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := true, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_direct_no_rep_info : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_rep_complete : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .authorizedRepresentative,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := true, representativeStatesMeansOfKnowledge := true, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_rep_no_authority : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .authorizedRepresentative,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := true, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_rep_no_means : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .authorizedRepresentative,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := true, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_rep_complete_only : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .authorizedRepresentative,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := true, representativeStatesMeansOfKnowledge := true, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := false }
+
+def c_evidence_complete : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := true, proofSpecifiesVouchersOrEvidence := true }
+
+def c_evidence_no_vouchers : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := true, proofSpecifiesVouchersOrEvidence := false }
+
+def c_evidence_no_statement : ClaimProofCase :=
+  { proofUse := .voting, proofActor := .creditor,
+    chairInDoubtAboutAdmission := false, proofAdmitted := false, claimProved := false, proofDeliveredToTrustee := false, proofInPrescribedForm := false, representativeStatesAuthority := false, representativeStatesMeansOfKnowledge := false, proofContainsStatementOfAccount := false, proofSpecifiesVouchersOrEvidence := true }
+
+theorem cond_cp_108_1_voting : claimProofCondHolds rule_BIA_108_1 c_voting_admitted = true := by decide
+theorem cond_cp_108_1_distribution : claimProofCondHolds rule_BIA_108_1 c_distribution_proved = false := by decide
+theorem cond_cp_108_2_voting : claimProofCondHolds rule_BIA_108_2 c_voting_admitted = true := by decide
+theorem cond_cp_108_2_distribution : claimProofCondHolds rule_BIA_108_2 c_distribution_proved = false := by decide
+theorem cond_cp_108_3_doubt : claimProofCondHolds rule_BIA_108_3 c_chair_in_doubt = true := by decide
+theorem cond_cp_108_3_no_doubt : claimProofCondHolds rule_BIA_108_3 c_none = false := by decide
+theorem cond_cp_124_1_voting_only_not_entitled : claimProofCondHolds rule_BIA_124_1 c_voting_admitted = false := by decide
+theorem cond_cp_124_1_distribution_proved : claimProofCondHolds rule_BIA_124_1 c_distribution_proved = true := by decide
+theorem cond_cp_124_1_voting_proved_not_entitled : claimProofCondHolds rule_BIA_124_1 c_voting_proved = false := by decide
+theorem cond_cp_124_1_distribution_unproved : claimProofCondHolds rule_BIA_124_1 c_none = false := by decide
+theorem cond_cp_124_2_delivered_in_form : claimProofCondHolds rule_BIA_124_2 c_delivered_in_form = true := by decide
+theorem cond_cp_124_2_delivered_no_form : claimProofCondHolds rule_BIA_124_2 c_delivered_no_form = false := by decide
+theorem cond_cp_124_2_form_no_delivery : claimProofCondHolds rule_BIA_124_2 c_form_no_delivery = false := by decide
+theorem cond_cp_124_3_direct : claimProofCondHolds rule_BIA_124_3 c_direct_no_rep_info = true := by decide
+theorem cond_cp_124_3_rep_complete : claimProofCondHolds rule_BIA_124_3 c_rep_complete = true := by decide
+theorem cond_cp_124_3_rep_no_authority : claimProofCondHolds rule_BIA_124_3 c_rep_no_authority = false := by decide
+theorem cond_cp_124_3_rep_no_means : claimProofCondHolds rule_BIA_124_3 c_rep_no_means = false := by decide
+theorem cond_cp_124_4_complete : claimProofCondHolds rule_BIA_124_4 c_evidence_complete = true := by decide
+theorem cond_cp_124_4_no_vouchers : claimProofCondHolds rule_BIA_124_4 c_evidence_no_vouchers = false := by decide
+theorem cond_cp_124_4_no_statement : claimProofCondHolds rule_BIA_124_4 c_evidence_no_statement = false := by decide
+
+theorem leaf_cp_direct_no_rep_information : evalClaimProofCond c_direct_no_rep_info (ClaimProofCond.representativeInformationStated) = false := by decide
+theorem leaf_cp_rep_information_stated : evalClaimProofCond c_rep_complete (ClaimProofCond.representativeInformationStated) = true := by decide
+theorem leaf_cp_rep_no_authority_information : evalClaimProofCond c_rep_no_authority (ClaimProofCond.representativeInformationStated) = false := by decide
+theorem leaf_cp_rep_no_means_information : evalClaimProofCond c_rep_no_means (ClaimProofCond.representativeInformationStated) = false := by decide
+theorem leaf_cp_rep_only_not_proved : evalClaimProofCond c_rep_complete_only (ClaimProofCond.claimProved) = false := by decide
+theorem leaf_cp_rep_only_not_delivered_in_form : evalClaimProofCond c_rep_complete_only (ClaimProofCond.proofDeliveredInPrescribedForm) = false := by decide
+theorem leaf_cp_rep_only_not_entitled : evalClaimProofCond c_rep_complete_only (ClaimProofCond.entitledToDistribution) = false := by decide
+theorem leaf_cp_rep_only_evidence_incomplete : evalClaimProofCond c_rep_complete_only (ClaimProofCond.proofEvidenceComplete) = false := by decide
+theorem leaf_cp_voting_use_is_voting : evalClaimProofCond c_voting_admitted (ClaimProofCond.useIsVoting) = true := by decide
+theorem leaf_cp_voting_use_not_distribution : evalClaimProofCond c_voting_admitted (ClaimProofCond.useIsDistribution) = false := by decide
+theorem leaf_cp_distribution_use_is_distribution : evalClaimProofCond c_distribution_proved (ClaimProofCond.useIsDistribution) = true := by decide
 
 end CaLaw.Rules.BiaClaimsPriorities
