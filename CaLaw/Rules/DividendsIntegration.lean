@@ -1951,6 +1951,7 @@ def rule_DIV_185_1_2 : Rule :=
     overrides := [
       { kind := .exception, target := "185.1(1)", targetEncoded := true, words := "if this Act were read without reference to this subsection, be required to pay a tax under subsection (1),", note := "eliminates Part III.1 20% tax (not available for para (1)(b) 30% anti-avoidance designations)" },
       { kind := .notwithstanding, target := "89(1)", targetEncoded := true, words := "notwithstanding the definition eligible dividend in subsection 89(1),", note := "overrides eligible dividend amount to split off excess" },
+      { kind := .deeming, target := "amount of the original dividend", targetEncoded := false, words := "the amount of the original dividend paid by the corporation is deemed to be the amount, if any, by which", note := "paragraph (a) deems the original dividend amount to the excess after subtracting the election amount, capped at the excessive eligible dividend designation" },
       { kind := .deeming, target := "89(1)", targetEncoded := false, words := "is deemed to be a separate taxable dividend (other than an eligible dividend) that was paid by the corporation immediately before the particular time;", note := "recharacterizes claimed excess as ordinary non-eligible taxable dividend" },
       { kind := .deeming, target := "82(1)(a.1)", targetEncoded := false, words := "is deemed (i) not to have received the original dividend, and (ii) to have received at the particular time", note := "paragraph (c) shareholder pro-rata receipt deeming" },
     ],
@@ -3272,15 +3273,16 @@ def rule_DIV_129_5A_II : Rule :=
     sectionLabel := "129",
     kind := .definition,
     actor := "the Act",
-    statement := "2019 transitional RDTOH split for CCPCs: the corporation's preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
-    conditions := [],
+    statement := "2019 transitional RDTOH split for a corporation that was a CCPC throughout its first taxation year to which ERDTOH applies and its preceding taxation year, with no s. 89(11) election applying in either year: its preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
+    conditions := ["applies to the corporation's first taxation year in respect of which the s. 129(4) ERDTOH definition applies", "corporation is a CCPC throughout both that taxation year and its preceding taxation year", "not a corporation in respect of which an election under subsection 89(11) applies to the taxation year or the preceding taxation year (otherwise s. 129(5)(b) governs)"],
     overrides := [
       { kind := .deeming, target := "129(4)", targetEncoded := false, words := "is deemed to be the amount determined by the formula", note := "sets opening 2019 transitional NERDTOH balance for CCPCs" },
     ],
     quote := "the corporation’s non-eligible refundable dividend tax on hand at the end of its preceding taxation year is deemed to be the amount determined by the formula",
     formula := some (Expr.excess (Expr.excess (Expr.var "prevRdtoh2018") (Expr.var "prevDivRefund2018")) (Expr.rate ⟨115, 300⟩ (Expr.excess (Expr.var "prevGrip2018") (Expr.excess (Expr.var "prevEligDivs2018") (Expr.var "prevEedd2018"))))),
     amounts := [("transitionalNerdtohGripRate", ⟨115, 300⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-NERDTOH"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-NERDTOH"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .corporationInFirstTaxYearToWhichS129_4ErdtohApplies) (ItaDivCond.fact .ccpcThroughoutS129_5FirstAndPrecedingTaxYears)) (ItaDivCond.not (ItaDivCond.fact .s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear))) }
 
 def rule_DIV_129_5B : Rule :=
   { id := "DIV-129-5B",
@@ -4103,6 +4105,10 @@ theorem cond_div_129_4_1_pos_1 : evalRuleItaDivCond rule_DIV_129_4_1 { facts := 
 theorem cond_div_129_4_1_neg_1 : evalRuleItaDivCond rule_DIV_129_4_1 { facts := [.hasPartIVTaxPayableForYear, .claimedLossesUnderS186_1cOrD] } = false := by decide
 theorem cond_div_129_5_1_pos_1 : evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear, .newCorpFirstYearSubjectToS129_4Erdtoh] } = true := by decide
 theorem cond_div_129_5_1_neg_1 : evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear] } = false := by decide
+theorem cond_div_129_5a_ii_pos_1 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies, .ccpcThroughoutS129_5FirstAndPrecedingTaxYears] } = true := by decide
+theorem cond_div_129_5a_ii_neg_1 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.ccpcThroughoutS129_5FirstAndPrecedingTaxYears] } = false := by decide
+theorem cond_div_129_5a_ii_neg_2 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies] } = false := by decide
+theorem cond_div_129_5a_ii_neg_3 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies, .ccpcThroughoutS129_5FirstAndPrecedingTaxYears, .s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear] } = false := by decide
 theorem cond_div_129_6a_pos_1 : evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972, .amountWouldOtherwiseBeCanadianPropertyIncome] } = true := by decide
 theorem cond_div_129_6a_neg_1 : evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972] } = false := by decide
 theorem cond_div_186_1_exempt_pos_1 : evalRuleItaDivCond rule_DIV_186_1_EXEMPT { facts := [.corpWasBankruptAtAnyTimeInYear] } = true := by decide

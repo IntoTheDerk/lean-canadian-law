@@ -170,12 +170,12 @@ def rule_ITA_245_5_1 : Rule :=
     provision := "245(5.1)",
     sectionLabel := "245",
     kind := .penalty,
-    actor := "a person to whom subsection 245(2) applies in respect of an undisclosed transaction",
-    statement := "If subsection 245(2) applies to determine the tax consequences to a person for a taxation year in respect of a transaction not disclosed to the Minister in accordance with section 237.3 or 237.4 (named gaps), the person is liable to a penalty equal to (A + B) x 25% - C, where A is the increase in tax payable under the Act for the year resulting from subsection 245(2), B is the decrease in amounts deemed paid on account of Part I tax payable for the year resulting from subsection 245(2), and C is any subsection 163(2) penalty (encoded in pilot-ita) in respect of the transaction or series not already used to reduce a prior year's subsection 245(5.1) penalty. The typed formula computes (A + B) x 25% - C directly as written; section 257 (negative formula amounts deemed nil) is a named gap.",
-    conditions := ["Subsection 245(2) applies to determine the person's tax consequences for the taxation year", "The transaction was not disclosed by the person to the Minister in accordance with section 237.3 or 237.4", "Subsection 245(5.2) reasonable-reliance exception does not apply"],
+    actor := "a person whose tax consequences for a taxation year are determined under subsection 245(2) in respect of an undisclosed transaction",
+    statement := "If subsection 245(2) applies to determine the tax consequences to a person for a taxation year in respect of a transaction not disclosed to the Minister in accordance with section 237.3 or 237.4, the person is liable to a penalty equal to (A + B) x 25% - C, where A is the increase in tax payable under the Act for the year resulting from subsection 245(2), B is the amount by which the total of amounts that would have been deemed paid on account of the person's Part I tax payable for the year if subsection 245(2) had not applied in respect of the transaction exceeds the total of amounts deemed paid on account of that tax for the year, and C is a subsection 163(2) penalty payable by the person to the extent it is in respect of the transaction or a series that includes it and did not reduce a subsection 245(5.1) penalty payable by the person in a preceding taxation year. Under section 257, a negative algebraic formula result is deemed nil, so the penalty cannot be less than zero.",
+    conditions := ["Subsection 245(2) applies to determine the person's tax consequences for the taxation year in respect of a transaction", "The transaction was not disclosed by the person to the Minister in accordance with section 237.3 or 237.4"],
     overrides := [],
     quote := "the person is liable to a penalty for the taxation year equal to the amount determined by the formula (A + B) × 25% − C",
-    formula := some (Expr.sub (Expr.rate ⟨25, 100⟩ (Expr.add (Expr.var "a") (Expr.var "b"))) (Expr.var "c")),
+    formula := some (Expr.excess (Expr.rate ⟨25, 100⟩ (Expr.add (Expr.var "a") (Expr.var "b"))) (Expr.var "c")),
     amounts := [("25% GAAR penalty rate on (A + B)", ⟨25, 100⟩)],
     defLinks := ["ITA-245-1-TC", "ITA-245-1-TR", "ITA-248-10"],
     itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .s245_2AppliesToAvoidanceTransaction) (ItaAaCond.not (ItaAaCond.fact .disclosedUnderS237_3Or237_4))) (ItaAaCond.not (ItaAaCond.fact .s245_5_2RelianceExceptionApplies))) }
@@ -1097,7 +1097,8 @@ def d (n : Int) : Amount := Amount.ofInt n
 /-- A rule's formula, or zero where the rule does not compute. -/
 def ruleFormula (r : Rule) : Expr := r.formula.getD (Expr.lit (d 0))
 
-/-- The s. 245(5.1) GAAR penalty: (A + B) x 25% - C. -/
+/-- The s. 245(5.1) GAAR penalty: max(0, (A + B) x 25% - C),
+    applying the general nil floor in section 257. -/
 def gaarPenalty (a b c : Amount) : Amount :=
   evalExpr [("a", a), ("b", b), ("c", c)] (ruleFormula rule_ITA_245_5_1)
 

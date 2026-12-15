@@ -5918,6 +5918,9 @@ inductive ItaDivFact where
   | hasPartIVTaxPayableForYear
   | claimedLossesUnderS186_1cOrD
   | wouldHaveBothErdtohParaAAndNerdtohParaBAbsentS186_1cOrD
+  | corporationInFirstTaxYearToWhichS129_4ErdtohApplies
+  | ccpcThroughoutS129_5FirstAndPrecedingTaxYears
+  | s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear
   | isPredecessorCorpInS87_1Amalgamation
   | hasRdtohAtEndOfS87_2aYear
   | newCorpFirstYearSubjectToS129_4Erdtoh
@@ -8821,6 +8824,115 @@ def evalEiBrCond (c : EiBrCase) : EiBrCond → Bool
   | .and a b => evalEiBrCond c a && evalEiBrCond c b
   | .or a b => evalEiBrCond c a || evalEiBrCond c b
   | .not a => !evalEiBrCond c a
+inductive CcBhtFact where
+  | administersOrAttemptsStupefyingOrOverpoweringDrug
+  | administersOrCausesTakenPoisonOrNoxiousThing
+  | aidsPractitionerToProvideMaid
+  | attemptsByChokingMeansToRenderInsensibleOrIncapable
+  | attemptsToChokeSuffocateOrStrangle
+  | besetsOrWatchesDwellingOrPlace
+  | bodilyHarmResultsFromFailure
+  | commitsIncludedOffence
+  | commitsOffenceUnderS244_1
+  | commitsOffenceUnderS244_2_1
+  | committedForCriminalOrganization
+  | contravenedS161Order
+  | contravenedS810Recognizance
+  | contravenedSimilarOrderRecognizanceOrUndertaking
+  | convictedOfS264Offence
+  | courtDecidesNotToGiveEffectForSentencing
+  | courtSatisfiedOfS264_4AggravatingFactor
+  | deathResultsFromFailure
+  | dischargeIsIntoOrAtPlace
+  | dischargesAirOrCompressedGasGunAtPerson
+  | dischargesFirearmAtPerson
+  | earlierConvictionListedParaC
+  | earlierConvictionS244
+  | earlierConvictionS244_2
+  | earlierConvictionS85_1Or2
+  | engagesInThreateningConductTowardPersonOrAnimal
+  | failsToPerformS263Duty
+  | firearmUsedInEarlierParaCOffence
+  | foundGuiltyIndictableUnderS263_1_1
+  | hasReasonableCause
+  | iceOpenToOrFrequentedByPublic
+  | includedMaxIsLife
+  | includedOffenceIndictableOnly
+  | includedOffenceSummaryOnly
+  | intendsToAggrieveOrAnnoy
+  | intendsToCauseDeathOrBodilyHarmByTrap
+  | intendsToEnableOrAssistIndictableOffence
+  | intendsToEndangerLife
+  | intendsToEndangerLifeOrCauseBodilyHarm
+  | intendsToEndangerSafetyOfAnyPerson
+  | intendsToPreventArrestOrDetention
+  | intendsToWoundMaimOrDisfigure
+  | intentionallyDischargesFirearm
+  | isMedicalOrNursePractitioner
+  | knowinglyPermitsLikelyHarmfulTrapToRemain
+  | knowsAnotherPersonPresentInPlace
+  | leavesExcavationOnLand
+  | maidProvidedInAccordanceWithS241_2
+  | makesOrCausesOpeningInIce
+  | monitorsLocationMovementsActionsOrSocialInteractions
+  | occupiesOrPossessesPlace
+  | offenceUnderS263_1_1
+  | otherAttemptingToSaveAnotherPersonsLife
+  | otherAttemptingToSaveOwnLife
+  | ownsOrHasChargeOrSupervisionOfLand
+  | placeKeptForAnotherIndictableOffence
+  | placesOrDoesAnythingToTransportationProperty
+  | preventsImpedesOrAttemptsToPreventImpedeOther
+  | proceedingsTakenUnderS263_1_1
+  | providesMaidInAccordanceWithS241_2
+  | provisionApplicableToIncludedOffence
+  | recklessAsToLifeOrSafetyOfAnotherPerson
+  | recklessWhetherAnotherPersonPresentInPlace
+  | repeatedlyCommunicatesDirectlyOrIndirectly
+  | repeatedlyFollowsFromPlaceToPlace
+  | restrictedOrProhibitedFirearmUsed
+  | setsOrPlacesLikelyHarmfulTrap
+  | transportationActLikelyToCauseDeathOrBodilyHarm
+  | trapCausesBodilyHarm
+  | trapCausesDeath
+  | violenceUsedThreatenedOrAttemptedAgainstIntimatePartner
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for evaluating `CcBhtCond` across Criminal Code
+    Part VIII ss. 244 to 248 and 262 to 264 (`cc-bodily-harm-threats`).
+    `yearsElapsedNonCustody` carries the non-custody years elapsed since an
+    earlier conviction under the English text of ss. 244(3) and 244.2(4)
+    (`< 10` years). `includedMaxImprisonmentYears` carries the maximum term of
+    imprisonment in years for the included offence under s. 263.1(3) (with
+    `includedMaxIsLife` in `facts` marking life-imprisonment maximums). -/
+structure CcBhtCase where
+  facts : CcBhtFact → Bool := fun _ => false
+  yearsElapsedNonCustody : Nat := 0
+  includedMaxImprisonmentYears : Nat := 0
+
+/-- Typed condition AST for Criminal Code Part VIII ss. 244 to 248 and
+    262 to 264 (`cc-bodily-harm-threats`). Zero string atoms; statutory numeric
+    thresholds are checked via `yearsElapsedNonCustodyUnder`,
+    `includedMaxYearsAtLeast`, and `includedMaxYearsUnder`. -/
+inductive CcBhtCond where
+  | atom (f : CcBhtFact)
+  | yearsElapsedNonCustodyUnder (n : Nat)
+  | includedMaxYearsAtLeast (n : Nat)
+  | includedMaxYearsUnder (n : Nat)
+  | not (a : CcBhtCond)
+  | and (a b : CcBhtCond)
+  | or (a b : CcBhtCond)
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcBhtCond` against a `CcBhtCase`. -/
+def evalCcBhtCond (c : CcBhtCase) : CcBhtCond → Bool
+  | .atom f => c.facts f
+  | .yearsElapsedNonCustodyUnder n => decide (c.yearsElapsedNonCustody < n)
+  | .includedMaxYearsAtLeast n => decide (c.includedMaxImprisonmentYears ≥ n)
+  | .includedMaxYearsUnder n => decide (c.includedMaxImprisonmentYears < n)
+  | .not a => !(evalCcBhtCond c a)
+  | .and a b => evalCcBhtCond c a && evalCcBhtCond c b
+  | .or a b => evalCcBhtCond c a || evalCcBhtCond c b
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -8894,6 +9006,8 @@ def evalEiBrCond (c : EiBrCase) : EiBrCond → Bool
     stays in `conditions` either way.
     `eiBrCond` carries the typed `EiBrCond` for Employment Insurance Act
     Part VII ss. 144 to 152 (`ei-benefit-repayment`); the prose
+    `ccBhtCond` carries the typed `CcBhtCond` for Criminal Code
+    Part VIII ss. 244 to 248 and 262 to 264 (`cc-bodily-harm-threats`); the prose
     stays in `conditions` either way. -/
 
 structure Rule where
@@ -8956,6 +9070,7 @@ structure Rule where
   ccDlCond : Option CcDlCond := none
   ccCmCond : Option CcCmCond := none
   eiBrCond : Option EiBrCond := none
+  ccBhtCond : Option CcBhtCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -9209,6 +9324,12 @@ def evalRuleCcCmCond (r : Rule) (c : CcCmCase) : Bool :=
 def evalRuleEiBrCond (r : Rule) (c : EiBrCase) : Bool :=
   match r.eiBrCond with
   | some k => evalEiBrCond c k
+  | none => false
+/-- Evaluate a rule's typed `ccBhtCond` against a `CcBhtCase`; returns `false`
+    when the rule has no lifted `ccBhtCond`. -/
+def evalRuleCcBhtCond (r : Rule) (c : CcBhtCase) : Bool :=
+  match r.ccBhtCond with
+  | some k => evalCcBhtCond c k
   | none => false
 
 end CaLaw.Rules

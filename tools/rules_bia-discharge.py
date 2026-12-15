@@ -219,12 +219,12 @@ DATA = [
       "bankrupt under the laws of Canada or of any prescribed jurisdiction, "
       "to the extent that those provisions are not inconsistent with this "
       "section,",
-      [E("subjectTo", "the provisions of this Act concerning the discharge "
-         "of bankrupts",
+      [E("exception", "the provisions of this Act concerning the discharge "
+         "of bankrupts to the extent they are inconsistent with section 168.1",
          "to the extent that those provisions are not inconsistent with this "
          "section",
-         "Priority clause: the general discharge provisions yield to section "
-         "168.1 where they are inconsistent with it.")]),
+         "Priority clause: the general discharge provisions yield to (do not "
+         "apply where inconsistent with) section 168.1.")]),
     R("BIA-168.1-4", "168.1(4)", "168.1", "duty", "the trustee",
       "At least 15 days before a bankrupt's automatic discharge, the trustee "
       "must give notice of the impending discharge, in the prescribed form, "
@@ -1208,10 +1208,18 @@ DATA = [
       [],
       "An order of discharge does not release the bankrupt from"),
     R("BIA-178-1-a", "178(1)(a)", "178", "definition", "the Act",
-      "Not released: a fine, penalty, restitution order or similar order "
-      "imposed by a court for an offence, or a debt arising out of a "
-      "recognizance or bail.",
-      ["Imposed by a court in respect of an offence"],
+      "Not released: (1) a fine, penalty, restitution order or similar order "
+      "imposed by a court in respect of an offence (French omits 'in respect "
+      "of an offence': 'infligée ou rendue par un tribunal'), or (2) a debt "
+      "arising out of a recognizance or bail (French adds 'en matière pénale' "
+      "for limb 2).",
+      [
+          "For a fine, penalty, restitution order or other order similar in "
+          "nature: imposed by a court in respect of an offence (EN) / "
+          "infligée ou rendue par un tribunal (FR)",
+          "For a debt arising out of a recognizance or bail: in criminal or "
+          "penal matters ('en matière pénale' in the enacted French text)",
+      ],
       "any fine, penalty, restitution order or other order similar in nature "
       "to a fine, penalty or restitution order, imposed by a court in "
       "respect of an offence, or any debt arising out of a recognizance or "

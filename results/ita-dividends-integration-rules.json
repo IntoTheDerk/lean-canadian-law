@@ -4785,6 +4785,13 @@
    },
    {
     "kind": "deeming",
+    "target": "amount of the original dividend",
+    "words": "the amount of the original dividend paid by the corporation is deemed to be the amount, if any, by which",
+    "note": "paragraph (a) deems the original dividend amount to the excess after subtracting the election amount, capped at the excessive eligible dividend designation",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
     "target": "89(1)",
     "words": "is deemed to be a separate taxable dividend (other than an eligible dividend) that was paid by the corporation immediately before the particular time;",
     "note": "recharacterizes claimed excess as ordinary non-eligible taxable dividend",
@@ -8992,8 +8999,12 @@
   "provision": "129(5)(a)(ii)",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "2019 transitional RDTOH split for CCPCs: the corporation's preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
-  "conditions": [],
+  "statement": "2019 transitional RDTOH split for a corporation that was a CCPC throughout its first taxation year to which ERDTOH applies and its preceding taxation year, with no s. 89(11) election applying in either year: its preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
+  "conditions": [
+   "applies to the corporation's first taxation year in respect of which the s. 129(4) ERDTOH definition applies",
+   "corporation is a CCPC throughout both that taxation year and its preceding taxation year",
+   "not a corporation in respect of which an election under subsection 89(11) applies to the taxation year or the preceding taxation year (otherwise s. 129(5)(b) governs)"
+  ],
   "overrides": [
    {
     "kind": "deeming",
@@ -9050,6 +9061,27 @@
   "defLinks": [
    "DIV-248-CORPORATION",
    "DIV-129-4-NERDTOH"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "corporationInFirstTaxYearToWhichS129_4ErdtohApplies"
+    ],
+    [
+     "fact",
+     "ccpcThroughoutS129_5FirstAndPrecedingTaxYears"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear"
+    ]
+   ]
   ]
  },
  {

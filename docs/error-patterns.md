@@ -1095,3 +1095,180 @@ edge to encoded subsection `125.1(3)` (Finding #424). Check every
 “subject to” or “sous réserve de” phrase in a rule's operative text for its
 matching `subjectTo` edge and target, including when nested in a deeming
 clause.
+
+### 65. Subparagraph rules detached from an anaphoric scope in their chapeau
+
+A rule split out for an enumerated subparagraph was written as a
+standalone norm without carrying forward the antecedent that limits
+the chapeau's exception to a specifically identified class. The
+result makes the exception apply to the whole parent paragraph or
+to all property meeting the subparagraph's description. Instance:
+Bankruptcy and Insolvency Act s. 67(1)(c), Finding #392,
+`BIA-67-1-c-i` and `BIA-67-1-c-ii`: French `la partie de ces
+remboursements` ties both exclusions to the bankrupt's specified
+Income Tax Act refund, while the original child rules respectively
+referred to paragraph (c) property generally and to any FOAEAA-
+garnishable money payable under a summons. Check: no complete
+mechanical form; when rules are split by subparagraph, read each
+child with its complete chapeau in both official languages and
+carry any anaphoric antecedent or other scope limit into the child
+rule's statement and conditions.
+
+### 66. Conditions import a neighbouring exception and omit an in-provision extent limit
+
+A rule's conditions included an exception found only in a neighbouring
+subsection, while omitting the statute's own limits on a formula variable.
+Instance: Income Tax Act s. 245(5.1), `ITA-245-5-1`: its conditions
+incorrectly said the s. 245(5.2) reasonable-reliance exception did not
+apply, and omitted both limits on variable C (the penalty must relate to
+the transaction or a series including it, and must not already have
+reduced a prior-year s. 245(5.1) penalty). The exception is already
+encoded on `ITA-245-5-2`; the limits appear in s. 245(5.1) itself.
+Check: compare every condition with the text of its own provision; keep
+cross-subsection exceptions on the provision that states them, and
+account for each statutory "to the extent that" qualification and
+non-duplication limit in the conditions or an equally explicit operative
+statement.
+
+### 67. A modifier in one disjunct applied as a rule-wide condition
+
+A condition attached to the first branch of a provision's disjunction
+was recorded as applying to the entire rule, improperly narrowing a
+separate branch. Instance: Bankruptcy and Insolvency Act
+s. 178(1)(a), `BIA-178-1-a` (Finding #380): “imposed by a court in
+respect of an offence” modifies the listed fines and orders before
+“or”, not the separate recognizance or bail debt. The French text
+likewise places “infligée ou rendue par un tribunal” in the first
+branch and specifies “en matière pénale” for the second. Check: no
+complete mechanical form; read each condition against its own
+disjunct in both official languages, and ensure it does not narrow
+another branch unless the text carries it across the disjunction.
+
+### 68. A counterfactual rebate baseline and payment-application trigger omitted
+
+A rule summarized repayment of an excess rebate without preserving
+that the earlier rebate must have included the amount and been paid to,
+or applied to a liability of, the person before the triggering event,
+and that excess is measured against the rebate entitlement assuming
+the underlying amount had not been paid. Instance: Excise Tax Act
+s. 178.8(7)(c)(iii), `ITC-178.8-7C` (Finding #327): the rule said an
+excess Division VI rebate previously paid/applied must be repaid, but
+omitted the inclusion trigger, application-to-liability branch, and
+counterfactual entitlement baseline. Check: for recapture or repayment
+rules, account for every statutory trigger and compare the amount owing
+with the express counterfactual baseline in the official provision;
+retain whether prior amounts were paid to or applied for the person's
+liability.
+
+### 69. A referring CPP or EI collection provision loses its collection filter
+
+A rule that stays the exercise of rights under a provision referring to
+ITA 224(1.2) described the CPP or EI branch as covering any such referring
+provision, without preserving that the provision must provide for collection
+of the enumerated contribution or premium classes and related interest,
+penalties or other amounts. Instance: Bankruptcy and Insolvency Act
+s. 69.1(1)(c), `BIA-69.1-1-c` (Finding #282), which also replaced the
+statutory “in respect of the insolvent person” with “against an insolvent
+person”. Check every CPP/EI cross-reference in a BIA collection stay against
+the full statutory predicate: the referring provision, collection function,
+specified contribution or premium class, related amounts, and the “in respect
+of” nexus to the insolvent person who is a tax debtor under that provision.
+
+### 70. Enumerated deeming substitutions left without individual edges
+
+A provision with one deeming directive in each listed paragraph
+or subparagraph carried an edge for only one directive, leaving
+the remaining substitutions unrepresented. Instance: Excise Tax
+Act s. 167.11(4), where the draft encoded paragraph (a) but omitted
+paragraph (b) and subparagraphs (c)(i)–(vi), each of which makes
+a distinct substitution. Check: compare the count and targets of
+every `shall be read as` / `vaut mention de` directive in the
+provision against its individual deeming edges; the second reading
+checks that each edge quotes the corresponding substitution.
+
+
+### 71. An unguarded formula omits statutory preconditions or caps
+
+A typed formula was encoded without the statutory conditions that
+authorize its use, including a cap whose excess triggers a separate
+nil result. Instance: Income Tax Act s. 125(3), `ITA-125-3`, whose
+`$500,000 × pct` formula lacked the requirement that associated CCPCs
+file the prescribed-form agreement and the condition that total
+assigned percentages not exceed 100%; paragraph (b) makes the amount
+nil in any other case. Check: the second reading compares each typed
+formula with the complete provision and confirms that every statutory
+precondition and cap/cliff is represented in `conditions` or named as
+an unencoded limitation in the statement.
+
+
+### 72. A formula rule loses gates inherited from its parent chapeau
+
+A nested formula rule was stated for a broad class while its
+`conditions` omitted both the parent subsection's temporal scope and
+the paragraph's cumulative eligibility gates. Instance: Income Tax
+Act s. 129(5)(a)(ii), `DIV-129-5A-II` (Finding #406): the NERDTOH
+formula was stated as a transitional split “for CCPCs,” omitting the
+first taxation year to which the s. 129(4) ERDTOH definition applies,
+continuous CCPC status throughout that year and the preceding year,
+and the exclusion for a s. 89(11) election in either year. Check: for
+each nested formula rule, compare its effective scope against the
+complete parent chapeau and branch in both official languages; record
+inherited time limits, status tests, and election carve-outs in the
+conditions. No complete mechanical form.
+
+
+
+### 73. A paired deeming edge omits the shared operation
+
+A single deeming clause with branch-specific target comparators was split into
+separate edges, but a later edge recorded only its alternate target and lost
+the operation shared by the clause. Instance: Bankruptcy and Insolvency Act
+s. 86(3), `BIA-86-3` (Finding #281): the CPP 23(2) edge for subparagraph
+(c)(ii) did not carry the full shared operation that the provincial provision
+“is deemed to have the same effect and scope against any creditor, however
+secured,” together with its (c)(ii) target and scope. This differs from a
+missing second deeming occurrence, which has no edge at all. Check: for each
+edge split from a paired or multi-branch deeming clause, retain the shared
+operative predicate as well as that branch's target and scope; each distinct
+branch edge must carry the operation it encodes.
+
+### 74. A bilingual timing test omits a distinct reference point in one version
+
+A rule records the timing condition from one official-language version but
+does not identify that the parallel version measures the same event at a
+different reference point, leaving a boundary case invisible in the bilingual
+statement. Instance: Old Age Security Act s. 8(2), `OASPAY-8-2` (Finding #949,
+fix claim #1179): English requires age 65 to have been attained before the day
+the application was received, while French says the person has already
+attained 65 at receipt (`"a déjà atteint l’âge de soixante-cinq ans au moment
+de la réception de la demande"`). Receipt on the 65th birthday after the
+birthday has occurred is outside the English test but may fall within the
+French wording; the fix records the difference without deciding shared legal
+meaning. Check: compare timing reference points in both official texts for
+each bilingual condition, test the boundary event where their reference
+points differ, and record the text and unresolved legal meaning in the rule's
+statement and affected condition.
+
+### 75. Override edge direction contradicts the priority clause
+
+An override kind can point priority the wrong way even when its target,
+quoted words, and explanatory note are individually plausible. Instance:
+Bankruptcy and Insolvency Act s. 168.1(3) limits general discharge provisions
+to those not inconsistent with s. 168.1; the first record used `subjectTo`
+from s. 168.1(3) to the general provisions, although those provisions yield
+where inconsistent. Check: read the statutory qualifier and note together
+with the direction assigned to the edge kind. Ensure an `exception` target
+names the inconsistent portion to which the exception applies.
+
+### 76. A shared bilingual phrase is omitted while an extra-language limb is retained
+
+A rule silently follows only the extra limb in one language and loses a phrase
+that both official texts share, without recording the express-text divergence.
+Instance: Excise Tax Act s. 171.1(1)(a), `ITC-171.1-1` (Finding #325): the
+English text covers things done “in the course of that business or in
+connection with it,” while French says “dans le cadre de cette entreprise.”
+The published rule retained only “in connection with it,” omitting the shared
+course-of-business phrase and leaving the extra English wording unmarked. Check:
+compare each operative phrase in both official-language texts; preserve shared
+meaning in the rule and explicitly record any additional or absent limb in the
+statement and affected edge note. No complete mechanical form.

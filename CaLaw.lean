@@ -80,6 +80,7 @@ import CaLaw.Rules.EiSelfEmployedBenefits
 import CaLaw.Rules.EiSelfEmployedBenefitsProperties
 import CaLaw.Rules.EiFishingProvincialPlans
 import CaLaw.Rules.EiAdminReconsideration
+import CaLaw.Rules.EiAdminEnforcement
 import CaLaw.Rules.CppRetirement
 import CaLaw.Rules.CppRetirementProperties
 import CaLaw.Rules.International
@@ -120,6 +121,10 @@ import CaLaw.Rules.CppSurvivorDeathAmountsProperties
 import CaLaw.Rules.CppPostRetirementSharing
 import CaLaw.Rules.CppPostRetirementSharingProperties
 import CaLaw.Rules.CppAdminCore
+import CaLaw.Rules.CppAdminFinance
+import CaLaw.Rules.CppAdminFinanceProperties
+import CaLaw.Rules.CppAdminReview
+import CaLaw.Rules.CppAdminReviewProperties
 import CaLaw.Rules.ExtraterritorialJurisdiction
 import CaLaw.Rules.AuthorityPeaceOfficers
 import CaLaw.Rules.EiBenefitRepayment
@@ -129,5 +134,8 @@ import CaLaw.Rules.EtaAdminOffences
 import CaLaw.Rules.EtaAdminCollectionLiability
 import CaLaw.Rules.EtaAdminService
 import CaLaw.Rules.SexualActivityEvidence
+import CaLaw.Rules.RecordsProduction
+import CaLaw.Rules.RecordsAdmissibility
 import CaLaw.Rules.PcmltfrMsbVaspReportingA
 import CaLaw.Rules.PcmltfrMsbVaspReportingB
+import CaLaw.Rules.EtaAdminCollectionCore

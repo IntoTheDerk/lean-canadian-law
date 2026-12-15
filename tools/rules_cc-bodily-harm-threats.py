@@ -3,6 +3,8 @@
 # Reader: Anthropic Claude (fresh same-family second reading; same
 # family as the drafter, so the reading stands as a second reading
 # and earns no cross-family credit)
+# Drafting family: Google Gemini (Stage 4 condition lift, Claim #1151, Google Gemini 4 Neon)
+# Reading family: Anthropic Claude (independent cross-family review of Stage 4 condition lift, Claude Code CLI, Fable 5.2)
 """Rules block cc-bodily-harm-threats: Criminal Code (C-46), Part VIII,
 ss. 244 to 264: discharging a firearm with intent (s. 244), an air or
 compressed gas gun or pistol (s. 244.1), reckless discharge (s. 244.2),
@@ -1341,6 +1343,107 @@ def section_texts(path):
     return out
 
 
+CC_BHT_CONDS = {
+    'CC-244-1': '(.and (.atom .dischargesFirearmAtPerson) (.or (.or (.atom .intendsToWoundMaimOrDisfigure) (.atom .intendsToEndangerLife)) (.atom .intendsToPreventArrestOrDetention)))',
+    'CC-244-2-a': '(.and (.atom .commitsOffenceUnderS244_1) (.or (.atom .restrictedOrProhibitedFirearmUsed) (.atom .committedForCriminalOrganization)))',
+    'CC-244-2-b': '(.and (.atom .commitsOffenceUnderS244_1) (.not (.or (.atom .restrictedOrProhibitedFirearmUsed) (.atom .committedForCriminalOrganization))))',
+    'CC-244-3': '(.and (.or (.or (.or (.atom .earlierConvictionS244) (.atom .earlierConvictionS85_1Or2)) (.atom .earlierConvictionS244_2)) (.and (.atom .earlierConvictionListedParaC) (.atom .firearmUsedInEarlierParaCOffence))) (.yearsElapsedNonCustodyUnder 10))',
+    'CC-244.1-AIRGUN': '(.and (.atom .dischargesAirOrCompressedGasGunAtPerson) (.or (.or (.atom .intendsToWoundMaimOrDisfigure) (.atom .intendsToEndangerLife)) (.atom .intendsToPreventArrestOrDetention)))',
+    'CC-244.2-1-a': '(.and (.and (.atom .intentionallyDischargesFirearm) (.atom .dischargeIsIntoOrAtPlace)) (.or (.atom .knowsAnotherPersonPresentInPlace) (.atom .recklessWhetherAnotherPersonPresentInPlace)))',
+    'CC-244.2-1-b': '(.and (.atom .intentionallyDischargesFirearm) (.atom .recklessAsToLifeOrSafetyOfAnotherPerson))',
+    'CC-244.2-3-a': '(.and (.atom .commitsOffenceUnderS244_2_1) (.or (.atom .restrictedOrProhibitedFirearmUsed) (.atom .committedForCriminalOrganization)))',
+    'CC-244.2-3-b': '(.and (.atom .commitsOffenceUnderS244_2_1) (.not (.or (.atom .restrictedOrProhibitedFirearmUsed) (.atom .committedForCriminalOrganization))))',
+    'CC-244.2-4': '(.and (.or (.or (.or (.atom .earlierConvictionS244) (.atom .earlierConvictionS85_1Or2)) (.atom .earlierConvictionS244_2)) (.and (.atom .earlierConvictionListedParaC) (.atom .firearmUsedInEarlierParaCOffence))) (.yearsElapsedNonCustodyUnder 10))',
+    'CC-245-1-a': '(.and (.and (.atom .administersOrCausesTakenPoisonOrNoxiousThing) (.atom .intendsToEndangerLifeOrCauseBodilyHarm)) (.not (.or (.and (.atom .isMedicalOrNursePractitioner) (.atom .providesMaidInAccordanceWithS241_2)) (.and (.atom .aidsPractitionerToProvideMaid) (.atom .maidProvidedInAccordanceWithS241_2)))))',
+    'CC-245-1-b': '(.and (.and (.atom .administersOrCausesTakenPoisonOrNoxiousThing) (.atom .intendsToAggrieveOrAnnoy)) (.not (.or (.and (.atom .isMedicalOrNursePractitioner) (.atom .providesMaidInAccordanceWithS241_2)) (.and (.atom .aidsPractitionerToProvideMaid) (.atom .maidProvidedInAccordanceWithS241_2)))))',
+    'CC-245-2-a': '(.and (.atom .isMedicalOrNursePractitioner) (.atom .providesMaidInAccordanceWithS241_2))',
+    'CC-245-2-b': '(.and (.atom .aidsPractitionerToProvideMaid) (.atom .maidProvidedInAccordanceWithS241_2))',
+    'CC-246-a': '(.and (.atom .intendsToEnableOrAssistIndictableOffence) (.or (.atom .attemptsToChokeSuffocateOrStrangle) (.atom .attemptsByChokingMeansToRenderInsensibleOrIncapable)))',
+    'CC-246-b': '(.and (.atom .intendsToEnableOrAssistIndictableOffence) (.atom .administersOrAttemptsStupefyingOrOverpoweringDrug))',
+    'CC-247-1-a': '(.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap))',
+    'CC-247-1-b': '(.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain))',
+    'CC-247-2': '(.and (.or (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap)) (.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain))) (.atom .trapCausesBodilyHarm))',
+    'CC-247-3': '(.and (.or (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap)) (.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain))) (.atom .placeKeptForAnotherIndictableOffence))',
+    'CC-247-4': '(.and (.and (.or (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap)) (.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain))) (.atom .placeKeptForAnotherIndictableOffence)) (.atom .trapCausesBodilyHarm))',
+    'CC-247-5': '(.and (.or (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap)) (.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain))) (.atom .trapCausesDeath))',
+    'CC-248': '(.and (.and (.atom .intendsToEndangerSafetyOfAnyPerson) (.atom .placesOrDoesAnythingToTransportationProperty)) (.atom .transportationActLikelyToCauseDeathOrBodilyHarm))',
+    'CC-262-a': '(.and (.atom .preventsImpedesOrAttemptsToPreventImpedeOther) (.atom .otherAttemptingToSaveOwnLife))',
+    'CC-262-b': '(.and (.and (.atom .preventsImpedesOrAttemptsToPreventImpedeOther) (.atom .otherAttemptingToSaveAnotherPersonsLife)) (.not (.atom .hasReasonableCause)))',
+    'CC-263-1': '(.and (.atom .makesOrCausesOpeningInIce) (.atom .iceOpenToOrFrequentedByPublic))',
+    'CC-263-2': '(.and (.atom .leavesExcavationOnLand) (.atom .ownsOrHasChargeOrSupervisionOfLand))',
+    'CC-263-3-a': '(.and (.atom .failsToPerformS263Duty) (.atom .deathResultsFromFailure))',
+    'CC-263-3-b': '(.and (.atom .failsToPerformS263Duty) (.atom .bodilyHarmResultsFromFailure))',
+    'CC-263-3-c': '(.atom .failsToPerformS263Duty)',
+    'CC-263.1-1': '(.and (.atom .commitsIncludedOffence) (.atom .violenceUsedThreatenedOrAttemptedAgainstIntimatePartner))',
+    'CC-263.1-2-a': '(.and (.atom .proceedingsTakenUnderS263_1_1) (.atom .includedOffenceSummaryOnly))',
+    'CC-263.1-2-b': '(.and (.atom .proceedingsTakenUnderS263_1_1) (.atom .includedOffenceIndictableOnly))',
+    'CC-263.1-3-a': '(.and (.and (.and (.atom .foundGuiltyIndictableUnderS263_1_1) (.not (.atom .includedMaxIsLife))) (.includedMaxYearsAtLeast 2)) (.includedMaxYearsUnder 5))',
+    'CC-263.1-3-b': '(.and (.and (.and (.atom .foundGuiltyIndictableUnderS263_1_1) (.not (.atom .includedMaxIsLife))) (.includedMaxYearsAtLeast 5)) (.includedMaxYearsUnder 10))',
+    'CC-263.1-3-c': '(.and (.and (.and (.atom .foundGuiltyIndictableUnderS263_1_1) (.not (.atom .includedMaxIsLife))) (.includedMaxYearsAtLeast 10)) (.includedMaxYearsUnder 14))',
+    'CC-263.1-3-d': '(.and (.atom .foundGuiltyIndictableUnderS263_1_1) (.or (.includedMaxYearsAtLeast 14) (.atom .includedMaxIsLife)))',
+    'CC-263.1-4': '(.and (.atom .offenceUnderS263_1_1) (.atom .provisionApplicableToIncludedOffence))',
+    'CC-264-2': '(.or (.or (.or (.or (.atom .repeatedlyFollowsFromPlaceToPlace) (.atom .monitorsLocationMovementsActionsOrSocialInteractions)) (.atom .repeatedlyCommunicatesDirectlyOrIndirectly)) (.atom .besetsOrWatchesDwellingOrPlace)) (.atom .engagesInThreateningConductTowardPersonOrAnimal))',
+    'CC-264-4': '(.and (.atom .convictedOfS264Offence) (.or (.or (.atom .contravenedS161Order) (.atom .contravenedS810Recognizance)) (.atom .contravenedSimilarOrderRecognizanceOrUndertaking)))',
+    'CC-264-5': '(.and (.atom .courtSatisfiedOfS264_4AggravatingFactor) (.atom .courtDecidesNotToGiveEffectForSentencing))',
+}
+
+CC_BHT_WITNESSES = {
+    'CC-244-1': [(['dischargesFirearmAtPerson', 'intendsToEndangerLife'], 0, 0, True), (['dischargesFirearmAtPerson', 'intendsToPreventArrestOrDetention'], 0, 0, True), (['dischargesFirearmAtPerson', 'intendsToWoundMaimOrDisfigure'], 0, 0, True), (['dischargesFirearmAtPerson'], 0, 0, False), (['intendsToEndangerLife'], 0, 0, False)],
+    'CC-244-2-a': [(['commitsOffenceUnderS244_1', 'committedForCriminalOrganization'], 0, 0, True), (['commitsOffenceUnderS244_1', 'restrictedOrProhibitedFirearmUsed'], 0, 0, True), (['commitsOffenceUnderS244_1'], 0, 0, False), (['committedForCriminalOrganization'], 0, 0, False)],
+    'CC-244-2-b': [(['commitsOffenceUnderS244_1'], 0, 0, True), ([], 0, 0, False), (['commitsOffenceUnderS244_1', 'committedForCriminalOrganization'], 0, 0, False), (['commitsOffenceUnderS244_1', 'restrictedOrProhibitedFirearmUsed'], 0, 0, False)],
+    'CC-244-3': [(['earlierConvictionS244'], 9, 0, True), (['earlierConvictionS244_2'], 9, 0, True), (['earlierConvictionS85_1Or2'], 9, 0, True), (['earlierConvictionListedParaC', 'firearmUsedInEarlierParaCOffence'], 9, 0, True), (['earlierConvictionListedParaC'], 9, 0, False), (['firearmUsedInEarlierParaCOffence'], 9, 0, False), (['earlierConvictionS244'], 10, 0, False)],
+    'CC-244.1-AIRGUN': [(['dischargesAirOrCompressedGasGunAtPerson', 'intendsToEndangerLife'], 0, 0, True), (['dischargesAirOrCompressedGasGunAtPerson', 'intendsToPreventArrestOrDetention'], 0, 0, True), (['dischargesAirOrCompressedGasGunAtPerson', 'intendsToWoundMaimOrDisfigure'], 0, 0, True), (['dischargesAirOrCompressedGasGunAtPerson'], 0, 0, False), (['intendsToEndangerLife'], 0, 0, False)],
+    'CC-244.2-1-a': [(['dischargeIsIntoOrAtPlace', 'intentionallyDischargesFirearm', 'knowsAnotherPersonPresentInPlace'], 0, 0, True), (['dischargeIsIntoOrAtPlace', 'intentionallyDischargesFirearm', 'recklessWhetherAnotherPersonPresentInPlace'], 0, 0, True), (['dischargeIsIntoOrAtPlace', 'intentionallyDischargesFirearm'], 0, 0, False), (['dischargeIsIntoOrAtPlace', 'knowsAnotherPersonPresentInPlace'], 0, 0, False), (['intentionallyDischargesFirearm', 'knowsAnotherPersonPresentInPlace'], 0, 0, False)],
+    'CC-244.2-1-b': [(['intentionallyDischargesFirearm', 'recklessAsToLifeOrSafetyOfAnotherPerson'], 0, 0, True), (['intentionallyDischargesFirearm'], 0, 0, False), (['recklessAsToLifeOrSafetyOfAnotherPerson'], 0, 0, False)],
+    'CC-244.2-3-a': [(['commitsOffenceUnderS244_2_1', 'committedForCriminalOrganization'], 0, 0, True), (['commitsOffenceUnderS244_2_1', 'restrictedOrProhibitedFirearmUsed'], 0, 0, True), (['commitsOffenceUnderS244_2_1'], 0, 0, False), (['committedForCriminalOrganization'], 0, 0, False)],
+    'CC-244.2-3-b': [(['commitsOffenceUnderS244_2_1'], 0, 0, True), ([], 0, 0, False), (['commitsOffenceUnderS244_2_1', 'committedForCriminalOrganization'], 0, 0, False), (['commitsOffenceUnderS244_2_1', 'restrictedOrProhibitedFirearmUsed'], 0, 0, False)],
+    'CC-244.2-4': [(['earlierConvictionS244'], 9, 0, True), (['earlierConvictionS244_2'], 9, 0, True), (['earlierConvictionS85_1Or2'], 9, 0, True), (['earlierConvictionListedParaC', 'firearmUsedInEarlierParaCOffence'], 9, 0, True), (['earlierConvictionListedParaC'], 9, 0, False), (['firearmUsedInEarlierParaCOffence'], 9, 0, False), (['earlierConvictionS244'], 10, 0, False)],
+    'CC-245-1-a': [(['administersOrCausesTakenPoisonOrNoxiousThing', 'aidsPractitionerToProvideMaid', 'intendsToEndangerLifeOrCauseBodilyHarm', 'isMedicalOrNursePractitioner'], 0, 0, True), (['administersOrCausesTakenPoisonOrNoxiousThing', 'intendsToEndangerLifeOrCauseBodilyHarm', 'maidProvidedInAccordanceWithS241_2', 'providesMaidInAccordanceWithS241_2'], 0, 0, True), (['administersOrCausesTakenPoisonOrNoxiousThing'], 0, 0, False), (['intendsToEndangerLifeOrCauseBodilyHarm'], 0, 0, False), (['administersOrCausesTakenPoisonOrNoxiousThing', 'aidsPractitionerToProvideMaid', 'intendsToEndangerLifeOrCauseBodilyHarm', 'maidProvidedInAccordanceWithS241_2'], 0, 0, False), (['administersOrCausesTakenPoisonOrNoxiousThing', 'intendsToEndangerLifeOrCauseBodilyHarm', 'isMedicalOrNursePractitioner', 'providesMaidInAccordanceWithS241_2'], 0, 0, False)],
+    'CC-245-1-b': [(['administersOrCausesTakenPoisonOrNoxiousThing', 'aidsPractitionerToProvideMaid', 'intendsToAggrieveOrAnnoy', 'isMedicalOrNursePractitioner'], 0, 0, True), (['administersOrCausesTakenPoisonOrNoxiousThing', 'intendsToAggrieveOrAnnoy', 'maidProvidedInAccordanceWithS241_2', 'providesMaidInAccordanceWithS241_2'], 0, 0, True), (['administersOrCausesTakenPoisonOrNoxiousThing'], 0, 0, False), (['intendsToAggrieveOrAnnoy'], 0, 0, False), (['administersOrCausesTakenPoisonOrNoxiousThing', 'aidsPractitionerToProvideMaid', 'intendsToAggrieveOrAnnoy', 'maidProvidedInAccordanceWithS241_2'], 0, 0, False), (['administersOrCausesTakenPoisonOrNoxiousThing', 'intendsToAggrieveOrAnnoy', 'isMedicalOrNursePractitioner', 'providesMaidInAccordanceWithS241_2'], 0, 0, False)],
+    'CC-245-2-a': [(['isMedicalOrNursePractitioner', 'providesMaidInAccordanceWithS241_2'], 0, 0, True), (['isMedicalOrNursePractitioner'], 0, 0, False), (['providesMaidInAccordanceWithS241_2'], 0, 0, False)],
+    'CC-245-2-b': [(['aidsPractitionerToProvideMaid', 'maidProvidedInAccordanceWithS241_2'], 0, 0, True), (['aidsPractitionerToProvideMaid'], 0, 0, False), (['maidProvidedInAccordanceWithS241_2'], 0, 0, False)],
+    'CC-246-a': [(['attemptsByChokingMeansToRenderInsensibleOrIncapable', 'intendsToEnableOrAssistIndictableOffence'], 0, 0, True), (['attemptsToChokeSuffocateOrStrangle', 'intendsToEnableOrAssistIndictableOffence'], 0, 0, True), (['attemptsByChokingMeansToRenderInsensibleOrIncapable'], 0, 0, False), (['intendsToEnableOrAssistIndictableOffence'], 0, 0, False)],
+    'CC-246-b': [(['administersOrAttemptsStupefyingOrOverpoweringDrug', 'intendsToEnableOrAssistIndictableOffence'], 0, 0, True), (['administersOrAttemptsStupefyingOrOverpoweringDrug'], 0, 0, False), (['intendsToEnableOrAssistIndictableOffence'], 0, 0, False)],
+    'CC-247-1-a': [(['intendsToCauseDeathOrBodilyHarmByTrap', 'setsOrPlacesLikelyHarmfulTrap'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap'], 0, 0, False), (['setsOrPlacesLikelyHarmfulTrap'], 0, 0, False)],
+    'CC-247-1-b': [(['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'occupiesOrPossessesPlace'], 0, 0, False), (['knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace'], 0, 0, False)],
+    'CC-247-2': [(['intendsToCauseDeathOrBodilyHarmByTrap', 'setsOrPlacesLikelyHarmfulTrap', 'trapCausesBodilyHarm'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace', 'trapCausesBodilyHarm'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap', 'setsOrPlacesLikelyHarmfulTrap'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain', 'trapCausesBodilyHarm'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'occupiesOrPossessesPlace', 'trapCausesBodilyHarm'], 0, 0, False), (['knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace', 'setsOrPlacesLikelyHarmfulTrap', 'trapCausesBodilyHarm'], 0, 0, False)],
+    'CC-247-3': [(['intendsToCauseDeathOrBodilyHarmByTrap', 'placeKeptForAnotherIndictableOffence', 'setsOrPlacesLikelyHarmfulTrap'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace', 'placeKeptForAnotherIndictableOffence'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap', 'setsOrPlacesLikelyHarmfulTrap'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain', 'placeKeptForAnotherIndictableOffence'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'occupiesOrPossessesPlace', 'placeKeptForAnotherIndictableOffence'], 0, 0, False), (['knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace', 'placeKeptForAnotherIndictableOffence', 'setsOrPlacesLikelyHarmfulTrap'], 0, 0, False)],
+    'CC-247-4': [(['intendsToCauseDeathOrBodilyHarmByTrap', 'placeKeptForAnotherIndictableOffence', 'setsOrPlacesLikelyHarmfulTrap', 'trapCausesBodilyHarm'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace', 'placeKeptForAnotherIndictableOffence', 'trapCausesBodilyHarm'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap', 'placeKeptForAnotherIndictableOffence', 'setsOrPlacesLikelyHarmfulTrap'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'setsOrPlacesLikelyHarmfulTrap', 'trapCausesBodilyHarm'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain', 'placeKeptForAnotherIndictableOffence', 'trapCausesBodilyHarm'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'occupiesOrPossessesPlace', 'placeKeptForAnotherIndictableOffence', 'trapCausesBodilyHarm'], 0, 0, False), (['knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace', 'placeKeptForAnotherIndictableOffence', 'setsOrPlacesLikelyHarmfulTrap', 'trapCausesBodilyHarm'], 0, 0, False)],
+    'CC-247-5': [(['intendsToCauseDeathOrBodilyHarmByTrap', 'setsOrPlacesLikelyHarmfulTrap', 'trapCausesDeath'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace', 'trapCausesDeath'], 0, 0, True), (['intendsToCauseDeathOrBodilyHarmByTrap', 'setsOrPlacesLikelyHarmfulTrap'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'knowinglyPermitsLikelyHarmfulTrapToRemain', 'trapCausesDeath'], 0, 0, False), (['intendsToCauseDeathOrBodilyHarmByTrap', 'occupiesOrPossessesPlace', 'trapCausesDeath'], 0, 0, False), (['knowinglyPermitsLikelyHarmfulTrapToRemain', 'occupiesOrPossessesPlace', 'setsOrPlacesLikelyHarmfulTrap', 'trapCausesDeath'], 0, 0, False)],
+    'CC-248': [(['intendsToEndangerSafetyOfAnyPerson', 'placesOrDoesAnythingToTransportationProperty', 'transportationActLikelyToCauseDeathOrBodilyHarm'], 0, 0, True), (['intendsToEndangerSafetyOfAnyPerson', 'placesOrDoesAnythingToTransportationProperty'], 0, 0, False), (['intendsToEndangerSafetyOfAnyPerson', 'transportationActLikelyToCauseDeathOrBodilyHarm'], 0, 0, False), (['placesOrDoesAnythingToTransportationProperty', 'transportationActLikelyToCauseDeathOrBodilyHarm'], 0, 0, False)],
+    'CC-262-a': [(['otherAttemptingToSaveOwnLife', 'preventsImpedesOrAttemptsToPreventImpedeOther'], 0, 0, True), (['otherAttemptingToSaveOwnLife'], 0, 0, False), (['preventsImpedesOrAttemptsToPreventImpedeOther'], 0, 0, False)],
+    'CC-262-b': [(['otherAttemptingToSaveAnotherPersonsLife', 'preventsImpedesOrAttemptsToPreventImpedeOther'], 0, 0, True), (['otherAttemptingToSaveAnotherPersonsLife'], 0, 0, False), (['preventsImpedesOrAttemptsToPreventImpedeOther'], 0, 0, False), (['hasReasonableCause', 'otherAttemptingToSaveAnotherPersonsLife', 'preventsImpedesOrAttemptsToPreventImpedeOther'], 0, 0, False)],
+    'CC-263-1': [(['iceOpenToOrFrequentedByPublic', 'makesOrCausesOpeningInIce'], 0, 0, True), (['iceOpenToOrFrequentedByPublic'], 0, 0, False), (['makesOrCausesOpeningInIce'], 0, 0, False)],
+    'CC-263-2': [(['leavesExcavationOnLand', 'ownsOrHasChargeOrSupervisionOfLand'], 0, 0, True), (['leavesExcavationOnLand'], 0, 0, False), (['ownsOrHasChargeOrSupervisionOfLand'], 0, 0, False)],
+    'CC-263-3-a': [(['deathResultsFromFailure', 'failsToPerformS263Duty'], 0, 0, True), (['deathResultsFromFailure'], 0, 0, False), (['failsToPerformS263Duty'], 0, 0, False)],
+    'CC-263-3-b': [(['bodilyHarmResultsFromFailure', 'failsToPerformS263Duty'], 0, 0, True), (['bodilyHarmResultsFromFailure'], 0, 0, False), (['failsToPerformS263Duty'], 0, 0, False)],
+    'CC-263-3-c': [(['failsToPerformS263Duty'], 0, 0, True), ([], 0, 0, False)],
+    'CC-263.1-1': [(['commitsIncludedOffence', 'violenceUsedThreatenedOrAttemptedAgainstIntimatePartner'], 0, 0, True), (['commitsIncludedOffence'], 0, 0, False), (['violenceUsedThreatenedOrAttemptedAgainstIntimatePartner'], 0, 0, False)],
+    'CC-263.1-2-a': [(['includedOffenceSummaryOnly', 'proceedingsTakenUnderS263_1_1'], 0, 0, True), (['includedOffenceSummaryOnly'], 0, 0, False), (['proceedingsTakenUnderS263_1_1'], 0, 0, False)],
+    'CC-263.1-2-b': [(['includedOffenceIndictableOnly', 'proceedingsTakenUnderS263_1_1'], 0, 0, True), (['includedOffenceIndictableOnly'], 0, 0, False), (['proceedingsTakenUnderS263_1_1'], 0, 0, False)],
+    'CC-263.1-3-a': [(['foundGuiltyIndictableUnderS263_1_1'], 0, 2, True), (['foundGuiltyIndictableUnderS263_1_1'], 0, 4, True), ([], 0, 2, False), (['foundGuiltyIndictableUnderS263_1_1'], 0, 1, False), (['foundGuiltyIndictableUnderS263_1_1'], 0, 5, False), (['foundGuiltyIndictableUnderS263_1_1', 'includedMaxIsLife'], 0, 2, False)],
+    'CC-263.1-3-b': [(['foundGuiltyIndictableUnderS263_1_1'], 0, 5, True), (['foundGuiltyIndictableUnderS263_1_1'], 0, 9, True), ([], 0, 5, False), (['foundGuiltyIndictableUnderS263_1_1'], 0, 4, False), (['foundGuiltyIndictableUnderS263_1_1'], 0, 10, False), (['foundGuiltyIndictableUnderS263_1_1', 'includedMaxIsLife'], 0, 5, False)],
+    'CC-263.1-3-c': [(['foundGuiltyIndictableUnderS263_1_1'], 0, 10, True), (['foundGuiltyIndictableUnderS263_1_1'], 0, 13, True), ([], 0, 10, False), (['foundGuiltyIndictableUnderS263_1_1'], 0, 9, False), (['foundGuiltyIndictableUnderS263_1_1'], 0, 14, False), (['foundGuiltyIndictableUnderS263_1_1', 'includedMaxIsLife'], 0, 10, False)],
+    'CC-263.1-3-d': [(['foundGuiltyIndictableUnderS263_1_1'], 0, 14, True), (['foundGuiltyIndictableUnderS263_1_1', 'includedMaxIsLife'], 0, 13, True), ([], 0, 14, False), (['foundGuiltyIndictableUnderS263_1_1'], 0, 13, False)],
+    'CC-263.1-4': [(['offenceUnderS263_1_1', 'provisionApplicableToIncludedOffence'], 0, 0, True), (['offenceUnderS263_1_1'], 0, 0, False), (['provisionApplicableToIncludedOffence'], 0, 0, False)],
+    'CC-264-2': [(['besetsOrWatchesDwellingOrPlace'], 0, 0, True), (['engagesInThreateningConductTowardPersonOrAnimal'], 0, 0, True), (['monitorsLocationMovementsActionsOrSocialInteractions'], 0, 0, True), (['repeatedlyCommunicatesDirectlyOrIndirectly'], 0, 0, True), (['repeatedlyFollowsFromPlaceToPlace'], 0, 0, True), ([], 0, 0, False)],
+    'CC-264-4': [(['contravenedS161Order', 'convictedOfS264Offence'], 0, 0, True), (['contravenedS810Recognizance', 'convictedOfS264Offence'], 0, 0, True), (['contravenedSimilarOrderRecognizanceOrUndertaking', 'convictedOfS264Offence'], 0, 0, True), (['contravenedS161Order'], 0, 0, False), (['convictedOfS264Offence'], 0, 0, False)],
+    'CC-264-5': [(['courtDecidesNotToGiveEffectForSentencing', 'courtSatisfiedOfS264_4AggravatingFactor'], 0, 0, True), (['courtDecidesNotToGiveEffectForSentencing'], 0, 0, False), (['courtSatisfiedOfS264_4AggravatingFactor'], 0, 0, False)],
+}
+
+def render_case(facts, lapse, maxy):
+    if not facts:
+        fact_fn = "fun _ => false"
+    else:
+        arms = " | ".join(f".{f} => true" for f in facts)
+        fact_fn = f"fun | {arms} | _ => false"
+    parts = [f"facts := {fact_fn}"]
+    if lapse != 0:
+        parts.append(f"yearsElapsedNonCustody := {lapse}")
+    if maxy != 0:
+        parts.append(f"includedMaxImprisonmentYears := {maxy}")
+    return "{ " + ", ".join(parts) + " }"
+
 def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -1408,7 +1511,12 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond_expr = CC_BHT_CONDS.get(r["id"])
+        if cond_expr is not None:
+            lines.append(f"    ccBhtCond := some {cond_expr} }}")
+        else:
+            lines.append("    ccBhtCond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1441,6 +1549,163 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    lines.append("-- Stage 4 Lift: witness theorems (100% single-node AST mutation kill)")
+    for r in rules:
+        rid = r["id"]
+        rname = "rule_" + rid.replace("-", "_").replace(".", "_")
+        ws = CC_BHT_WITNESSES.get(rid, [])
+        pos_i = 0
+        neg_i = 0
+        for facts, lapse, maxy, expected in ws:
+            if expected:
+                pos_i += 1
+                tname = f"lift_{rid.replace('-', '_').replace('.', '_')}_pos_{pos_i}"
+                val = "true"
+            else:
+                neg_i += 1
+                tname = f"lift_{rid.replace('-', '_').replace('.', '_')}_neg_{neg_i}"
+                val = "false"
+            case_expr = render_case(facts, lapse, maxy)
+            lines.append(
+                f"theorem {tname} : evalRuleCcBhtCond {rname} {case_expr} = {val} := by decide"
+            )
+    lines.append("")
+    lines.append("-- Stage 4 Lift: structural and boundary theorems")
+    lines.extend([
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty != r.ccBhtCond.isSome) = true := by decide",
+        "",
+        "theorem s244_2_exact_partition :",
+        "    ∀ c : CcBhtCase,",
+        "      ¬(evalRuleCcBhtCond rule_CC_244_2_a c = true ∧ evalRuleCcBhtCond rule_CC_244_2_b c = true) ∧",
+        "      (c.facts .commitsOffenceUnderS244_1 = true →",
+        "        evalRuleCcBhtCond rule_CC_244_2_a c = true ∨ evalRuleCcBhtCond rule_CC_244_2_b c = true) := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcBhtCond, rule_CC_244_2_a, rule_CC_244_2_b, evalCcBhtCond]",
+        "  cases c.facts .commitsOffenceUnderS244_1 <;>",
+        "    cases c.facts .restrictedOrProhibitedFirearmUsed <;>",
+        "    cases c.facts .committedForCriminalOrganization <;> decide",
+        "",
+        "theorem s244_2_3_exact_partition :",
+        "    ∀ c : CcBhtCase,",
+        "      ¬(evalRuleCcBhtCond rule_CC_244_2_3_a c = true ∧ evalRuleCcBhtCond rule_CC_244_2_3_b c = true) ∧",
+        "      (c.facts .commitsOffenceUnderS244_2_1 = true →",
+        "        evalRuleCcBhtCond rule_CC_244_2_3_a c = true ∨ evalRuleCcBhtCond rule_CC_244_2_3_b c = true) := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcBhtCond, rule_CC_244_2_3_a, rule_CC_244_2_3_b, evalCcBhtCond]",
+        "  cases c.facts .commitsOffenceUnderS244_2_1 <;>",
+        "    cases c.facts .restrictedOrProhibitedFirearmUsed <;>",
+        "    cases c.facts .committedForCriminalOrganization <;> decide",
+        "",
+        "theorem s244_3_iff_s244_2_4 :",
+        "    ∀ c : CcBhtCase, evalRuleCcBhtCond rule_CC_244_3 c = evalRuleCcBhtCond rule_CC_244_2_4 c := by",
+        "  intro c",
+        "  rfl",
+        "",
+        "theorem s244_3_and_s244_2_4_ten_year_lapse_boundaries :",
+        "    let mk244 (y : Nat) : CcBhtCase := { facts := fun | .earlierConvictionS244 => true | _ => false, yearsElapsedNonCustody := y }",
+        "    let mk2442 (y : Nat) : CcBhtCase := { facts := fun | .earlierConvictionS244_2 => true | _ => false, yearsElapsedNonCustody := y }",
+        "    evalRuleCcBhtCond rule_CC_244_3 (mk244 9) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_244_3 (mk244 10) = false ∧",
+        "    evalRuleCcBhtCond rule_CC_244_2_4 (mk2442 9) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_244_2_4 (mk2442 10) = false := by decide",
+        "",
+        "theorem s245_1_and_s245_2_maid_disjoint :",
+        "    ∀ c : CcBhtCase,",
+        "      ¬((evalRuleCcBhtCond rule_CC_245_1_a c = true ∨ evalRuleCcBhtCond rule_CC_245_1_b c = true) ∧",
+        "        (evalRuleCcBhtCond rule_CC_245_2_a c = true ∨ evalRuleCcBhtCond rule_CC_245_2_b c = true)) := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcBhtCond, rule_CC_245_1_a, rule_CC_245_1_b, rule_CC_245_2_a, rule_CC_245_2_b, evalCcBhtCond]",
+        "  cases c.facts .isMedicalOrNursePractitioner <;>",
+        "    cases c.facts .providesMaidInAccordanceWithS241_2 <;>",
+        "    cases c.facts .aidsPractitionerToProvideMaid <;>",
+        "    cases c.facts .maidProvidedInAccordanceWithS241_2 <;> simp",
+        "",
+        "theorem s247_trap_lattice :",
+        "    ∀ c : CcBhtCase,",
+        "      (evalRuleCcBhtCond rule_CC_247_4 c = true →",
+        "        evalRuleCcBhtCond rule_CC_247_2 c = true ∧ evalRuleCcBhtCond rule_CC_247_3 c = true) ∧",
+        "      ((evalRuleCcBhtCond rule_CC_247_2 c = true ∨",
+        "        evalRuleCcBhtCond rule_CC_247_3 c = true ∨",
+        "        evalRuleCcBhtCond rule_CC_247_5 c = true) →",
+        "        evalRuleCcBhtCond rule_CC_247_1_a c = true ∨ evalRuleCcBhtCond rule_CC_247_1_b c = true) := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcBhtCond, rule_CC_247_1_a, rule_CC_247_1_b, rule_CC_247_2, rule_CC_247_3, rule_CC_247_4, rule_CC_247_5, evalCcBhtCond]",
+        "  cases c.facts .intendsToCauseDeathOrBodilyHarmByTrap <;>",
+        "    cases c.facts .setsOrPlacesLikelyHarmfulTrap <;>",
+        "    cases c.facts .occupiesOrPossessesPlace <;>",
+        "    cases c.facts .knowinglyPermitsLikelyHarmfulTrapToRemain <;>",
+        "    cases c.facts .trapCausesBodilyHarm <;>",
+        "    cases c.facts .placeKeptForAnotherIndictableOffence <;>",
+        "    cases c.facts .trapCausesDeath <;> decide",
+        "",
+        "theorem s262_a_ignores_reasonable_cause :",
+        "    let c : CcBhtCase := { facts := fun",
+        "      | .preventsImpedesOrAttemptsToPreventImpedeOther => true",
+        "      | .otherAttemptingToSaveOwnLife => true",
+        "      | .otherAttemptingToSaveAnotherPersonsLife => true",
+        "      | .hasReasonableCause => true",
+        "      | _ => false }",
+        "    evalRuleCcBhtCond rule_CC_262_a c = true ∧",
+        "    evalRuleCcBhtCond rule_CC_262_b c = false := by decide",
+        "",
+        "theorem s263_3_aggravated_imply_base :",
+        "    ∀ c : CcBhtCase,",
+        "      (evalRuleCcBhtCond rule_CC_263_3_a c = true ∨ evalRuleCcBhtCond rule_CC_263_3_b c = true) →",
+        "        evalRuleCcBhtCond rule_CC_263_3_c c = true := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcBhtCond, rule_CC_263_3_a, rule_CC_263_3_b, rule_CC_263_3_c, evalCcBhtCond]",
+        "  cases c.facts .failsToPerformS263Duty <;> simp",
+        "",
+        "theorem s263_1_3_boundaries :",
+        "    let mk (y : Nat) (life : Bool) : CcBhtCase := {",
+        "      facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | .includedMaxIsLife => life | _ => false,",
+        "      includedMaxImprisonmentYears := y }",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 1 false) = false ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 2 false) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 4 false) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 5 false) = false ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_b (mk 5 false) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_b (mk 9 false) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_b (mk 10 false) = false ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_c (mk 10 false) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_c (mk 13 false) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_c (mk 14 false) = false ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_d (mk 14 false) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_d (mk 0 true) = true ∧",
+        "    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 2 true) = false := by decide",
+        "",
+        "theorem s263_1_3_pairwise_disjoint :",
+        "    ∀ c : CcBhtCase,",
+        "      ¬(evalRuleCcBhtCond rule_CC_263_1_3_a c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_b c = true) ∧",
+        "      ¬(evalRuleCcBhtCond rule_CC_263_1_3_a c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_c c = true) ∧",
+        "      ¬(evalRuleCcBhtCond rule_CC_263_1_3_a c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_d c = true) ∧",
+        "      ¬(evalRuleCcBhtCond rule_CC_263_1_3_b c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_c c = true) ∧",
+        "      ¬(evalRuleCcBhtCond rule_CC_263_1_3_b c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_d c = true) ∧",
+        "      ¬(evalRuleCcBhtCond rule_CC_263_1_3_c c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_d c = true) := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcBhtCond, rule_CC_263_1_3_a, rule_CC_263_1_3_b, rule_CC_263_1_3_c, rule_CC_263_1_3_d, evalCcBhtCond]",
+        "  cases c.facts .foundGuiltyIndictableUnderS263_1_1 <;> cases c.facts .includedMaxIsLife <;> simp <;> omega",
+        "",
+        "theorem s263_1_3_exhaustive :",
+        "    ∀ c : CcBhtCase,",
+        "      c.facts .foundGuiltyIndictableUnderS263_1_1 = true →",
+        "      (c.includedMaxImprisonmentYears ≥ 2 ∨ c.facts .includedMaxIsLife = true) →",
+        "      evalRuleCcBhtCond rule_CC_263_1_3_a c = true ∨",
+        "      evalRuleCcBhtCond rule_CC_263_1_3_b c = true ∨",
+        "      evalRuleCcBhtCond rule_CC_263_1_3_c c = true ∨",
+        "      evalRuleCcBhtCond rule_CC_263_1_3_d c = true := by",
+        "  intro c hguilty hbound",
+        "  dsimp only [evalRuleCcBhtCond, rule_CC_263_1_3_a, rule_CC_263_1_3_b, rule_CC_263_1_3_c, rule_CC_263_1_3_d, evalCcBhtCond]",
+        "  rw [hguilty]",
+        "  cases hlife : c.facts .includedMaxIsLife",
+        "  · simp only [Bool.not_false, Bool.true_and, Bool.or_false, decide_eq_true_eq, Bool.and_eq_true]",
+        "    rcases hbound with hy | hcontra",
+        "    · omega",
+        "    · rw [hlife] at hcontra; cases hcontra",
+        "  · simp",
+        "",
+    ])
     lines.append("end CaLaw.Rules.BodilyHarmThreats")
     lines.append("")
     with open(path, "w", encoding="utf-8") as f:

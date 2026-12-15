@@ -25,7 +25,8 @@ def rule_CC_244_1 : Rule :=
     quote := "Every person commits an offence who discharges a firearm at a person with intent to wound, maim or disfigure, to endanger the life of or to prevent the arrest or detention of any person — whether or not that person is the one at whom the firearm is discharged.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .dischargesFirearmAtPerson) (.or (.or (.atom .intendsToWoundMaimOrDisfigure) (.atom .intendsToEndangerLife)) (.atom .intendsToPreventArrestOrDetention))) }
 
 def rule_CC_244_2_a : Rule :=
   { id := "CC-244-2-a",
@@ -39,7 +40,8 @@ def rule_CC_244_2_a : Rule :=
     quote := "(a) if a restricted firearm or prohibited firearm is used in the commission of the offence or if the offence is committed for the benefit of, at the direction of, or in association with, a criminal organization, to imprisonment for a term not exceeding 14 years and to a minimum punishment of imprisonment for a term of (i) in the case of a first offence, five years, and (ii) in the case of a second or subsequent offence, seven years; and",
     formula := none,
     amounts := [("minimum term of imprisonment, first offence, years", ⟨5, 1⟩), ("minimum term of imprisonment, second or subsequent offence, years", ⟨7, 1⟩)],
-    defLinks := ["CC-244-3", "CC-244-4"] }
+    defLinks := ["CC-244-3", "CC-244-4"],
+    ccBhtCond := some (.and (.atom .commitsOffenceUnderS244_1) (.or (.atom .restrictedOrProhibitedFirearmUsed) (.atom .committedForCriminalOrganization))) }
 
 def rule_CC_244_2_b : Rule :=
   { id := "CC-244-2-b",
@@ -53,7 +55,8 @@ def rule_CC_244_2_b : Rule :=
     quote := "(b) in any other case, to imprisonment for a term of not more than 14 years.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .commitsOffenceUnderS244_1) (.not (.or (.atom .restrictedOrProhibitedFirearmUsed) (.atom .committedForCriminalOrganization)))) }
 
 def rule_CC_244_3 : Rule :=
   { id := "CC-244-3",
@@ -69,7 +72,8 @@ def rule_CC_244_3 : Rule :=
     quote := "In determining, for the purpose of paragraph (2)(a), whether a convicted person has committed a second or subsequent offence, if the person was earlier convicted of any of the following offences, that offence is to be considered as an earlier offence: (a) an offence under this section; (b) an offence under subsection 85(1) or (2) or section 244.2; or (c) an offence under section 220, 236, 239, 272 or 273, subsection 279(1) or section 279.1, 344 or 346 if a firearm was used in the commission of the offence. However, an earlier offence shall not be taken into account if 10 years have elapsed between the day on which the person was convicted of the earlier offence and the day on which the person was convicted of the offence for which sentence is being imposed, not taking into account any time in custody.",
     formula := none,
     amounts := [("lapse after which an earlier offence is not taken into account, years", ⟨10, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.or (.or (.or (.atom .earlierConvictionS244) (.atom .earlierConvictionS85_1Or2)) (.atom .earlierConvictionS244_2)) (.and (.atom .earlierConvictionListedParaC) (.atom .firearmUsedInEarlierParaCOffence))) (.yearsElapsedNonCustodyUnder 10)) }
 
 def rule_CC_244_4 : Rule :=
   { id := "CC-244-4",
@@ -83,7 +87,8 @@ def rule_CC_244_4 : Rule :=
     quote := "For the purposes of subsection (3), the only question to be considered is the sequence of convictions and no consideration shall be given to the sequence of commission of offences or whether any offence occurred before or after any conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := none }
 
 def rule_CC_244_1_AIRGUN : Rule :=
   { id := "CC-244.1-AIRGUN",
@@ -97,7 +102,8 @@ def rule_CC_244_1_AIRGUN : Rule :=
     quote := "Every person who, with intent (a) to wound, maim or disfigure any person, (b) to endanger the life of any person, or (c) to prevent the arrest or detention of any person, discharges an air or compressed gas gun or pistol at any person, whether or not that person is the person mentioned in paragraph (a), (b) or (c), is guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .dischargesAirOrCompressedGasGunAtPerson) (.or (.or (.atom .intendsToWoundMaimOrDisfigure) (.atom .intendsToEndangerLife)) (.atom .intendsToPreventArrestOrDetention))) }
 
 def rule_CC_244_2_1_a : Rule :=
   { id := "CC-244.2-1-a",
@@ -111,7 +117,8 @@ def rule_CC_244_2_1_a : Rule :=
     quote := "(a) who intentionally discharges a firearm into or at a place, knowing that or being reckless as to whether another person is present in the place; or",
     formula := none,
     amounts := [],
-    defLinks := ["CC-244.2-2"] }
+    defLinks := ["CC-244.2-2"],
+    ccBhtCond := some (.and (.and (.atom .intentionallyDischargesFirearm) (.atom .dischargeIsIntoOrAtPlace)) (.or (.atom .knowsAnotherPersonPresentInPlace) (.atom .recklessWhetherAnotherPersonPresentInPlace))) }
 
 def rule_CC_244_2_1_b : Rule :=
   { id := "CC-244.2-1-b",
@@ -125,7 +132,8 @@ def rule_CC_244_2_1_b : Rule :=
     quote := "(b) who intentionally discharges a firearm while being reckless as to the life or safety of another person.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .intentionallyDischargesFirearm) (.atom .recklessAsToLifeOrSafetyOfAnotherPerson)) }
 
 def rule_CC_244_2_2 : Rule :=
   { id := "CC-244.2-2",
@@ -139,7 +147,8 @@ def rule_CC_244_2_2 : Rule :=
     quote := "For the purpose of paragraph (1)(a), place means any building or structure — or part of one — or any motor vehicle, vessel, aircraft, railway vehicle, container or trailer.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := none }
 
 def rule_CC_244_2_3_a : Rule :=
   { id := "CC-244.2-3-a",
@@ -153,7 +162,8 @@ def rule_CC_244_2_3_a : Rule :=
     quote := "(a) if a restricted firearm or prohibited firearm is used in the commission of the offence or if the offence is committed for the benefit of, at the direction of or in association with a criminal organization, is liable to imprisonment for a term of not more than 14 years and to a minimum punishment of imprisonment for a term of (i) five years, in the case of a first offence, and (ii) seven years, in the case of a second or subsequent offence; and",
     formula := none,
     amounts := [("minimum term of imprisonment, first offence, years", ⟨5, 1⟩), ("minimum term of imprisonment, second or subsequent offence, years", ⟨7, 1⟩)],
-    defLinks := ["CC-244.2-4", "CC-244.2-5"] }
+    defLinks := ["CC-244.2-4", "CC-244.2-5"],
+    ccBhtCond := some (.and (.atom .commitsOffenceUnderS244_2_1) (.or (.atom .restrictedOrProhibitedFirearmUsed) (.atom .committedForCriminalOrganization))) }
 
 def rule_CC_244_2_3_b : Rule :=
   { id := "CC-244.2-3-b",
@@ -167,7 +177,8 @@ def rule_CC_244_2_3_b : Rule :=
     quote := "(b) in any other case, is liable to imprisonment for a term of not more than 14 years.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .commitsOffenceUnderS244_2_1) (.not (.or (.atom .restrictedOrProhibitedFirearmUsed) (.atom .committedForCriminalOrganization)))) }
 
 def rule_CC_244_2_4 : Rule :=
   { id := "CC-244.2-4",
@@ -183,7 +194,8 @@ def rule_CC_244_2_4 : Rule :=
     quote := "In determining, for the purpose of paragraph (3)(a), whether a convicted person has committed a second or subsequent offence, if the person was earlier convicted of any of the following offences, that offence is to be considered as an earlier offence: (a) an offence under this section; (b) an offence under subsection 85(1) or (2) or section 244; or (c) an offence under section 220, 236, 239, 272 or 273, subsection 279(1) or section 279.1, 344 or 346 if a firearm was used in the commission of the offence. However, an earlier offence shall not be taken into account if 10 years have elapsed between the day on which the person was convicted of the earlier offence and the day on which the person was convicted of the offence for which sentence is being imposed, not taking into account any time in custody.",
     formula := none,
     amounts := [("lapse after which an earlier offence is not taken into account, years", ⟨10, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.or (.or (.or (.atom .earlierConvictionS244) (.atom .earlierConvictionS85_1Or2)) (.atom .earlierConvictionS244_2)) (.and (.atom .earlierConvictionListedParaC) (.atom .firearmUsedInEarlierParaCOffence))) (.yearsElapsedNonCustodyUnder 10)) }
 
 def rule_CC_244_2_5 : Rule :=
   { id := "CC-244.2-5",
@@ -197,7 +209,8 @@ def rule_CC_244_2_5 : Rule :=
     quote := "For the purpose of subsection (4), the only question to be considered is the sequence of convictions and no consideration shall be given to the sequence of commission of offences or whether any offence occurred before or after any conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := none }
 
 def rule_CC_245_1_a : Rule :=
   { id := "CC-245-1-a",
@@ -211,7 +224,8 @@ def rule_CC_245_1_a : Rule :=
     quote := "Every person who administers or causes to be administered to any other person or causes any other person to take poison or any other destructive or noxious thing is guilty (a) of an indictable offence and liable to imprisonment for a term of not more than 14 years, if they did so with intent to endanger the life of or to cause bodily harm to that person; or",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.and (.atom .administersOrCausesTakenPoisonOrNoxiousThing) (.atom .intendsToEndangerLifeOrCauseBodilyHarm)) (.not (.or (.and (.atom .isMedicalOrNursePractitioner) (.atom .providesMaidInAccordanceWithS241_2)) (.and (.atom .aidsPractitionerToProvideMaid) (.atom .maidProvidedInAccordanceWithS241_2))))) }
 
 def rule_CC_245_1_b : Rule :=
   { id := "CC-245-1-b",
@@ -225,7 +239,8 @@ def rule_CC_245_1_b : Rule :=
     quote := "(b) of an indictable offence and liable to imprisonment for a term of not more than two years or of an offence punishable on summary conviction, if they did so with intent to aggrieve or annoy that person.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.and (.atom .administersOrCausesTakenPoisonOrNoxiousThing) (.atom .intendsToAggrieveOrAnnoy)) (.not (.or (.and (.atom .isMedicalOrNursePractitioner) (.atom .providesMaidInAccordanceWithS241_2)) (.and (.atom .aidsPractitionerToProvideMaid) (.atom .maidProvidedInAccordanceWithS241_2))))) }
 
 def rule_CC_245_2_a : Rule :=
   { id := "CC-245-2-a",
@@ -242,7 +257,8 @@ def rule_CC_245_2_a : Rule :=
     quote := "(a) a medical practitioner or nurse practitioner who provides medical assistance in dying in accordance with section 241.2; and",
     formula := none,
     amounts := [],
-    defLinks := ["CC-245-3"] }
+    defLinks := ["CC-245-3"],
+    ccBhtCond := some (.and (.atom .isMedicalOrNursePractitioner) (.atom .providesMaidInAccordanceWithS241_2)) }
 
 def rule_CC_245_2_b : Rule :=
   { id := "CC-245-2-b",
@@ -259,7 +275,8 @@ def rule_CC_245_2_b : Rule :=
     quote := "(b) a person who does anything for the purpose of aiding a medical practitioner or nurse practitioner to provide medical assistance in dying in accordance with section 241.2.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-245-3"] }
+    defLinks := ["CC-245-3"],
+    ccBhtCond := some (.and (.atom .aidsPractitionerToProvideMaid) (.atom .maidProvidedInAccordanceWithS241_2)) }
 
 def rule_CC_245_3 : Rule :=
   { id := "CC-245-3",
@@ -273,7 +290,8 @@ def rule_CC_245_3 : Rule :=
     quote := "In subsection (2), medical assistance in dying , medical practitioner and nurse practitioner have the same meanings as in section 241.1.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := none }
 
 def rule_CC_246_a : Rule :=
   { id := "CC-246-a",
@@ -287,7 +305,8 @@ def rule_CC_246_a : Rule :=
     quote := "Every one who, with intent to enable or assist himself or another person to commit an indictable offence, (a) attempts, by any means, to choke, suffocate or strangle another person, or by any means calculated to choke, suffocate or strangle, attempts to render another person insensible, unconscious or incapable of resistance, or",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .intendsToEnableOrAssistIndictableOffence) (.or (.atom .attemptsToChokeSuffocateOrStrangle) (.atom .attemptsByChokingMeansToRenderInsensibleOrIncapable))) }
 
 def rule_CC_246_b : Rule :=
   { id := "CC-246-b",
@@ -301,7 +320,8 @@ def rule_CC_246_b : Rule :=
     quote := "(b) administers or causes to be administered to any person, or attempts to administer to any person, or causes or attempts to cause any person to take a stupefying or overpowering drug, matter or thing, is guilty of an indictable offence and liable to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .intendsToEnableOrAssistIndictableOffence) (.atom .administersOrAttemptsStupefyingOrOverpoweringDrug)) }
 
 def rule_CC_247_1_a : Rule :=
   { id := "CC-247-1-a",
@@ -315,7 +335,8 @@ def rule_CC_247_1_a : Rule :=
     quote := "Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction who with intent to cause death or bodily harm to a person, whether ascertained or not, (a) sets or places a trap, device or other thing that is likely to cause death or bodily harm to a person; or",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap)) }
 
 def rule_CC_247_1_b : Rule :=
   { id := "CC-247-1-b",
@@ -329,7 +350,8 @@ def rule_CC_247_1_b : Rule :=
     quote := "(b) being in occupation or possession of a place, knowingly permits such a trap, device or other thing to remain in that place.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain)) }
 
 def rule_CC_247_2 : Rule :=
   { id := "CC-247-2",
@@ -343,7 +365,8 @@ def rule_CC_247_2 : Rule :=
     quote := "Every person who commits an offence under subsection (1), and by doing so causes bodily harm to any other person, is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than 10 years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.or (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap)) (.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain))) (.atom .trapCausesBodilyHarm)) }
 
 def rule_CC_247_3 : Rule :=
   { id := "CC-247-3",
@@ -357,7 +380,8 @@ def rule_CC_247_3 : Rule :=
     quote := "Every person who commits an offence under subsection (1), in a place kept or used for the purpose of committing another indictable offence, is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than 10 years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.or (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap)) (.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain))) (.atom .placeKeptForAnotherIndictableOffence)) }
 
 def rule_CC_247_4 : Rule :=
   { id := "CC-247-4",
@@ -371,7 +395,8 @@ def rule_CC_247_4 : Rule :=
     quote := "Every one who commits an offence under subsection (1), in a place kept or used for the purpose of committing another indictable offence, and thereby causes bodily harm to a person is guilty of an indictable offence and liable to a term of imprisonment not exceeding fourteen years.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.and (.or (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap)) (.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain))) (.atom .placeKeptForAnotherIndictableOffence)) (.atom .trapCausesBodilyHarm)) }
 
 def rule_CC_247_5 : Rule :=
   { id := "CC-247-5",
@@ -385,7 +410,8 @@ def rule_CC_247_5 : Rule :=
     quote := "Every one who commits an offence under subsection (1) and thereby causes the death of any other person is guilty of an indictable offence and liable to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.or (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .setsOrPlacesLikelyHarmfulTrap)) (.and (.and (.atom .intendsToCauseDeathOrBodilyHarmByTrap) (.atom .occupiesOrPossessesPlace)) (.atom .knowinglyPermitsLikelyHarmfulTrapToRemain))) (.atom .trapCausesDeath)) }
 
 def rule_CC_248 : Rule :=
   { id := "CC-248",
@@ -399,7 +425,8 @@ def rule_CC_248 : Rule :=
     quote := "Every one who, with intent to endanger the safety of any person, places anything on or does anything to any property that is used for or in connection with the transportation of persons or goods by land, water or air that is likely to cause death or bodily harm to persons is guilty of an indictable offence and liable to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.and (.atom .intendsToEndangerSafetyOfAnyPerson) (.atom .placesOrDoesAnythingToTransportationProperty)) (.atom .transportationActLikelyToCauseDeathOrBodilyHarm)) }
 
 def rule_CC_262_a : Rule :=
   { id := "CC-262-a",
@@ -413,7 +440,8 @@ def rule_CC_262_a : Rule :=
     quote := "Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction who (a) prevents or impedes or attempts to prevent or impede any person who is attempting to save his own life, or",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .preventsImpedesOrAttemptsToPreventImpedeOther) (.atom .otherAttemptingToSaveOwnLife)) }
 
 def rule_CC_262_b : Rule :=
   { id := "CC-262-b",
@@ -427,7 +455,8 @@ def rule_CC_262_b : Rule :=
     quote := "(b) without reasonable cause prevents or impedes or attempts to prevent or impede any person who is attempting to save the life of another person.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.and (.atom .preventsImpedesOrAttemptsToPreventImpedeOther) (.atom .otherAttemptingToSaveAnotherPersonsLife)) (.not (.atom .hasReasonableCause))) }
 
 def rule_CC_263_1 : Rule :=
   { id := "CC-263-1",
@@ -441,7 +470,8 @@ def rule_CC_263_1 : Rule :=
     quote := "Every one who makes or causes to be made an opening in ice that is open to or frequented by the public is under a legal duty to guard it in a manner that is adequate to prevent persons from falling in by accident and is adequate to warn them that the opening exists.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .makesOrCausesOpeningInIce) (.atom .iceOpenToOrFrequentedByPublic)) }
 
 def rule_CC_263_2 : Rule :=
   { id := "CC-263-2",
@@ -455,7 +485,8 @@ def rule_CC_263_2 : Rule :=
     quote := "Every one who leaves an excavation on land that he owns or of which he has charge or supervision is under a legal duty to guard it in a manner that is adequate to prevent persons from falling in by accident and is adequate to warn them that the excavation exists.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .leavesExcavationOnLand) (.atom .ownsOrHasChargeOrSupervisionOfLand)) }
 
 def rule_CC_263_3_a : Rule :=
   { id := "CC-263-3-a",
@@ -469,7 +500,8 @@ def rule_CC_263_3_a : Rule :=
     quote := "Every one who fails to perform a duty imposed by subsection (1) or (2) is guilty of (a) manslaughter, if the death of any person results therefrom;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .failsToPerformS263Duty) (.atom .deathResultsFromFailure)) }
 
 def rule_CC_263_3_b : Rule :=
   { id := "CC-263-3-b",
@@ -483,7 +515,8 @@ def rule_CC_263_3_b : Rule :=
     quote := "(b) an offence under section 269, if bodily harm to any person results therefrom; or",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .failsToPerformS263Duty) (.atom .bodilyHarmResultsFromFailure)) }
 
 def rule_CC_263_3_c : Rule :=
   { id := "CC-263-3-c",
@@ -497,7 +530,8 @@ def rule_CC_263_3_c : Rule :=
     quote := "(c) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.atom .failsToPerformS263Duty) }
 
 def rule_CC_263_1_1 : Rule :=
   { id := "CC-263.1-1",
@@ -511,7 +545,8 @@ def rule_CC_263_1_1 : Rule :=
     quote := "Everyone who commits an offence — referred to in this section as the “included offence” — in which violence is used, threatened or attempted against their intimate partner is (a) guilty of an indictable offence and liable to the punishment provided for in subsection (3); or (b) guilty of an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .commitsIncludedOffence) (.atom .violenceUsedThreatenedOrAttemptedAgainstIntimatePartner)) }
 
 def rule_CC_263_1_2_a : Rule :=
   { id := "CC-263.1-2-a",
@@ -525,7 +560,8 @@ def rule_CC_263_1_2_a : Rule :=
     quote := "No proceedings under subsection (1) shall be (a) commenced by way of indictment if the included offence may be prosecuted only by way of summary conviction proceedings; or",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .proceedingsTakenUnderS263_1_1) (.atom .includedOffenceSummaryOnly)) }
 
 def rule_CC_263_1_2_b : Rule :=
   { id := "CC-263.1-2-b",
@@ -539,7 +575,8 @@ def rule_CC_263_1_2_b : Rule :=
     quote := "(b) commenced by way of summary conviction proceedings if the included offence may be prosecuted only by way of indictment.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .proceedingsTakenUnderS263_1_1) (.atom .includedOffenceIndictableOnly)) }
 
 def rule_CC_263_1_3_a : Rule :=
   { id := "CC-263.1-3-a",
@@ -553,7 +590,8 @@ def rule_CC_263_1_3_a : Rule :=
     quote := "(a) five years, if the maximum term of imprisonment for the included offence is two years or more but less than five years;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.and (.and (.atom .foundGuiltyIndictableUnderS263_1_1) (.not (.atom .includedMaxIsLife))) (.includedMaxYearsAtLeast 2)) (.includedMaxYearsUnder 5)) }
 
 def rule_CC_263_1_3_b : Rule :=
   { id := "CC-263.1-3-b",
@@ -567,7 +605,8 @@ def rule_CC_263_1_3_b : Rule :=
     quote := "(b) 10 years, if the maximum term of imprisonment for the included offence is five years or more but less than 10 years;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.and (.and (.atom .foundGuiltyIndictableUnderS263_1_1) (.not (.atom .includedMaxIsLife))) (.includedMaxYearsAtLeast 5)) (.includedMaxYearsUnder 10)) }
 
 def rule_CC_263_1_3_c : Rule :=
   { id := "CC-263.1-3-c",
@@ -581,7 +620,8 @@ def rule_CC_263_1_3_c : Rule :=
     quote := "(c) 14 years, if the maximum term of imprisonment for the included offence is 10 years or more but less than 14 years; or",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.and (.and (.atom .foundGuiltyIndictableUnderS263_1_1) (.not (.atom .includedMaxIsLife))) (.includedMaxYearsAtLeast 10)) (.includedMaxYearsUnder 14)) }
 
 def rule_CC_263_1_3_d : Rule :=
   { id := "CC-263.1-3-d",
@@ -595,7 +635,8 @@ def rule_CC_263_1_3_d : Rule :=
     quote := "(d) life, if the maximum term of imprisonment for the included offence is 14 years or more and up to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .foundGuiltyIndictableUnderS263_1_1) (.or (.includedMaxYearsAtLeast 14) (.atom .includedMaxIsLife))) }
 
 def rule_CC_263_1_4 : Rule :=
   { id := "CC-263.1-4",
@@ -617,7 +658,8 @@ def rule_CC_263_1_4 : Rule :=
     quote := "Subject to paragraphs (1)(a) and (b) and subsections (2) and (3), any provision of this Act or any other Act of Parliament — including one in respect of procedure, orders or consequences — that would have been applicable in relation to the included offence applies in relation to an offence under subsection (1).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .offenceUnderS263_1_1) (.atom .provisionApplicableToIncludedOffence)) }
 
 def rule_CC_264_2 : Rule :=
   { id := "CC-264-2",
@@ -631,7 +673,8 @@ def rule_CC_264_2 : Rule :=
     quote := "The conduct mentioned in subsection (1) consists of doing any of the following in person, by a means of telecommunication or by any other means: (a) repeatedly following from place to place the other person or anyone known to them; (a.1) monitoring the location, movements, actions or social interactions of the other person or of anyone known to them; (b) repeatedly communicating with, either directly or indirectly, the other person or anyone known to them; (c) besetting or watching the dwelling-house, or place where the other person, or anyone known to them, resides, works, carries on business or happens to be; or (d) engaging in threatening conduct directed at the other person or at anyone or any animal known to them.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.or (.or (.or (.or (.atom .repeatedlyFollowsFromPlaceToPlace) (.atom .monitorsLocationMovementsActionsOrSocialInteractions)) (.atom .repeatedlyCommunicatesDirectlyOrIndirectly)) (.atom .besetsOrWatchesDwellingOrPlace)) (.atom .engagesInThreateningConductTowardPersonOrAnimal)) }
 
 def rule_CC_264_4 : Rule :=
   { id := "CC-264-4",
@@ -645,7 +688,8 @@ def rule_CC_264_4 : Rule :=
     quote := "Where a person is convicted of an offence under this section, the court imposing the sentence on the person shall consider as an aggravating factor that, at the time the offence was committed, the person contravened (a) the terms or conditions of an order made under section 161 or a recognizance entered into under section 810, 810.03, 810.1 or 810.2; or (b) the terms or conditions of any other order or recognizance, or of an undertaking, made or entered into under the common law, this Act or any other Act of Parliament or of a provincial legislature that is similar in effect to an order or recognizance referred to in paragraph (a).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .convictedOfS264Offence) (.or (.or (.atom .contravenedS161Order) (.atom .contravenedS810Recognizance)) (.atom .contravenedSimilarOrderRecognizanceOrUndertaking))) }
 
 def rule_CC_264_5 : Rule :=
   { id := "CC-264-5",
@@ -659,7 +703,8 @@ def rule_CC_264_5 : Rule :=
     quote := "Where the court is satisfied of the existence of an aggravating factor referred to in subsection (4), but decides not to give effect to it for sentencing purposes, the court shall give reasons for its decision.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccBhtCond := some (.and (.atom .courtSatisfiedOfS264_4AggravatingFactor) (.atom .courtDecidesNotToGiveEffectForSentencing)) }
 
 def rules : List Rule := [rule_CC_244_1, rule_CC_244_2_a, rule_CC_244_2_b, rule_CC_244_3, rule_CC_244_4, rule_CC_244_1_AIRGUN, rule_CC_244_2_1_a, rule_CC_244_2_1_b, rule_CC_244_2_2, rule_CC_244_2_3_a, rule_CC_244_2_3_b, rule_CC_244_2_4, rule_CC_244_2_5, rule_CC_245_1_a, rule_CC_245_1_b, rule_CC_245_2_a, rule_CC_245_2_b, rule_CC_245_3, rule_CC_246_a, rule_CC_246_b, rule_CC_247_1_a, rule_CC_247_1_b, rule_CC_247_2, rule_CC_247_3, rule_CC_247_4, rule_CC_247_5, rule_CC_248, rule_CC_262_a, rule_CC_262_b, rule_CC_263_1, rule_CC_263_2, rule_CC_263_3_a, rule_CC_263_3_b, rule_CC_263_3_c, rule_CC_263_1_1, rule_CC_263_1_2_a, rule_CC_263_1_2_b, rule_CC_263_1_3_a, rule_CC_263_1_3_b, rule_CC_263_1_3_c, rule_CC_263_1_3_d, rule_CC_263_1_4, rule_CC_264_2, rule_CC_264_4, rule_CC_264_5]
 
@@ -682,5 +727,319 @@ theorem golden_245_maid_exemption_reaches_both_tiers_only : (["CC-245-2-a", "CC-
 theorem golden_263_ice_and_excavation_duties : (rule_CC_263_1.kind == .duty && rule_CC_263_2.kind == .duty && [rule_CC_263_3_a, rule_CC_263_3_b, rule_CC_263_3_c].all (·.kind == .prohibition)) = true := by decide
 theorem golden_263_1_four_tiers_and_the_gate : ((rules.filter (fun r => r.kind == .penalty && r.sectionLabel == "263.1")).length == 4 && rule_CC_263_1_4.kind == .applicationGate && ["263.1(1)", "263.1(2)(a)", "263.1(2)(b)", "263.1(3)(a)", "263.1(3)(b)", "263.1(3)(c)", "263.1(3)(d)"].all (fun t => edgeExists rules "CC-263.1-4" t .subjectTo) && rule_CC_263_1_4.overrides.all (·.targetEncoded)) = true := by decide
 theorem golden_264_extends_pilot_without_duplicating : (!(rules.any (fun r => r.provision == "264(1)" || r.provision == "264(3)" || r.provision == "264(6)")) && (rules.filter (fun r => r.sectionLabel == "264")).length == 3 && rule_CC_264_2.kind == .definition && rule_CC_264_4.kind == .duty && rule_CC_264_5.kind == .duty) = true := by decide
+
+-- Stage 4 Lift: witness theorems (100% single-node AST mutation kill)
+theorem lift_CC_244_1_pos_1 : evalRuleCcBhtCond rule_CC_244_1 { facts := fun | .dischargesFirearmAtPerson => true | .intendsToEndangerLife => true | _ => false } = true := by decide
+theorem lift_CC_244_1_pos_2 : evalRuleCcBhtCond rule_CC_244_1 { facts := fun | .dischargesFirearmAtPerson => true | .intendsToPreventArrestOrDetention => true | _ => false } = true := by decide
+theorem lift_CC_244_1_pos_3 : evalRuleCcBhtCond rule_CC_244_1 { facts := fun | .dischargesFirearmAtPerson => true | .intendsToWoundMaimOrDisfigure => true | _ => false } = true := by decide
+theorem lift_CC_244_1_neg_1 : evalRuleCcBhtCond rule_CC_244_1 { facts := fun | .dischargesFirearmAtPerson => true | _ => false } = false := by decide
+theorem lift_CC_244_1_neg_2 : evalRuleCcBhtCond rule_CC_244_1 { facts := fun | .intendsToEndangerLife => true | _ => false } = false := by decide
+theorem lift_CC_244_2_a_pos_1 : evalRuleCcBhtCond rule_CC_244_2_a { facts := fun | .commitsOffenceUnderS244_1 => true | .committedForCriminalOrganization => true | _ => false } = true := by decide
+theorem lift_CC_244_2_a_pos_2 : evalRuleCcBhtCond rule_CC_244_2_a { facts := fun | .commitsOffenceUnderS244_1 => true | .restrictedOrProhibitedFirearmUsed => true | _ => false } = true := by decide
+theorem lift_CC_244_2_a_neg_1 : evalRuleCcBhtCond rule_CC_244_2_a { facts := fun | .commitsOffenceUnderS244_1 => true | _ => false } = false := by decide
+theorem lift_CC_244_2_a_neg_2 : evalRuleCcBhtCond rule_CC_244_2_a { facts := fun | .committedForCriminalOrganization => true | _ => false } = false := by decide
+theorem lift_CC_244_2_b_pos_1 : evalRuleCcBhtCond rule_CC_244_2_b { facts := fun | .commitsOffenceUnderS244_1 => true | _ => false } = true := by decide
+theorem lift_CC_244_2_b_neg_1 : evalRuleCcBhtCond rule_CC_244_2_b { facts := fun _ => false } = false := by decide
+theorem lift_CC_244_2_b_neg_2 : evalRuleCcBhtCond rule_CC_244_2_b { facts := fun | .commitsOffenceUnderS244_1 => true | .committedForCriminalOrganization => true | _ => false } = false := by decide
+theorem lift_CC_244_2_b_neg_3 : evalRuleCcBhtCond rule_CC_244_2_b { facts := fun | .commitsOffenceUnderS244_1 => true | .restrictedOrProhibitedFirearmUsed => true | _ => false } = false := by decide
+theorem lift_CC_244_3_pos_1 : evalRuleCcBhtCond rule_CC_244_3 { facts := fun | .earlierConvictionS244 => true | _ => false, yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_244_3_pos_2 : evalRuleCcBhtCond rule_CC_244_3 { facts := fun | .earlierConvictionS244_2 => true | _ => false, yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_244_3_pos_3 : evalRuleCcBhtCond rule_CC_244_3 { facts := fun | .earlierConvictionS85_1Or2 => true | _ => false, yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_244_3_pos_4 : evalRuleCcBhtCond rule_CC_244_3 { facts := fun | .earlierConvictionListedParaC => true | .firearmUsedInEarlierParaCOffence => true | _ => false, yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_244_3_neg_1 : evalRuleCcBhtCond rule_CC_244_3 { facts := fun | .earlierConvictionListedParaC => true | _ => false, yearsElapsedNonCustody := 9 } = false := by decide
+theorem lift_CC_244_3_neg_2 : evalRuleCcBhtCond rule_CC_244_3 { facts := fun | .firearmUsedInEarlierParaCOffence => true | _ => false, yearsElapsedNonCustody := 9 } = false := by decide
+theorem lift_CC_244_3_neg_3 : evalRuleCcBhtCond rule_CC_244_3 { facts := fun | .earlierConvictionS244 => true | _ => false, yearsElapsedNonCustody := 10 } = false := by decide
+theorem lift_CC_244_1_AIRGUN_pos_1 : evalRuleCcBhtCond rule_CC_244_1_AIRGUN { facts := fun | .dischargesAirOrCompressedGasGunAtPerson => true | .intendsToEndangerLife => true | _ => false } = true := by decide
+theorem lift_CC_244_1_AIRGUN_pos_2 : evalRuleCcBhtCond rule_CC_244_1_AIRGUN { facts := fun | .dischargesAirOrCompressedGasGunAtPerson => true | .intendsToPreventArrestOrDetention => true | _ => false } = true := by decide
+theorem lift_CC_244_1_AIRGUN_pos_3 : evalRuleCcBhtCond rule_CC_244_1_AIRGUN { facts := fun | .dischargesAirOrCompressedGasGunAtPerson => true | .intendsToWoundMaimOrDisfigure => true | _ => false } = true := by decide
+theorem lift_CC_244_1_AIRGUN_neg_1 : evalRuleCcBhtCond rule_CC_244_1_AIRGUN { facts := fun | .dischargesAirOrCompressedGasGunAtPerson => true | _ => false } = false := by decide
+theorem lift_CC_244_1_AIRGUN_neg_2 : evalRuleCcBhtCond rule_CC_244_1_AIRGUN { facts := fun | .intendsToEndangerLife => true | _ => false } = false := by decide
+theorem lift_CC_244_2_1_a_pos_1 : evalRuleCcBhtCond rule_CC_244_2_1_a { facts := fun | .dischargeIsIntoOrAtPlace => true | .intentionallyDischargesFirearm => true | .knowsAnotherPersonPresentInPlace => true | _ => false } = true := by decide
+theorem lift_CC_244_2_1_a_pos_2 : evalRuleCcBhtCond rule_CC_244_2_1_a { facts := fun | .dischargeIsIntoOrAtPlace => true | .intentionallyDischargesFirearm => true | .recklessWhetherAnotherPersonPresentInPlace => true | _ => false } = true := by decide
+theorem lift_CC_244_2_1_a_neg_1 : evalRuleCcBhtCond rule_CC_244_2_1_a { facts := fun | .dischargeIsIntoOrAtPlace => true | .intentionallyDischargesFirearm => true | _ => false } = false := by decide
+theorem lift_CC_244_2_1_a_neg_2 : evalRuleCcBhtCond rule_CC_244_2_1_a { facts := fun | .dischargeIsIntoOrAtPlace => true | .knowsAnotherPersonPresentInPlace => true | _ => false } = false := by decide
+theorem lift_CC_244_2_1_a_neg_3 : evalRuleCcBhtCond rule_CC_244_2_1_a { facts := fun | .intentionallyDischargesFirearm => true | .knowsAnotherPersonPresentInPlace => true | _ => false } = false := by decide
+theorem lift_CC_244_2_1_b_pos_1 : evalRuleCcBhtCond rule_CC_244_2_1_b { facts := fun | .intentionallyDischargesFirearm => true | .recklessAsToLifeOrSafetyOfAnotherPerson => true | _ => false } = true := by decide
+theorem lift_CC_244_2_1_b_neg_1 : evalRuleCcBhtCond rule_CC_244_2_1_b { facts := fun | .intentionallyDischargesFirearm => true | _ => false } = false := by decide
+theorem lift_CC_244_2_1_b_neg_2 : evalRuleCcBhtCond rule_CC_244_2_1_b { facts := fun | .recklessAsToLifeOrSafetyOfAnotherPerson => true | _ => false } = false := by decide
+theorem lift_CC_244_2_3_a_pos_1 : evalRuleCcBhtCond rule_CC_244_2_3_a { facts := fun | .commitsOffenceUnderS244_2_1 => true | .committedForCriminalOrganization => true | _ => false } = true := by decide
+theorem lift_CC_244_2_3_a_pos_2 : evalRuleCcBhtCond rule_CC_244_2_3_a { facts := fun | .commitsOffenceUnderS244_2_1 => true | .restrictedOrProhibitedFirearmUsed => true | _ => false } = true := by decide
+theorem lift_CC_244_2_3_a_neg_1 : evalRuleCcBhtCond rule_CC_244_2_3_a { facts := fun | .commitsOffenceUnderS244_2_1 => true | _ => false } = false := by decide
+theorem lift_CC_244_2_3_a_neg_2 : evalRuleCcBhtCond rule_CC_244_2_3_a { facts := fun | .committedForCriminalOrganization => true | _ => false } = false := by decide
+theorem lift_CC_244_2_3_b_pos_1 : evalRuleCcBhtCond rule_CC_244_2_3_b { facts := fun | .commitsOffenceUnderS244_2_1 => true | _ => false } = true := by decide
+theorem lift_CC_244_2_3_b_neg_1 : evalRuleCcBhtCond rule_CC_244_2_3_b { facts := fun _ => false } = false := by decide
+theorem lift_CC_244_2_3_b_neg_2 : evalRuleCcBhtCond rule_CC_244_2_3_b { facts := fun | .commitsOffenceUnderS244_2_1 => true | .committedForCriminalOrganization => true | _ => false } = false := by decide
+theorem lift_CC_244_2_3_b_neg_3 : evalRuleCcBhtCond rule_CC_244_2_3_b { facts := fun | .commitsOffenceUnderS244_2_1 => true | .restrictedOrProhibitedFirearmUsed => true | _ => false } = false := by decide
+theorem lift_CC_244_2_4_pos_1 : evalRuleCcBhtCond rule_CC_244_2_4 { facts := fun | .earlierConvictionS244 => true | _ => false, yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_244_2_4_pos_2 : evalRuleCcBhtCond rule_CC_244_2_4 { facts := fun | .earlierConvictionS244_2 => true | _ => false, yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_244_2_4_pos_3 : evalRuleCcBhtCond rule_CC_244_2_4 { facts := fun | .earlierConvictionS85_1Or2 => true | _ => false, yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_244_2_4_pos_4 : evalRuleCcBhtCond rule_CC_244_2_4 { facts := fun | .earlierConvictionListedParaC => true | .firearmUsedInEarlierParaCOffence => true | _ => false, yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_244_2_4_neg_1 : evalRuleCcBhtCond rule_CC_244_2_4 { facts := fun | .earlierConvictionListedParaC => true | _ => false, yearsElapsedNonCustody := 9 } = false := by decide
+theorem lift_CC_244_2_4_neg_2 : evalRuleCcBhtCond rule_CC_244_2_4 { facts := fun | .firearmUsedInEarlierParaCOffence => true | _ => false, yearsElapsedNonCustody := 9 } = false := by decide
+theorem lift_CC_244_2_4_neg_3 : evalRuleCcBhtCond rule_CC_244_2_4 { facts := fun | .earlierConvictionS244 => true | _ => false, yearsElapsedNonCustody := 10 } = false := by decide
+theorem lift_CC_245_1_a_pos_1 : evalRuleCcBhtCond rule_CC_245_1_a { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | .aidsPractitionerToProvideMaid => true | .intendsToEndangerLifeOrCauseBodilyHarm => true | .isMedicalOrNursePractitioner => true | _ => false } = true := by decide
+theorem lift_CC_245_1_a_pos_2 : evalRuleCcBhtCond rule_CC_245_1_a { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | .intendsToEndangerLifeOrCauseBodilyHarm => true | .maidProvidedInAccordanceWithS241_2 => true | .providesMaidInAccordanceWithS241_2 => true | _ => false } = true := by decide
+theorem lift_CC_245_1_a_neg_1 : evalRuleCcBhtCond rule_CC_245_1_a { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | _ => false } = false := by decide
+theorem lift_CC_245_1_a_neg_2 : evalRuleCcBhtCond rule_CC_245_1_a { facts := fun | .intendsToEndangerLifeOrCauseBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_245_1_a_neg_3 : evalRuleCcBhtCond rule_CC_245_1_a { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | .aidsPractitionerToProvideMaid => true | .intendsToEndangerLifeOrCauseBodilyHarm => true | .maidProvidedInAccordanceWithS241_2 => true | _ => false } = false := by decide
+theorem lift_CC_245_1_a_neg_4 : evalRuleCcBhtCond rule_CC_245_1_a { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | .intendsToEndangerLifeOrCauseBodilyHarm => true | .isMedicalOrNursePractitioner => true | .providesMaidInAccordanceWithS241_2 => true | _ => false } = false := by decide
+theorem lift_CC_245_1_b_pos_1 : evalRuleCcBhtCond rule_CC_245_1_b { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | .aidsPractitionerToProvideMaid => true | .intendsToAggrieveOrAnnoy => true | .isMedicalOrNursePractitioner => true | _ => false } = true := by decide
+theorem lift_CC_245_1_b_pos_2 : evalRuleCcBhtCond rule_CC_245_1_b { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | .intendsToAggrieveOrAnnoy => true | .maidProvidedInAccordanceWithS241_2 => true | .providesMaidInAccordanceWithS241_2 => true | _ => false } = true := by decide
+theorem lift_CC_245_1_b_neg_1 : evalRuleCcBhtCond rule_CC_245_1_b { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | _ => false } = false := by decide
+theorem lift_CC_245_1_b_neg_2 : evalRuleCcBhtCond rule_CC_245_1_b { facts := fun | .intendsToAggrieveOrAnnoy => true | _ => false } = false := by decide
+theorem lift_CC_245_1_b_neg_3 : evalRuleCcBhtCond rule_CC_245_1_b { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | .aidsPractitionerToProvideMaid => true | .intendsToAggrieveOrAnnoy => true | .maidProvidedInAccordanceWithS241_2 => true | _ => false } = false := by decide
+theorem lift_CC_245_1_b_neg_4 : evalRuleCcBhtCond rule_CC_245_1_b { facts := fun | .administersOrCausesTakenPoisonOrNoxiousThing => true | .intendsToAggrieveOrAnnoy => true | .isMedicalOrNursePractitioner => true | .providesMaidInAccordanceWithS241_2 => true | _ => false } = false := by decide
+theorem lift_CC_245_2_a_pos_1 : evalRuleCcBhtCond rule_CC_245_2_a { facts := fun | .isMedicalOrNursePractitioner => true | .providesMaidInAccordanceWithS241_2 => true | _ => false } = true := by decide
+theorem lift_CC_245_2_a_neg_1 : evalRuleCcBhtCond rule_CC_245_2_a { facts := fun | .isMedicalOrNursePractitioner => true | _ => false } = false := by decide
+theorem lift_CC_245_2_a_neg_2 : evalRuleCcBhtCond rule_CC_245_2_a { facts := fun | .providesMaidInAccordanceWithS241_2 => true | _ => false } = false := by decide
+theorem lift_CC_245_2_b_pos_1 : evalRuleCcBhtCond rule_CC_245_2_b { facts := fun | .aidsPractitionerToProvideMaid => true | .maidProvidedInAccordanceWithS241_2 => true | _ => false } = true := by decide
+theorem lift_CC_245_2_b_neg_1 : evalRuleCcBhtCond rule_CC_245_2_b { facts := fun | .aidsPractitionerToProvideMaid => true | _ => false } = false := by decide
+theorem lift_CC_245_2_b_neg_2 : evalRuleCcBhtCond rule_CC_245_2_b { facts := fun | .maidProvidedInAccordanceWithS241_2 => true | _ => false } = false := by decide
+theorem lift_CC_246_a_pos_1 : evalRuleCcBhtCond rule_CC_246_a { facts := fun | .attemptsByChokingMeansToRenderInsensibleOrIncapable => true | .intendsToEnableOrAssistIndictableOffence => true | _ => false } = true := by decide
+theorem lift_CC_246_a_pos_2 : evalRuleCcBhtCond rule_CC_246_a { facts := fun | .attemptsToChokeSuffocateOrStrangle => true | .intendsToEnableOrAssistIndictableOffence => true | _ => false } = true := by decide
+theorem lift_CC_246_a_neg_1 : evalRuleCcBhtCond rule_CC_246_a { facts := fun | .attemptsByChokingMeansToRenderInsensibleOrIncapable => true | _ => false } = false := by decide
+theorem lift_CC_246_a_neg_2 : evalRuleCcBhtCond rule_CC_246_a { facts := fun | .intendsToEnableOrAssistIndictableOffence => true | _ => false } = false := by decide
+theorem lift_CC_246_b_pos_1 : evalRuleCcBhtCond rule_CC_246_b { facts := fun | .administersOrAttemptsStupefyingOrOverpoweringDrug => true | .intendsToEnableOrAssistIndictableOffence => true | _ => false } = true := by decide
+theorem lift_CC_246_b_neg_1 : evalRuleCcBhtCond rule_CC_246_b { facts := fun | .administersOrAttemptsStupefyingOrOverpoweringDrug => true | _ => false } = false := by decide
+theorem lift_CC_246_b_neg_2 : evalRuleCcBhtCond rule_CC_246_b { facts := fun | .intendsToEnableOrAssistIndictableOffence => true | _ => false } = false := by decide
+theorem lift_CC_247_1_a_pos_1 : evalRuleCcBhtCond rule_CC_247_1_a { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .setsOrPlacesLikelyHarmfulTrap => true | _ => false } = true := by decide
+theorem lift_CC_247_1_a_neg_1 : evalRuleCcBhtCond rule_CC_247_1_a { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | _ => false } = false := by decide
+theorem lift_CC_247_1_a_neg_2 : evalRuleCcBhtCond rule_CC_247_1_a { facts := fun | .setsOrPlacesLikelyHarmfulTrap => true | _ => false } = false := by decide
+theorem lift_CC_247_1_b_pos_1 : evalRuleCcBhtCond rule_CC_247_1_b { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | _ => false } = true := by decide
+theorem lift_CC_247_1_b_neg_1 : evalRuleCcBhtCond rule_CC_247_1_b { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | _ => false } = false := by decide
+theorem lift_CC_247_1_b_neg_2 : evalRuleCcBhtCond rule_CC_247_1_b { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .occupiesOrPossessesPlace => true | _ => false } = false := by decide
+theorem lift_CC_247_1_b_neg_3 : evalRuleCcBhtCond rule_CC_247_1_b { facts := fun | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | _ => false } = false := by decide
+theorem lift_CC_247_2_pos_1 : evalRuleCcBhtCond rule_CC_247_2 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .setsOrPlacesLikelyHarmfulTrap => true | .trapCausesBodilyHarm => true | _ => false } = true := by decide
+theorem lift_CC_247_2_pos_2 : evalRuleCcBhtCond rule_CC_247_2 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | .trapCausesBodilyHarm => true | _ => false } = true := by decide
+theorem lift_CC_247_2_neg_1 : evalRuleCcBhtCond rule_CC_247_2 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .setsOrPlacesLikelyHarmfulTrap => true | _ => false } = false := by decide
+theorem lift_CC_247_2_neg_2 : evalRuleCcBhtCond rule_CC_247_2 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .trapCausesBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_247_2_neg_3 : evalRuleCcBhtCond rule_CC_247_2 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .occupiesOrPossessesPlace => true | .trapCausesBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_247_2_neg_4 : evalRuleCcBhtCond rule_CC_247_2 { facts := fun | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | .setsOrPlacesLikelyHarmfulTrap => true | .trapCausesBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_247_3_pos_1 : evalRuleCcBhtCond rule_CC_247_3 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .placeKeptForAnotherIndictableOffence => true | .setsOrPlacesLikelyHarmfulTrap => true | _ => false } = true := by decide
+theorem lift_CC_247_3_pos_2 : evalRuleCcBhtCond rule_CC_247_3 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | .placeKeptForAnotherIndictableOffence => true | _ => false } = true := by decide
+theorem lift_CC_247_3_neg_1 : evalRuleCcBhtCond rule_CC_247_3 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .setsOrPlacesLikelyHarmfulTrap => true | _ => false } = false := by decide
+theorem lift_CC_247_3_neg_2 : evalRuleCcBhtCond rule_CC_247_3 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .placeKeptForAnotherIndictableOffence => true | _ => false } = false := by decide
+theorem lift_CC_247_3_neg_3 : evalRuleCcBhtCond rule_CC_247_3 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .occupiesOrPossessesPlace => true | .placeKeptForAnotherIndictableOffence => true | _ => false } = false := by decide
+theorem lift_CC_247_3_neg_4 : evalRuleCcBhtCond rule_CC_247_3 { facts := fun | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | .placeKeptForAnotherIndictableOffence => true | .setsOrPlacesLikelyHarmfulTrap => true | _ => false } = false := by decide
+theorem lift_CC_247_4_pos_1 : evalRuleCcBhtCond rule_CC_247_4 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .placeKeptForAnotherIndictableOffence => true | .setsOrPlacesLikelyHarmfulTrap => true | .trapCausesBodilyHarm => true | _ => false } = true := by decide
+theorem lift_CC_247_4_pos_2 : evalRuleCcBhtCond rule_CC_247_4 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | .placeKeptForAnotherIndictableOffence => true | .trapCausesBodilyHarm => true | _ => false } = true := by decide
+theorem lift_CC_247_4_neg_1 : evalRuleCcBhtCond rule_CC_247_4 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .placeKeptForAnotherIndictableOffence => true | .setsOrPlacesLikelyHarmfulTrap => true | _ => false } = false := by decide
+theorem lift_CC_247_4_neg_2 : evalRuleCcBhtCond rule_CC_247_4 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .setsOrPlacesLikelyHarmfulTrap => true | .trapCausesBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_247_4_neg_3 : evalRuleCcBhtCond rule_CC_247_4 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .placeKeptForAnotherIndictableOffence => true | .trapCausesBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_247_4_neg_4 : evalRuleCcBhtCond rule_CC_247_4 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .occupiesOrPossessesPlace => true | .placeKeptForAnotherIndictableOffence => true | .trapCausesBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_247_4_neg_5 : evalRuleCcBhtCond rule_CC_247_4 { facts := fun | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | .placeKeptForAnotherIndictableOffence => true | .setsOrPlacesLikelyHarmfulTrap => true | .trapCausesBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_247_5_pos_1 : evalRuleCcBhtCond rule_CC_247_5 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .setsOrPlacesLikelyHarmfulTrap => true | .trapCausesDeath => true | _ => false } = true := by decide
+theorem lift_CC_247_5_pos_2 : evalRuleCcBhtCond rule_CC_247_5 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | .trapCausesDeath => true | _ => false } = true := by decide
+theorem lift_CC_247_5_neg_1 : evalRuleCcBhtCond rule_CC_247_5 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .setsOrPlacesLikelyHarmfulTrap => true | _ => false } = false := by decide
+theorem lift_CC_247_5_neg_2 : evalRuleCcBhtCond rule_CC_247_5 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .trapCausesDeath => true | _ => false } = false := by decide
+theorem lift_CC_247_5_neg_3 : evalRuleCcBhtCond rule_CC_247_5 { facts := fun | .intendsToCauseDeathOrBodilyHarmByTrap => true | .occupiesOrPossessesPlace => true | .trapCausesDeath => true | _ => false } = false := by decide
+theorem lift_CC_247_5_neg_4 : evalRuleCcBhtCond rule_CC_247_5 { facts := fun | .knowinglyPermitsLikelyHarmfulTrapToRemain => true | .occupiesOrPossessesPlace => true | .setsOrPlacesLikelyHarmfulTrap => true | .trapCausesDeath => true | _ => false } = false := by decide
+theorem lift_CC_248_pos_1 : evalRuleCcBhtCond rule_CC_248 { facts := fun | .intendsToEndangerSafetyOfAnyPerson => true | .placesOrDoesAnythingToTransportationProperty => true | .transportationActLikelyToCauseDeathOrBodilyHarm => true | _ => false } = true := by decide
+theorem lift_CC_248_neg_1 : evalRuleCcBhtCond rule_CC_248 { facts := fun | .intendsToEndangerSafetyOfAnyPerson => true | .placesOrDoesAnythingToTransportationProperty => true | _ => false } = false := by decide
+theorem lift_CC_248_neg_2 : evalRuleCcBhtCond rule_CC_248 { facts := fun | .intendsToEndangerSafetyOfAnyPerson => true | .transportationActLikelyToCauseDeathOrBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_248_neg_3 : evalRuleCcBhtCond rule_CC_248 { facts := fun | .placesOrDoesAnythingToTransportationProperty => true | .transportationActLikelyToCauseDeathOrBodilyHarm => true | _ => false } = false := by decide
+theorem lift_CC_262_a_pos_1 : evalRuleCcBhtCond rule_CC_262_a { facts := fun | .otherAttemptingToSaveOwnLife => true | .preventsImpedesOrAttemptsToPreventImpedeOther => true | _ => false } = true := by decide
+theorem lift_CC_262_a_neg_1 : evalRuleCcBhtCond rule_CC_262_a { facts := fun | .otherAttemptingToSaveOwnLife => true | _ => false } = false := by decide
+theorem lift_CC_262_a_neg_2 : evalRuleCcBhtCond rule_CC_262_a { facts := fun | .preventsImpedesOrAttemptsToPreventImpedeOther => true | _ => false } = false := by decide
+theorem lift_CC_262_b_pos_1 : evalRuleCcBhtCond rule_CC_262_b { facts := fun | .otherAttemptingToSaveAnotherPersonsLife => true | .preventsImpedesOrAttemptsToPreventImpedeOther => true | _ => false } = true := by decide
+theorem lift_CC_262_b_neg_1 : evalRuleCcBhtCond rule_CC_262_b { facts := fun | .otherAttemptingToSaveAnotherPersonsLife => true | _ => false } = false := by decide
+theorem lift_CC_262_b_neg_2 : evalRuleCcBhtCond rule_CC_262_b { facts := fun | .preventsImpedesOrAttemptsToPreventImpedeOther => true | _ => false } = false := by decide
+theorem lift_CC_262_b_neg_3 : evalRuleCcBhtCond rule_CC_262_b { facts := fun | .hasReasonableCause => true | .otherAttemptingToSaveAnotherPersonsLife => true | .preventsImpedesOrAttemptsToPreventImpedeOther => true | _ => false } = false := by decide
+theorem lift_CC_263_1_pos_1 : evalRuleCcBhtCond rule_CC_263_1 { facts := fun | .iceOpenToOrFrequentedByPublic => true | .makesOrCausesOpeningInIce => true | _ => false } = true := by decide
+theorem lift_CC_263_1_neg_1 : evalRuleCcBhtCond rule_CC_263_1 { facts := fun | .iceOpenToOrFrequentedByPublic => true | _ => false } = false := by decide
+theorem lift_CC_263_1_neg_2 : evalRuleCcBhtCond rule_CC_263_1 { facts := fun | .makesOrCausesOpeningInIce => true | _ => false } = false := by decide
+theorem lift_CC_263_2_pos_1 : evalRuleCcBhtCond rule_CC_263_2 { facts := fun | .leavesExcavationOnLand => true | .ownsOrHasChargeOrSupervisionOfLand => true | _ => false } = true := by decide
+theorem lift_CC_263_2_neg_1 : evalRuleCcBhtCond rule_CC_263_2 { facts := fun | .leavesExcavationOnLand => true | _ => false } = false := by decide
+theorem lift_CC_263_2_neg_2 : evalRuleCcBhtCond rule_CC_263_2 { facts := fun | .ownsOrHasChargeOrSupervisionOfLand => true | _ => false } = false := by decide
+theorem lift_CC_263_3_a_pos_1 : evalRuleCcBhtCond rule_CC_263_3_a { facts := fun | .deathResultsFromFailure => true | .failsToPerformS263Duty => true | _ => false } = true := by decide
+theorem lift_CC_263_3_a_neg_1 : evalRuleCcBhtCond rule_CC_263_3_a { facts := fun | .deathResultsFromFailure => true | _ => false } = false := by decide
+theorem lift_CC_263_3_a_neg_2 : evalRuleCcBhtCond rule_CC_263_3_a { facts := fun | .failsToPerformS263Duty => true | _ => false } = false := by decide
+theorem lift_CC_263_3_b_pos_1 : evalRuleCcBhtCond rule_CC_263_3_b { facts := fun | .bodilyHarmResultsFromFailure => true | .failsToPerformS263Duty => true | _ => false } = true := by decide
+theorem lift_CC_263_3_b_neg_1 : evalRuleCcBhtCond rule_CC_263_3_b { facts := fun | .bodilyHarmResultsFromFailure => true | _ => false } = false := by decide
+theorem lift_CC_263_3_b_neg_2 : evalRuleCcBhtCond rule_CC_263_3_b { facts := fun | .failsToPerformS263Duty => true | _ => false } = false := by decide
+theorem lift_CC_263_3_c_pos_1 : evalRuleCcBhtCond rule_CC_263_3_c { facts := fun | .failsToPerformS263Duty => true | _ => false } = true := by decide
+theorem lift_CC_263_3_c_neg_1 : evalRuleCcBhtCond rule_CC_263_3_c { facts := fun _ => false } = false := by decide
+theorem lift_CC_263_1_1_pos_1 : evalRuleCcBhtCond rule_CC_263_1_1 { facts := fun | .commitsIncludedOffence => true | .violenceUsedThreatenedOrAttemptedAgainstIntimatePartner => true | _ => false } = true := by decide
+theorem lift_CC_263_1_1_neg_1 : evalRuleCcBhtCond rule_CC_263_1_1 { facts := fun | .commitsIncludedOffence => true | _ => false } = false := by decide
+theorem lift_CC_263_1_1_neg_2 : evalRuleCcBhtCond rule_CC_263_1_1 { facts := fun | .violenceUsedThreatenedOrAttemptedAgainstIntimatePartner => true | _ => false } = false := by decide
+theorem lift_CC_263_1_2_a_pos_1 : evalRuleCcBhtCond rule_CC_263_1_2_a { facts := fun | .includedOffenceSummaryOnly => true | .proceedingsTakenUnderS263_1_1 => true | _ => false } = true := by decide
+theorem lift_CC_263_1_2_a_neg_1 : evalRuleCcBhtCond rule_CC_263_1_2_a { facts := fun | .includedOffenceSummaryOnly => true | _ => false } = false := by decide
+theorem lift_CC_263_1_2_a_neg_2 : evalRuleCcBhtCond rule_CC_263_1_2_a { facts := fun | .proceedingsTakenUnderS263_1_1 => true | _ => false } = false := by decide
+theorem lift_CC_263_1_2_b_pos_1 : evalRuleCcBhtCond rule_CC_263_1_2_b { facts := fun | .includedOffenceIndictableOnly => true | .proceedingsTakenUnderS263_1_1 => true | _ => false } = true := by decide
+theorem lift_CC_263_1_2_b_neg_1 : evalRuleCcBhtCond rule_CC_263_1_2_b { facts := fun | .includedOffenceIndictableOnly => true | _ => false } = false := by decide
+theorem lift_CC_263_1_2_b_neg_2 : evalRuleCcBhtCond rule_CC_263_1_2_b { facts := fun | .proceedingsTakenUnderS263_1_1 => true | _ => false } = false := by decide
+theorem lift_CC_263_1_3_a_pos_1 : evalRuleCcBhtCond rule_CC_263_1_3_a { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 2 } = true := by decide
+theorem lift_CC_263_1_3_a_pos_2 : evalRuleCcBhtCond rule_CC_263_1_3_a { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 4 } = true := by decide
+theorem lift_CC_263_1_3_a_neg_1 : evalRuleCcBhtCond rule_CC_263_1_3_a { facts := fun _ => false, includedMaxImprisonmentYears := 2 } = false := by decide
+theorem lift_CC_263_1_3_a_neg_2 : evalRuleCcBhtCond rule_CC_263_1_3_a { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 1 } = false := by decide
+theorem lift_CC_263_1_3_a_neg_3 : evalRuleCcBhtCond rule_CC_263_1_3_a { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 5 } = false := by decide
+theorem lift_CC_263_1_3_a_neg_4 : evalRuleCcBhtCond rule_CC_263_1_3_a { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | .includedMaxIsLife => true | _ => false, includedMaxImprisonmentYears := 2 } = false := by decide
+theorem lift_CC_263_1_3_b_pos_1 : evalRuleCcBhtCond rule_CC_263_1_3_b { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 5 } = true := by decide
+theorem lift_CC_263_1_3_b_pos_2 : evalRuleCcBhtCond rule_CC_263_1_3_b { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 9 } = true := by decide
+theorem lift_CC_263_1_3_b_neg_1 : evalRuleCcBhtCond rule_CC_263_1_3_b { facts := fun _ => false, includedMaxImprisonmentYears := 5 } = false := by decide
+theorem lift_CC_263_1_3_b_neg_2 : evalRuleCcBhtCond rule_CC_263_1_3_b { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 4 } = false := by decide
+theorem lift_CC_263_1_3_b_neg_3 : evalRuleCcBhtCond rule_CC_263_1_3_b { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 10 } = false := by decide
+theorem lift_CC_263_1_3_b_neg_4 : evalRuleCcBhtCond rule_CC_263_1_3_b { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | .includedMaxIsLife => true | _ => false, includedMaxImprisonmentYears := 5 } = false := by decide
+theorem lift_CC_263_1_3_c_pos_1 : evalRuleCcBhtCond rule_CC_263_1_3_c { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 10 } = true := by decide
+theorem lift_CC_263_1_3_c_pos_2 : evalRuleCcBhtCond rule_CC_263_1_3_c { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 13 } = true := by decide
+theorem lift_CC_263_1_3_c_neg_1 : evalRuleCcBhtCond rule_CC_263_1_3_c { facts := fun _ => false, includedMaxImprisonmentYears := 10 } = false := by decide
+theorem lift_CC_263_1_3_c_neg_2 : evalRuleCcBhtCond rule_CC_263_1_3_c { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 9 } = false := by decide
+theorem lift_CC_263_1_3_c_neg_3 : evalRuleCcBhtCond rule_CC_263_1_3_c { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 14 } = false := by decide
+theorem lift_CC_263_1_3_c_neg_4 : evalRuleCcBhtCond rule_CC_263_1_3_c { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | .includedMaxIsLife => true | _ => false, includedMaxImprisonmentYears := 10 } = false := by decide
+theorem lift_CC_263_1_3_d_pos_1 : evalRuleCcBhtCond rule_CC_263_1_3_d { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 14 } = true := by decide
+theorem lift_CC_263_1_3_d_pos_2 : evalRuleCcBhtCond rule_CC_263_1_3_d { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | .includedMaxIsLife => true | _ => false, includedMaxImprisonmentYears := 13 } = true := by decide
+theorem lift_CC_263_1_3_d_neg_1 : evalRuleCcBhtCond rule_CC_263_1_3_d { facts := fun _ => false, includedMaxImprisonmentYears := 14 } = false := by decide
+theorem lift_CC_263_1_3_d_neg_2 : evalRuleCcBhtCond rule_CC_263_1_3_d { facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | _ => false, includedMaxImprisonmentYears := 13 } = false := by decide
+theorem lift_CC_263_1_4_pos_1 : evalRuleCcBhtCond rule_CC_263_1_4 { facts := fun | .offenceUnderS263_1_1 => true | .provisionApplicableToIncludedOffence => true | _ => false } = true := by decide
+theorem lift_CC_263_1_4_neg_1 : evalRuleCcBhtCond rule_CC_263_1_4 { facts := fun | .offenceUnderS263_1_1 => true | _ => false } = false := by decide
+theorem lift_CC_263_1_4_neg_2 : evalRuleCcBhtCond rule_CC_263_1_4 { facts := fun | .provisionApplicableToIncludedOffence => true | _ => false } = false := by decide
+theorem lift_CC_264_2_pos_1 : evalRuleCcBhtCond rule_CC_264_2 { facts := fun | .besetsOrWatchesDwellingOrPlace => true | _ => false } = true := by decide
+theorem lift_CC_264_2_pos_2 : evalRuleCcBhtCond rule_CC_264_2 { facts := fun | .engagesInThreateningConductTowardPersonOrAnimal => true | _ => false } = true := by decide
+theorem lift_CC_264_2_pos_3 : evalRuleCcBhtCond rule_CC_264_2 { facts := fun | .monitorsLocationMovementsActionsOrSocialInteractions => true | _ => false } = true := by decide
+theorem lift_CC_264_2_pos_4 : evalRuleCcBhtCond rule_CC_264_2 { facts := fun | .repeatedlyCommunicatesDirectlyOrIndirectly => true | _ => false } = true := by decide
+theorem lift_CC_264_2_pos_5 : evalRuleCcBhtCond rule_CC_264_2 { facts := fun | .repeatedlyFollowsFromPlaceToPlace => true | _ => false } = true := by decide
+theorem lift_CC_264_2_neg_1 : evalRuleCcBhtCond rule_CC_264_2 { facts := fun _ => false } = false := by decide
+theorem lift_CC_264_4_pos_1 : evalRuleCcBhtCond rule_CC_264_4 { facts := fun | .contravenedS161Order => true | .convictedOfS264Offence => true | _ => false } = true := by decide
+theorem lift_CC_264_4_pos_2 : evalRuleCcBhtCond rule_CC_264_4 { facts := fun | .contravenedS810Recognizance => true | .convictedOfS264Offence => true | _ => false } = true := by decide
+theorem lift_CC_264_4_pos_3 : evalRuleCcBhtCond rule_CC_264_4 { facts := fun | .contravenedSimilarOrderRecognizanceOrUndertaking => true | .convictedOfS264Offence => true | _ => false } = true := by decide
+theorem lift_CC_264_4_neg_1 : evalRuleCcBhtCond rule_CC_264_4 { facts := fun | .contravenedS161Order => true | _ => false } = false := by decide
+theorem lift_CC_264_4_neg_2 : evalRuleCcBhtCond rule_CC_264_4 { facts := fun | .convictedOfS264Offence => true | _ => false } = false := by decide
+theorem lift_CC_264_5_pos_1 : evalRuleCcBhtCond rule_CC_264_5 { facts := fun | .courtDecidesNotToGiveEffectForSentencing => true | .courtSatisfiedOfS264_4AggravatingFactor => true | _ => false } = true := by decide
+theorem lift_CC_264_5_neg_1 : evalRuleCcBhtCond rule_CC_264_5 { facts := fun | .courtDecidesNotToGiveEffectForSentencing => true | _ => false } = false := by decide
+theorem lift_CC_264_5_neg_2 : evalRuleCcBhtCond rule_CC_264_5 { facts := fun | .courtSatisfiedOfS264_4AggravatingFactor => true | _ => false } = false := by decide
+
+-- Stage 4 Lift: structural and boundary theorems
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty != r.ccBhtCond.isSome) = true := by decide
+
+theorem s244_2_exact_partition :
+    ∀ c : CcBhtCase,
+      ¬(evalRuleCcBhtCond rule_CC_244_2_a c = true ∧ evalRuleCcBhtCond rule_CC_244_2_b c = true) ∧
+      (c.facts .commitsOffenceUnderS244_1 = true →
+        evalRuleCcBhtCond rule_CC_244_2_a c = true ∨ evalRuleCcBhtCond rule_CC_244_2_b c = true) := by
+  intro c
+  dsimp only [evalRuleCcBhtCond, rule_CC_244_2_a, rule_CC_244_2_b, evalCcBhtCond]
+  cases c.facts .commitsOffenceUnderS244_1 <;>
+    cases c.facts .restrictedOrProhibitedFirearmUsed <;>
+    cases c.facts .committedForCriminalOrganization <;> decide
+
+theorem s244_2_3_exact_partition :
+    ∀ c : CcBhtCase,
+      ¬(evalRuleCcBhtCond rule_CC_244_2_3_a c = true ∧ evalRuleCcBhtCond rule_CC_244_2_3_b c = true) ∧
+      (c.facts .commitsOffenceUnderS244_2_1 = true →
+        evalRuleCcBhtCond rule_CC_244_2_3_a c = true ∨ evalRuleCcBhtCond rule_CC_244_2_3_b c = true) := by
+  intro c
+  dsimp only [evalRuleCcBhtCond, rule_CC_244_2_3_a, rule_CC_244_2_3_b, evalCcBhtCond]
+  cases c.facts .commitsOffenceUnderS244_2_1 <;>
+    cases c.facts .restrictedOrProhibitedFirearmUsed <;>
+    cases c.facts .committedForCriminalOrganization <;> decide
+
+theorem s244_3_iff_s244_2_4 :
+    ∀ c : CcBhtCase, evalRuleCcBhtCond rule_CC_244_3 c = evalRuleCcBhtCond rule_CC_244_2_4 c := by
+  intro c
+  rfl
+
+theorem s244_3_and_s244_2_4_ten_year_lapse_boundaries :
+    let mk244 (y : Nat) : CcBhtCase := { facts := fun | .earlierConvictionS244 => true | _ => false, yearsElapsedNonCustody := y }
+    let mk2442 (y : Nat) : CcBhtCase := { facts := fun | .earlierConvictionS244_2 => true | _ => false, yearsElapsedNonCustody := y }
+    evalRuleCcBhtCond rule_CC_244_3 (mk244 9) = true ∧
+    evalRuleCcBhtCond rule_CC_244_3 (mk244 10) = false ∧
+    evalRuleCcBhtCond rule_CC_244_2_4 (mk2442 9) = true ∧
+    evalRuleCcBhtCond rule_CC_244_2_4 (mk2442 10) = false := by decide
+
+theorem s245_1_and_s245_2_maid_disjoint :
+    ∀ c : CcBhtCase,
+      ¬((evalRuleCcBhtCond rule_CC_245_1_a c = true ∨ evalRuleCcBhtCond rule_CC_245_1_b c = true) ∧
+        (evalRuleCcBhtCond rule_CC_245_2_a c = true ∨ evalRuleCcBhtCond rule_CC_245_2_b c = true)) := by
+  intro c
+  dsimp only [evalRuleCcBhtCond, rule_CC_245_1_a, rule_CC_245_1_b, rule_CC_245_2_a, rule_CC_245_2_b, evalCcBhtCond]
+  cases c.facts .isMedicalOrNursePractitioner <;>
+    cases c.facts .providesMaidInAccordanceWithS241_2 <;>
+    cases c.facts .aidsPractitionerToProvideMaid <;>
+    cases c.facts .maidProvidedInAccordanceWithS241_2 <;> simp
+
+theorem s247_trap_lattice :
+    ∀ c : CcBhtCase,
+      (evalRuleCcBhtCond rule_CC_247_4 c = true →
+        evalRuleCcBhtCond rule_CC_247_2 c = true ∧ evalRuleCcBhtCond rule_CC_247_3 c = true) ∧
+      ((evalRuleCcBhtCond rule_CC_247_2 c = true ∨
+        evalRuleCcBhtCond rule_CC_247_3 c = true ∨
+        evalRuleCcBhtCond rule_CC_247_5 c = true) →
+        evalRuleCcBhtCond rule_CC_247_1_a c = true ∨ evalRuleCcBhtCond rule_CC_247_1_b c = true) := by
+  intro c
+  dsimp only [evalRuleCcBhtCond, rule_CC_247_1_a, rule_CC_247_1_b, rule_CC_247_2, rule_CC_247_3, rule_CC_247_4, rule_CC_247_5, evalCcBhtCond]
+  cases c.facts .intendsToCauseDeathOrBodilyHarmByTrap <;>
+    cases c.facts .setsOrPlacesLikelyHarmfulTrap <;>
+    cases c.facts .occupiesOrPossessesPlace <;>
+    cases c.facts .knowinglyPermitsLikelyHarmfulTrapToRemain <;>
+    cases c.facts .trapCausesBodilyHarm <;>
+    cases c.facts .placeKeptForAnotherIndictableOffence <;>
+    cases c.facts .trapCausesDeath <;> decide
+
+theorem s262_a_ignores_reasonable_cause :
+    let c : CcBhtCase := { facts := fun
+      | .preventsImpedesOrAttemptsToPreventImpedeOther => true
+      | .otherAttemptingToSaveOwnLife => true
+      | .otherAttemptingToSaveAnotherPersonsLife => true
+      | .hasReasonableCause => true
+      | _ => false }
+    evalRuleCcBhtCond rule_CC_262_a c = true ∧
+    evalRuleCcBhtCond rule_CC_262_b c = false := by decide
+
+theorem s263_3_aggravated_imply_base :
+    ∀ c : CcBhtCase,
+      (evalRuleCcBhtCond rule_CC_263_3_a c = true ∨ evalRuleCcBhtCond rule_CC_263_3_b c = true) →
+        evalRuleCcBhtCond rule_CC_263_3_c c = true := by
+  intro c
+  dsimp only [evalRuleCcBhtCond, rule_CC_263_3_a, rule_CC_263_3_b, rule_CC_263_3_c, evalCcBhtCond]
+  cases c.facts .failsToPerformS263Duty <;> simp
+
+theorem s263_1_3_boundaries :
+    let mk (y : Nat) (life : Bool) : CcBhtCase := {
+      facts := fun | .foundGuiltyIndictableUnderS263_1_1 => true | .includedMaxIsLife => life | _ => false,
+      includedMaxImprisonmentYears := y }
+    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 1 false) = false ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 2 false) = true ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 4 false) = true ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 5 false) = false ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_b (mk 5 false) = true ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_b (mk 9 false) = true ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_b (mk 10 false) = false ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_c (mk 10 false) = true ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_c (mk 13 false) = true ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_c (mk 14 false) = false ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_d (mk 14 false) = true ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_d (mk 0 true) = true ∧
+    evalRuleCcBhtCond rule_CC_263_1_3_a (mk 2 true) = false := by decide
+
+theorem s263_1_3_pairwise_disjoint :
+    ∀ c : CcBhtCase,
+      ¬(evalRuleCcBhtCond rule_CC_263_1_3_a c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_b c = true) ∧
+      ¬(evalRuleCcBhtCond rule_CC_263_1_3_a c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_c c = true) ∧
+      ¬(evalRuleCcBhtCond rule_CC_263_1_3_a c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_d c = true) ∧
+      ¬(evalRuleCcBhtCond rule_CC_263_1_3_b c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_c c = true) ∧
+      ¬(evalRuleCcBhtCond rule_CC_263_1_3_b c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_d c = true) ∧
+      ¬(evalRuleCcBhtCond rule_CC_263_1_3_c c = true ∧ evalRuleCcBhtCond rule_CC_263_1_3_d c = true) := by
+  intro c
+  dsimp only [evalRuleCcBhtCond, rule_CC_263_1_3_a, rule_CC_263_1_3_b, rule_CC_263_1_3_c, rule_CC_263_1_3_d, evalCcBhtCond]
+  cases c.facts .foundGuiltyIndictableUnderS263_1_1 <;> cases c.facts .includedMaxIsLife <;> simp <;> omega
+
+theorem s263_1_3_exhaustive :
+    ∀ c : CcBhtCase,
+      c.facts .foundGuiltyIndictableUnderS263_1_1 = true →
+      (c.includedMaxImprisonmentYears ≥ 2 ∨ c.facts .includedMaxIsLife = true) →
+      evalRuleCcBhtCond rule_CC_263_1_3_a c = true ∨
+      evalRuleCcBhtCond rule_CC_263_1_3_b c = true ∨
+      evalRuleCcBhtCond rule_CC_263_1_3_c c = true ∨
+      evalRuleCcBhtCond rule_CC_263_1_3_d c = true := by
+  intro c hguilty hbound
+  dsimp only [evalRuleCcBhtCond, rule_CC_263_1_3_a, rule_CC_263_1_3_b, rule_CC_263_1_3_c, rule_CC_263_1_3_d, evalCcBhtCond]
+  rw [hguilty]
+  cases hlife : c.facts .includedMaxIsLife
+  · simp only [Bool.not_false, Bool.true_and, Bool.or_false, decide_eq_true_eq, Bool.and_eq_true]
+    rcases hbound with hy | hcontra
+    · omega
+    · rw [hlife] at hcontra; cases hcontra
+  · simp
 
 end CaLaw.Rules.BodilyHarmThreats
