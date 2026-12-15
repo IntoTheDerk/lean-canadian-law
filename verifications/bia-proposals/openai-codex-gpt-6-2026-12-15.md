@@ -37,7 +37,7 @@ The earlier cross-family report also identified FR supremacy language in ss. 65.
 - `tools/accounting.py`: 20 raw flags; the registry records their adjudications. The raw flags were not treated as defects.
 - `tools/comparators.py`: five flags across 13 formula rules; the four C3 zero-floor items remain contestable and the s. 66.11 eligibility amount is an encoded threshold.
 - Boundary suite: the registry records 26 passing theorems; this run did not regenerate or evaluate it.
-- `lake build CaLaw`: queued behind the global LeanLawBar throttle and had not completed when this report was written.
+- `lake build CaLaw`: passed (150 jobs; existing linter warnings only).
 
 ## Not checked
 
