@@ -30,7 +30,7 @@
     "guidance divergence",
     "provisions outside this block closure",
     "versions after pinned date",
-    "full lake build CaLaw"
+    "Targeted slice Lean check and full lake build were queued but have not completed as of report creation"
   ],
   "mechanical": {
     "sourcePin": {
@@ -63,9 +63,12 @@
       "output": "67 theorems over 23 formula rules generated."
     },
     "targetedLean": {
-      "command": "PATH=\"$LEANLAWBAR_SHIMS_DIR:$PATH\" lake env lean tests/boundary/BoundaryEtaInputTaxCredits.lean",
-      "exit": 0,
-      "output": "Targeted boundary Lean file completed without reported theorem failures."
+      "command": "PATH=\"$LEANLAWBAR_SHIMS_DIR:$PATH\" lake env lean CaLaw/Rules/EtaInputTaxCredits.lean",
+      "status": "queued behind shared LeanLawBar lock; no exit status yet"
+    },
+    "fullBuild": {
+      "command": "\"$LEANLAWBAR_LAKE_SHIM\" build CaLaw",
+      "status": "queued behind shared LeanLawBar lock; no exit status yet"
     }
   },
   "verdicts": [
