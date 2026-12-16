@@ -24,7 +24,7 @@ Clear defects:
 
 The side-by-side review applied the shared-meaning approach requested for R. v. Daoust. Sections 323(1), 324, and 327(2) contain wording differences that affect the scope of the encoded condition. Those are escalated rather than silently resolved. The full English and French anchors are in each rule’s JSON verdict.
 
-The prior second-reading file has no raw field verdicts, so some disagreements cannot be resolved from that file alone. The Layer 4 report contains quoted anchors but conflicts with the second-reading summary on several corrections. The companion JSON records both sides’ quoted support and identifies where one side lacks a quote. Model gpt-6.2-sol was unavailable; an isolated fresh reading on the current runner was used for the hard statutory calls as the task directed. This is not a different model family from the earlier OpenAI reading, so no third-family claim is made.
+The prior second-reading file has no raw field verdicts, so some disagreements cannot be resolved from that file alone. The Layer 4 report contains quoted anchors but conflicts with the second-reading summary on several corrections. The companion JSON records both sides’ quoted support and identifies where one side lacks a quote. Model gpt-6.2-sol was unavailable; an isolated fresh reading on the current runner was used for the hard statutory calls as the task directed. This is not a different model family from the earlier OpenAI reading, so no third-family claim is made. The fresh reader agreed that s. 324 mixed performance is unresolved and s. 328 has no edge target; on s. 323(1), it found no defect, but did not resolve the French plural predicate’s referent, so this report keeps that point contestable.
 
 ## Error-pattern review
 
@@ -43,7 +43,7 @@ The per-pattern status and assessment are in the JSON artifact. Corporate tax, G
 - Accounting: English reports one CC-328 T1 trigger, adjudicated above as no-target false positive. The French invocation reports six quote lookup failures because it searches English quotes in the French file; these are not findings about French coverage.
 - Comparator accounting: 0 typed formula rules; not applicable.
 - Boundary suite: 0 theorems over 0 formula rules; not applicable.
-- Full CaLaw build: result recorded in the companion JSON after completion.
+- Full CaLaw build: still running at submission; CaLaw.Rules.CcSpecialTheftRules built successfully (job 13/151), and no full-build result is yet available.
 
 ## Not checked
 

@@ -224,7 +224,8 @@
     },
     "build": {
       "command": "$LEANLAWBAR_LAKE_SHIM build CaLaw",
-      "status": "pending"
+      "status": "in progress at report commit",
+      "output": "CaLaw.Rules.CcSpecialTheftRules built successfully at job 13/151; the complete CaLaw build continued on other targets and had no reported error yet."
     }
   },
   "verdicts": [
@@ -2509,6 +2510,29 @@
       32,
       40,
       95
+    ]
+  },
+  "independentReading": {
+    "method": "Isolated fresh subagent on current runner; given only the draft assertions, quoted statutory text and rule-shape excerpts for ss. 323(1), 324 and 328.",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "role": "independent textual second reading within this Layer 5 run",
+    "results": [
+      {
+        "provision": "323(1)",
+        "reading": "No defect found; reader treated both texts as requiring property identification of oysters/brood in beds owned by the person.",
+        "adversarialDisposition": "Not adopted as a clean verdict: the supplied French predicate sont suffisamment délimités ou connus follows oysters and brood, while English attaches sufficiently marked out or known to beds. The reader did not provide a grammatical quote supporting the shared referent; remain contestable."
+      },
+      {
+        "provision": "324",
+        "reading": "Draft mostly supported, but requiring failure of both steps is contestable; the texts do not settle mixed performance.",
+        "adversarialDisposition": "Agrees; retained bilingual escalation."
+      },
+      {
+        "provision": "328",
+        "reading": "No override edge because no target provision is named; applicationGate fits.",
+        "adversarialDisposition": "Agrees; T1 is a false positive under the target-based edge schema."
+      }
     ]
   }
 }
