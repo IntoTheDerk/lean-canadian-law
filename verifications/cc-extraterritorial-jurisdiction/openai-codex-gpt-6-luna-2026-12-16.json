@@ -1,0 +1,2709 @@
+{
+  "block": "cc-extraterritorial-jurisdiction",
+  "act": "Criminal Code (C-46)",
+  "layer": "adversarial",
+  "agentRole": "Layer 5 adversarial bilingual EN/FR verifier",
+  "modelFamily": "OpenAI Codex",
+  "modelVersion": "GPT-6 Luna",
+  "date": "2026-12-16",
+  "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; src-data/laws-lois-xml",
+  "sourceFiles": [
+    "src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "src-data/laws-lois-xml/fra/lois/C-46.xml"
+  ],
+  "scope": "All 49 rules in Criminal Code s. 7; 392 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual reading of every provision; all numbered entries in docs/error-patterns.md (1–98) screened.",
+  "summary": {
+    "rulesJudged": 49,
+    "fieldsJudged": 392,
+    "defectCountsByVerdict": {
+      "ok": 335,
+      "wrong": 46,
+      "contestable": 6,
+      "missing": 5
+    },
+    "bilingualCounts": {
+      "agree": 43,
+      "divergeSharedMeaning": 2,
+      "divergeEscalate": 4
+    },
+    "rulesWithPattern95": 37,
+    "pattern95Rules": [
+      "CC-7-1",
+      "CC-7-2",
+      "CC-7-2.01",
+      "CC-7-2.1",
+      "CC-7-2.2",
+      "CC-7-2.21",
+      "CC-7-2.3",
+      "CC-7-2.31",
+      "CC-7-2.33",
+      "CC-7-2.34-CCM",
+      "CC-7-2.34-CMPS",
+      "CC-7-2.35",
+      "CC-7-2.36",
+      "CC-7-2.37",
+      "CC-7-2.38-CCM",
+      "CC-7-2.38-CMPS",
+      "CC-7-3",
+      "CC-7-3.1",
+      "CC-7-3.7",
+      "CC-7-3.71",
+      "CC-7-3.72",
+      "CC-7-3.73",
+      "CC-7-3.74",
+      "CC-7-3.75",
+      "CC-7-4",
+      "CC-7-4.1",
+      "CC-7-4.11",
+      "CC-7-4.2",
+      "CC-7-4.3",
+      "CC-7-5",
+      "CC-7-5.1",
+      "CC-7-6",
+      "CC-7-7",
+      "CC-7-8-INFLIGHT",
+      "CC-7-9-INSERVICE",
+      "CC-7-10",
+      "CC-7-11"
+    ],
+    "gapCalls": 5,
+    "escalations": 4,
+    "fieldVerdictCounts": {
+      "ok": 335,
+      "wrong": 46,
+      "contestable": 6,
+      "missing": 5
+    }
+  },
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cc-extraterritorial-jurisdiction-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 1,
+      "output": "accounting: 49 rules, 20 unaccounted items; 16 D1 term-link items, 2 T1 trigger items, plus D1 items on certificate/convention terminology. Item-level reading confirmed in-block gaps and surplus links listed in verdicts; remaining external/transitive mentions are recorded as gaps or accounting limits."
+    },
+    "comparators": {
+      "command": "python3 tools/comparators.py --rules results/cc-extraterritorial-jurisdiction-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "exit": 0,
+      "output": "comparator accounting: 0 formula rules, 0 unaccounted items; not applicable"
+    },
+    "boundary": {
+      "command": "python3 tools/boundary.py --rules results/cc-extraterritorial-jurisdiction-rules.json --module CaLaw.Rules.ExtraterritorialJurisdiction --out /tmp/BoundaryExtraterritorial.lean --report /tmp/BoundaryExtraterritorial.json",
+      "exit": 0,
+      "output": "boundary suite: 0 theorems over 0 formula rules; not applicable"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-7-1",
+      "provision": "7(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2",
+      "provision": "7(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The conditions list the offence branches but omit the repeated double-criminality test for (b)–(e), and omit paragraph (a)’s alternative Canadian-registered-aircraft hypothetical.",
+          "anchor": "that if committed in Canada or on an aircraft registered in Canada under regulations made under the Aeronautics Act would be an offence against section 76 or paragraph 77(a)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.01",
+      "provision": "7(2.01)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.02-CONV",
+      "provision": "7(2.02)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.1",
+      "provision": "7(2.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "This maritime and fixed-platform rule does not use the linked aircraft-flight or aircraft-in-service concepts; the two links are surplus.",
+          "anchor": "a fixed platform attached to the continental shelf of any state or against or on board a ship navigating or scheduled to navigate beyond the territorial sea of any state"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.2",
+      "provision": "7(2.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative statement also omits “or scheduled to navigate,” although its conditions retain that statutory alternative. It also appends reviewer commentary instead of operative law.",
+          "anchor": "Prose conditions marked debt (Design Plan v2).; Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.21",
+      "provision": "7(2.21)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.3",
+      "provision": "7(2.3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.31",
+      "provision": "7(2.31)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The versions diverge on whether the act must cause an actual impairment: English “threatens” can cover an unrealized threat, while the French wording can require an effect. Under Daoust the shared scope remains unsettled on these texts alone.",
+          "anchor": "le fait porte atteinte à la vie ou à la sécurité d’un membre d’équipage canadien"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN “threatens” and FR “porte atteinte” leave a live difference between unrealized threat and actual impairment.",
+        "frenchAnchor": "le fait porte atteinte à la vie ou à la sécurité"
+      }
+    },
+    {
+      "rule": "CC-7-2.33",
+      "provision": "7(2.33)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The provision makes institution of proceedings conditional on consent; it does not make this consent rule subject to the cited offence provisions. The subjectTo edges point the procedural dependency backwards.",
+          "anchor": "No proceedings in relation to an offence referred to in subsection (2.3) or (2.31) may be instituted without the consent of the Attorney General of Canada."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.34-AGR",
+      "provision": "7(2.34)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The definition uses the in-block defined term “Space Station” but does not link to its rule.",
+          "anchor": "Space Station"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.34-CCM",
+      "provision": "7(2.34)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.34-CMPS",
+      "provision": "7(2.34)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.34-FE",
+      "provision": "7(2.34)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.34-PS",
+      "provision": "7(2.34)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.34-SF",
+      "provision": "7(2.34)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.34-SS",
+      "provision": "7(2.34)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.35",
+      "provision": "7(2.35)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.36",
+      "provision": "7(2.36)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The versions diverge on whether the act must cause an actual impairment: English “threatens” can cover an unrealized threat, while the French wording can require an effect. Under Daoust the shared scope remains unsettled on these texts alone.",
+          "anchor": "le fait porte atteinte à la vie ou à la sécurité d’un membre d’équipage canadien"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Parallel to 7(2.31): English “threatens” and French “porte atteinte” leave the scope difference unresolved.",
+        "frenchAnchor": "le fait porte atteinte à la vie ou à la sécurité"
+      }
+    },
+    {
+      "rule": "CC-7-2.37",
+      "provision": "7(2.37)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The provision makes institution of proceedings conditional on consent; it does not make this consent rule subject to the cited offence provisions. The subjectTo edges point the procedural dependency backwards.",
+          "anchor": "No proceedings in relation to an offence referred to in subsection (2.35) or (2.36) may be instituted without the consent of the Attorney General of Canada."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.38-AGR",
+      "provision": "7(2.38)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The definition uses the in-block defined term “Lunar Gateway” but does not link to its rule.",
+          "anchor": "Lunar Gateway"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.38-CCM",
+      "provision": "7(2.38)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.38-CMPS",
+      "provision": "7(2.38)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.38-FE",
+      "provision": "7(2.38)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative statement also omits that an MOU or implementing arrangement must be “entered into to carry out the Agreement.” It also appends reviewer commentary instead of operative law.",
+          "anchor": "entered into to carry out the Agreement; Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.38-LG",
+      "provision": "7(2.38)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.38-PS",
+      "provision": "7(2.38)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-2.38-SF",
+      "provision": "7(2.38)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-3",
+      "provision": "7(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the defined term “internationally protected person” and an incorporated property class without links or a named definition gap.",
+          "anchor": "internationally protected person"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-3.1",
+      "provision": "7(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative statement also omits the intended act or omission in paragraph (d). It also appends reviewer commentary instead of operative law.",
+          "anchor": "Prose conditions marked debt (Design Plan v2).; Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Paragraph (d) omits the intended act or omission; the shorthand “Canadian ship” also risks losing the statutory registration/licence/identification-number test.",
+          "anchor": "to commit or cause to be committed any act or omission; registered or licensed, or for which an identification number has been issued, under an Act of Parliament"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-3.7",
+      "provision": "7(3.7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-3.71",
+      "provision": "7(3.71)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The “Canadian ship” shorthand may not preserve the enacted registration, licensing, or identification-number tests under an Act of Parliament.",
+          "anchor": "registered or licensed, or for which an identification number has been issued, under an Act of Parliament"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the defined terms “member of United Nations personnel” and “associated personnel” without links or named definition gaps.",
+          "anchor": "member of United Nations personnel or associated personnel"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-3.72",
+      "provision": "7(3.72)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative statement also compresses separate aircraft nexuses and omits that the compulsion is to do or refrain from an act. It also appends reviewer commentary instead of operative law.",
+          "anchor": "Prose conditions marked debt (Design Plan v2).; Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The conditions omit that compulsion must be “to do or refrain from doing any act,” compress aircraft operated for or on behalf of the Government into government-operated, and do not preserve the statutory ship nexus.",
+          "anchor": "operated for or on behalf of the Government of Canada"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-3.73",
+      "provision": "7(3.73)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative statement also compresses the dry-lease aircraft route and the paragraph (e) compulsion object. It also appends reviewer commentary instead of operative law.",
+          "anchor": "Prose conditions marked debt (Design Plan v2).; Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The conditions collapse the dry-leased-aircraft alternative, omit the paragraph (e) object of compulsion, and paraphrase the federal ship-registration nexus as “Canadian ship.”",
+          "anchor": "a ship that is registered or licensed, or for which an identification number has been issued, under an Act of Parliament"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "At para. (f), EN places the facility as target of the intended 83.02 act; FR makes the financing act itself against the facility.",
+        "frenchAnchor": "l’acte est commis contre une installation gouvernementale ou publique canadienne située à l’étranger"
+      }
+    },
+    {
+      "rule": "CC-7-3.74",
+      "provision": "7(3.74)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-3.75",
+      "provision": "7(3.75)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-4",
+      "provision": "7(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-4.1",
+      "provision": "7(4.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-4.11",
+      "provision": "7(4.11)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-4.2",
+      "provision": "7(4.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-4.3",
+      "provision": "7(4.3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The cited subsections identify which proceedings require consent; they do not make this consent rule subject to those provisions. The subjectTo edges reverse the prosecution gate.",
+          "anchor": "may only be instituted with the consent of the Attorney General"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-5",
+      "provision": "7(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-5.1",
+      "provision": "7(5.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN has “For greater certainty”; FR lacks that formula but states the same application of appearance provisions and exceptions.",
+        "frenchAnchor": "s’appliquent aux procédures engagées dans une circonscription territoriale en conformité avec le paragraphe (5)"
+      }
+    },
+    {
+      "rule": "CC-7-6",
+      "provision": "7(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN is conjunctive and FR disjunctive in the hypothetical; the narrower shared scope is both tried and dealt with.",
+        "frenchAnchor": "si elle avait subi son procès ou avait été traitée au Canada"
+      }
+    },
+    {
+      "rule": "CC-7-7",
+      "provision": "7(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-8-FLIGHT",
+      "provision": "7(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-8-INFLIGHT",
+      "provision": "7(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule uses “flight” as defined by the in-block rule CC-7-8-FLIGHT but does not link to it.",
+          "anchor": "an aircraft is deemed to be in flight"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-9-INSERVICE",
+      "provision": "7(9)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-10",
+      "provision": "7(10)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision creates an evidentiary admissibility and proof effect, which does not fit a listed kind cleanly; the rule-shape convention does not expressly classify evidentiary rules as definitions.",
+          "anchor": "is admissible in evidence without proof of the signature or authority"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "This is reviewer commentary about prose-condition debt, not an operative statement of the provision.",
+          "anchor": "Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "No material difference affecting the encoded scope found in this provision.",
+        "frenchAnchor": ""
+      }
+    },
+    {
+      "rule": "CC-7-11",
+      "provision": "7(11)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision creates an evidentiary admissibility and proof effect, which does not fit a listed kind cleanly; the rule-shape convention does not expressly classify evidentiary rules as definitions.",
+          "anchor": "is admissible in evidence in any proceedings without proof of the signature or authority"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative statement also omits paragraph (c)’s Canada-involved limit. It also appends reviewer commentary instead of operative law.",
+          "anchor": "Prose conditions marked debt (Design Plan v2).; Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Paragraph (c) is limited to an armed conflict in which Canada was involved; that qualification is absent from the conditions.",
+          "anchor": "in an armed conflict in which Canada was involved"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN certificate concerns whether an agreement was in force and Canada was a party; FR concerns application in Canada and Canadian participation.",
+        "frenchAnchor": "l’application ou non au Canada d’une convention, d’un traité ou d’une autre entente internationale"
+      }
+    }
+  ],
+  "gapCalls": [
+    {
+      "what": "External Criminal Code s. 2 definitions of “internationally protected person,” “United Nations personnel,” and “associated personnel,” plus the s. 431 property class.",
+      "where": "C-46 s. 2 and s. 431, outside this slice",
+      "limits": "CC-7-3 defLinks and scope."
+    },
+    {
+      "what": "External s. 2 definitions of “terrorism offence,” “terrorist activity,” and “indictable offence.”",
+      "where": "C-46 s. 2 and s. 83.01(1), outside this slice",
+      "limits": "CC-7-3.74 and CC-7-3.75 scope/defLinks."
+    },
+    {
+      "what": "The full statutory definitions behind federal ship registration, licence, and identification-number status, and aircraft-registration / dry-lease qualification.",
+      "where": "Aeronautics Act and other Acts of Parliament, outside this slice",
+      "limits": "CC-7-3 through CC-7-3.73 nexus conditions."
+    },
+    {
+      "what": "Definition of crew member as used in composite Station/Gateway terms.",
+      "where": "No standalone definition in this s. 7 slice",
+      "limits": "CC-7-2.38-SF and composite definition scope."
+    },
+    {
+      "what": "Effect of proceedings instituted without Attorney General consent.",
+      "where": "Not specified in C-46 s. 7(2.33), (2.37), or (4.3)",
+      "limits": "Consent-gate consequence; no conclusion encoded."
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-7-2.31 and CC-7-2.36",
+      "field": "bilingual/conditions",
+      "readingA": "EN “threatens the life or security” covers an unrealized threat.",
+      "readingB": "FR “porte atteinte à la vie ou à la sécurité” may require actual impairment.",
+      "whatTurns": "Whether an unrealized threat satisfies the extraterritorial offence nexus."
+    },
+    {
+      "rule": "CC-7-3.73",
+      "field": "bilingual/statement/conditions",
+      "readingA": "EN makes the intended 83.02 act the act against the Canadian facility.",
+      "readingB": "FR makes the financing act itself against the facility and places the 83.02 act in its purpose clause.",
+      "whatTurns": "The target and breadth of paragraph (f); the rule follows only reading A."
+    },
+    {
+      "rule": "CC-7-11",
+      "field": "bilingual",
+      "readingA": "EN certificate proves whether an agreement was in force and whether Canada was a party.",
+      "readingB": "FR certificate concerns application in Canada and Canadian participation.",
+      "whatTurns": "The facts a certificate can establish under paragraph (b)."
+    }
+  ],
+  "priorRunDisagreements": [
+    {
+      "rule": "CC-7-3.73",
+      "field": "overrides",
+      "prior": "Claude 2026-12-13 marked wrong: “that act or omission” is not local to subsection.",
+      "current": "ok; current rule data says “is deemed to commit the act or omission in Canada,” matching 7(3.73).",
+      "basis": "Commit ff9c87ff changed the generator, JSON and Lean phrase; the old report predates that fix."
+    },
+    {
+      "rule": "CC-7-2.33, CC-7-2.37, CC-7-4.3",
+      "field": "overrides",
+      "prior": "Claude marked contestable.",
+      "current": "wrong: plain cross-reference/prosecution-consent wording does not support subjectTo edges pointing to offence provisions.",
+      "basis": "The provisions say proceedings “may only be instituted with” consent."
+    },
+    {
+      "rule": "CC-7-6",
+      "field": "bilingual",
+      "prior": "Claude escalated.",
+      "current": "diverge-shared-meaning; narrower overlap is tried and dealt with.",
+      "basis": "EN conjunctive phrase and FR disjunction; current condition records both."
+    }
+  ],
+  "patternSweep": {
+    "applicableOrRelated": {
+      "17": "Substantive in-block link gaps: CC-7-2.34-AGR, CC-7-2.38-AGR, CC-7-3, CC-7-3.71, and CC-7-8-INFLIGHT; other D1 flags require transitive/external-gap treatment.",
+      "19": "CC-7-2.1 carries surplus links to aircraft flight and service rules.",
+      "24": "Bilingual divergence review identified unresolved scope questions in 7(2.31), 7(2.36), 7(3.73)(f), and 7(11)(b); the disjoint-category pattern is an alert rather than an exact description.",
+      "32": "Material statutory prerequisites/extent limits compressed in conditions, including 7(2), 7(3.1), 7(3.72), and 7(3.73).",
+      "49": "Umbrella paraphrase / omitted branch prerequisites in 7(2), including double-criminality tests.",
+      "50": "Branch-specific qualifying limits omitted in 7(3.73)(f) and 7(11)(c).",
+      "59": "“Canadian ship” shorthand may omit the statutory registration/licensing/identification-number scope in 7(3), 7(3.1), 7(3.7), 7(3.71), 7(3.72), and 7(3.73).",
+      "63": "Prior 7(3.73) quote mismatch is corrected in current data by ff9c87ff; current subsection-local phrase matches the XML.",
+      "75": "Consent rules 7(2.33), 7(2.37), and 7(4.3) have backwards subjectTo edges.",
+      "86": "7(3.72) and 7(3.73) compress branch-specific aircraft and compulsion tests.",
+      "89": "Potential operative-limit loss in 7(2.38-FE); encoded statement omits “entered into to carry out the Agreement.”",
+      "94": "Borderline analogy only: consent provisions use cross-references as subjectTo edges without operative priority words.",
+      "95": "37 statements contain “Prose conditions marked debt (Design Plan v2),” which is reviewer commentary."
+    },
+    "notApplicableOrNoAdditionalInstance": {
+      "structural": "1–12 (corpus extraction, labels, reference attribution, tagging and repeal-placeholder patterns; no such structural layer was changed by this rule review).",
+      "rules_shapes": "13–15, 18, 23, 25–28, 30–31, 33, 35, 37–45, 47–48, 51–52, 54–58, 60–62, 64–70, 73–77, 79–85, 87–88, 90–91, 93, 96, 98: no additional instance found after checking the block; 23 and 45 were compared but their precise stated shapes do not fit the detected defects.",
+      "formula": "16, 20–22, 29, 34, 53, 71–72, 78, 92, 97: no typed formulas in this block; formulas and amounts fields are empty throughout.",
+      "domain": "26, 38, 41, 46, 57–62, 68–69, 81–84, 85, 87–88, 90, 92, 96–97: tax, securities, insolvency, collections, schedules or sizing shapes not present in this Criminal Code s. 7 slice."
+    }
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the definition closure",
+    "versions after the pinned date (lims:pit-date 2026-07-18)",
+    "full lake build: queued under LeanLawBar shared build throttle at report preparation; no competing build started"
+  ]
+}

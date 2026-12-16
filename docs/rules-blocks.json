@@ -534,7 +534,7 @@
       "scope": "ss. 118 to 118.95: basic personal amount, spouse or common-law partner amount, age amount, medical expenses (118.2), charitable donations (118.1), tuition (118.5), disability (118.3), and their neighbours",
       "status": "done",
       "title": "Non-refundable credits",
-      "updated": "2026-12-10",
+      "updated": "2026-12-16",
       "verifications": [
         {
           "layer": "pipeline (Layers 0 to 2)",
@@ -597,6 +597,22 @@
             "case law",
             "guidance divergence (CRA Folios / Interpretation Bulletins)",
             "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "OpenAI Codex (GPT-6 Luna), Layer 5 adversarial lawyer-agent and third-family reviewer of prior quoted disagreements",
+          "date": "2026-12-16",
+          "sourceVersion": "Income Tax Act (I-3.3), src-data/laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; registry consolidation 2026-10-30; LIMS pit-date 2026-06-18, current-date 2026-10-29; EN and FR XML",
+          "scope": "Pattern-directed adversarial sample across targeted formula, definition-link, mixed-norm, conditions and override fields. This is not a full field-by-field recertification of all 194 rules; full EN/FR reconciliation and exhaustive 1-98 error-pattern audit remain incomplete.",
+          "found": "22 field findings in the targeted sample: Pattern 22 s. 257 floors (3 rules, including an explicit false no-floor statement); Pattern 17 unrecorded external s. 251(2) and s. 248(1) definition gaps; Pattern 93 combined aggregate caps and Minister powers in ss. 118.02(3), 118.04(5) and 118.05(4); omitted chapeau conditions in ss. 118.06(1) and 118.07(1); Pattern 66 branch condition faults in ss. 118.1(1) and 118.2(2)(b)(i); Pattern 15/52 missing deeming and unexpanded encoded targets in ss. 118.91, 118.94 and 118.95. The s. 118.1(1) trust/estate difference is escalated. No rules changed. Mechanical: goldens, counts and block checker pass; current accounting has 102 unaccounted items and comparator scan has 28, with changed flags from Dec 10 artifacts; boundary generator reports 1,082 cases. Targeted Lean checks remained queued behind the shared single build slot; no full lake build was started.",
+          "artifact": "verifications/ita-non-refundable-credits/openai-codex-gpt-6-luna-2026-12-16.md and verifications/ita-non-refundable-credits/openai-codex-gpt-6-luna-2026-12-16.json",
+          "notChecked": [
+            "French version (full per-rule Daoust reconciliation remains incomplete)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure, except cited s. 257, s. 248(1) and s. 251(2) text",
             "versions after the pinned date"
           ]
         }
@@ -1883,6 +1899,25 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "Layer 5 adversarial bilingual EN/FR verifier, OpenAI Codex GPT-6 Luna",
+          "agentRole": "Layer 5 adversarial bilingual EN/FR verifier",
+          "modelFamily": "OpenAI Codex",
+          "modelVersion": "GPT-6 Luna",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; src-data/laws-lois-xml",
+          "scope": "All 49 rules, 392 fields; English/French comparison of every provision; error patterns 1–98 screened.",
+          "found": "335 ok, 47 wrong, 5 contestable, 5 missing field verdicts. 37 statements include reviewer commentary (pattern 95); four bilingual scope questions escalated. Golden and counts checks pass; accounting has 20 unaccounted items; comparator and boundary layers not applicable (0 typed formulas). Full lake build remained queued under the LeanLawBar shared throttle at report time.",
+          "artifact": "verifications/cc-extraterritorial-jurisdiction/openai-codex-gpt-6-luna-2026-12-16.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the definition closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)",
+            "lake build queued under shared throttle"
           ]
         }
       ],
