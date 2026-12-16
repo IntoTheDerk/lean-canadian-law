@@ -17,7 +17,7 @@ on:
   issue_comment:
     types: [created]
   issues:
-    types: [opened, closed, reopened]
+    types: [opened, closed, reopened, edited]
   check_run:
     types: [completed]
   schedule:
@@ -30,16 +30,41 @@ permissions:
   issues: read
   pull-requests: read
 
-concurrency:
-  group: site-data
-  cancel-in-progress: false
-
 jobs:
+  claim-cap:
+    if: >-
+      (github.event_name == 'issues' && github.event.action != 'closed') ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    concurrency: federal-claim-cap
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            tools/claim_cap.py
+            docs/rules-blocks.json
+          sparse-checkout-cone-mode: false
+      - run: python3 tools/claim_cap.py --apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   publish:
+    # Bot closures do not trigger another workflow. Read the final issue list.
+    needs: claim-cap
+    concurrency: site-data
     # A finished check run is what flips a pull request from "checks
     # running" to passed or failed in the data. Regenerate then, but
     # never on this workflow's own publish check, or it would loop.
-    if: github.event_name != 'check_run' || github.event.check_run.name != 'publish'
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'check_run' || github.event.check_run.name != 'publish')
     runs-on: ubuntu-latest
     steps:
       # Always generate from main. A pull request event otherwise
