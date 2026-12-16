@@ -9018,7 +9018,7 @@ structure EiFishingCond where
     `oasPensionCond` carries the typed `OasPensionCond` for Old
     Age Security Act Part I pension rules
     (`oas-pension-eligibility-amount` and `oas-pension-payment`);
-    the prose stays in `conditions` either way. 
+    the prose stays in `conditions` either way.
     `ccMaidCond` carries the typed `CcMaidCond` for Criminal Code
     ss. 240.1 to 243 (`cc-maid-suicide-organs`); the prose stays in
     `conditions` either way.
