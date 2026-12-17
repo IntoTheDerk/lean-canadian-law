@@ -15,10 +15,15 @@ court); six external statutory or procedural dependencies (ss. 469, 553,
 concepts (charged, punishable by, maximum actually applicable, request,
 preliminary inquiry, same transaction, evidence, election, re-election,
 deemed election, territorial division, before a justice, and personal
-appearance). These are recorded as dependencies or gaps, not invented
-definitions. No definition rule is in this child, and the generator's
-definition-ID set is empty. Thus the closure count is 27, within the
-approved 18–30 estimate and below the 40-term trigger.
+appearance). The prosecutor, provincial court judge and person terms link
+to the existing §2 definition providers in `CcAppealsSupremeCourt`. The
+closure remains 27 dependencies, with three linked to existing providers
+and 24 named gaps; no definition rule is added to this child.
+
+The manifest `docs/law-dependencies.json` lists §§ 469, 482, 482.1, 553,
+565 and 577, matching their use in the encoded provisions. Section 577 is
+also the substantive source for the express `subjectTo` priority edge in
+§§ 536(4) and 536.1(3); that target remains outside this slice.
 
 Named gaps retained: statutory and case-law content of the cited external
 provisions; meanings and legal tests for “same transaction,” “charged,”

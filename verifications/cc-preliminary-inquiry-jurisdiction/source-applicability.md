@@ -27,9 +27,11 @@ particular proceeding's transition facts.
   2004-06-01 (the source history identifies its earlier enactment as
   2002, c. 13, s. 27).
 
-The encoding is current-text coverage only. In particular, the post-C-75
-threshold and request scheme is not applied automatically to a proceeding
-with earlier offence or election facts. The Supreme Court's [official Case
+The encoding is current-text coverage only. The earlier official text of
+s. 535 required a request and did not impose the 14-year requirement; see
+the [Justice Canada archived s. 535 text](https://laws-lois.justice.gc.ca/eng/acts/C-46/section-535-20040601.html?wbdisable=true).
+The post-C-75 threshold and request scheme is not applied automatically to
+a proceeding with earlier offence or election facts. The Supreme Court's [official Case
 in Brief for *R. v. Archambault*, 2024 SCC 35](https://www.scc-csc.ca/judgments-jugements/cb/2024/40428/)
 describes two distinct majorities: the former s. 535 applied to the two
 respondents' ongoing proceedings, while a different majority concluded
