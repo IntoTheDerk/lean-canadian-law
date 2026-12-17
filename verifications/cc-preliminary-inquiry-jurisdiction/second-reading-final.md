@@ -1,27 +1,27 @@
-# Post-review blind second reading
+# Independent post-correction blind reread
 
-An independent fresh-run reread assessed the changed draft JSON against the full
-English and French text of §§ 535, 536, 536.1 and 536.2 and `docs/rule-shape.md`.
-The run received only those inputs and did not see prior review notes or drafting
-reasoning. It reviewed kind, actor, statement, conditions, overrides and targets,
-definition links, and quote for every rule.
+A fresh isolated OpenAI Codex GPT-6 Luna run assessed the exact corrected 25-rule
+export against the full English and French text of §§ 535, 536, 536.1 and 536.2
+and `docs/rule-shape.md`. Its only inputs were the rule export, those bilingual
+provisions, and the rule-shape contract.
 
-- Result: 21 right, 0 wrong, 3 contestable, 0 missing across 24 rules.
-- The contestable rows are `CC-535` (the maximum-applicable-to-this-accused
-  phrase is an interpretive clarification), `CC-536.1-4.01` (English assigns
-  endorsement to a justice or judge; French assigns it to a justice of the
-  peace), and `CC-536.1-4.2` (branch-specific actors and procedures are
-  compressed into prose). The reader found each appears accurate and proposed
-  no correction.
-- The reader found no corrections. All four election rules retain the precise
-  requirement that the information has been read to the accused. Deeming edges,
-  § 577 priority edges, and the
-  § 536.1 application gate were appropriately represented. Partial quotes were
-  accepted as verbatim English substrings of provisions with operative
-  continuation.
-- Limitations: the reader did not receive Steward's review notes, so it could
-  not assess every requested issue outside the supplied materials; external
-  cross-references and transition law were not independently assessed.
+- Result: all 25 rules were broadly faithful across kind, actor, statement,
+  conditions, overrides, definition links and source grounding; no definite
+  material legal encoding error or missing rule was identified.
+- Four election conditions expressly say that the information has been read to
+  the accused, matching both language versions.
+- Six non-blocking quote-anchor refinements were suggested: `CC-536-2`,
+  `CC-536-2.1`, `CC-536.1-2` and `CC-536.1-2.1` quote the instruction lead-in
+  rather than the separate oath containing the election choices; `CC-536-3`
+  quotes the incomplete lead-in ending “and shall”; and `CC-536.1-4.2` quotes
+  its introductory condition rather than a full operative branch. The reader
+  considered these valid source substrings and did not identify them as legal
+  errors. No correction was required for the reviewed legal fields.
+- The reader found the two § 535 rules correctly partition the qualifying
+  charge from any additional offence; the § 536(4) and § 536.1(3) routes and
+  request timing, joint-accused rules, no-request dispositions, jurisdictional
+  powers, Nunavut gate, written election permission and linked definitions
+  were consistent with the source.
 
 ## Reviewer of record
 
@@ -30,5 +30,5 @@ definition links, and quote for every rule.
 - Date: 2026-12-17.
 - Source version: Justice Canada `laws-lois-xml` commit
   `855cdfc65207a6906c414e09a77d7f93267c5356`, Criminal Code C-46 EN/FR,
-  pit-date 2026-07-18; source hashes and draft hash are recorded in
-  `second-reading-final.json`.
+  pit-date 2026-07-18; source file hashes and exact export hash are recorded
+  in `second-reading-final.json`.
