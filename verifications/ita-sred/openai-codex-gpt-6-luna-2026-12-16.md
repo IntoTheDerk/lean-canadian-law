@@ -2,16 +2,18 @@
 
 **Reviewer of record:** lawyer agent, Layer 5 adversarial bilingual reviewer; OpenAI Codex (GPT-6 Luna).
 
-**Source:** Justice Canada `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`; English I-3.3 SHA-256 `3d5e4fc578c3784e0fc3793c8ad483258d68db528f3954c89fd68365de11bfec`; French I-3.3 SHA-256 `ee681d8b267f8a4d0c42d2fb6d5d5991b847a50844096e5b8fc21d8b328b9d`; LIMS point-in-time date `2026-06-18`, current date `2026-10-29`; consolidation `2026-10-30`.
+**Source:** Justice Canada `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`; English I-3.3 SHA-256 `3d5e4fc578c3784e0fc3793c8ad483258d68db528f3954c89fd68365de11bfec`; French I-3.3 SHA-256 `ee681d8b267f8a4d0c42d2fb6d5d5991b847a50844096e5b8fc21c8d9b328b9d`; LIMS point-in-time date `2026-06-18`, current date `2026-10-29`; consolidation `2026-10-30`.
 
 ## Scope and limit
 
-This is a Layer 5 pattern sweep across the 60-rule slice, with source-anchored field findings on the records identified below and bilingual checks on the examined provisions. It supplements earlier full-scope verifications; it is not a fresh recertification of all 480 fields. The drafter's model family is not recorded in the registry. The full machine-readable record is [openai-codex-gpt-6-luna-2026-12-16.json](openai-codex-gpt-6-luna-2026-12-16.json).
+This is a Layer 5 pattern sweep across the 60-rule slice, with 18 source-anchored field calls on 15 records and bilingual checks of the examined provisions. It supplements earlier full-scope verifications; it is not a fresh recertification of all 480 fields. The drafter's model family is not recorded in the registry. The full machine-readable record is [openai-codex-gpt-6-luna-2026-12-16.json](openai-codex-gpt-6-luna-2026-12-16.json).
 
 ## Findings
 
 - **Wrong, ITA-37-2.statement (Pattern 95):** the final sentence says s. 37(8) interpretation rules “are recorded in the subsection 37(8) rule.” This is internal cross-rule commentary, not operative text in s. 37(2). The same record omits the link to the encoded s. 37(8) interpretation rule (Pattern 17).
-- **Contestable, ITA-37-7-APPR.statement:** the current bilingual definition is “approved means approved by the Minister” / « approuvé s’entend de ce qui est approuvé par le ministre ». Its appended repeal-history sentence is non-operative commentary; the separate s. 248(1) named-gap note is permitted by the rule-shape guide.
+- **Contestable, ITA-37-1.conditions:** the field omits the filing-due-date assistance limit and paragraph (h) loss-restriction trigger, although the statement carries them. EN: “at the filing-due date” / FR: « à la date d’échéance de production »; EN: “if the taxpayer has been subject to a loss restriction event” / FR: « si le contribuable a été assujetti à un fait lié à la restriction de pertes ».
+- **Contestable, ITA-37-1-5.conditions:** the field omits the direct-performance, business-relation and sole-support limits that the statement carries. EN: “directly undertaken by the taxpayer,” “related to a business,” “solely in support”; FR: « menées directement par le contribuable », « en rapport avec son entreprise », « servent uniquement à appuyer ».
+- **Contestable, ITA-37-9.conditions:** the field lists paragraph (a) but not paragraph (b)'s reasonable-belief test, which the statement carries. EN: “only if the taxpayer reasonably believes”; FR: « que si le contribuable a des motifs raisonnables de croire ».
 - **Wrong, ITA-127-9-POOL.statement (Pattern 95):** “The formula is encoded as written” is an implementation note. The separate nil-floor statement under s. 257 is a legal scope note and is not part of this finding.
 - **Wrong, ITA-127-9-SAB.statement (Pattern 95):** the tail beginning “The typed formula states the definition’s formula” describes the encoding and where descriptions were stored, not the statutory rule. The separately named s. 127(18)–(20) gap and s. 257 nil floor are retained as legal scope notes.
 - **Contestable, ITA-127-7.kind:** “the trust may … designate” can be classified as permission under the rule-shape definition, while the legal effect of reallocating the credit supports a power reading. Prior reviewers disagreed; the quoted evidence does not resolve the taxonomy boundary.
@@ -30,7 +32,7 @@ Earlier Gemini verdicts called the year scope in ITA-127.1-2-01 wrong. Their own
 
 ## Pattern sweep
 
-All 100 numbered library entries were considered for applicability. Relevant checks included patterns 13, 15, 17, 18, 24, 94–100. Pattern 13 supports the application-gate treatment of ITA-127.1-2-3; pattern 15 did not reveal a missing s. 127(13) deeming edge; pattern 96's year-or-prior-year limits and s. 127.1(3) carve-out are present in the checked refundable-credit rules; pattern 97's former B/C variable misattribution is corrected; pattern 98's closing (l)/(m) triggers remain; pattern 99's reviewed excess formulas use excess operations; pattern 100 was not triggered in the reviewed rules.
+All 100 numbered library entries were considered for applicability. Relevant checks included patterns 13, 15, 17, 18, 24, 94–100. Pattern 13 supports the application-gate treatment of ITA-127.1-2-3; pattern 15 did not reveal a missing s. 127(13) deeming edge; pattern 96's year-or-prior-year limits and s. 127.1(3) carve-out are present in the checked refundable-credit rules; pattern 97's former B/C variable misattribution is corrected; pattern 98's closing (l)/(m) triggers remain; pattern 99's reviewed excess formulas use excess operations; pattern 100 was not triggered in the reviewed rules. The apparent Pattern 95 tail in ITA-37-7-APPR is not a finding: the EN/FR XML marks the SR&ED definition repealed in 1996, and the rule-shape guide permits a named gap for its current definition in s. 248(1).
 
 No direct CBCA or provincial Securities Act intersection was identified in the reviewed ITA provisions. The CCPC definition in ITA s. 125(7) remains a named external gap.
 
