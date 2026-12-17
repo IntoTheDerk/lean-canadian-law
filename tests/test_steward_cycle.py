@@ -161,3 +161,32 @@ class TestQueueIntegration(unittest.TestCase):
                 self.assertFalse(s.git("diff", "--name-only"))
             finally:
                 os.chdir(previous)
+
+
+class MeaningAttribution(unittest.TestCase):
+    def test_route(self):
+        for name in (*s.MEANING["MODELS"], "Other Model 4.2"):
+            label = "model: " + (name if name != "Other Model 4.2" else "other")
+            p = dict(title="Meaning: ita-cwb", number=42, base={"ref":"main"},
+                     head={"sha": HEAD}, body=f"Closes #1\nModel family and version: {name}",
+                     labels=[{"name": label}])
+            self.assertIn(name, s.reconcile(p, MAIN, True, None))
+            p["labels"] = []
+            self.assertIn("hold", s.reconcile(p, MAIN, True, None))
+
+    def test_invalid(self):
+        for body in ("", "Model family and version: <model>", "Model family and version: Codex",
+                     "Model family and version: Opus 5.5\nModel family and version: Fable 5.2"):
+            self.assertIsNone(s.MEANING["declaration"]({"body": body}))
+
+    def test_retag(self):
+        calls = []
+        def request(*args):
+            calls.append(args)
+            return "[]"
+        p = dict(title="Meaning: ita-cwb", number=42, labels=[{"name":"model: Opus 5.5"}, {"name":"other-work"}],
+                 body="Model family and version: Fable 5.2")
+        s.MEANING["sync"](p, request)
+        self.assertEqual(calls[0], ("DELETE", "issues/42/labels/model%3A%20Opus%205.5"))
+        self.assertEqual(calls[-1], ("POST", "issues/42/labels", {"labels":["model: Fable 5.2"]}))
+        self.assertEqual(sum(c[0]=="DELETE" for c in calls), 1)

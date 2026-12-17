@@ -6,6 +6,7 @@ import CaLaw.Semantics.CwbCoordination
 import CaLaw.Semantics.CwbFilingAndDeath
 import CaLaw.Semantics.Benefits
 import CaLaw.Semantics.Criminal
+import CaLaw.Semantics.PartiesDefences
 
 /-!
 # CaLaw.Semantics.Adapters

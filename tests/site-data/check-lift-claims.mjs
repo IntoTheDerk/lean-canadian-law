@@ -39,6 +39,7 @@ globalThis.fetch = async url => {
   if (path.startsWith("/pulls?state=closed")) return ok([]);
   if (path.startsWith("/issues?state=open")) return ok(scenario.openIssues);
   if (path.startsWith("/issues?state=closed")) return ok([closedLiftClaim]);
+  if (path.startsWith("/commits?")) return ok([{ sha: "fixture", parents: [] }]);
   if (path.startsWith("/commits/")) return ok({ check_runs: [] });
   if (path.startsWith("/pulls/")) return ok([]);
   if (!url.startsWith(repo + "/")) return { status: 404 };
@@ -61,6 +62,17 @@ try {
   assert.equal(blc["cc-parties-defences"].state, "unclaimed");
   assert.equal(blc["cc-murder-manslaughter"].state, "unclaimed");
   assert.equal(Object.values(blc).filter(e => e.state === "claimed").length, 0);
+  assert.equal(data.federalPicture.layers.lifting.blocksLiftClaimed, 0);
+
+  const meaning = { ...openLiftClaim, title: "Meaning: cc-parties-defences" };
+  scenario = { openIssues: [{ ...meaning, number: 999 }, meaning], openPrs: [] };
+  data = await run("meaning");
+  assert.equal(data.meaningClaims["cc-parties-defences"].issue, 988);
+  assert.equal(data.federalPicture.blockLiftClaims["cc-parties-defences"].state, "unclaimed");
+  scenario = { openIssues: [], openPrs: [{ ...openLiftPr, title: "Meaning cc-murder-manslaughter: proof" }] };
+  data = await run("meaning-review");
+  assert.equal(data.meaningClaims["cc-murder-manslaughter"].pr, 991);
+  assert.equal(data.meaningClaims["cc-parties-defences"], undefined);
   assert.equal(data.federalPicture.layers.lifting.blocksLiftClaimed, 0);
 
   // An open lift claim claims its block, and only its block.

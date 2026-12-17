@@ -1,0 +1,72 @@
+{
+  "agentRole": "Layer 5 adversarial EN/FR parity reviewer (lawyer agent)",
+  "modelFamilyVersion": "OpenAI Codex (GPT-6 Luna)",
+  "date": "2026-12-16",
+  "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; eng/acts/C-46.xml and fra/lois/C-46.xml; consolidation 2026-07-22, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+  "packet": [
+    "results/cc-sentencing-dispositions-fines-rules.json",
+    "tools/rules_cc-sentencing-dispositions-fines.py",
+    "src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "src-data/laws-lois-xml/fra/lois/C-46.xml",
+    "docs/rule-shape.md",
+    "docs/error-patterns.md",
+    "verifications/cc-sentencing-dispositions-fines/second-reading-2026-12-16-r1-a.json",
+    "verifications/cc-sentencing-dispositions-fines/second-reading-2026-12-16-r1-b.json",
+    "verifications/cc-sentencing-dispositions-fines/second-reading-2026-12-16-r2.json",
+    "verifications/cc-sentencing-dispositions-fines/second-reading-2026-12-16-r3.json"
+  ],
+  "layer": "adversarial",
+  "rulesJudged": 38,
+  "fieldsJudged": 304,
+  "fieldOrder": ["kind", "actor", "statement", "conditions", "amounts", "formula", "overrides", "defLinks"],
+  "findingCounts": {"wrong": 0, "missing": 0, "contestable": 0},
+  "patternSweep": {
+    "libraryEntries": "1-98",
+    "result": "No confirmed instance",
+    "particularlyRelevant": [13, 15, 17, 18, 36, 42, 52, 54, 55, 70, 79, 81, 82, 83, 84, 86, 87, 88, 89, 90, 91, 93, 94, 95, 96, 97, 98]
+  },
+  "bilingualAdjudications": [
+    {
+      "provision": "734.8(3)",
+      "sharedMeaning": "The whole-day reduction and warrant-fee requirements both govern acceptance of part payment after execution.",
+      "english": "The day-reduction requirement and fee bar appear as separate clauses.",
+      "french": "The fee and day-reduction requirements are joined under the post-execution clause: « à moins que ... un nombre entier de jours ... et que les frais ... n'aient été acquittés ».",
+      "verdict": "Convergent cumulative requirements; CC-734.8-3-a and CC-734.8-3-b represent them separately, and the condition is on acceptance rather than the offer."
+    },
+    {
+      "provision": "734.3 read-in",
+      "english": "shall be read as including a reference to the order as changed",
+      "french": "vaut mention de l'ordonnance modifiée",
+      "verdict": "Both reach a reference to the changed order. French contains no enacted ordonnance reference in ss. 734(6) or 734.6(2); leaving those English-only references without deeming edges follows the narrower shared meaning."
+    },
+    {
+      "provision": "734.5(c)",
+      "english": "His Majesty in right of Canada",
+      "french": "Sa Majesté du chef du Canada",
+      "verdict": "English source-text inconsistency with adjacent English paragraphs (a) and (b), which say Her Majesty; no distinct encoded rule or parity defect."
+    }
+  ],
+  "priorRunDisagreements": [],
+  "priorFindingsRechecked": "Round 1–3 wrong findings were checked against the revised rules and were not found outstanding. Round 3 defensible observations remain non-defects: English-only order references in CC-734.3-READ, the s. 734.8-1 scope phrase carried in statement, and the imprecise unit word in the CC-734.8-3-a amount label.",
+  "gapCalls": [
+    "provincial minimum hourly wage",
+    "provincial-regulation costs and charges of committing and conveying",
+    "revenue law of Canada",
+    "licence/permit instruments",
+    "reasonable excuse",
+    "case-law-dependent matters, including ability-to-pay assessment"
+  ],
+  "guidanceNotes": [],
+  "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"],
+  "mechanicalChecks": {
+    "ruleChecker": "38 rules; 62 override edges (46 encoded, 16 unencoded); 17 defLinks; quotes, edge words, section, defLink, amount, formula and golden-value checks pass",
+    "golden": "passed",
+    "counts": "passed",
+    "accounting": "38 rules, 0 unaccounted items",
+    "comparators": "1 formula rule, 0 unaccounted items in English and French",
+    "boundary": "2 generated theorems; targeted Lean check passed",
+    "targetedLean": "lake env lean CaLaw/Rules/SentencingFines.lean passed",
+    "fullBuild": "lake build CaLaw passed, 167 jobs"
+  },
+  "blockBrief": "https://law.nshipyard.com/b/cc-sentencing-dispositions-fines/agent.txt returned HTTP 404; repository instructions and available block artifacts were followed"
+}

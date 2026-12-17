@@ -1958,5 +1958,88 @@
     "route": "C",
     "dependencies": [],
     "expected_scope": "A layoff establishes termination for this Division if the prescribed exception is known to be absent. Independent termination remains sufficient."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-19-ignorance",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CriminalPilot",
+    "declaration": "CaLaw.Semantics.CriminalPilot.blocksExcuse",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:19",
+        "revision": "855cdfc",
+        "sha256": "51355b10c80dc63cb3b288178c510b99ff84bb22b00f32f76aad7424a1c3440a",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:19",
+        "revision": "855cdfc",
+        "sha256": "9869e978f3c8125196f51cb3fce0c1524330fa14135ac5814dcb4081fa3e2889",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-19-ignorance-v1",
+    "reference_representation": {
+      "binder": "findings : CaLaw.Semantics.CriminalPilot.Findings",
+      "proposition": "CaLaw.Semantics.CriminalPilot.reference findings",
+      "target": "CaLaw.Semantics.CriminalPilot.blocksExcuse findings = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "offence committed": "findings.offenceCommitted",
+      "ground of excuse": "findings.ground"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CriminalPilot.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 19 excludes ignorance of law as a ground of excuse once an offence is found. The proof evaluates only the supplied ground and offence finding."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-22-2-consequent-offence",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.PartiesDefences",
+    "declaration": "CaLaw.Rules.evalRuleCcPdCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:22(2)",
+        "revision": "855cdfc",
+        "sha256": "d00af836e78ac0459e3e8d54501693539a3a926fdbc14535f927ae29723eaeba",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:22(2)",
+        "revision": "855cdfc",
+        "sha256": "3654bc030130b960da75f4690fd537ca4ce985ddf6cd515463962648b6c3d29f",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-22-2-consequent-offence-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.CcPdCase",
+      "proposition": "CaLaw.Semantics.PartiesDefences.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleCcPdCond CaLaw.Rules.PartiesDefences.rule_CC_22_2 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "counselling to be a party": "caseFacts.facts.contains .counselsAnotherToBeParty",
+      "commission in consequence": "caseFacts.facts.contains .otherCommitsOffenceInConsequenceOfCounselling",
+      "knowledge or constructive knowledge of likelihood": "caseFacts.facts.contains .knewOrOughtToHaveKnownOffenceLikely"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.PartiesDefences.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 22(2) party attribution for a specific offence committed as a consequence of the counselling, evaluated on the three declared findings."
   }
 ]

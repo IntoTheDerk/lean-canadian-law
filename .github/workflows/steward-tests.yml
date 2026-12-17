@@ -2,7 +2,10 @@ name: Steward policy tests
 on:
   pull_request:
     paths:
+      - tools/claim_cap.py
+      - tests/test_claim_cap.py
       - tools/steward_cycle.py
+      - tools/meaning_model.py
       - tests/test_steward_cycle.py
       - .github/workflows/auto-resolve.yml
       - .github/workflows/steward-tests.yml
@@ -16,3 +19,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p test_steward_cycle.py
+      - run: python3 -m unittest discover -s tests -p test_claim_cap.py

@@ -4477,9 +4477,9 @@
   "id": "DIV-184-3",
   "section": "184",
   "provision": "184(3)",
-  "kind": "permission",
+  "kind": "applicationGate",
   "actor": "corporation",
-  "statement": "For an original dividend payable at a particular time, where a corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection (2), and the corporation elects in the prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for that tax, the following rules apply: (a) the portion of the original dividend deemed under subsection 83(2), 130.1(4) or 131(1) to be a capital dividend or capital gains dividend, as the case may be, is deemed for the purposes of this Act to be a separate dividend payable at that time; (b) if the corporation identifies in its election any part of the excess, that part is deemed, for the purposes of any election under subsection 83(2), 130.1(4) or 131(1) in respect of that part, and, where the corporation has so elected, for all purposes of the Act, to be a separate dividend payable immediately after; (c) the excess over any portion deemed under paragraph (b) to be a separate dividend for all purposes of the Act is deemed to be a separate taxable dividend payable at that time; and (d) each person who held issued shares of the class in respect of which the original dividend was paid is deemed not to have received any portion of it and to have received, when each separate dividend became payable, the proportion represented by that person's shares of the class at the particular time over the number of the class's shares outstanding at the particular time; for Part XIII, each separate dividend is deemed paid on the election day.",
+  "statement": "For an original dividend payable at a particular time, where a corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection (2), and the corporation elects in the prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for that tax, the following rules apply: (a) the portion of the original dividend deemed under subsection 83(2), 130.1(4) or 131(1) to be a capital dividend or capital gains dividend, as the case may be, is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at that time; (b) if the corporation identifies in its election any part of the excess, that part is, for the purposes of any election under subsection 83(2), 130.1(4) or 131(1) in respect of that part, and, where the corporation has so elected, for all purposes of the Act, deemed to be the amount of a separate dividend that became payable immediately after that time; (c) the amount by which the excess exceeds any portion deemed under paragraph (b) to be a separate dividend for all purposes of the Act is deemed to be a separate taxable dividend that became payable at that time; and (d) each person who held any of the issued shares of the class in respect of which the original dividend was paid is deemed (i) not to have received any portion of the original dividend, and (ii) to have received, at the time that any separate dividend determined under any of paragraphs (a) to (c) became payable, the proportion of that dividend that the number of shares of that class held by the person at the particular time is of the number of shares of that class outstanding at the particular time; for Part XIII, the separate dividend is deemed to be paid on the day that the election in respect of subsection 184(3) is made.",
   "conditions": [
    "corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection 184(2) on an original dividend payable at a particular time",
    "corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for the Part III tax",
@@ -4487,45 +4487,45 @@
   ],
   "overrides": [
    {
-    "kind": "exception",
-    "target": "184(2)",
-    "words": "would, but for this subsection, be required to pay a tax under this Part",
-    "note": "eliminates Part III tax by recharacterizing excessive CDA election as separate taxable dividend",
-    "targetEncoded": true
-   },
-   {
     "kind": "deeming",
-    "target": "83(2)(a)",
+    "target": "amount of a separate dividend",
     "words": "is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at the particular time;",
-    "note": "splits valid capital dividend portion into separate dividend",
+    "note": "paragraph (a) treats the valid capital dividend or capital gains dividend portion as a separate dividend",
     "targetEncoded": false
    },
    {
     "kind": "deeming",
-    "target": "83(2)(a)",
+    "target": "amount of a separate dividend",
     "words": "deemed to be the amount of a separate dividend that became payable immediately after the particular time;",
-    "note": "paragraph (b) separate dividend deeming for re-election of identified excess",
+    "note": "paragraph (b) treats an identified excess portion as a separate dividend for election purposes and, conditionally, all purposes",
     "targetEncoded": false
    },
    {
     "kind": "deeming",
-    "target": "89(1)",
+    "target": "separate taxable dividend",
     "words": "is deemed to be a separate taxable dividend that became payable at the particular time;",
-    "note": "recharacterizes remaining excess as separate taxable dividend",
+    "note": "paragraph (c) treats the excess not deemed under paragraph (b) as a taxable dividend",
     "targetEncoded": false
    },
    {
     "kind": "deeming",
-    "target": "82(1)(a)",
-    "words": "is deemed (i) not to have received any portion of the original dividend, and (ii) to have received,",
-    "note": "paragraph (d) shareholder pro-rata receipt deeming",
+    "target": "person who held issued shares of the class",
+    "words": "is deemed (i) not to have received any portion of the original dividend,",
+    "note": "paragraph (d)(i) deems the relevant share holder not to receive the original dividend",
     "targetEncoded": false
    },
    {
     "kind": "deeming",
-    "target": "212(2)",
+    "target": "proportion of each separate dividend",
+    "words": "and (ii) to have received,",
+    "note": "paragraph (d)(ii) allocates each separate dividend to the relevant share holder based on the class shares held at the particular time",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "Part XIII payment date of each separate dividend",
     "words": "the separate dividend is deemed to be paid on the day that the election in respect of this subsection is made.",
-    "note": "paragraph (d) Part XIII deemed payment day",
+    "note": "paragraph (d), for Part XIII, deems each separate dividend paid on the election day",
     "targetEncoded": false
    }
   ],

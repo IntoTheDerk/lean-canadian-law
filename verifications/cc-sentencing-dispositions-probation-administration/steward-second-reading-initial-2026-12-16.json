@@ -1,0 +1,1385 @@
+{
+  "schema": "steward-blind-bilingual-second-reading",
+  "rulesFile": "rules.json",
+  "rulesSha256": "ee899eb2c847d1de57cca887401359bb27462848855951eed63931c0c8083374",
+  "ruleCount": 42,
+  "fieldCount": 336,
+  "fieldStatuses": {
+    "ok": 280,
+    "missing": 39,
+    "wrong": 5,
+    "contestable": 12
+  },
+  "verdict": "corrections-required",
+  "rules": [
+    {
+      "id": "CC-732.11-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The s. 2 person/every one definition is a named unlanded dependency. The Code extends it to the Crown and organizations. Any person preserves the breadth of the operative prohibition or offence. Interpretation Act s. 35 separately includes corporations, subject to the specific Code context.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 person/every one/organization; dependencies-interpretation-en.xml and dependencies-interpretation-fr.xml, s. 35(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.11-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "verdict": "ok",
+          "finding": "The s. 2 person/every one definition is a named unlanded dependency. The Code extends it to the Crown and organizations. Any person preserves the breadth of the operative prohibition or offence. Interpretation Act s. 35 separately includes corporations, subject to the specific Code context.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 person/every one/organization; dependencies-interpretation-en.xml and dependencies-interpretation-fr.xml, s. 35(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.11-3-OFFENDER",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.11-3-PROCEEDING",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "wrong",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "field": "overrides",
+          "verdict": "wrong",
+          "finding": "The edge points in the correct direction but its evidence is only the name of the offence. Quote the operative authorization to use or disclose during the investigation of or proceeding for that offence. The section 733.1 cross-reference identifies the offence and is not itself the priority language.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.11(2)–(3)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.11-3-RESEARCH",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "verdict": "ok",
+          "finding": "The anonymity condition applies to this research or statistical-purpose permission alone. Anonymous analyzed results do not authorize using the raw bodily substance for research.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.11(1)–(3)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.11-4",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "contestable",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "verdict": "ok",
+          "finding": "The s. 2 person/every one definition is a named unlanded dependency. The Code extends it to the Crown and organizations. Any person preserves the breadth of the operative prohibition or offence. Interpretation Act s. 35 separately includes corporations, subject to the specific Code context.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 person/every one/organization; dependencies-interpretation-en.xml and dependencies-interpretation-fr.xml, s. 35(1)"
+        },
+        {
+          "field": "statement",
+          "verdict": "contestable",
+          "finding": "The summary classification is correct. This rule leaves its penalty implication implicit while the companion 733.1 summary classification names Part XXVII as a dependency. Mark the same general s. 787(1) dependency here or explicitly document globally that it covers both summary classifications.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.11(4); dependencies-code-en.xml and dependencies-code-fr.xml, s. 787(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "verdict": "ok",
+          "finding": "The order date is the ordinary start, while the two independently qualified delayed paths are preserved. The goldens do not adjudicate overlapping delayed paths or exceptional sentence/release histories.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-1-A",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "verdict": "ok",
+          "finding": "The order date is the ordinary start, while the two independently qualified delayed paths are preserved. The goldens do not adjudicate overlapping delayed paths or exceptional sentence/release histories.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-1-B-RELEASE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The order date is the ordinary start, while the two independently qualified delayed paths are preserved. The goldens do not adjudicate overlapping delayed paths or exceptional sentence/release histories.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-1-B-EXPIRY",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The order date is the ordinary start, while the two independently qualified delayed paths are preserved. The goldens do not adjudicate overlapping delayed paths or exceptional sentence/release histories.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-1-C",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The order date is the ordinary start, while the two independently qualified delayed paths are preserved. The goldens do not adjudicate overlapping delayed paths or exceptional sentence/release histories.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-732.2-2-A",
+      "fields": {
+        "kind": "wrong",
+        "actor": "contestable",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "wrong",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "field": "overrides",
+          "verdict": "missing",
+          "finding": "The subsection (2) shared Subject to subsection (5) chapeau applies separately to both paragraphs. Inherited priority belongs on each split branch, with target 732.2(5), targetEncoded true, and words from the shared chapeau. The umbrella edge plus prose conditions leave the branch graphs incomplete.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(2) chapeau; rule-shape.md, Override edges",
+          "pattern": 48
+        },
+        {
+          "field": "kind",
+          "verdict": "wrong",
+          "finding": "This is a saving of the probation order's continuing legal status on conviction or qualifying imprisonment. The operative paragraph preserves an existing order and sets a temporary extent limit, rather than determining whether a named other rule applies. Use saving and identify what it preserves.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(2)(a); rule-shape.md, The nine rule kinds",
+          "pattern": 14
+        },
+        {
+          "field": "actor",
+          "verdict": "contestable",
+          "finding": "The thing whose status is preserved is the probation order. The offender is the person bound and the one capable or incapable of compliance. If the actor is used to index the operative subject, use the existing probation order and keep the offender in the conditions.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(2)(a)"
+        },
+        {
+          "field": "overrides",
+          "verdict": "wrong",
+          "finding": "The exception edge's target is worded in terms of continued force at precisely the extent where the text suspends it. Identify continued force of the existing order as the subject and state the saved status and temporary impossibility limit in the edge note. Keep the separate inherited subsection (5) priority edge.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(2)(a); rule-shape.md, The nine rule kinds and Override edges",
+          "pattern": 75
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-2-B",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "missing",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "field": "overrides",
+          "verdict": "missing",
+          "finding": "The subsection (2) shared Subject to subsection (5) chapeau applies separately to both paragraphs. Inherited priority belongs on each split branch, with target 732.2(5), targetEncoded true, and words from the shared chapeau. The umbrella edge plus prose conditions leave the branch graphs incomplete.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(2) chapeau; rule-shape.md, Override edges",
+          "pattern": 48
+        },
+        {
+          "verdict": "ok",
+          "finding": "Three years is the inclusive ordinary maximum duration from actual force date, subject to subsection (5), rather than the date of making when commencement is delayed. The literal amount matches both languages.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(1), (2)(b)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-3-APPEAR",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The previously identified prosecutor gap remains a statutory dependency. Apply the Act-wide s. 2 definition here and the Part XXVII s. 785 definition within that Part. The applicants allowed under subsection (3) and the prosecutor-only subsection (5) route remain distinct.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, ss. 2 and 785"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-3-A",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "contestable",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The previously identified prosecutor gap remains a statutory dependency. Apply the Act-wide s. 2 definition here and the Part XXVII s. 785 definition within that Part. The applicants allowed under subsection (3) and the prosecutor-only subsection (5) route remain distinct.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, ss. 2 and 785"
+        },
+        {
+          "field": "conditions",
+          "verdict": "contestable",
+          "finding": "The two temporal reference points are correctly disclosed but conditions describe a common case without stating the common gate as an operative requirement. For common-text cases, require that the relevant change followed both the prescription of those conditions and the making of the order. Keep divergent cases reserved and distinguish a change simultaneous with a relevant date from one later than it.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(3)(a)",
+          "pattern": 74
+        },
+        {
+          "verdict": "ok",
+          "finding": "The Act-wide comparison asks whether the change makes altering those optional conditions desirable in the court's opinion. The original condition-prescription date and the order-making date can matter differently. The French text is justified in light of changed circumstances; this is a contextual discretionary standard, not a second objective proof threshold.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(3)(a); dependencies-code-en.xml and dependencies-code-fr.xml, s. 732.1(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-3-B",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The previously identified prosecutor gap remains a statutory dependency. Apply the Act-wide s. 2 definition here and the Part XXVII s. 785 definition within that Part. The applicants allowed under subsection (3) and the prosecutor-only subsection (5) route remain distinct.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, ss. 2 and 785"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-3-C",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The previously identified prosecutor gap remains a statutory dependency. Apply the Act-wide s. 2 definition here and the Part XXVII s. 785 definition within that Part. The applicants allowed under subsection (3) and the prosecutor-only subsection (5) route remain distinct.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, ss. 2 and 785"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-3-ENDORSE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-732.2-3-INFORM",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "missing",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "field": "statement",
+          "verdict": "missing",
+          "finding": "Specify that the court informs the offender of the action it took, as well as giving the endorsed copy. A bare duty to inform leaves the required content unstated. The triggering action remains the optional change in subsection (3), or the optional change or extension in subsection (5).",
+          "evidence": "scope-en.xml and scope-fr.xml, continued text at the end of s. 732.2(3) and (5)",
+          "pattern": 86
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-4",
+      "fields": {
+        "kind": "ok",
+        "actor": "contestable",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "field": "actor",
+          "verdict": "contestable",
+          "finding": "The English grants chamber exercise of all functions of the court; the French expressly identifies the judge in chambers. The alternative 'court or judge in chambers' can be read to authorize a second, unconstrained actor. Use a judge in chambers exercising the court's subsection (3) functions.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(4)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-5-APPEAR",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The previously identified prosecutor gap remains a statutory dependency. Apply the Act-wide s. 2 definition here and the Part XXVII s. 785 definition within that Part. The applicants allowed under subsection (3) and the prosecutor-only subsection (5) route remain distinct.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, ss. 2 and 785"
+        },
+        {
+          "field": "conditions",
+          "verdict": "missing",
+          "finding": "The finality gate refers to a bilingual qualification for paragraph (a) alone. Inherit the reservation for the abandonment limb of (c), ideally by referencing the separately qualified gate records without suggesting that paragraph (c) is linguistically uniform.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5) chapeau and paragraphs (a)–(e)",
+          "pattern": 28
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-5-A",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "field": "conditions",
+          "verdict": "missing",
+          "finding": "Neither expiry nor no appeal is stated as an operative positive requirement. The language-comparison sentence merely narrates the divide. Encode the common conjunction as a distinct condition and reserve both one-predicate-only cases, including an outstanding appeal after the filing period has expired.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5)(a)",
+          "pattern": 31
+        },
+        {
+          "verdict": "ok",
+          "finding": "The French connective is genuinely disjunctive. English expiry plus no appeal is a shared sufficient textual case, with other finality routes in paragraphs (b) and (c); this does not determine the legal outcome in the single-predicate cases.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5)(a)–(c)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-5-B",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-5-C",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "wrong",
+        "conditions": "missing",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "Written notice uses a like term within the Interpretation Act definition of writing, which covers representations of words in visible form. Add the unlanded closure dependency.",
+          "evidence": "dependencies-interpretation-en.xml and dependencies-interpretation-fr.xml, s. 35(1) writing/écrit"
+        },
+        {
+          "field": "statement",
+          "verdict": "wrong",
+          "finding": "The paragraph silently tracks the English text on abandonment. The English notice says the offender has abandoned the appeal; the French notice says the offender chose to abandon it. Make the difference explicit and reserve cases in which the communicated choice and effective abandonment are different events, if applicable under the appeal procedure. The election not to appeal is shared.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5)(c)",
+          "pattern": 24
+        },
+        {
+          "field": "conditions",
+          "verdict": "missing",
+          "finding": "State the shared written-notice requirement and recipient, the election-not-to-appeal route, and the English completed-abandonment/French chosen-to-abandon wording. Do not decide whether written notice itself effects abandonment in any applicable procedure.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5)(c)",
+          "pattern": 31
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-5-D",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The previously identified prosecutor gap remains a statutory dependency. Apply the Act-wide s. 2 definition here and the Part XXVII s. 785 definition within that Part. The applicants allowed under subsection (3) and the prosecutor-only subsection (5) route remain distinct.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, ss. 2 and 785"
+        },
+        {
+          "field": "conditions",
+          "verdict": "missing",
+          "finding": "The finality gate refers to a bilingual qualification for paragraph (a) alone. Inherit the reservation for the abandonment limb of (c), ideally by referencing the separately qualified gate records without suggesting that paragraph (c) is linguistically uniform.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5) chapeau and paragraphs (a)–(e)",
+          "pattern": 28
+        },
+        {
+          "verdict": "ok",
+          "finding": "The order to revoke is the original section 731(1)(a) order; the sentence that could have been imposed concerns the original offence, alongside any punishment for the new conviction. Section 730(4) provides a separate, expressly related discharge power outside this slice.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5)(d); dependencies-code-en.xml and dependencies-code-fr.xml, ss. 730(4), 731(1)(a)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-5-E-CHANGE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The previously identified prosecutor gap remains a statutory dependency. Apply the Act-wide s. 2 definition here and the Part XXVII s. 785 definition within that Part. The applicants allowed under subsection (3) and the prosecutor-only subsection (5) route remain distinct.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, ss. 2 and 785"
+        },
+        {
+          "field": "conditions",
+          "verdict": "missing",
+          "finding": "The finality gate refers to a bilingual qualification for paragraph (a) alone. Inherit the reservation for the abandonment limb of (c), ideally by referencing the separately qualified gate records without suggesting that paragraph (c) is linguistically uniform.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5) chapeau and paragraphs (a)–(e)",
+          "pattern": 28
+        },
+        {
+          "field": "conditions",
+          "verdict": "missing",
+          "finding": "Court opinion that the optional changes are desirable is an attached condition stated only in the statement. Include it in conditions. Unlike paragraph (3)(a), the power contains no changed-circumstances prerequisite.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5)(e)",
+          "pattern": 32
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-5-E-EXTEND",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "missing",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The previously identified prosecutor gap remains a statutory dependency. Apply the Act-wide s. 2 definition here and the Part XXVII s. 785 definition within that Part. The applicants allowed under subsection (3) and the prosecutor-only subsection (5) route remain distinct.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, ss. 2 and 785"
+        },
+        {
+          "field": "conditions",
+          "verdict": "missing",
+          "finding": "The finality gate refers to a bilingual qualification for paragraph (a) alone. Inherit the reservation for the abandonment limb of (c), ideally by referencing the separately qualified gate records without suggesting that paragraph (c) is linguistically uniform.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5) chapeau and paragraphs (a)–(e)",
+          "pattern": 28
+        },
+        {
+          "field": "conditions",
+          "verdict": "missing",
+          "finding": "The one-year cap is correctly in conditions and amounts, but the separate court-desirability standard is stated only in the statement. Include the court's opinion as a condition on the amount of the extension.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5)(e)",
+          "pattern": 32
+        },
+        {
+          "verdict": "ok",
+          "finding": "One year exactly is within the maximum and one year plus a day is outside it. This is the length of an individual extension under the paragraph; this record does not resolve successive applications.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(5)(e)"
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-5-ENDORSE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-732.2-5-INFORM",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "missing",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "field": "statement",
+          "verdict": "missing",
+          "finding": "Specify that the court informs the offender of the action it took, as well as giving the endorsed copy. A bare duty to inform leaves the required content unstated. The triggering action remains the optional change in subsection (3), or the optional change or extension in subsection (5).",
+          "evidence": "scope-en.xml and scope-fr.xml, continued text at the end of s. 732.2(3) and (5)",
+          "pattern": 86
+        }
+      ]
+    },
+    {
+      "id": "CC-732.2-6",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "missing",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "Accused has an applicable Part XXIII definition that includes defendant. It is absent from the landed records and from the stated closure gaps. Preserve that scope in the closure record. In subsection 733.1(2), the different French framing of a charged délinquant does not make a prior finding of guilt a venue prerequisite.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 716 accused/accusé; scope XML, ss. 732.2(6), 733.1(2)"
+        },
+        {
+          "field": "overrides",
+          "verdict": "missing",
+          "finding": "This gate expressly applies identified external procedure. Add a subjectTo edge for the appearance-compulsion provisions of each Part, with the actual scope and necessary-adaptations language, both targets marked external to this slice.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 732.2(6); rule-shape.md, ApplicationGate and Override edges",
+          "pattern": 36
+        }
+      ]
+    },
+    {
+      "id": "CC-733-1-TRANSFER",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "contestable",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "field": "conditions",
+          "verdict": "contestable",
+          "finding": "The conviction and section 730 discharge are alternatives in the other division. The present compressed phrase can attach section 730 to 'is convicted', although section 730 orders a discharge instead of conviction. State the alternative triggers separately and preserve the officer, mode-of-trial and hypothetical jurisdiction gates.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733(1); dependencies-code-en.xml and dependencies-code-fr.xml, s. 730(1), (3)"
+        }
+      ]
+    },
+    {
+      "id": "CC-733-1-ENFORCE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "verdict": "ok",
+          "finding": "The equivalent treatment as maker authorizes this transferee to deal with and enforce the transferred order in all respects. Keep the deeming edge; it does not assert a historical change to the court that made it.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733(1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-733-11",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "contestable",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The distinct-province comparison uses the Interpretation Act definition, which includes Yukon, the Northwest Territories and Nunavut. Name or link this unlanded definition, with the Criminal Code s. 2 territorial Attorney General branch where the provision expressly designates a provincial Attorney General.",
+          "evidence": "dependencies-interpretation-en.xml and dependencies-interpretation-fr.xml, s. 35(1) province; dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 Attorney General"
+        },
+        {
+          "field": "conditions",
+          "verdict": "contestable",
+          "finding": "The umbrella rule tells the reader to check each trigger but gives no predicates. The branches contain the single-trigger cases; make those branch conditions and the no-trigger case explicit here or use the actual branch predicates and a clearly reserved joint-trigger state. Do not make consent universally necessary for same-province, non-federal-origin transfer.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733(1.1)(a)–(b)",
+          "pattern": 31
+        },
+        {
+          "verdict": "ok",
+          "finding": "The English connector is 'or'; the French presents each only-with-consent clause with its own 'if' trigger and no written connector. Separate triggers and addressee-specific consent are correctly represented in the single-trigger cases. The dual-trigger result is reserved in the umbrella and must stay reserved when reading either branch as an authorization.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733(1.1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-733-11-A",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The distinct-province comparison uses the Interpretation Act definition, which includes Yukon, the Northwest Territories and Nunavut. Name or link this unlanded definition, with the Criminal Code s. 2 territorial Attorney General branch where the provision expressly designates a provincial Attorney General.",
+          "evidence": "dependencies-interpretation-en.xml and dependencies-interpretation-fr.xml, s. 35(1) province; dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 Attorney General"
+        },
+        {
+          "verdict": "ok",
+          "finding": "The English connector is 'or'; the French presents each only-with-consent clause with its own 'if' trigger and no written connector. Separate triggers and addressee-specific consent are correctly represented in the single-trigger cases. The dual-trigger result is reserved in the umbrella and must stay reserved when reading either branch as an authorization.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733(1.1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-733-11-B",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        {
+          "verdict": "ok",
+          "finding": "The English connector is 'or'; the French presents each only-with-consent clause with its own 'if' trigger and no written connector. Separate triggers and addressee-specific consent are correctly represented in the single-trigger cases. The dual-trigger result is reserved in the umbrella and must stay reserved when reading either branch as an authorization.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733(1.1)"
+        }
+      ]
+    },
+    {
+      "id": "CC-733-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The distinct-province comparison uses the Interpretation Act definition, which includes Yukon, the Northwest Territories and Nunavut. Name or link this unlanded definition, with the Criminal Code s. 2 territorial Attorney General branch where the provision expressly designates a provincial Attorney General.",
+          "evidence": "dependencies-interpretation-en.xml and dependencies-interpretation-fr.xml, s. 35(1) province; dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 Attorney General"
+        }
+      ]
+    },
+    {
+      "id": "CC-733.1-1",
+      "fields": {
+        "kind": "contestable",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "field": "kind",
+          "verdict": "contestable",
+          "finding": "The opening words directly attach guilt to the specified conduct and support both classification limbs. ApplicationGate is tenable only as a convention for the shared chapeau conditions governing the sibling branches; it understates the offence-creating text if read as a mere trigger. Record the convention or use the liability/classification kind that the rules model supports.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733.1(1); rule-shape.md, The nine rule kinds"
+        }
+      ]
+    },
+    {
+      "id": "CC-733.1-1-A",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "verdict": "ok",
+          "finding": "Four years exactly is within the indictable maximum, and a longer term is outside the maximum in this provision. No minimum or fine cap is specified here.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733.1(1)(a)"
+        }
+      ]
+    },
+    {
+      "id": "CC-733.1-1-B",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "contestable",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The landed links present on this rule are relevant. The operative English offender term has a Criminal Code s. 2 definition, and the frozen closure note treats offender only as requiring additional applicable law. Identify the statutory definition as an explicit unlanded dependency or land and link it. Record that the formal French headword is contrevenant and the operative French provisions use délinquant. Do not substitute conviction for the determination of guilt, which can precede a section 730 discharge.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 offender/contrevenant; scope XML in both languages; s. 730(1), (3)"
+        },
+        {
+          "field": "conditions",
+          "verdict": "contestable",
+          "finding": "Use the summary mode of proceeding or prosecution as the branch description. 'Proceeds by summary conviction' may be mistaken for requiring a completed conviction as a prerequisite to classification.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733.1(1)(b); dependencies-code-en.xml and dependencies-code-fr.xml, s. 785"
+        }
+      ]
+    },
+    {
+      "id": "CC-733.1-2-VENUE",
+      "fields": {
+        "kind": "contestable",
+        "actor": "contestable",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "contestable",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "Accused has an applicable Part XXIII definition that includes defendant. It is absent from the landed records and from the stated closure gaps. Preserve that scope in the closure record. In subsection 733.1(2), the different French framing of a charged délinquant does not make a prior finding of guilt a venue prerequisite.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 716 accused/accusé; scope XML, ss. 732.2(6), 733.1(2)"
+        },
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The distinct-province comparison uses the Interpretation Act definition, which includes Yukon, the Northwest Territories and Nunavut. Name or link this unlanded definition, with the Criminal Code s. 2 territorial Attorney General branch where the provision expressly designates a provincial Attorney General.",
+          "evidence": "dependencies-interpretation-en.xml and dependencies-interpretation-fr.xml, s. 35(1) province; dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 Attorney General"
+        },
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The venue statement expressly incorporates the Attorney General consent limitation from the sibling rule. If that limitation stays part of this record, either link the landed Attorney General definition or make a precise, explicit reference to the sibling consent record that owns the designation.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733.1(2); definitions.json, CC-2-AG"
+        },
+        {
+          "field": "actor",
+          "verdict": "contestable",
+          "finding": "The accused is the person tried and punished. The competent court exercises the granted authority. The current actor plus permission kind can suggest a choice vested in the accused; if the actor field denotes the authority holder, identify the competent court.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733.1(2)"
+        },
+        {
+          "field": "kind",
+          "verdict": "contestable",
+          "finding": "Venue is framed as power of a competent court to try and punish a charged person in the specified places. Permission is viable only as an explicit venue convention and should not be read as the accused's personal authorization or unilateral option.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733.1(2); rule-shape.md, The nine rule kinds"
+        },
+        {
+          "field": "overrides",
+          "verdict": "contestable",
+          "finding": "The explicit 'but where' qualification applies to institution of proceedings in the specified alternative extra-provincial place. The qualification has an edge on the consent rule alone whose target does not identify the baseline it limits. Represent the relation to the place-based venue rule with a scoped intra-subsection exception edge or document the intra-subsection convention; do not recast consent as a general requirement for trial venue after valid institution elsewhere.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733.1(2); rule-shape.md, Override edges"
+        }
+      ]
+    },
+    {
+      "id": "CC-733.1-2-CONSENT",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "wrong",
+        "overrides": "contestable",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "missing"
+      },
+      "findings": [
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "Accused has an applicable Part XXIII definition that includes defendant. It is absent from the landed records and from the stated closure gaps. Preserve that scope in the closure record. In subsection 733.1(2), the different French framing of a charged délinquant does not make a prior finding of guilt a venue prerequisite.",
+          "evidence": "dependencies-code-en.xml and dependencies-code-fr.xml, s. 716 accused/accusé; scope XML, ss. 732.2(6), 733.1(2)"
+        },
+        {
+          "field": "defLinks",
+          "verdict": "missing",
+          "finding": "The distinct-province comparison uses the Interpretation Act definition, which includes Yukon, the Northwest Territories and Nunavut. Name or link this unlanded definition, with the Criminal Code s. 2 territorial Attorney General branch where the provision expressly designates a provincial Attorney General.",
+          "evidence": "dependencies-interpretation-en.xml and dependencies-interpretation-fr.xml, s. 35(1) province; dependencies-code-en.xml and dependencies-code-fr.xml, s. 2 Attorney General"
+        },
+        {
+          "field": "conditions",
+          "verdict": "wrong",
+          "finding": "Requiring the accused to be already charged imports the first clause's trial/punishment trigger into the pre-institution prohibition. The prohibition must apply when someone proposes to institute proceedings in respect of an alleged subsection (1) offence in the specified extra-provincial place. Requiring an existing charge can bypass the consent gate at institution.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733.1(2), 'no proceedings ... shall be instituted' / 'aucune poursuite ... ne peut être engagée'",
+          "pattern": 66
+        },
+        {
+          "field": "overrides",
+          "verdict": "contestable",
+          "finding": "The edge target describes the prohibited conduct rather than the baseline legal rule qualified. Identify the qualified alternative-location institution rule and the complete geographic-and-consent proviso, or describe consent as an exception to the outside-province institution bar. Clearly distinguish this from proceedings at the place of alleged commission.",
+          "evidence": "scope-en.xml and scope-fr.xml, s. 733.1(2); rule-shape.md, Override edges"
+        }
+      ]
+    }
+  ],
+  "goldens": [
+    {
+      "case": "Sampling use and disclosure",
+      "verdict": "pass",
+      "result": "The frozen rules allow probation specimen use for abstinence verification only; unrelated raw-specimen research is prohibited even if anonymized. Identified sample results may be disclosed to that offender or used/disclosed for a qualifying section 733.1 investigation/proceeding. Anonymous results may be used/disclosed for statistics or other research. Identified research use is prohibited; contraventions of subsection (1) or (2) are summary offences.",
+      "evidence": [
+        "732.11(1)–(4)",
+        "CC-732.11-3-PROCEEDING override evidence requires expansion"
+      ]
+    },
+    {
+      "case": "Start dates",
+      "verdict": "pass",
+      "result": "An order takes effect on its making date in the ordinary case, on actual prison release where the qualifying offender is released without conditions, at imprisonment sentence expiry if conditionally released, and on expiration of a conditional sentence order when paragraph (c) applies. Overlap is reserved.",
+      "evidence": [
+        "732.2(1)(a)–(c)"
+      ]
+    },
+    {
+      "case": "Continued duration and cap",
+      "verdict": "qualified",
+      "result": "The order retains effect except for the scope and time of sentence-caused impossibility. Exactly three years is within the ordinary limit from entry into force. Subject to the other prerequisites, one year exactly is within the individual extension cap and one year plus one day is outside it. The prose yields the expected result; the branch rules omit the subsection (5) graph edges and the continuing-force rule is misclassified.",
+      "evidence": [
+        "732.2(2) and (5)(e)",
+        "CC-732.2-2-A",
+        "CC-732.2-2-B",
+        "CC-732.2-5-E-EXTEND"
+      ]
+    },
+    {
+      "case": "Ordinary modification",
+      "verdict": "qualified",
+      "result": "Application by the probation officer and hearing the officer and offender suffices, without the prosecutor. Desirable optional changes can be made after the shared date predicate; paragraph (c) independently permits decreasing duration. Either action requires endorsement. The actual optional change also requires telling the offender what action was taken and providing the endorsed order; a simple decrease does not trigger this separate duty. A judge can exercise all subsection (3) functions in chambers.",
+      "evidence": [
+        "732.2(3)–(4)",
+        "CC-732.2-3-INFORM omits the action as content of notice"
+      ]
+    },
+    {
+      "case": "Post-conviction finality and follow-up",
+      "verdict": "qualified",
+      "result": "Before expiry with no appeal and after expiry with an appeal pending are disjunctive French-only textual cases under paragraph (a), both reserved. Expiry and no appeal together satisfy both texts. Dismissal is separate. Written notice to the convicting court that the offender elects not to appeal is common; written abandonment also works in the common case where the notice reports a choice and abandonment has occurred. Choice without completed abandonment is reserved. Under (d) the original order must be a 731(1)(a) order; after prosecutor application and hearing both parties, the making court may revoke it and impose the available original sentence. An optional change or extension under (e) requires endorsement, telling the offender the action taken, and an endorsed copy. Parts XVI and XVIII appearance provisions apply with necessary adaptations.",
+      "evidence": [
+        "732.2(5)–(6)",
+        "CC-732.2-5-A common facts missing in conditions",
+        "CC-732.2-5-C French divergence missing",
+        "CC-732.2-5-INFORM notice content",
+        "CC-732.2-6 missing incorporation edges"
+      ]
+    },
+    {
+      "case": "Transfer and inability",
+      "verdict": "qualified",
+      "result": "On the stated interprovincial and non-federal facts, the Attorney General of the originating province must consent. On the same-province facts, federal consent applies if the original proceeding was instituted by or on behalf of the Attorney General of Canada. The recipient may deal with and enforce the transferred order as maker. If that court cannot act, another court of equivalent jurisdiction in the same province may do so. Two-trigger cases are reserved. Apply the statutory meaning of province, including the three territories, in analogous cases.",
+      "evidence": [
+        "733(1), (1.1), (2)",
+        "Interpretation Act s. 35(1) province is a definition closure gap"
+      ]
+    },
+    {
+      "case": "Breach and venue",
+      "verdict": "fail",
+      "result": "The conduct, reasonable-excuse exclusion, four-year inclusive indictable maximum, summary classification and place-of-alleged-commission venue are correct. On the proposed arrest-place case before institution, the consent rule can be bypassed because its conditions demand an existing charge. A proposed institution of proceedings in the specified extra-provincial arrest location requires prior consent of the Attorney General of the alleged-commission province regardless of whether a charge has already been laid there.",
+      "evidence": [
+        "733.1(1) and (2)",
+        "CC-733.1-2-CONSENT"
+      ],
+      "boundary": "The location of institution matters. The proviso does not impose a free-standing consent requirement wherever a validly instituted case is later heard."
+    },
+    {
+      "case": "Temporal and youth gates",
+      "verdict": "pass",
+      "result": "The statutory specimen-use provision applies from 2015-03-31, not 2015-03-30. The pinned summary branch replaced the prior text on 2019-09-19, not 2019-09-18, subject to transition and punishment law. The four-year indictable maximum dates to 2015-07-17. The Part XXIII probation administration rules are outside ordinary YCJA youth probation and can apply through an adult sentence under YCJA s. 74(1). These are applicability boundaries documented in the packet, not standalone scoped rule records.",
+      "evidence": [
+        "SI/2014-105",
+        "SI/2015-68",
+        "S.C. 2019, c. 25, ss. 298, 406",
+        "YCJA ss. 42(2)(k), 50, 55, 56, 74"
+      ]
+    }
+  ],
+  "scope": {
+    "verdict": "corrections-required",
+    "statutoryCoverage": "Every scoped section, subsection and paragraph is represented. The two continued closing duty sentences and the two distinct rules within s. 733(1) and s. 733.1(2) are present.",
+    "definitionClosure": {
+      "landedDefinitionsReused": [
+        "CC-2-AG",
+        "CC-716-COURT",
+        "CC-716-FINE",
+        "CC-732.1-1-CHANGE",
+        "CC-732.1-1-OPTIONAL"
+      ],
+      "acceptedNamedGaps": [
+        "Criminal Code s. 2 person/every one and organization through that definition",
+        "Criminal Code s. 2 prosecutor and territorial division",
+        "Criminal Code s. 2 justice, provincial court judge, court of criminal jurisdiction and superior court of criminal jurisdiction through s. 716 court",
+        "Criminal Code s. 785 summary conviction court and relevant internal Part XXVII definitions through s. 716 court and the external summary-punishment rules"
+      ],
+      "unmarkedStatutoryGaps": [
+        "Criminal Code s. 2 offender; bilingual headword mismatch with operative French délinquant",
+        "Criminal Code s. 716 accused includes defendant",
+        "Interpretation Act s. 35(1) province includes territories; contextual federal Attorney General assignment under Code s. 2",
+        "Interpretation Act s. 35(1) writing or like term"
+      ],
+      "scopeNote": "The frozen union of direct landed definition links resolves. Most missing field marks in this verdict mean that the definition dependency was not correctly accounted for, not that an existing ID was omitted from the rule. The already named outside-slice procedural and case-law matters do not require inventing definition IDs."
+    },
+    "otherDependencies": [
+      "Criminal Code ss. 730(1), (3), (4), 731, 731.1, 732, 732.1, 742.1, 742.3, 785 and 787, and appearance process in Parts XVI and XVIII",
+      "Samples of Bodily Substances Regulations under s. 732.1 and independent use, disclosure and offence rules in s. 732.11",
+      "YCJA ss. 42(2)(k), 50, 55, 56 and 74",
+      "Applicability of the earlier offence-date punishment under Interpretation Act s. 43 and Charter s. 11(i), together with specific transition law where applicable",
+      "Appeal computation, consequences of an appeal filing or abandonment, the priority between overlapping commencement rules, dual-trigger transfer consent, and reasonable-excuse elements beyond the text"
+    ],
+    "boundaries": {
+      "threeYearOrdinaryDuration": {
+        "rule": "732.2(2)(b)",
+        "comparator": "at most",
+        "literalYears": 3,
+        "base": "order commencement",
+        "at": "within ordinary maximum",
+        "above": "outside ordinary maximum, subject to s. 732.2(5)"
+      },
+      "oneYearExtension": {
+        "rule": "732.2(5)(e)",
+        "comparator": "at most",
+        "literalYears": 1,
+        "base": "duration added by this extension",
+        "at": "within cap",
+        "above": "outside cap"
+      },
+      "fourYearIndictableMaximum": {
+        "rule": "733.1(1)(a)",
+        "comparator": "at most",
+        "literalYears": 4,
+        "base": "indictable imprisonment",
+        "at": "within cap",
+        "above": "outside cap"
+      },
+      "formulaScope": "All 42 formula fields are null. These three upper bounds appear in prose and exact rational amount metadata; no typed expression was needed for them. No generated typed-formula comparator, boundary, or properties claim is made."
+    }
+  },
+  "evidenceNotes": {
+    "verifiedFiles": [
+      "rules.json",
+      "scope-en.xml",
+      "scope-fr.xml",
+      "definitions.json",
+      "quote-map.json",
+      "dependencies-code-en.xml",
+      "dependencies-code-fr.xml",
+      "dependencies-interpretation-en.xml",
+      "dependencies-interpretation-fr.xml",
+      "dependencies-regulation-en.xml",
+      "dependencies-regulation-fr.xml",
+      "dependencies-ycja-en.xml",
+      "dependencies-ycja-fr.xml",
+      "rule-shape.md",
+      "error-patterns.md",
+      "golden.md"
+    ],
+    "independence": "The frozen packet and official primary statute/commencement sources only. No author notes, generator, drafting repo, or revision history.",
+    "provenance": {
+      "officialScope": {
+        "consolidation": "2026-07-18 point-in-time; 2026-07-21 current-date in each frozen XML root",
+        "english": "https://laws-lois.justice.gc.ca/eng/acts/C-46/page-132.html",
+        "french": "https://laws-lois.justice.gc.ca/fra/lois/C-46/page-132.html"
+      },
+      "bodilySamplesStart": {
+        "date": "2015-03-31",
+        "sources": [
+          "https://gazette.gc.ca/rp-pr/p2/2014/2014-12-31/html/si-tr105-eng.html"
+        ]
+      },
+      "fourYearIndictableStart": {
+        "date": "2015-07-17",
+        "sources": [
+          "https://laws.justice.gc.ca/PDF/2015_23.pdf",
+          "https://gazette.gc.ca/rp-pr/p2/2015/2015-07-17-x3/html/si-tr68-eng.html"
+        ]
+      },
+      "pinnedSummaryBranchStart": {
+        "date": "2019-09-19",
+        "sources": [
+          "https://www.parl.ca/DocumentViewer/en/42-1/bill/C-75/royal-assent"
+        ],
+        "note": "Sections 298 and 406; Royal Assent June 21, 2019 and commencement on day 90, subject to applicable transition and punishment law."
+      },
+      "youth": {
+        "sources": [
+          "https://www.laws-lois.justice.gc.ca/eng/acts/Y-1.5/FullText.html",
+          "https://laws-lois.justice.gc.ca/eng/acts/y-1.5/page-9.html"
+        ],
+        "note": "YCJA ss. 42(2)(k), 50(1), 55, 56 and 74(1), also traced in the bilingual dependency XML."
+      }
+    },
+    "quoteCheck": {
+      "ruleQuotesMatched": 42,
+      "overrideQuotesMatched": 11,
+      "range": "Exact cited operative EN element, whitespace-normalized; marginal/historical text excluded. Verbatim checks do not decide whether the quoted phrase expresses the claimed override."
+    },
+    "bilingualIssues": [
+      "732.2(3)(a): change since the conditions were prescribed in EN; change since the order was made in FR. Dates can differ.",
+      "732.2(4): EN chamber exercise of functions of the court; FR explicitly identifies a judge in chambers.",
+      "732.2(5)(a): expiry and no appeal in EN; expiry or no appeal in FR. Both one-sided states are reserved.",
+      "732.2(5)(c): has abandoned in EN; chose to abandon in FR. Whether a notice alone carries out the choice depends on applicable procedure and is reserved.",
+      "733(1.1): EN uses or after paragraph (a), while FR repeats conditional only-with-consent formulations without a connector. The overlap remains reserved.",
+      "Code s. 2 defined offender/contrevenant vs scoped délinquant, and s. 733.1(2) accused/charged délinquant. These deserve an explicit definition and reading note without imposing an antecedent conviction or proven guilt in the venue rule."
+    ],
+    "method": "Each record was checked against both operative enactments and the rule-shape contract. OK means textual and semantic review of that field, with named external gaps kept visible. Contestable identifies an interpretive or modelling issue that can be expressly limited. Wrong identifies an affirmative mismatch; missing identifies omitted statutory logic, graph edges, or named definition closure."
+  }
+}

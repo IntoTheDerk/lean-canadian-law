@@ -8960,6 +8960,33 @@ inductive IpiFact where
   | wouldBeLiableIfDutiable
   deriving DecidableEq, Repr
 
+/-- Established facts for the Excise Tax Act Part IX Division IV gates.
+    Year, province, reporting period and supply facts refer to the same case. -/
+inductive ImportedSupplyFact where
+  | financialInstitutionInSpecifiedYear
+  | residentInCanadaInSpecifiedYear
+  | qualifyingEstablishmentInCanadaInSpecifiedYear
+  | activityInCanadaWithMajorityResidentBeneficialOwnersInSpecifiedYear
+  | prescribedPersonInSpecifiedYear
+  | qualifyingTaxpayer
+  | residentInCanada
+  | residentInParticipatingProvince
+  | positiveQualifyingExpenditureFromForeignOutlay
+  | registrantInReportingPeriod
+  | expenditureTaxBecamePayableInReportingPeriod
+  | expenditureTaxPaidBeforePayableInReportingPeriod
+  | recipientOfImportedTaxableSupply
+  | electionInEffectForSpecifiedYear
+  | recipientOfImportedTaxableIntangiblePropertyOrService
+  | prescribedExtentOfAcquisitionForConsumptionUseOrSupplyInParticipatingProvinces
+  | registrantWithParagraphBPropertyPossessionTransferredInProvince
+  | paragraphB01ThroughB3PropertyDeliveredOrAvailableInProvince
+  | residentInThatProvince
+  | registrant
+  | recipientOfParagraphC1DOrESupplyMadeInProvince
+  | divisionTaxPayable
+  deriving DecidableEq, Repr
+
 inductive EiFishingFact where
   | governorInCouncilApproved
   | repealDebateEnded
@@ -8972,6 +8999,31 @@ inductive EiFishingFact where
 structure EiFishingCond where
   allOf : List EiFishingFact
   deriving DecidableEq, Repr
+
+inductive EiReviewCond where
+  | amendmentGrounds
+  | requestEligible
+  deriving DecidableEq, Repr
+
+/-- The claimant is subject to the decision and claimantEmployer is
+    an employer of that claimant. -/
+inductive EiApplicant where
+  | claimant | otherSubject | claimantEmployer | unrelated
+  deriving DecidableEq, Repr
+
+/-- Ordinary Part VI only, excluding the adaptation in s. 153.1305.
+    Facts concern the same benefits decision. Day numbers share an epoch.
+    An extension is the final day actually allowed by the Commission. -/
+structure EiReviewCase where
+  newFactsPresented : Bool := false
+  satisfiedMaterialFactUnknown : Bool := false
+  satisfiedDecisionBasedOnMaterialMistake : Bool := false
+  applicant : EiApplicant := .unrelated
+  prescribedForm : Bool := false
+  prescribedManner : Bool := false
+  communicationDay : Nat
+  requestDay : Nat
+  extendedThrough : Option Nat := none
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -9112,8 +9164,25 @@ structure Rule where
   eiFishingCond : Option EiFishingCond := none
   /-- Alternative sets of jointly required facts for Division IV.1 applicability. -/
   ipiCond : Option (List (List IpiFact)) := none
+  eiReviewCond : Option EiReviewCond := none
   ccBhtCond : Option CcBhtCond := none
+  /-- Alternative sets of jointly required facts for Division IV applicability. -/
+  importedSupplyCond : Option (List (List ImportedSupplyFact)) := none
   deriving DecidableEq, Repr
+
+/-- For a request to the Commission after communication to this applicant.
+    An absent field provides no positive result. -/
+def evalRuleEiReviewCond (r : Rule) (c : EiReviewCase) : Bool :=
+  match r.eiReviewCond with
+  | none => false
+  | some .amendmentGrounds =>
+    c.newFactsPresented || c.satisfiedMaterialFactUnknown ||
+      c.satisfiedDecisionBasedOnMaterialMistake
+  | some .requestEligible =>
+    c.applicant != .unrelated && c.prescribedForm && c.prescribedManner &&
+      decide (c.communicationDay < c.requestDay) &&
+      (decide (c.requestDay ≤ c.communicationDay + 30) ||
+        c.extendedThrough.any (fun last => decide (c.requestDay ≤ last)))
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
     when the rule has no lifted `ogrCond`. -/
@@ -9383,6 +9452,12 @@ def evalRuleEiFishingCond (r : Rule) (facts : List EiFishingFact) : Bool :=
 /-- A Division IV.1 gate holds when all facts of at least one alternative hold. -/
 def evalRuleIpiCond (r : Rule) (facts : List IpiFact) : Bool :=
   match r.ipiCond with
+  | some alternatives => alternatives.any (fun required => required.all (fun fact => facts.contains fact))
+  | none => false
+
+/-- A Division IV gate holds when all facts of at least one alternative hold. -/
+def evalRuleImportedSupplyCond (r : Rule) (facts : List ImportedSupplyFact) : Bool :=
+  match r.importedSupplyCond with
   | some alternatives => alternatives.any (fun required => required.all (fun fact => facts.contains fact))
   | none => false
 

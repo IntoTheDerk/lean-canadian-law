@@ -1,0 +1,2248 @@
+{
+  "run": {
+    "layer": "adversarial",
+    "agentRole": "Layer 5 adversarial bilingual EN/FR reviewer",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-16",
+    "jurisdiction": "Federal (Canada)",
+    "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16); EN lims:pit-date 2026-10-29; FR lims:pit-date 2026-10-29; checked 2026-12-16",
+    "sourceFiles": [
+      {
+        "path": "src-data/laws-lois-xml/eng/acts/E-15.xml",
+        "sha256": "a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac"
+      },
+      {
+        "path": "src-data/laws-lois-xml/fra/lois/E-15.xml",
+        "sha256": "442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61"
+      }
+    ],
+    "packet": [
+      "results/eta-admin-records-inspections-rules.json",
+      "src-data/laws-lois-xml/eng/acts/E-15.xml",
+      "src-data/laws-lois-xml/fra/lois/E-15.xml",
+      "docs/rule-shape.md",
+      "docs/error-patterns.md"
+    ],
+    "priorRun": "Registry records a same-family Google Gemini 4 Neon second reading (2026-12-16), 49/49 rules and 392/392 fields, bilingual pass. No prior raw verification files existed in verifications/eta-admin-records-inspections/.",
+    "scope": "All 49 rules and all eight fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) read against complete English and French sections 286–292, including separate sections 289.1, 289.2, 290.1 and 290.2. The whole error-pattern library (patterns 1–98) was checked for applicability; relevant rule-layer patterns are itemized below."
+  },
+  "verdicts": [
+    {
+      "rule": "ARI-286-2",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This provision contains two modalities: EN ‘the Minister may require’ / FR ‘Le ministre peut exiger’ and then EN ‘the person shall thereafter keep’ / FR ‘la personne est tenue d’obtempérer’. A single power kind drops the separate mandatory duty."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "‘Minister (and person failing...)’ combines the Minister who may require records with the person who must keep the specified records; the paired EN/FR verbs identify distinct actors and norms."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement records both the discretionary requirement and mandatory compliance as one proposition. EN ‘shall thereafter keep the records so specified’ and FR ‘Dès lors, la personne est tenue d’obtempérer’ require a distinct duty encoding."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "EN says ‘fails to keep adequate records’; FR says ‘ne tient pas les registres nécessaires à l’application de la présente partie’. The shared trigger must retain the necessary-for-Part-IX standard; the current condition repeats only the English ‘adequate’ wording."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Neither language states a monetary amount, percentage, or fraction in subsection 286(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The two versions impose recordkeeping duties and contain no computation to encode."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Neither English nor French subsection 286(2) displaces another provision or contains a deeming trigger."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separately defined term is used in the operative test in either language."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Whether EN ‘adequate records’ and FR ‘registres nécessaires à l’application’ set an identical trigger, and how to represent the Minister’s power separately from the resulting duty.",
+          "readingA": "EN: failure to keep adequate records for Part IX triggers the Minister’s specification power; then a duty follows.",
+          "readingB": "FR: failure to keep records necessary for Part IX triggers the same discretionary power and separately states that the person must comply.",
+          "turnsOn": "The qualifying standard and whether the single rule is atomic."
+        }
+      ]
+    },
+    {
+      "rule": "ARI-286-6",
+      "fields": {
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Four exception edges target subsections (3), (3.1), (4), and (5), but EN says only ‘before the expiration of the period in respect of which the records are required to be kept’ and FR ‘avant la fin de la période déterminée pour leur conservation’. One reading applies to every encoded retention duty; another treats the general wording as insufficient to assert four individually named targets."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the general early-disposal permission in subsection 286(6) support four distinct exception edges to every applicable encoded retention period?",
+          "readingA": "The permission reaches each required retention period, including ss. 286(3), (3.1), (4), and (5).",
+          "readingB": "The statutory wording names no subsection, so four separately targeted edges may overstate what the quoted phrase identifies.",
+          "turnsOn": "Whether the four edge targets accurately represent the scope of the general permission."
+        }
+      ]
+    },
+    {
+      "rule": "ARI-288-3",
+      "fields": {
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "EN (a)–(c) govern the warrant; the alternative orders in (d)–(e) apply when entry is not necessary and ‘to the extent that access was or may be expected to be refused and that the document or property is or may be expected to be kept’ in the dwelling-house. FR likewise puts that trailing limit after the alternatives. The current third condition compresses both predicates and makes their attachment difficult to read."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the third conditions item preserve the distinct warrant predicates and the trailing limit governing alternative access/other orders?",
+          "readingA": "The current wording includes all parts of the statutory test, including refusal and document/property location.",
+          "readingB": "The grouped condition can attach the location test to both remedies and does not clearly attach the full trailing limitation to alternatives (d) and (e).",
+          "turnsOn": "The circumstances in which the judge may issue a warrant versus make alternative orders."
+        }
+      ]
+    },
+    {
+      "rule": "ARI-289-1",
+      "fields": {
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule uses the defined term ‘listed international agreement’ in EN and the corresponding ‘accord international désigné’ in FR, but has no definition link. The definition is outside this block and is not named as a gap in the block record."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition and scope of ‘listed international agreement’ / ‘accord international désigné’ used in ETA 289(1).",
+          "where": "Excise Tax Act section 2 (outside ss. 286–292 encoded here).",
+          "limits": "ARI-289-1 purpose and application scope."
+        }
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "ARI-289-3",
+      "fields": {
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement says ‘subject to appropriate conditions’, while EN specifies ‘any conditions that the judge considers appropriate’ and FR ‘aux conditions qu’il estime indiquées’. Naming the judge as the decision-maker preserves the discretionary allocation more clearly."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule repeatedly uses ‘judge’ / ‘juge’, a term defined in ETA 287 for ss. 288–292, but ARI-289-3 has no link to ARI-287-JG."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "ARI-289.1-4",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "EN gives the judge discretion to find contempt (“may find”) and then states the person “is subject to” court processes and punishments; FR likewise separates “peut être reconnu coupable” from “il est alors sujet aux procédures et sanctions”. The power classification covers the first norm, while the second is an automatic consequence."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement combines the judge’s discretionary contempt finding with the separate consequence that the person is subject to court processes and punishments, as distinguished by EN “and the person is subject to” and FR “il est alors sujet”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "ARI-289.1-5",
+      "fields": {
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The subsection says “An order … may be appealed” / “L’ordonnance … est susceptible d’appel”; it does not name a “party appealing” as the subject."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement joins the appeal permission and separate non-suspension rule. EN “An appeal does not suspend … unless …” and FR “l’appel n’a pas pour effet de suspendre … sauf ordonnance contraire” state a distinct execution rule."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The encoded exception captures that execution is suspended only if ordered, but the source names the actor precisely as “a judge of the court to which the appeal is made” / “un juge du tribunal saisi de l’appel,” not generically an appellate-court judge."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "ARI-290-1",
+      "fields": {
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The actor ‘judge’ is linked to ARI-287-JG, matching the defined term used in both versions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "ARI-290-4",
+      "fields": {
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The subject is recorded as ‘warrant issued under subsection 290(1)’, while the statutory text says the warrant ‘shall refer to’ / ‘doit indiquer’ the required contents. This may be a faithful object-as-subject convention, but it does not identify the issuer or person responsible for ensuring the warrant’s contents."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "ARI-290-5",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "EN says the executing person ‘may seize’ additional evidence and ‘shall as soon as practicable bring it before or report on it’; FR says ‘peut saisir’ and ‘Il doit … soit apporter … soit lui en faire rapport’. This is a permission and a separate duty, not one power."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement bundles the discretionary seizure authority with the mandatory prompt production/reporting norm shown by EN ‘shall’ and FR ‘doit’. The latter needs an independently represented duty."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "ARI-290.1-1",
+      "fields": {
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The second edge is typed ‘notwithstanding’ and quotes ‘even though that person is not a peace officer’ / ‘même si cette personne n’est pas un agent de la paix’. Those words grant eligibility despite status, but do not expressly say ‘notwithstanding’ or identify a specific Criminal Code requirement being overridden."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The precise Criminal Code qualification or restriction to which the ‘even though’ clause is directed.",
+          "where": "Criminal Code subsection 487.01(1) and related warrant rules, outside this block and not included in the packet’s checked instruments.",
+          "limits": "ARI-290.1-1 cross-statute override target and kind."
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does ‘even though that person is not a peace officer’ support a notwithstanding edge to Criminal Code 487.01(1), or is it a qualification/exception whose target is not stated in the ETA text?",
+          "readingA": "The phrase is an express carve-out from the usual peace-officer status and functions as an override of s. 487.01(1).",
+          "readingB": "The phrase establishes eligibility under ETA without specifying which Criminal Code rule is displaced; the `notwithstanding` edge overstates the textual target.",
+          "turnsOn": "Override kind, target, and the cross-statute gap."
+        }
+      ]
+    },
+    {
+      "rule": "ARI-291-1",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The subsection authorizes making copies, then states that a document purporting to be certified ‘is evidence’ / ‘fait preuve’ with the original’s probative force. The copying permission and evidentiary effect are distinct norms; kind=power captures only the first."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement accurately includes both the copying permission and evidentiary consequence, but combines the power with a separate evidentiary rule (‘same probative force as the original’ / ‘la même force probante que l’original’)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "ARI-291-2",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The text first prohibits interference/prevention (‘No person shall’ / ‘Nul ne peut’) and then imposes an affirmative duty (‘every person shall … do everything’ / ‘Quiconque … doit le faire’). One prohibition kind omits the separate duty modality."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement combines the obstruction prohibition with the positive compliance duty. In both languages the ‘unless unable’ qualification belongs only to the second norm."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text uses ‘official’ with the meaning of ETA 295; that cross-split defined term is identified in the statement and block notes but no link is carried on ARI-291-2."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Link to the definition of ‘official’ in ETA 295(1), the sibling eta-admin-privilege-confidentiality block.",
+          "where": "Excise Tax Act subsection 295(1), outside this block.",
+          "limits": "ARI-291-2 actor class and obstruction prohibition."
+        }
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "ARI-292-1",
+      "fields": {
+        "statement": {
+          "verdict": "wrong",
+          "reason": "EN defines ‘any information or document that is available or located outside Canada’; FR pairs ‘un renseignement accessible’ with ‘un document situé’ outside Canada. The current statement lets either predicate attach to both nouns, broader than the shared bilingual meaning."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the definition cover information that is located outside Canada without being accessible, or a document that is accessible but not located outside Canada?",
+          "readingA": "The English disjunction ‘available or located’ can apply to both information and documents.",
+          "readingB": "The French construction limits the scope to accessible information and documents situated outside Canada; the narrower shared meaning is that paired scope.",
+          "turnsOn": "The defined class in ARI-292-1 and the scope of every rule linked to it."
+        }
+      ]
+    },
+    {
+      "rule": "ARI-292-6",
+      "fields": {
+        "statement": {
+          "verdict": "wrong",
+          "reason": "EN says ‘under the control of or available to’ a non-resident; FR says ‘accessibles ou situés chez’ that person ‘ou … sous la garde de cette personne non résidante’. The separate French custody branch is absent from the statement."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The conditions include control/availability and relatedness but omit the French alternative ‘under the custody of that non-resident’ / ‘sous la garde de cette personne non résidante’."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "This application gate expressly operates ‘For the purposes of subsection (5)’ / ‘Pour l’application du paragraphe (5)’ and limits when the requirement may be considered unreasonable, but has no edge to ARI-292-5."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Is ‘under the control of or available to’ in English broad enough to carry the French alternative ‘under the custody of’ when the taxpayer does not control the non-resident?",
+          "readingA": "English control/availability covers material held in the non-resident’s custody.",
+          "readingB": "French states a separate custody basis, so the common rule must preserve it even where custody does not amount to control or availability to the taxpayer.",
+          "turnsOn": "Whether the unreasonable-requirement review test is broader than the current encoding."
+        }
+      ]
+    },
+    {
+      "rule": "ARI-290.2-1",
+      "fields": {
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The gate text says subsection (2) applies to the authorized persons meeting the listed seizure criteria, but the rule has no edge to ARI-290.2-2."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    }
+  ],
+  "adversarialPatterns": {
+    "checked": "Patterns 1–98 in docs/error-patterns.md were considered against the 49 rules. Structural extraction patterns 1–12 and formula-specific patterns 16, 20–22, 29, 34, 37, 71–73, 82, 92 and 97 have no matching mechanism or typed formulas in this prose-only block; their relevant analogue checks were still read against the source text. No other pattern produced an additional finding.",
+    "findings": [
+      {
+        "pattern": 93,
+        "rules": [
+          "ARI-286-2",
+          "ARI-290-5",
+          "ARI-291-2"
+        ],
+        "class": "mixed discretionary and mandatory modalities combined under one kind"
+      },
+      {
+        "pattern": 36,
+        "rules": [
+          "ARI-292-6",
+          "ARI-290.2-1"
+        ],
+        "class": "application gate lacks an edge to the gated rule (ARI-292-6 qualifies review under subsection (5); ARI-290.2-1 expressly gates subsection (2))"
+      },
+      {
+        "pattern": 17,
+        "rules": [
+          "ARI-289-3",
+          "ARI-291-2"
+        ],
+        "class": "defined terms used without a definition link (cross-block gap recorded for s. 295)"
+      },
+      {
+        "pattern": 24,
+        "rules": [
+          "ARI-286-2",
+          "ARI-292-1",
+          "ARI-292-6"
+        ],
+        "class": "language-specific scope/trigger differences require shared-meaning treatment"
+      },
+      {
+        "pattern": 39,
+        "rules": [
+          "ARI-291-1",
+          "ARI-291-2"
+        ],
+        "class": "distinct operative legal effects bundled in one rule"
+      },
+      {
+        "pattern": 18,
+        "rules": [
+          "ARI-290.2-1"
+        ],
+        "class": "application gate edge omitted to the provision it gates"
+      }
+    ]
+  },
+  "aggregate": {
+    "rulesReviewed": 49,
+    "fieldsReviewed": 392,
+    "fieldFindings": {
+      "kind": {
+        "wrong": 3,
+        "contestable": 4
+      },
+      "actor": {
+        "wrong": 1,
+        "contestable": 4
+      },
+      "statement": {
+        "wrong": 5,
+        "contestable": 5
+      },
+      "conditions": {
+        "wrong": 1,
+        "contestable": 5
+      },
+      "amounts": {},
+      "formula": {},
+      "overrides": {
+        "missing": 2,
+        "contestable": 2
+      },
+      "defLinks": {
+        "missing": 3
+      }
+    },
+    "priorDisagreements": [
+      "ARI-286-6: registry summary says prior minor issue resolved; this run finds the four broad-target edges remain textually contestable.",
+      "ARI-290.1-1: registry summary says prior cross-statute override issue resolved; this run contests the present edge kind and target."
+    ],
+    "guidanceNotes": [],
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside ss. 286–292, including Criminal Code warrant procedures and ETA ss. 293–295 except the quoted s. 295 definition reference",
+      "versions after the pinned 2026-10-29 consolidation"
+    ],
+    "applicabilityNote": "The consolidated sections state that application provisions are not included. This run verifies the pinned consolidation text and makes no conclusion for a historical interval or commencement/savings question; the amending Acts and application provisions were not in the packet."
+  },
+  "fieldMatrix": [
+    {
+      "id": "ARI-286-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN ‘shall keep’; FR ‘doit tenir’ duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN ‘Every person’ in three listed classes; FR ‘Toute personne’ same classes."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records determine liabilities/obligations or rebate; FR ‘registres permettant d’établir… obligations… ou… remboursement’ aligns."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty; statutory person classes are actor."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; no amount threshold in either language."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation in either text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; no override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; no linked term used."
+        }
+      }
+    },
+    {
+      "id": "ARI-286-1.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN ‘may specify’; FR ‘peut préciser’ power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister / ministre."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Record form and information content; EN ‘form… any information’, FR ‘forme… renseignements’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty; no statutory condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; no definition link needed."
+        }
+      }
+    },
+    {
+      "id": "ARI-286-1.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN ‘shall be kept’; FR ‘sont tenus’ duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Record keeper implied by passive duty in EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Canada and English/French: EN ‘in Canada in English or French’; FR ‘au Canada, en français ou en anglais’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Minister authorization exception matches EN ‘Unless otherwise authorized’ and FR ‘Sauf autorisation contraire’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; exception is represented as condition, no override needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        }
+      }
+    },
+    {
+      "id": "ARI-286-2",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "This provision contains two modalities: EN ‘the Minister may require’ / FR ‘Le ministre peut exiger’ and then EN ‘the person shall thereafter keep’ / FR ‘la personne est tenue d’obtempérer’. A single power kind drops the separate mandatory duty."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "‘Minister (and person failing...)’ combines the Minister who may require records with the person who must keep the specified records; the paired EN/FR verbs identify distinct actors and norms."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement records both the discretionary requirement and mandatory compliance as one proposition. EN ‘shall thereafter keep the records so specified’ and FR ‘Dès lors, la personne est tenue d’obtempérer’ require a distinct duty encoding."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "EN says ‘fails to keep adequate records’; FR says ‘ne tient pas les registres nécessaires à l’application de la présente partie’. The shared trigger must retain the necessary-for-Part-IX standard; the current condition repeats only the English ‘adequate’ wording."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Neither language states a monetary amount, percentage, or fraction in subsection 286(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The two versions impose recordkeeping duties and contain no computation to encode."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Neither English nor French subsection 286(2) displaces another provision or contains a deeming trigger."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separately defined term is used in the operative test in either language."
+        }
+      }
+    },
+    {
+      "id": "ARI-286-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN ‘shall retain’; FR ‘doit conserver’ duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person required to keep records; EN/FR match."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Six years after year end or prescribed period; EN ‘six years after the end of the year’, FR ‘six ans suivant la fin de l’année’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Required under this section; EN ‘required under this section’, FR ‘obligée… le présent article’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; duration accurately remains prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no typed calculation required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        }
+      }
+    },
+    {
+      "id": "ARI-286-3.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN ‘shall retain’; FR ‘doit conserver’ duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Required keeper doing so electronically; EN/FR match."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Electronically readable format and s.286(3) period; FR ‘forme électronique intelligible’ and same period."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Electronic recordkeeping condition captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; duration cross-referenced in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        }
+      }
+    },
+    {
+      "id": "ARI-286-3.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN/FR ‘may exempt’ / ‘peut dispenser’ power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister / ministre."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exempts from subsection (3.1) on acceptable terms; EN/FR align."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty; terms discretion appears in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception to (3.1), matching EN ‘exempt… from requirement’ and FR ‘dispenser… de l’exigence’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        }
+      }
+    },
+    {
+      "id": "ARI-286-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN/FR ‘shall retain’ / ‘doit conserver’ duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Required keeper serving objection or party to appeal/reference; EN/FR match."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Retention through final disposition including appeal; EN ‘any appeal therefrom’, FR ‘tout appel en découlant’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Objection/appeal/reference trigger captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        }
+      }
+    },
+    {
+      "id": "ARI-286-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Minister ‘may require’ / ‘peut exiger’ power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister / ministre."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Necessity opinion, specified period and demand captured in EN/FR."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Necessity opinion and personal or registered/certified service captured; FR ‘signifiée… ou… courrier recommandé ou certifié’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        }
+      }
+    },
+    {
+      "id": "ARI-286-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission: EN ‘may dispose’; FR Minister may authorize disposal."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person required to keep records; EN expressly identifies person and FR authorization applies to person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Early disposal with written Minister permission; EN ‘if written permission… is given’, FR ‘autoriser par écrit’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Written permission condition explicit in EN and inherent in FR written authorization."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Four exception edges target subsections (3), (3.1), (4), and (5), but EN says only ‘before the expiration of the period in respect of which the records are required to be kept’ and FR ‘avant la fin de la période déterminée pour leur conservation’. One reading applies to every encoded retention duty; another treats the general wording as insufficient to assert four individually named targets."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        }
+      }
+    },
+    {
+      "id": "ARI-287-AP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘the Act’ convention for definitions in rule-shape."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Authorized by Minister for ss.288–292; EN/FR same."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty; definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; definition, no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; base definition."
+        }
+      }
+    },
+    {
+      "id": "ARI-287-DH",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘the Act’ convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Residence, connected building and mobile unit used as residence; EN ‘being used as such’ and FR ‘qui est ainsi utilisée’ align."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty; definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; base definition."
+        }
+      }
+    },
+    {
+      "id": "ARI-287-JG",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘the Act’ convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Superior court with provincial jurisdiction or Federal Court; EN/FR align."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty; definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; base definition."
+        }
+      }
+    },
+    {
+      "id": "ARI-288-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorized person ‘may’ / ‘peut’ power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Authorized person / personne autorisée."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All four power groups represented: inspect, enter, require assistance/questions orally or in writing, general assistance; EN/FR enumerate counterparts."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Reasonable times and Part administration/enforcement purpose; EN ‘at all reasonable times’, FR ‘en tout temps raisonnable’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject to (2), matching EN ‘Subject to’ / FR ‘Sous réserve’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authorized-person link resolves to ARI-287-AP."
+        }
+      }
+    },
+    {
+      "id": "ARI-288-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN/FR ‘may not enter’ / ‘ne peut y pénétrer’ prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Authorized person / personne autorisée."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Dwelling-house entry barred without consent except warrant; EN/FR align."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Dwelling-house and lack of consent; ‘without consent’ / ‘sans la permission’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception to warrant provision (3), matching EN/FR text."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authorized-person and dwelling-house links resolve to 287 definitions."
+        }
+      }
+    },
+    {
+      "id": "ARI-288-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judge ‘may issue’ and ‘may order’ / FR ‘peut’ judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge is decision-maker in EN and FR."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Captures warrant and alternative relief but compresses distinct predicates; EN/FR tie warrant to reasonable grounds (a)-(c), and alternate access/order relief to lack of necessity plus access-refusal/document-kept limit."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "EN (a)–(c) govern the warrant; the alternative orders in (d)–(e) apply when entry is not necessary and ‘to the extent that access was or may be expected to be refused and that the document or property is or may be expected to be kept’ in the dwelling-house. FR likewise puts that trailing limit after the alternatives. The current third condition compresses both predicates and makes their attachment difficult to read."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; no express override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge, dwelling-house and authorized-person links resolve to 287 definitions."
+        }
+      }
+    },
+    {
+      "id": "ARI-289-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Minister ‘may require’ / ‘peut exiger’ power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister / ministre."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "International agreement/Part purpose, collection, notice, reasonable time, information/return and documents represented; EN/FR parallel."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Purpose and reasonable time stipulated in notice; EN ‘any reasonable time… stipulated’, FR ‘délai raisonnable que précise l’avis’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; no amount field needed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Despite other Part provisions and subject to (2), matching EN ‘Despite… subject to’ and FR ‘Malgré… sous réserve’."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule uses the defined term ‘listed international agreement’ in EN and the corresponding ‘accord international désigné’ in FR, but has no definition link. The definition is outside this block and is not named as a gap in the block record."
+        }
+      }
+    },
+    {
+      "id": "ARI-289-1.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Notice ‘may be’ / ‘peut être’ serviced by routes: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister as notice issuer; passive statutory wording supports it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Personal, registered/certified mail, or electronic to consenting bank/credit union; EN/FR match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Written consent condition for electronic route is included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        }
+      }
+    },
+    {
+      "id": "ARI-289-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Minister ‘shall not impose’ / ‘ne peut exiger’ prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister / ministre."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Third-party demand about unnamed persons barred absent prior judicial authorization; EN/FR align."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unnamed person(s) and prior judge authorization captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to 289(3) matches prior-authorization clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge link resolves to ARI-287-JG."
+        }
+      }
+    },
+    {
+      "id": "ARI-289-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judge ‘may authorize’ / ‘peut autoriser’ power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Federal Court judge; EN and FR identify the same court."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement says ‘subject to appropriate conditions’, while EN specifies ‘any conditions that the judge considers appropriate’ and FR ‘aux conditions qu’il estime indiquées’. Naming the judge as the decision-maker preserves the discretionary allocation more clearly."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Minister application, oath evidence, ascertainability and compliance-verification purpose; EN/FR parallel (a),(b)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty; none."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Absent; no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty; no override."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule repeatedly uses ‘judge’ / ‘juge’, a term defined in ETA 287 for ss. 288–292, but ARI-289-3 has no link to ARI-287-JG."
+        }
+      }
+    },
+    {
+      "id": "ARI-289.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judge may order production: judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge is empowered actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "EN/FR order access, assistance, information or documents after noncompliance; privilege carve-out captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Application, prior requirement/noncompliance and privilege limitation retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Despite s.326(2) and privilege exception edges captured."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge links to s.287 definition."
+        }
+      }
+    },
+    {
+      "id": "ARI-289.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory hearing delay is prohibition on hearing early."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Judge/court inferred; text limits hearing without naming actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Five clear days from service retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies to application under (1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term link needed."
+        }
+      }
+    },
+    {
+      "id": "ARI-289.1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judge may impose conditions: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge making order is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Discretion and appropriateness standard retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Order context captured; discretion stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge definition linked."
+        }
+      }
+    },
+    {
+      "id": "ARI-289.1-4",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "EN gives the judge discretion to find contempt (“may find”) and then states the person “is subject to” court processes and punishments; FR likewise separates “peut être reconnu coupable” from “il est alors sujet aux procédures et sanctions”. The power classification covers the first norm, while the second is an automatic consequence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge may find contempt."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement combines the judge’s discretionary contempt finding with the separate consequence that the person is subject to court processes and punishments, as distinguished by EN “and the person is subject to” and FR “il est alors sujet”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Failure/refusal to comply is trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge definition linked."
+        }
+      }
+    },
+    {
+      "id": "ARI-289.1-5",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Appeal permission and default non-suspension are distinct modalities."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The subsection says “An order … may be appealed” / “L’ordonnance … est susceptible d’appel”; it does not name a “party appealing” as the subject."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement joins the appeal permission and separate non-suspension rule. EN “An appeal does not suspend … unless …” and FR “l’appel n’a pas pour effet de suspendre … sauf ordonnance contraire” state a distinct execution rule."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The encoded exception captures that execution is suspended only if ordered, but the source names the actor precisely as “a judge of the court to which the appeal is made” / “un juge du tribunal saisi de l’appel,” not generically an appellate-court judge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge link relevant."
+        }
+      }
+    },
+    {
+      "id": "ARI-289.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "ApplicationGate models time excluded from assessment period."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Assessment-period computation is subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Two stop-clock branches and endpoints retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "OR branches retain distinct triggers and start dates."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link needed."
+        }
+      }
+    },
+    {
+      "id": "ARI-290-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Warrant issuance is judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge named EN/FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Search, seizure, prompt return/report and statutory handling captured."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Ex parte application recorded; evidentiary thresholds are separately in 290(3)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The actor ‘judge’ is linked to ARI-287-JG, matching the defined term used in both versions."
+        }
+      }
+    },
+    {
+      "id": "ARI-290-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Applicant support obligation is duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister applicant identified."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Oath support establishing application facts captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies to (1) application."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link needed."
+        }
+      }
+    },
+    {
+      "id": "ARI-290-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judge may issue warrant: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge expressly named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Reasonable grounds and all findings captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three conjunctive grounds; EN/FR enumerate a, b, c."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge definition linked."
+        }
+      }
+    },
+    {
+      "id": "ARI-290-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory warrant contents fit duty convention."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The subject is recorded as ‘warrant issued under subsection 290(1)’, while the statutory text says the warrant ‘shall refer to’ / ‘doit indiquer’ the required contents. This may be a faithful object-as-subject convention, but it does not identify the issuer or person responsible for ensuring the warrant’s contents."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Offence, place, accused and specificity; FR likewise says must state/give detail."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link needed."
+        }
+      }
+    },
+    {
+      "id": "ARI-290-5",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "EN says the executing person ‘may seize’ additional evidence and ‘shall as soon as practicable bring it before or report on it’; FR says ‘peut saisir’ and ‘Il doit … soit apporter … soit lui en faire rapport’. This is a permission and a separate duty, not one power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person executing warrant named."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement bundles the discretionary seizure authority with the mandatory prompt production/reporting norm shown by EN ‘shall’ and FR ‘doit’. The latter needs an independently represented duty."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Execution and reasonable-ground belief captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge is report destination."
+        }
+      }
+    },
+    {
+      "id": "ARI-290-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judicial order and Minister preservation duty are obligations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge and Minister bear separate clauses; FR changes actor in second sentence."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Subject to (7), waiver, retention and preservation duration captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Seizure and presentation/report to judge trigger captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject-to edge to (7) correct."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge definition linked."
+        }
+      }
+    },
+    {
+      "id": "ARI-290-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judge may order return: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Return, own motion/application, notice and either ground retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Procedural alternatives and substantive grounds retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Three clear days captured."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject to 290.2 represented against both encoded subsections."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge definition linked."
+        }
+      }
+    },
+    {
+      "id": "ARI-290-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory entitlement fits permission convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person whose property was seized named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Reasonable times/conditions, inspection, one copy at Minister expense captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Limits are in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "One copy captured in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link needed."
+        }
+      }
+    },
+    {
+      "id": "ARI-290.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Warrant authority under Criminal Code s.487.01; EN “may be issued” and FR “peut être décerné” express power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Issuing authority/judge is implicit in warrant issuance; EN/FR do not name the issuer in this subsection."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Part IX purpose, subject-to subsection (2), and authority for an authorized person who is not a peace officer are stated in both texts."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No further condition in subsection (1); subject-to clause is carried in statement and edge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount in either text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in either text."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The second edge is typed ‘notwithstanding’ and quotes ‘even though that person is not a peace officer’ / ‘même si cette personne n’est pas un agent de la paix’. Those words grant eligibility despite status, but do not expressly say ‘notwithstanding’ or identify a specific Criminal Code requirement being overridden."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authorized person links to ARI-287-AP."
+        }
+      }
+    },
+    {
+      "id": "ARI-290.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The warrant “is not to authorize” / “ne peut pas autoriser” video observation; prohibition is apt."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The warrant is the object constrained by the prohibition in EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Observation by video camera or similar electronic device is barred in both texts."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditional trigger in subsection (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term requiring a link."
+        }
+      }
+    },
+    {
+      "id": "ARI-290.2-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "ApplicationGate is apt: EN “Subsection (2) applies” and FR “Le paragraphe (2) s’applique” fixes when the next rule applies."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Authorized person who made one of the listed seizures is the gated class in both texts."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The three seizure sources (Criminal Code warrant; ss.487.11/489; Part IX duties) are all listed in EN and FR."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three alternative seizure circumstances are retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The gate text says subsection (2) applies to the authorized persons meeting the listed seizure criteria, but the rule has no edge to ARI-290.2-2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authorized person links to ARI-287-AP."
+        }
+      }
+    },
+    {
+      "id": "ARI-290.2-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Conditional mandatory return/report duty: EN “is … to return … and report”; FR “elle remet … et produit un rapport”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Authorized person is the actor in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Return seized thing as soon as practicable and report under Criminal Code 489.1(1)(a) are captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The authorized person must be satisfied that both cited circumstances apply; the rule preserves both."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authorized person links to ARI-287-AP."
+        }
+      }
+    },
+    {
+      "id": "ARI-291-1",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The subsection authorizes making copies, then states that a document purporting to be certified ‘is evidence’ / ‘fait preuve’ with the original’s probative force. The copying permission and evidentiary effect are distinct norms; kind=power captures only the first."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Authorized copiers and CRA officer captured."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement accurately includes both the copying permission and evidentiary consequence, but combines the power with a separate evidentiary rule (‘same probative force as the original’ / ‘la même force probante que l’original’)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Sections 276 and 288–290 document events retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authorized-person link supports certification clause."
+        }
+      }
+    },
+    {
+      "id": "ARI-291-2",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The text first prohibits interference/prevention (‘No person shall’ / ‘Nul ne peut’) and then imposes an affirmative duty (‘every person shall … do everything’ / ‘Quiconque … doit le faire’). One prohibition kind omits the separate duty modality."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person is correct for both clauses."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement combines the obstruction prohibition with the positive compliance duty. In both languages the ‘unless unable’ qualification belongs only to the second norm."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Unable limit applies only to positive duty."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text uses ‘official’ with the meaning of ETA 295; that cross-split defined term is identified in the statement and block notes but no link is carried on ARI-291-2."
+        }
+      }
+    },
+    {
+      "id": "ARI-292-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Term definition correctly classified."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act is definitional subject."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "EN defines ‘any information or document that is available or located outside Canada’; FR pairs ‘un renseignement accessible’ with ‘un document situé’ outside Canada. The current statement lets either predicate attach to both nouns, broader than the shared bilingual meaning."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Relevance to administration/enforcement and collection retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link needed."
+        }
+      }
+    },
+    {
+      "id": "ARI-292-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Minister’s requirement authority is power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Despite-Part authority and eligible resident/nonresident recipient captured; EN/FR align."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Recipient classes and notice mode retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding-Part edge correct."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition 292(1) linked."
+        }
+      }
+    },
+    {
+      "id": "ARI-292-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Notice content is mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Notice bears requirements."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Reasonable period at least 90 days, item description and consequences retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Required content stated in operative statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "90-day floor in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Defined term linked."
+        }
+      }
+    },
+    {
+      "id": "ARI-292-3.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permitted notice channels are permission."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Minister is contextual; clause says notice may be served/sent."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Service modes captured EN/FR."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Written consent for electronic service retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link needed."
+        }
+      }
+    },
+    {
+      "id": "ARI-292-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Right to apply is permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person receiving notice named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Review right and 90 days from service/sending retained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Notice and deadline included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "90 days captured."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge definition linked."
+        }
+      }
+    },
+    {
+      "id": "ARI-292-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Review powers of judge."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Confirm, vary if appropriate, set aside if unreasonable; EN/FR align."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Hearing and outcome standards retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge definition linked."
+        }
+      }
+    },
+    {
+      "id": "ARI-292-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "ApplicationGate qualifies review of unreasonableness."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Judge reviewing requirement is apt."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "EN says ‘under the control of or available to’ a non-resident; FR says ‘accessibles ou situés chez’ that person ‘ou … sous la garde de cette personne non résidante’. The separate French custody branch is absent from the statement."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The conditions include control/availability and relatedness but omit the French alternative ‘under the custody of that non-resident’ / ‘sous la garde de cette personne non résidante’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "This application gate expressly operates ‘For the purposes of subsection (5)’ / ‘Pour l’application du paragraphe (5)’ and limits when the requirement may be considered unreasonable, but has no edge to ARI-292-5."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition link appropriate."
+        }
+      }
+    },
+    {
+      "id": "ARI-292-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "ApplicationGate for stopped time."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Period computation is subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Review-to-disposition period excluded from both clocks; EN/FR align."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Review under (4) is trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link needed."
+        }
+      }
+    },
+    {
+      "id": "ARI-292-8",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Court must prohibit evidence; judicial duty apt, with evidentiary-prohibition effect."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court with civil jurisdiction named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Mandatory exclusion after substantial failure if notice not set aside; EN/FR substantially/all or almost align."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Failure, no set-aside, civil proceeding, Minister motion retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Defined term linked."
+        }
+      }
+    }
+  ]
+}

@@ -831,7 +831,7 @@ def render(rules, labels, definition_ids, path):
     )
     lines.append(
         "-- Employment Insurance Act (E-5.6): rules block ei-benefit-repayment "
-        "(ss. 46(5), 57, 58 and 70.1(9))."
+        "(Part VII, ss. 144 to 152)."
     )
     lines.append("import CaLaw.Rules")
     lines.append("")

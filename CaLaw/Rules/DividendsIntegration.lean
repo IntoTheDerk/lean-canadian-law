@@ -1855,17 +1855,17 @@ def rule_DIV_184_3 : Rule :=
   { id := "DIV-184-3",
     provision := "184(3)",
     sectionLabel := "184",
-    kind := .permission,
+    kind := .applicationGate,
     actor := "corporation",
-    statement := "For an original dividend payable at a particular time, where a corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection (2), and the corporation elects in the prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for that tax, the following rules apply: (a) the portion of the original dividend deemed under subsection 83(2), 130.1(4) or 131(1) to be a capital dividend or capital gains dividend, as the case may be, is deemed for the purposes of this Act to be a separate dividend payable at that time; (b) if the corporation identifies in its election any part of the excess, that part is deemed, for the purposes of any election under subsection 83(2), 130.1(4) or 131(1) in respect of that part, and, where the corporation has so elected, for all purposes of the Act, to be a separate dividend payable immediately after; (c) the excess over any portion deemed under paragraph (b) to be a separate dividend for all purposes of the Act is deemed to be a separate taxable dividend payable at that time; and (d) each person who held issued shares of the class in respect of which the original dividend was paid is deemed not to have received any portion of it and to have received, when each separate dividend became payable, the proportion represented by that person's shares of the class at the particular time over the number of the class's shares outstanding at the particular time; for Part XIII, each separate dividend is deemed paid on the election day.",
+    statement := "For an original dividend payable at a particular time, where a corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection (2), and the corporation elects in the prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for that tax, the following rules apply: (a) the portion of the original dividend deemed under subsection 83(2), 130.1(4) or 131(1) to be a capital dividend or capital gains dividend, as the case may be, is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at that time; (b) if the corporation identifies in its election any part of the excess, that part is, for the purposes of any election under subsection 83(2), 130.1(4) or 131(1) in respect of that part, and, where the corporation has so elected, for all purposes of the Act, deemed to be the amount of a separate dividend that became payable immediately after that time; (c) the amount by which the excess exceeds any portion deemed under paragraph (b) to be a separate dividend for all purposes of the Act is deemed to be a separate taxable dividend that became payable at that time; and (d) each person who held any of the issued shares of the class in respect of which the original dividend was paid is deemed (i) not to have received any portion of the original dividend, and (ii) to have received, at the time that any separate dividend determined under any of paragraphs (a) to (c) became payable, the proportion of that dividend that the number of shares of that class held by the person at the particular time is of the number of shares of that class outstanding at the particular time; for Part XIII, the separate dividend is deemed to be paid on the day that the election in respect of subsection 184(3) is made.",
     conditions := ["corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection 184(2) on an original dividend payable at a particular time", "corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for the Part III tax", "paragraph (b) applies to a part the corporation identifies in its election; that part is separate for all purposes of the Act only where the corporation has so elected in respect of it, otherwise it remains in the paragraph (c) taxable excess"],
     overrides := [
-      { kind := .exception, target := "184(2)", targetEncoded := true, words := "would, but for this subsection, be required to pay a tax under this Part", note := "eliminates Part III tax by recharacterizing excessive CDA election as separate taxable dividend" },
-      { kind := .deeming, target := "83(2)(a)", targetEncoded := false, words := "is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at the particular time;", note := "splits valid capital dividend portion into separate dividend" },
-      { kind := .deeming, target := "83(2)(a)", targetEncoded := false, words := "deemed to be the amount of a separate dividend that became payable immediately after the particular time;", note := "paragraph (b) separate dividend deeming for re-election of identified excess" },
-      { kind := .deeming, target := "89(1)", targetEncoded := false, words := "is deemed to be a separate taxable dividend that became payable at the particular time;", note := "recharacterizes remaining excess as separate taxable dividend" },
-      { kind := .deeming, target := "82(1)(a)", targetEncoded := false, words := "is deemed (i) not to have received any portion of the original dividend, and (ii) to have received,", note := "paragraph (d) shareholder pro-rata receipt deeming" },
-      { kind := .deeming, target := "212(2)", targetEncoded := false, words := "the separate dividend is deemed to be paid on the day that the election in respect of this subsection is made.", note := "paragraph (d) Part XIII deemed payment day" },
+      { kind := .deeming, target := "amount of a separate dividend", targetEncoded := false, words := "is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at the particular time;", note := "paragraph (a) treats the valid capital dividend or capital gains dividend portion as a separate dividend" },
+      { kind := .deeming, target := "amount of a separate dividend", targetEncoded := false, words := "deemed to be the amount of a separate dividend that became payable immediately after the particular time;", note := "paragraph (b) treats an identified excess portion as a separate dividend for election purposes and, conditionally, all purposes" },
+      { kind := .deeming, target := "separate taxable dividend", targetEncoded := false, words := "is deemed to be a separate taxable dividend that became payable at the particular time;", note := "paragraph (c) treats the excess not deemed under paragraph (b) as a taxable dividend" },
+      { kind := .deeming, target := "person who held issued shares of the class", targetEncoded := false, words := "is deemed (i) not to have received any portion of the original dividend,", note := "paragraph (d)(i) deems the relevant share holder not to receive the original dividend" },
+      { kind := .deeming, target := "proportion of each separate dividend", targetEncoded := false, words := "and (ii) to have received,", note := "paragraph (d)(ii) allocates each separate dividend to the relevant share holder based on the class shares held at the particular time" },
+      { kind := .deeming, target := "Part XIII payment date of each separate dividend", targetEncoded := false, words := "the separate dividend is deemed to be paid on the day that the election in respect of this subsection is made.", note := "paragraph (d), for Part XIII, deems each separate dividend paid on the election day" },
     ],
     quote := "If, in respect of an original dividend payable at a particular time, a corporation would, but for this subsection, be required to pay a tax under this Part in respect of an excess referred to in subsection (2), and the corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment in respect of the tax that would otherwise be payable under this Part, the following rules apply:",
     formula := none,
@@ -3623,55 +3623,54 @@ theorem combo_edge_15 : edgeExists rules "DIV-83-2.2" "83(2.1)" .exception = tru
 theorem combo_edge_16 : edgeExists rules "DIV-83-2.3" "83(2.1)" .exception = true := by decide
 theorem combo_edge_17 : edgeExists rules "DIV-83-2.4" "83(2.1)" .exception = true := by decide
 theorem combo_edge_18 : edgeExists rules "DIV-83-3.1B" "83(3)" .exception = true := by decide
-theorem combo_edge_19 : edgeExists rules "DIV-184-3" "184(2)" .exception = true := by decide
-theorem combo_edge_20 : edgeExists rules "DIV-184-4" "184(3)" .exception = true := by decide
-theorem combo_edge_21 : edgeExists rules "DIV-184-5" "184(4)" .exception = true := by decide
-theorem combo_edge_22 : edgeExists rules "DIV-184-5" "184(3)" .exception = true := by decide
-theorem combo_edge_23 : edgeExists rules "DIV-185.1-2" "185.1(1)" .exception = true := by decide
-theorem combo_edge_24 : edgeExists rules "DIV-185.1-2" "89(1)" .notwithstanding = true := by decide
-theorem combo_edge_25 : edgeExists rules "DIV-185.1-3" "185.1(2)" .exception = true := by decide
-theorem combo_edge_26 : edgeExists rules "DIV-185.1-4" "185.1(3)" .exception = true := by decide
-theorem combo_edge_27 : edgeExists rules "DIV-185.1-4" "185.1(2)" .exception = true := by decide
-theorem combo_edge_28 : edgeExists rules "DIV-112-2.01" "112(1)" .exception = true := by decide
-theorem combo_edge_29 : edgeExists rules "DIV-112-2.01" "112(2)" .exception = true := by decide
-theorem combo_edge_30 : edgeExists rules "DIV-112-2.03" "112(2.01)" .exception = true := by decide
-theorem combo_edge_31 : edgeExists rules "DIV-112-2.1" "112(1)" .exception = true := by decide
-theorem combo_edge_32 : edgeExists rules "DIV-112-2.2" "112(1)" .exception = true := by decide
-theorem combo_edge_33 : edgeExists rules "DIV-112-2.21" "112(2.2)" .exception = true := by decide
-theorem combo_edge_34 : edgeExists rules "DIV-112-2.3" "112(1)" .exception = true := by decide
-theorem combo_edge_35 : edgeExists rules "DIV-112-2.4" "112(1)" .exception = true := by decide
-theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .subjectTo = true := by decide
-theorem combo_edge_37 : edgeExists rules "DIV-112-3A" "112(5.5)" .subjectTo = true := by decide
-theorem combo_edge_38 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = true := by decide
-theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide
-theorem combo_edge_40 : edgeExists rules "DIV-112-3.01" "112(3)(b)" .exception = true := by decide
-theorem combo_edge_41 : edgeExists rules "DIV-112-3.3" "112(3.2)" .notwithstanding = true := by decide
-theorem combo_edge_42 : edgeExists rules "DIV-112-5" "112(5.2)" .subjectTo = true := by decide
-theorem combo_edge_43 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
-theorem combo_edge_44 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
-theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
-theorem combo_edge_46 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
-theorem combo_edge_47 : edgeExists rules "DIV-112-5.5" "112(3.01)" .exception = true := by decide
-theorem combo_edge_48 : edgeExists rules "DIV-112-5.5" "112(3.1)" .exception = true := by decide
-theorem combo_edge_49 : edgeExists rules "DIV-112-5.5" "112(3.11)" .exception = true := by decide
-theorem combo_edge_50 : edgeExists rules "DIV-112-5.5" "112(3.12)" .exception = true := by decide
-theorem combo_edge_51 : edgeExists rules "DIV-112-5.5" "112(3.2)" .exception = true := by decide
-theorem combo_edge_52 : edgeExists rules "DIV-112-5.5" "112(3.3)" .exception = true := by decide
-theorem combo_edge_53 : edgeExists rules "DIV-112-5.5" "112(3.31)" .exception = true := by decide
-theorem combo_edge_54 : edgeExists rules "DIV-112-5.5" "112(3.32)" .exception = true := by decide
-theorem combo_edge_55 : edgeExists rules "DIV-112-5.5" "112(4)" .exception = true := by decide
-theorem combo_edge_56 : edgeExists rules "DIV-112-5.5" "112(4.2)" .exception = true := by decide
-theorem combo_edge_57 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
-theorem combo_edge_58 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
-theorem combo_edge_59 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_60 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_61 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
-theorem combo_edge_62 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
-theorem combo_edge_63 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
-theorem combo_edge_64 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
-theorem combo_edge_65 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
-theorem combo_edge_66 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
-theorem combo_edge_67 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
+theorem combo_edge_19 : edgeExists rules "DIV-184-4" "184(3)" .exception = true := by decide
+theorem combo_edge_20 : edgeExists rules "DIV-184-5" "184(4)" .exception = true := by decide
+theorem combo_edge_21 : edgeExists rules "DIV-184-5" "184(3)" .exception = true := by decide
+theorem combo_edge_22 : edgeExists rules "DIV-185.1-2" "185.1(1)" .exception = true := by decide
+theorem combo_edge_23 : edgeExists rules "DIV-185.1-2" "89(1)" .notwithstanding = true := by decide
+theorem combo_edge_24 : edgeExists rules "DIV-185.1-3" "185.1(2)" .exception = true := by decide
+theorem combo_edge_25 : edgeExists rules "DIV-185.1-4" "185.1(3)" .exception = true := by decide
+theorem combo_edge_26 : edgeExists rules "DIV-185.1-4" "185.1(2)" .exception = true := by decide
+theorem combo_edge_27 : edgeExists rules "DIV-112-2.01" "112(1)" .exception = true := by decide
+theorem combo_edge_28 : edgeExists rules "DIV-112-2.01" "112(2)" .exception = true := by decide
+theorem combo_edge_29 : edgeExists rules "DIV-112-2.03" "112(2.01)" .exception = true := by decide
+theorem combo_edge_30 : edgeExists rules "DIV-112-2.1" "112(1)" .exception = true := by decide
+theorem combo_edge_31 : edgeExists rules "DIV-112-2.2" "112(1)" .exception = true := by decide
+theorem combo_edge_32 : edgeExists rules "DIV-112-2.21" "112(2.2)" .exception = true := by decide
+theorem combo_edge_33 : edgeExists rules "DIV-112-2.3" "112(1)" .exception = true := by decide
+theorem combo_edge_34 : edgeExists rules "DIV-112-2.4" "112(1)" .exception = true := by decide
+theorem combo_edge_35 : edgeExists rules "DIV-112-2.5" "112(2.4)" .subjectTo = true := by decide
+theorem combo_edge_36 : edgeExists rules "DIV-112-3A" "112(5.5)" .subjectTo = true := by decide
+theorem combo_edge_37 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = true := by decide
+theorem combo_edge_38 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide
+theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(b)" .exception = true := by decide
+theorem combo_edge_40 : edgeExists rules "DIV-112-3.3" "112(3.2)" .notwithstanding = true := by decide
+theorem combo_edge_41 : edgeExists rules "DIV-112-5" "112(5.2)" .subjectTo = true := by decide
+theorem combo_edge_42 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
+theorem combo_edge_43 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
+theorem combo_edge_44 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
+theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
+theorem combo_edge_46 : edgeExists rules "DIV-112-5.5" "112(3.01)" .exception = true := by decide
+theorem combo_edge_47 : edgeExists rules "DIV-112-5.5" "112(3.1)" .exception = true := by decide
+theorem combo_edge_48 : edgeExists rules "DIV-112-5.5" "112(3.11)" .exception = true := by decide
+theorem combo_edge_49 : edgeExists rules "DIV-112-5.5" "112(3.12)" .exception = true := by decide
+theorem combo_edge_50 : edgeExists rules "DIV-112-5.5" "112(3.2)" .exception = true := by decide
+theorem combo_edge_51 : edgeExists rules "DIV-112-5.5" "112(3.3)" .exception = true := by decide
+theorem combo_edge_52 : edgeExists rules "DIV-112-5.5" "112(3.31)" .exception = true := by decide
+theorem combo_edge_53 : edgeExists rules "DIV-112-5.5" "112(3.32)" .exception = true := by decide
+theorem combo_edge_54 : edgeExists rules "DIV-112-5.5" "112(4)" .exception = true := by decide
+theorem combo_edge_55 : edgeExists rules "DIV-112-5.5" "112(4.2)" .exception = true := by decide
+theorem combo_edge_56 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
+theorem combo_edge_57 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
+theorem combo_edge_58 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_59 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_60 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
+theorem combo_edge_61 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
+theorem combo_edge_62 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
+theorem combo_edge_63 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
+theorem combo_edge_64 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
+theorem combo_edge_65 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
+theorem combo_edge_66 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
 
 /-- Whole dollars as an amount, for golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n

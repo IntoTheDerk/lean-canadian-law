@@ -17,7 +17,8 @@ SEM = ROOT / "semantic"
 PROJECT = ROOT / ".lake/semantic-v2"
 RULES = ("CanadaWorkersBenefit", "CanadaWorkersBenefitAdvances",
          "CanadaWorkersBenefitCoordination", "CanadaWorkersBenefitFilingAndDeath",
-         "Labour", "HomicideCausation", "OasPensionEligibilityAmount")
+         "Labour", "HomicideCausation", "OasPensionEligibilityAmount",
+         "PartiesDefences")
 
 
 def read(path):
@@ -74,7 +75,8 @@ def prepare(project):
     snapshots = resolve(SEM, revision)
     project.mkdir(parents=True, exist_ok=False)
     files = ["lean-toolchain", "lake-manifest.json", "semantica.toml",
-             "CaLawSemantics.lean", "CaLaw/Rules.lean", "semantic/bindings.json"]
+             "CaLawSemantics.lean", "CaLaw/Rules.lean", "Rules/CriminalCode.lean",
+             "semantic/bindings.json"]
     files.extend(f"CaLaw/Rules/{name}.lean" for name in RULES)
     for name in files:
         (project / name).parent.mkdir(parents=True, exist_ok=True)
@@ -84,8 +86,12 @@ def prepare(project):
     lake = (ROOT / "lakefile.toml").read_text()
     if lake.count('defaultTargets = ["CaLaw"]') != 1:
         raise ValueError("review changed Lake defaults")
-    (project / "lakefile.toml").write_text(lake.replace('defaultTargets = ["CaLaw"]',
-                                                       'defaultTargets = ["CaLawSemantics"]'))
+    # The generated F6 pilot uses global names also defined by other adapters.
+    # Build its proof as a separate target so those names never share an import.
+    (project / "lakefile.toml").write_text(lake.replace(
+        'defaultTargets = ["CaLaw"]',
+        'defaultTargets = ["CaLawSemantics", "CaLaw.Semantics.CriminalPilot"]',
+    ))
     for name, raw in snapshots.items():
         path = project / "semantic/sources" / name
         path.parent.mkdir(parents=True, exist_ok=True)
