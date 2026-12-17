@@ -5,10 +5,26 @@
   "section": "535",
   "kind": "duty",
   "actor": "the justice",
-  "statement": "The justice must hold the requested preliminary inquiry into the qualifying charge and any other same-transaction indictable offence founded on evidence taken under this Part. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
+  "statement": "The justice must hold the requested preliminary inquiry into the qualifying charge in accordance with Part XVIII. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
-   "The accused is charged with an indictable offence punishable by 14 years or more of imprisonment, applying the maximum actually applicable to that accused; the accused is before a justice; and a preliminary inquiry is requested under subsection 536(4) or 536.1(3).",
-   "The other offence is indictable, concerns the same transaction, and is founded on facts disclosed by evidence taken under this Part."
+   "The accused is before a justice on an indictable charge punishable by at least 14 years of imprisonment applying the maximum legally applicable to the accused, and a preliminary inquiry is requested under subsection 536(4) or 536.1(3)."
+  ],
+  "overrides": [],
+  "defLinks": [],
+  "amounts": [],
+  "formula": null,
+  "quote": "If an accused who is charged with an indictable offence that is punishable by 14 years or more of imprisonment is before a justice and a request has been made for a preliminary inquiry under subsection 536(4) or 536.1(3), the justice shall, in accordance with this Part, inquire into the charge and any other indictable offence, in respect of the same transaction, founded on the facts that are disclosed by the evidence taken in accordance with this Part."
+ },
+ {
+  "id": "CC-535-OTHER",
+  "provision": "535",
+  "section": "535",
+  "kind": "duty",
+  "actor": "the justice",
+  "statement": "In the requested preliminary inquiry, the justice must also inquire into any other same-transaction indictable offence founded on facts disclosed by evidence taken in accordance with Part XVIII. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
+  "conditions": [
+   "The accused is before a justice on an indictable charge punishable by at least 14 years of imprisonment applying the maximum legally applicable to the accused, and a preliminary inquiry is requested under subsection 536(4) or 536.1(3).",
+   "The other offence is indictable, concerns the same transaction, and is founded on facts disclosed by evidence taken in accordance with Part XVIII."
   ],
   "overrides": [],
   "defLinks": [],
@@ -27,7 +43,9 @@
    "The accused is before a justice who is not a provincial court judge and is charged with an offence within a provincial court judge’s absolute jurisdiction under section 553."
   ],
   "overrides": [],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROVINCIAL-COURT-JUDGE"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "Where an accused is before a justice other than a provincial court judge charged with an offence over which a provincial court judge has absolute jurisdiction under section 553, the justice shall remand the accused to appear before a provincial court judge having jurisdiction in the territorial division in which the offence is alleged to have been committed."
@@ -38,9 +56,9 @@
   "section": "536",
   "kind": "duty",
   "actor": "the justice",
-  "statement": "The justice must put the accused to the statutory election among a provincial court judge without a jury and without a preliminary inquiry, a judge without a jury, and a judge and jury; failure to elect is deemed an election for judge and jury. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
+  "statement": "The justice must put the accused to the statutory election among a provincial court judge without a jury and without a preliminary inquiry, a judge without a jury, and a judge and jury. Failure to elect is deemed an election for judge and jury. On electing a judge without a jury or a court composed of a judge and jury, or on being deemed to have elected judge and jury, the accused has a preliminary inquiry only if the accused or prosecutor requests one. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
-   "The accused is before a justice and charged with an indictable offence punishable by 14 years or more, other than an offence listed in section 469; the information has been read."
+   "The accused is before a justice and charged with an indictable offence punishable by 14 years or more, other than an offence listed in section 469; the information has been read to the accused."
   ],
   "overrides": [
    {
@@ -51,7 +69,10 @@
     "targetEncoded": false
    }
   ],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROVINCIAL-COURT-JUDGE",
+   "CC-2-PROSECUTOR"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If an accused is before a justice, charged with an indictable offence that is punishable by 14 years or more of imprisonment, other than an offence listed in section 469, the justice shall, after the information has been read to the accused, put the accused to an election in the following words:"
@@ -62,9 +83,9 @@
   "section": "536",
   "kind": "duty",
   "actor": "the justice",
-  "statement": "The justice must put the accused to the statutory election among the listed modes; failure to elect is deemed an election for judge and jury. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
+  "statement": "The justice must put the accused to the statutory election among a provincial court judge without a jury, a judge without a jury, and a court composed of a judge and jury. Failure to elect is deemed an election for judge and jury. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
-   "The accused is before a justice and charged with an indictable offence other than an offence punishable by 14 years or more, a section 469 offence not punishable by 14 years or more, or a section 553 offence; the information has been read."
+   "The accused is before a justice and charged with an indictable offence other than an offence punishable by 14 years or more, a section 469 offence not punishable by 14 years or more, or a section 553 offence; the information has been read to the accused."
   ],
   "overrides": [
    {
@@ -75,7 +96,9 @@
     "targetEncoded": false
    }
   ],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROVINCIAL-COURT-JUDGE"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If an accused is before a justice, charged with an indictable offence — other than an offence that is punishable by 14 years or more of imprisonment, an offence listed in section 469 that is not punishable by 14 years or more of imprisonment or an offence over which a provincial court judge has absolute jurisdiction under section 553 —, the justice shall, after the information has been read to the accused, put the accused to an election in the following words:"
@@ -86,12 +109,14 @@
   "section": "536",
   "kind": "duty",
   "actor": "the justice",
-  "statement": "After a provincial-court-judge election, the justice must endorse it; a non-judge justice remands the accused to plead before a judge with territorial jurisdiction, while a provincial court judge calls for a plea and, absent a guilty plea, tries the charge or fixes trial. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
+  "statement": "After the accused elects trial by a provincial court judge, the justice must record the election on the information. A justice who is not a provincial court judge remands the accused to appear and plead before a provincial court judge having jurisdiction in the territorial division where the offence is alleged to have been committed. A provincial court judge calls for the plea and, if the accused does not plead guilty, proceeds with the trial or sets a time for it. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
    "The accused elects trial by a provincial court judge."
   ],
   "overrides": [],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROVINCIAL-COURT-JUDGE"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "Where an accused elects to be tried by a provincial court judge, the justice shall endorse on the information a record of the election and shall"
@@ -104,18 +129,21 @@
   "actor": "the justice",
   "statement": "On a qualifying request, the justice must hold a preliminary inquiry into the charge, subject to section 577. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
-   "The accused elected judge-alone or judge-and-jury trial, did not elect, or is deemed to have elected under paragraph 565(1)(a), or is charged with a section 469 offence punishable by 14 years or more; the accused or prosecutor requests at the election or within the period fixed by court rules under section 482 or 482.1, or by the justice if there are none."
+   "The accused meets either route. The election route requires an accused referred to in subsection 536(2) who elects judge-alone or judge-and-jury trial, does not elect when put to the election, or is deemed under paragraph 565(1)(a) to elect judge and jury. The other route requires a section 469 charge punishable by 14 years or more.",
+   "The accused or prosecutor makes the request at that time or within the period set by court rules under section 482 or 482.1, or set by the justice if there are no such rules."
   ],
   "overrides": [
    {
     "kind": "subjectTo",
     "target": "577",
     "words": "subject to section 577",
-    "note": "Attorney General direction is outside this child.",
+    "note": "The indictment authority is encoded separately in Jury Indictment Preferral.",
     "targetEncoded": false
    }
   ],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROSECUTOR"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If an accused referred to in subsection (2) elects to be tried by a judge without a jury or by a court composed of a judge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court composed of a judge and jury, or if an accused is charged with an offence listed in section 469 that is punishable by 14 years or more of imprisonment, the justice shall, subject to section 577, on the request of the accused or the prosecutor made at that time or within the period fixed by rules of court made under section 482 or 482.1 or, if there are no such rules, by the justice, hold a preliminary inquiry into the charge."
@@ -131,7 +159,9 @@
    "The accused falls within subsection 536(2) and elects judge-alone or judge-and-jury, does not elect, or is deemed to have elected under paragraph 565(1)(a)."
   ],
   "overrides": [],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROSECUTOR"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If an accused referred to in subsection (2) elects to be tried by a judge without a jury or by a court composed of a judge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court composed of a judge and jury, the justice shall endorse on the information and, if the accused is in custody, on the warrant of remand, a statement showing"
@@ -147,7 +177,9 @@
    "The accused is before a justice and charged with a section 469 offence punishable by 14 years or more."
   ],
   "overrides": [],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROSECUTOR"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If an accused is before a justice, charged with an offence listed in section 469 that is punishable by 14 years or more of imprisonment, the justice shall endorse on the information and, if the accused is in custody, on the warrant of remand, a statement showing whether the accused or the prosecutor has requested that a preliminary inquiry be held."
@@ -179,7 +211,9 @@
    "Two or more persons are jointly charged in one information and at least one makes a subsection (4) request."
   ],
   "overrides": [],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If two or more persons are jointly charged in an information and one or more of them make a request for a preliminary inquiry under subsection (4), a preliminary inquiry must be held with respect to all of them."
@@ -206,7 +240,7 @@
   "section": "536",
   "kind": "power",
   "actor": "a justice having jurisdiction in the province",
-  "statement": "Before evidence begins at a preliminary inquiry, any justice with jurisdiction in the province where the offence is alleged may act for subsection (4). Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
+  "statement": "Before evidence begins at a preliminary inquiry, any justice with jurisdiction in the province in which the offence is alleged to have been committed has jurisdiction for subsection (4). Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
    "The justice before whom the inquiry is or will be held has not begun taking evidence."
   ],
@@ -240,7 +274,7 @@
   "actor": "the judge or justice of the peace",
   "statement": "The judge or justice of the peace must put the accused to the statutory election between judge-alone and judge-and-jury trial; failure to elect is deemed judge-and-jury election, and an inquiry occurs only if the accused or prosecutor requests it. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
-   "The accused is before a Nunavut judge or justice of the peace, charged with an indictable offence punishable by 14 years or more other than an offence mentioned in section 469; the information has been read."
+   "The accused is before a Nunavut judge or justice of the peace, charged with an indictable offence punishable by 14 years or more other than an offence mentioned in section 469; the information has been read to the accused."
   ],
   "overrides": [
    {
@@ -251,7 +285,9 @@
     "targetEncoded": false
    }
   ],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROSECUTOR"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If an accused is before a judge or justice of the peace, charged with an indictable offence that is punishable by 14 years or more of imprisonment, other than an offence mentioned in section 469, the judge or justice of the peace shall, after the information has been read to the accused, put the accused to an election in the following words:"
@@ -264,7 +300,7 @@
   "actor": "the judge or justice of the peace",
   "statement": "The judge or justice of the peace must put the accused to the statutory judge-alone or judge-and-jury election; failure to elect is deemed judge-and-jury election. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
-   "The accused is before a Nunavut judge or justice of the peace, charged with an indictable offence other than one punishable by 14 years or more, a section 469 offence not punishable by 14 years or more, or a section 553 offence; the information has been read."
+   "The accused is before a Nunavut judge or justice of the peace, charged with an indictable offence other than one punishable by 14 years or more, a section 469 offence not punishable by 14 years or more, or a section 553 offence; the information has been read to the accused."
   ],
   "overrides": [
    {
@@ -288,18 +324,21 @@
   "actor": "the justice or judge",
   "statement": "On a qualifying request, the justice or judge must hold a preliminary inquiry into the charge, subject to section 577. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
-   "The subsection (2) accused elects judge-alone or judge-and-jury, does not elect, or is deemed judge-and-jury under paragraph 565(1)(a), or is charged with a section 469 offence punishable by 14 years or more; the accused or prosecutor requests at that time or within the period fixed by rules under section 482 or 482.1, or by the judge or justice if none exist."
+   "The accused meets either route. The election route requires an accused referred to in subsection 536.1(2) who elects judge-alone or judge-and-jury trial, does not elect when put to the election, or is deemed under paragraph 565(1)(a) to elect judge and jury. The other route requires a section 469 charge punishable by 14 years or more.",
+   "The accused or prosecutor makes the request at that time or within the period set by court rules under section 482 or 482.1, or set by the judge or justice if there are no such rules."
   ],
   "overrides": [
    {
     "kind": "subjectTo",
     "target": "577",
     "words": "subject to section 577",
-    "note": "Attorney General direction is outside this child.",
+    "note": "The indictment authority is encoded separately in Jury Indictment Preferral.",
     "targetEncoded": false
    }
   ],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROSECUTOR"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If an accused referred to in subsection (2) elects to be tried by a judge without a jury or by a court composed of a judge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court composed of a judge and jury or if an accused is charged with an offence listed in section 469 that is punishable by 14 years or more of imprisonment, the justice or judge shall, subject to section 577, on the request of the accused or the prosecutor made at that time or within the period fixed by rules of court made under section 482 or 482.1 or, if there are no such rules, by the judge or justice, hold a preliminary inquiry into the charge."
@@ -315,7 +354,9 @@
    "The accused falls within subsection 536.1(2) and elects judge-alone or judge-and-jury, does not elect, or is deemed to have elected under paragraph 565(1)(a)."
   ],
   "overrides": [],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROSECUTOR"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If an accused referred to in subsection (2) elects to be tried by a judge without a jury or by a court composed of a judge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court composed of a judge and jury, the justice or judge shall endorse on the information and, if the accused is in custody, on the warrant of remand, a statement showing"
@@ -325,13 +366,15 @@
   "provision": "536.1(4.01)",
   "section": "536.1",
   "kind": "duty",
-  "actor": "the justice or judge",
+  "actor": "the justice or judge (English wording)",
   "statement": "The justice or judge must endorse the information and any custody remand warrant to show whether the accused or prosecutor requested an inquiry. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
    "The accused is before a Nunavut judge or justice of the peace and charged with a section 469 offence punishable by 14 years or more."
   ],
   "overrides": [],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PROSECUTOR"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If an accused is before a judge or justice of the peace, charged with an offence listed in section 469 that is punishable by 14 years or more of imprisonment, the justice or judge shall endorse on the information and, if the accused is in custody, on the warrant of remand, a statement showing whether the accused or the prosecutor has requested that a preliminary inquiry be held."
@@ -363,7 +406,9 @@
    "Two or more persons are jointly charged in one information and at least one makes a subsection (3) request."
   ],
   "overrides": [],
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
   "amounts": [],
   "formula": null,
   "quote": "If two or more persons are jointly charged in an information and one or more of them make a request for a preliminary inquiry under subsection (3), a preliminary inquiry must be held with respect to all of them."
@@ -374,7 +419,7 @@
   "section": "536.1",
   "kind": "duty",
   "actor": "the justice of the peace or judge",
-  "statement": "If no inquiry is requested, a justice of the peace remands the accused to plead before a judge; a judge calls for a plea and, absent a guilty plea, tries a judge-alone case or fixes trial, and fixes trial for judge-and-jury election. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
+  "statement": "If no inquiry is requested and the accused is before a justice of the peace, the justice of the peace must remand the accused to appear and plead before a judge. If the accused is before a judge and elects trial by a judge without a jury, the judge must call for the plea and, if the accused does not plead guilty, proceed with trial or fix a time for it. If the accused is before a judge and actually or by deeming elects trial by a court composed of a judge and jury, the judge must fix a time for trial. Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.",
   "conditions": [
    "No request for a preliminary inquiry is made under subsection (3)."
   ],
