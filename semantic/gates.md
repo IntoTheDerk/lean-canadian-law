@@ -66,7 +66,7 @@ python3 -m unittest discover -s tests -p 'test_semantic_*.py'
 
 ## Remaining Criminal Code blocks
 
-The 73 modules ending in `Meaning` contain 2,297 correspondence theorems.
+The 82 modules ending in `Meaning` contain 2,512 correspondence theorems.
 Each [binding](bindings.json) names its evaluator and reference. Look up
 the binding ID in [targets](targets.json) for its block and rule, since
 the same rule ID can occur in more than one block.
@@ -74,11 +74,11 @@ the same rule ID can occur in more than one block.
 * 256 compare the generated typed condition on a case with a proposition
   over the underlying facts and numeric fields. These use the generated
   rule directly, including its thresholds, negations and alternatives.
-* 457 evaluate named findings on a particular reading of the rule's
+* 490 evaluate named findings on a particular reading of the rule's
   statement. The evaluator checks the generated statement and rule kind
   before following a decision tree. The proposition expresses the same
   reading. Some cover only an included example or a particular branch.
-* 1,584 check the listed prose premises against findings keyed by the
+* 1,766 check the listed prose premises against findings keyed by the
   exact condition text. Read each premise as a whole. A finding about
   considering a factor means the factor was considered when applicable.
   It does not require the factor to favour the decision. The usual test

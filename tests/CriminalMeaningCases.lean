@@ -9189,3 +9189,863 @@ import CaLaw.Semantics.Adapters
 -- calaw-cc-sch-xxv-nu-gate
 #guard CaLaw.Semantics.UndertakingsContinuityMeaning.CC_SCH_XXV_NU.evaluate { p1 := true } == true
 #guard CaLaw.Semantics.UndertakingsContinuityMeaning.CC_SCH_XXV_NU.evaluate { p1 := false } == false
+
+-- calaw-cc-696.8-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_8.evaluate { hasCommission := true, hasApplicant := false, hasPotentialApplicant := true, hasAnywhereInCanada := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_8.evaluate { hasCommission := false, hasApplicant := false, hasPotentialApplicant := false, hasAnywhereInCanada := false } == false
+
+-- calaw-cc-696.81-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_81.evaluate { hasCommission := true, hasWebsiteMandate := true, hasPublicMandateAndMiscarriageInformation := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_81.evaluate { hasCommission := false, hasWebsiteMandate := false, hasPublicMandateAndMiscarriageInformation := false } == false
+
+-- calaw-cc-696.82-1-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_82_1.evaluate { hasCommission := true, hasCarryingOutMandate := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_82_1.evaluate { hasCommission := false, hasCarryingOutMandate := false } == false
+
+-- calaw-cc-696.82-2-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_82_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_82_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-696.83-1-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_83_1.evaluate { hasCommission := true, hasPolicyForWorkOrManagement := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_83_1.evaluate { hasCommission := false, hasPolicyForWorkOrManagement := false } == false
+
+-- calaw-cc-696.83-2-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_83_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_83_2.evaluate { p1 := false } == false
+
+-- calaw-cc-696.83-3-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_83_3.evaluate { hasCommission := true, hasAdoptedPolicy := true, hasWebsitePublication := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_83_3.evaluate { hasCommission := false, hasAdoptedPolicy := false, hasWebsitePublication := false } == false
+
+-- calaw-cc-696.83-4-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_83_4.evaluate { hasCommissionPolicy := true, hasStatutoryInstrumentsActInquiry := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_83_4.evaluate { hasCommissionPolicy := false, hasStatutoryInstrumentsActInquiry := false } == false
+
+-- calaw-cc-696.84-1-a-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_a.evaluate { p1 := false } == false
+
+-- calaw-cc-696.84-1-a.1-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_a_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_a_1.evaluate { p1 := false } == false
+
+-- calaw-cc-696.84-1-b-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_b.evaluate { p1 := false } == false
+
+-- calaw-cc-696.84-1-c-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_c.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_c.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-696.84-1-d-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_d.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_1_d.evaluate { p1 := false } == false
+
+-- calaw-cc-696.84-2-a-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_2_a.evaluate { hasApplicantInNeed := true, hasCommunityServiceReferral := false, hasCommunityServiceAccessAssistance := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_2_a.evaluate { hasApplicantInNeed := false, hasCommunityServiceReferral := false, hasCommunityServiceAccessAssistance := false } == false
+
+-- calaw-cc-696.84-2-b-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_2_b.evaluate { hasApplicantInNeed := true, hasTranslation := false, hasInterpretation := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_2_b.evaluate { hasApplicantInNeed := false, hasTranslation := false, hasInterpretation := false } == false
+
+-- calaw-cc-696.84-2-c-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_2_c.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_2_c.evaluate { p1 := false } == false
+
+-- calaw-cc-696.84-2-d-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_2_d.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_84_2_d.evaluate { p1 := false } == false
+
+-- calaw-cc-696.85-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_85.evaluate { hasCommissionOrEmployee := true, hasHandlesInformationOrDocuments := true, hasApplicableSecurityProcedures := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_85.evaluate { hasCommissionOrEmployee := false, hasHandlesInformationOrDocuments := false, hasApplicableSecurityProcedures := false } == false
+
+-- calaw-cc-696.86-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_86.evaluate { hasNecessaryStaff := true, hasAppointmentUnderPublicServiceEmploymentAct := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_86.evaluate { hasNecessaryStaff := false, hasAppointmentUnderPublicServiceEmploymentAct := false } == false
+
+-- calaw-cc-696.87-1-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_87_1.evaluate { hasFiscalYearEnded := true, hasChiefCommissioner := true, hasReportToMinisterWithinFiveMonths := true, hasRequiredContents := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_87_1.evaluate { hasFiscalYearEnded := false, hasChiefCommissioner := false, hasReportToMinisterWithinFiveMonths := false, hasRequiredContents := false } == false
+
+-- calaw-cc-696.87-2-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_87_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_87_2.evaluate { p1 := false } == false
+
+-- calaw-cc-696.87-3-gate
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_87_3.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsCommissionOperationsMeaning.CC_696_87_3.evaluate { p1 := false } == false
+
+-- calaw-cc-433-a-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_433_a.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_433_a.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-433-b-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_433_b.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_433_b.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-433-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_433.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_433.evaluate { p1 := false } == false
+
+-- calaw-cc-434-offence-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_434_OFFENCE.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_434_OFFENCE.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-434-penalty-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_434_PENALTY.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_434_PENALTY.evaluate { p1 := false } == false
+
+-- calaw-cc-434.1-offence-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_434_dot_1_OFFENCE.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_434_dot_1_OFFENCE.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-434.1-penalty-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_434_dot_1_PENALTY.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_434_dot_1_PENALTY.evaluate { p1 := false } == false
+
+-- calaw-cc-435-1-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_435_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_435_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-435-1-a-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_435_1_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_435_1_a.evaluate { p1 := false } == false
+
+-- calaw-cc-435-1-b-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_435_1_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_435_1_b.evaluate { p1 := false } == false
+
+-- calaw-cc-435-2-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_435_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_435_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-436-1-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_1.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_1.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
+-- calaw-cc-436-1-a-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_1_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_1_a.evaluate { p1 := false } == false
+
+-- calaw-cc-436-1-b-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_1_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_1_b.evaluate { p1 := false } == false
+
+-- calaw-cc-436-2-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-436.1-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_dot_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_dot_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-436.1-a-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_dot_1_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_dot_1_a.evaluate { p1 := false } == false
+
+-- calaw-cc-436.1-b-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_dot_1_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_436_dot_1_b.evaluate { p1 := false } == false
+
+-- calaw-cc-437-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_437.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_437.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-437-a-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_437_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_437_a.evaluate { p1 := false } == false
+
+-- calaw-cc-437-b-gate
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_437_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcArsonFalseAlarmsMeaning.CC_437_b.evaluate { p1 := false } == false
+
+-- calaw-aea-709-1-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_709_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_709_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-aea-709-2-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_709_2.evaluate { hasDecisionUnder709_1 := true, hasRelatedTrial := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_709_2.evaluate { hasDecisionUnder709_1 := false, hasRelatedTrial := false } == false
+
+-- calaw-aea-710-1-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_710_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_710_1.evaluate { p1 := false } == false
+
+-- calaw-aea-710-2-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_710_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_710_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-aea-711-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_711.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_711.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
+-- calaw-aea-712-1-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_712_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_712_1.evaluate { p1 := false } == false
+
+-- calaw-aea-712-2-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_712_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_712_2.evaluate { p1 := false } == false
+
+-- calaw-aea-713-1-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_713_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_713_1.evaluate { p1 := false } == false
+
+-- calaw-aea-713-1-saving-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_713_1_saving.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_713_1_saving.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-aea-713-2-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_713_2.evaluate { hasCommissionOrder := true, hasReturnOfficerSpecified := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_713_2.evaluate { hasCommissionOrder := false, hasReturnOfficerSpecified := false } == false
+
+-- calaw-aea-713.1-gate
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_713p1.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CcAttendanceEvidenceAMeaning.aea_713p1.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-745.6-1-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-1-a-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1_a.evaluate { p1 := false } == false
+
+-- calaw-cc-745.6-1-a.1-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1_a_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1_a_1.evaluate { p1 := false } == false
+
+-- calaw-cc-745.6-1-b-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1_b.evaluate { p1 := false } == false
+
+-- calaw-cc-745.6-1-c-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1_c.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_1_c.evaluate { p1 := false } == false
+
+-- calaw-cc-745.6-2-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.1-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.2-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.2-a-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_2_a.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_2_a.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.2-b-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_2_b.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_2_b.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.3-saving-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_3_SAVING.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_3_SAVING.evaluate { p1 := false } == false
+
+-- calaw-cc-745.6-2.3-window-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_3_WINDOW.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_3_WINDOW.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.4-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_4.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_4.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-745.6-2.5-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_5.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_5.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.5-a-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_5_a.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_5_a.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.5-b-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_5_b.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_5_b.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.6-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_6.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_6.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
+-- calaw-cc-745.6-2.7-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_7.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_7.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-2.8-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_8.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_2_8.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.6-3-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3.evaluate { hasCoveredReviewSection := true, hasDesignatedRegionalAuthority := true, hasRepealedParagraphC := false } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3.evaluate { hasCoveredReviewSection := false, hasDesignatedRegionalAuthority := false, hasRepealedParagraphC := false } == false
+
+-- calaw-cc-745.6-3-a-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_a.evaluate { p1 := false } == false
+
+-- calaw-cc-745.6-3-b-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_b.evaluate { p1 := false } == false
+
+-- calaw-cc-745.6-3-d-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_d.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_d.evaluate { p1 := false } == false
+
+-- calaw-cc-745.6-3-e-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_e.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_e.evaluate { p1 := false } == false
+
+-- calaw-cc-745.6-3-f-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_f.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_6_3_f.evaluate { p1 := false } == false
+
+-- calaw-cc-745.61-1-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.61-1-a-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_1_a.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_1_a.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.61-1-b-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_1_b.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_1_b.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.61-1-c-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_1_c.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_1_c.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.61-2-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745.61-3-a-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_3_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_3_a.evaluate { p1 := false } == false
+
+-- calaw-cc-745.61-3-b-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_3_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_3_b.evaluate { p1 := false } == false
+
+-- calaw-cc-745.61-4-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_4.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_4.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-745.61-5-gate
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_5.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcParoleIneligibilityReviewApplicationMeaning.CC_745_61_5.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-1-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_1.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-2-a-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_a.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-2-a.1-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_ap1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_ap1.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-2-a.2-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_ap2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_ap2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-742.3-2-a.3-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_ap3.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_ap3.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-2-b-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_b.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-2-c-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_c.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_c.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-2-d-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_d.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_d.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-2-e-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_e.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_e.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-742.3-2-f-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_f.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_2_f.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-742.3-3-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_3.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_3.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-4-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_4.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_4.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-5-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_5.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_5.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-6-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_6.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_6.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-7-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_7.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_7.evaluate { p1 := false } == false
+
+-- calaw-cc-742.3-8-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_8.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_8.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-742.3-9-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_9.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_9.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-742.3-10-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_10.evaluate { hasGovernorInCouncil := true, hasBodilySubstancePrescription := false, hasDesignationsOrSpecifications := false, hasDestructionPeriod := false, hasOtherAuthorizedSamplingMatter := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p3_10.evaluate { hasGovernorInCouncil := false, hasBodilySubstancePrescription := false, hasDesignationsOrSpecifications := false, hasDestructionPeriod := false, hasOtherAuthorizedSamplingMatter := false } == false
+
+-- calaw-cc-742.31-1-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-742.31-2-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_2.evaluate { p1 := false } == false
+
+-- calaw-cc-742.31-3-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_3.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_3.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-742.31-4-gate
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_4.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_4.evaluate { p1 := false } == false
+
+-- calaw-cc-743-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.1-1-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.1-2-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.1-3-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
+-- calaw-cc-743.1-3.1-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.1-4-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_4.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_4.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.1-5-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-743.1-5-reduced-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5_REDUCED.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5_REDUCED.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-743.1-6-penitentiary-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_6_PENITENTIARY.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_6_PENITENTIARY.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.2-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_2.evaluate { p1 := false } == false
+
+-- calaw-cc-743.21-1-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.21-2-a-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_A.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_A.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.21-2-b-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_B.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_B.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.3-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_3.evaluate { hasSentenceOfImprisonment := true, hasInstitutionOfSentence := true, hasApplicableEnactmentsAndRules := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_3.evaluate { hasSentenceOfImprisonment := false, hasInstitutionOfSentence := false, hasApplicableEnactmentsAndRules := false } == false
+
+-- calaw-cc-743.5-1-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_1.evaluate { p1 := false } == false
+
+-- calaw-cc-743.5-2-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.5-3-a-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_A.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_A.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-743.5-3-b-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_B.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_B.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
+-- calaw-cc-743.6-1-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
+-- calaw-cc-743.6-1.1-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-743.6-1.2-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_2.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_2.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-743.6-2-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_2.evaluate { p1 := false } == false
+
+-- calaw-cc-744-arrest-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_ARREST.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_ARREST.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-744-convey-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_CONVEY.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_CONVEY.evaluate { p1 := false } == false
+
+-- calaw-cc-744-deliver-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_DELIVER.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_DELIVER.evaluate { p1 := false } == false
+
+-- calaw-cc-744-receipt-gate
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_RECEIPT.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_RECEIPT.evaluate { p1 := false } == false
+
+-- calaw-cc-574-1-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1.evaluate { p1 := false } == false
+
+-- calaw-cc-574-1-a-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_a.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_a.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-574-1-b-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_b.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_b.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-574-1.1-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_1.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_1.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-574-1.2-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_2.evaluate { p1 := false } == false
+
+-- calaw-cc-574-2-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-574-2-other-province-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2_OTHER_PROVINCE.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2_OTHER_PROVINCE.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-574-3-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_3.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_3.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-576-1-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_1.evaluate { hasIndictment := true, hasProposedPreferral := true, hasAuthorizedUnderCode := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_1.evaluate { hasIndictment := false, hasProposedPreferral := false, hasAuthorizedUnderCode := false } == false
+
+-- calaw-cc-576-2-criminal-information-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_CRIMINAL_INFORMATION.evaluate { hasHistoricalCriminalInformation := true, hasLaying := false, hasGranting := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_CRIMINAL_INFORMATION.evaluate { hasHistoricalCriminalInformation := false, hasLaying := false, hasGranting := false } == false
+
+-- calaw-cc-576-2-grand-jury-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_GRAND_JURY.evaluate { hasBillOfIndictment := true, hasPreferralBeforeGrandJury := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_GRAND_JURY.evaluate { hasBillOfIndictment := false, hasPreferralBeforeGrandJury := false } == false
+
+-- calaw-cc-576-3-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_3.evaluate { hasTrialOnCoronersInquisition := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_3.evaluate { hasTrialOnCoronersInquisition := false } == false
+
+-- calaw-cc-577-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577.evaluate { p1 := false } == false
+
+-- calaw-cc-577-a-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_a.evaluate { p1 := false } == false
+
+-- calaw-cc-577-b-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_b.evaluate { p1 := false } == false
+
+-- calaw-cc-578-1-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-578-1-a-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_a.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_a.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-578-1-b-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_b.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_b.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-578-2-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_2.evaluate { p1 := false } == false
+
+-- calaw-cc-579-1-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1.evaluate { p1 := false } == false
+
+-- calaw-cc-579-1-entry-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_ENTRY.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_ENTRY.evaluate { p1 := false } == false
+
+-- calaw-cc-579-1-effect-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_EFFECT.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_EFFECT.evaluate { p1 := false } == false
+
+-- calaw-cc-579-2-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-579-2-late-notice-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2_LATE_NOTICE.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2_LATE_NOTICE.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-579.001-1-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-579.001-2-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2.evaluate { p1 := false } == false
+
+-- calaw-cc-579.001-2-effect-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2_EFFECT.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2_EFFECT.evaluate { p1 := false } == false
+
+-- calaw-cc-579.001-3-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-579.001-3-a-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_a.evaluate { p1 := false } == false
+
+-- calaw-cc-579.001-3-b-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_b.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_b.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-579.001-4-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_4.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_4.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-579.001-5-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_5.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_5.evaluate { p1 := false } == false
+
+-- calaw-cc-579.01-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_01.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_01.evaluate { p1 := false } == false
+
+-- calaw-cc-579.1-1-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_1.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_1.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
+-- calaw-cc-579.1-2-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_2.evaluate { p1 := false } == false
+
+-- calaw-cc-580-gate
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_580.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_580.evaluate { p1 := false } == false
+
+-- calaw-cc-745-62-1-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_1.evaluate { hasApplicant := false, hasAttorneyGeneral := true, hasDeterminationOrDecisionUnder745_61 := true, hasQuestionOfLaw := false, hasQuestionOfFact := false, hasMixedQuestion := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_1.evaluate { hasApplicant := false, hasAttorneyGeneral := false, hasDeterminationOrDecisionUnder745_61 := false, hasQuestionOfLaw := false, hasQuestionOfFact := false, hasMixedQuestion := false } == false
+
+-- calaw-cc-745-62-2-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_2.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_2.evaluate { p1 := false } == false
+
+-- calaw-cc-745-62-3-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_3.evaluate { hasAppealFrom745_61 := true, hasProvisions673Through696 := true, hasWithRequiredModifications := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_3.evaluate { hasAppealFrom745_61 := false, hasProvisions673Through696 := false, hasWithRequiredModifications := false } == false
+
+-- calaw-cc-745-63-1-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1.evaluate { p1 := false } == false
+
+-- calaw-cc-745-63-1-1-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1_1.evaluate { p1 := false } == false
+
+-- calaw-cc-745-63-3-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_3.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_3.evaluate { p1 := false } == false
+
+-- calaw-cc-745-63-4-a-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_a.evaluate { p1 := false } == false
+
+-- calaw-cc-745-63-4-b-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_b.evaluate { p1 := false } == false
+
+-- calaw-cc-745-63-4-c-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_c.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_c.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745-63-5-a-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_a.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_a.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745-63-5-b-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_b.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_b.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745-63-6-a-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_a.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_a.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-745-63-6-b-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_b.evaluate { p1 := false } == false
+
+-- calaw-cc-745-63-7-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_7.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_7.evaluate { p1 := false } == false
+
+-- calaw-cc-745-63-8-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_8.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_8.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-745-64-1-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1.evaluate { hasAppropriateChiefJustice := true, hasRulesRequiredUnder745_6To745_63 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1.evaluate { hasAppropriateChiefJustice := false, hasRulesRequiredUnder745_6To745_63 := false } == false
+
+-- calaw-cc-745-64-1-1-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1_1.evaluate { hasRulesUnderSubsectionOne := true, hasStatutoryInstrumentsActInquiry := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1_1.evaluate { hasRulesUnderSubsectionOne := false, hasStatutoryInstrumentsActInquiry := false } == false
+
+-- calaw-cc-745-64-2-gate
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_2.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_2.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-785-clerk-of-appeal-court-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_CLERK_OF_APPEAL_COURT.evaluate { hasPartXXVII := true, hasLocalClerkOfAppealCourt := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_CLERK_OF_APPEAL_COURT.evaluate { hasPartXXVII := false, hasLocalClerkOfAppealCourt := false } == false
+
+-- calaw-cc-785-informant-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMANT.evaluate { hasPartXXVII := true, hasLaysInformation := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMANT.evaluate { hasPartXXVII := false, hasLaysInformation := false } == false
+
+-- calaw-cc-785-information-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMATION.evaluate { hasPartXXVII := true, hasCountInInformation := false, hasComplaint := true, hasJusticeAuthorizedToOrderUnderFederalLaw := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMATION.evaluate { hasPartXXVII := false, hasCountInInformation := false, hasComplaint := false, hasJusticeAuthorizedToOrderUnderFederalLaw := false } == false
+
+-- calaw-cc-785-order-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_ORDER.evaluate { hasPartXXVII := true, hasMoneyOrder := false, hasOtherOrder := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_ORDER.evaluate { hasPartXXVII := false, hasMoneyOrder := false, hasOtherOrder := false } == false
+
+-- calaw-cc-785-proceedings-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROCEEDINGS.evaluate { hasPartXXVII := true, hasPunishableSummarilyUnderFederalLaw := false, hasJusticeAuthorizedToMakeOrderUnderFederalLaw := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROCEEDINGS.evaluate { hasPartXXVII := false, hasPunishableSummarilyUnderFederalLaw := false, hasJusticeAuthorizedToMakeOrderUnderFederalLaw := false } == false
+
+-- calaw-cc-785-prosecutor-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROSECUTOR.evaluate { hasPartXXVII := true, hasAttorneyGeneral := false, hasRepresentativeOfAttorneyGeneral := false, hasAttorneyGeneralIntervenes := false, hasInformant := false, hasRepresentativeOfInformant := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROSECUTOR.evaluate { hasPartXXVII := false, hasAttorneyGeneral := false, hasRepresentativeOfAttorneyGeneral := false, hasAttorneyGeneralIntervenes := false, hasInformant := false, hasRepresentativeOfInformant := false } == false
+
+-- calaw-cc-785-sentence-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SENTENCE.evaluate { hasPartXXVII := true, hasListedDeclaration := false, hasListedOrder := false, hasListedDisposition := false, hasOtherListedSentenceCategory := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SENTENCE.evaluate { hasPartXXVII := false, hasListedDeclaration := false, hasListedOrder := false, hasListedDisposition := false, hasOtherListedSentenceCategory := false } == false
+
+-- calaw-cc-785-summary-conviction-court-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SUMMARY_CONVICTION_COURT.evaluate { hasTerritorialJurisdiction := true, hasExpressGrantToPerson := false, hasExpressGrantToAnyone := false, hasJustice := false, hasProvincialCourtJudge := true, hasGrantToMultipleJustices := false } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SUMMARY_CONVICTION_COURT.evaluate { hasTerritorialJurisdiction := false, hasExpressGrantToPerson := false, hasExpressGrantToAnyone := false, hasJustice := false, hasProvincialCourtJudge := false, hasGrantToMultipleJustices := false } == false
+
+-- calaw-cc-785-trial-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_TRIAL.evaluate { hasPartXXVII := true, hasComplaintHearing := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_TRIAL.evaluate { hasPartXXVII := false, hasComplaintHearing := false } == false
+
+-- calaw-cc-786-1-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-786-2-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
+-- calaw-cc-786-2-legacy-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2_LEGACY.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2_LEGACY.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
+-- calaw-cc-787-1-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-787-2-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-788-1-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_1.evaluate { p1 := false } == false
+
+-- calaw-cc-788-2-a-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_a.evaluate { p1 := false } == false
+
+-- calaw-cc-788-2-b-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_b.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_b.evaluate { p1 := false } == false
+
+-- calaw-cc-788-2-c-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_c.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_c.evaluate { p1 := false } == false
+
+-- calaw-cc-789-1-a-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_a.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_a.evaluate { p1 := false } == false
+
+-- calaw-cc-789-1-b-multiple-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_MULTIPLE.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_MULTIPLE.evaluate { p1 := false } == false
+
+-- calaw-cc-789-1-b-counts-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_COUNTS.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_COUNTS.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-789-2-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-790-1-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_1.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_1.evaluate { p1 := false } == false
+
+-- calaw-cc-790-2-trial-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_TRIAL.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_TRIAL.evaluate { p1 := false } == false
+
+-- calaw-cc-790-2-after-gate
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.evaluate { p1 := false, p2 := false } == false

@@ -17,6 +17,7 @@ def rule_CC_794_1 : Rule :=
     actor := "the drafter of the information or the authority evaluating it",
     statement := "An information governed by Part XXVII need not set out or negative, as the case may be, an exception, exemption, proviso, excuse or qualification prescribed by law. The French lists exception, exemption, limitation, excuse and réserve. The clause concerns the content of the information and leaves any substantive defence or burden to its applicable law. A case turning on a difference between the lists remains reserved.",
     conditions := ["The information is governed by Part XXVII.", "The question concerns whether the information must set out or negate one of the specified matters prescribed by law."],
+    summaryConvictionInformationCond := some (.omission),
     overrides := [],
     quote := "No exception, exemption, proviso, excuse or qualification prescribed by law is required to be set out or negatived",
     defLinks := ["CC-785-INFORMATION"] }
@@ -29,6 +30,7 @@ def rule_CC_795_XVI : Rule :=
     actor := "the authority applying the incorporated procedure in a Part XXVII proceeding",
     statement := "The provisions of Part XVI concerning compelling the appearance of an accused before a justice apply to proceedings under Part XXVII, with any necessary modifications.",
     conditions := ["The matter is a proceeding under Part XXVII.", "The incorporated provision concerns compelling the appearance of an accused before a justice."],
+    summaryConvictionInformationCond := some (.incorporation .xvi),
     overrides := [],
     quote := "The provisions of Parts XVI and XVIII with respect to compelling the appearance of an accused before a justice",
     defLinks := ["CC-785-PROCEEDINGS"] }
@@ -41,6 +43,7 @@ def rule_CC_795_XVIII : Rule :=
     actor := "the authority applying the incorporated procedure in a Part XXVII proceeding",
     statement := "The provisions of Part XVIII concerning compelling the appearance of an accused before a justice apply to proceedings under Part XXVII, with any necessary modifications.",
     conditions := ["The matter is a proceeding under Part XXVII.", "The incorporated provision concerns compelling the appearance of an accused before a justice."],
+    summaryConvictionInformationCond := some (.incorporation .xviii),
     overrides := [],
     quote := "The provisions of Parts XVI and XVIII with respect to compelling the appearance of an accused before a justice",
     defLinks := ["CC-785-PROCEEDINGS"] }
@@ -53,6 +56,7 @@ def rule_CC_795_XVIII_dot_1 : Rule :=
     actor := "the authority applying the incorporated procedure in a Part XXVII proceeding",
     statement := "The provisions of Part XVIII.1 apply to proceedings under Part XXVII, with any necessary modifications, insofar as they are not inconsistent with Part XXVII.",
     conditions := ["The matter is a proceeding under Part XXVII.", "The incorporated provision is not inconsistent with Part XXVII."],
+    summaryConvictionInformationCond := some (.incorporation .xviiiOne),
     overrides := [{ kind := .exception, target := "application in Part XXVII of inconsistent provisions of Part XVIII.1", targetEncoded := false, words := "insofar as they are not inconsistent with this Part", note := "The inconsistency qualifier governs Parts XVIII.1, XX and XX.1. It does not alter the other incorporation branches." }],
     quote := "the provisions of Parts XVIII.1, XX and XX.1, insofar as they are not inconsistent with this Part",
     defLinks := ["CC-785-PROCEEDINGS"] }
@@ -65,6 +69,7 @@ def rule_CC_795_XX : Rule :=
     actor := "the authority applying the incorporated procedure in a Part XXVII proceeding",
     statement := "The provisions of Part XX apply to proceedings under Part XXVII, with any necessary modifications, insofar as they are not inconsistent with Part XXVII.",
     conditions := ["The matter is a proceeding under Part XXVII.", "The incorporated provision is not inconsistent with Part XXVII."],
+    summaryConvictionInformationCond := some (.incorporation .xx),
     overrides := [{ kind := .exception, target := "application in Part XXVII of inconsistent provisions of Part XX", targetEncoded := false, words := "insofar as they are not inconsistent with this Part", note := "" }],
     quote := "the provisions of Parts XVIII.1, XX and XX.1, insofar as they are not inconsistent with this Part",
     defLinks := ["CC-785-PROCEEDINGS"] }
@@ -77,6 +82,7 @@ def rule_CC_795_XX_dot_1 : Rule :=
     actor := "the authority applying the incorporated procedure in a Part XXVII proceeding",
     statement := "The provisions of Part XX.1 apply to proceedings under Part XXVII, with any necessary modifications, insofar as they are not inconsistent with Part XXVII.",
     conditions := ["The matter is a proceeding under Part XXVII.", "The incorporated provision is not inconsistent with Part XXVII."],
+    summaryConvictionInformationCond := some (.incorporation .xxOne),
     overrides := [{ kind := .exception, target := "application in Part XXVII of inconsistent provisions of Part XX.1", targetEncoded := false, words := "insofar as they are not inconsistent with this Part", note := "" }],
     quote := "the provisions of Parts XVIII.1, XX and XX.1, insofar as they are not inconsistent with this Part",
     defLinks := ["CC-785-PROCEEDINGS"] }
@@ -89,6 +95,7 @@ def rule_CC_795_XXII_dot_01 : Rule :=
     actor := "the authority applying the incorporated procedure in a Part XXVII proceeding",
     statement := "The provisions of Part XXII.01 apply to proceedings under Part XXVII, with any necessary modifications. The incorporated provision retains its own scope and conditions for remote attendance.",
     conditions := ["The matter is a proceeding under Part XXVII."],
+    summaryConvictionInformationCond := some (.incorporation .xxiiPoint01),
     overrides := [],
     quote := "the provisions of Part XXII.01, apply, with any necessary modifications, to proceedings under this Part",
     defLinks := ["CC-785-PROCEEDINGS"] }
@@ -113,5 +120,38 @@ theorem golden_consistency_branch :
   "The incorporated provision is not inconsistent with Part XXVII." ∈ rule_CC_795_XX_dot_1.conditions := by decide
 theorem golden_remote_branch :
   rule_CC_795_XXII_dot_01.conditions = ["The matter is a proceeding under Part XXVII."] := by decide
+
+private def applies (r : Rule) (c : SummaryConvictionInformationCase) : Bool :=
+  (r.summaryConvictionInformationCond.map (SummaryConvictionInformationCond.eval c)).getD false
+
+private def scope : SummaryConvictionInformationCase := { underPartXXVII := true }
+
+example : applies rule_CC_794_1 { scope with concernsOmissionOfPrescribedMatter := true } = true := by decide
+example : applies rule_CC_794_1 scope = false := by decide
+example : applies rule_CC_794_1 { concernsOmissionOfPrescribedMatter := true } = false := by decide
+
+private def appearance : SummaryConvictionInformationCase :=
+  { scope with
+    incorporatedPart := some .xvi
+    concernsCompellingAccusedAppearanceBeforeJustice := true }
+
+example : applies rule_CC_795_XVI appearance = true := by decide
+example : applies rule_CC_795_XVIII { appearance with incorporatedPart := some .xviii } = true := by decide
+example : applies rule_CC_795_XVI { appearance with concernsCompellingAccusedAppearanceBeforeJustice := false } = false := by decide
+example : applies rule_CC_795_XVIII appearance = false := by decide
+
+private def consistent : SummaryConvictionInformationCase :=
+  { scope with
+    incorporatedPart := some .xviiiOne
+    notInconsistentWithPartXXVII := true }
+
+example : applies rule_CC_795_XVIII_dot_1 consistent = true := by decide
+example : applies rule_CC_795_XX { consistent with incorporatedPart := some .xx } = true := by decide
+example : applies rule_CC_795_XX_dot_1 { consistent with incorporatedPart := some .xxOne } = true := by decide
+example : applies rule_CC_795_XVIII_dot_1 { consistent with notInconsistentWithPartXXVII := false } = false := by decide
+example : applies rule_CC_795_XX_dot_1 consistent = false := by decide
+example : applies rule_CC_795_XXII_dot_01 { scope with incorporatedPart := some .xxiiPoint01 } = true := by decide
+example : applies rule_CC_795_XXII_dot_01 { incorporatedPart := some .xxiiPoint01 } = false := by decide
+example : applies rule_CC_795_XXII_dot_01 consistent = false := by decide
 
 end CaLaw.Rules.CcSummaryConvictionInformationDefects

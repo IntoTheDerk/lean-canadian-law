@@ -54,6 +54,16 @@ PARTS = (
 )
 
 
+TYPED_PARTS = {
+    "XVI": "xvi",
+    "XVIII": "xviii",
+    "XVIII.1": "xviiiOne",
+    "XX": "xx",
+    "XX.1": "xxOne",
+    "XXII.01": "xxiiPoint01",
+}
+
+
 def bridge(part, quote, gate):
     conditions = [LOCAL_PART]
     if gate is None:
@@ -89,6 +99,7 @@ def bridge(part, quote, gate):
         "actor": "the authority applying the incorporated procedure in a Part XXVII proceeding",
         "statement": statement,
         "conditions": conditions,
+        "summaryConvictionInformationCond": f"incorporation .{TYPED_PARTS[part]}",
         "overrides": edges,
         "quote": quote,
         "defLinks": [PROCEEDINGS],
@@ -113,6 +124,7 @@ RULES = [
         ),
         "conditions": ["The information is governed by Part XXVII.",
                        "The question concerns whether the information must set out or negate one of the specified matters prescribed by law."],
+        "summaryConvictionInformationCond": "omission",
         "overrides": [],
         "quote": "No exception, exemption, proviso, excuse or qualification prescribed by law is required to be set out or negatived",
         "defLinks": [INFORMATION],
@@ -193,6 +205,42 @@ def lean_rule(id):
     return "rule_" + id.replace("-", "_").replace(".", "_dot_")
 
 
+LIFT_CASES = """
+private def applies (r : Rule) (c : SummaryConvictionInformationCase) : Bool :=
+  (r.summaryConvictionInformationCond.map (SummaryConvictionInformationCond.eval c)).getD false
+
+private def scope : SummaryConvictionInformationCase := { underPartXXVII := true }
+
+example : applies rule_CC_794_1 { scope with concernsOmissionOfPrescribedMatter := true } = true := by decide
+example : applies rule_CC_794_1 scope = false := by decide
+example : applies rule_CC_794_1 { concernsOmissionOfPrescribedMatter := true } = false := by decide
+
+private def appearance : SummaryConvictionInformationCase :=
+  { scope with
+    incorporatedPart := some .xvi
+    concernsCompellingAccusedAppearanceBeforeJustice := true }
+
+example : applies rule_CC_795_XVI appearance = true := by decide
+example : applies rule_CC_795_XVIII { appearance with incorporatedPart := some .xviii } = true := by decide
+example : applies rule_CC_795_XVI { appearance with concernsCompellingAccusedAppearanceBeforeJustice := false } = false := by decide
+example : applies rule_CC_795_XVIII appearance = false := by decide
+
+private def consistent : SummaryConvictionInformationCase :=
+  { scope with
+    incorporatedPart := some .xviiiOne
+    notInconsistentWithPartXXVII := true }
+
+example : applies rule_CC_795_XVIII_dot_1 consistent = true := by decide
+example : applies rule_CC_795_XX { consistent with incorporatedPart := some .xx } = true := by decide
+example : applies rule_CC_795_XX_dot_1 { consistent with incorporatedPart := some .xxOne } = true := by decide
+example : applies rule_CC_795_XVIII_dot_1 { consistent with notInconsistentWithPartXXVII := false } = false := by decide
+example : applies rule_CC_795_XX_dot_1 consistent = false := by decide
+example : applies rule_CC_795_XXII_dot_01 { scope with incorporatedPart := some .xxiiPoint01 } = true := by decide
+example : applies rule_CC_795_XXII_dot_01 { incorporatedPart := some .xxiiPoint01 } = false := by decide
+example : applies rule_CC_795_XXII_dot_01 consistent = false := by decide
+"""
+
+
 def render():
     definitions = ", ".join(f"{PROVIDER}.{lean_rule(id)}.id" for id in DEFINITION_IDS)
     lines = [
@@ -215,6 +263,8 @@ def render():
             prefix = "  { " if i == 0 else "    "
             value = "." + row[field] if field == "kind" else lean_list(row[field]) if field == "conditions" else lean_string(row[field])
             lines.append(f"{prefix}{label} := {value},")
+        predicate = row["summaryConvictionInformationCond"]
+        lines.append(f"    summaryConvictionInformationCond := some (.{predicate}),")
         edges = ", ".join(
             f"{{ kind := .{edge['kind']}, target := {lean_string(edge['target'])}, "
             f"targetEncoded := {str(edge['targetEncoded']).lower()}, "
@@ -248,6 +298,8 @@ def render():
         f"  {lean_string(CONSISTENCY)} ∈ rule_CC_795_XX_dot_1.conditions := by decide",
         "theorem golden_remote_branch :",
         f"  rule_CC_795_XXII_dot_01.conditions = [{lean_string(LOCAL_PART)}] := by decide",
+        "",
+        LIFT_CASES.strip(),
         "",
         f"end CaLaw.Rules.{MODULE}",
         "",

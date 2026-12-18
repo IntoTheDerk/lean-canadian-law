@@ -9025,6 +9025,168 @@ structure EiReviewCase where
   requestDay : Nat
   extendedThrough : Option Nat := none
 
+/-- Routes listed in Criminal Code s. 774. -/
+inductive ExtraordinaryRemedyRoute where
+  | certiorari | habeasCorpus | mandamus | procedendo | prohibition
+  deriving DecidableEq, Repr
+
+/-- Established facts for the same proceeding and, for s. 776, the
+    conviction or order sought to be removed. -/
+structure ExtraordinaryRemedyCase where
+  route : Option ExtraordinaryRemedyRoute := none
+  criminalMatter : Bool := false
+  institutedBeforeCompetentCourt : Bool := false
+  broughtByOrForDetainee : Bool := false
+  /-- Charged with an offence. -/
+  custodyBecauseCharged : Bool := false
+  /-- Convicted of an offence. -/
+  custodyBecauseConvicted : Bool := false
+  seeksReviewOfImprisonment : Bool := false
+  legalityDetermined : Bool := false
+  interimDetentionOrdered : Bool := false
+  /-- A judge, justice or provincial court judge, with or without the warrant. -/
+  recipientIsJudgeOrJustice : Bool := false
+  courtConsidersDirectionFurthersJustice : Bool := false
+  appealTaken : Bool := false
+  defendantAppeared : Bool := false
+  defendantPleaded : Bool := false
+  meritsTried : Bool := false
+  appealAvailable : Bool := false
+  deriving Repr
+
+inductive ExtraordinaryRemedyCond where
+  | partScope | furtherDetention | judicialDirection | priorAppeal | availableAppealNotTaken
+  deriving DecidableEq, Repr
+
+def ExtraordinaryRemedyCond.eval (c : ExtraordinaryRemedyCase)
+    (condition : ExtraordinaryRemedyCond) : Bool :=
+  let partScope := c.criminalMatter && c.route.isSome
+  let furtherDetention := partScope &&
+    c.institutedBeforeCompetentCourt && c.broughtByOrForDetainee &&
+    (c.custodyBecauseCharged || c.custodyBecauseConvicted) &&
+    c.seeksReviewOfImprisonment && !c.legalityDetermined
+  let certiorari := c.criminalMatter && c.route == some .certiorari
+  match condition with
+  | .partScope => partScope
+  | .furtherDetention => furtherDetention
+  | .judicialDirection =>
+      furtherDetention && c.interimDetentionOrdered && c.recipientIsJudgeOrJustice &&
+        c.courtConsidersDirectionFurthersJustice
+  | .priorAppeal => certiorari && c.appealTaken
+  | .availableAppealNotTaken =>
+      certiorari && c.defendantAppeared && c.defendantPleaded &&
+        c.meritsTried && c.appealAvailable && !c.appealTaken
+/-- The Parts expressly incorporated by Criminal Code s. 795. -/
+inductive SummaryConvictionPart where
+  | xvi | xviii | xviiiOne | xx | xxOne | xxiiPoint01
+  deriving DecidableEq, Repr
+
+/-- Established facts about the information or a specific incorporated provision. -/
+structure SummaryConvictionInformationCase where
+  underPartXXVII : Bool := false
+  /-- Whether the information must set out or negate a prescribed matter within s. 794(1). -/
+  concernsOmissionOfPrescribedMatter : Bool := false
+  incorporatedPart : Option SummaryConvictionPart := none
+  concernsCompellingAccusedAppearanceBeforeJustice : Bool := false
+  notInconsistentWithPartXXVII : Bool := false
+  deriving Repr
+
+inductive SummaryConvictionInformationCond where
+  | omission
+  | incorporation (part : SummaryConvictionPart)
+  deriving DecidableEq, Repr
+
+def SummaryConvictionInformationCond.eval (c : SummaryConvictionInformationCase)
+    (condition : SummaryConvictionInformationCond) : Bool :=
+  c.underPartXXVII && match condition with
+  | .omission => c.concernsOmissionOfPrescribedMatter
+  | .incorporation part =>
+      c.incorporatedPart == some part && match part with
+      | .xvi | .xviii => c.concernsCompellingAccusedAppearanceBeforeJustice
+      | .xviiiOne | .xx | .xxOne => c.notInconsistentWithPartXXVII
+      | .xxiiPoint01 => true
+
+/-- The paragraph and, for domestic inability, subparagraph of s. 709(1)
+    under which this application was made. -/
+inductive CommissionApplicationGround where
+  | illnessDisability | otherSufficientCause | outsideCanada
+  deriving DecidableEq, Repr
+
+inductive CommissionProceeding where
+  | indictment | summaryConviction
+  deriving DecidableEq, Repr
+
+/-- Established facts about one proceeding, application, witness and taking
+    of evidence under Criminal Code ss. 709–713.1. -/
+structure CommissionEvidenceCase where
+  proceeding : Option CommissionProceeding := none
+  applicantIsParty : Bool := false
+  witnessUnlikelyToAttendTrial : Bool := false
+  /-- Unlikely attendance is due to physical disability arising out of illness. -/
+  unlikelyAttendanceDueToIllnessDisability : Bool := false
+  unlikelyAttendanceDueToOtherSufficientCause : Bool := false
+  witnessOutsideCanada : Bool := false
+  applicationGround : Option CommissionApplicationGround := none
+  registeredMedicalPractitionerEvidence : Bool := false
+  /-- The evidence was taken by a commissioner appointed under s. 710. -/
+  evidenceTakenUnderSection710 : Bool := false
+  /-- The evidence was taken by a commissioner appointed under s. 712. -/
+  evidenceTakenUnderSection712 : Bool := false
+  witnessWithin709DomesticBranch : Bool := false
+  /-- Inability due to death, illness-related physical disability, or other
+      good and sufficient cause has been proved by testimony or affidavit. -/
+  inabilityProvedByOralEvidenceOrAffidavit : Bool := false
+  /-- The transcript is signed by the commissioner by or before whom it purports
+      to have been taken. -/
+  signedByCommissionerNamedInTranscript : Bool := false
+  /-- The court is satisfied that the other party received reasonable notice of
+      the time for taking the evidence. -/
+  reasonableNoticeProvedToCourt : Bool := false
+  /-- The court is satisfied that the relevant accused or prosecutor, or their
+      counsel, had or might have had a full opportunity to cross-examine. -/
+  fullCrossExaminationOpportunityProvedToCourt : Bool := false
+  judgeAppointsCommissioner : Bool := false
+  failureOfPresenceOrRepresentationUnderOrder : Bool := false
+  evidenceOtherwiseConformsToOrder : Bool := false
+  evidenceOtherwiseConformsToPartXXII : Bool := false
+  processConformsToLocalLaw : Bool := false
+  /-- The taking process satisfies the fundamental-justice safeguard in s. 713.1. -/
+  processNotContraryToFundamentalJustice : Bool := false
+  deriving Repr
+
+inductive CommissionEvidenceCond where
+  | mayApply | domesticApplication | grantOnMedicalEvidence | domesticAdmission
+  | foreignApplication | foreignAdmission | provideForPresenceOrCounsel
+  | absenceSaving | foreignProcedureSaving
+  deriving DecidableEq, Repr
+
+def CommissionEvidenceCond.eval (c : CommissionEvidenceCase) :
+    CommissionEvidenceCond → Bool
+  | .mayApply =>
+      c.proceeding.isSome && c.applicantIsParty &&
+        ((c.witnessUnlikelyToAttendTrial &&
+          (c.unlikelyAttendanceDueToIllnessDisability ||
+            c.unlikelyAttendanceDueToOtherSufficientCause)) || c.witnessOutsideCanada)
+  | .domesticApplication =>
+      c.applicationGround == some .illnessDisability ||
+        c.applicationGround == some .otherSufficientCause
+  | .grantOnMedicalEvidence =>
+      c.applicationGround == some .illnessDisability && c.registeredMedicalPractitionerEvidence
+  | .domesticAdmission =>
+      c.witnessWithin709DomesticBranch && c.evidenceTakenUnderSection710 &&
+        c.inabilityProvedByOralEvidenceOrAffidavit &&
+        c.signedByCommissionerNamedInTranscript && c.reasonableNoticeProvedToCourt &&
+        c.fullCrossExaminationOpportunityProvedToCourt
+  | .foreignApplication => c.applicationGround == some .outsideCanada
+  | .foreignAdmission => c.evidenceTakenUnderSection712
+  | .provideForPresenceOrCounsel => c.judgeAppointsCommissioner
+  | .absenceSaving =>
+      c.failureOfPresenceOrRepresentationUnderOrder &&
+        c.evidenceOtherwiseConformsToOrder && c.evidenceOtherwiseConformsToPartXXII
+  | .foreignProcedureSaving =>
+      c.evidenceTakenUnderSection712 && c.processConformsToLocalLaw &&
+        c.processNotContraryToFundamentalJustice
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9165,6 +9327,9 @@ structure Rule where
   /-- Alternative sets of jointly required facts for Division IV.1 applicability. -/
   ipiCond : Option (List (List IpiFact)) := none
   eiReviewCond : Option EiReviewCond := none
+  extraordinaryRemedyCond : Option ExtraordinaryRemedyCond := none
+  summaryConvictionInformationCond : Option SummaryConvictionInformationCond := none
+  commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
   importedSupplyCond : Option (List (List ImportedSupplyFact)) := none
