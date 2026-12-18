@@ -237,6 +237,87 @@ def lean_name(rid: str) -> str:
     return "rule_" + re.sub(r"[^A-Za-z0-9]", "_", rid.replace(".", "p")).lower()
 
 
+TYPED_CONDITIONS = {
+    "AEA-709-1": "mayApply",
+    "AEA-710-1": "domesticApplication",
+    "AEA-710-2": "grantOnMedicalEvidence",
+    "AEA-711": "domesticAdmission",
+    "AEA-712-1": "foreignApplication",
+    "AEA-712-2": "foreignAdmission",
+    "AEA-713-1": "provideForPresenceOrCounsel",
+    "AEA-713-1-SAVING": "absenceSaving",
+    "AEA-713.1": "foreignProcedureSaving",
+}
+
+
+LIFT_CASES = """
+private def applies (r : Rule) (c : CommissionEvidenceCase) : Bool :=
+  (r.commissionEvidenceCond.map (CommissionEvidenceCond.eval c)).getD false
+
+private def domestic : CommissionEvidenceCase :=
+  { proceeding := some .indictment, applicantIsParty := true
+    witnessUnlikelyToAttendTrial := true, unlikelyAttendanceDueToIllnessDisability := true }
+
+example : applies rule_aea_709_1 domestic = true := by decide
+example : applies rule_aea_709_1 { domestic with applicantIsParty := false } = false := by decide
+example : applies rule_aea_709_1 { domestic with witnessUnlikelyToAttendTrial := false } = false := by decide
+example : applies rule_aea_709_1
+    { domestic with
+      unlikelyAttendanceDueToIllnessDisability := false
+      unlikelyAttendanceDueToOtherSufficientCause := true } = true := by decide
+example : applies rule_aea_709_1
+    { proceeding := some .summaryConviction, applicantIsParty := true, witnessOutsideCanada := true } = true := by decide
+example : applies rule_aea_709_1
+    { applicantIsParty := true, witnessOutsideCanada := true } = false := by decide
+
+example : applies rule_aea_710_1 { applicationGround := some .otherSufficientCause } = true := by decide
+example : applies rule_aea_710_1 { applicationGround := some .outsideCanada } = false := by decide
+example : applies rule_aea_710_2
+    { applicationGround := some .illnessDisability, registeredMedicalPractitionerEvidence := true } = true := by decide
+example : applies rule_aea_710_2 { applicationGround := some .illnessDisability } = false := by decide
+example : applies rule_aea_710_2
+    { applicationGround := some .otherSufficientCause, registeredMedicalPractitionerEvidence := true } = false := by decide
+
+private def transcript : CommissionEvidenceCase :=
+  { witnessWithin709DomesticBranch := true, evidenceTakenUnderSection710 := true
+    inabilityProvedByOralEvidenceOrAffidavit := true, signedByCommissionerNamedInTranscript := true
+    reasonableNoticeProvedToCourt := true, fullCrossExaminationOpportunityProvedToCourt := true }
+
+example : applies rule_aea_711 transcript = true := by decide
+example : applies rule_aea_711 { transcript with evidenceTakenUnderSection710 := false } = false := by decide
+example : applies rule_aea_711 { transcript with witnessWithin709DomesticBranch := false } = false := by decide
+example : applies rule_aea_711 { transcript with inabilityProvedByOralEvidenceOrAffidavit := false } = false := by decide
+example : applies rule_aea_711 { transcript with signedByCommissionerNamedInTranscript := false } = false := by decide
+example : applies rule_aea_711 { transcript with reasonableNoticeProvedToCourt := false } = false := by decide
+example : applies rule_aea_711 { transcript with fullCrossExaminationOpportunityProvedToCourt := false } = false := by decide
+
+example : applies rule_aea_712_1 { applicationGround := some .outsideCanada } = true := by decide
+example : applies rule_aea_712_1 { applicationGround := some .illnessDisability } = false := by decide
+example : applies rule_aea_712_2 { evidenceTakenUnderSection712 := true } = true := by decide
+example : applies rule_aea_712_2 transcript = false := by decide
+example : applies rule_aea_713_1 { judgeAppointsCommissioner := true } = true := by decide
+example : applies rule_aea_713_1 {} = false := by decide
+
+private def absence : CommissionEvidenceCase :=
+  { failureOfPresenceOrRepresentationUnderOrder := true
+    evidenceOtherwiseConformsToOrder := true, evidenceOtherwiseConformsToPartXXII := true }
+
+example : applies rule_aea_713_1_saving absence = true := by decide
+example : applies rule_aea_713_1_saving { absence with failureOfPresenceOrRepresentationUnderOrder := false } = false := by decide
+example : applies rule_aea_713_1_saving { absence with evidenceOtherwiseConformsToOrder := false } = false := by decide
+example : applies rule_aea_713_1_saving { absence with evidenceOtherwiseConformsToPartXXII := false } = false := by decide
+
+private def foreignProcess : CommissionEvidenceCase :=
+  { evidenceTakenUnderSection712 := true, processConformsToLocalLaw := true
+    processNotContraryToFundamentalJustice := true }
+
+example : applies rule_aea_713p1 foreignProcess = true := by decide
+example : applies rule_aea_713p1 { foreignProcess with evidenceTakenUnderSection712 := false } = false := by decide
+example : applies rule_aea_713p1 { foreignProcess with processConformsToLocalLaw := false } = false := by decide
+example : applies rule_aea_713p1 { foreignProcess with processNotContraryToFundamentalJustice := false } = false := by decide
+"""
+
+
 def render(rules, labels, combos, out_path):
     sorted_labels = sorted({r["section"] for r in rules} & labels)
     lines = [
@@ -274,6 +355,8 @@ def render(rules, labels, combos, out_path):
             for o in r["overrides"]
         )
         links = ", ".join(lean_str(x) for x in r["defLinks"])
+        predicate = r.get("commissionEvidenceCond")
+        typed = [f"    commissionEvidenceCond := some .{predicate},"] if predicate else []
         lines.extend([
             f"def {nm} : Rule :=",
             f"  {{ id := {lean_str(r['id'])},",
@@ -283,6 +366,7 @@ def render(rules, labels, combos, out_path):
             f"    actor := {lean_str(r['actor'])},",
             f"    statement := {lean_str(r['statement'])},",
             f"    conditions := [{conds}],",
+            *typed,
             f"    overrides := [{ovrs}],",
             f"    quote := {lean_str(r['quote'])},",
             f"    formula := none,",
@@ -310,6 +394,8 @@ def render(rules, labels, combos, out_path):
         )
 
     lines.extend([
+        "",
+        LIFT_CASES.strip(),
         "",
         f"end {NAMESPACE}",
         "",
@@ -373,6 +459,11 @@ def main():
 
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     os.makedirs(os.path.dirname(EXPORT), exist_ok=True)
+    if set(TYPED_CONDITIONS) != {r["id"] for r in rules if r["conditions"]}:
+        raise ValueError("Typed conditions must account for each conditional rule")
+    for r in rules:
+        if predicate := TYPED_CONDITIONS.get(r["id"]):
+            r["commissionEvidenceCond"] = predicate
     render(rules, labels, COMBOS, SLICE)
     with open(EXPORT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)

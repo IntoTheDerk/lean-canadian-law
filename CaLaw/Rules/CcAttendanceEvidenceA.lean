@@ -22,6 +22,7 @@ def rule_aea_709_1 : Rule :=
     actor := "party to proceedings by way of indictment or summary conviction",
     statement := "May apply for an order appointing a commissioner to take the evidence of a witness who (a) is not likely to be able to attend at the time the trial is held by reason of (i) physical disability arising out of illness or (ii) any other good and sufficient cause, or (b) is out of Canada.",
     conditions := ["Proceedings are by way of indictment or summary conviction", "Witness either (a) is not likely to be able to attend trial due to physical disability arising out of illness or other good and sufficient cause, OR (b) is out of Canada"],
+    commissionEvidenceCond := some .mayApply,
     overrides := [],
     quote := "A party to proceedings by way of indictment or summary conviction may apply for an order appointing a commissioner to take the evidence of a witness who (a) is, by reason of (i) physical disability arising out of illness, or (ii) any other good and sufficient cause, not likely to be able to attend at the time the trial is held; or (b) is out of Canada.",
     formula := none,
@@ -50,6 +51,7 @@ def rule_aea_710_1 : Rule :=
     actor := "party applying under paragraph 709(1)(a)",
     statement := "An application under para. 709(1)(a) shall be made (a) to a judge of a superior court of the province in which the proceedings are taken; (b) to a judge of a county or district court in the territorial division in which the proceedings are taken; or (c) to a provincial court judge where (i) at the time the application is made, the accused is before a provincial court judge presiding over a Part XVIII preliminary inquiry, or (ii) the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
     conditions := ["Application is made under paragraph 709(1)(a)"],
+    commissionEvidenceCond := some .domesticApplication,
     overrides := [],
     quote := "An application under paragraph 709(1)(a) shall be made (a) to a judge of a superior court of the province in which the proceedings are taken; (b) to a judge of a county or district court in the territorial division in which the proceedings are taken; or (c) to a provincial court judge, where (i) at the time the application is made, the accused is before a provincial court judge presiding over a preliminary inquiry under Part XVIII, or (ii) the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
     formula := none,
@@ -64,6 +66,7 @@ def rule_aea_710_2 : Rule :=
     actor := "judge or provincial court judge hearing an application under subparagraph 709(1)(a)(i)",
     statement := "May grant an application under subpara. 709(1)(a)(i) (physical disability arising out of illness) on the evidence of a registered medical practitioner.",
     conditions := ["Application is made under subparagraph 709(1)(a)(i)", "Supported by the evidence of a registered medical practitioner"],
+    commissionEvidenceCond := some .grantOnMedicalEvidence,
     overrides := [],
     quote := "An application under subparagraph 709(1)(a)(i) may be granted on the evidence of a registered medical practitioner.",
     formula := none,
@@ -78,6 +81,7 @@ def rule_aea_711 : Rule :=
     actor := "court in the proceedings",
     statement := "Evidence of a witness mentioned in para. 709(1)(a) taken by a commissioner appointed under s. 710 may be admitted in evidence in the proceedings if: (a) proved by oral evidence or affidavit that the witness is unable to attend due to death, physical disability arising out of illness, or other good and sufficient cause; (b) the transcript is signed by the commissioner by or before whom it purports to have been taken; and (c) proved to the satisfaction of the court that reasonable notice of the time for taking the evidence was given to the other party and the accused/counsel or prosecutor/counsel had or might have had full opportunity to cross-examine the witness.",
     conditions := ["Evidence of a paragraph 709(1)(a) witness was taken by a commissioner appointed under section 710", "(a) Proved by oral evidence or affidavit that witness is unable to attend due to death, physical disability arising out of illness, or other good and sufficient cause", "(b) Transcript is signed by the commissioner by or before whom the evidence purports to have been taken", "(c) Proved to court's satisfaction that reasonable notice of the time for taking evidence was given to the other party and the accused/counsel or prosecutor/counsel had or might have had full opportunity to cross-examine"],
+    commissionEvidenceCond := some .domesticAdmission,
     overrides := [],
     quote := "Where the evidence of a witness mentioned in paragraph 709(1)(a) is taken by a commissioner appointed under section 710, it may be admitted in evidence in the proceedings if (a) it is proved by oral evidence or by affidavit that the witness is unable to attend by reason of death or physical disability arising out of illness or some other good and sufficient cause; (b) the transcript of the evidence is signed by the commissioner by or before whom it purports to have been taken; and (c) it is proved to the satisfaction of the court that reasonable notice of the time for taking the evidence was given to the other party, and that the accused or his counsel, or the prosecutor or his counsel, as the case may be, had or might have had full opportunity to cross-examine the witness.",
     formula := none,
@@ -92,6 +96,7 @@ def rule_aea_712_1 : Rule :=
     actor := "party applying under paragraph 709(1)(b)",
     statement := "An application under para. 709(1)(b) (witness out of Canada) shall be made (a) to a judge of a superior court of criminal jurisdiction or of a court of criminal jurisdiction before which the accused is to be tried; or (b) to a provincial court judge where the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
     conditions := ["Application is made under paragraph 709(1)(b)"],
+    commissionEvidenceCond := some .foreignApplication,
     overrides := [],
     quote := "An application that is made under paragraph 709(1)(b) shall be made (a) to a judge of a superior court of criminal jurisdiction or of a court of criminal jurisdiction before which the accused is to be tried; or (b) to a provincial court judge, where the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
     formula := none,
@@ -106,6 +111,7 @@ def rule_aea_712_2 : Rule :=
     actor := "court in the proceedings",
     statement := "Where the evidence of a witness is taken by a commissioner appointed under s. 712, it may be admitted in evidence in the proceedings.",
     conditions := ["Evidence of a witness is taken by a commissioner appointed under section 712"],
+    commissionEvidenceCond := some .foreignAdmission,
     overrides := [],
     quote := "Where the evidence of a witness is taken by a commissioner appointed under this section, it may be admitted in evidence in the proceedings.",
     formula := none,
@@ -120,6 +126,7 @@ def rule_aea_713_1 : Rule :=
     actor := "judge or provincial court judge who appoints a commissioner",
     statement := "May make provision in the order to enable an accused to be present or represented by counsel when the evidence is taken.",
     conditions := ["Judge or provincial court judge appoints a commissioner"],
+    commissionEvidenceCond := some .provideForPresenceOrCounsel,
     overrides := [],
     quote := "may make provision in the order to enable an accused to be present or represented by counsel when the evidence is taken",
     formula := none,
@@ -134,6 +141,7 @@ def rule_aea_713_1_saving : Rule :=
     actor := "court in the proceedings",
     statement := "Failure of the accused to be present or represented by counsel in accordance with the order does not prevent admission of the evidence in the proceedings if the evidence was otherwise taken in accordance with the order and Part XXII.",
     conditions := ["The accused failed to be present or to be represented by counsel in accordance with the order", "Evidence was otherwise taken in accordance with the order and Part XXII"],
+    commissionEvidenceCond := some .absenceSaving,
     overrides := [{ kind := .exception, target := "exclusion for absence of the accused or counsel under the order", targetEncoded := false, words := "does not prevent the admission of the evidence in the proceedings", note := "Preserves eligibility for admission despite the specified absence where both compliance predicates hold." }],
     quote := "failure of the accused to be present or to be represented by counsel in accordance with the order does not prevent the admission of the evidence in the proceedings if the evidence has otherwise been taken in accordance with the order and with this Part.",
     formula := none,
@@ -162,6 +170,7 @@ def rule_aea_713p1 : Rule :=
     actor := "court in the proceedings",
     statement := "Evidence taken by a commissioner appointed under s. 712 shall not be excluded by reason only that it would have been taken differently in Canada, provided that the process used to take the evidence is consistent with the law of the country where it was taken and not contrary to the principles of fundamental justice.",
     conditions := ["Evidence was taken by a commissioner appointed under section 712", "Process used to take the evidence is consistent with the law of the country where it was taken", "Process used to take the evidence was not contrary to the principles of fundamental justice"],
+    commissionEvidenceCond := some .foreignProcedureSaving,
     overrides := [{ kind := .exception, target := "exclusion solely for a difference from Canadian evidence-taking procedure", targetEncoded := false, words := "shall not be excluded by reason only", note := "Preserves eligibility for admission against the sole procedural-difference ground, subject to both named safeguards." }],
     quote := "Evidence taken by a commissioner appointed under section 712 shall not be excluded by reason only that it would have been taken differently in Canada, provided that the process used to take the evidence is consistent with the law of the country where it was taken and that the process used to take the evidence was not contrary to the principles of fundamental justice.",
     formula := none,
@@ -180,5 +189,70 @@ theorem def_links_resolve : defLinksResolve definitionIds rules = true := by dec
 theorem combo_edge_1 : edgeExists rules "AEA-709-2" "decision under subsection 709(1) as made at the trial" .deeming = true := by decide
 theorem combo_edge_2 : edgeExists rules "AEA-713-1-SAVING" "exclusion for absence of the accused or counsel under the order" .exception = true := by decide
 theorem combo_edge_3 : edgeExists rules "AEA-713.1" "exclusion solely for a difference from Canadian evidence-taking procedure" .exception = true := by decide
+
+private def applies (r : Rule) (c : CommissionEvidenceCase) : Bool :=
+  (r.commissionEvidenceCond.map (CommissionEvidenceCond.eval c)).getD false
+
+private def domestic : CommissionEvidenceCase :=
+  { proceeding := some .indictment, applicantIsParty := true
+    witnessUnlikelyToAttendTrial := true, unlikelyAttendanceDueToIllnessDisability := true }
+
+example : applies rule_aea_709_1 domestic = true := by decide
+example : applies rule_aea_709_1 { domestic with applicantIsParty := false } = false := by decide
+example : applies rule_aea_709_1 { domestic with witnessUnlikelyToAttendTrial := false } = false := by decide
+example : applies rule_aea_709_1
+    { domestic with
+      unlikelyAttendanceDueToIllnessDisability := false
+      unlikelyAttendanceDueToOtherSufficientCause := true } = true := by decide
+example : applies rule_aea_709_1
+    { proceeding := some .summaryConviction, applicantIsParty := true, witnessOutsideCanada := true } = true := by decide
+example : applies rule_aea_709_1
+    { applicantIsParty := true, witnessOutsideCanada := true } = false := by decide
+
+example : applies rule_aea_710_1 { applicationGround := some .otherSufficientCause } = true := by decide
+example : applies rule_aea_710_1 { applicationGround := some .outsideCanada } = false := by decide
+example : applies rule_aea_710_2
+    { applicationGround := some .illnessDisability, registeredMedicalPractitionerEvidence := true } = true := by decide
+example : applies rule_aea_710_2 { applicationGround := some .illnessDisability } = false := by decide
+example : applies rule_aea_710_2
+    { applicationGround := some .otherSufficientCause, registeredMedicalPractitionerEvidence := true } = false := by decide
+
+private def transcript : CommissionEvidenceCase :=
+  { witnessWithin709DomesticBranch := true, evidenceTakenUnderSection710 := true
+    inabilityProvedByOralEvidenceOrAffidavit := true, signedByCommissionerNamedInTranscript := true
+    reasonableNoticeProvedToCourt := true, fullCrossExaminationOpportunityProvedToCourt := true }
+
+example : applies rule_aea_711 transcript = true := by decide
+example : applies rule_aea_711 { transcript with evidenceTakenUnderSection710 := false } = false := by decide
+example : applies rule_aea_711 { transcript with witnessWithin709DomesticBranch := false } = false := by decide
+example : applies rule_aea_711 { transcript with inabilityProvedByOralEvidenceOrAffidavit := false } = false := by decide
+example : applies rule_aea_711 { transcript with signedByCommissionerNamedInTranscript := false } = false := by decide
+example : applies rule_aea_711 { transcript with reasonableNoticeProvedToCourt := false } = false := by decide
+example : applies rule_aea_711 { transcript with fullCrossExaminationOpportunityProvedToCourt := false } = false := by decide
+
+example : applies rule_aea_712_1 { applicationGround := some .outsideCanada } = true := by decide
+example : applies rule_aea_712_1 { applicationGround := some .illnessDisability } = false := by decide
+example : applies rule_aea_712_2 { evidenceTakenUnderSection712 := true } = true := by decide
+example : applies rule_aea_712_2 transcript = false := by decide
+example : applies rule_aea_713_1 { judgeAppointsCommissioner := true } = true := by decide
+example : applies rule_aea_713_1 {} = false := by decide
+
+private def absence : CommissionEvidenceCase :=
+  { failureOfPresenceOrRepresentationUnderOrder := true
+    evidenceOtherwiseConformsToOrder := true, evidenceOtherwiseConformsToPartXXII := true }
+
+example : applies rule_aea_713_1_saving absence = true := by decide
+example : applies rule_aea_713_1_saving { absence with failureOfPresenceOrRepresentationUnderOrder := false } = false := by decide
+example : applies rule_aea_713_1_saving { absence with evidenceOtherwiseConformsToOrder := false } = false := by decide
+example : applies rule_aea_713_1_saving { absence with evidenceOtherwiseConformsToPartXXII := false } = false := by decide
+
+private def foreignProcess : CommissionEvidenceCase :=
+  { evidenceTakenUnderSection712 := true, processConformsToLocalLaw := true
+    processNotContraryToFundamentalJustice := true }
+
+example : applies rule_aea_713p1 foreignProcess = true := by decide
+example : applies rule_aea_713p1 { foreignProcess with evidenceTakenUnderSection712 := false } = false := by decide
+example : applies rule_aea_713p1 { foreignProcess with processConformsToLocalLaw := false } = false := by decide
+example : applies rule_aea_713p1 { foreignProcess with processNotContraryToFundamentalJustice := false } = false := by decide
 
 end CaLaw.Rules.CcAttendanceEvidenceA
