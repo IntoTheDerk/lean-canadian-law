@@ -6,4 +6,8 @@ The English accounting run over the pinned source has seven raw T1 reports. For 
 
 The raw French scan selects three English quote strings from standalone provisions, the two §535 records and §536.2. Using the exact French operative Text element for the same provision as a scan-only quote resolves those selectors. The resulting French run is 25 rules and zero raw unaccounted items. The production export keeps the pinned English quotes. The separate bilingual review audits the French meanings on their own text.
 
+## Semantic certificate refresh
+
+The failing PR check supplied a fresh `VERIFIED` AEA §709(1) certificate after its source, interpretation, declaration fingerprint and binding checks passed. The replay identified only a stale declaration fingerprint and its derived envelope ID; this record replaces those two fields with the exact certificate artifact from that run. Reviewer of record: PR maintenance reviewer and semantic-certificate freshness reviewer; model family and version: OpenAI Codex (GPT-6 Luna); date: 2026-12-17; source version: Justice Canada `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`, AEA §709(1) source SHA-256 `63973e3ab3f78a1e015f3bb146402d0f964d6bd75e47fa4c5612851e0516e6de`.
+
 Committed goldens and counts pass. The design scan reports zero errors and 91 existing warnings on the refreshed baseline. No computation in this child calls for an arithmetic formula. The latest full main integration and PR-head checks run through GitHub.
