@@ -206,6 +206,7 @@ import CaLaw.Rules.ExtraordinaryRemediesReview
 import CaLaw.Rules.CcJuryIndictmentPreferral
 import CaLaw.Rules.CcJuryQualificationsEmpanelling
 import CaLaw.Rules.CcJuryCountsParticulars
+import CaLaw.Rules.CcJuryTrialEvidence
 import CaLaw.Rules.CcJuryJoinderBenchWarrants
 import CaLaw.Rules.CcJuryVenueAmendmentRecords
 import CaLaw.Rules.CcMentalDisorderDefinitions
