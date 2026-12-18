@@ -185,6 +185,7 @@ import CaLaw.Rules.CcConditionalSentenceSupervisionBreach
 import CaLaw.Rules.CcConditionalSentenceSupervisionBreachProperties
 import CaLaw.Rules.CcCustodyAdministration
 import CaLaw.Rules.CustodySentenceCalculation
+import CaLaw.Rules.ParoleIneligibilityOrders
 import CaLaw.Rules.CcParoleIneligibilityReviewApplication
 import CaLaw.Rules.CcConditionalSentenceModificationTransfer
 import CaLaw.Rules.AlternativeMeasuresB
