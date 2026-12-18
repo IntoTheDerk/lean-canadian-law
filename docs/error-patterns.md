@@ -1800,3 +1800,16 @@ mechanical form. During the bilingual reading, compare cumulative terms
 such as `"total"` / `"au total"` with single-period wording such as `"a
 period"` / `"une période"` in the same provision, and record any material
 difference and the provisional encoding basis in the rule's statement.
+
+### 106. External commencement limit omitted from rule conditions
+
+A Criminal Code rule can match its consolidated section text while omitting a
+commencement or transitional provision in the amending Act that limits which
+offences the new rule applies to. Instance: Criminal Code s. 333.11, enacted
+by Bail and Sentencing Reform Act, S.C. 2026, c. 11, s. 9. Section 58(1) of
+that Act says the new Criminal Code provisions apply only to offences
+committed on or after they come into force; sections 333.11(1) and (2) in
+`cc-theft-devices-misappropriation` carry no such condition. Check: trace each
+new or amended section to its amending Act, inspect commencement and
+transitional clauses in both languages, and compare their effective event
+date with the rule's `conditions`. No complete mechanical form.
