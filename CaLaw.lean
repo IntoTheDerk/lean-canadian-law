@@ -185,6 +185,7 @@ import CaLaw.Rules.CcConditionalSentenceSupervisionBreach
 import CaLaw.Rules.CcConditionalSentenceSupervisionBreachProperties
 import CaLaw.Rules.CcCustodyAdministration
 import CaLaw.Rules.CustodySentenceCalculation
+import CaLaw.Rules.ParoleIneligibilityOrders
 import CaLaw.Rules.CcParoleIneligibilityReviewApplication
 import CaLaw.Rules.CcConditionalSentenceModificationTransfer
 import CaLaw.Rules.AlternativeMeasuresB
@@ -198,6 +199,12 @@ import CaLaw.Rules.CcRemoteAttendanceB
 import CaLaw.Rules.CcSummaryConvictionCommencement
 import CaLaw.Rules.CcSummaryConvictionInformationDefects
 import CaLaw.Rules.CcSummaryConvictionTrials
+import CaLaw.Rules.CcSummaryAppealInitiationRelease
+import CaLaw.Rules.CcSummaryConvictionAdjudication
+import CaLaw.Rules.CcSummaryRecognizanceAdministration
+import CaLaw.Rules.CcSummaryPeaceBondGeneral
+import CaLaw.Rules.CcSummaryAppealTranscript
+import CaLaw.Rules.CcSummaryAppealLawFees
 import CaLaw.Rules.CcAppealsCommissionEstablishment
 import CaLaw.Rules.CcAppealsCommissionOperations
 import CaLaw.Rules.MiscarriagesOfJustice
@@ -205,10 +212,17 @@ import CaLaw.Rules.ExtraordinaryRemediesEntry
 import CaLaw.Rules.ExtraordinaryRemediesReview
 import CaLaw.Rules.CcJuryIndictmentPreferral
 import CaLaw.Rules.CcJuryQualificationsEmpanelling
+import CaLaw.Rules.CcCaseManagementJudge
+import CaLaw.Rules.CcNunavutCourtOfJustice
 import CaLaw.Rules.CcJuryCountsParticulars
 import CaLaw.Rules.CcJuryTrialEvidence
 import CaLaw.Rules.CcJuryJoinderBenchWarrants
 import CaLaw.Rules.CcJuryVenueAmendmentRecords
+import CaLaw.Rules.CcJuryPleas
+import CaLaw.Rules.CcJuryVerdicts
+import CaLaw.Rules.CcJuryLibellousPleasOrganizationRecords
+import CaLaw.Rules.CcJuryPriorConvictionsJurisdiction
+import CaLaw.Rules.CcJuryChallengesReplacement
 import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.CcMentalDisorderAssessmentOrders
 import CaLaw.Rules.CcMentalDisorderReportPrivilege
@@ -227,3 +241,5 @@ import CaLaw.Rules.CcMentalDisorderDispositionReviews
 import CaLaw.Rules.CcMentalDisorderFitness
 import CaLaw.Rules.ParoleIneligibilityReviewHearing
 import CaLaw.Rules.CcConditionalSentenceConditions
+import CaLaw.Rules.PreliminaryInquiryJurisdiction
+import CaLaw.Rules.CcPreliminaryInquiryConclusion

@@ -99,6 +99,7 @@ import CaLaw.Semantics.PartiesDefences
 import CaLaw.Semantics.FoundationsGeneral
 import CaLaw.Semantics.ExtraterritorialJurisdiction
 import CaLaw.Semantics.ExtraordinaryRemedies
+import CaLaw.Semantics.EiBenefitRepayment
 
 /-!
 # CaLaw.Semantics.Adapters

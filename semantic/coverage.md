@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**2,777 of 9,205 encoded rules** have a proof at the stated scope across 2779 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**2,799 of 9,528 encoded rules** have a proof at the stated scope across 2801 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,8 +14,8 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 2683 | 2899 |
-| Employment Insurance Act (E-5.6) | 0 | 693 |
+| Criminal Code (C-46) | 2683 | 3222 |
+| Employment Insurance Act (E-5.6) | 22 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 42 | 1966 |
 | Old Age Security Act (O-9) | 48 | 431 |
@@ -49,6 +49,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-attendance-process-b | 25 | 25 |
 | cc-authority-peace-officers | 47 | 47 |
 | cc-bodily-harm-threats | 45 | 45 |
+| cc-case-management-judge | 0 | 25 |
 | cc-conditional-sentence-conditions | 22 | 22 |
 | cc-conditional-sentence-eligibility | 17 | 17 |
 | cc-conditional-sentence-modification-transfer | 17 | 17 |
@@ -66,11 +67,16 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-foundations-general | 43 | 43 |
 | cc-hate-conversion-therapy | 61 | 61 |
 | cc-homicide-causation | 19 | 19 |
+| cc-jury-challenges-replacement | 0 | 37 |
 | cc-jury-counts-particulars | 0 | 38 |
 | cc-jury-indictment-preferral | 36 | 36 |
 | cc-jury-joinder-bench-warrants | 0 | 39 |
+| cc-jury-libellous-pleas-organization-records | 0 | 25 |
+| cc-jury-pleas | 0 | 38 |
+| cc-jury-prior-convictions-jurisdiction | 0 | 25 |
 | cc-jury-qualifications-empanelling | 0 | 32 |
 | cc-jury-venue-amendment-records | 0 | 47 |
+| cc-jury-verdicts | 0 | 18 |
 | cc-kidnapping-trafficking-abduction | 40 | 40 |
 | cc-maid-suicide-organs | 70 | 70 |
 | cc-maritime-property-boundaries | 24 | 24 |
@@ -92,10 +98,12 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-mental-disorder-verdicts-boards | 26 | 26 |
 | cc-mischief-general | 44 | 44 |
 | cc-murder-manslaughter | 39 | 39 |
+| cc-parole-ineligibility-orders | 0 | 27 |
 | cc-parole-ineligibility-review-application | 34 | 34 |
 | cc-parole-ineligibility-review-hearing | 18 | 18 |
 | cc-part-xi-protected-premises-recording | 23 | 23 |
 | cc-parties-defences | 22 | 22 |
+| cc-preliminary-inquiry-jurisdiction | 0 | 25 |
 | cc-recognizances-default-enforcement | 23 | 23 |
 | cc-records-admissibility | 36 | 36 |
 | cc-records-production | 65 | 65 |
@@ -118,9 +126,13 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-sexual-commodification | 24 | 24 |
 | cc-sexual-offences | 30 | 30 |
 | cc-special-theft-rules | 21 | 21 |
+| cc-summary-appeal-initiation-release | 0 | 34 |
+| cc-summary-appeal-law-fees | 0 | 10 |
+| cc-summary-conviction-adjudication | 0 | 17 |
 | cc-summary-conviction-commencement | 25 | 25 |
 | cc-summary-conviction-information-defects | 0 | 7 |
 | cc-summary-conviction-trials | 0 | 35 |
+| cc-summary-peace-bond-general | 0 | 42 |
 | cc-theft-devices-misappropriation | 60 | 60 |
 | cc-theft-robbery | 43 | 43 |
 | cc-undertakings-continuity | 40 | 40 |
@@ -141,7 +153,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | csfa-repayment | 0 | 39 |
 | ei-admin-enforcement | 0 | 44 |
 | ei-admin-reconsideration | 0 | 32 |
-| ei-benefit-repayment | 0 | 22 |
+| ei-benefit-repayment | 22 | 22 |
 | ei-fishing-provincial-plans | 0 | 12 |
 | ei-premiums-earnings | 0 | 329 |
 | ei-regular-benefits | 0 | 46 |
