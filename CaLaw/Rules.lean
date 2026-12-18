@@ -9429,6 +9429,119 @@ def RemoteAccusedCond.eval (c : RemoteAccusedCase) : RemoteAccusedCond → Bool
         c.accusedConsentsToVideo && c.prosecutorConsentsToVideo
   | .juryEvidenceVideoBar => c.stage == some .indictableJuryReceivingEvidence
 
+inductive RemoteProceedingMethod where
+  | audio | video
+  deriving DecidableEq, Repr
+
+inductive RemoteAppearancePurpose where
+  | accusedMakingPlea | offenderAppearingForSentencing
+  deriving DecidableEq, Repr
+
+inductive RemoteParticipantRole where
+  | accused | offender | witness | juror | judge | justice
+  deriving DecidableEq, Repr
+
+inductive RemoteJuryParticipationOrder where
+  | allow | require
+  deriving DecidableEq, Repr
+
+/-- Established facts for the same person and proceeding. Judicial findings
+    of appropriateness and necessity include all factors the relevant section names. -/
+structure RemoteProceedingCase where
+  method : Option RemoteProceedingMethod := none
+  purpose : Option RemoteAppearancePurpose := none
+  accusedOrOffenderAssessment : RemoteAccusedCase := {}
+  prosecutorConsents : Bool := false
+  accusedOrOffenderConsents : Bool := false
+  videoEstablishedNotReadilyAvailable : Bool := false
+  courtSatisfiedVideoNotReadilyAvailableForPlea : Bool := false
+  courtSatisfiedAudioPermitsGuiltyPleaInquiry : Bool := false
+  codeExpresslyAuthorizesRemoteAppearance : Bool := false
+  codeLimitsOrProhibitsRemoteAppearance : Bool := false
+  accusedInCustody : Bool := false
+  /-- Access to legal advice during the proceeding in the shared bilingual case. -/
+  hasAccessToAdvice : Option Bool := none
+  noWitnessEvidenceBeingTakenOrPresented : Bool := false
+  courtConsideringAllowingAccusedOrOffender : Bool := false
+  courtSatisfiedPersonCanUnderstandProceedings : Bool := false
+  courtSatisfiedDecisionsWillBeVoluntary : Bool := false
+  accusedOrOffenderAppearsRemotely : Bool := false
+  representedByCounsel : Bool := false
+  mayParticipate : Bool := false
+  excludedParticipantRoles : List RemoteParticipantRole := []
+  participantRoleChecked : Bool := false
+  courtFindsParticipantMethodAppropriate : Bool := false
+  partyHasParticipantParticipateRemotely : Bool := false
+  contraryCostOrder : Bool := false
+  contraryCodeProvision : Bool := false
+  judgeOrJusticeConsideringRemotePresiding : Bool := false
+  judgeOrJusticeFindsRemotePresidingNecessary : Bool := false
+  judgeOrJusticeDecidedToPresideRemotely : Bool := false
+  judgeOrJusticePresidingUnder715TwentySixOne : Bool := false
+  /-- Jury selection involving a summoned juror not yet sworn under Part XX. -/
+  prospectiveJurorSelection : Bool := false
+  juryParticipationOrder : Option RemoteJuryParticipationOrder := none
+  courtFindsJuryVideoAppropriate : Bool := false
+  approvedJuryLocationWillBeProvided : Bool := false
+  videoTechnologyAvailableAtApprovedLocation : Bool := false
+  deriving Repr
+
+inductive RemoteProceedingCond where
+  | plea | pleaAudio | sentencing | sentencingAudio | residualAppearance
+  | custodyVideo | adviceSafeguard | privateCounsel | participantDefinition
+  | participantPermission | participantCosts | presidePermission | presideReasons
+  | presideDiscontinue | juryVideo | requireJuryVideo | juryInPersonOption
+  deriving DecidableEq, Repr
+
+def RemoteProceedingCase.adviceSafeguardComplies (c : RemoteProceedingCase) : Bool :=
+  c.courtSatisfiedPersonCanUnderstandProceedings && c.courtSatisfiedDecisionsWillBeVoluntary
+
+def RemoteProceedingCond.eval (c : RemoteProceedingCase) (condition : RemoteProceedingCond) : Bool :=
+  let appropriate := RemoteAccusedCond.eval c.accusedOrOffenderAssessment .appropriateness
+  let consensual := c.prosecutorConsents && c.accusedOrOffenderConsents && appropriate
+  let plea := consensual && c.purpose == some .accusedMakingPlea
+  let sentencing := consensual && c.purpose == some .offenderAppearingForSentencing
+  let audioPlea := c.courtSatisfiedVideoNotReadilyAvailableForPlea &&
+    c.courtSatisfiedAudioPermitsGuiltyPleaInquiry
+  let participant := c.mayParticipate && c.participantRoleChecked && c.excludedParticipantRoles.isEmpty
+  let juryVideo := c.prospectiveJurorSelection && c.method == some .video &&
+    c.prosecutorConsents && c.accusedOrOffenderConsents && c.courtFindsJuryVideoAppropriate
+  let juryLocation := c.approvedJuryLocationWillBeProvided && c.videoTechnologyAvailableAtApprovedLocation
+  match condition with
+  | .plea => plea && (c.method == some .video || (c.method == some .audio && audioPlea))
+  | .pleaAudio => plea && c.method == some .audio && audioPlea
+  | .sentencing =>
+      sentencing && (c.method == some .video ||
+        (c.method == some .audio && c.videoEstablishedNotReadilyAvailable))
+  | .sentencingAudio => sentencing && c.method == some .audio && c.videoEstablishedNotReadilyAvailable
+  | .residualAppearance =>
+      c.method.isSome && appropriate &&
+        !c.codeExpresslyAuthorizesRemoteAppearance && !c.codeLimitsOrProhibitsRemoteAppearance
+  | .custodyVideo =>
+      c.method == some .video && appropriate && c.accusedInCustody &&
+        c.hasAccessToAdvice == some true && c.accusedOrOffenderAssessment.stage.isSome &&
+        c.noWitnessEvidenceBeingTakenOrPresented
+  | .adviceSafeguard =>
+      c.method.isSome && c.courtConsideringAllowingAccusedOrOffender && c.hasAccessToAdvice == some false
+  | .privateCounsel => c.method.isSome && c.accusedOrOffenderAppearsRemotely && c.representedByCounsel
+  | .participantDefinition => participant
+  | .participantPermission =>
+      c.method.isSome && participant && c.courtFindsParticipantMethodAppropriate && !c.contraryCodeProvision
+  | .participantCosts =>
+      c.method.isSome && participant && c.partyHasParticipantParticipateRemotely && !c.contraryCostOrder
+  | .presidePermission =>
+      c.method.isSome && c.judgeOrJusticeConsideringRemotePresiding &&
+        c.judgeOrJusticeFindsRemotePresidingNecessary && !c.contraryCodeProvision
+  | .presideReasons => c.method.isSome && c.judgeOrJusticeDecidedToPresideRemotely
+  | .presideDiscontinue => c.method.isSome && c.judgeOrJusticePresidingUnder715TwentySixOne
+  | .juryVideo =>
+      juryVideo && (c.juryParticipationOrder == some .allow ||
+        (c.juryParticipationOrder == some .require && juryLocation))
+  | .requireJuryVideo => juryVideo && c.juryParticipationOrder == some .require && juryLocation
+  | .juryInPersonOption =>
+      c.method == some .video && c.prospectiveJurorSelection &&
+        c.juryParticipationOrder == some .allow && !c.approvedJuryLocationWillBeProvided
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9574,6 +9687,7 @@ structure Rule where
   remoteWitnessCond : Option RemoteWitnessCond := none
   recordedEvidenceCond : Option RecordedEvidenceCond := none
   remoteAccusedCond : Option RemoteAccusedCond := none
+  remoteProceedingCond : Option RemoteProceedingCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
