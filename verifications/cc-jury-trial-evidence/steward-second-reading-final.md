@@ -25,3 +25,11 @@ Three concerns were not sustained: the `notwithstanding` edges in CC-657.3-2 and
 - Unresolved findings: 0
 
 The eight corrections are exactly the eight sustained findings above. Outcomes depending on the bilingual differences in s. 657.4(2)(a)–(c) remain reserved in the draft rule statements.
+
+## Independent blind follow-up — 2026-12-18
+
+Reviewer of record: independent blind second-reading agent, OpenAI Codex (GPT-6 Luna), 2026-12-18. The reader inspected all 39 draft rules against only the draft data, paired scoped source texts and `docs/rule-shape.md`; per-field review ticks were not recorded. Source version: Justice Canada Criminal Code paired XML, `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`; scoped extract SHA-256 EN `0de678207fd76a90c590fd3e7af156733e2787668af2858bc176defe47a9a336`, FR `74bb594a324a8d2447181fae14858cabdd50845f5b47aaf4c7908cb6c066a8fe`.
+
+Two findings were sustained and applied: CC-657.1-2-c.1 now records the French declarant qualifier absent from the English no-card-issued alternative, and CC-659 no longer adds a claim about warnings otherwise appropriate under applicable law. The corrected entries were re-judged on 2026-12-18: both corrections were accepted, with zero unresolved defects. The s. 657.1(2)(c.1) legal effect remains reserved; this review records the bilingual wording and does not choose between it.
+
+Machine-readable verdict and recheck tallies: `independent-second-reading-2026-12-18.json`.
