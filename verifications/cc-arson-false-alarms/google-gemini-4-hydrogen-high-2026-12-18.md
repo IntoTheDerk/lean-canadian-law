@@ -43,7 +43,7 @@ All deterministic and Lean checks passed cleanly prior to judging:
 ### Summary of Findings
 
 1. **`actor` `wrong` × 11 (Error Pattern 46):** All 11 penalty rules (`CC-433`, `CC-434-PENALTY`, `CC-434.1-PENALTY`, `CC-435-1-a`, `CC-435-1-b`, `CC-436-1-a`, `CC-436-1-b`, `CC-436.1-a`, `CC-436.1-b`, `CC-437-a`, `CC-437-b`) record `"the sentencing court"` as `actor`, whereas ss. 433–437 uniformly place guilt and sentencing liability on the offender (`"Every person who ... is guilty ... and liable to..."` / `"Every one who..."`; FR `"toute personne qui..."` / `"quiconque..."` / `"Le responsable d’un bien — ou le propriétaire..."`).
-2. **`CC-436-1` `statement` and `conditions[1]` `contestable` (unrecorded EN/FR standard-of-care divergence):** While `CC-436-1` reserves EN `"controls"`/`"is a cause"` vs FR `"responsable"`/`"contribue à provoquer"`, it silently omits the EN `"to prevent or control the spread of fires"` vs FR `"pour prévoir ou limiter la propagation des incendies"` (`prévoir` = foresee/anticipate, contrasting with `prévenir les explosions` six words later), compressing the standard in `statement` and encoding only `"prevent"` in `conditions[1]`.
+2. **`CC-436-1` `statement` and `conditions[1]` `contestable` (specific assessment within an existing bilingual reservation):** The prior Codex second reading had already checked English and French and expressly left the French wording and causal differences in s. 436(1) reserved. This run assessed a more specific wording point within that reservation: EN `"to prevent or control the spread of fires"` vs FR `"pour prévoir ou limiter la propagation des incendies"` (`prévoir` = foresee/anticipate, contrasting with `"prévenir les explosions"` six words later). The encoded statement and condition do not record that distinction. This is a difference in field verdict and specificity, not a newly checked language or an unreserved divergence.
 3. **`CC-435-1-b`, `CC-436-1-b`, `CC-436.1-b`, `CC-437-b` `conditions[0]` `contestable`:** Each rule's `conditions[0]` requires `"The person is convicted summarily..."`, which clashes logically with its own `statement` (`"may be prosecuted on summary conviction"` — summary conviction cannot precede summary prosecution) and substitutes conviction for the statutory `"is guilty of ... an offence punishable on summary conviction"`.
 4. **`CC-433-a` `conditions[1]` `contestable`:** Compresses EN `"with respect to whether the property is inhabited or occupied"` (FR `"ou ne s’en soucie pas"`) to `"is reckless about that fact"`, presupposing actual habitation/occupation rather than preserving `"whether"`.
 5. **`CC-433`, `CC-434-PENALTY`, `CC-434.1-PENALTY` `defLinks` `contestable`:** Section-level rules whose own statutory text uses `"Every person"` and whose `conditions` refer to `"The person"` leave `defLinks: []`, omitting `CC-2-PERSON` once `actor` is corrected under Pattern 46.
@@ -62,18 +62,18 @@ All deterministic and Lean checks passed cleanly prior to judging:
 
 ## Disagreements with Prior Runs
 
-Comparison against the prior same-family run (`verifications/cc-arson-false-alarms/second-reading-final.md`, OpenAI Codex GPT-6 family, 2026-12-17, which passed `147/147` fields across 7 fields):
+Comparison against the prior same-family run (`verifications/cc-arson-false-alarms/second-reading-final.md`, OpenAI Codex GPT-6 family, 2026-12-17; reviewer of record, same family as drafter): that reading checked English and French across the rules and explicitly reserved s. 436(1)'s French wording and causal differences. Its final matrix passed `147/147` fields; those passes coexist with the recorded reservations. The comparison below reports differences in field verdicts and their bases, not newly covered languages.
 
 | Rule(s) | Field | This run (`Google Gemini`) | Prior run (`OpenAI Codex GPT-6`) | Basis |
 | --- | --- | --- | --- | --- |
 | `CC-433`, `CC-434-PENALTY`, `CC-434.1-PENALTY`, `CC-435-1-a`, `CC-435-1-b`, `CC-436-1-a`, `CC-436-1-b`, `CC-436.1-a`, `CC-436.1-b`, `CC-437-a`, `CC-437-b` (11 rules) | `actor` | `wrong` | `pass` | Error Pattern 46: `"the sentencing court"` instead of the offender (`"Every person who ... is guilty ... and liable to..."`). |
-| `CC-436-1` | `statement` | `contestable` | `pass` | Omits EN `"prevent"` vs FR `"prévoir"` divergence and compresses care standard. |
-| `CC-436-1` | `conditions` | `contestable` | `pass` | `conditions[1]` encodes EN `"prevent"` only without recording/scoping FR `"prévoir"`. |
+| `CC-436-1` | `statement` | `contestable` | `pass` with s. 436(1) French wording and causal differences reserved | This run assesses EN `"prevent or control"` vs FR `"prévoir ou limiter"` as a specific issue within the prior reservation; it does not newly discover that a bilingual question existed. |
+| `CC-436-1` | `conditions` | `contestable` | `pass` with s. 436(1) French wording and causal differences reserved | `conditions[1]` encodes EN `"prevent"` without recording/scoping the FR wording; this is a more specific field-level assessment within the prior reservation. |
 | `CC-433-a` | `conditions` | `contestable` | `pass` | `conditions[1]` `"reckless about that fact"` narrows EN `"whether the property is inhabited or occupied"`. |
 | `CC-435-1-b`, `CC-436-1-b`, `CC-436.1-b`, `CC-437-b` (4 rules) | `conditions` | `contestable` | `pass` | `"is convicted summarily"` clashes with `statement`'s `"may be prosecuted on summary conviction"`. |
 | `CC-433`, `CC-434-PENALTY`, `CC-434.1-PENALTY` (3 rules) | `defLinks` | `contestable` | `pass` | Section-level rules omit `CC-2-PERSON` once `actor` is fixed under Pattern 46. |
 
-- **Earlier runs' not-checked items covered:** This run ran the full EN/FR *R. v. Daoust* bilingual pass across all 21 rules and surfaced the unreserved `s. 436(1)` `"prevent"` vs `"prévoir"` divergence.
+- **Prior bilingual review:** The Codex second reading already ran an EN/FR pass across the 21 rules and reserved s. 436(1)'s French wording and causal differences. Gemini independently reviewed both languages and made the narrower `"prevent"` / `"prévoir"` point explicit in its field assessments. This point is an elaboration within the existing reservation, not a previously unchecked language or an unreserved divergence.
 
 ## Not Checked
 
