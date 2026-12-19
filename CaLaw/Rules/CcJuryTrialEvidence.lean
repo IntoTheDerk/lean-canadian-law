@@ -2,6 +2,7 @@
 -- Criminal Code Part XX ss. 655–659. Claim #1556, statement hash stmt-098ae638.
 import CaLaw.Rules
 import CaLaw.Rules.CcAppealsSupremeCourt
+import CaLaw.Rules.TheftRobbery
 
 set_option maxRecDepth 16384
 
@@ -21,18 +22,31 @@ def rule_CC_655 : Rule :=
     quote := "he or his counsel may " ++ "ad" ++ "mit" ++ " any fact alleged against him for the purpose of dispensing with proof thereof",
     defLinks := ["CC-2-IND", "CC-2-PERSON"] }
 
+def rule_CC_2_VALUABLE_MINERAL : Rule :=
+  { id := "CC-2-VALUABLE-MINERAL",
+    provision := "2",
+    sectionLabel := "2",
+    kind := .definition,
+    actor := "the Act",
+    statement := "In this Act, valuable mineral means a mineral worth at least $100 per kilogram and includes precious metals, diamonds and other gemstones, and any rock or ore containing those minerals. The French wording describes minerals worth at least $100 per kilogram, precious metals, diamonds and other gemstones, and assimilates rocks or ores containing them; this wording difference is recorded without resolving its effect.",
+    conditions := [],
+    amounts := [],
+    overrides := [],
+    quote := "valuable mineral means a mineral of a value of at least $100 per kilogram, and includes precious metals, diamonds and other gemstones and any rock or ore that contains those minerals;",
+    defLinks := [] }
+
 def rule_CC_656 : Rule :=
   { id := "CC-656",
     provision := "656",
     sectionLabel := "656",
     kind := .definition,
     actor := "the court applying the presumption",
-    statement := "In a proceeding relating to theft or possession of an unprocessed valuable mineral by a person actively engaged at a mine, established possession gives rise to the statutory rebuttable presumption that the person stole or unlawfully possessed the mineral. The presumption is displaced by evidence raising a reasonable doubt to the contrary; what evidence suffices remains a legal and factual question.",
-    conditions := ["The proceeding relates to theft or possession of a valuable mineral that is unrefined, partly refined, uncut or otherwise unprocessed by a person actively engaged in or on a mine.", "It is established that the person possesses the valuable mineral."],
+    statement := "In a proceeding relating to theft or possession of an unprocessed valuable mineral by a person actively engaged in or on a mine, established possession gives rise to the statutory rebuttable presumption that the person stole or unlawfully possessed the mineral. The presumption is displaced by evidence raising a reasonable doubt to the contrary. The Act defines valuable mineral in section 2 as a mineral worth at least $100 per kilogram and includes precious metals, diamonds and other gemstones, and rock or ore containing them.",
+    conditions := ["The proceeding relates to theft or possession of a valuable mineral as defined in section 2, unrefined, partly refined, uncut or otherwise unprocessed by a person actively engaged in or on a mine.", "It is established that the person possesses the valuable mineral."],
     amounts := [],
     overrides := [],
     quote := "the person is presumed, in the absence of evidence raising a reasonable doubt to the contrary, to have stolen or unlawfully possessed the valuable mineral",
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON", "CC-2-VALUABLE-MINERAL"] }
 
 def rule_CC_657 : Rule :=
   { id := "CC-657",
@@ -51,9 +65,9 @@ def rule_CC_657_1_1 : Rule :=
   { id := "CC-657.1-1",
     provision := "657.1(1)",
     sectionLabel := "657.1",
-    kind := .definition,
+    kind := .permission,
     actor := "the court receiving the evidence",
-    statement := "A qualifying affidavit or solemn declaration about property that is the subject matter of an offence is admissible and, absent evidence to the contrary, proves its contents without proof of the apparent signer's signature, if it is made by a person claiming to be the lawful owner or entitled possessor, or by another person with specialized knowledge of the property or its type, and contains the statements required by subsection (2).",
+    statement := "In any proceedings, a qualifying affidavit or solemn declaration about property that is the subject matter of an offence is admissible and, in the absence of evidence to the contrary, is evidence of its statements without proof of the apparent signer's signature, if it is made by a person claiming to be the lawful owner or entitled possessor, or by another person with specialized knowledge of the property or its type, and contains the statements required by subsection (2).",
     conditions := ["The property was the subject matter of the offence.", "The declarant claims to be its lawful owner or lawfully entitled to possession, or is another person with specialized knowledge of that property or that type of property.", "The affidavit or solemn declaration contains the statements required by subsection (2)."],
     amounts := [],
     overrides := [],
@@ -105,12 +119,12 @@ def rule_CC_657_1_2_c_1 : Rule :=
     sectionLabel := "657.1",
     kind := .duty,
     actor := "the declarant in proceedings concerning an offence under section 342",
-    statement := "For proceedings concerning an offence under section 342, the affidavit or solemn declaration must state that the credit card was revoked or cancelled, is a false document within section 321, or that no card with its exact description was ever issued (English); the French specifies that no such card was ever issued by the declarant. This bilingual wording difference is recorded without resolving its legal effect.",
-    conditions := ["The proceedings concern an offence under section 342.", "The French wording of the no-card-issued alternative specifies that no card matching the description was ever issued by the declarant; the English wording does not include that qualifier."],
+    statement := "For proceedings concerning an offence under section 342, the affidavit or solemn declaration must state that the credit card was revoked or cancelled, is a false document as defined for Part IX in section 321, or that no card with its exact description was ever issued (English); the French specifies that no such card was ever issued by the declarant. This bilingual wording difference is recorded without resolving its legal effect.",
+    conditions := ["The proceedings concern an offence under section 342.", "The false-document term takes its Part IX definition from section 321.", "The French wording of the no-card-issued alternative specifies that no card matching the description was ever issued by the declarant; the English wording does not include that qualifier."],
     amounts := [],
     overrides := [],
     quote := "in the case of proceedings in respect of an offence under section 342, that the credit card had been revoked or cancelled, is a false document within the meaning of section 321 or that no credit card that meets the exact description of that credit card was ever issued",
-    defLinks := [] }
+    defLinks := ["CC-321-FALSE-DOCUMENT"] }
 
 def rule_CC_657_1_2_d : Rule :=
   { id := "CC-657.1-2-d",
@@ -155,7 +169,7 @@ def rule_CC_657_2_1 : Rule :=
   { id := "CC-657.2-1",
     provision := "657.2(1)",
     sectionLabel := "657.2",
-    kind := .definition,
+    kind := .permission,
     actor := "the court receiving the evidence",
     statement := "When an accused is charged with possession of property obtained through an offence, evidence that another person was convicted or discharged for theft of that property is admissible against the accused and, absent contrary evidence, proves the property was stolen.",
     conditions := ["The accused is charged with possession of property obtained by commission of an offence.", "Another person was convicted or discharged of theft of that property."],
@@ -168,7 +182,7 @@ def rule_CC_657_2_2 : Rule :=
   { id := "CC-657.2-2",
     provision := "657.2(2)",
     sectionLabel := "657.2",
-    kind := .definition,
+    kind := .permission,
     actor := "the court receiving the evidence",
     statement := "When an accused is charged as an accessory after the fact, evidence that another person was convicted or discharged of the underlying offence is admissible against the accused and, absent contrary evidence, proves the offence was committed.",
     conditions := ["The accused is charged with being an accessory after the fact to an offence.", "Another person was convicted or discharged of that offence."],
@@ -183,8 +197,8 @@ def rule_CC_657_3_1 : Rule :=
     sectionLabel := "657.3",
     kind := .permission,
     actor := "a party intending to tender expert evidence",
-    statement := "A person's expert evidence may be given by report accompanied by that person's affidavit or solemn declaration setting out, in particular, the person's expert qualifications, if the court recognizes the person as an expert and the tendering party gives the other party a copy of the affidavit or declaration and report, with reasonable notice before the proceeding.",
-    conditions := ["The court recognizes the person as an expert.", "Before the proceeding, the party intending to tender the report gives the other party a copy of the affidavit or solemn declaration and report and reasonable notice of the intention."],
+    statement := "A person's expert evidence may be given by report accompanied by that person's affidavit or solemn declaration setting out, in particular, the person's expert qualifications, if the court recognizes the person as an expert and the tendering party gives the other party a copy of the affidavit or declaration and report with reasonable notice. The English requires notice before the proceeding; the French does not specify that timing. The difference is preserved without resolving its legal effect.",
+    conditions := ["The court recognizes the person as an expert.", "English: before the proceeding, the party gives the other party reasonable notice of intention and a copy of the affidavit or declaration and report.", "French: reasonable notice accompanies the copy; it does not state the English pre-proceeding timing."],
     amounts := [],
     overrides := [],
     quote := "the evidence of a person as an expert may be given by means of a report accompanied by the affidavit or solemn declaration of the person",
@@ -196,7 +210,7 @@ def rule_CC_657_3_2 : Rule :=
     sectionLabel := "657.3",
     kind := .power,
     actor := "the court",
-    statement := "Despite subsection (1), the court may require the apparent signer of the affidavit or solemn declaration to appear for examination or cross-examination about proof of its statements or the report.",
+    statement := "Despite subsection (1), the court may require the person who appears to have signed the affidavit or solemn declaration referred to in subsection (1) to appear for examination or cross-examination about proof of its statements or the report.",
     conditions := [],
     amounts := [],
     overrides := [{ kind := .notwithstanding, target := "657.3(1)", targetEncoded := true, words := "Notwithstanding subsection (1)", note := "" }],
@@ -222,8 +236,8 @@ def rule_CC_657_3_3_b : Rule :=
     sectionLabel := "657.3",
     kind := .duty,
     actor := "a prosecutor intending to call an expert witness",
-    statement := "In addition to paragraph (a), within a reasonable period before trial the prosecutor must provide each other party a copy of any case report prepared by the expert, or, if there is no report, a summary of the anticipated opinion and its grounds.",
-    conditions := ["The prosecutor intends to call an expert witness and complies with paragraph (a)."],
+    statement := "In addition to complying with paragraph (a), within a reasonable period before trial the prosecutor must provide each other party a copy of any case report prepared by the expert, or, if there is no report, a summary of the anticipated opinion and its grounds. This is an additional disclosure duty.",
+    conditions := ["The prosecutor intends to call an expert witness. This disclosure duty is cumulative and does not depend on whether the paragraph (a) notice duty was fulfilled."],
     amounts := [],
     overrides := [],
     quote := "a prosecutor who intends to call a person as an expert witness shall, within a reasonable period before trial, provide to the other party or parties",
@@ -235,8 +249,8 @@ def rule_CC_657_3_3_c : Rule :=
     sectionLabel := "657.3",
     kind := .duty,
     actor := "an accused or accused's counsel intending to call an expert witness",
-    statement := "In addition to paragraph (a), no later than the close of the prosecution's case, the accused or counsel must provide the other parties with the material described in paragraph (b).",
-    conditions := ["The accused or counsel intends to call an expert witness and complies with paragraph (a)."],
+    statement := "In addition to complying with paragraph (a), no later than the close of the prosecution's case the accused or counsel must provide the other parties with the material described in paragraph (b). This is an additional disclosure duty.",
+    conditions := ["The accused or counsel intends to call an expert witness. This disclosure duty is cumulative and does not depend on whether the paragraph (a) notice duty was fulfilled."],
     amounts := [],
     overrides := [],
     quote := "an accused, or his or her counsel, who intends to call a person as an expert witness shall, not later than the close of the case for the prosecution, provide to the other party or parties the material referred to in paragraph (b)",
@@ -313,7 +327,7 @@ def rule_CC_657_3_7 : Rule :=
     sectionLabel := "657.3",
     kind := .prohibition,
     actor := "any person receiving information disclosed under section 657.3",
-    statement := "Unless a court orders otherwise, information disclosed under this section for a proceeding may be used only for that proceeding.",
+    statement := "Unless a court orders otherwise, information disclosed under this section for a proceeding may be used only for that proceeding (English). The French also says subsequent disclosure is permitted only within that proceeding. Outcomes depending on this difference are reserved.",
     conditions := ["Information is disclosed under section 657.3 in relation to a proceeding."],
     amounts := [],
     overrides := [{ kind := .exception, target := "use limitation for information disclosed under section 657.3", targetEncoded := false, words := "Unless otherwise ordered by a court", note := "" }],
@@ -324,10 +338,10 @@ def rule_CC_657_4_1 : Rule :=
   { id := "CC-657.4-1",
     provision := "657.4(1)",
     sectionLabel := "657.4",
-    kind := .definition,
+    kind := .permission,
     actor := "the court receiving the evidence",
-    statement := "In proceedings relating to an offence under section 402.2 or 403, a qualifying affidavit or solemn declaration by the person whose identity information was used, or was obtained or possessed with intent to be used to commit an indictable offence that includes fraud, deceit or falsehood as an element, is admissible and, absent evidence to the contrary, proves its statements without proof of the apparent signer's signature. English and French both include this predicate; subsection (2) has distinct bilingual alternatives recorded in its rules.",
-    conditions := ["The proceeding relates to an offence under section 402.2 or 403.", "The affidavit or solemn declaration contains the statements required by subsection (2).", "The person's identity information was used, or was obtained or possessed with intent to be used to commit an indictable offence that includes fraud, deceit or falsehood as an element. English and French both state this predicate."],
+    statement := "In any proceedings in relation to an offence under section 402.2 or 403, a qualifying affidavit or solemn declaration by the person whose identity information was used, or was obtained or possessed with intent to be used to commit an indictable offence that includes fraud, deceit or falsehood as an element, is admissible and, in the absence of evidence to the contrary, is evidence of its statements without proof of the apparent signer's signature. The English says “in any proceedings in relation to”; the French says “in any prosecution for”. This difference is recorded without resolving its scope.",
+    conditions := ["The English scope is any proceedings in relation to an offence under section 402.2 or 403; French says any prosecution for an offence under those sections.", "The affidavit or solemn declaration contains the statements required by subsection (2).", "The person's identity information was used, or was obtained or possessed with intent to be used to commit an indictable offence that includes fraud, deceit or falsehood as an element."],
     amounts := [],
     overrides := [],
     quote := "is admissible in evidence and, in the absence of evidence to the contrary, is evidence of the statements contained in the affidavit or solemn declaration without proof of the signature",
@@ -404,7 +418,7 @@ def rule_CC_657_4_4 : Rule :=
     sectionLabel := "657.4",
     kind := .power,
     actor := "the court",
-    statement := "Despite subsection (1), the court may require the apparent signer of an affidavit or solemn declaration to appear for examination or cross-examination about proof of any statement it contains.",
+    statement := "Despite subsection (1), the court may require the person who appears to have signed the affidavit or solemn declaration referred to in subsection (1) to appear for examination or cross-examination about proof of any statement it contains.",
     conditions := [],
     amounts := [],
     overrides := [{ kind := .notwithstanding, target := "657.4(1)", targetEncoded := true, words := "Despite subsection (1)", note := "" }],
@@ -428,7 +442,7 @@ def rule_CC_658_1 : Rule :=
   { id := "CC-658-1",
     provision := "658(1)",
     sectionLabel := "658",
-    kind := .definition,
+    kind := .permission,
     actor := "the court receiving the evidence",
     statement := "In proceedings under the Criminal Code, a person's testimony about their date of birth is admissible as evidence of that date.",
     conditions := ["The proceeding is one to which the Criminal Code applies."],
@@ -441,7 +455,7 @@ def rule_CC_658_2 : Rule :=
   { id := "CC-658-2",
     provision := "658(2)",
     sectionLabel := "658",
-    kind := .definition,
+    kind := .permission,
     actor := "the court receiving the evidence",
     statement := "In proceedings under the Criminal Code, a parent's testimony about their child's age is admissible as evidence of that age.",
     conditions := ["The proceeding is one to which the Criminal Code applies."],
@@ -454,10 +468,10 @@ def rule_CC_658_3_a : Rule :=
   { id := "CC-658-3-a",
     provision := "658(3)(a)",
     sectionLabel := "658",
-    kind := .definition,
+    kind := .permission,
     actor := "the court receiving the evidence",
-    statement := "In proceedings under the Criminal Code, a birth or baptismal certificate, or a copy purporting to be certified by its custodian, is evidence of the person's age.",
-    conditions := ["The proceeding is one to which the Criminal Code applies."],
+    statement := "In proceedings under the Criminal Code, a birth or baptismal certificate, or an English copy purporting to be certified under the hand of its custodian, is evidence of the person's age. The French specifies a copy conforming to the certificate and certified by the identified custodian. The difference is recorded without resolving its effect.",
+    conditions := ["The proceeding is one to which the Criminal Code applies.", "English describes a copy purporting to be certified under the hand of the custodian; French specifies a copy conforming to the certificate and certified by the identified custodian. The difference is recorded without resolving its effect."],
     amounts := [],
     overrides := [],
     quote := "a birth or baptismal certificate or a copy of such a certificate purporting to be certified under the hand of the person in whose custody the certificate is held is evidence of the age of that person",
@@ -467,10 +481,10 @@ def rule_CC_658_3_b : Rule :=
   { id := "CC-658-3-b",
     provision := "658(3)(b)",
     sectionLabel := "658",
-    kind := .definition,
+    kind := .permission,
     actor := "the court receiving the evidence",
-    statement := "An incorporated society's or its officers' entry or record about a child or young person they had control or care of at or about the time the child or young person was brought to Canada is evidence of age if made before the alleged offence.",
-    conditions := ["The proceeding is one to which the Criminal Code applies.", "The entry or record was made before the alleged offence."],
+    statement := "An incorporated society's entry or record, or an entry or record of one of its officers, respecting a child or young person of whom that society or officer had control or care at or about the time of the child's or young person's bringing into Canada is evidence of age if made before the alleged offence. English specifies the society or its officers and control or care; French states that the incorporated body took charge of the child. This difference is preserved.",
+    conditions := ["The proceeding is one to which the Criminal Code applies.", "The entry or record was made before the alleged offence.", "English specifies the incorporated society or its officers having control or care of the child or young person at or about the time of bringing into Canada; French refers to the incorporated body taking charge of the child. The difference is recorded without resolving its effect."],
     amounts := [],
     overrides := [],
     quote := "an entry or record of an incorporated society or its officers who have had the control or care of a child or young person at or about the time the child or young person was brought to Canada is evidence of the age of the child or young person if the entry or record was made before the time when the offence is alleged to have been committed",
@@ -515,9 +529,9 @@ def rule_CC_659 : Rule :=
     quote := "Any requirement whereby it is mandatory for a court to give the jury a warning about convicting an accused on the evidence of a child is abrogated",
     defLinks := ["CC-2-PERSON"] }
 
-def sectionLabels : List String := ["655", "656", "657", "657.1", "657.2", "657.3", "657.4", "658", "659"]
-def definitionIds : List String := [rule_CC_656.id, rule_CC_657_1_1.id, rule_CC_657_2_1.id, rule_CC_657_2_2.id, rule_CC_657_4_1.id, rule_CC_657_4_5_IDENTITY_INFORMATION.id, rule_CC_658_1.id, rule_CC_658_2.id, rule_CC_658_3_a.id, rule_CC_658_3_b.id, rule_CC_659.id, "CC-2-IND", CcAppealsSupremeCourt.rule_CC_2_PERSON.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id]
-def rules : List Rule := [rule_CC_655, rule_CC_656, rule_CC_657, rule_CC_657_1_1, rule_CC_657_1_2_a, rule_CC_657_1_2_b, rule_CC_657_1_2_c, rule_CC_657_1_2_c_1, rule_CC_657_1_2_d, rule_CC_657_1_3, rule_CC_657_1_4, rule_CC_657_2_1, rule_CC_657_2_2, rule_CC_657_3_1, rule_CC_657_3_2, rule_CC_657_3_3_a, rule_CC_657_3_3_b, rule_CC_657_3_3_c, rule_CC_657_3_4_a, rule_CC_657_3_4_b, rule_CC_657_3_4_c, rule_CC_657_3_5, rule_CC_657_3_6, rule_CC_657_3_7, rule_CC_657_4_1, rule_CC_657_4_2_a, rule_CC_657_4_2_b, rule_CC_657_4_2_c, rule_CC_657_4_2_d, rule_CC_657_4_3, rule_CC_657_4_4, rule_CC_657_4_5_IDENTITY_INFORMATION, rule_CC_658_1, rule_CC_658_2, rule_CC_658_3_a, rule_CC_658_3_b, rule_CC_658_4, rule_CC_658_5, rule_CC_659]
+def sectionLabels : List String := ["655", "656", "657", "657.1", "657.2", "657.3", "657.4", "658", "659", "2"]
+def definitionIds : List String := [rule_CC_2_VALUABLE_MINERAL.id, rule_CC_656.id, rule_CC_657_4_5_IDENTITY_INFORMATION.id, rule_CC_659.id, "CC-2-IND", CcAppealsSupremeCourt.rule_CC_2_PERSON.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, TheftRobbery.rule_CC_321_FALSE_DOCUMENT.id]
+def rules : List Rule := [rule_CC_655, rule_CC_2_VALUABLE_MINERAL, rule_CC_656, rule_CC_657, rule_CC_657_1_1, rule_CC_657_1_2_a, rule_CC_657_1_2_b, rule_CC_657_1_2_c, rule_CC_657_1_2_c_1, rule_CC_657_1_2_d, rule_CC_657_1_3, rule_CC_657_1_4, rule_CC_657_2_1, rule_CC_657_2_2, rule_CC_657_3_1, rule_CC_657_3_2, rule_CC_657_3_3_a, rule_CC_657_3_3_b, rule_CC_657_3_3_c, rule_CC_657_3_4_a, rule_CC_657_3_4_b, rule_CC_657_3_4_c, rule_CC_657_3_5, rule_CC_657_3_6, rule_CC_657_3_7, rule_CC_657_4_1, rule_CC_657_4_2_a, rule_CC_657_4_2_b, rule_CC_657_4_2_c, rule_CC_657_4_2_d, rule_CC_657_4_3, rule_CC_657_4_4, rule_CC_657_4_5_IDENTITY_INFORMATION, rule_CC_658_1, rule_CC_658_2, rule_CC_658_3_a, rule_CC_658_3_b, rule_CC_658_4, rule_CC_658_5, rule_CC_659]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -536,7 +550,7 @@ theorem golden_rule_CC_655 : rule_CC_655.kind = .permission := by decide
 theorem golden_rule_CC_656 : rule_CC_656.kind = .definition := by decide
 theorem golden_rule_CC_657_1_3 : rule_CC_657_1_3.kind = .prohibition := by decide
 theorem golden_rule_CC_657_3_4_c : rule_CC_657_3_4_c.kind = .duty := by decide
-theorem golden_rule_CC_657_4_1 : rule_CC_657_4_1.kind = .definition := by decide
+theorem golden_rule_CC_657_4_1 : rule_CC_657_4_1.kind = .permission := by decide
 theorem golden_rule_CC_657_4_5_IDENTITY_INFORMATION : rule_CC_657_4_5_IDENTITY_INFORMATION.kind = .definition := by decide
 theorem golden_rule_CC_658_5 : rule_CC_658_5.kind = .permission := by decide
 theorem golden_rule_CC_659 : rule_CC_659.kind = .definition := by decide
