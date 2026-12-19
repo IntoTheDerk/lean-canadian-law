@@ -76,7 +76,7 @@ rule("658(5)", "permission", "the jury, judge, justice or provincial court judge
 rule("659", "definition", "the Act", "By the rule-shape convention for scope provisions, section 659 is recorded as a definition-kind scope rule: it abrogates any requirement that a court warn the jury about convicting an accused on a child's evidence.", "Any requirement whereby it is mandatory for a court to give the jury a warning about convicting an accused on the evidence of a child is abrogated", definitions=(PERSON,)),
 ]
 
-COMBINATIONS = (("CC-657.1-1", "the notice bar on receiving the subsection 657.1(1) affidavit or declaration", "exception"), ("CC-657.1-4", "657.1(1)", "notwithstanding"), ("CC-657.3-2", "657.3(1)", "notwithstanding"), ("CC-657.3-4-c", "the duty to order a witness called or recalled under paragraph 657.3(4)(c)", "exception"), ("CC-657.4-4", "657.4(1)", "notwithstanding"), ("CC-657.4-3", "the notice bar on receiving the subsection 657.4(1) affidavit or declaration", "exception"))
+COMBINATIONS = (("CC-657.1-3", "the notice bar on receiving the subsection 657.1(1) affidavit or declaration", "exception"), ("CC-657.1-4", "657.1(1)", "notwithstanding"), ("CC-657.3-2", "657.3(1)", "notwithstanding"), ("CC-657.3-4-c", "the duty to order a witness called or recalled under paragraph 657.3(4)(c)", "exception"), ("CC-657.4-4", "657.4(1)", "notwithstanding"), ("CC-657.4-3", "the notice bar on receiving the subsection 657.4(1) affidavit or declaration", "exception"))
 GOLDEN = {"CC-655": "permission", "CC-656": "definition", "CC-657.1-3": "prohibition", "CC-657.3-4-c": "duty", "CC-657.4-1": "definition", "CC-657.4-5-IDENTITY-INFORMATION": "definition", "CC-658-5": "permission", "CC-659": "definition"}
 
 def lean_str(x):

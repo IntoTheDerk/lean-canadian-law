@@ -526,7 +526,7 @@ theorem quotes_present : quotesPresent rules = true := by decide
 theorem overrides_resolve : overridesResolve rules = true := by decide
 theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide
 
-theorem combo_1 : edgeExists rules "CC-657.1-1" "the notice bar on receiving the subsection 657.1(1) affidavit or declaration" .exception = true := by decide
+theorem combo_1 : edgeExists rules "CC-657.1-3" "the notice bar on receiving the subsection 657.1(1) affidavit or declaration" .exception = true := by decide
 theorem combo_2 : edgeExists rules "CC-657.1-4" "657.1(1)" .notwithstanding = true := by decide
 theorem combo_3 : edgeExists rules "CC-657.3-2" "657.3(1)" .notwithstanding = true := by decide
 theorem combo_4 : edgeExists rules "CC-657.3-4-c" "the duty to order a witness called or recalled under paragraph 657.3(4)(c)" .exception = true := by decide
