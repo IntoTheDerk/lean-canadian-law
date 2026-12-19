@@ -9731,6 +9731,58 @@ def AssaultCond.eval (c : AssaultCase) : AssaultCond → Bool
       c.accusedAllegesBeliefInConsentToChargedConduct && c.judgeSatisfiedEvidenceSufficient &&
         c.judgeSatisfiedEvidenceWouldSupportDefenceIfBelieved
 
+/-- Findings about the same Part XXVII proceeding. Filing comparisons are
+    against the applicable calendar deadline, with no comparison when the
+    deadline or filing date has not been established. -/
+structure SummaryCommencementCase where
+  withinProceedingsDefinition : Bool := false
+  lawOtherwiseProvides : Option Bool := none
+  governedByPartXXVII : Bool := false
+  legacyOffence : Option Bool := none
+  filingAgainstTwelveMonthDeadline : Option Ordering := none
+  filingAgainstSixMonthDeadline : Option Ordering := none
+  prosecutorAgreed : Option Bool := none
+  defendantAgreed : Option Bool := none
+  convictedOfSummaryOffence : Bool := false
+  lawOtherwiseProvidesPunishment : Option Bool := none
+  fineOrPaymentOrderAuthorized : Bool := false
+  imprisonmentProvidedForCorrespondingDefault : Option Bool := none
+  justiceActingBeforeTrial : Bool := false
+  multipleOffencesOrMatters : Bool := false
+  priorConvictionsCanIncreasePunishment : Bool := false
+  justiceReceivedCommencementOrIssuedProcess : Bool := false
+  justicesWithJurisdiction : Nat := 0
+  trialHasTakenPlace : Bool := false
+  deriving Repr
+
+inductive SummaryCommencementCond where
+  | applyPart | generalFilingBar | legacyFilingBar | generalPenalty | defaultImprisonment
+  | partProceeding | preliminaryJustice | separateCounts | omitPriorConvictions | identityOfTrialJustice
+  | jointTrial | singleJusticeAfterTrial
+  deriving DecidableEq, Repr
+
+def SummaryCommencementCond.eval (c : SummaryCommencementCase) :
+    SummaryCommencementCond → Bool
+  | .applyPart => c.withinProceedingsDefinition && c.lawOtherwiseProvides == some false
+  | .generalFilingBar =>
+      c.governedByPartXXVII && c.legacyOffence == some false &&
+        c.filingAgainstTwelveMonthDeadline == some .gt &&
+        (c.prosecutorAgreed == some false || c.defendantAgreed == some false)
+  | .legacyFilingBar =>
+      c.governedByPartXXVII && c.legacyOffence == some true &&
+        c.filingAgainstSixMonthDeadline == some .gt &&
+        (c.prosecutorAgreed == some false || c.defendantAgreed == some false)
+  | .generalPenalty => c.convictedOfSummaryOffence && c.lawOtherwiseProvidesPunishment == some false
+  | .defaultImprisonment =>
+      c.fineOrPaymentOrderAuthorized && c.imprisonmentProvidedForCorrespondingDefault == some false
+  | .partProceeding => c.governedByPartXXVII
+  | .preliminaryJustice => c.governedByPartXXVII && c.justiceActingBeforeTrial
+  | .separateCounts => c.governedByPartXXVII && c.multipleOffencesOrMatters
+  | .omitPriorConvictions => c.governedByPartXXVII && c.priorConvictionsCanIncreasePunishment
+  | .identityOfTrialJustice => c.justiceReceivedCommencementOrIssuedProcess
+  | .jointTrial => c.justicesWithJurisdiction ≥ 2
+  | .singleJusticeAfterTrial => c.justicesWithJurisdiction ≥ 2 && c.trialHasTakenPlace
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9879,6 +9931,7 @@ structure Rule where
   remoteProceedingCond : Option RemoteProceedingCond := none
   assaultCond : Option AssaultCond := none
   summaryAdjudicationCond : Option SummaryAdjudicationCond := none
+  summaryCommencementCond : Option SummaryCommencementCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
