@@ -1,0 +1,878 @@
+{
+  "block": "cc-jury-counts-particulars",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-f318c88c",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family judge: Google Gemini (Gemini 4 Hydrogen High, with isolated Orchestrator (Neon) subagent review of borderline calls) judging the OpenAI Codex GPT-6 family encoding recorded in docs/rules-blocks.json on main, blind to prior runs' raw verdicts.",
+  "who": "independent cross-family lawyer agent, Google Gemini (Gemini 4 Hydrogen High; escalated borderline calls to Orchestrator (Neon) subagent)",
+  "date": "2026-12-19",
+  "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18 / current-to 2026-07-21 (consolidation 2026-07-22); EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; Interpretation Act (I-21) EN SHA-256 1e0d75e708e8f79751c982ba2ba48a1da3215885ee74adc41d5601ec87df0097 / FR SHA-256 775b35dd6f631b5164181c817d8df0beba833a17b95f22a4a2662eaf17a0402b",
+  "packetPath": "results/cc-jury-counts-particulars-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+  "scope": "38 of 38 rules; all eight fields per rule (304 field verdicts); bilingual EN/FR pass on all 38 rules; scope completeness check of Part XX ss. 581 to 587.",
+  "applicabilityPreflight": {
+    "sourceCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+    "checkingDate": "2026-12-19",
+    "instrumentInForce": "yes",
+    "sectionsInScope": {
+      "581": { "inforceStartDate": "2018-12-13", "lastAmendedDate": "2018-12-13", "amendingHistory": "R.S., 1985, c. C-46, s. 581; R.S., 1985, c. 27 (1st Supp.), s. 118; 2018, c. 29, s. 63", "applicableInterval": "[2018-12-13, pinned 2026-07-18)" },
+      "582": { "inforceStartDate": "2003-01-01", "lastAmendedDate": "2003-01-01", "amendingHistory": "R.S., c. C-34, s. 511; 1973-74, c. 38, s. 4; 1974-75-76, c. 105, s. 6", "applicableInterval": "[2003-01-01, pinned 2026-07-18)" },
+      "583": { "inforceStartDate": "2003-01-01", "lastAmendedDate": "2003-01-01", "amendingHistory": "R.S., c. C-34, s. 512", "applicableInterval": "[2003-01-01, pinned 2026-07-18)" },
+      "584": { "inforceStartDate": "2018-12-13", "lastAmendedDate": "2018-12-13", "amendingHistory": "R.S., 1985, c. C-46, s. 584; 2018, c. 29, s. 64", "applicableInterval": "[2018-12-13, pinned 2026-07-18)" },
+      "585": { "inforceStartDate": "2003-01-01", "lastAmendedDate": "2003-01-01", "amendingHistory": "R.S., 1985, c. C-46, s. 585; 1992, c. 1, s. 60(F)", "applicableInterval": "[2003-01-01, pinned 2026-07-18)" },
+      "586": { "inforceStartDate": "2003-01-01", "lastAmendedDate": "2003-01-01", "amendingHistory": "S.R., ch. C-34, art. 515", "applicableInterval": "[2003-01-01, pinned 2026-07-18)" },
+      "587": { "inforceStartDate": "2003-01-01", "lastAmendedDate": "2003-01-01", "amendingHistory": "R.S., 1985, c. C-46, s. 587; R.S., 1985, c. 27 (1st Supp.), s. 7", "applicableInterval": "[2003-01-01, pinned 2026-07-18)" }
+    },
+    "relatedProvisionsOrNotInForceHits": 0,
+    "repealBoundaryNotes": "Section 49 (formerly referenced in s. 581(4)) was repealed on 2018-12-13 by S.C. 2018, c. 29, s. 1 and removed from s. 581(4) by S.C. 2018, c. 29, s. 63; the encoded rule CC-581-4 accurately reflects the post-2018-12-13 text."
+  },
+  "mechanical": {
+    "blockChecker": {
+      "command": "python3 tools/rules_cc-jury-counts-particulars.py",
+      "exit": 0,
+      "output": "C-46 cc-jury-counts-particulars: 38 rules {'applicationGate': 1, 'duty': 7, 'permission': 6, 'power': 8, 'prohibition': 1, 'saving': 15}; 9 edges with 0 internal; 26 definition links; 58 prose conditions; 5 combination and 10 Lean golden checks; all bilingual designation, commencement, repeal, quote, override-words and section checks pass"
+    },
+    "leanSlice": {
+      "command": "lake env lean CaLaw/Rules/CcJuryCountsParticulars.lean",
+      "exit": 0
+    },
+    "sorryAndNativeDecide": {
+      "command": "grep -rn 'sorry\\|native_decide' CaLaw/ Rules/",
+      "exit": 0,
+      "output": "0 matches"
+    },
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accountingEn": {
+      "command": "python3 tools/accounting.py --rules results/cc-jury-counts-particulars-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 0,
+      "output": "accounting: 38 rules, 0 unaccounted items"
+    },
+    "accountingFr": {
+      "command": "python3 tools/accounting.py --rules results/cc-jury-counts-particulars-rules.json --xml src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "exit": 1,
+      "output": "4 quote/T0 unlettered-section source-selection flags (CC-582, CC-583, CC-585, CC-586) because tools/accounting.py matches English quote strings when provision == section; documented known false positive in docs/rules-blocks.json"
+    },
+    "comparators": {
+      "command": "python3 tools/comparators.py --rules results/cc-jury-counts-particulars-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "exit": 0,
+      "output": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    },
+    "boundary": "not-applicable (no typed formulas)",
+    "properties": "not-applicable (no typed formulas)"
+  },
+  "summary": {
+    "rulesJudged": 38,
+    "rulesAllOk": 24,
+    "rulesWithFindings": 14,
+    "fieldsJudged": 304,
+    "tally": {
+      "ok": 280,
+      "wrong": 2,
+      "missing": 11,
+      "contestable": 11
+    },
+    "byField": {
+      "kind": { "ok": 37, "wrong": 1, "missing": 0, "contestable": 0 },
+      "actor": { "ok": 38, "wrong": 0, "missing": 0, "contestable": 0 },
+      "statement": { "ok": 37, "wrong": 0, "missing": 0, "contestable": 1 },
+      "conditions": { "ok": 29, "wrong": 1, "missing": 0, "contestable": 8 },
+      "amounts": { "ok": 38, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 38, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 28, "wrong": 0, "missing": 8, "contestable": 2 },
+      "defLinks": { "ok": 35, "wrong": 0, "missing": 3, "contestable": 0 }
+    },
+    "bilingual": {
+      "agree": 33,
+      "divergeSharedMeaning": 4,
+      "divergeEscalate": 1
+    },
+    "scopeOmissions": [],
+    "anchorFailures": 0
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "gapCalls": [
+    {
+      "whatIsMissing": "Criminal Code s. 2 definition of 'count' ('count means a charge in an information or indictment' / 'chef d’accusation')",
+      "whereItLives": "C-46 s. 2 (encoded as CC-2-COUNT in cc-jury-qualifications-empanelling, outside this block's dependsOn)",
+      "whichRuleFieldsItLimits": ["CC-581-1.defLinks", "CC-581-3.defLinks", "CC-581-3-OTHER-DETAILS.defLinks", "CC-581-5.defLinks", "CC-581-5-CONSIDER.defLinks", "CC-581-6.defLinks", "CC-583.defLinks", "CC-584-1-LIBEL.defLinks", "CC-584-1-OBSCENE-WRITING.defLinks", "CC-584-2.defLinks", "CC-584-3.defLinks", "CC-585.defLinks", "CC-586.defLinks"]
+    },
+    {
+      "whatIsMissing": "Criminal Code s. 2 definition of 'counsel' ('barrister or solicitor...' / 'avocat')",
+      "whereItLives": "C-46 s. 2 (encoded as CC-2-COUNSEL in cc-jury-qualifications-empanelling, outside this block's dependsOn)",
+      "whichRuleFieldsItLimits": ["CC-587-3-a.defLinks"]
+    },
+    {
+      "whatIsMissing": "Criminal Code s. 2 definition of 'writing' ('includes a document of any kind...' / 'écrit')",
+      "whereItLives": "C-46 s. 2 (unencoded in this block's dependsOn)",
+      "whichRuleFieldsItLimits": ["CC-583-d.defLinks", "CC-584-1-OBSCENE-WRITING.defLinks", "CC-587-1-d.defLinks", "CC-587-1-e.defLinks"]
+    },
+    {
+      "whatIsMissing": "Cross-referenced Criminal Code substantive and procedural provisions outside ss. 581–587: ss. 46(1) (high treason), 47 & 50–53 (treason and related offences), 59(2) (seditious libel), 131 (perjury), 134 (false oath/statement), 137 (fabricating evidence), 163 (obscenity), 231 (first degree murder), 380 (fraud), 464 (counselling offence not committed), 589–591 (murder count & joinder), 601 (amending defective indictment/count), 662 (included offences), 795 (summary conviction application)",
+      "whereItLives": "C-46 Body (outside cc-jury-counts-particulars and its dependsOn closure except s. 22(3), s. 298(1), s. 361(1))",
+      "whichRuleFieldsItLimits": ["CC-581-1.statement", "CC-581-4.conditions", "CC-582.statement", "CC-584-1-LIBEL.statement", "CC-584-1-OBSCENE-WRITING.conditions", "CC-585.conditions", "CC-586.conditions", "CC-587-1-a.conditions", "CC-587-1-b.conditions", "CC-587-1-c.conditions", "CC-587-1-d.conditions", "CC-587-3-c.statement"]
+    },
+    {
+      "whatIsMissing": "Interpretation Act s. 2(1) ('enactment') and s. 34(1) ('indictable offence') plus judicial standards ('single transaction' / 'une seule affaire', 'popular language', 'reasonable information', 'necessary for a fair trial', 'innuendo', 'libellous')",
+      "whereItLives": "Interpretation Act (I-21) ss. 2(1), 34(1) and common-law / statutory case law",
+      "whichRuleFieldsItLimits": ["CC-581-1.statement", "CC-581-2-a.statement", "CC-581-2-b.conditions", "CC-581-3.statement", "CC-584-2.statement", "CC-584-3.statement", "CC-587-1.conditions"]
+    }
+  ],
+  "escalations": [
+    {
+      "question": "Does Criminal Code s. 299 (CC-299, 'A person publishes a libel when...') govern 'publishing a libel' in ss. 584(1)–(3), and does s. 298(1) (CC-298-1, 'defamatory libel') also belong in defLinks for ss. 584(2)–(3) where the text says 'a libel' (covering both seditious libel under s. 59(2) and defamatory libel under s. 298(1))?",
+      "readingA": "Link CC-299 on CC-584-1-LIBEL, CC-584-2, and CC-584-3 (and link CC-298-1 on CC-584-2 and CC-584-3): s. 299 is the Code's only statutory definition of publishing a libel, cc-defamatory-libel is already in dependsOn, and CC-584-1-LIBEL already links CC-298-1 even though s. 584(1) covers 'seditious or defamatory libel'. Basis: EN 584(1) 'publishing a seditious or defamatory libel', EN 584(2)/(3) 'publishing a libel', EN 299 'A person publishes a libel when he...'.",
+      "readingB": "Omit CC-299 and CC-298-1 from CC-584-2 and CC-584-3 (and keep CC-299 transitive only via CC-298-1 on CC-584-1-LIBEL): s. 299 sits under Part VIII ('Defamatory Libel') and paragraph (c) refers to 'the person whom it defames', whereas ss. 584(2)–(3) use unqualified 'a libel' covering seditious libel under s. 59(2) as well as defamatory libel. Basis: EN 299(c) 'other than the person whom it defames' and EN 59(2) 'A seditious libel is a libel that expresses a seditious intention'.",
+      "whatTurnsOnIt": "Whether defLinks on CC-584-1-LIBEL, CC-584-2, and CC-584-3 require direct CC-299 (missing under Pattern 17) and whether CC-298-1 belongs on CC-584-2 and CC-584-3."
+    },
+    {
+      "question": "In s. 584(1), does the bilingual divergence between EN 'the words that are alleged to be libellous' and FR 'les mots allégués comme diffamatoires' ('alleged to be defamatory') narrow the French saving on a seditious libel count?",
+      "readingA": "Shared meaning under R. v. Daoust preserves sufficiency for both seditious and defamatory libel counts because the opening subject of s. 584(1) in both languages expressly names 'a seditious or defamatory libel' / 'un libelle séditieux ou diffamatoire'. Basis: FR 584(1) 'Aucun chef d’accusation pour la publication d’un libelle séditieux ou diffamatoire...'.",
+      "readingB": "The narrower French modifier 'mots allégués comme diffamatoires' omits seditious words that are not defamatory, creating an unresolved bilingual divergence for seditious libel counts that do not set out the words. Basis: EN 584(1) 'the words that are alleged to be libellous' vs FR 584(1) 'les mots allégués comme diffamatoires'.",
+      "whatTurnsOnIt": "Whether a seditious libel count omitting the allegedly seditious words is saved under s. 584(1) when the words are not alleged to be defamatory."
+    },
+    {
+      "question": "In s. 583, when paragraphs (a)–(h) are split into individual saving rules (CC-583-a through CC-583-h), must each paragraph rule carry the Clause 2 'exception' override edge ('no count in an indictment is insufficient by reason only that') and omit Clause 1's 'in the opinion of the court, the count otherwise fulfils section 581' condition, or does CC-583 carry the chapeau saving for the section?",
+      "readingA": "Under docs/rule-shape.md ('The rule has kind saving and carries an exception edge naming the preserved power as its target') and Error Pattern 48, each split saving branch must carry the Clause 2 exception edge, and Clause 1's 'where, in the opinion of the court' sits grammatically in Clause 1 rather than Clause 2. Basis: EN 583 'where, in the opinion of the court, the count otherwise fulfils the requirements of section 581 and, without restricting the generality of the foregoing, no count in an indictment is insufficient by reason only that'.",
+      "readingB": "CC-583 encodes the general chapeau saving (with its exception edge) while CC-583-a through CC-583-h enumerate illustrations connected by 'without restricting the generality of the foregoing', and s. 581(6) independently preserves s. 581 across all Part XX saving rules. Basis: EN 583 'without restricting the generality of the foregoing' and EN 581(6) 'Nothing in this Part relating to matters that do not render a count insufficient shall be deemed to restrict or limit the application of this section.'",
+      "whatTurnsOnIt": "Whether CC-583-a through CC-583-h require individual exception override edges and whether SECTION_581_SATISFIED belongs in their conditions."
+    }
+  ],
+  "guidanceNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-581-1",
+      "provision": "581(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'single transaction' and FR 'une seule affaire' align on a single criminal transaction/matter, with the FR wording properly flagged in statement as potentially carrying different boundary nuance.",
+        "frenchAnchor": "Chaque chef dans un acte d’accusation s’applique, en général, à une seule affaire; il doit contenir en substance une déclaration portant que l’accusé ou le défendeur a commis l’infraction qui y est mentionnée."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory count-framing duty ('shall in general apply... and shall contain').", "anchor": "Each count in an indictment shall in general apply to a single transaction and shall contain in substance a statement that the accused or defendant committed an offence therein specified.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Names the authority framing the count in the indictment, which is the actor bound by the passive/subject framing duties in s. 581(1).", "anchor": "Each count in an indictment shall in general apply to a single transaction", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both the general single-transaction rule and the substantive allegation requirement, and records the French 'une seule affaire' nuance.", "anchor": "shall contain in substance a statement that the accused or defendant committed an offence therein specified.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Accurately scopes the rule to framing a count in an indictment (prose condition marked Design Plan v2 debt at block level).", "anchor": "Each count in an indictment", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric statutory amounts in s. 581(1).", "anchor": "Each count in an indictment shall in general apply to a single transaction", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(1).", "anchor": "Each count in an indictment shall in general apply to a single transaction", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No statutory override, exception, or deeming clause in s. 581(1); 'in general' is noted in statement.", "anchor": "Each count in an indictment shall in general apply to a single transaction", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND ('indictment'); 'count' (s. 2) is outside the block's dependsOn closure and recorded as a gap call.", "anchor": "Each count in an indictment", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-581-2-a",
+      "provision": "581(2)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'popular language without technical averments or allegations of matters that are not essential to be proved' and FR 'langage populaire sans expressions techniques ni allégations de choses dont la preuve n’est pas essentielle' agree.",
+        "frenchAnchor": "a)en langage populaire sans expressions techniques ni allégations de choses dont la preuve n’est pas essentielle;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive drafting form ('may be').", "anchor": "The statement referred to in subsection (1) may be", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority framing the count in the indictment.", "anchor": "The statement referred to in subsection (1) may be", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the popular-language permission and notes that s. 581's substantive and notice requirements still apply.", "anchor": "in popular language without technical averments or allegations of matters that are not essential to be proved;", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Properly ties the permission to the statement required by s. 581(1).", "anchor": "The statement referred to in subsection (1) may be", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 581(2)(a).", "anchor": "in popular language without technical averments", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(2)(a).", "anchor": "in popular language without technical averments", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 581(2)(a).", "anchor": "in popular language without technical averments", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used in paragraph (a).", "anchor": "in popular language without technical averments", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-581-2-b",
+      "provision": "581(2)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'in the words of the enactment that describes the offence or declares the matters charged to be an indictable offence' and FR 'dans les termes mêmes de la disposition qui décrit l’infraction ou déclare que le fait imputé est un acte criminel' agree in substance.",
+        "frenchAnchor": "b)dans les termes mêmes de la disposition qui décrit l’infraction ou déclare que le fait imputé est un acte criminel;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive drafting form ('may be').", "anchor": "The statement referred to in subsection (1) may be", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority framing the count in the indictment.", "anchor": "The statement referred to in subsection (1) may be", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately reflects both disjunctive branches ('describes the offence' or 'declares the matters charged to be an indictable offence').", "anchor": "in the words of the enactment that describes the offence or declares the matters charged to be an indictable offence;", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Properly ties the permission to the statement required by s. 581(1).", "anchor": "The statement referred to in subsection (1) may be", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 581(2)(b).", "anchor": "in the words of the enactment", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(2)(b).", "anchor": "in the words of the enactment", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 581(2)(b).", "anchor": "in the words of the enactment", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used ('enactment' and 'indictable offence' live in Interpretation Act ss. 2(1), 34(1) outside the closure).", "anchor": "in the words of the enactment", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-581-2-c",
+      "provision": "581(2)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'in words that are sufficient to give to the accused notice of the offence with which he is charged' and FR 'en des termes suffisants pour notifier au prévenu l’infraction dont il est inculpé' agree.",
+        "frenchAnchor": "c)en des termes suffisants pour notifier au prévenu l’infraction dont il est inculpé."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive drafting form ('may be').", "anchor": "The statement referred to in subsection (1) may be", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority framing the count in the indictment.", "anchor": "The statement referred to in subsection (1) may be", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the sufficient-notice alternative.", "anchor": "in words that are sufficient to give to the accused notice of the offence with which he is charged.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures both the s. 581(1) allegation context and the notice-sufficiency prerequisite.", "anchor": "in words that are sufficient to give to the accused notice of the offence with which he is charged.", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 581(2)(c).", "anchor": "in words that are sufficient", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(2)(c).", "anchor": "in words that are sufficient", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 581(2)(c).", "anchor": "in words that are sufficient", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used in paragraph (c).", "anchor": "in words that are sufficient to give to the accused notice", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-581-3",
+      "provision": "581(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'transaction' and FR 'affaire' agree on identifying the charged event, with the FR term noted in statement.",
+        "frenchAnchor": "Un chef d’accusation doit contenir, à l’égard des circonstances de l’infraction présumée, des détails suffisants pour renseigner raisonnablement le prévenu sur l’acte ou omission à prouver contre lui, et pour identifier l’affaire mentionnée"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty ('shall contain sufficient detail') cleanly separated from the closing saving clause in CC-581-3-OTHER-DETAILS.", "anchor": "A count shall contain sufficient detail of the circumstances of the alleged offence", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority framing the count in the indictment.", "anchor": "A count shall contain sufficient detail", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Captures both required purposes (reasonable information about the act or omission to be proved and identification of the transaction) and notes FR 'affaire'.", "anchor": "to give to the accused reasonable information with respect to the act or omission to be proved against him and to identify the transaction referred to", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Accurately scopes the duty to framing a count for an alleged offence.", "anchor": "A count shall contain sufficient detail of the circumstances of the alleged offence", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 581(3).", "anchor": "A count shall contain sufficient detail", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(3).", "anchor": "A count shall contain sufficient detail", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "The closing saving clause is encoded on sibling CC-581-3-OTHER-DETAILS with its exception edge.", "anchor": "but otherwise the absence or insufficiency of details does not vitiate the count.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used ('count' is outside dependsOn).", "anchor": "A count shall contain sufficient detail", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-581-3-OTHER-DETAILS",
+      "provision": "581(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'but otherwise the absence or insufficiency of details does not vitiate the count' and FR 'mais autrement l’absence ou insuffisance de détails ne vicie pas le chef d’accusation' agree.",
+        "frenchAnchor": "mais autrement l’absence ou insuffisance de détails ne vicie pas le chef d’accusation."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Preserves the validity of a count against vitiation for missing or insufficient details outside the mandatory core ('saving').", "anchor": "but otherwise the absence or insufficiency of details does not vitiate the count.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority evaluating count sufficiency or validity.", "anchor": "does not vitiate the count.", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states that absence or insufficiency of details beyond the act/omission description and transaction identification does not vitiate the count.", "anchor": "but otherwise the absence or insufficiency of details does not vitiate the count.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Accurately captures the 'otherwise' boundary (details beyond the mandatory requirements of s. 581(3)).", "anchor": "but otherwise the absence or insufficiency of details does not vitiate the count.", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 581(3).", "anchor": "absence or insufficiency of details", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(3).", "anchor": "absence or insufficiency of details", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge quoting the saving words verbatim and naming the preserved validity of the count as target.", "anchor": "but otherwise the absence or insufficiency of details does not vitiate the count.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used ('count' is outside dependsOn).", "anchor": "does not vitiate the count.", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-581-4",
+      "provision": "581(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'under section 47 or sections 50 to 53' and FR 'à l’article 47 ou à l’un des articles 50 à 53' agree on covering s. 47 and any of ss. 50–53 (s. 49 repealed 2018-12-13).",
+        "frenchAnchor": "Lorsqu’un prévenu est accusé d’une infraction visée à l’article 47 ou à l’un des articles 50 à 53, tout acte manifeste devant être invoqué doit être indiqué dans l’acte d’accusation."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty ('shall be stated').", "anchor": "every overt act that is to be relied on shall be stated in the indictment.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority framing the count in the indictment.", "anchor": "every overt act that is to be relied on shall be stated in the indictment.", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the overt-act pleading duty for s. 47 and ss. 50–53, notes the post-2018 omission of repealed s. 49, and notes s. 601(9).", "anchor": "If an accused is charged with an offence under section 47 or sections 50 to 53, every overt act that is to be relied on shall be stated in the indictment.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures the charge trigger ('under section 47 or one of sections 50 through 53') aligned with the French 'à l’un des articles 50 à 53'.", "anchor": "If an accused is charged with an offence under section 47 or sections 50 to 53", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts (section numbers are citations).", "anchor": "under section 47 or sections 50 to 53", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(4).", "anchor": "every overt act that is to be relied on shall be stated in the indictment.", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 581(4).", "anchor": "every overt act that is to be relied on shall be stated in the indictment.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND ('indictment'); ss. 47 and 50–53 are external to the closure.", "anchor": "shall be stated in the indictment.", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-581-5",
+      "provision": "581(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'A count may refer to any section, subsection, paragraph or subparagraph of the enactment that creates the offence charged' and FR 'Un chef d’accusation peut se référer à tout article, paragraphe, alinéa ou sous-alinéa de la disposition qui crée l’infraction imputée' agree.",
+        "frenchAnchor": "Un chef d’accusation peut se référer à tout article, paragraphe, alinéa ou sous-alinéa de la disposition qui crée l’infraction imputée"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive norm ('may refer') cleanly split from the second clause's mandatory duty in CC-581-5-CONSIDER.", "anchor": "A count may refer to any section, subsection, paragraph or subparagraph of the enactment that creates the offence charged", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority framing the count in the indictment.", "anchor": "A count may refer to any section, subsection, paragraph or subparagraph", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the permission to cite any subdivision of the offence-creating enactment.", "anchor": "A count may refer to any section, subsection, paragraph or subparagraph of the enactment that creates the offence charged", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures the requirement that the referenced provision be in the enactment creating the charged offence.", "anchor": "of the enactment that creates the offence charged", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 581(5).", "anchor": "A count may refer to any section", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(5).", "anchor": "A count may refer to any section", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in the first limb of s. 581(5).", "anchor": "A count may refer to any section", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used ('count' and 'enactment' are outside dependsOn).", "anchor": "A count may refer to any section", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-581-5-CONSIDER",
+      "provision": "581(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'for the purpose of determining whether a count is sufficient, consideration shall be given to any such reference' and FR 'pour déterminer si un chef d’accusation est suffisant, il est tenu compte d’un tel renvoi' agree.",
+        "frenchAnchor": "et, pour déterminer si un chef d’accusation est suffisant, il est tenu compte d’un tel renvoi."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty ('consideration shall be given' / 'il est tenu compte').", "anchor": "for the purpose of determining whether a count is sufficient, consideration shall be given to any such reference.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Passive statutory command directed to the authority determining count sufficiency.", "anchor": "for the purpose of determining whether a count is sufficient, consideration shall be given to any such reference.", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully restates the duty to consider any s. 581(5) statutory reference when determining sufficiency.", "anchor": "for the purpose of determining whether a count is sufficient, consideration shall be given to any such reference.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Accurately captures the sufficiency-determination trigger and cross-reference to s. 581(5).", "anchor": "for the purpose of determining whether a count is sufficient", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 581(5).", "anchor": "consideration shall be given to any such reference.", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(5).", "anchor": "consideration shall be given to any such reference.", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 581(5).", "anchor": "consideration shall be given to any such reference.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used ('count' is outside dependsOn).", "anchor": "whether a count is sufficient", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-581-6",
+      "provision": "581(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Nothing in this Part relating to matters that do not render a count insufficient shall be deemed to restrict or limit the application of this section' and FR 'Les dispositions de la présente partie concernant des matières qui ne rendent pas un chef d’accusation insuffisant n’ont pas pour effet de restreindre ou limiter l’application du présent article' agree (confirming 'shall be deemed' is a negative non-restriction, not a deeming fiction).",
+        "frenchAnchor": "Les dispositions de la présente partie concernant des matières qui ne rendent pas un chef d’accusation insuffisant n’ont pas pour effet de restreindre ou limiter l’application du présent article."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving the application of s. 581 against restriction by Part XX non-insufficiency provisions.", "anchor": "Nothing in this Part relating to matters that do not render a count insufficient shall be deemed to restrict or limit the application of this section.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority applying the sufficiency or trial rule.", "anchor": "restrict or limit the application of this section.", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states that Part XX rules on matters not rendering a count insufficient do not restrict or limit s. 581.", "anchor": "Nothing in this Part relating to matters that do not render a count insufficient shall be deemed to restrict or limit the application of this section.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Unconditional categorical saving/construction rule with no 'if', 'where', or 'unless' trigger (compliant with Pattern 30).", "anchor": "Nothing in this Part relating to matters that do not render a count insufficient", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 581(6).", "anchor": "application of this section.", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 581(6).", "anchor": "application of this section.", "anchorLang": "en" },
+        "overrides": { "verdict": "contestable", "reason": "Uses a single targetEncoded=false prose target ('continued application of section 581'), leaving CC-581-6 disconnected in the Lean override graph from encoded rules CC-581-1..CC-581-5-CONSIDER and Part XX saving provisions ss. 583–586, though no single rule carries provision='581' and docs/rule-shape.md allows naming the preserved target when not a single encoded provision.", "anchor": "Nothing in this Part relating to matters that do not render a count insufficient shall be deemed to restrict or limit the application of this section.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used ('count' is outside dependsOn).", "anchor": "render a count insufficient", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-582",
+      "provision": "582",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'No person shall be convicted ... unless in the indictment charging the offence he is specifically charged with that offence' and FR 'Seules les personnes inculpées expressément dans l’acte d’accusation de haute trahison ou de meurtre au premier degré peuvent être déclarées coupables de ces infractions' agree on the bar and its condition.",
+        "frenchAnchor": "Seules les personnes inculpées expressément dans l’acte d’accusation de haute trahison ou de meurtre au premier degré peuvent être déclarées coupables de ces infractions."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition ('No person shall be convicted ... unless').", "anchor": "No person shall be convicted for the offence of high treason or first degree murder unless", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Procedural bar on conviction addressed to the authority deciding whether to convict (court/trier of fact), distinct from Pattern 46 offender-penalty rules.", "anchor": "No person shall be convicted for the offence of high treason or first degree murder", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the prohibition and notes the external offence-classification and included-offence rules.", "anchor": "No person shall be convicted for the offence of high treason or first degree murder unless in the indictment charging the offence he is specifically charged with that offence.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Accurately captures both the contemplated-offence trigger and the absence of a specific charge in the indictment.", "anchor": "unless in the indictment charging the offence he is specifically charged with that offence.", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 582.", "anchor": "high treason or first degree murder", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 582.", "anchor": "high treason or first degree murder", "anchorLang": "en" },
+        "overrides": { "verdict": "contestable", "reason": "Attaches a self-referential targetEncoded=false exception edge ('bar to conviction for high treason or first-degree murder') for an internal 'unless' condition already captured in conditions[1] (and expressed without an exception clause in FR 'Seules les personnes...'); under docs/rule-shape.md and Pattern 94, internal conditions belong in conditions rather than overrides.", "anchor": "unless in the indictment charging the offence he is specifically charged with that offence.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON ('person') and CC-2-IND ('indictment'); 'high treason' (s. 46(1)) and 'first degree murder' (s. 231) are external to dependsOn.", "anchor": "No person shall be convicted for the offence of high treason or first degree murder unless in the indictment", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-583",
+      "provision": "583",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the general saving for absence of details where the court considers the count otherwise fulfils s. 581 and the non-exhaustive introduction to (a)–(h).",
+        "frenchAnchor": "Aucun chef dans un acte d’accusation n’est insuffisant en raison de l’absence de détails lorsque, de l’avis du tribunal, le chef d’accusation répond autrement aux exigences de l’article 581"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving count sufficiency against absence of details.", "anchor": "No count in an indictment is insufficient by reason of the absence of details", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Expressly names 'the court' ('in the opinion of the court' / 'de l’avis du tribunal').", "anchor": "where, in the opinion of the court, the count otherwise fulfils the requirements of section 581", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the general saving and notes that paragraphs (a) to (h) are non-exclusive.", "anchor": "and, without restricting the generality of the foregoing, no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures the court's opinion that the count otherwise fulfils s. 581.", "anchor": "where, in the opinion of the court, the count otherwise fulfils the requirements of section 581", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 583 chapeau.", "anchor": "No count in an indictment is insufficient", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 583 chapeau.", "anchor": "No count in an indictment is insufficient", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge quoting the opening saving words ('No count in an indictment is insufficient by reason of the absence of details').", "anchor": "No count in an indictment is insufficient by reason of the absence of details", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND ('indictment'); 'count' is outside dependsOn.", "anchor": "No count in an indictment is insufficient", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-583-a",
+      "provision": "583(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on omitting the name of the person injured or intended/attempted to be injured.",
+        "frenchAnchor": "a)il ne nomme pas la personne lésée ou qu’on a eu l’intention ou tenté de léser;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite omission of victim name.", "anchor": "no count in an indictment is insufficient by reason only that(a)it does not name the person injured or intended or attempted to be injured;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 583 chapeau.", "anchor": "in the opinion of the court", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states that failure to name the injured, intended, or attempted injury target is not by itself a ground of insufficiency.", "anchor": "(a)it does not name the person injured or intended or attempted to be injured;", "anchorLang": "en" },
+        "conditions": { "verdict": "contestable", "reason": "Imports Clause 1's 'In the court's opinion, the count otherwise fulfils the requirements of section 581' into Clause 2's paragraph rule (grammatically Clause 1 and Clause 2 are separate coordinate clauses linked by 'without restricting the generality of the foregoing', and Clause 2's own 'by reason only that' sole-ground limit appears only in statement).", "anchor": "where, in the opinion of the court, the count otherwise fulfils the requirements of section 581 and, without restricting the generality of the foregoing, no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 583(a).", "anchor": "(a)it does not name the person injured", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 583(a).", "anchor": "(a)it does not name the person injured", "anchorLang": "en" },
+        "overrides": { "verdict": "missing", "reason": "Carries overrides=[] despite kind='saving' and shared chapeau saving language ('no count in an indictment is insufficient by reason only that'), omitting the Clause 2 exception edge required by docs/rule-shape.md and Pattern 48 (unlike sibling split rules in s. 584(1)).", "anchor": "no count in an indictment is insufficient by reason only that(a)it does not name the person injured", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON ('person').", "anchor": "it does not name the person injured", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-583-b",
+      "provision": "583(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'person who owns or has a special property or interest in property' and FR 'personne qui est le propriétaire d’un bien ... ou qui a un droit de propriété ou intérêt spécial dans ce bien' agree.",
+        "frenchAnchor": "b)il ne nomme pas la personne qui est le propriétaire d’un bien mentionné dans le chef d’accusation, ou qui a un droit de propriété ou intérêt spécial dans ce bien;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite omission of owner or special-interest holder.", "anchor": "(b)it does not name the person who owns or has a special property or interest in property mentioned in the count;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 583 chapeau.", "anchor": "in the opinion of the court", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states that failure to name the owner or special property/interest holder is not by itself a ground of insufficiency.", "anchor": "(b)it does not name the person who owns or has a special property or interest in property mentioned in the count;", "anchorLang": "en" },
+        "conditions": { "verdict": "contestable", "reason": "Imports Clause 1's 'In the court's opinion, the count otherwise fulfils the requirements of section 581' into Clause 2's paragraph rule while leaving Clause 2's 'by reason only that' sole-ground limit only in statement.", "anchor": "where, in the opinion of the court, the count otherwise fulfils the requirements of section 581 and, without restricting the generality of the foregoing, no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 583(b).", "anchor": "property mentioned in the count", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 583(b).", "anchor": "property mentioned in the count", "anchorLang": "en" },
+        "overrides": { "verdict": "missing", "reason": "Carries overrides=[] despite kind='saving' and shared chapeau saving words ('no count in an indictment is insufficient by reason only that'), omitting the Clause 2 exception edge under docs/rule-shape.md and Pattern 48.", "anchor": "no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON ('person' / 'owns') and CC-2-PROP ('property').", "anchor": "the person who owns or has a special property or interest in property mentioned in the count", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-583-c",
+      "provision": "583(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on omitting the name or description of the intended fraud target.",
+        "frenchAnchor": "c)il impute une intention de frauder sans nommer ou décrire la personne qu’on avait l’intention de frauder;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite omitting the intended defraud target.", "anchor": "(c)it charges an intent to defraud without naming or describing the person whom it was intended to defraud;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 583 chapeau.", "anchor": "in the opinion of the court", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the saving for counts charging intent to defraud without naming or describing the intended target.", "anchor": "(c)it charges an intent to defraud without naming or describing the person whom it was intended to defraud;", "anchorLang": "en" },
+        "conditions": { "verdict": "contestable", "reason": "Imports Clause 1's 'In the court's opinion, the count otherwise fulfils the requirements of section 581' into Clause 2's paragraph rule while leaving Clause 2's 'by reason only that' sole-ground limit only in statement.", "anchor": "where, in the opinion of the court, the count otherwise fulfils the requirements of section 581 and, without restricting the generality of the foregoing, no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 583(c).", "anchor": "charges an intent to defraud", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 583(c).", "anchor": "charges an intent to defraud", "anchorLang": "en" },
+        "overrides": { "verdict": "missing", "reason": "Carries overrides=[] despite kind='saving' and shared chapeau saving words ('no count in an indictment is insufficient by reason only that'), omitting the Clause 2 exception edge under docs/rule-shape.md and Pattern 48.", "anchor": "no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON ('person').", "anchor": "without naming or describing the person whom it was intended to defraud", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-583-d",
+      "provision": "583(d)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'does not set out any writing that is the subject of the charge' and FR 'n’énonce aucun écrit faisant le sujet de l’inculpation' agree.",
+        "frenchAnchor": "d)il n’énonce aucun écrit faisant le sujet de l’inculpation;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite not setting out a subject writing.", "anchor": "(d)it does not set out any writing that is the subject of the charge;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 583 chapeau.", "anchor": "in the opinion of the court", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the saving for failure to set out a writing that is the subject of the charge.", "anchor": "(d)it does not set out any writing that is the subject of the charge;", "anchorLang": "en" },
+        "conditions": { "verdict": "contestable", "reason": "Imports Clause 1's 'In the court's opinion, the count otherwise fulfils the requirements of section 581' into Clause 2's paragraph rule while leaving Clause 2's 'by reason only that' sole-ground limit only in statement.", "anchor": "where, in the opinion of the court, the count otherwise fulfils the requirements of section 581 and, without restricting the generality of the foregoing, no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 583(d).", "anchor": "does not set out any writing", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 583(d).", "anchor": "does not set out any writing", "anchorLang": "en" },
+        "overrides": { "verdict": "missing", "reason": "Carries overrides=[] despite kind='saving' and shared chapeau saving words ('no count in an indictment is insufficient by reason only that'), omitting the Clause 2 exception edge under docs/rule-shape.md and Pattern 48.", "anchor": "no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used ('writing' in s. 2 is unencoded in dependsOn).", "anchor": "any writing that is the subject of the charge", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-583-e",
+      "provision": "583(e)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on omitting the words alleged to have been used when they are the subject of the charge.",
+        "frenchAnchor": "e)il n’énonce pas les mots employés lorsque ceux qui auraient été employés font le sujet de l’inculpation;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite not setting out allegedly used words.", "anchor": "(e)it does not set out the words used where words that are alleged to have been used are the subject of the charge;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 583 chapeau.", "anchor": "in the opinion of the court", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the saving for omitted words that are the subject of the charge.", "anchor": "(e)it does not set out the words used where words that are alleged to have been used are the subject of the charge;", "anchorLang": "en" },
+        "conditions": { "verdict": "contestable", "reason": "Imports Clause 1's 'In the court's opinion, the count otherwise fulfils the requirements of section 581' into Clause 2's paragraph rule while leaving Clause 2's 'by reason only that' sole-ground limit only in statement.", "anchor": "where, in the opinion of the court, the count otherwise fulfils the requirements of section 581 and, without restricting the generality of the foregoing, no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 583(e).", "anchor": "does not set out the words used", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 583(e).", "anchor": "does not set out the words used", "anchorLang": "en" },
+        "overrides": { "verdict": "missing", "reason": "Carries overrides=[] despite kind='saving' and shared chapeau saving words ('no count in an indictment is insufficient by reason only that'), omitting the Clause 2 exception edge under docs/rule-shape.md and Pattern 48.", "anchor": "no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used in s. 583(e).", "anchor": "words that are alleged to have been used", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-583-f",
+      "provision": "583(f)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'does not specify the means by which the alleged offence was committed' and FR 'ne spécifie pas le moyen par lequel l’infraction présumée a été commise' agree.",
+        "frenchAnchor": "f)il ne spécifie pas le moyen par lequel l’infraction présumée a été commise;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite not specifying means of commission.", "anchor": "(f)it does not specify the means by which the alleged offence was committed;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 583 chapeau.", "anchor": "in the opinion of the court", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the saving for omitting the alleged means of commission.", "anchor": "(f)it does not specify the means by which the alleged offence was committed;", "anchorLang": "en" },
+        "conditions": { "verdict": "contestable", "reason": "Imports Clause 1's 'In the court's opinion, the count otherwise fulfils the requirements of section 581' into Clause 2's paragraph rule while leaving Clause 2's 'by reason only that' sole-ground limit only in statement.", "anchor": "where, in the opinion of the court, the count otherwise fulfils the requirements of section 581 and, without restricting the generality of the foregoing, no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 583(f).", "anchor": "means by which the alleged offence was committed", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 583(f).", "anchor": "means by which the alleged offence was committed", "anchorLang": "en" },
+        "overrides": { "verdict": "missing", "reason": "Carries overrides=[] despite kind='saving' and shared chapeau saving words ('no count in an indictment is insufficient by reason only that'), omitting the Clause 2 exception edge under docs/rule-shape.md and Pattern 48.", "anchor": "no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used in s. 583(f).", "anchor": "does not specify the means", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-583-g",
+      "provision": "583(g)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on not naming or describing with precision any person, place or thing.",
+        "frenchAnchor": "g)il ne nomme ni ne décrit avec précision une personne, un endroit ou une chose;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite imprecision in naming or describing a person, place or thing.", "anchor": "(g)it does not name or describe with precision any person, place or thing; or", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 583 chapeau.", "anchor": "in the opinion of the court", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully captures the saving for imprecise naming or description of a person, place, or thing.", "anchor": "(g)it does not name or describe with precision any person, place or thing; or", "anchorLang": "en" },
+        "conditions": { "verdict": "contestable", "reason": "Imports Clause 1's 'In the court's opinion, the count otherwise fulfils the requirements of section 581' into Clause 2's paragraph rule while leaving Clause 2's 'by reason only that' sole-ground limit only in statement.", "anchor": "where, in the opinion of the court, the count otherwise fulfils the requirements of section 581 and, without restricting the generality of the foregoing, no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 583(g).", "anchor": "any person, place or thing", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 583(g).", "anchor": "any person, place or thing", "anchorLang": "en" },
+        "overrides": { "verdict": "missing", "reason": "Carries overrides=[] despite kind='saving' and shared chapeau saving words ('no count in an indictment is insufficient by reason only that'), omitting the Clause 2 exception edge under docs/rule-shape.md and Pattern 48.", "anchor": "no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON ('person').", "anchor": "any person, place or thing", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-583-h",
+      "provision": "583(h)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on omitting a statement that required consent of a person, official or authority was obtained.",
+        "frenchAnchor": "h)il ne déclare pas, dans le cas où le consentement d’une personne, d’un fonctionnaire ou d’une autorité est requis avant que des procédures puissent être intentées pour une infraction, que ce consentement a été obtenu."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite omitting a statement of required consent.", "anchor": "(h)it does not, where the consent of a person, official or authority is required before proceedings may be instituted for an offence, state that the consent has been obtained.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 583 chapeau.", "anchor": "in the opinion of the court", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the saving and clarifies that the substantive external requirement to obtain consent still applies.", "anchor": "where the consent of a person, official or authority is required before proceedings may be instituted for an offence, state that the consent has been obtained.", "anchorLang": "en" },
+        "conditions": { "verdict": "contestable", "reason": "Compresses 'where the consent of a person, official or authority is required before proceedings may be instituted for an offence' in conditions[1] to 'Prior consent is required' (dropping the consenting-actor class and institution-of-proceedings nexus from structured conditions, cf. Patterns 32/45), and imports Clause 1's s. 581 opinion test into Clause 2.", "anchor": "where the consent of a person, official or authority is required before proceedings may be instituted for an offence", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 583(h).", "anchor": "state that the consent has been obtained.", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 583(h).", "anchor": "state that the consent has been obtained.", "anchorLang": "en" },
+        "overrides": { "verdict": "missing", "reason": "Carries overrides=[] despite kind='saving' and shared chapeau saving words ('no count in an indictment is insufficient by reason only that'), omitting the Clause 2 exception edge under docs/rule-shape.md and Pattern 48.", "anchor": "no count in an indictment is insufficient by reason only that", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON ('person').", "anchor": "the consent of a person, official or authority", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-584-1-LIBEL",
+      "provision": "584(1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN says 'the words that are alleged to be libellous' (covering both seditious and defamatory libel), whereas FR says 'les mots allégués comme diffamatoires' ('alleged to be defamatory'); statement properly flags and reserves this difference for the seditious branch.",
+        "frenchAnchor": "(1)Aucun chef d’accusation pour la publication d’un libelle séditieux ou diffamatoire, ou pour la vente ou l’exposition de tout livre, brochure, journal ou autre matière écrite d’une nature obscène, n’est insuffisant du seul fait qu’il n’énonce pas les mots allégués comme diffamatoires ou l’écrit allégué comme obscène."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency of a libel count despite omitting the allegedly libellous words.", "anchor": "No count for publishing a seditious or defamatory libel, or for selling or exhibiting an obscene book, pamphlet, newspaper or other written matter, is insufficient by reason only that it does not set out the words that are alleged to be libellous", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority evaluating count sufficiency.", "anchor": "No count for publishing a seditious or defamatory libel", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the libel branch, notes the FR 'mots allégués comme diffamatoires' divergence, and preserves the independent substantive elements.", "anchor": "it does not set out the words that are alleged to be libellous", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures both the seditious/defamatory libel count trigger and the 'by reason only that' sole-ground condition.", "anchor": "No count for publishing a seditious or defamatory libel", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 584(1).", "anchor": "publishing a seditious or defamatory libel", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 584(1).", "anchor": "publishing a seditious or defamatory libel", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge quoting s. 584(1) verbatim and recording the sole-defect saving note.", "anchor": "is insufficient by reason only that it does not set out the words that are alleged to be libellous", "anchorLang": "en" },
+        "defLinks": { "verdict": "missing", "reason": "Links CC-298-1 ('defamatory libel') but omits direct link to CC-299 ('A person publishes a libel when...'), which is encoded in imported dependency cc-defamatory-libel and defines the operative phrase 'publishing a ... libel' (Pattern 17).", "anchor": "No count for publishing a seditious or defamatory libel", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-584-1-OBSCENE-WRITING",
+      "provision": "584(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the obscene book, pamphlet, newspaper or other written matter sale/exhibition branch.",
+        "frenchAnchor": "ou pour la vente ou l’exposition de tout livre, brochure, journal ou autre matière écrite d’une nature obscène, n’est insuffisant du seul fait qu’il n’énonce pas les mots allégués comme diffamatoires ou l’écrit allégué comme obscène."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite omitting the allegedly obscene writing.", "anchor": "or for selling or exhibiting an obscene book, pamphlet, newspaper or other written matter, is insufficient by reason only that it does not set out the words that are alleged to be libellous or the writing that is alleged to be obscene.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority evaluating count sufficiency.", "anchor": "or for selling or exhibiting an obscene book, pamphlet, newspaper or other written matter", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the obscenity sale/exhibition branch of s. 584(1).", "anchor": "selling or exhibiting an obscene book, pamphlet, newspaper or other written matter", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures both the charge type and the 'by reason only that' sole-ground limit.", "anchor": "is insufficient by reason only that it does not set out", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 584(1).", "anchor": "selling or exhibiting an obscene book", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 584(1).", "anchor": "selling or exhibiting an obscene book", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "Carries the s. 584(1) exception edge verbatim with explanatory note.", "anchor": "or the writing that is alleged to be obscene.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition in dependsOn applies (CC-297 'newspaper' is scoped only to ss. 303, 304, and 308; 'writing' in s. 2 and 'obscene' in s. 163(8) are outside dependsOn).", "anchor": "obscene book, pamphlet, newspaper or other written matter", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-584-2",
+      "provision": "584(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may charge that the published matter was written in a sense that by innuendo made the publication thereof criminal, and may specify that sense without any introductory assertion' and FR 'peut porter que la matière publiée a été écrite dans un sens qui, par insinuation, en rendait la publication criminelle, et peut spécifier ce sens sans affirmation préliminaire' agree.",
+        "frenchAnchor": "(2)Un chef d’accusation pour la publication d’un libelle peut porter que la matière publiée a été écrite dans un sens qui, par insinuation, en rendait la publication criminelle, et peut spécifier ce sens sans affirmation préliminaire indiquant comment la matière a été écrite dans ce sens."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permission ('may charge ... and may specify').", "anchor": "A count for publishing a libel may charge that the published matter was written in a sense that by innuendo made the publication thereof criminal, and may specify that sense without any introductory assertion", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority framing the count in the indictment.", "anchor": "A count for publishing a libel may charge", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully preserves both permitted pleading steps (charging the criminal-innuendo sense and specifying it without an introductory averment).", "anchor": "may specify that sense without any introductory assertion to show how the matter was written in that sense.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures the libel count and criminal-innuendo pleading trigger for specifying the sense without introductory assertion.", "anchor": "A count for publishing a libel may charge that the published matter was written in a sense that by innuendo made the publication thereof criminal", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 584(2).", "anchor": "publishing a libel", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 584(2).", "anchor": "publishing a libel", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 584(2).", "anchor": "without any introductory assertion", "anchorLang": "en" },
+        "defLinks": { "verdict": "missing", "reason": "Leaves defLinks=[] despite 'publishing a libel', omitting CC-299 ('A person publishes a libel when...') from imported dependency cc-defamatory-libel (Pattern 17; whether CC-298-1 also applies to unqualified 'a libel' is escalated).", "anchor": "A count for publishing a libel", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-584-3",
+      "provision": "584(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'It is sufficient, on the trial of a count for publishing a libel, to prove that the matter published was libellous, with or without innuendo' and FR 'Lors de l’instruction d’un chef d’accusation pour publication d’un libelle, il suffit de prouver que la matière publiée était libelleuse, avec ou sans insinuation' agree.",
+        "frenchAnchor": "(3)Lors de l’instruction d’un chef d’accusation pour publication d’un libelle, il suffit de prouver que la matière publiée était libelleuse, avec ou sans insinuation."
+      },
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Encoded as applicationGate, but s. 584(3) does not fix when another statutory rule applies; it establishes a trial sufficiency-of-proof rule ('It is sufficient ... to prove'), fitting permission (or definition with Marked-gaps #3 strain noted), not applicationGate (Pattern 13).", "anchor": "It is sufficient, on the trial of a count for publishing a libel, to prove that the matter published was libellous, with or without innuendo.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority applying the trial proof rule.", "anchor": "on the trial of a count for publishing a libel", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states that proving the published matter was libellous with or without innuendo suffices on the proof issue while keeping other offence elements independent.", "anchor": "to prove that the matter published was libellous, with or without innuendo.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Scopes the rule to trial of a count for publishing a libel.", "anchor": "on the trial of a count for publishing a libel", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 584(3).", "anchor": "with or without innuendo.", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 584(3).", "anchor": "with or without innuendo.", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "S. 584(3) contains no statutory override or deeming clause; overrides=[] reflects the statutory text once kind is corrected from applicationGate.", "anchor": "It is sufficient, on the trial of a count for publishing a libel, to prove that the matter published was libellous, with or without innuendo.", "anchorLang": "en" },
+        "defLinks": { "verdict": "missing", "reason": "Leaves defLinks=[] despite 'publishing a libel', omitting CC-299 ('A person publishes a libel when...') from imported dependency cc-defamatory-libel (Pattern 17; whether CC-298-1 also applies to unqualified 'a libel' is escalated).", "anchor": "on the trial of a count for publishing a libel", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-585",
+      "provision": "585",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses 'procuring' and 'evidence fabricated' where FR uses 'incitation' and 'témoignage fabriqué' (fabricated testimony, narrower than evidence); statement flags both bilingual differences.",
+        "frenchAnchor": "d)d’incitation à commettre une infraction mentionnée à l’alinéa a), b) ou c),n’est insuffisant du seul fait qu’il n’énonce pas la nature de l’autorité du tribunal devant lequel le serment a été prêté ou l’assertion faite, ou le sujet de l’enquête, ou les mots employés ou le témoignage fabriqué, ou qu’il ne nie pas formellement la vérité des mots employés."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency of covered counts despite listed omissions.", "anchor": "is insufficient by reason only that it does not state the nature of the authority of the tribunal", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority evaluating count sufficiency.", "anchor": "No count that charges", "anchorLang": "en" },
+        "statement": { "verdict": "contestable", "reason": "Compresses 'the nature of the authority of the tribunal before which the oath or statement was taken or made' to 'the relevant tribunal authority', dropping both 'the nature of' and the oath/statement nexus (Pattern 89, though mitigated by quote and accurate on the remaining limbs and FR flags).", "anchor": "does not state the nature of the authority of the tribunal before which the oath or statement was taken or made", "anchorLang": "en" },
+        "conditions": { "verdict": "wrong", "reason": "Embeds an editorial drafting caveat ('with the French incitation wording reserved where material') inside conditions[0] alongside the statutory offence prerequisite; under docs/rule-shape.md, bilingual reservation notes belong in statement, not conditions.", "anchor": "(d)procuring the commission of an offence mentioned in paragraph (a), (b) or (c)", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 585.", "anchor": "No count that charges", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 585.", "anchor": "No count that charges", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge quoting 'is insufficient by reason only that it does not state'.", "anchor": "is insufficient by reason only that it does not state", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Uses 'procuring' (not 'counselling', so CC-22-3 is not triggered directly); ss. 131, 134, 137 are outside dependsOn.", "anchor": "procuring the commission of an offence mentioned in paragraph (a), (b) or (c)", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-586",
+      "provision": "586",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on false pretences, fraud, and attempt or conspiracy by fraudulent means.",
+        "frenchAnchor": "Aucun chef d’accusation qui allègue un faux semblant, une fraude, ou une tentative ou un complot par des moyens frauduleux, n’est insuffisant du seul fait qu’il n’expose pas en détail la nature du faux semblant, de la fraude ou des moyens frauduleux."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Saving rule preserving sufficiency despite omitting detailed nature of false pretence, fraud, or fraudulent means.", "anchor": "is insufficient by reason only that it does not set out in detail the nature of the false pretence, fraud or fraudulent means.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority evaluating count sufficiency.", "anchor": "No count that alleges false pretences, fraud or any attempt or conspiracy by fraudulent means", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the saving and cross-references the separate s. 587 particulars power.", "anchor": "does not set out in detail the nature of the false pretence, fraud or fraudulent means.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures both the covered fraud/false-pretences/attempt/conspiracy charge and the 'by reason only that' sole-defect condition.", "anchor": "No count that alleges false pretences, fraud or any attempt or conspiracy by fraudulent means", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 586.", "anchor": "false pretences, fraud", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 586.", "anchor": "false pretences, fraud", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge quoting 'is insufficient by reason only that it does not set out in detail'.", "anchor": "is insufficient by reason only that it does not set out in detail", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-361-1 ('false pretence' from cc-false-pretences); fraud (s. 380) and conspiracy (s. 465) are outside dependsOn.", "anchor": "false pretences, fraud", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-1",
+      "provision": "587(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'A court may, where it is satisfied that it is necessary for a fair trial, order the prosecutor to furnish particulars' and FR 'Si le tribunal est convaincu que la chose est nécessaire pour assurer un procès équitable, il peut ordonner que le poursuivant fournisse des détails' agree.",
+        "frenchAnchor": "(1)Si le tribunal est convaincu que la chose est nécessaire pour assurer un procès équitable, il peut ordonner que le poursuivant fournisse des détails et, sans que soit limitée la portée générale des dispositions précédentes"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial power ('A court may ... order').", "anchor": "A court may, where it is satisfied that it is necessary for a fair trial, order the prosecutor to furnish particulars", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Expressly names 'the court'.", "anchor": "A court may, where it is satisfied", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the fair-trial particulars power and notes that paragraphs (a) to (g) are illustrative and non-exhaustive.", "anchor": "and, without restricting the generality of the foregoing, may order the prosecutor to furnish particulars", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures the statutory fair-trial necessity prerequisite.", "anchor": "where it is satisfied that it is necessary for a fair trial", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(1).", "anchor": "order the prosecutor to furnish particulars", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(1).", "anchor": "order the prosecutor to furnish particulars", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(1).", "anchor": "without restricting the generality of the foregoing", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR ('prosecutor').", "anchor": "order the prosecutor to furnish particulars", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-1-a",
+      "provision": "587(1)(a)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'of what is relied on' is slightly broader than FR 'sur les faits allégués' ('on the facts alleged'), though both operate within s. 587(1)'s non-exhaustive fair-trial particulars power.",
+        "frenchAnchor": "a)sur les faits allégués pour soutenir une inculpation de parjure, de prestation de faux serment ou d’une fausse déclaration, de fabrication de preuve ou d’avoir conseillé la perpétration de l’une ou l’autre de ces infractions;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial power inherited from s. 587(1) chapeau.", "anchor": "may order the prosecutor to furnish particulars(a)of what is relied on in support of a charge of perjury", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 587(1).", "anchor": "A court may", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states all four covered charge types and ties the power to the s. 587(1) fair-trial test.", "anchor": "(a)of what is relied on in support of a charge of perjury, the making of a false oath or a false statement, fabricating evidence or counselling the commission of any of those offences;", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Carries both the inherited fair-trial test and the paragraph (a) charge scope.", "anchor": "where it is satisfied that it is necessary for a fair trial", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(1)(a).", "anchor": "in support of a charge of perjury", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(1)(a).", "anchor": "in support of a charge of perjury", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(1)(a).", "anchor": "counselling the commission of any of those offences", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR (chapeau) and CC-22-3 ('counselling'); ss. 131, 134, 137 are outside dependsOn.", "anchor": "counselling the commission of any of those offences", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-1-b",
+      "provision": "587(1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'of any false pretence or fraud that is alleged' and FR 'sur tout faux semblant ou fraude allégué' agree.",
+        "frenchAnchor": "b)sur tout faux semblant ou fraude allégué;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial power inherited from s. 587(1).", "anchor": "(b)of any false pretence or fraud that is alleged;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 587(1).", "anchor": "A court may", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the particulars power for alleged false pretences or fraud under s. 587(1).", "anchor": "(b)of any false pretence or fraud that is alleged;", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Carries both the fair-trial necessity test and paragraph (b) scope.", "anchor": "where it is satisfied that it is necessary for a fair trial", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(1)(b).", "anchor": "any false pretence or fraud", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(1)(b).", "anchor": "any false pretence or fraud", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(1)(b).", "anchor": "any false pretence or fraud", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR (chapeau) and CC-361-1 ('false pretence').", "anchor": "any false pretence or fraud", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-1-c",
+      "provision": "587(1)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'of any alleged attempt or conspiracy by fraudulent means' and FR 'sur une prétendue tentative ou un prétendu complot par des moyens frauduleux' agree.",
+        "frenchAnchor": "c)sur une prétendue tentative ou un prétendu complot par des moyens frauduleux;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial power inherited from s. 587(1).", "anchor": "(c)of any alleged attempt or conspiracy by fraudulent means;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 587(1).", "anchor": "A court may", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the particulars power for alleged attempts or conspiracies by fraudulent means.", "anchor": "(c)of any alleged attempt or conspiracy by fraudulent means;", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Carries both the fair-trial necessity test and paragraph (c) scope.", "anchor": "where it is satisfied that it is necessary for a fair trial", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(1)(c).", "anchor": "attempt or conspiracy by fraudulent means", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(1)(c).", "anchor": "attempt or conspiracy by fraudulent means", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(1)(c).", "anchor": "attempt or conspiracy by fraudulent means", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR (chapeau).", "anchor": "order the prosecutor to furnish particulars", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-1-d",
+      "provision": "587(1)(d)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on ordering passages relied on in support of a charge of selling or exhibiting an obscene book, pamphlet, newspaper, printing or writing.",
+        "frenchAnchor": "d)indiquant les passages d’un livre, brochure, journal ou autre imprimé ou écrit invoqué pour soutenir une inculpation de vente ou d’exhibition d’un livre, brochure, journal, imprimé ou écrit obscène;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial power inherited from s. 587(1).", "anchor": "(d)setting out the passages in a book, pamphlet, newspaper or other printing or writing that are relied on in support of a charge of selling or exhibiting an obscene book, pamphlet, newspaper, printing or writing;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 587(1).", "anchor": "A court may", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully preserves all five media categories and the sale/exhibition obscenity charge trigger.", "anchor": "setting out the passages in a book, pamphlet, newspaper or other printing or writing", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Carries both the fair-trial necessity test and paragraph (d) charge scope.", "anchor": "in support of a charge of selling or exhibiting an obscene book, pamphlet, newspaper, printing or writing", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(1)(d).", "anchor": "setting out the passages", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(1)(d).", "anchor": "setting out the passages", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(1)(d).", "anchor": "setting out the passages", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR (chapeau); CC-297 'newspaper' is scoped only to ss. 303, 304, 308 and properly omitted; 'writing' in s. 2 is outside dependsOn.", "anchor": "book, pamphlet, newspaper or other printing or writing", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-1-e",
+      "provision": "587(1)(e)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'further describing any writing or words that are the subject of a charge' and FR 'décrivant davantage un écrit ou les mots qui font le sujet d’une inculpation' agree.",
+        "frenchAnchor": "e)décrivant davantage un écrit ou les mots qui font le sujet d’une inculpation;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial power inherited from s. 587(1).", "anchor": "(e)further describing any writing or words that are the subject of a charge;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 587(1).", "anchor": "A court may", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the power to order particulars further describing writing or words forming the subject of a charge.", "anchor": "(e)further describing any writing or words that are the subject of a charge;", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Carries both the fair-trial necessity test and paragraph (e) scope.", "anchor": "where it is satisfied that it is necessary for a fair trial", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(1)(e).", "anchor": "any writing or words", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(1)(e).", "anchor": "any writing or words", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(1)(e).", "anchor": "any writing or words", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR (chapeau); 'writing' in s. 2 is outside dependsOn.", "anchor": "order the prosecutor to furnish particulars", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-1-f",
+      "provision": "587(1)(f)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'further describing the means by which an offence is alleged to have been committed' and FR 'décrivant davantage les moyens par lesquels une infraction aurait été commise' agree.",
+        "frenchAnchor": "f)décrivant davantage les moyens par lesquels une infraction aurait été commise;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial power inherited from s. 587(1).", "anchor": "(f)further describing the means by which an offence is alleged to have been committed; or", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 587(1).", "anchor": "A court may", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the power to order particulars further describing alleged means of commission.", "anchor": "(f)further describing the means by which an offence is alleged to have been committed; or", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Carries both the fair-trial necessity test and paragraph (f) scope.", "anchor": "where it is satisfied that it is necessary for a fair trial", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(1)(f).", "anchor": "means by which an offence is alleged to have been committed", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(1)(f).", "anchor": "means by which an offence is alleged to have been committed", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(1)(f).", "anchor": "means by which an offence is alleged to have been committed", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR (chapeau).", "anchor": "order the prosecutor to furnish particulars", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-1-g",
+      "provision": "587(1)(g)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'further describing a person, place or thing referred to in an indictment' and FR 'décrivant davantage une personne, un endroit ou une chose dont il est question dans un acte d’accusation' agree.",
+        "frenchAnchor": "g)décrivant davantage une personne, un endroit ou une chose dont il est question dans un acte d’accusation."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial power inherited from s. 587(1).", "anchor": "(g)further describing a person, place or thing referred to in an indictment.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the court' from s. 587(1).", "anchor": "A court may", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the power to order particulars further describing a person, place or thing referred to in an indictment.", "anchor": "(g)further describing a person, place or thing referred to in an indictment.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Carries both the fair-trial necessity test and paragraph (g) scope.", "anchor": "where it is satisfied that it is necessary for a fair trial", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(1)(g).", "anchor": "a person, place or thing referred to in an indictment.", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(1)(g).", "anchor": "a person, place or thing referred to in an indictment.", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(1)(g).", "anchor": "a person, place or thing referred to in an indictment.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR (chapeau), CC-2-PERSON ('person'), and CC-2-IND ('indictment').", "anchor": "further describing a person, place or thing referred to in an indictment.", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-2",
+      "provision": "587(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'For the purpose of determining whether or not a particular is required, the court may give consideration to any evidence that has been taken' and FR 'En vue de décider si un détail est requis ou non, le tribunal peut prendre en considération toute preuve qui a été recueillie' agree.",
+        "frenchAnchor": "(2)En vue de décider si un détail est requis ou non, le tribunal peut prendre en considération toute preuve qui a été recueillie."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive deliberative authority ('the court may give consideration to'), cleanly distinguished from s. 587(1)'s coercive power to order the prosecutor.", "anchor": "the court may give consideration to any evidence that has been taken.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Expressly names 'the court'.", "anchor": "the court may give consideration", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the permission to consider any evidence that has been taken when deciding if a particular is required.", "anchor": "For the purpose of determining whether or not a particular is required, the court may give consideration to any evidence that has been taken.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures the purpose condition ('deciding whether a particular is required').", "anchor": "For the purpose of determining whether or not a particular is required", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(2).", "anchor": "any evidence that has been taken.", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(2).", "anchor": "any evidence that has been taken.", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(2).", "anchor": "any evidence that has been taken.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used in s. 587(2).", "anchor": "any evidence that has been taken.", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-3-a",
+      "provision": "587(3)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'a copy shall be given without charge to the accused or his counsel' and FR 'copie en est donnée gratuitement à l’accusé ou à son avocat' agree.",
+        "frenchAnchor": "a)copie en est donnée gratuitement à l’accusé ou à son avocat;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty ('shall be given').", "anchor": "a copy shall be given without charge to the accused or his counsel;", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Passive statutory duty assigned to the authority responsible for giving the copy.", "anchor": "a copy shall be given without charge", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the duty to furnish a free copy to the accused or counsel on delivery of a particular.", "anchor": "a copy shall be given without charge to the accused or his counsel;", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures the shared chapeau condition ('Where a particular is delivered pursuant to this section').", "anchor": "Where a particular is delivered pursuant to this section", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts ('without charge').", "anchor": "without charge", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(3)(a).", "anchor": "without charge", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(3)(a).", "anchor": "a copy shall be given without charge", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "'counsel' (s. 2) is outside the block's dependsOn closure and recorded as a gap call.", "anchor": "to the accused or his counsel;", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-3-b",
+      "provision": "587(3)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the particular shall be entered in the record' and FR 'le détail est porté au dossier de la cause' agree.",
+        "frenchAnchor": "b)le détail est porté au dossier de la cause;"
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty ('shall be entered').", "anchor": "the particular shall be entered in the record; and", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Passive statutory duty assigned to the authority responsible for the court record.", "anchor": "the particular shall be entered in the record;", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Accurately states the duty to enter the delivered particular in the record.", "anchor": "the particular shall be entered in the record;", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures the shared chapeau condition ('Where a particular is delivered pursuant to this section').", "anchor": "Where a particular is delivered pursuant to this section", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(3)(b).", "anchor": "entered in the record", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(3)(b).", "anchor": "entered in the record", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 587(3)(b).", "anchor": "entered in the record", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition from the dependsOn closure is used directly in s. 587(3)(b).", "anchor": "entered in the record", "anchorLang": "en" }
+      }
+    },
+    {
+      "rule": "CC-587-3-c",
+      "provision": "587(3)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the trial shall proceed in all respects as if the indictment had been amended to conform with the particular' and FR 'le procès suit son cours, à tous égards, comme si l’acte d’accusation avait été modifié de façon à devenir conforme au détail' agree.",
+        "frenchAnchor": "c)le procès suit son cours, à tous égards, comme si l’acte d’accusation avait été modifié de façon à devenir conforme au détail."
+      },
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty ('shall proceed in all respects as if...').", "anchor": "the trial shall proceed in all respects as if the indictment had been amended to conform with the particular.", "anchorLang": "en" },
+        "actor": { "verdict": "ok", "reason": "Applies to the authority conducting the trial.", "anchor": "the trial shall proceed in all respects", "anchorLang": "en" },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the as-if-amended trial treatment and distinguishes formal indictment amendment powers.", "anchor": "the trial shall proceed in all respects as if the indictment had been amended to conform with the particular.", "anchorLang": "en" },
+        "conditions": { "verdict": "ok", "reason": "Captures the shared chapeau condition ('Where a particular is delivered pursuant to this section').", "anchor": "Where a particular is delivered pursuant to this section", "anchorLang": "en" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 587(3)(c).", "anchor": "as if the indictment had been amended", "anchorLang": "en" },
+        "formula": { "verdict": "ok", "reason": "No computation formula in s. 587(3)(c).", "anchor": "as if the indictment had been amended", "anchorLang": "en" },
+        "overrides": { "verdict": "ok", "reason": "Carries a deeming edge quoting 'as if the indictment had been amended to conform with the particular'.", "anchor": "as if the indictment had been amended to conform with the particular.", "anchorLang": "en" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND ('indictment').", "anchor": "as if the indictment had been amended", "anchorLang": "en" }
+      }
+    }
+  ]
+}
