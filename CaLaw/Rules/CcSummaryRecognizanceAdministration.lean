@@ -19,6 +19,7 @@ def rule_CC_810_21_1 : Rule :=
     actor := "a provincial court judge",
     statement := "Order the defendant to appear by audioconference or videoconference.",
     conditions := ["The originating provision is one of section 83.3 and sections 810 to 810.2.", "The defendant is required to appear under the originating provision.", "The prosecutor applies."],
+    recognizanceAdministrationCond := some .appearance,
     amounts := [],
     overrides := [],
     quote := "order that the defendant appear by audioconference or videoconference",
@@ -32,6 +33,7 @@ def rule_CC_810_21_2 : Rule :=
     actor := "the authority conducting the proceeding",
     statement := "Apply sections 714.1 to 714.8 and Part XXII.01, with any necessary modifications, to proceedings under section 810.21 despite section 769.",
     conditions := ["The proceeding is under section 810.21."],
+    recognizanceAdministrationCond := some .appearanceProceeding,
     amounts := [],
     overrides := [{ kind := .notwithstanding, target := "769", targetEncoded := false, words := "Despite section 769", note := "Section 769 deals with adapted judicial interim release after surety surrender and committal. The referenced procedure remains outside this block." }],
     quote := "Despite section 769, sections 714.1 to 714.8 and Part XXII.01 apply, with any necessary modifications",
@@ -45,6 +47,7 @@ def rule_CC_810_22_1 : Rule :=
     actor := "a provincial court judge",
     statement := "On application, transfer the order to a provincial court judge in the other territorial division, subject to the consent triggers in subsection (2).",
     conditions := ["The originating provision is one of section 83.3 and sections 810 to 810.2.", "The person is bound by the order.", "In a territorial division other than the one where the order was made, the person becomes resident, is charged with or convicted of an offence, or is discharged under section 730 in respect of an offence. This includes a section 811 offence.", "A peace officer or the Attorney General applies."],
+    recognizanceAdministrationCond := some .transfer,
     amounts := [],
     overrides := [{ kind := .subjectTo, target := "810.22(2)", targetEncoded := true, words := "subject to subsection (2)", note := "" }],
     quote := "on application of a peace officer or the Attorney General, a provincial court judge may, subject to subsection (2), transfer the order",
@@ -58,6 +61,7 @@ def rule_CC_810_22_1_ENFORCE : Rule :=
     actor := "the provincial court judge receiving the transfer",
     statement := "Deal with and enforce the transferred order in all respects as if that judge had made it.",
     conditions := ["The order has been transferred to the judge under subsection (1)."],
+    recognizanceAdministrationCond := some .enforcement,
     amounts := [],
     overrides := [{ kind := .deeming, target := "transferee as maker of the order", targetEncoded := false, words := "as if that provincial court judge had made the order", note := "" }],
     quote := "the order may then be dealt with and enforced by the provincial court judge to whom it is transferred in all respects as if that provincial court judge had made the order",
@@ -71,6 +75,7 @@ def rule_CC_810_22_2 : Rule :=
     actor := "the provincial court judge deciding the transfer",
     statement := "Apply the consent requirements under paragraphs (a) and (b) according to their respective factual triggers. The English list uses ‘or’ and each French limb states its own necessary consent.",
     conditions := ["The transfer is considered under subsection (1)."],
+    recognizanceAdministrationCond := some .transferConsent,
     amounts := [],
     overrides := [],
     quote := "The transfer may be granted only with",
@@ -84,6 +89,7 @@ def rule_CC_810_22_2_a : Rule :=
     actor := "the provincial court judge deciding the transfer",
     statement := "Require consent from the Attorney General of the province where the order was made.",
     conditions := ["The two territorial divisions are not in the same province."],
+    recognizanceAdministrationCond := some .provincialConsent,
     amounts := [],
     overrides := [],
     quote := "the consent of the Attorney General of the province in which the order was made, if the two territorial divisions are not in the same province",
@@ -97,6 +103,7 @@ def rule_CC_810_22_2_b : Rule :=
     actor := "the provincial court judge deciding the transfer",
     statement := "Require the consent of the Attorney General of Canada.",
     conditions := ["The originating information was laid with the consent of the Attorney General of Canada."],
+    recognizanceAdministrationCond := some .federalConsent,
     amounts := [],
     overrides := [],
     quote := "the consent of the Attorney General of Canada, if the information that led to the issuance of the order was laid with the consent of the Attorney General of Canada",
@@ -110,6 +117,7 @@ def rule_CC_810_22_3 : Rule :=
     actor := "another judge of the same court",
     statement := "Exercise the unavailable issuing or transferee judge's powers concerning the order.",
     conditions := ["The judge who made the order or to whom the order was transferred is unable to act for any reason."],
+    recognizanceAdministrationCond := some .substituteJudge,
     amounts := [],
     overrides := [],
     quote := "the powers of that judge in relation to the order may be exercised by any other judge of the same court",
@@ -123,6 +131,7 @@ def rule_CC_810_3_1 : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Apply the mandatory provincial or territorial designations and specifications in paragraphs (a) to (h) to the listed Code routes. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "Only the authority's province or territory is concerned."],
+    recognizanceAdministrationCond := some .localSampling,
     amounts := [],
     overrides := [{ kind := .subjectTo, target := "the regulations", targetEncoded := false, words := "subject to the regulations", note := "Regulatory coverage, written capability notice and provincial or territorial implementation are external." }],
     quote := "subject to the regulations, the Attorney General of a province or the minister of justice of a territory shall",
@@ -136,6 +145,7 @@ def rule_CC_810_3_1_a : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Designate the persons or classes of persons allowed to take the samples.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations."],
+    recognizanceAdministrationCond := some .localSampling,
     amounts := [],
     overrides := [],
     quote := "designate the persons or classes of persons that may take samples of bodily substances",
@@ -149,6 +159,7 @@ def rule_CC_810_3_1_b : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Designate the places or classes of places at which samples are taken.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations."],
+    recognizanceAdministrationCond := some .localSampling,
     amounts := [],
     overrides := [],
     quote := "designate the places or classes of places at which the samples are to be taken",
@@ -162,6 +173,7 @@ def rule_CC_810_3_1_c : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Specify how samples are taken.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations."],
+    recognizanceAdministrationCond := some .localSampling,
     amounts := [],
     overrides := [],
     quote := "specify the manner in which the samples are to be taken",
@@ -175,6 +187,7 @@ def rule_CC_810_3_1_d : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Specify how samples are analyzed.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations."],
+    recognizanceAdministrationCond := some .localSampling,
     amounts := [],
     overrides := [],
     quote := "specify the manner in which the samples are to be analyzed",
@@ -188,6 +201,7 @@ def rule_CC_810_3_1_e : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Specify how samples are stored, handled and destroyed.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations."],
+    recognizanceAdministrationCond := some .localSampling,
     amounts := [],
     overrides := [],
     quote := "specify the manner in which the samples are to be stored, handled and destroyed",
@@ -201,6 +215,7 @@ def rule_CC_810_3_1_f : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Specify how records of sample analysis results are protected and destroyed.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations."],
+    recognizanceAdministrationCond := some .localSampling,
     amounts := [],
     overrides := [],
     quote := "specify the manner in which the records of the results of the analysis of the samples are to be protected and destroyed",
@@ -214,6 +229,7 @@ def rule_CC_810_3_1_g : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Designate the persons or classes of persons allowed to destroy samples.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations."],
+    recognizanceAdministrationCond := some .localSampling,
     amounts := [],
     overrides := [],
     quote := "designate the persons or classes of persons that may destroy the samples",
@@ -227,6 +243,7 @@ def rule_CC_810_3_1_h : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Designate the persons or classes of persons allowed to destroy records of the sample analysis results.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations."],
+    recognizanceAdministrationCond := some .localSampling,
     amounts := [],
     overrides := [],
     quote := "designate the persons or classes of persons that may destroy the records of the results of the analysis of the samples",
@@ -240,6 +257,7 @@ def rule_CC_810_3_2 : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Exercise the separate discretionary provincial or territorial designation powers in paragraphs (a) and (b).",
     conditions := ["Only the authority's province or territory is concerned."],
+    recognizanceAdministrationCond := some .localDesignation,
     amounts := [],
     overrides := [{ kind := .subjectTo, target := "the regulations", targetEncoded := false, words := "Subject to the regulations", note := "" }],
     quote := "Subject to the regulations, the Attorney General of a province or the minister of justice of a territory may",
@@ -253,6 +271,7 @@ def rule_CC_810_3_2_a : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Designate persons or classes of persons to make sample demands under the printed paragraphs 810(3.02)(b), 810.01(4.1)(f), 810.011(6)(e), 810.03(7)(g), 810.1(3.02)(h) and 810.2(4.1)(f). The printed section 810.03(7)(g) is unresolved. Its numbering differs from the actual section 810.03(6)(g) sampling condition. Application through the printed paragraph is unresolved. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
     conditions := ["Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations.", "The designation concerns sample demands for a paragraph printed in subsection (2)(a)."],
+    recognizanceAdministrationCond := some .demands,
     amounts := [],
     overrides := [],
     quote := "to make a demand for a sample of a bodily substance",
@@ -266,6 +285,7 @@ def rule_CC_810_3_2_b : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory",
     statement := "Designate persons or classes of persons to specify a defendant's regular sampling intervals under the printed paragraphs 810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) and 810.2(4.1)(g). The printed section 810.03(7)(h) is unresolved. Its numbering differs from the actual section 810.03(6)(h) interval condition. Application through the printed paragraph is unresolved. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
     conditions := ["Only the authority's province or territory is concerned.", "The authority is subject to the applicable regulations.", "The designation concerns intervals for a paragraph printed in subsection (2)(b)."],
+    recognizanceAdministrationCond := some .intervals,
     amounts := [],
     overrides := [],
     quote := "to specify the regular intervals at which a defendant must provide a sample of a bodily substance",
@@ -279,6 +299,7 @@ def rule_CC_810_3_3 : Rule :=
     actor := "a person performing covered acts on samples or result records",
     statement := "Take, analyze, store, handle or destroy samples, and protect or destroy records of their analysis results, only in accordance with the designations and specifications made under subsection (1).",
     conditions := ["The sample is referred to in one of sections 810, 810.01, 810.011, 810.03, 810.1 and 810.2."],
+    recognizanceAdministrationCond := some .referredSample,
     amounts := [],
     overrides := [{ kind := .exception, target := "prohibition on handling samples or records under section 810.3(3)", targetEncoded := false, words := "except in accordance with the designations and specifications made under subsection (1)", note := "Compliance with the subsection (1) designations and specifications is the exception to the prohibition." }],
     quote := "except in accordance with the designations and specifications made under subsection (1)",
@@ -292,6 +313,7 @@ def rule_CC_810_3_4 : Rule :=
     actor := "the Attorney General of a province or the minister of justice of a territory or a person they authorize",
     statement := "Cause all samples to be destroyed within the period prescribed by regulation, except where they are reasonably expected to be used as evidence in a section 811 offence proceeding. The regulation's one-year period is checked only within its express scope.",
     conditions := ["The bodily substance was provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."],
+    recognizanceAdministrationCond := some .listedSubstance,
     amounts := [],
     overrides := [{ kind := .exception, target := "duty to destroy samples under section 810.3(4)", targetEncoded := false, words := "unless the samples are reasonably expected to be used as evidence in a proceeding for an offence under section 811", note := "The exception depends on reasonably expected use as evidence. The section 811 reference identifies the offence and remains in force." }],
     quote := "shall cause all samples of bodily substances provided under a recognizance",
@@ -318,6 +340,7 @@ def rule_CC_810_3_5_a : Rule :=
     actor := "the Governor in Council",
     statement := "Prescribe bodily substances for the six listed Code routes. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
     conditions := ["The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."],
+    recognizanceAdministrationCond := some .samplingPurpose,
     amounts := [],
     overrides := [],
     quote := "prescribing bodily substances for the purposes of sections 810, 810.01, 810.011, 810.03, 810.1 and 810.2",
@@ -370,6 +393,7 @@ def rule_CC_810_3_6 : Rule :=
     actor := "the officer or designated person specifying intervals in the notice",
     statement := "Specify the collection places, times and dates in the notice. The printed notice paragraphs are 810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) or 810.2(4.1)(g). The printed section 810.03(7)(h) is unresolved. Its numbering differs from the actual section 810.03(6)(h) interval condition. Application through the printed paragraph is unresolved. Form 51 repeats the printed citation.",
     conditions := ["The notice concerns periodic sampling for a condition in the quoted list."],
+    recognizanceAdministrationCond := some .periodicNotice,
     amounts := [],
     overrides := [],
     quote := "must specify the places and times at which and the days on which the defendant must provide samples",
@@ -383,6 +407,7 @@ def rule_CC_810_3_6_FIRST : Rule :=
     actor := "the person taking the first sample",
     statement := "Take the first sample only after at least 24 hours have elapsed since the defendant was served with the notice.",
     conditions := ["The defendant was served with a periodic-sampling notice for a condition under a paragraph listed in section 810.3(6). The printed section 810.03(7)(h) route remains unresolved.", "The first sample would be taken fewer than 24 hours after service of the notice on the defendant."],
+    recognizanceAdministrationCond := some .firstSampleTooEarly,
     amounts := [],
     overrides := [],
     quote := "The first sample may not be taken earlier than 24 hours after the defendant is served with the notice",
@@ -396,6 +421,7 @@ def rule_CC_810_3_6_LATER : Rule :=
     actor := "the person taking subsequent samples",
     statement := "When carrying out subsequent periodic sampling, follow regular intervals of at least seven days.",
     conditions := ["The defendant was served with a periodic-sampling notice for a condition under a paragraph listed in section 810.3(6). The printed section 810.03(7)(h) route remains unresolved.", "A subsequent sample is to be taken under the periodic notice."],
+    recognizanceAdministrationCond := some .laterSample,
     amounts := [],
     overrides := [],
     quote := "subsequent samples must be taken at regular intervals of at least seven days",
@@ -409,6 +435,7 @@ def rule_CC_810_4_1 : Rule :=
     actor := "any person",
     statement := "Use a bodily substance sample only to determine whether the defendant complies with a recognizance condition requiring abstinence from drugs, alcohol or other intoxicating substances.",
     conditions := ["The bodily substance was provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."],
+    recognizanceAdministrationCond := some .listedSubstance,
     amounts := [],
     overrides := [{ kind := .exception, target := "prohibition on raw-sample use under section 810.4(1)", targetEncoded := false, words := "except for the purpose of determining whether a defendant is complying with a condition in the recognizance", note := "The exception qualifies the raw-sample prohibition in this same subsection." }],
     quote := "except for the purpose of determining whether a defendant is complying with a condition in the recognizance",
@@ -422,6 +449,7 @@ def rule_CC_810_4_2 : Rule :=
     actor := "any person",
     statement := "Do not use, disclose or allow disclosure of sample analysis results, subject to subsection (3).",
     conditions := ["The analysis results come from a bodily substance provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."],
+    recognizanceAdministrationCond := some .analysisResults,
     amounts := [],
     overrides := [{ kind := .subjectTo, target := "810.4(3)", targetEncoded := true, words := "Subject to subsection (3)", note := "" }],
     quote := "Subject to subsection (3), no person shall use, disclose or allow the disclosure of the results",
@@ -435,6 +463,7 @@ def rule_CC_810_4_3 : Rule :=
     actor := "a person disclosing analysis results",
     statement := "Disclose the analysis results to the defendant to whom they relate.",
     conditions := ["The analysis results come from a bodily substance provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "The disclosure is to the defendant to whom the results relate."],
+    recognizanceAdministrationCond := some .disclosureToDefendant,
     amounts := [],
     overrides := [],
     quote := "may be disclosed to the defendant to whom they relate",
@@ -448,6 +477,7 @@ def rule_CC_810_4_3_BREACH : Rule :=
     actor := "a person using or disclosing analysis results",
     statement := "Use or disclose the analysis results during an investigation of, or a proceeding for, a section 811 offence.",
     conditions := ["The analysis results come from a bodily substance provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "The use or disclosure is in an investigation of, or a proceeding for, an offence under section 811."],
+    recognizanceAdministrationCond := some .breachInvestigation,
     amounts := [],
     overrides := [],
     quote := "may also be used or disclosed in the course of an investigation of, or in a proceeding for, an offence under section 811",
@@ -461,6 +491,7 @@ def rule_CC_810_4_3_RESEARCH : Rule :=
     actor := "a person using or disclosing analysis results",
     statement := "Use or disclose the analysis results for statistical or other research purposes if made anonymous.",
     conditions := ["The analysis results come from a bodily substance provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.", "The results have been made anonymous and are used or disclosed for statistical or other research purposes."],
+    recognizanceAdministrationCond := some .research,
     amounts := [],
     overrides := [],
     quote := "if the results are made anonymous, for statistical or other research purposes",
@@ -487,6 +518,7 @@ def rule_CC_810_5_1 : Rule :=
     actor := "the authority conducting the proceeding",
     statement := "Apply sections 486 to 486.5 and section 486.7 with any necessary modifications in the listed proceedings.",
     conditions := ["The originating provision is one of section 83.3 and sections 810 to 810.2."],
+    recognizanceAdministrationCond := some .orderOrigin,
     amounts := [],
     overrides := [],
     quote := "Sections 486 to 486.5 and 486.7 apply, with any necessary modifications",
@@ -500,6 +532,7 @@ def rule_CC_810_5_2 : Rule :=
     actor := "a person who fails to comply with the listed publication order",
     statement := "Failure to comply with an order under subsection 486.4(1), (2) or (3) or subsection 486.5(1) or (2) in the proceedings referred to in subsection (1) is an offence under section 486.6.",
     conditions := ["The originating provision is one of section 83.3 and sections 810 to 810.2.", "The relevant publication order was made in the proceeding under one of the five listed subsections.", "The person fails to comply with that order."],
+    recognizanceAdministrationCond := some .publicationBreach,
     amounts := [],
     overrides := [],
     quote := "in proceedings referred to in subsection (1) is guilty of an offence under section 486.6",
@@ -513,6 +546,7 @@ def rule_CC_811 : Rule :=
     actor := "a person bound by a listed recognizance",
     statement := "A breach of the recognizance constitutes the offence with the alternative prosecution branches under paragraphs (a) and (b).",
     conditions := ["The originating provision is one of section 83.3 and sections 810 to 810.2.", "The person is bound by the recognizance and breaches it."],
+    recognizanceAdministrationCond := some .breach,
     amounts := [],
     overrides := [],
     quote := "who commits a breach of the recognizance is guilty of",
@@ -526,6 +560,7 @@ def rule_CC_811_a : Rule :=
     actor := "a person prosecuted by indictment for the breach",
     statement := "The indictable offence carries a maximum term of four years' imprisonment.",
     conditions := ["The originating provision is one of section 83.3 and sections 810 to 810.2.", "The person is bound by the recognizance and breaches it.", "The breach is prosecuted on indictment."],
+    recognizanceAdministrationCond := some .indictableBreach,
     amounts := [("maximum imprisonment years", ⟨4, 1⟩)],
     overrides := [],
     quote := "an indictable offence and is liable to imprisonment for a term of not more than four years",
@@ -539,6 +574,7 @@ def rule_CC_811_b : Rule :=
     actor := "a person prosecuted summarily for the breach",
     statement := "The alternative branch is an offence punishable on summary conviction. The general summary penalty under section 787 remains external to this slice.",
     conditions := ["The originating provision is one of section 83.3 and sections 810 to 810.2.", "The person is bound by the recognizance and breaches it.", "The breach is prosecuted summarily."],
+    recognizanceAdministrationCond := some .summaryBreach,
     amounts := [],
     overrides := [],
     quote := "an offence punishable on summary conviction",
@@ -552,6 +588,7 @@ def rule_CC_811_1_1 : Rule :=
     actor := "the court determining admissibility",
     statement := "A qualifying analyst certificate is admissible for the listed abstinence-breach prosecution. Subsection (3) sets the additional pretrial notice and copy requirement.",
     conditions := ["The prosecution alleges breach of a condition in a recognizance under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2 requiring the defendant to abstain from drugs, alcohol or other intoxicating substances.", "The certificate purports to be signed by an analyst and records that analyst's analysis and result for a bodily substance sample in the covered prosecution.", "The pretrial notice and copy requirement in subsection (3) is met."],
+    recognizanceAdministrationCond := some .admissibleCertificate,
     amounts := [],
     overrides := [],
     quote := "the analyst has analyzed a sample of a bodily substance and that states the result of the analysis is admissible in evidence",
@@ -565,6 +602,7 @@ def rule_CC_811_1_1_PROOF : Rule :=
     actor := "the court assessing the certificate's evidentiary effect",
     statement := "Treat the admitted certificate as proof of its statements without proof of signature or the signer's official character, absent evidence to the contrary.",
     conditions := ["The prosecution alleges breach of a condition in a recognizance under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2 requiring the defendant to abstain from drugs, alcohol or other intoxicating substances.", "The certificate purports to be signed by an analyst and records that analyst's analysis and result for a bodily substance sample in the covered prosecution.", "The certificate is admitted and no evidence to the contrary appears."],
+    recognizanceAdministrationCond := some .certificateProof,
     amounts := [],
     overrides := [{ kind := .exception, target := "rebuttable proof effect of the admitted certificate", targetEncoded := false, words := "in the absence of evidence to the contrary", note := "Contrary evidence qualifies the proof effect of the statements. It does not make the certificate inadmissible." }],
     quote := "in the absence of evidence to the contrary, is proof of the statements contained in the certificate without proof of the signature or official character",
@@ -578,6 +616,7 @@ def rule_CC_811_1_2 : Rule :=
     actor := "the Act",
     statement := "For section 811.1, use the analyst definition in section 320.11. The designation under paragraph 320.4(b)(ii) or (c) is an external requirement.",
     conditions := ["The term is used in section 811.1."],
+    recognizanceAdministrationCond := some .analystDefinition,
     amounts := [],
     overrides := [],
     quote := "analyst has the same meaning as in section 320.11",
@@ -591,6 +630,7 @@ def rule_CC_811_1_3 : Rule :=
     actor := "the party intending to produce the certificate",
     statement := "Admissibility requires the intending party to give the opposing party both reasonable pretrial notice of intended production and a copy before trial.",
     conditions := ["The party intends to produce an analyst certificate in the prosecution."],
+    recognizanceAdministrationCond := some .productionNotice,
     amounts := [],
     overrides := [{ kind := .exception, target := "811.1(1)", targetEncoded := true, words := "unless the party intending to produce it has, before the trial, given reasonable notice and a copy of the certificate", note := "Without both pretrial notice and copy, the certificate is inadmissible despite subsection (1)." }],
     quote := "before the trial, given reasonable notice and a copy of the certificate to the party against whom it is to be produced",
@@ -604,6 +644,7 @@ def rule_CC_811_1_4 : Rule :=
     actor := "the party against whom the analyst certificate is produced",
     statement := "With leave of the court, require the analyst to attend for cross-examination.",
     conditions := ["The certificate is produced against that party.", "The court gives leave."],
+    recognizanceAdministrationCond := some .crossExamination,
     amounts := [],
     overrides := [],
     quote := "may, with leave of the court, require the attendance of the analyst for cross-examination",
@@ -639,5 +680,115 @@ theorem golden_subsequent_sampling : "A subsequent sample is to be taken under t
 theorem golden_identified_recipient : "The disclosure is to the defendant to whom the results relate." ∈ rule_CC_810_4_3.conditions := by decide
 theorem golden_research_anonymity : "The results have been made anonymous and are used or disclosed for statistical or other research purposes." ∈ rule_CC_810_4_3_RESEARCH.conditions := by decide
 theorem golden_analyst_leave : "The court gives leave." ∈ rule_CC_811_1_4.conditions := by decide
+
+theorem typed_condition_coverage : rules.all
+    (fun rule => rule.recognizanceAdministrationCond.isSome == !rule.conditions.isEmpty) = true := by decide
+
+theorem gate_transfer_discharge :
+    (rule_CC_810_22_1.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { originInOrderList := true, boundByOrder := true, eventInOtherDivision := some .dischargedUnder730, peaceOfficerOrAttorneyGeneralApplies := true })) = true := by decide
+theorem gate_transfer_no_other_division_event :
+    (rule_CC_810_22_1.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { originInOrderList := true, boundByOrder := true, peaceOfficerOrAttorneyGeneralApplies := true })) = false := by decide
+theorem gate_transfer_no_application :
+    (rule_CC_810_22_1.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { originInOrderList := true, boundByOrder := true, eventInOtherDivision := some .charged })) = false := by decide
+theorem gate_provincial_consent_only :
+    (rule_CC_810_22_2_a.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { transferConsideredUnder81022 := true, divisionsInDifferentProvinces := true })) = true := by decide
+theorem gate_federal_consent_absent :
+    (rule_CC_810_22_2_b.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { transferConsideredUnder81022 := true, divisionsInDifferentProvinces := true })) = false := by decide
+theorem gate_federal_consent_only :
+    (rule_CC_810_22_2_b.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { transferConsideredUnder81022 := true, informationLaidWithFederalConsent := true })) = true := by decide
+theorem gate_provincial_consent_absent :
+    (rule_CC_810_22_2_a.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { transferConsideredUnder81022 := true, informationLaidWithFederalConsent := true })) = false := by decide
+theorem gate_concurrent_provincial_consent :
+    (rule_CC_810_22_2_a.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { transferConsideredUnder81022 := true, divisionsInDifferentProvinces := true, informationLaidWithFederalConsent := true })) = true := by decide
+theorem gate_concurrent_federal_consent :
+    (rule_CC_810_22_2_b.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { transferConsideredUnder81022 := true, divisionsInDifferentProvinces := true, informationLaidWithFederalConsent := true })) = true := by decide
+theorem gate_regulated_sampling :
+    (rule_CC_810_3_1_a.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { withinAuthorityProvinceOrTerritory := true, purposeInSamplingList := true, consistentWithApplicableRegulations := true })) = true := by decide
+theorem gate_sampling_duty_precedes_regulatory_compliance :
+    (rule_CC_810_3_1_a.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { withinAuthorityProvinceOrTerritory := true, purposeInSamplingList := true })) = true := by decide
+theorem gate_interval_designation_requires_own_list :
+    (rule_CC_810_3_2_b.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { withinAuthorityProvinceOrTerritory := true, consistentWithApplicableRegulations := true, demandDesignationInResolvedList := true })) = false := by decide
+theorem gate_first_sample_23_hours :
+    (rule_CC_810_3_6_FIRST.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { periodicConditionInResolvedNoticeList := true, defendantServedWithPeriodicNotice := true, hoursSinceService := some 23 })) = true := by decide
+theorem gate_first_sample_24_hours :
+    (rule_CC_810_3_6_FIRST.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { periodicConditionInResolvedNoticeList := true, defendantServedWithPeriodicNotice := true, hoursSinceService := some 24 })) = false := by decide
+theorem gate_first_sample_without_service :
+    (rule_CC_810_3_6_FIRST.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { periodicConditionInResolvedNoticeList := true, hoursSinceService := some 23 })) = false := by decide
+theorem gate_first_sample_unknown_elapsed_time :
+    (rule_CC_810_3_6_FIRST.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { periodicConditionInResolvedNoticeList := true, defendantServedWithPeriodicNotice := true })) = false := by decide
+theorem gate_later_sample_requires_resolved_route :
+    (rule_CC_810_3_6_LATER.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { defendantServedWithPeriodicNotice := true, laterCollectionUnderNotice := true })) = false := by decide
+theorem gate_later_sample_under_notice :
+    (rule_CC_810_3_6_LATER.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { periodicConditionInResolvedNoticeList := true, defendantServedWithPeriodicNotice := true, laterCollectionUnderNotice := true })) = true := by decide
+theorem gate_research_requires_anonymity :
+    (rule_CC_810_4_3_RESEARCH.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { resultsFromListedRecognizanceSample := true, statisticalOrOtherResearch := true })) = false := by decide
+theorem gate_research_anonymous :
+    (rule_CC_810_4_3_RESEARCH.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { resultsFromListedRecognizanceSample := true, anonymizedResults := true, statisticalOrOtherResearch := true })) = true := by decide
+theorem gate_disclosure_to_defendant :
+    (rule_CC_810_4_3.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { resultsFromListedRecognizanceSample := true, disclosureToDefendantConcerned := true })) = true := by decide
+theorem gate_disclosure_in_811_investigation :
+    (rule_CC_810_4_3_BREACH.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { resultsFromListedRecognizanceSample := true, investigationOrProceedingUnder811 := true })) = true := by decide
+theorem gate_publication_order_breached :
+    (rule_CC_810_5_2.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { originInOrderList := true, publicationOrderUnderListedSubsection := true, publicationOrderBreached := true })) = true := by decide
+theorem gate_summary_breach_is_not_indictable_route :
+    (rule_CC_811_a.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { originInOrderList := true, boundByRecognizance := true, recognizanceBreached := true, prosecutedSummarily := true })) = false := by decide
+theorem gate_summary_breach :
+    (rule_CC_811_b.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { originInOrderList := true, boundByRecognizance := true, recognizanceBreached := true, prosecutedSummarily := true })) = true := by decide
+theorem gate_certificate_admissible :
+    (rule_CC_811_1_1.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, reasonablePretrialNoticeToOpponent := true, copyGivenToOpponentBeforeTrial := true })) = true := by decide
+theorem gate_certificate_without_pretrial_copy :
+    (rule_CC_811_1_1.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, reasonablePretrialNoticeToOpponent := true })) = false := by decide
+theorem gate_certificate_proof_after_admission :
+    (rule_CC_811_1_1_PROOF.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, certificateAdmitted := true, evidenceToContrary := some false })) = true := by decide
+theorem gate_certificate_proof_requires_absence_of_contrary_evidence :
+    (rule_CC_811_1_1_PROOF.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, certificateAdmitted := true })) = false := by decide
+theorem gate_certificate_proof_with_contrary_evidence :
+    (rule_CC_811_1_1_PROOF.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, certificateAdmitted := true, evidenceToContrary := some true })) = false := by decide
+theorem gate_cross_examination_requires_leave :
+    (rule_CC_811_1_4.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { certificateProducedAgainstParty := true })) = false := by decide
+theorem gate_cross_examination_with_leave :
+    (rule_CC_811_1_4.recognizanceAdministrationCond.any
+      (RecognizanceAdministrationCond.eval { certificateProducedAgainstParty := true, courtGivesLeave := true })) = true := by decide
+theorem interval_under_seven_days :
+    RecognizanceAdministrationCase.subsequentIntervalComplies { regularInterval := some true, intervalComparedToSevenDays := some .lt } = false := by decide
+theorem interval_exactly_seven_days :
+    RecognizanceAdministrationCase.subsequentIntervalComplies { regularInterval := some true, intervalComparedToSevenDays := some .eq } = true := by decide
+theorem interval_over_seven_days :
+    RecognizanceAdministrationCase.subsequentIntervalComplies { regularInterval := some true, intervalComparedToSevenDays := some .gt } = true := by decide
+theorem irregular_interval_over_seven_days :
+    RecognizanceAdministrationCase.subsequentIntervalComplies { regularInterval := some false, intervalComparedToSevenDays := some .gt } = false := by decide
+theorem interval_of_unknown_duration :
+    RecognizanceAdministrationCase.subsequentIntervalComplies { regularInterval := some true } = false := by decide
 
 end CaLaw.Rules.CcSummaryRecognizanceAdministration

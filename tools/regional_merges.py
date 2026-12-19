@@ -102,8 +102,14 @@ def reconcile(registry, repo, number, get=read):
     reason = registry.regional(key,layer,claim["user"]["login"].lower(),review)
     if reason:
         return reason
-    if not independent(get(path+"/reviews?per_page=100",True),pr,task.get("holder")):
-        return "no independent approval of final revision"
+    reviews = get(path+"/reviews?per_page=100",True)
+    if not independent(reviews,pr,task.get("holder")):
+        if __package__:
+            from .steward_text import approved
+        else:
+            from steward_text import approved
+        if layer != "text" or not approved(get,pr,files,int(refs[0]),reviews):
+            return "no independent approval of final revision"
     registry.reviews.setdefault(key,{})[layer] = sha
     return "accepted"
 

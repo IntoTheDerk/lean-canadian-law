@@ -9783,6 +9783,133 @@ def SummaryCommencementCond.eval (c : SummaryCommencementCase) :
   | .jointTrial => c.justicesWithJurisdiction ≥ 2
   | .singleJusticeAfterTrial => c.justicesWithJurisdiction ≥ 2 && c.trialHasTakenPlace
 
+/-- A local trigger for considering transfer under s. 810.22(1). -/
+inductive RecognizanceTransferEvent where
+  | becomesResident | charged | convicted | dischargedUnder730
+  deriving DecidableEq, Repr
+
+/-- Findings about the same recognizance, order, sample or proceeding after
+selecting the pinned statutory version under the applicable transition rules. -/
+structure RecognizanceAdministrationCase where
+  originInOrderList : Bool := false
+  defendantRequiredToAppear : Bool := false
+  prosecutorApplies : Bool := false
+  proceedingUnder81021 : Bool := false
+  boundByOrder : Bool := false
+  eventInOtherDivision : Option RecognizanceTransferEvent := none
+  peaceOfficerOrAttorneyGeneralApplies : Bool := false
+  transferredUnder81022 : Bool := false
+  transferConsideredUnder81022 : Bool := false
+  divisionsInDifferentProvinces : Bool := false
+  informationLaidWithFederalConsent : Bool := false
+  issuingOrReceivingJudgeUnableToAct : Bool := false
+  purposeInSamplingList : Bool := false
+  withinAuthorityProvinceOrTerritory : Bool := false
+  consistentWithApplicableRegulations : Bool := false
+  /-- Only resolved entries qualify. The printed s. 810.03(7)(g) route is unresolved. -/
+  demandDesignationInResolvedList : Bool := false
+  /-- Only resolved entries qualify. The printed s. 810.03(7)(h) route is unresolved. -/
+  intervalDesignationInResolvedList : Bool := false
+  sampleReferredToInSamplingList : Bool := false
+  substanceProvidedUnderListedRecognizance : Bool := false
+  resultsFromListedRecognizanceSample : Bool := false
+  periodicConditionInResolvedNoticeList : Bool := false
+  defendantServedWithPeriodicNotice : Bool := false
+  /-- Whole elapsed hours at the proposed first collection, when established. -/
+  hoursSinceService : Option Nat := none
+  laterCollectionUnderNotice : Bool := false
+  regularInterval : Option Bool := none
+  /-- The elapsed interval compared with the applicable seven-day minimum. -/
+  intervalComparedToSevenDays : Option Ordering := none
+  disclosureToDefendantConcerned : Bool := false
+  investigationOrProceedingUnder811 : Bool := false
+  anonymizedResults : Bool := false
+  statisticalOrOtherResearch : Bool := false
+  publicationOrderUnderListedSubsection : Bool := false
+  publicationOrderBreached : Bool := false
+  boundByRecognizance : Bool := false
+  recognizanceBreached : Bool := false
+  prosecutedOnIndictment : Bool := false
+  prosecutedSummarily : Bool := false
+  listedAbstinenceBreachProsecuted : Bool := false
+  qualifyingAnalystCertificate : Bool := false
+  reasonablePretrialNoticeToOpponent : Bool := false
+  copyGivenToOpponentBeforeTrial : Bool := false
+  certificateAdmitted : Bool := false
+  evidenceToContrary : Option Bool := none
+  termUsedIn8111 : Bool := false
+  intendingToProduceCertificate : Bool := false
+  certificateProducedAgainstParty : Bool := false
+  courtGivesLeave : Bool := false
+  deriving Repr
+
+/-- The timing required for a subsequent collection when the periodic rule applies. -/
+def RecognizanceAdministrationCase.subsequentIntervalComplies
+    (c : RecognizanceAdministrationCase) : Bool :=
+  c.regularInterval == some true &&
+    (c.intervalComparedToSevenDays == some .eq || c.intervalComparedToSevenDays == some .gt)
+
+inductive RecognizanceAdministrationCond where
+  | appearance | appearanceProceeding | transfer | enforcement
+  | transferConsent | provincialConsent | federalConsent | substituteJudge
+  | localSampling | localDesignation | demands | intervals
+  | referredSample | listedSubstance | samplingPurpose
+  | periodicNotice | firstSampleTooEarly | laterSample
+  | analysisResults | disclosureToDefendant | breachInvestigation | research
+  | orderOrigin | publicationBreach | breach | indictableBreach | summaryBreach
+  | admissibleCertificate | certificateProof | analystDefinition | productionNotice | crossExamination
+  deriving DecidableEq, Repr
+
+/-- The gate for each local rule. Consent obligations and disclosure
+exceptions have their own gates. -/
+def RecognizanceAdministrationCond.eval (c : RecognizanceAdministrationCase) :
+    RecognizanceAdministrationCond → Bool :=
+  let localSampling := c.purposeInSamplingList && c.withinAuthorityProvinceOrTerritory
+  let localDesignation := c.withinAuthorityProvinceOrTerritory &&
+    c.consistentWithApplicableRegulations
+  let periodicService := c.periodicConditionInResolvedNoticeList &&
+    c.defendantServedWithPeriodicNotice
+  let breach := c.originInOrderList && c.boundByRecognizance && c.recognizanceBreached
+  let certificate := c.listedAbstinenceBreachProsecuted && c.qualifyingAnalystCertificate
+  fun
+  | .appearance => c.originInOrderList && c.defendantRequiredToAppear && c.prosecutorApplies
+  | .appearanceProceeding => c.proceedingUnder81021
+  | .transfer => c.originInOrderList && c.boundByOrder && c.eventInOtherDivision.isSome &&
+      c.peaceOfficerOrAttorneyGeneralApplies
+  | .enforcement => c.transferredUnder81022
+  | .transferConsent => c.transferConsideredUnder81022
+  | .provincialConsent => c.transferConsideredUnder81022 && c.divisionsInDifferentProvinces
+  | .federalConsent => c.transferConsideredUnder81022 && c.informationLaidWithFederalConsent
+  | .substituteJudge => c.issuingOrReceivingJudgeUnableToAct
+  | .localSampling => localSampling
+  | .localDesignation => c.withinAuthorityProvinceOrTerritory
+  | .demands => localDesignation && c.demandDesignationInResolvedList
+  | .intervals => localDesignation && c.intervalDesignationInResolvedList
+  | .referredSample => c.sampleReferredToInSamplingList
+  | .listedSubstance => c.substanceProvidedUnderListedRecognizance
+  | .samplingPurpose => c.purposeInSamplingList
+  | .periodicNotice => c.periodicConditionInResolvedNoticeList
+  | .firstSampleTooEarly => periodicService && c.hoursSinceService.any (· < 24)
+  | .laterSample => periodicService && c.laterCollectionUnderNotice
+  | .analysisResults => c.resultsFromListedRecognizanceSample
+  | .disclosureToDefendant => c.resultsFromListedRecognizanceSample &&
+      c.disclosureToDefendantConcerned
+  | .breachInvestigation => c.resultsFromListedRecognizanceSample &&
+      c.investigationOrProceedingUnder811
+  | .research => c.resultsFromListedRecognizanceSample && c.anonymizedResults &&
+      c.statisticalOrOtherResearch
+  | .orderOrigin => c.originInOrderList
+  | .publicationBreach => c.originInOrderList && c.publicationOrderUnderListedSubsection &&
+      c.publicationOrderBreached
+  | .breach => breach
+  | .indictableBreach => breach && c.prosecutedOnIndictment
+  | .summaryBreach => breach && c.prosecutedSummarily
+  | .admissibleCertificate => certificate && c.reasonablePretrialNoticeToOpponent && c.copyGivenToOpponentBeforeTrial
+  | .certificateProof => certificate && c.certificateAdmitted && c.evidenceToContrary == some false
+  | .analystDefinition => c.termUsedIn8111
+  | .productionNotice => c.intendingToProduceCertificate
+  | .crossExamination => c.certificateProducedAgainstParty && c.courtGivesLeave
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9932,6 +10059,7 @@ structure Rule where
   assaultCond : Option AssaultCond := none
   summaryAdjudicationCond : Option SummaryAdjudicationCond := none
   summaryCommencementCond : Option SummaryCommencementCond := none
+  recognizanceAdministrationCond : Option RecognizanceAdministrationCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/

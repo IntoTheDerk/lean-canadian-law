@@ -470,6 +470,136 @@ def check():
             raise ValueError(f"Missing source for imprisonment ceiling: {item['id']}")
 
 
+# These suffixes match the accepted rule IDs after the CC- prefix.
+TYPED_CONDITIONS = {
+    "810.21-1": "appearance",
+    "810.21-2": "appearanceProceeding",
+    "810.22-1": "transfer",
+    "810.22-1-ENFORCE": "enforcement",
+    "810.22-2": "transferConsent",
+    "810.22-2-a": "provincialConsent",
+    "810.22-2-b": "federalConsent",
+    "810.22-3": "substituteJudge",
+    "810.3-1": "localSampling",
+    **{f"810.3-1-{limb}": "localSampling" for limb in "abcdefgh"},
+    "810.3-2": "localDesignation",
+    "810.3-2-a": "demands",
+    "810.3-2-b": "intervals",
+    "810.3-3": "referredSample",
+    "810.3-4": "listedSubstance",
+    "810.3-5-a": "samplingPurpose",
+    "810.3-6": "periodicNotice",
+    "810.3-6-FIRST": "firstSampleTooEarly",
+    "810.3-6-LATER": "laterSample",
+    "810.4-1": "listedSubstance",
+    "810.4-2": "analysisResults",
+    "810.4-3": "disclosureToDefendant",
+    "810.4-3-BREACH": "breachInvestigation",
+    "810.4-3-RESEARCH": "research",
+    "810.5-1": "orderOrigin",
+    "810.5-2": "publicationBreach",
+    "811": "breach",
+    "811-a": "indictableBreach",
+    "811-b": "summaryBreach",
+    "811.1-1": "admissibleCertificate",
+    "811.1-1-PROOF": "certificateProof",
+    "811.1-2": "analystDefinition",
+    "811.1-3": "productionNotice",
+    "811.1-4": "crossExamination",
+}
+
+
+# Cases for disputed branches and boundaries. The theorem names identify
+# the fact changed so that a missing condition is visible in the witness.
+GATE_WITNESSES = (
+    ("transfer_discharge", "810.22-1",
+     "originInOrderList := true, boundByOrder := true, eventInOtherDivision := some .dischargedUnder730, peaceOfficerOrAttorneyGeneralApplies := true", True),
+    ("transfer_no_other_division_event", "810.22-1",
+     "originInOrderList := true, boundByOrder := true, peaceOfficerOrAttorneyGeneralApplies := true", False),
+    ("transfer_no_application", "810.22-1",
+     "originInOrderList := true, boundByOrder := true, eventInOtherDivision := some .charged", False),
+    ("provincial_consent_only", "810.22-2-a",
+     "transferConsideredUnder81022 := true, divisionsInDifferentProvinces := true", True),
+    ("federal_consent_absent", "810.22-2-b",
+     "transferConsideredUnder81022 := true, divisionsInDifferentProvinces := true", False),
+    ("federal_consent_only", "810.22-2-b",
+     "transferConsideredUnder81022 := true, informationLaidWithFederalConsent := true", True),
+    ("provincial_consent_absent", "810.22-2-a",
+     "transferConsideredUnder81022 := true, informationLaidWithFederalConsent := true", False),
+    ("concurrent_provincial_consent", "810.22-2-a",
+     "transferConsideredUnder81022 := true, divisionsInDifferentProvinces := true, informationLaidWithFederalConsent := true", True),
+    ("concurrent_federal_consent", "810.22-2-b",
+     "transferConsideredUnder81022 := true, divisionsInDifferentProvinces := true, informationLaidWithFederalConsent := true", True),
+    ("regulated_sampling", "810.3-1-a",
+     "withinAuthorityProvinceOrTerritory := true, purposeInSamplingList := true, consistentWithApplicableRegulations := true", True),
+    ("sampling_duty_precedes_regulatory_compliance", "810.3-1-a",
+     "withinAuthorityProvinceOrTerritory := true, purposeInSamplingList := true", True),
+    ("interval_designation_requires_own_list", "810.3-2-b",
+     "withinAuthorityProvinceOrTerritory := true, consistentWithApplicableRegulations := true, demandDesignationInResolvedList := true", False),
+    ("first_sample_23_hours", "810.3-6-FIRST",
+     "periodicConditionInResolvedNoticeList := true, defendantServedWithPeriodicNotice := true, hoursSinceService := some 23", True),
+    ("first_sample_24_hours", "810.3-6-FIRST",
+     "periodicConditionInResolvedNoticeList := true, defendantServedWithPeriodicNotice := true, hoursSinceService := some 24", False),
+    ("first_sample_without_service", "810.3-6-FIRST",
+     "periodicConditionInResolvedNoticeList := true, hoursSinceService := some 23", False),
+    ("first_sample_unknown_elapsed_time", "810.3-6-FIRST",
+     "periodicConditionInResolvedNoticeList := true, defendantServedWithPeriodicNotice := true", False),
+    ("later_sample_requires_resolved_route", "810.3-6-LATER",
+     "defendantServedWithPeriodicNotice := true, laterCollectionUnderNotice := true", False),
+    ("later_sample_under_notice", "810.3-6-LATER",
+     "periodicConditionInResolvedNoticeList := true, defendantServedWithPeriodicNotice := true, laterCollectionUnderNotice := true", True),
+    ("research_requires_anonymity", "810.4-3-RESEARCH",
+     "resultsFromListedRecognizanceSample := true, statisticalOrOtherResearch := true", False),
+    ("research_anonymous", "810.4-3-RESEARCH",
+     "resultsFromListedRecognizanceSample := true, anonymizedResults := true, statisticalOrOtherResearch := true", True),
+    ("disclosure_to_defendant", "810.4-3",
+     "resultsFromListedRecognizanceSample := true, disclosureToDefendantConcerned := true", True),
+    ("disclosure_in_811_investigation", "810.4-3-BREACH",
+     "resultsFromListedRecognizanceSample := true, investigationOrProceedingUnder811 := true", True),
+    ("publication_order_breached", "810.5-2",
+     "originInOrderList := true, publicationOrderUnderListedSubsection := true, publicationOrderBreached := true", True),
+    ("summary_breach_is_not_indictable_route", "811-a",
+     "originInOrderList := true, boundByRecognizance := true, recognizanceBreached := true, prosecutedSummarily := true", False),
+    ("summary_breach", "811-b",
+     "originInOrderList := true, boundByRecognizance := true, recognizanceBreached := true, prosecutedSummarily := true", True),
+    ("certificate_admissible", "811.1-1",
+     "listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, reasonablePretrialNoticeToOpponent := true, copyGivenToOpponentBeforeTrial := true", True),
+    ("certificate_without_pretrial_copy", "811.1-1",
+     "listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, reasonablePretrialNoticeToOpponent := true", False),
+    ("certificate_proof_after_admission", "811.1-1-PROOF",
+     "listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, certificateAdmitted := true, evidenceToContrary := some false", True),
+    ("certificate_proof_requires_absence_of_contrary_evidence", "811.1-1-PROOF",
+     "listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, certificateAdmitted := true", False),
+    ("certificate_proof_with_contrary_evidence", "811.1-1-PROOF",
+     "listedAbstinenceBreachProsecuted := true, qualifyingAnalystCertificate := true, certificateAdmitted := true, evidenceToContrary := some true", False),
+    ("cross_examination_requires_leave", "811.1-4", "certificateProducedAgainstParty := true", False),
+    ("cross_examination_with_leave", "811.1-4",
+     "certificateProducedAgainstParty := true, courtGivesLeave := true", True),
+)
+
+INTERVAL_WITNESSES = (
+    ("interval_under_seven_days", "regularInterval := some true, intervalComparedToSevenDays := some .lt", False),
+    ("interval_exactly_seven_days", "regularInterval := some true, intervalComparedToSevenDays := some .eq", True),
+    ("interval_over_seven_days", "regularInterval := some true, intervalComparedToSevenDays := some .gt", True),
+    ("irregular_interval_over_seven_days", "regularInterval := some false, intervalComparedToSevenDays := some .gt", False),
+    ("interval_of_unknown_duration", "regularInterval := some true", False),
+)
+
+
+def attach_typed_conditions():
+    expected = {f"CC-{suffix}": gate for suffix, gate in TYPED_CONDITIONS.items()}
+    conditional = {item["id"] for item in DATA if item["conditions"]}
+    if conditional != expected.keys():
+        raise ValueError(
+            f"Typed condition coverage differs from the accepted rules: "
+            f"missing {sorted(conditional - expected.keys())}, "
+            f"extra {sorted(expected.keys() - conditional)}"
+        )
+    for item in DATA:
+        if item["id"] in expected:
+            item["recognizanceAdministrationCond"] = expected[item["id"]]
+
+
 def render():
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py. Do not edit by hand.",
@@ -494,6 +624,8 @@ def render():
             f"    statement := {lean_str(item['statement'])},",
             f"    conditions := {lean_strings(item['conditions'])},",
         ])
+        if gate := item.get("recognizanceAdministrationCond"):
+            lines.append(f"    recognizanceAdministrationCond := some .{gate},")
         edges = [
             f"{{ kind := .{edge['kind']}, target := {lean_str(edge['target'])}, "
             f"targetEncoded := {str(edge['targetEncoded']).lower()}, words := {lean_str(edge['words'])}, "
@@ -543,6 +675,25 @@ def render():
 
     lines.extend([
         "",
+        "theorem typed_condition_coverage : rules.all",
+        "    (fun rule => rule.recognizanceAdministrationCond.isSome == !rule.conditions.isEmpty) = true := by decide",
+        "",
+    ])
+    for label, suffix, facts, result in GATE_WITNESSES:
+        name = lean_id(f"CC-{suffix}")
+        lines.extend([
+            f"theorem gate_{label} :",
+            f"    ({name}.recognizanceAdministrationCond.any",
+            f"      (RecognizanceAdministrationCond.eval {{ {facts} }})) = {str(result).lower()} := by decide",
+        ])
+    for label, facts, result in INTERVAL_WITNESSES:
+        lines.extend([
+            f"theorem {label} :",
+            f"    RecognizanceAdministrationCase.subsequentIntervalComplies {{ {facts} }} = {str(result).lower()} := by decide",
+        ])
+
+    lines.extend([
+        "",
         f"end CaLaw.Rules.{MODULE}",
         "",
     ])
@@ -551,6 +702,7 @@ def render():
 
 def main():
     check()
+    attach_typed_conditions()
     render()
     EXPORT.write_text(json.dumps(DATA, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     edges = [override for item in DATA for override in item["overrides"]]

@@ -1,0 +1,67 @@
+name: Steward Text review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  actions: read
+concurrency: steward-text
+jobs:
+  scan:
+    if: github.repository == 'richardsondx/lean-canadian-law' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      jobs: ${{ steps.queue.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: queue
+        run: python3 tools/steward_text.py --queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REGIONAL_READ_TOKEN: ${{ secrets.REGIONAL_READ_TOKEN }}
+  verify:
+    needs: scan
+    if: needs.scan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.scan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: richardsondx/steward
+          ref: 1da76dddcc30affb867a55abe018a8b373297a89
+          path: bridges/steward
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: richardsondx/handover
+          ref: 702d9ca993ac581c4ae8c73be034ac14506a2e73
+          path: bridges/handover
+          persist-credentials: false
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - id: review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REGIONAL_READ_TOKEN: ${{ secrets.REGIONAL_READ_TOKEN }}
+          REPO: ${{ matrix.repo }}
+          NUMBER: ${{ matrix.number }}
+        run: python3 tools/steward_text.py --repo "$REPO" --pr "$NUMBER" --bridges bridges
+      - if: steps.review.outputs.receipt != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.review.outputs.receipt }}
+          path: steward-verdict.json
+          retention-days: 30
+          if-no-files-found: error
