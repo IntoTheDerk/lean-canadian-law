@@ -119,12 +119,12 @@ def rule_CC_657_1_2_c_1 : Rule :=
     sectionLabel := "657.1",
     kind := .duty,
     actor := "the declarant in proceedings concerning an offence under section 342",
-    statement := "For proceedings concerning an offence under section 342, the affidavit or solemn declaration must state that the credit card was revoked or cancelled, is a false document as defined for Part IX in section 321, or that no card with its exact description was ever issued (English); the French specifies that no such card was ever issued by the declarant. This bilingual wording difference is recorded without resolving its legal effect.",
-    conditions := ["The proceedings concern an offence under section 342.", "The false-document term takes its Part IX definition from section 321.", "The French wording of the no-card-issued alternative specifies that no card matching the description was ever issued by the declarant; the English wording does not include that qualifier."],
+    statement := "For proceedings concerning an offence under section 342, the affidavit or solemn declaration must state that the credit card had been revoked or cancelled, is a false document within the meaning of section 321, or that no credit card meeting its exact description was ever issued. The French text says the card was annulled, a false document, or does not correspond to any card issued by the declarant. These bilingual differences are recorded without resolving their legal effect.",
+    conditions := ["The proceedings concern an offence under section 342.", "The credit card term is defined for Part IX in section 321, through the section 342 referral; this is distinct from the express section 321 cross-reference defining false document.", "English says the card had been revoked or cancelled while French says it was annulled (a été annulée); English says no card meeting the exact description was ever issued while French says it does not correspond to any card issued by the declarant. The legal effect of each bilingual difference is reserved."],
     amounts := [],
     overrides := [],
     quote := "in the case of proceedings in respect of an offence under section 342, that the credit card had been revoked or cancelled, is a false document within the meaning of section 321 or that no credit card that meets the exact description of that credit card was ever issued",
-    defLinks := ["CC-321-FALSE-DOCUMENT"] }
+    defLinks := ["CC-321-FALSE-DOCUMENT", "CC-321-CREDIT-CARD"] }
 
 def rule_CC_657_1_2_d : Rule :=
   { id := "CC-657.1-2-d",
@@ -530,7 +530,7 @@ def rule_CC_659 : Rule :=
     defLinks := [] }
 
 def sectionLabels : List String := ["655", "656", "657", "657.1", "657.2", "657.3", "657.4", "658", "659", "2"]
-def definitionIds : List String := [rule_CC_2_VALUABLE_MINERAL.id, rule_CC_656.id, rule_CC_657_4_5_IDENTITY_INFORMATION.id, rule_CC_659.id, CcAppealsSupremeCourt.rule_CC_2_PERSON.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, TheftRobbery.rule_CC_321_FALSE_DOCUMENT.id]
+def definitionIds : List String := [rule_CC_2_VALUABLE_MINERAL.id, rule_CC_656.id, rule_CC_657_4_5_IDENTITY_INFORMATION.id, rule_CC_659.id, CcAppealsSupremeCourt.rule_CC_2_PERSON.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, TheftRobbery.rule_CC_321_FALSE_DOCUMENT.id, TheftRobbery.rule_CC_321_CREDIT_CARD.id]
 def rules : List Rule := [rule_CC_655, rule_CC_2_VALUABLE_MINERAL, rule_CC_656, rule_CC_657, rule_CC_657_1_1, rule_CC_657_1_2_a, rule_CC_657_1_2_b, rule_CC_657_1_2_c, rule_CC_657_1_2_c_1, rule_CC_657_1_2_d, rule_CC_657_1_3, rule_CC_657_1_4, rule_CC_657_2_1, rule_CC_657_2_2, rule_CC_657_3_1, rule_CC_657_3_2, rule_CC_657_3_3_a, rule_CC_657_3_3_b, rule_CC_657_3_3_c, rule_CC_657_3_4_a, rule_CC_657_3_4_b, rule_CC_657_3_4_c, rule_CC_657_3_5, rule_CC_657_3_6, rule_CC_657_3_7, rule_CC_657_4_1, rule_CC_657_4_2_a, rule_CC_657_4_2_b, rule_CC_657_4_2_c, rule_CC_657_4_2_d, rule_CC_657_4_3, rule_CC_657_4_4, rule_CC_657_4_5_IDENTITY_INFORMATION, rule_CC_658_1, rule_CC_658_2, rule_CC_658_3_a, rule_CC_658_3_b, rule_CC_658_4, rule_CC_658_5, rule_CC_659]
 
 theorem ids_unique : idsUnique rules = true := by decide
