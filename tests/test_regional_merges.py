@@ -67,21 +67,45 @@ class Regional(unittest.TestCase):
 
     def test_write_and_conflict(self):
         before=copy.deepcopy(self.r.reviews)
-        ledger=m.CENTRAL+"/contents/"+m.LEDGER+"?ref=regional-approvals"
-        self.data[ledger]=dict(sha="e"*40,content=base64.b64encode(json.dumps(before).encode()))
+        self.r.live_snapshot=("f"*40, "e"*40, before)
         writes=[]
-        with patch.object(m,"Registry",return_value=self.r):
-            m.run(True,self.get,lambda path,payload:writes.append(payload))
+        with (patch.object(m,"Registry",return_value=self.r),
+              patch.object(m,"read_live_reviews",return_value=self.r.live_snapshot) as read):
             m.run(True,self.get,lambda path,payload:writes.append(payload))
             self.assertEqual(len(writes),1)
             self.assertEqual(writes[0]["branch"],"regional-approvals")
             saved=json.loads(base64.b64decode(writes[0]["content"]))
             self.assertEqual(saved[ON]["rules"],"b"*40)
             self.assertEqual(saved[TOR],before[TOR])
-            self.r.reviews=before
-            self.data[ledger]["content"]=writes[0]["content"]
+            read.return_value=("1"*40, "2"*40, saved)
+            initial_snapshot=self.r.live_snapshot
+            self.r.live_snapshot=read.return_value
+            m.run(True,self.get,lambda path,payload:writes.append(payload))
+            self.assertEqual(len(writes),1)
+            self.r.live_snapshot=initial_snapshot
+            self.r.reviews=copy.deepcopy(before)
             with self.assertRaises(RuntimeError):
                 m.run(True,self.get,lambda *_:self.fail("overwrote another merge"))
+
+    def test_sync_main_only_receipt_without_new_pr(self):
+        raw=copy.deepcopy(self.r.reviews)
+        raw[TOR]["rules"]="b"*40  # A previously recorded live-only receipt.
+        self.r.live_snapshot=("f"*40, "e"*40, raw)
+        key="nbc-part9-spatial-separation"
+        self.r.reviews={**raw,key:{"text":"c"*40}}
+        writes=[]
+        with (patch.object(m,"Registry",return_value=self.r),
+              patch.object(m,"read_live_reviews",return_value=self.r.live_snapshot),
+              patch.object(m,"collect",return_value=None)):
+            m.run(True,self.get,lambda path,payload:writes.append(payload))
+            self.assertEqual(len(writes),1)
+            self.assertEqual(writes[0]["sha"],"e"*40)
+            saved=json.loads(base64.b64decode(writes[0]["content"]))
+            self.assertEqual(saved[key],{"text":"c"*40})
+            self.assertEqual(saved[TOR],raw[TOR])
+            self.r.live_snapshot=("1"*40,"2"*40,saved)
+            m.run(True,self.get,lambda path,payload:writes.append(payload))
+            self.assertEqual(len(writes),1)
 
 
 class LiveLedger(unittest.TestCase):
@@ -89,19 +113,22 @@ class LiveLedger(unittest.TestCase):
         from tools import claim_gate as gate
         head = {"sha":"a"*40, "author":{"id":41898282},
                 "commit":{"message":gate.LEDGER_MESSAGE,"verification":{"verified":True}}}
-        original = {ON:{"text":"d"*64}}
+        original = {ON:{"text":"d"*64}, TOR:{"text":"f"*40}}
         ledger = {ON:{"text":"d"*64,"rules":"a"*40}}
         def read(command):
             if "/commits/" in command[-1]:
                 return json.dumps(head)
             self.assertTrue(command[-1].endswith("?ref="+head["sha"]))
-            return json.dumps({"content":base64.b64encode(json.dumps(ledger).encode()).decode()})
+            return json.dumps({"sha":"e"*40,"content":base64.b64encode(json.dumps(ledger).encode()).decode()})
         with patch.object(gate.subprocess,"check_output",side_effect=read):
-            self.assertEqual(gate.live_reviews(original),ledger)
+            snapshot = gate.read_live_reviews()
+            self.assertEqual(snapshot,(head["sha"],"e"*40,ledger))
+            self.assertEqual(gate.combine_reviews(original,snapshot[2]),{**ledger,TOR:original[TOR]})
+            self.assertNotIn(TOR,snapshot[2])
             with patch.dict(head["author"],id=1), self.assertRaises(ValueError):
-                gate.live_reviews(original)
+                gate.read_live_reviews()
             with patch.dict(head["commit"]["verification"],verified=False), self.assertRaises(ValueError):
-                gate.live_reviews(original)
-            ledger[ON].pop("text")
-            with self.assertRaises(ValueError):
-                gate.live_reviews(original)
+                gate.read_live_reviews()
+            ledger[ON]["text"]="1"*40
+            with self.assertRaisesRegex(ValueError,"overwrite"):
+                gate.combine_reviews(original,gate.read_live_reviews()[2])
