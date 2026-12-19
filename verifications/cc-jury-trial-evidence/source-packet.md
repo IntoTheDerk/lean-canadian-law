@@ -25,3 +25,5 @@ Maintainer correction for #1695, 2026-12-19. The appended §2 extract now contai
 
 
 Maintainer correction record (2026-12-19): section 657.1(2)(c.1) now records both bilingual differences without deciding their legal effect and links both distinct s. 321 definitions. The targeted blind receipt binds export SHA-256 `aad286e6f172616b0046e0f4663cca59a15a96cbb9a6d2340baada71ce4cc5e1` and the paired extract hashes above.
+
+The final independent Gemini review inputs are preserved in `gemini-inputs/`. Their source extract hashes refer to `gemini-reviewed-EN.source.txt` and `gemini-reviewed-FR.source.txt`, which preserve the exact earlier scoped extracts. The canonical extracts also include the author’s additional §§321 and 342 text. The final export is bound by `independent-gemini-c1-review-2026-12-19.json`.
