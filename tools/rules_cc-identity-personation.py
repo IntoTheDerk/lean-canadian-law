@@ -3,7 +3,8 @@
 
 Drafting family: OpenAI Codex (GPT-6 Luna).
 
-Claim #1763; inherited statement hash stmt-464bad8c.
+Claim #1763; parent statement hash stmt-464bad8c; child statement hash
+stmt-eda754fd, computed from this exact child registry scope.
 Source: Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356,
 English and French Criminal Code C-46 XML.
 
@@ -30,7 +31,7 @@ SOURCE = ROOT / "src-data" / "laws-lois-xml"
 BLOCK = "cc-identity-personation"
 MODULE = "CcIdentityPersonation"
 CLAIM = 1763
-STATEMENT_HASH = "stmt-464bad8c"
+STATEMENT_HASH = "stmt-eda754fd"
 SCOPE = ("402.1", "402.2", "403", "404", "405")
 SOURCE_SHA256 = {
     "eng/acts/C-46.xml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
@@ -52,7 +53,7 @@ GOLDEN = [
     {"id":"identity_theft_intended_fraud", "facts":"A person obtains another person's identity information intending to commit an indictable offence whose elements include fraud.",
      "expected":"Subsection 402.2(1) makes obtaining or possessing another person's identity information with that intent an offence.", "rules":["CC-402.2-1"]},
     {"id":"reckless_identity_trafficking", "facts":"A person offers another person's identity information for sale, aware of a risk that it will be used for an indictable deceit offence, and is reckless as to that use.",
-     "expected":"Subsection 402.2(2) covers offering the information for sale and the stated recklessness as to its use for an indictable offence that includes fraud, deceit or falsehood as an element.", "rules":["CC-402.2-2"]},
+     "expected":"The English text of subsection 402.2(2) covers offering the information for sale with the stated recklessness as to its use for an indictable offence that includes fraud, deceit or falsehood as an element; reserve any outcome affected by the French ‘does not care whether’ wording.", "rules":["CC-402.2-2"]},
     {"id":"personation_advantage_or_justice", "facts":"A person fraudulently pretends to be a living person to gain an advantage, and another person fraudulently uses that person's identity information to avoid prosecution.",
      "expected":"Paragraphs 403(1)(a) and (d) respectively cover intent to gain advantage and intent to avoid arrest or prosecution; subsection 403(2) includes pretending to be the person and using their identity information as if it pertained to the user.", "rules":["CC-403-1-A","CC-403-1-D","CC-403-2-PERSONATING"]},
     {"id":"false_name_acknowledgment_hybrid", "facts":"Without lawful authority or excuse, a person acknowledges another person's recognizance before an authorized person in the other's name.",
@@ -71,13 +72,13 @@ DATA = [
  rule("402.2-2","402.2(2)","prohibition",EVERYONE,
       "A person commits an offence by transmitting, making available, distributing, selling or offering for sale another person's identity information, or possessing it for one of those purposes, knowing it will be used or being reckless as to whether it will be used to commit an indictable offence that includes fraud, deceit or falsehood as an element. The French text says the person knows it will be used or does not care whether that will be the case; reserve outcomes turning on any difference between those formulations.",
       "transmits, makes available, distributes, sells or offers for sale another person’s identity information, or has it in their possession for any of those purposes, knowing that or being reckless as to whether the information will be used to commit an indictable offence that includes fraud, deceit or falsehood as an element of the offence",
-      ("The information is another person's identity information as defined by section 402.1.","The person transmits, makes available, distributes, sells, offers for sale, or possesses the information for one of those purposes.","The person knows or is reckless as to whether the information will be used for an indictable offence that includes fraud, deceit or falsehood as an element."),("CC-402.1-IDENTITY-INFORMATION",)),
+      ("The information is another person's identity information as defined by section 402.1.","The person transmits, makes available, distributes, sells, offers for sale, or possesses the information for one of those purposes.","The person knows the information will be used or, under the English text, is reckless as to whether it will be used for an indictable offence that includes fraud, deceit or falsehood as an element; the French text says the person knows or does not care whether it will be so used, so reserve outcomes affected by that difference."),("CC-402.1-IDENTITY-INFORMATION",)),
  rule("402.2-3","402.2(3)","definition","the Act",
       "For subsections 402.2(1) and (2), an indictable offence described there includes an offence under sections 57, 58, 130, 131, 342, 362, 366, 368, 380 or 403.",
       "an indictable offence referred to in either of those subsections includes an offence under any of the following sections",("The rule applies only when determining the indictable-offence reference in subsection 402.2(1) or (2).",)),
- rule("402.2-4","402.2(4)","applicationGate","the court having jurisdiction to try an offence under subsection 402.2(1) or (2)",
-      "An accused charged under subsection 402.2(1) or (2) may be tried and punished by a court having jurisdiction at the place where the offence is alleged to have been committed or where the accused is found, arrested or in custody. A proceeding in a province for an offence alleged to have been committed outside it requires that province's Attorney General's consent.",
-      "may be tried and punished by any court having jurisdiction to try that offence in the place where the offence is alleged to have been committed or in the place where the accused is found, is arrested or is in custody",("The accused is charged under subsection 402.2(1) or (2).","The court has jurisdiction to try the offence and sits at a listed place.","If the offence is alleged to have been committed outside the province where the proceeding is commenced, that province's Attorney General has consented to commencement."),("CC-2-AG",)),
+ rule("402.2-4","402.2(4)","applicationGate","an accused charged under subsection 402.2(1) or (2)",
+      "An accused charged under subsection 402.2(1) or (2) may be tried and punished by a court having jurisdiction at the place where the offence is alleged to have been committed or where the accused is found, arrested or in custody. If the offence is alleged to have been committed outside a province, no proceeding in respect of it may be commenced in that province without that province's Attorney General's consent.",
+      "may be tried and punished by any court having jurisdiction to try that offence in the place where the offence is alleged to have been committed or in the place where the accused is found, is arrested or is in custody. However, no proceeding in respect of the offence shall be commenced in a province without the consent of the Attorney General of that province if the offence is alleged to have been committed outside that province",("The accused is charged under subsection 402.2(1) or (2).","The court has jurisdiction to try the offence and sits at a listed place.","If the offence is alleged to have been committed outside the province where the proceeding would commence, no proceeding may be commenced there unless that province's Attorney General has consented."),("CC-2-AG",)),
  rule("402.2-5-A","402.2(5)(a)","penalty","a person who commits an offence under subsection 402.2(1) or (2)",
       "A person who commits an offence under subsection 402.2(1) or (2) is guilty of an indictable offence and liable to imprisonment for a term of not more than five years.","is guilty of an indictable offence and liable to imprisonment for a term of not more than five years",("The person committed an offence under subsection 402.2(1) or (2).",),("CC-2-PERSON",),(("maxImprisonmentYears",5,1),)),
  rule("402.2-5-B","402.2(5)(b)","penalty","a person who commits an offence under subsection 402.2(1) or (2)",
@@ -98,8 +99,8 @@ DATA = [
  rule("403-3-B","403(3)(b)","penalty","a person who commits an offence under subsection 403(1)",
       "A person who commits an offence under subsection 403(1) is guilty of an offence punishable on summary conviction.","is guilty of an offence punishable on summary conviction",("The person committed an offence under subsection 403(1).",),("CC-2-PERSON",)),
  rule("405","405","prohibition",EVERYONE,
-      "Without lawful authority or excuse, a person commits an offence by acknowledging in another person's name, before a court, judge or other authorized person, a recognizance, undertaking, release order, confession of judgment, consent to judgment or judgment, deed or other instrument or act.",
-      "without lawful authority or excuse, acknowledges, in the name of another person before a court or a judge or other person authorized to receive the acknowledgment",("The person acknowledges an instrument or act named in section 405.","The acknowledgment is made in another person's name before a court, judge or another person authorized to receive it.","The person has no lawful authority or excuse."),("CC-2-PERSON",)),
+      "Under the English text, without lawful authority or excuse, a person commits an offence by acknowledging in another person's name, before a court, judge or other authorized person, a recognizance, undertaking, release order, confession of judgment, consent to judgment or judgment, deed or other instrument or act. The French text states its list as un engagement, une promesse, une ordonnance de mise en liberté, une confession de jugement, un consentement à jugement, un jugement ou un acte; it does not separately enumerate the English deed or other instrument wording, so preserve this difference when applying the list.",
+      "without lawful authority or excuse, acknowledges, in the name of another person before a court or a judge or other person authorized to receive the acknowledgment, a recognizance, undertaking, release order, confession of judgment, consent to judgment or judgment, deed or other instrument or act",("The person acknowledges an instrument or act named in section 405.","The acknowledgment is made in another person's name before a court, judge or another person authorized to receive it.","The person has no lawful authority or excuse."),("CC-2-PERSON",)),
  rule("405-A","405(a)","penalty","a person who commits an offence under section 405",
       "A person who commits an offence under section 405 is guilty of an indictable offence and liable to imprisonment for a term of not more than five years.","an indictable offence and liable to imprisonment for a term of not more than five years",("The person committed an offence under section 405.",),("CC-2-PERSON",),(("maxImprisonmentYears",5,1),)),
  rule("405-B","405(b)","penalty","a person who commits an offence under section 405",

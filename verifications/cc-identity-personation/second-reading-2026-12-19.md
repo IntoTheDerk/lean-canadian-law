@@ -8,6 +8,7 @@
 - Second-reader model family and version: OpenAI GPT-6 family; exact version unavailable. GPT-6.2 Sol was unavailable in this environment.
 - Date: 2026-12-19.
 - Source version: Justice Canada `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`, C-46 English and French source files.
+- Parent statement hash retained from claim #1671: `stmt-464bad8c`. Child statement hash for claim #1763 and this exact registry scope: `stmt-eda754fd`.
 - Review packet: draft rule data, generated rule JSON, official text for ss. 402.1, 402.2, 403, 404 and 405, and `docs/rule-shape.md`. The reader did not consult issue comments or other block encodings.
 
 ## Initial blind verdict
