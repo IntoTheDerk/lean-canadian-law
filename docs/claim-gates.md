@@ -20,7 +20,7 @@ Run the policy tests with `python3 -m unittest discover -s tests -p 'test_claim*
 
 ## Automatic regional acceptance
 
-A merged regional PR triggers the central approval worker when the regional repository has a scoped REGIONAL_SIGNAL_TOKEN with permission to dispatch the central workflow. Without it the central worker still polls every 15 minutes. Keep the token confined to trusted repositories. The notification carries no approval data. The central worker reads the evidence from GitHub, never checks out PR code and needs no write access to regional repositories. Private sources require a central REGIONAL_READ_TOKEN with read access to their PRs. The central Actions token must be allowed to update docs/regional-reviews.json on main. A protected branch refusing that write leaves approvals pending.
+A merged regional PR triggers the central approval worker when the regional repository has a scoped REGIONAL_SIGNAL_TOKEN with permission to dispatch the central workflow. Without it the central worker still polls every 15 minutes. Keep the token confined to trusted repositories. The notification carries no approval data. The central worker reads the evidence from GitHub, never checks out PR code and needs no write access to regional repositories. Private sources require a central REGIONAL_READ_TOKEN with read access to their PRs. The central Actions token writes only docs/regional-reviews.json on the regional-approvals branch. Keep the main branch protected. The live claim gate and public feed require the seed or a verified Actions bot commit and preserve every grant recorded on main.
 
 A contributor includes a single line in the PR body, replacing the example number with their own matching central claim.
 

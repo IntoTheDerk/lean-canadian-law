@@ -30,7 +30,7 @@ class NbcReplay(unittest.TestCase):
             claim = get(f"{m.CENTRAL}/issues/{issue}")
             key = m.parse(claim["title"])[1]
             issues.append(claim)
-            self.assertEqual(pr["state"], "open" if n == 1738 else "closed")
+            self.assertEqual(pr["state"], "closed")
             with patch.object(regional_feed, "Registry", return_value=registry):
                 prior = regional_feed.snapshot(issues)
             self.assertEqual(prior[key]["next"], "text")
@@ -49,15 +49,6 @@ class NbcReplay(unittest.TestCase):
             def reconcile(n=n):
                 return m.reconcile(registry, "lean-canadian-law", n, get)
 
-            # The open Part 3 PR has no real merge. Use the reviewed bytes as the fixture.
-            if n == 1738:
-                self.assertEqual(reconcile(), "not a verified merge")
-                pr.update(
-                    state="closed",
-                    merged=True,
-                    merged_at="2026-12-21T00:00:00Z",
-                    merge_commit_sha=pr["head"]["sha"],
-                )
             self.assertEqual(reconcile(), "no independent approval of final revision")
             # Simulate only the Actions transport of the local verifier's result.
             cache[url]["artifacts"] = [

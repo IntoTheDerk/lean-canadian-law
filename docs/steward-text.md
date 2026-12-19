@@ -14,7 +14,7 @@ Steward uses a pinned Handover process verifier. It runs on GitHub Actions with 
 
 A successful review emits a 30-day Actions artifact tied to the exact repository, PR, account, claim, head, file, content and verifier policy. Check the review job for the verdict and artifact. A successful scan with no receipt grants nothing. The regional workflow verifies the issuing workflow, event, branch, conclusion and timestamp. It rechecks the claim, prerequisites and merged bytes before recording a single Text receipt. A changed head needs another review. Wait for the receipt before merging. Blocking or dismissed reviews require independent human resolution.
 
-The only retrospective exception is the exact head and merge of central PR 1739. It still needs the full source replay. Remove this exception after the Text receipt lands. PR 1738 follows the ordinary pre-merge path. Both NBC tasks advance to independent Rules review. The original drafts stay reserved or complete. Existing claims, later layers and dependent municipal tasks keep their normal gates.
+Central PRs 1738 and 1739 merged before the workflow landed. Only their exact head and merge pairs qualify for retrospective source replay. Each still requires a successful review. Both NBC tasks advance to independent Rules review. The original drafts stay reserved or complete. Existing claims, later layers and dependent municipal tasks keep their normal gates.
 
 To disable automated acceptance, remove the Steward fallback in `regional_merges.py` and disable the scan. Disabling the scan alone leaves previously issued artifacts valid until expiry. Preserve the ledger.
 
@@ -27,7 +27,7 @@ python3 -m unittest discover -s tests -p 'test_steward*.py'
 STEWARD_REPLAY_DIR=/path/to/bridges python3 -m unittest discover -s tests -p test_steward_nbc_replay.py
 ```
 
-The optional integration replay targets the launch snapshot with Part 3 open and Part 9 already merged. It uses actual GitHub data, simulates the Actions transport and Part 3 merge in memory, and checks the registry and public feed. After the live state advances, use the offline policy fixtures instead.
+The optional integration replay targets the launch snapshot with both parts already merged. It uses actual GitHub data, simulates the Actions transport in memory, and checks the registry and public feed. After the live state advances, use the offline policy fixtures instead.
 
 ## Registered NBC scope for Rules
 

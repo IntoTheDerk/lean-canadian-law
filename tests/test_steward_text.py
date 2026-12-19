@@ -163,7 +163,7 @@ class StewardText(unittest.TestCase):
                 review(root)
 
     def test_only_exact_part9_revision_can_be_reviewed_late(self):
-        full, n, head, merge = s.BACKFILL
+        full, n, head, merge = s.BACKFILLS["nbc-part9-spatial-separation"]
         self.key = "nbc-part9-spatial-separation"
         self.registry.reviews.pop(self.key, None)
         self.pr.update(

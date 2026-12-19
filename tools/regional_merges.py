@@ -8,9 +8,9 @@ import subprocess
 from pathlib import Path
 
 if __package__:
-    from .claim_gate import Registry, LAYERS, parse
+    from .claim_gate import Registry, LAYERS, parse, LEDGER_BRANCH, LEDGER_MESSAGE, read_live_reviews
 else:
-    from claim_gate import Registry, LAYERS, parse
+    from claim_gate import Registry, LAYERS, parse, LEDGER_BRANCH, LEDGER_MESSAGE, read_live_reviews
 
 CENTRAL = "richardsondx/lean-canadian-law"
 LEDGER = "docs/regional-reviews.json"
@@ -138,7 +138,10 @@ def collect(registry, repos, get=read):
 
 def run(apply=False, get=read, put=None):
     registry = Registry()
-    before = json.loads(json.dumps(registry.reviews))
+    snapshot = registry.live_snapshot
+    if apply and snapshot is None:
+        raise RuntimeError("Apply requires an authenticated live ledger snapshot")
+    before = snapshot[2] if snapshot else json.loads(json.dumps(registry.reviews))
     sources = json.loads((Path(__file__).resolve().parents[1] / "docs/regional-sources.json").read_text())
     if not set(sources) <= {task["repo"] for task in registry.catalog.values()}:
         raise ValueError("Unregistered regional repository")
@@ -151,10 +154,9 @@ def run(apply=False, get=read, put=None):
         return
     # Optimistic concurrency. Never replace concurrent approvals or edit a claim.
     path = CENTRAL+"/contents/"+LEDGER
-    current = get(path+"?ref=main")
-    if json.loads(base64.b64decode(current["content"])) != before:
+    if read_live_reviews() != snapshot:
         raise RuntimeError("Ledger changed. Retry from updated main.")
-    payload = dict(branch="main",sha=current["sha"],message="Record independently approved regional merges",
+    payload = dict(branch=LEDGER_BRANCH,sha=snapshot[1],message=LEDGER_MESSAGE,
                    content=base64.b64encode(output).decode())
     if put is None:
         subprocess.run(["gh","api","repos/"+path,"-X","PUT","--input","-"],
@@ -168,4 +170,7 @@ def run(apply=False, get=read, put=None):
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply",action="store_true")
-    run(parser.parse_args().apply)
+    args = parser.parse_args()
+    if args.apply:
+        os.environ["REGIONAL_LIVE_LEDGER"] = "1"
+    run(args.apply)

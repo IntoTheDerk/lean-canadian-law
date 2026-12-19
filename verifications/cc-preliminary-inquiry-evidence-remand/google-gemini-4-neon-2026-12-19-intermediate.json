@@ -1,0 +1,106 @@
+{
+  "rules": [
+    {
+      "id": "CC-540-8",
+      "verdicts": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "contestable",
+        "amounts/formula": "pass",
+        "overrides": "pass",
+        "defLinks": "pass",
+        "quote": "pass"
+      },
+      "issues": [
+        {
+          "field": "conditions",
+          "severity": "contestable",
+          "reason": "Subsection 540(8) (EN: 'unless the party has given to each of the other parties reasonable notice of his or her intention to tender it, together with a copy of the statement, if any, referred to in that subsection'; FR: 'que si la partie a remis aux autres parties un préavis raisonnable de son intention de les présenter. Dans le cas d’une déclaration, elle accompagne le préavis d’une copie de celle-ci.') attaches the notice-and-copy requirement as an operative carve-out/condition of the prohibition. While it is stated in `statement`, it is omitted from `conditions`.",
+          "correction": "Add a condition capturing the notice-and-copy carve-out, e.g., 'The tendering party has not given each other party reasonable notice of the intention to tender the information, together with a copy of any statement referred to in subsection 540(7).'"
+        }
+      ]
+    },
+    {
+      "id": "CC-541-2",
+      "verdicts": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "amounts/formula": "pass",
+        "overrides": "pass",
+        "defLinks": "pass",
+        "quote": "pass"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-541-3",
+      "verdicts": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "amounts/formula": "pass",
+        "overrides": "pass",
+        "defLinks": "pass",
+        "quote": "pass"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-541-4",
+      "verdicts": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "amounts/formula": "pass",
+        "overrides": "pass",
+        "defLinks": "pass",
+        "quote": "pass"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-543-2-RELEASE",
+      "verdicts": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "amounts/formula": "pass",
+        "overrides": "pass",
+        "defLinks": "pass",
+        "quote": "pass"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-540-5-EXEMPT",
+      "verdicts": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "amounts/formula": "pass",
+        "overrides": "pass",
+        "defLinks": "pass",
+        "quote": "pass"
+      },
+      "issues": []
+    }
+  ],
+  "dependenciesChecked": [
+    "CC-540-8 depends on CC-540-7 (subsection 540(7) admissibility).",
+    "CC-541-2, CC-541-3, and CC-541-4 form a sequential chain for unrepresented accused under s. 541, referenced by CC-541-1 ('subject to this section').",
+    "CC-543-2-RELEASE depends on CC-543-1-ORDER, CC-543-1-WARRANT, and CC-543-2-DUTY; the statutory text's reference to 'paragraph (1)(a)' / 'alinéa (1)a)' has no corresponding paragraph in current s. 543(1), which is properly flagged as unresolved in the statement.",
+    "CC-540-5-EXEMPT pairs with CC-540-5 and exempts stenographer-recorded evidence from the reading and signing duties analogous to CC-540-2-A and CC-540-2-B."
+  ],
+  "limits": [
+    "Assessment is restricted strictly to the six specified rule IDs: CC-540-8, CC-541-2, CC-541-3, CC-541-4, CC-543-2-RELEASE, CC-540-5-EXEMPT.",
+    "Referenced section 2 definition rules (CC-2-JUSTICE, CC-2-COUNSEL, CC-2-RELEASE-ORDER) are not present in the supplied RULE DATA; only their existence in the supplied official s. 2 text was verified.",
+    "Lean kernel verification (e.g., overridesResolve, sectionsExist) was not executed; quote and override-word verbatim checks were performed manually against the supplied official EN/FR text."
+  ]
+}

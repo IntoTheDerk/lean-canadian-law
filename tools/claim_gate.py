@@ -1,5 +1,7 @@
 """Event-scoped GitHub issue gate. No writes unless explicitly run with --apply."""
 import argparse
+import base64
+import subprocess
 import json
 import os
 import re
@@ -25,6 +27,39 @@ def parse(title):
 def load(path):
     return json.loads(Path(path).read_text())
 
+LEDGER_BRANCH = "regional-approvals"
+SEED = "fb5b3cdea8a48a4484bc7929ba04fb729fbacd57"
+LEDGER_MESSAGE = "Record independently approved regional merges"
+
+
+def read_live_reviews():
+    """Read the raw ledger at an authenticated, immutable revision."""
+    def read(path):
+        return json.loads(subprocess.check_output(
+            ["gh", "api", "repos/richardsondx/lean-canadian-law/" + path]))
+
+    head = read("commits/" + LEDGER_BRANCH)
+    if head["sha"] != SEED and not (
+        (head.get("author") or {}).get("id") == 41898282
+        and head["commit"]["verification"]["verified"]
+        and head["commit"]["message"] == LEDGER_MESSAGE
+    ):
+        raise ValueError("Untrusted regional approval commit")
+    data = read("contents/docs/regional-reviews.json?ref=" + head["sha"])
+    return head["sha"], data["sha"], json.loads(base64.b64decode(data["content"]))
+
+
+def combine_reviews(baseline, live):
+    """Keep grants from both trusted sources, rejecting contradictory receipts."""
+    combined = {key: dict(layers) for key, layers in live.items()}
+    for key, layers in baseline.items():
+        target = combined.setdefault(key, {})
+        for layer, digest in layers.items():
+            if target.setdefault(layer, digest) != digest:
+                raise ValueError("Regional ledger would overwrite an existing grant")
+    return combined
+
+
 class Registry:
     def __init__(self):
         self.blocks = {b["id"]: b for b in load("docs/rules-blocks.json")["blocks"]}
@@ -35,6 +70,10 @@ class Registry:
         self.proofs = {b["block"]: b for b in report["blocks"]}
         self.catalog = load("docs/claim-catalog.json")
         self.reviews = load("docs/regional-reviews.json")
+        self.live_snapshot = None
+        if os.getenv("REGIONAL_LIVE_LEDGER") == "1":
+            self.live_snapshot = read_live_reviews()
+            self.reviews = combine_reviews(self.reviews, self.live_snapshot[2])
         for key, entries in self.reviews.items():
             if key not in self.catalog or set(entries) != set(LAYERS[:len(entries)]):
                 raise ValueError("Unknown or non-contiguous regional review")

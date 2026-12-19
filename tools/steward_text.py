@@ -20,12 +20,20 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 STEWARD = "1da76dddcc30affb867a55abe018a8b373297a89"
 HANDOVER = "702d9ca993ac581c4ae8c73be034ac14506a2e73"
-BACKFILL = (
-    merges.CENTRAL,
-    1739,
-    "b89a441e43f7080a74427304cc2b843b254053d4",
-    "d2ce18fca07e49fd9841f2f397ee6d922de46a13",
-)
+BACKFILLS = {
+    "nbc-part3-fire-protection": (
+        merges.CENTRAL,
+        1738,
+        "7c20df802f723c670cdb89e60e6dc746d019819b",
+        "f91d94c4ae45a5ae150e7efce636fe98037851d4",
+    ),
+    "nbc-part9-spatial-separation": (
+        merges.CENTRAL,
+        1739,
+        "b89a441e43f7080a74427304cc2b843b254053d4",
+        "d2ce18fca07e49fd9841f2f397ee6d922de46a13",
+    ),
+}
 
 
 def audit(key, candidate, bridges, pdfs=None, reference=None):
@@ -175,9 +183,12 @@ def inspect_pr(repo, number, bridges, pdfs=None, get=merges.read):
     path = f"{full}/pulls/{number}"
     pr = get(path)
     head = pr["head"]["sha"]
-    retro = (full, number, head, pr.get("merge_commit_sha")) == BACKFILL and pr.get(
-        "merged"
-    )
+    retro = (
+        full,
+        number,
+        head,
+        pr.get("merge_commit_sha"),
+    ) in BACKFILLS.values() and pr.get("merged")
     require(
         pr["number"] == number
         and (pr["state"] == "open" or retro)
@@ -282,7 +293,7 @@ def approved(get, pr, files, issue, reviews):
     if raw != merged:
         return False
     name = receipt(pr, filename, hashlib.sha256(raw).hexdigest(), issue)
-    retro = (full, pr["number"], head, merge) == BACKFILL
+    retro = (full, pr["number"], head, merge) in BACKFILLS.values()
     return authenticated(get, name, None if retro else pr["merged_at"])
 
 
@@ -329,8 +340,9 @@ def queue(get=merges.read):
             indexed = full + "/" + files[0]["filename"] in registered
             if (target and target[1] == "text") or indexed:
                 jobs.append({"repo": repo, "number": pr["number"]})
-    if "text" not in registry.reviews.get("nbc-part9-spatial-separation", {}):
-        jobs.append({"repo": "lean-canadian-law", "number": BACKFILL[1]})
+    for key, (_, number, _, _) in BACKFILLS.items():
+        if "text" not in registry.reviews.get(key, {}):
+            jobs.append({"repo": "lean-canadian-law", "number": number})
     return jobs
 
 
