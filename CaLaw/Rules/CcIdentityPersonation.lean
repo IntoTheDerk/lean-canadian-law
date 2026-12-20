@@ -3,6 +3,7 @@
 -- Criminal Code Part X: ss. 402.1, 402.2, 403, 405; s. 404 repeal history.
 import CaLaw.Rules
 import CaLaw.Rules.CcAppealsSupremeCourt
+import CaLaw.Rules.CcSummaryAppealProcedure
 import CaLaw.Rules.FoundationsGeneral
 
 set_option maxRecDepth 16384
@@ -112,7 +113,7 @@ def rule_CC_403_1_A : Rule :=
     overrides := [],
     quote := "with intent to gain advantage for themselves or another person",
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON", "CC-403-2-PERSONATING"] }
 
 def rule_CC_403_1_B : Rule :=
   { id := "CC-403-1-B",
@@ -125,7 +126,7 @@ def rule_CC_403_1_B : Rule :=
     overrides := [],
     quote := "with intent to obtain any property or an interest in any property",
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-2-PROP"] }
+    defLinks := ["CC-2-PERSON", "CC-2-PROP", "CC-403-2-PERSONATING"] }
 
 def rule_CC_403_1_C : Rule :=
   { id := "CC-403-1-C",
@@ -138,7 +139,7 @@ def rule_CC_403_1_C : Rule :=
     overrides := [],
     quote := "with intent to cause disadvantage to the person being personated or another person",
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON", "CC-403-2-PERSONATING"] }
 
 def rule_CC_403_1_D : Rule :=
   { id := "CC-403-1-D",
@@ -151,7 +152,7 @@ def rule_CC_403_1_D : Rule :=
     overrides := [],
     quote := "with intent to avoid arrest or prosecution or to obstruct, pervert or defeat the course of justice",
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON", "CC-403-2-PERSONATING"] }
 
 def rule_CC_403_2_PERSONATING : Rule :=
   { id := "CC-403-2-PERSONATING",
@@ -203,7 +204,7 @@ def rule_CC_405 : Rule :=
     overrides := [],
     quote := "without lawful authority or excuse, acknowledges, in the name of another person before a court or a judge or other person authorized to receive the acknowledgment, a recognizance, undertaking, release order, confession of judgment, consent to judgment or judgment, deed or other instrument or act",
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON", "CC-2-RECOGNIZANCE", "CC-2-RELEASE-ORDER"] }
 
 def rule_CC_405_A : Rule :=
   { id := "CC-405-A",
@@ -231,7 +232,7 @@ def rule_CC_405_B : Rule :=
     amounts := [],
     defLinks := ["CC-2-PERSON"] }
 
-def definitionIds : List String := [rule_CC_402_dot_1_IDENTITY_INFORMATION.id, rule_CC_402_dot_2_3.id, rule_CC_403_2_PERSONATING.id, CcAppealsSupremeCourt.rule_CC_2_PERSON.id, FoundationsGeneral.rule_CC_2_PROP.id, FoundationsGeneral.rule_CC_2_AG.id]
+def definitionIds : List String := [rule_CC_402_dot_1_IDENTITY_INFORMATION.id, rule_CC_402_dot_2_3.id, rule_CC_403_2_PERSONATING.id, CcAppealsSupremeCourt.rule_CC_2_PERSON.id, FoundationsGeneral.rule_CC_2_PROP.id, FoundationsGeneral.rule_CC_2_AG.id, CcSummaryAppealProcedure.rule_CC_2_RECOGNIZANCE.id, CcSummaryAppealProcedure.rule_CC_2_RELEASE_ORDER.id]
 def sectionLabels : List String := ["402.1", "402.2", "403", "404", "405"]
 def rules : List Rule := [rule_CC_402_dot_1_IDENTITY_INFORMATION, rule_CC_402_dot_2_1, rule_CC_402_dot_2_2, rule_CC_402_dot_2_3, rule_CC_402_dot_2_4, rule_CC_402_dot_2_5_A, rule_CC_402_dot_2_5_B, rule_CC_403_1_A, rule_CC_403_1_B, rule_CC_403_1_C, rule_CC_403_1_D, rule_CC_403_2_PERSONATING, rule_CC_403_3_A, rule_CC_403_3_B, rule_CC_405, rule_CC_405_A, rule_CC_405_B]
 
