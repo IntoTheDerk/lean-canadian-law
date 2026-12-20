@@ -1,17 +1,25 @@
 #!/bin/sh
-# Fetch the official source XML (Justice Canada laws-lois-xml) into
-# src-data/laws-lois-xml, the generator's default --src. src-data/ is
-# gitignored: the source is public and large, so it is fetched, never
-# committed. Safe to re-run; an existing clone is pulled instead.
+# Keep existing work intact. Only fetch the reviewed commit in a new checkout.
 set -eu
 cd "$(dirname "$0")/.."
-DEST="src-data/laws-lois-xml"
-if [ -d "$DEST/.git" ]; then
-  echo "updating $DEST"
-  git -C "$DEST" pull --ff-only
+dest=src-data/laws-lois-xml
+pin=$(cat docs/source-commit.txt)
+if [ -d "$dest/.git" ]; then
+  if [ "$(git -C "$dest" rev-parse HEAD)" != "$pin" ] || [ -n "$(git -C "$dest" status --porcelain)" ]; then
+    echo "Existing source differs from $pin. Preserve it and use a clean checkout." >&2
+    exit 1
+  fi
+elif [ -e "$dest" ]; then
+  echo "Existing source directory has no Git provenance. Move it aside before fetching." >&2
+  exit 1
 else
   mkdir -p src-data
-  echo "cloning https://github.com/justicecanada/laws-lois-xml into $DEST"
-  git clone --depth 1 https://github.com/justicecanada/laws-lois-xml "$DEST"
+  scratch=$(mktemp -d src-data/fetch.XXXXXX)
+  trap 'rm -rf "$scratch"' EXIT
+  git init -q "$scratch"
+  git -C "$scratch" remote add origin https://github.com/justicecanada/laws-lois-xml.git
+  git -C "$scratch" fetch --depth 1 origin "$pin"
+  git -C "$scratch" checkout --detach "$pin"
+  mv "$scratch" "$dest"
 fi
-echo "source ready: $DEST"
+echo "source ready: $dest ($pin)"

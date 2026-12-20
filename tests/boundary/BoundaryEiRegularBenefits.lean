@@ -29,4 +29,3 @@ theorem boundary_EIA_19_2_1 : amountEq (evalExpr [("earnings", ⟨100000, 1⟩),
 -- EIA-20-1 (20(1)): 2 cases
 theorem boundary_EIA_20_1_0 : amountEq (evalExpr [("weeklyBenefitRate", ⟨0, 1⟩), ("excludedDays", ⟨0, 1⟩)] (rule_EIA_20_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_EIA_20_1_1 : amountEq (evalExpr [("weeklyBenefitRate", ⟨100000, 1⟩), ("excludedDays", ⟨100000, 1⟩)] (rule_EIA_20_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨2000000000, 1⟩ = true := by decide
-

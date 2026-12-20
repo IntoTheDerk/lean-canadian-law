@@ -1,0 +1,2726 @@
+{
+  "run": {
+    "agentRole": "independent cross-family lawyer agent",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-15",
+    "layer": "cross-family-judge",
+    "statementHash": "stmt-2f4f6cf4 (verified in docs/rules-blocks.json on upstream/main)",
+    "sourceVersion": "Employment Insurance Act (E-5.6), English and French Justice Canada XML; lims:pit-date 2026-06-18; lims:current-date 2026-06-21; EN XML SHA-256 21335cfa7e2ffbbced2e84a092d59b59dd4b78bd80c0a8c831caaf81091f15e0; FR XML SHA-256 3e725dea0a2f5a36a2cf49c593fe63372c12089ff9884fa13009ddd64ee0e3f6",
+    "packetPath": "verifications/ei-admin-enforcement/openai-codex-gpt-6-luna-2026-12-15-packet.json",
+    "scope": "All 44 rules and all 8 fields (352 field verdicts), in three bounded blind sittings; English and French text assessed.",
+    "mainDrafterFamily": "google/gemini-4-neon (recorded in the ei-admin-enforcement entry on upstream/main)",
+    "mechanical": {
+      "layer0": "PASS: python3 tools/rules_ei-admin-enforcement.py; 44 rules (4 definitions), 9 override edges (6 internal, 3 external), 11 defLinks; section, quote and override-substring checks pass.",
+      "golden": "PASS: python3 tools/check_golden.py --committed-only; 0 faults. No block-specific fact-pattern goldens; four combination edge theorems are present in the Lean slice.",
+      "counts": "PASS: python3 tools/check_counts.py",
+      "accounting": "not run: no tools/accounting-vars-ei-admin-enforcement.json exists.",
+      "comparators": "not applicable: 0 typed formula rules.",
+      "boundary": "not applicable: 0 typed formula rules.",
+      "targetedLean": "pending: lake env lean CaLaw/Rules/EiAdminEnforcement.lean is waiting for the shared throttled build slot.",
+      "fullLakeBuild": "pending: not yet run; required once before final PR."
+    },
+    "notCheckedMenu": [
+      "French version",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "aggregate": {
+      "rules": 44,
+      "fields": 352,
+      "verdicts": {
+        "ok": 304,
+        "contestable": 22,
+        "missing": 4,
+        "wrong": 22
+      },
+      "byField": {
+        "kind:ok": 32,
+        "actor:ok": 37,
+        "statement:contestable": 4,
+        "conditions:ok": 35,
+        "amounts:ok": 43,
+        "formula:ok": 44,
+        "overrides:ok": 42,
+        "defLinks:ok": 44,
+        "kind:contestable": 8,
+        "statement:missing": 4,
+        "actor:wrong": 1,
+        "statement:ok": 27,
+        "conditions:wrong": 8,
+        "statement:wrong": 9,
+        "actor:contestable": 6,
+        "amounts:contestable": 1,
+        "kind:wrong": 4,
+        "conditions:contestable": 1,
+        "overrides:contestable": 2
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions and status rules for amounts/liable persons under Employment Insurance Act Parts I, II and VII.1 and Act s. 2.",
+          "where": "Employment Insurance Act s. 2 and Parts I, II and VII.1.",
+          "ruleFields": "EI-126-1, EI-126-4, EI-126-5 statement/conditions; EI-138 actor/conditions."
+        },
+        {
+          "what": "Special warrant issuance, payee and return requirements.",
+          "where": "Employment Insurance Act s. 44.",
+          "ruleFields": "EI-135-1 statement."
+        },
+        {
+          "what": "Earnings period and claim-period specification for the s. 135(1)(b.1) offence.",
+          "where": "Employment Insurance Regulations, provision(s) prescribing the period.",
+          "ruleFields": "EI-135-1 statement/conditions."
+        },
+        {
+          "what": "Benefit reduction calculation and the content of the anti-duplication penalty regime.",
+          "where": "Employment Insurance Act s. 19(3).",
+          "ruleFields": "EI-135-3 statement/amounts."
+        },
+        {
+          "what": "Administrative penalty regimes that bar prosecution.",
+          "where": "Employment Insurance Act ss. 38, 39 and 65.1.",
+          "ruleFields": "EI-135-2 statement/conditions/overrides."
+        },
+        {
+          "what": "Insurability, earnings and appeal decision procedures incorporated by cross-reference.",
+          "where": "Employment Insurance Act ss. 90, 91 and 103.",
+          "ruleFields": "EI-131-1, EI-131-2 statement/conditions."
+        },
+        {
+          "what": "Review or appeal procedure qualifying the conclusiveness of a Commission decision.",
+          "where": "Federal Courts Act.",
+          "ruleFields": "EI-132-3 statement/overrides."
+        },
+        {
+          "what": "Assignment rules and meaning of a Social Insurance Number assigned under another Act of Parliament.",
+          "where": "The applicable federal Social Insurance Number legislation.",
+          "ruleFields": "EI-138 statement/conditions."
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the English “avoid payment” and French “avoid payment of contributions” have a shared scope for all amounts collectible under this subsection?",
+          "readingA": "English encompasses an attempt to avoid payment of any unpaid amount payable under Part I, II or VII.1; EN anchor: “the person liable to pay the amount is attempting to avoid payment.”",
+          "readingB": "French text expressly says the person attempts to avoid contribution payment; FR anchor: “tente d’éluder le paiement de cotisations.”",
+          "whatTurnsOnIt": "Whether immediate certification may proceed for non-contribution amounts."
+        },
+        {
+          "question": "Does the s. 126(13) refusal predicate refer to refusal of document access (EN) or refusal of the inspector’s visit (FR)?",
+          "readingA": "EN text conditions orders on refusal or expected refusal of access; anchor: “to the extent that access has been or may be expected to be refused.”",
+          "readingB": "FR text conditions orders on refusal or expected refusal of the visit; anchor: “un refus a été opposé à la visite ou pourrait l’être.”",
+          "whatTurnsOnIt": "The circumstance permitting orders in lieu of a warrant."
+        },
+        {
+          "question": "Which event starts the 15-day review period: service of the authorization or service/sending of the notice?",
+          "readingA": "EN: a third party served with the authorization may apply within 15 days after it is served; anchor: “within 15 days after it is served.”",
+          "readingB": "FR: the third party receiving the notice under subsection (14) may apply within 15 days after service or sending; anchor: “dans les quinze jours suivant la date de signification ou d’envoi.”",
+          "whatTurnsOnIt": "Eligible applicant and timeliness of a review application."
+        },
+        "Kind choice is not a clean match in the current taxonomy; obtain adjudication on whether exemption is preferable to another available kind.",
+        {
+          "question": "Does the English statutory term “qualified privilege” share the French text’s express good-faith limit on this packet alone?",
+          "readingA": "EN describes the giving of evidence as “an occasion of qualified privilege.”",
+          "readingB": "FR states the persons are immune “en l’absence de mauvaise foi.”",
+          "whatTurnsOnIt": "Whether the encoded privilege needs an explicit good-faith condition; case law is outside this packet."
+        },
+        "Confirm the desired edge target convention for an external statutory qualification to conclusive effect.",
+        "Confirm whether this evidence-effect provision should use permission or another kind; applicationGate does not match the shape definition.",
+        "Confirm the rule kind for statutory evidentiary presumptions; applicationGate does not match the shape definition.",
+        "Confirm the rule kind for statutory admissibility provisions; applicationGate does not match the shape definition.",
+        "Review whether the edge vocabulary has a procedural-bar relation; if not, remove the exception edge rather than treating s. 135(2) as an exception to s. 135(1).",
+        {
+          "question": "Does the French text’s unqualified reference to every self-employed person share the English Part VII.1 scope limitation?",
+          "readingA": "EN limits the class to a self-employed person “in respect of whom Part VII.1 applies.”",
+          "readingB": "FR says “tout travailleur indépendant” without that qualification.",
+          "whatTurnsOnIt": "Which self-employed persons have the statutory SIN obligation."
+        }
+      ],
+      "guidanceNotes": [
+        "No formula-bearing rule in this batch; no comparator/boundary/property layer applies. Amount entries are textual statutory day counts.",
+        "Override targets and internal definition links were checked against the batch data."
+      ]
+    },
+    "method": "Three isolated, blind statutory review sittings: EI-126 (23 rules), EI-129 to EI-134 (11 rules), and EI-135 to EI-142 (10 rules). gpt-6.2-sol was unavailable in the model list; the protocol fallback used isolated gpt-6-luna subagents that saw only their batch rule data, official bilingual statutory text, and docs/rule-shape.md.",
+    "disagreementsWithEarlierRegistrySummary": [
+      "The upstream/main registry summary says its four earlier findings were resolved before commit. This run again finds a missing reasonable-grounds qualifier in EI-126-12, an omitted condition and bilingual refusal/access issue in EI-126-13, and an actor/kind/statement concern in EI-126-20; these are disagreements with the recorded closure summary, not comparisons to prior raw verdicts.",
+      "Earlier registry summary recorded unresolved EN/FR differences at EI-126-1(a), EI-126-18 and EI-126-13. This run independently agrees the differences at EI-126-1 and EI-126-18 remain unresolved and finds the EI-126-13 statutory order predicates incomplete; its access/visit divergence also remains for adjudication.",
+      "The prior summary records EI-135-1 mens rea and declaration wording fixed. This run agrees those listed points are present but finds other omitted particulars in the same statement: attempted negotiation/payee status, return of the warrant amount, and “act or omission”.",
+      "Earlier summary records a minor shared-meaning note for EI-129; this run finds the EN qualified-privilege formulation and the FR express absence-of-bad-faith limit are not safely resolved from the statutory packet alone and marks the statement/conditions wrong pending adjudication."
+    ],
+    "gapCalls": [
+      {
+        "what": "Definitions and status rules for amounts/liable persons under Employment Insurance Act Parts I, II and VII.1 and Act s. 2.",
+        "where": "Employment Insurance Act s. 2 and Parts I, II and VII.1.",
+        "ruleFields": "EI-126-1, EI-126-4, EI-126-5 statement/conditions; EI-138 actor/conditions."
+      },
+      {
+        "what": "Special warrant issuance, payee and return requirements.",
+        "where": "Employment Insurance Act s. 44.",
+        "ruleFields": "EI-135-1 statement."
+      },
+      {
+        "what": "Earnings period and claim-period specification for the s. 135(1)(b.1) offence.",
+        "where": "Employment Insurance Regulations, provision(s) prescribing the period.",
+        "ruleFields": "EI-135-1 statement/conditions."
+      },
+      {
+        "what": "Benefit reduction calculation and the content of the anti-duplication penalty regime.",
+        "where": "Employment Insurance Act s. 19(3).",
+        "ruleFields": "EI-135-3 statement/amounts."
+      },
+      {
+        "what": "Administrative penalty regimes that bar prosecution.",
+        "where": "Employment Insurance Act ss. 38, 39 and 65.1.",
+        "ruleFields": "EI-135-2 statement/conditions/overrides."
+      },
+      {
+        "what": "Insurability, earnings and appeal decision procedures incorporated by cross-reference.",
+        "where": "Employment Insurance Act ss. 90, 91 and 103.",
+        "ruleFields": "EI-131-1, EI-131-2 statement/conditions."
+      },
+      {
+        "what": "Review or appeal procedure qualifying the conclusiveness of a Commission decision.",
+        "where": "Federal Courts Act.",
+        "ruleFields": "EI-132-3 statement/overrides."
+      },
+      {
+        "what": "Assignment rules and meaning of a Social Insurance Number assigned under another Act of Parliament.",
+        "where": "The applicable federal Social Insurance Number legislation.",
+        "ruleFields": "EI-138 statement/conditions."
+      }
+    ],
+    "independentFallbackReadings": [
+      {
+        "modelFamily": "OpenAI Codex",
+        "modelVersion": "gpt-6-luna",
+        "rules": "EI-126-1 through EI-126-15",
+        "isolated": true,
+        "findingSummary": "3 rules flagged wrong (126-2 statement, 126-5 conditions, 126-13 statement/conditions); 3 contestable (126-1 bilingual, 126-3 kind/actor, 126-6 kind); additionally 126-2 actor contestable."
+      },
+      {
+        "modelFamily": "OpenAI Codex",
+        "modelVersion": "gpt-6-luna",
+        "rules": "EI-126-16 through EI-132-3",
+        "isolated": true,
+        "findingSummary": "Concerns on 126-17 actor; 126-18 statement and amounts (bilingual divergence); 126-21 conditions (unable-to-do-so qualification); 129 kind/actor/statement/conditions (including French good-faith divergence); 131-1 conditions. The reader did not flag 126-20, which the primary run flags."
+      },
+      {
+        "modelFamily": "OpenAI Codex",
+        "modelVersion": "gpt-6-luna",
+        "rules": "EI-134-1 through EI-142",
+        "isolated": true,
+        "findingSummary": "Concerns on 134(1)-(3) kind, statement, and conditions; 135(1), 135(3) statement; 135(2) kind and override. No bilingual escalations in this batch."
+      }
+    ],
+    "advisorAvailability": "gpt-6.2-sol was unavailable in the model list; isolated current-runner fallback readings were used as instructed. These are same-family corroborating readings, not different-family Layer 6 adjudications.",
+    "fallbackDisagreements": [
+      {
+        "rule": "EI-126-2",
+        "field": "actor",
+        "primaryVerdict": "ok",
+        "fallbackVerdict": "contestable",
+        "primaryBasis": "The Federal Court is the apparent registration actor on production to that Court.",
+        "fallbackBasis": "The provision uses passive wording and does not expressly assign the act to the Court.",
+        "anchors": [
+          "EN: “On production to the Federal Court, the resulting certificate shall be registered in the Court”",
+          "FR: “Le certificat en cause est enregistré à la Cour fédérale sur production à celle-ci”"
+        ],
+        "disposition": "Unresolved; record the actor inference as a disagreement."
+      },
+      {
+        "rule": "EI-126-3",
+        "field": "actor",
+        "primaryVerdict": "wrong",
+        "fallbackVerdict": "contestable",
+        "primaryBasis": "The subsection says costs are recoverable but does not assign recovery to the Commission.",
+        "fallbackBasis": "The Commission is plausible from the surrounding certificate process, but not expressly named in this subsection.",
+        "anchors": [
+          "EN: “All reasonable costs and charges attendant on the registration of the certificate are recoverable”",
+          "FR: “Tous les frais et dépens raisonnables afférents à l’enregistrement du certificat sont recouvrables”"
+        ],
+        "disposition": "Unresolved; the primary run retains wrong."
+      },
+      {
+        "rule": "EI-126-20",
+        "field": "kind, actor, statement",
+        "primaryVerdict": "contestable / contestable / missing",
+        "fallbackVerdict": "ok / ok / ok",
+        "primaryBasis": "The rule combines copy-making permission and certified-copy evidentiary effect; its statement omits the option to have copies made and the ordinary-proof comparison.",
+        "fallbackBasis": "The supplied statement adequately covers copy-making, evidentiary effect, and actors.",
+        "anchors": [
+          "EN: “may make one or more copies, or have them made”",
+          "EN: “as the original document would have if it were proven in the ordinary way”",
+          "FR: “peut en faire ou en faire faire une ou plusieurs copies”"
+        ],
+        "disposition": "Unresolved; preserve the field disagreement and primary verdicts."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "rule": "EI-126-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "certification authority is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Commission is named."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "follows English; French narrows to avoiding “le paiement de cotisations” (contributions). Quote: EN “the person liable to pay the amount is attempting to avoid payment”; FR “tente d’éluder le paiement de cotisations.” Preserve/report bilingual nuance.",
+          "anchors": [
+            "EN: “if in the opinion of the Commission the person liable to pay the amount is attempting to avoid payment”",
+            "FR: “lorsque la Commission est d’avis que la personne qui doit payer cette somme tente d’éluder le paiement de cotisations”"
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "unpaid amount and avoidance/default alternatives are stated in statement; no separate conditions needed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no formula; amount 30 days matches EN “on the expiration of 30 days after the default” and FR “trente jours francs après le défaut de paiement.”"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no defined terms relied on requiring internal link."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions and status rules for amounts/liable persons under Employment Insurance Act Parts I, II and VII.1 and Act s. 2.",
+          "where": "Employment Insurance Act s. 2 and Parts I, II and VII.1.",
+          "ruleFields": "EI-126-1, EI-126-4, EI-126-5 statement/conditions; EI-138 actor/conditions."
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the English “avoid payment” and French “avoid payment of contributions” have a shared scope for all amounts collectible under this subsection?",
+          "readingA": "English encompasses an attempt to avoid payment of any unpaid amount payable under Part I, II or VII.1; EN anchor: “the person liable to pay the amount is attempting to avoid payment.”",
+          "readingB": "French text expressly says the person attempts to avoid contribution payment; FR anchor: “tente d’éluder le paiement de cotisations.”",
+          "whatTurnsOnIt": "Whether immediate certification may proceed for non-contribution amounts."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "French wording specifies contributions."
+    },
+    {
+      "rule": "EI-126-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "duty to register fits; judgment equivalence is also a legal effect.",
+          "anchors": [
+            "FR: “Le certificat en cause est enregistré à la Cour fédérale sur production à celle-ci et il a dès lors la même force et le même effet et il permet d’intenter les mêmes procédures”"
+          ]
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Federal Court is subject of registration duty."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "omits that all proceedings may be taken as on judgment. Quote EN “and all proceedings may be taken”; FR “et il permet d’intenter les mêmes procédures.” “Statutory interest” paraphrases EN “interest … as provided for in this Act” and FR “intérêts prévus par la présente loi.”",
+          "anchors": [
+            "EN: “all proceedings may be taken”",
+            "FR: “il permet d’intenter les mêmes procédures”"
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "production to Federal Court is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no definition links needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "French confirms same proceedings as judgment."
+    },
+    {
+      "rule": "EI-126-3",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "power may overstate passive recoverability; provision says costs are recoverable.",
+          "anchors": [
+            "EN: “All reasonable costs and charges attendant on the registration of the certificate are recoverable”",
+            "FR: “Tous les frais et dépens raisonnables afférents à l’enregistrement du certificat sont recouvrables”"
+          ]
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Commission is not assigned authority/action in subsection. Quote: “All reasonable costs and charges … are recoverable.”",
+          "anchors": [
+            "EN: “All reasonable costs and charges attendant on the registration of the certificate are recoverable”",
+            "FR: “Tous les frais et dépens raisonnables afférents à l’enregistrement du certificat sont recouvrables”"
+          ]
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "recoverability in like manner is represented."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "none stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "No Commission actor expressed."
+    },
+    {
+      "rule": "EI-126-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Commission authority by notice is power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Commission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "accurately states trigger, recipient payment, partial payment and destination."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "knowledge or suspicion criterion is captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no linked definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Service and authority align in substance."
+    },
+    {
+      "rule": "EI-126-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "employer duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "employer."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "“until the liability is satisfied” omits under which Part; EN specifies “liability under that Part,” FR distinguishes Part I/II insured-person debt from Part VII.1 individual debt. Quote: EN “until the liability under that Part is satisfied”; FR “jusqu’à extinction de la dette visée par la partie I ou II — ou de la dette du particulier visée par la partie VII.1.”",
+          "anchors": [
+            "EN: “until the liability under that Part is satisfied”",
+            "FR: “jusqu’à extinction de la dette visée par la partie I ou II — ou de la dette du particulier visée par la partie VII.1”"
+          ]
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Conditions omit the statutory Part-specific liabilities attached to the employer's continuing garnish. The statute distinguishes an insured person's liability under Part I or II from an individual's liability under Part VII.1, and continues until liability under that Part is satisfied.",
+          "anchors": [
+            "EN: “on account of an insured person’s liability under Part I or II or an individual’s liability under Part VII.I”",
+            "EN: “until the liability under that Part is satisfied”"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Part-specific liabilities."
+    },
+    {
+      "rule": "EI-126-6",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "creates discharge effect; not clearly a saving under definition of kind.",
+          "anchors": [
+            "EN: “The receipt of the Commission for money paid as required under subsection (4) or (5) is a good and sufficient discharge of the original liability”",
+            "FR: “Le reçu de la Commission pour des fonds versés comme le prévoient les paragraphes (4) ou (5) est une quittance valable et suffisante de l’obligation”"
+          ]
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act convention for rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "receipt discharges original liability to extent paid."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Discharge effect."
+    },
+    {
+      "rule": "EI-126-7",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "legal status/deeming consequence may not be a definition. Quote: EN “is a debt due to Her Majesty”; FR “constitue une dette due à Sa Majesté.”",
+          "anchors": [
+            "EN: “An amount not paid as required by a notice under subsection (4) or (5) is a debt due to Her Majesty”",
+            "FR: “la somme qu’elle était tenue de verser au receveur général constitue une dette due à Sa Majesté”"
+          ]
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "unpaid amount is identified as debt due to Crown."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "notice default is explicit in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Legal status consequence."
+    },
+    {
+      "rule": "EI-126-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "permission/valid-service rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Commission notice context."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "business name/style and personal service by adult employee at place of business captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "business under a name/style other than own name included in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Service rule aligned."
+    },
+    {
+      "rule": "EI-126-9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "permission/valid-service rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Commission notice context."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "partnership name, service on partner or adult employee included."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "partnership context included in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Service rule aligned."
+    },
+    {
+      "rule": "EI-126-10",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "inspection/entry/assistance authority."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "authorized person, defined at 126(22)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "EN “inspect or examine”; FR additionally “inspecter, vérifier ou examiner”; otherwise purpose, Part IV exclusion, reasonable grounds, assistance, questions and attendance captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "predicates and exclusions included in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to (11), words match and target encoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "authorized person link resolves."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "French includes verify."
+    },
+    {
+      "rule": "EI-126-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "prohibition on entry absent consent/warrant."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "authorized person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "dwelling-house, consent and warrant exception accurately stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "dwelling-house condition stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "authorized person link resolves."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Dwelling-house gate aligned."
+    },
+    {
+      "rule": "EI-126-12",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "judicial warrant power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "judge."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "“it is a s.126(10) premises” omits reasonable-grounds threshold; statement omits that warrant may specify conditions. Quotes: EN “there are reasonable grounds for believing that a dwelling-house is a premises or place mentioned in subsection (10)” and “subject to such conditions as may be specified in the warrant”; FR “il y a des motifs raisonnables de croire que la maison est un lieu mentionné au paragraphe (10)” and “sous réserve des conditions éventuellement fixées.”",
+          "anchors": [
+            "EN: “there are reasonable grounds for believing that a dwelling-house is a premises or place mentioned in subsection (10)”",
+            "EN: “subject to such conditions as may be specified in the warrant”",
+            "FR: “il y a des motifs raisonnables de croire que la maison est un lieu mentionné au paragraphe (10)”",
+            "FR: “sous réserve des conditions éventuellement fixées”"
+          ]
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "first condition omits reasonable grounds; refusal condition correctly includes reasonable grounds where refusal is anticipated.",
+          "anchors": [
+            "EN: “there are reasonable grounds for believing that a dwelling-house is a premises or place mentioned in subsection (10)”",
+            "FR: “il y a des motifs raisonnables de croire que la maison est un lieu mentionné au paragraphe (10)”"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "authorized person and judge links resolve."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Reasonable grounds required; “sous réserve des conditions éventuellement fixées”."
+    },
+    {
+      "rule": "EI-126-13",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "judge order power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "judge."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "omits predicate that document is or may be expected to be kept in the dwelling-house; conditions also omit access refusal/document-kept predicate. Quote: EN “to the extent that access has been or may be expected to be refused and that the document is or may be expected to be kept in the dwelling-house”; FR “dans la mesure où un refus a été opposé à la visite ou pourrait l’être et où les documents sont gardés dans la maison d’habitation ou pourraient l’être.”",
+          "anchors": [
+            "EN: “that the document is or may be expected to be kept in the dwelling-house”",
+            "FR: “où les documents sont gardés dans la maison d’habitation ou pourraient l’être”"
+          ]
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "only judge not satisfied entry necessary; statutory refusal and document location predicates apply to orders.",
+          "anchors": [
+            "EN: “to the extent that access has been or may be expected to be refused and that the document is or may be expected to be kept in the dwelling-house”",
+            "FR: “Dans la mesure où un refus a été opposé à la visite”"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "authorized person and judge links resolve."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the s. 126(13) refusal predicate refer to refusal of document access (EN) or refusal of the inspector’s visit (FR)?",
+          "readingA": "EN text conditions orders on refusal or expected refusal of access; anchor: “to the extent that access has been or may be expected to be refused.”",
+          "readingB": "FR text conditions orders on refusal or expected refusal of the visit; anchor: “un refus a été opposé à la visite ou pourrait l’être.”",
+          "whatTurnsOnIt": "The circumstance permitting orders in lieu of a warrant."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Document-location limit. EN/FR predicate difference also remains: EN says “to the extent that access has been or may be expected to be refused”; FR says “dans la mesure où un refus a été opposé à la visite ou pourrait l’être”."
+    },
+    {
+      "rule": "EI-126-14",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Commission information/document demand power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Commission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "notwithstanding, Part IV carveout, notice, reasonable time, information/returns/documents summarized."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "no separate conditions; operative limits in statement/edges."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "notwithstanding edge points outside slice; subjectTo edge to encoded (15); words quote exactly."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Override structure aligned."
+    },
+    {
+      "rule": "EI-126-15",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "prohibition on unnamed-person demand without authorization."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Commission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "third party, unnamed persons, demand and prior judicial authorization captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "condition expressed in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none; subsection constrains (14) but draft does not encode as edge; potential edge omission is guidance-level, not explicit exception wording."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "judge link resolves."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Prohibition aligned."
+    },
+    {
+      "rule": "EI-126-16",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "judge authorization power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "judge."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "criterion should say verify compliance by person/group with any duty or obligation; current “verify compliance with the Act” omits whose compliance. Quote EN “verify compliance by the person or persons in the group with any duty or obligation”; FR “vérifier si cette personne ou les personnes de ce groupe ont respecté quelque devoir ou obligation.” Other application, conditions and repealed paragraphs captured.",
+          "anchors": [
+            "EN: “verify compliance by the person or persons in the group with any duty or obligation”",
+            "FR: “vérifier si cette personne ou les personnes de ce groupe ont respecté quelque devoir ou obligation”"
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "ascertainability and duty/obligation criteria represented, though subject compliance omitted as in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "judge link resolves."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Identifies whose compliance."
+    },
+    {
+      "rule": "EI-126-17",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "service obligation."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "statute is passive (“it shall be served”); Commission actor is plausible but not explicit. FR likewise “doit être jointe.”",
+          "anchors": [
+            "EN: “If the authorization is granted, it shall be served together with the notice mentioned in subsection (14)”",
+            "FR: “L’autorisation accordée en vertu du paragraphe (16) doit être jointe à l’avis visé au paragraphe (14)”"
+          ]
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "authorization served with subsection (14) notice."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "authorization granted predicate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Passive service duty."
+    },
+    {
+      "rule": "EI-126-18",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "review application permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "third party."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "EN permits a third party “on whom [authorization] is served” to apply within 15 days after authorization service; FR says third party to whom a notice under (14) is served or sent may apply within 15 days after service or sending. Quotes: EN “a third party on whom it is served” / “within 15 days after it is served”; FR “Le tiers à qui un avis est signifié ou envoyé conformément au paragraphe (14)” / “dans les quinze jours suivant la date de signification ou d’envoi.” Draft follows EN only; escalate conflict.",
+          "anchors": [
+            "EN: “a third party on whom it is served”",
+            "FR: “Le tiers à qui un avis est signifié ou envoyé conformément au paragraphe (14)”"
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "ok for EN; bilingual triggering event differs as above."
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "15 days aligns EN; FR likewise 15 days but trigger service or sending of notice rather than authorization.",
+          "anchors": [
+            "EN: “within 15 days after it is served”",
+            "FR: “dans les quinze jours suivant la date de signification ou d’envoi”"
+          ]
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "judge link resolves."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Which event starts the 15-day review period: service of the authorization or service/sending of the notice?",
+          "readingA": "EN: a third party served with the authorization may apply within 15 days after it is served; anchor: “within 15 days after it is served.”",
+          "readingB": "FR: the third party receiving the notice under subsection (14) may apply within 15 days after service or sending; anchor: “dans les quinze jours suivant la date de signification ou d’envoi.”",
+          "whatTurnsOnIt": "Eligible applicant and timeliness of a review application."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "French review trigger is notice service/sending under (14), unlike English authorization service."
+    },
+    {
+      "rule": "EI-126-19",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "judge review power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "judge."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "cancel if conditions not met; confirm/vary if met."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "embedded in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "judge link resolves."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Review power aligned."
+    },
+    {
+      "rule": "EI-126-20",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "permission describes copy-making but not evidentiary effect of certified copy.",
+          "anchors": [
+            "EN: “may make one or more copies, or have them made”",
+            "EN: “is evidence of the nature and content of the original document and has the same probative force”",
+            "FR: “peut en faire ou en faire faire une ou plusieurs copies”",
+            "FR: “font preuve de la nature et du contenu des documents originaux et ont la même force probante”"
+          ]
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "statutory copy-makers are inspector/examiner, document recipient, or any other person acting for Commission; actor list is close but “recipient” is imprecise.",
+          "anchors": [
+            "EN: “the person by whom it is inspected or examined or to whom it is provided, or any other person acting for the Commission”"
+          ]
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "omits “have them made” and “if it were proven in the ordinary way”; otherwise captures evidence and probative force. Quote EN “may make one or more copies, or have them made” and “as the original document would have if it were proven in the ordinary way”; FR “peut en faire ou en faire faire une ou plusieurs copies” and “si leur authenticité était prouvée de la façon usuelle.”",
+          "anchors": [
+            "EN: “may make one or more copies, or have them made”",
+            "EN: “as the original document would have if it were proven in the ordinary way”",
+            "FR: “peut en faire ou en faire faire une ou plusieurs copies”",
+            "FR: “si leur authenticité était prouvée de la façon usuelle”"
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "statutory trigger under (10)/(14) stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "authorized person link resolves."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Copy-making and evidentiary effect."
+    },
+    {
+      "rule": "EI-126-21",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "two distinct norms but only prohibition kind: obstruction prohibition and affirmative duty to do required acts.",
+          "anchors": [
+            "EN: “No person shall hinder, molest or interfere”",
+            "EN: “every person shall, unless unable to do so, do everything required by or under this section”",
+            "FR: “Il est interdit de rudoyer ou de contrecarrer une personne”",
+            "FR: “quiconque est tenu par le présent article de faire quelque chose doit le faire, sauf impossibilité”"
+          ]
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "every person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "captures both norms; duty is left untyped under prohibition."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The conditions field is empty although the second norm is expressly qualified by inability; the statement's paraphrase does not supply the structured condition.",
+          "anchors": [
+            "EN: “unless unable to do so”",
+            "FR: “sauf impossibilité”"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "notwithstanding edge to external law correctly located and quoted."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Separate prohibition and affirmative duty."
+    },
+    {
+      "rule": "EI-126-22-AUTH",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "authorized person defined as person authorized in writing by Commission for purposes of section."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none; this is the definition rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Definition aligned."
+    },
+    {
+      "rule": "EI-126-22-JUDGE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Act convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "judge defined as superior court judge with provincial jurisdiction or Federal Court judge."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts are encoded for this provision; none are stated in the rule data."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded or required; this provision states no formula computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "none."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "none; this is the definition rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Definition aligned."
+    },
+    {
+      "rule": "EI-129",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The text creates qualified privilege, while `saving` conventionally preserves a right, power, status, or liability from another rule. The provision does not identify the displaced rule, and the taxonomy has no exact privilege kind; the proper kind is contestable.",
+          "anchors": [
+            "EN: “the giving of the evidence is an occasion of qualified privilege”",
+            "FR: “Sont couverts par une immunité, en l’absence de mauvaise foi”"
+          ]
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The provision declares a legal effect rather than imposing an action on a named person; 'the Act' is consistent with the shape convention for non-agent rules.",
+          "anchors": [
+            "When an employer, claimant or other person gives the Commission written, oral or documentary evidence"
+          ]
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "It omits the express good-faith limitation. EN calls the giving of evidence an occasion of qualified privilege; FR states the protection is 'en l’absence de mauvaise foi'. The limitation should be stated, preferably as a condition.",
+          "anchors": [
+            "the giving of the evidence is an occasion of qualified privilege",
+            "en l’absence de mauvaise foi"
+          ]
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The good-faith qualification is absent. EN operative wording: 'the giving of the evidence is an occasion of qualified privilege'; FR anchor: 'Sont couverts par une immunité, en l’absence de mauvaise foi'.",
+          "anchors": [
+            "en l’absence de mauvaise foi"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 129 states no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [
+        "The qualified-privilege effect is not further defined here; preserve the textual limitation and do not infer broader immunity."
+      ],
+      "escalations": [
+        "Kind choice is not a clean match in the current taxonomy; obtain adjudication on whether exemption is preferable to another available kind.",
+        {
+          "question": "Does the English statutory term “qualified privilege” share the French text’s express good-faith limit on this packet alone?",
+          "readingA": "EN describes the giving of evidence as “an occasion of qualified privilege.”",
+          "readingB": "FR states the persons are immune “en l’absence de mauvaise foi.”",
+          "whatTurnsOnIt": "Whether the encoded privilege needs an explicit good-faith condition; case law is outside this packet."
+        }
+      ],
+      "guidanceNotes": [
+        "Carry the absence-of-bad-faith limitation explicitly in the statement or conditions and quote an anchor that records it."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The English text says the giving of evidence is an occasion of qualified privilege.",
+        "fr": "The French text expressly limits the immunity to the absence of bad faith: 'en l’absence de mauvaise foi'."
+      }
+    },
+    {
+      "rule": "EI-130",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Commission is authorized to pay benefits notwithstanding the specified loss of entitlement; power fits the rule-shape definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission is expressly authorized to pay the benefits."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It accurately states the consequence and the failure-or-neglect trigger."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "It captures that another person loses the right to claim benefits because someone failed or neglected to comply with the Act or regulations."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated in section 130."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The English provision supports the encoded trigger and discretionary payment.",
+        "fr": "The French provision likewise says the Commission 'peut néanmoins les lui verser'."
+      }
+    },
+    {
+      "rule": "EI-131-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision directs the justice, judge, or court to refer the question, defer proceedings, and resume after the ruling; duty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice, judge, or court bears the statutory duty."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "It captures the required referral, deferral, and subsequent hearing and judgment, but compresses the details that referral is to an authorized CRA officer and further proceedings are deferred until that officer's ruling. EN anchor: “refer the question to an authorized officer of the Canada Revenue Agency under that section and defer further proceedings until the officer’s ruling is received”.",
+          "anchors": [
+            "refer the question to an authorized officer of the Canada Revenue Agency under that section and defer further proceedings until the officer’s ruling is received"
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "It accurately records that a question specified in section 90 arises in legal proceedings."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated in subsection 131(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Insurability, earnings and appeal decision procedures incorporated by cross-reference.",
+          "where": "Employment Insurance Act ss. 90, 91 and 103.",
+          "ruleFields": "EI-131-1, EI-131-2 statement/conditions."
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Expand quote to include the operative referral/defer and resume requirements represented in the statement."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The EN text specifies an authorized CRA officer, the officer's ruling, and the subsequent hearing and judgment.",
+        "fr": "The FR text says to submit the question to the authorized officer and suspend proceedings until receipt of the decision, then continue hearing and judgment."
+      }
+    },
+    {
+      "rule": "EI-131-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court must defer judgment until the specified decision is received; duty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice, judge, or court bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures the appeal triggers and the applicable Minister or Tax Court decision."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "It accurately records an appeal under section 91 or section 103 as the trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated in subsection 131(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Extend quote through the two decision alternatives to support the statement."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The English text specifies the Minister's decision for a section 91 appeal and the Tax Court's decision for section 103.",
+        "fr": "The French text states receipt of the decision of the Minister or the Tax Court, corresponding to sections 91 and 103."
+      }
+    },
+    {
+      "rule": "EI-132-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court must refer the question and defer proceedings; duty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice, judge, or court bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It accurately states the Commission-decidable question trigger, referral, and deferral until receipt of the decision."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "It accurately captures a question that could be decided by the Commission arising in legal proceedings."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated in subsection 132(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The English text supports the encoded duty.",
+        "fr": "The French text likewise requires submission to the Commission and suspension until receipt of its decision."
+      }
+    },
+    {
+      "rule": "EI-132-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court must defer further proceedings while the appeal is pending; duty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice, judge, or court bears the duty."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "It conveys the operative deferral, but 'an appeal ... is pending on the question arising in legal proceedings' is more precisely expressed by the statutory syntax: the appeal is pending on the question that arises in any legal proceedings. EN anchor: “an appeal ... is pending on the question arising in any legal proceedings”.",
+          "anchors": [
+            "an appeal from a decision of the Commission, or a person authorized by the Commission, is pending on the question arising in any legal proceedings"
+          ]
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "It captures the appeal from a Commission or authorized-person decision pending on the question; clarify that the question is one arising in legal proceedings.",
+          "anchors": [
+            "an appeal from a decision of the Commission, or a person authorized by the Commission, is pending on the question arising in any legal proceedings",
+            "un appel d’une décision de la Commission ou d’une personne autorisée par celle-ci est en instance"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated in subsection 132(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "If revising, track the exact relation: the appeal is pending on the question arising in legal proceedings."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The English phrase is 'an appeal ... is pending on the question arising in any legal proceedings'.",
+        "fr": "The French says the matter is one 'à l’égard de laquelle un appel ... est en instance', then requires suspension until the appeal decision is received."
+      }
+    },
+    {
+      "rule": "EI-132-3",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Duty captures the obligation to resume hearing and judgment; the same subsection also gives the decision conclusive effect, which may warrant a distinct effect/definition rule if the rule model separates it.",
+          "anchors": [
+            "the justice, judge or court shall proceed with the hearing and judgment",
+            "le juge de paix, juge ou tribunal saisi poursuit l’audition et le jugement"
+          ]
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice, judge, or court bears the duty to proceed."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures both resumption of hearing and judgment and the conclusive effect subject to the Federal Courts Act."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition is omitted; receipt of the decision is stated in the operative statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The exception edge captures the qualification to conclusiveness, but the target 'Federal Courts Act' names an external Act rather than a specific overridden rule. The edge note is empty and does not explain that the qualification applies to conclusive effect. EN anchor: 'the decision is conclusive except in accordance with the Federal Courts Act'; FR: 'sauf conformément à la Loi sur les Cours fédérales'.",
+          "anchors": [
+            "the decision is conclusive except in accordance with the Federal Courts Act",
+            "sauf conformément à la Loi sur les Cours fédérales"
+          ]
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [
+        "The rule does not encode the content of the Federal Courts Act qualification.",
+        {
+          "what": "Review or appeal procedure qualifying the conclusiveness of a Commission decision.",
+          "where": "Federal Courts Act.",
+          "ruleFields": "EI-132-3 statement/overrides."
+        }
+      ],
+      "escalations": [
+        "Confirm the desired edge target convention for an external statutory qualification to conclusive effect."
+      ],
+      "guidanceNotes": [
+        "Clarify in the edge note that the exception qualifies conclusiveness, and retain the external-act gap."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The decision is conclusive except in accordance with the Federal Courts Act.",
+        "fr": "The decision is final except in accordance with the Federal Courts Act: 'sauf conformément à la Loi sur les Cours fédérales'."
+      }
+    },
+    {
+      "rule": "EI-134-1",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "ApplicationGate is for a provision fixing when another rule applies. Subsection 134(1) states the evidentiary status/effect of qualifying documents; it is not an application gate. Permission may be the closest current kind, with definition as a possible legacy convention.",
+          "anchors": [
+            "is evidence of the facts appearing in the document",
+            "font foi de leur contenu sans autre preuve"
+          ]
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The rule establishes evidentiary effect for proceedings and does not identify the Act as an actor. A court/proceedings-facing actor may be clearer, subject to the project's actor convention.",
+          "anchors": [
+            "In any proceedings under this Act",
+            "Dans les procédures engagées en vertu de la présente loi"
+          ]
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "It compresses the four categories and omits important appearances, copies/extracts, certification, and effect details. EN says qualifying documents 'is evidence of the facts appearing in the document without proof of the signature or official character ... and without further proof'. In category (d), employer records must have been produced to the inspector/employee under the Act.",
+          "anchors": [
+            "is evidence of the facts appearing in the document without proof of the signature or official character",
+            "font foi de leur contenu sans autre preuve"
+          ]
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Empty conditions omit the subsection's qualifying appearances and certifications. The source requires documents appearing to meet the listed category and to be certified by the named Commissioner, Secretary, Commission, employee, or inspector as applicable.",
+          "anchors": [
+            "appearing to be certified by a Commissioner or the Secretary of the Commission",
+            "comme étant certifié par un membre ou le secrétaire de la Commission"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection 134(1) states no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [
+        "The current statement does not encode each category and its certification/appearance predicates."
+      ],
+      "escalations": [
+        "Confirm whether this evidence-effect provision should use permission or another kind; applicationGate does not match the shape definition."
+      ],
+      "guidanceNotes": [
+        "State the four categories or clearly mark partial coverage; record category-specific certification/appearance requirements and the common evidentiary effect. Expand the quote beyond category (a)."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The English subsection lists categories (a)-(d), each with appearance/certification requirements, and gives them evidentiary effect without further proof.",
+        "fr": "The French subsection likewise enumerates certified records, entries, contribution/benefit statements, and employer wage/accounting records; it says they 'font foi de leur contenu sans autre preuve'."
+      }
+    },
+    {
+      "rule": "EI-134-2",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "ApplicationGate is for when another rule applies. Subsection 134(2) establishes evidentiary effect for a qualifying certificate; permission may be the closest current kind, with definition a possible legacy convention.",
+          "anchors": [
+            "is evidence that the notice, request, demand or other document was received",
+            "fait foi de sa réception par le destinataire"
+          ]
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The rule establishes an evidentiary consequence in proceedings rather than assigning an act to 'the Act'; a court/proceedings-facing actor may be clearer under the project's convention.",
+          "anchors": [
+            "any proceedings under them",
+            "des procédures engagées sous leur régime"
+          ]
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "It captures the certificate's evidentiary consequence, but omits the express scope covering purposes of the Act and regulations and proceedings under them. EN scope anchor: “For the purposes of this Act and the regulations and any proceedings under them”.",
+          "anchors": [
+            "For the purposes of this Act and the regulations and any proceedings under them",
+            "Pour l’application de la présente loi et des règlements ainsi que des procédures engagées sous leur régime"
+          ]
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Empty conditions omit that the document must appear to be a certificate of the Commission or authorized person stating that a notice, request, demand, or other document was sent by mail.",
+          "anchors": [
+            "a document appearing to be a certificate of the Commission or a person authorized by the Commission",
+            "un document présenté comme étant un certificat de la Commission ou d’une personne autorisée par elle"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection 134(2) states no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        "Confirm the rule kind for statutory evidentiary presumptions; applicationGate does not match the shape definition."
+      ],
+      "guidanceNotes": [
+        "Record the appearance and certificate-content predicates in conditions, or explicitly put them in the statement; retain the statute's scope."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The English text applies for purposes of the Act, regulations, and proceedings under them, and requires an appearing certificate stating mailing.",
+        "fr": "The French text includes the same scope and says the certificate 'fait foi de sa réception par le destinataire dans les délais normaux de livraison du courrier'."
+      }
+    },
+    {
+      "rule": "EI-134-3",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "ApplicationGate does not fit a provision establishing admissibility of qualifying prints. Permission may be the closest current kind, with definition a possible legacy convention.",
+          "anchors": [
+            "is admissible in evidence for all purposes",
+            "est admissible en preuve à toutes les fins"
+          ]
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The provision establishes admissibility in proceedings, rather than assigning an action to the Act; a court/proceedings-facing actor may be clearer under the project's convention.",
+          "anchors": [
+            "In any proceedings under this Act or the regulations",
+            "Dans toute procédure engagée en vertu de la présente loi ou des règlements"
+          ]
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "It omits the express certification requirement and says the electronic record is 'kept' by the Commission, while the statute says the print/document is made by the Commission for keeping a permanent record. EN anchor: 'and (b) certified by the Commission or a person employed in the administration of this Act is admissible in evidence for all purposes for which the recorded document would be admitted'.",
+          "anchors": [
+            "certified by the Commission or a person employed in the administration of this Act is admissible in evidence",
+            "FR: “qui est certifiée par celle-ci ou une personne employée pour l’application de la présente loi est admissible en preuve”"
+          ]
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Empty conditions omit that the print is made from the specified film/electronic document for the Commission's permanent-record purpose and is certified by the Commission or an employee.",
+          "anchors": [
+            "made by the Commission for the purpose of keeping a permanent record",
+            "qu’utilise la Commission pour garder une copie permanente",
+            "certified by the Commission or a person employed in the administration of this Act",
+            "FR: “est certifiée par celle-ci ou une personne employée pour l’application de la présente loi”"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection 134(3) states no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [
+        "The statement and conditions omit the certification predicate and part of the permanent-record predicate."
+      ],
+      "escalations": [
+        "Confirm the rule kind for statutory admissibility provisions; applicationGate does not match the shape definition."
+      ],
+      "guidanceNotes": [
+        "State both source-record purpose and certification requirements, and extend the quote through the admissibility consequence."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The English text requires a qualifying print and certification, then makes it admissible for all purposes for which the recorded document would be admitted.",
+        "fr": "The French text says the print is taken from film or an electronic document used by the Commission to keep a permanent copy, is certified by the Commission or employee, and is admissible for the corresponding purposes."
+      }
+    },
+    {
+      "rule": "EI-134-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition fits the provision's clarification of the meaning of document references in section 134."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The subsection supplies a general interpretive clarification; 'the Act' is suitable under the definition-rule convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It accurately says a reference to a document in section 134 includes an electronic-form document."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded in this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The three forGreaterCertainty edges to subsections 134(1), 134(2), and 134(3) accurately identify the provisions clarified; each target is encoded in the slice."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded in this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": {
+        "en": "The English subsection includes electronic-form documents within references to documents in section 134.",
+        "fr": "The French says a reference to a document includes a document in electronic form: 'la mention d’un document vaut mention d’un tel document sous forme électronique'."
+      }
+    },
+    {
+      "rule": "EI-135-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection defines conduct constituting a summary-conviction offence; penalty is the appropriate kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person is the class addressed by the offence provision."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The paraphrase omits the attempt route and payee condition in (d), the return of the warrant amount in (e), and the act-or-omission language in (g).",
+          "anchors": [
+            "EN: “being the payee of a special warrant, knowingly negotiates or attempts to negotiate it”",
+            "EN: “fails to return a special warrant, or the amount or any excess amounts”",
+            "EN: “participates in, assents to or acquiesces in an act or omission”",
+            "FR: “négocie ou tente de négocier”",
+            "FR: “mandat spécial ou d’en restituer le montant ou le trop-perçu”",
+            "FR: “à la perpétration d’une infraction”"
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions are required; the operative conduct and its qualifications belong in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection states no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Special warrant issuance, payee and return requirements.",
+          "where": "Employment Insurance Act s. 44.",
+          "ruleFields": "EI-135-1 statement."
+        },
+        {
+          "what": "Earnings period and claim-period specification for the s. 135(1)(b.1) offence.",
+          "where": "Employment Insurance Regulations, provision(s) prescribing the period.",
+          "ruleFields": "EI-135-1 statement/conditions."
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "English and French both contain the omitted attempt/payee, amount-return, and act-or-omission details; the statement is incomplete in both language versions.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote is an exact English substring from subsection 135(1)."
+      }
+    },
+    {
+      "rule": "EI-135-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The rule bars prosecution after an administrative penalty, but it does not plainly preserve a right, power, status, or liability as `saving` defines it. A prohibition or application gate may fit the procedural bar better; the available kind remains contestable.",
+          "anchors": [
+            "EN: “No prosecution for an offence under this section shall be instituted if a penalty for that offence has been imposed”"
+          ]
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is an acceptable actor convention for this generally applicable procedural rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement accurately gives the bar and the three administrative-penalty provisions that trigger it."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition accurately states that a penalty for the same offence has been imposed under s. 38, 39, or 65.1."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The exception edge points to the encoded offence rule, but the subsection bars prosecution after a separate penalty rather than excluding the offence itself. Whether this procedural bar should be represented as an exception edge to s. 135(1) is contestable.",
+          "anchors": [
+            "EN: “No prosecution for an offence under this section shall be instituted if a penalty for that offence has been imposed under section 38, 39 or 65.1”"
+          ]
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Administrative penalty regimes that bar prosecution.",
+          "where": "Employment Insurance Act ss. 38, 39 and 65.1.",
+          "ruleFields": "EI-135-2 statement/conditions/overrides."
+        }
+      ],
+      "escalations": [
+        "Review whether the edge vocabulary has a procedural-bar relation; if not, remove the exception edge rather than treating s. 135(2) as an exception to s. 135(1)."
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "The French text confirms the same conditional bar on prosecution. Neither language frames it as an exception to the underlying offence elements.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote is exact English text from subsection 135(2)."
+      }
+    },
+    {
+      "rule": "EI-135-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection sets criminal liability and the measure of punishment; penalty is appropriate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor correctly identifies a person who commits an offence under s. 135."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The paraphrase conflates two distinct additional-fine calculations. For (1)(b.1), the measure is the sum of benefits reduced under 19(3) and benefits that would have been paid but for reduction, disentitlement, or disqualification. For other appropriate cases, it is benefits that may have been paid as a result of the offence.",
+          "anchors": [
+            "EN: “the total of the amount by which the person’s benefits were reduced under subsection 19(3) and the amount of the benefits that would have been paid to the claimant”"
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions are necessary; the offence-specific measures belong in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection states no override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Benefit reduction calculation and the content of the anti-duplication penalty regime.",
+          "where": "Employment Insurance Act s. 19(3).",
+          "ruleFields": "EI-135-3 statement/amounts."
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Both versions distinguish the b.1 sum from the amount applicable in any other appropriate case; the statement's generalized “affected/improperly paid benefits” loses that distinction.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote is an exact English substring from subsection 135(3)."
+      }
+    },
+    {
+      "rule": "EI-136-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection makes contravention an offence; penalty is appropriate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person is the class covered by the subsection."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement accurately says contravention of the Act or regulations is an offence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional express condition is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "French: “Commet une infraction quiconque contrevient à la présente loi ou aux règlements,” substantively matching the English rule.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote exactly matches the English subsection text."
+      }
+    },
+    {
+      "rule": "EI-136-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection makes obstruction or delay an offence; penalty is appropriate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person is the class covered by the subsection."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures delay or obstruction of an authorized person's exercise of powers or performance of duties under the Act or regulations."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional express condition is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "The French subsection likewise covers delay or obstruction of the duties or powers conferred by the Act or regulations on a person authorized by the Commission.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote exactly matches the English subsection text."
+      }
+    },
+    {
+      "rule": "EI-137",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes liability and punishment for offences without a specific penalty; penalty is appropriate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor accurately limits the rule to a person guilty of an offence for which no penalty is provided."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures summary conviction, the fine range, up to six months' imprisonment, and both penalties."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The no-specific-penalty trigger is already expressed in the actor and statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "French provides the fine and imprisonment “ou de l’une de ces peines”; this is consistent with the English alternatives and availability of both.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote is verbatim English text from s. 137."
+      }
+    },
+    {
+      "rule": "EI-138",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision imposes a duty to have an assigned SIN."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor captures persons employed in insurable employment and the self-employed class specified in English."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement accurately expresses the English duty, including Part VII.1 applicability for self-employed persons."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The English Part VII.1 qualification is included in the statement; no separate condition is needed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Assignment rules and meaning of a Social Insurance Number assigned under another Act of Parliament.",
+          "where": "The applicable federal Social Insurance Number legislation.",
+          "ruleFields": "EI-138 statement/conditions."
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the French text’s unqualified reference to every self-employed person share the English Part VII.1 scope limitation?",
+          "readingA": "EN limits the class to a self-employed person “in respect of whom Part VII.1 applies.”",
+          "readingB": "FR says “tout travailleur indépendant” without that qualification.",
+          "whatTurnsOnIt": "Which self-employed persons have the statutory SIN obligation."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "There is a source-language divergence: English says “every self-employed person in respect of whom Part VII.1 applies”; French main s. 138 says “tout travailleur indépendant” without that qualifier. The generated rule follows English. A similar s. 138 appears in a schedule, but the operative main section was used.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote exactly matches the English main-section text."
+      }
+    },
+    {
+      "rule": "EI-139",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision imposes a duty to report a name change."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor accurately identifies a person assigned a SIN whose name changes."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the change, 60-day deadline, and exception for prior notice to another empowered authority."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The triggering name change and prior-notice exception are accurately stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "French s. 139 confirms the same 60-day period after the change takes effect and the same exception for prior notice to a competent authority.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote exactly matches the English text of s. 139."
+      }
+    },
+    {
+      "rule": "EI-140",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Commission is authorized to make regulations; power is appropriate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission is the actor named in the provision."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "It omits the four subject areas that delimit the regulation-making power: applications, assignment and use, requirements for SIN holders, and requirements for employers.",
+          "anchors": [
+            "EN: “(a) applications for a Social Insurance Number; (b) the assignment and use of Social Insurance Numbers; (c) requirements that must be met by persons who have been assigned Social Insurance Numbers; and (d) requirements that must be met by employers.”",
+            "FR: “les demandes visant l’obtention d’un numéro d’assurance sociale”",
+            "FR: “l’attribution et l’utilisation de ce numéro”",
+            "FR: “les exigences auxquelles les détenteurs d’un tel numéro doivent se conformer”",
+            "FR: “les exigences auxquelles les employeurs doivent se conformer”"
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval by the Governor in Council is accurately stated as a condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "Both language versions enumerate the same four regulatory topics; all four are absent from the rule statement.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote exactly matches the English introductory text of s. 140."
+      }
+    },
+    {
+      "rule": "EI-142",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision requires submissions to be routed through the Minister; duty is appropriate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor includes the Commission and other submitting bodies, consistent with the statutory text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement accurately requires reports, recommendations, and submissions under the Act to be submitted through the Minister."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The required-submission scope is included in the statement; no additional condition is needed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amounts array is empty; no separate amount inventory is recorded for this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is encoded for this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition links are encoded for this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ],
+      "bilingualNotes": "French explicitly includes the Commission or any other person or body and routes the listed submissions through the Minister; this agrees with the encoded scope.",
+      "quoteAudit": {
+        "verdict": "ok",
+        "reason": "The quote exactly matches the English text of s. 142."
+      }
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "run": {
+    "block": "cc-appeals-supreme-court",
+    "role": "independent lawyer agent, second reading",
+    "modelFamily": "OpenAI Codex (GPT-6 Luna)",
+    "date": "2026-12-16",
+    "sourceVersion": {
+      "instrument": "Criminal Code (C-46)",
+      "repository": "justicecanada/laws-lois-xml",
+      "commit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+      "consolidation": "point-in-time 2026-07-18; current to 2026-07-21",
+      "english": {
+        "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+        "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518"
+      },
+      "french": {
+        "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+        "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+      },
+      "reviewDate": "2026-12-16",
+      "applicableInterval": "Textual snapshot reviewed as consolidated to 2026-07-21; these materials do not establish later amendments or an open-ended current-law interval.",
+      "commencementEvidence": "XML in-force attributes show ss. 691-694 and 696 in force from 2003-01-01 and s. 695 from 2008-05-29. Sections 2 and 673 have later section-level amendment dates (2026-07-15 and 2026-07-17); reviewed definition wording is present in both official versions. No separate amending-statute/order or savings instrument was included in the packet, so no conclusion is made about later versions or saved proceedings.",
+      "sourceStatus": "The pinned English and French XML files match the recorded SHA-256 digests and both have pit-date 2026-07-18 and current-date 2026-07-21."
+    },
+    "packet": {
+      "rules": "results/cc-appeals-supreme-court-rules.json",
+      "englishXml": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "frenchXml": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "errorPatterns": "docs/error-patterns.md",
+      "scope": "25 rules; Part XXI ss. 691-696 plus referenced definitions in ss. 2 and 673",
+      "goldens": "3 committed golden cases; no per-rule attribution supplied",
+      "closure": "Block entry and encoded definition links; external Supreme Court Act and referenced procedural provisions are named gaps"
+    },
+    "mechanical": {
+      "golden": "PASS: every committed-file golden expectation reproduced; 0 fault(s) moved to the table class.",
+      "counts": "PASS: counts.json agrees with every recountable CSV.",
+      "accounting": "PASS: 25 rules, 0 unaccounted items; no vars file exists for this block.",
+      "blockChecker": "PASS: 25 rules (8 definitions), 3 override edges (1 internal, 2 external), 45 defLinks, 1 combination theorem, 3 golden cases; quote, override-words and section checks pass.",
+      "lake": "PASS: lake build CaLaw completed successfully (179 jobs).",
+      "comparators": "Not applicable: no typed formulas.",
+      "boundary": "Not applicable: no typed formulas."
+    },
+    "bilingualReview": "Read the operative provisions in English and French from the pinned files. Section 2 definitions checked include court of appeal, organization, prosecutor, provincial court judge, mental disorder and unfit to stand trial; ss. 673 and 691-696 were compared limb-by-limb. The EN/FR formulations convey the same legal conditions for the rules reviewed; no divergence requiring a narrower shared meaning was identified.",
+    "bilingualResultsByRule": [
+      {"rule":"CC-2-COURT-OF-APPEAL","result":"versions agree","basis":"‘in all provinces’ / ‘Dans chaque province’"},
+      {"rule":"CC-2-PERSON","result":"versions agree","basis":"the inclusion of Her Majesty and an organization / French definition carries the same included classes"},
+      {"rule":"CC-2-ORGANIZATION","result":"versions agree","basis":"common purpose, operational structure and public presentation / ‘but commun’, ‘structure organisationnelle’ and public presentation"},
+      {"rule":"CC-2-PROSECUTOR","result":"versions agree","basis":"‘where the Attorney General does not intervene’ / ‘lorsque celui-ci n’intervient pas’"},
+      {"rule":"CC-2-PROVINCIAL-COURT-JUDGE","result":"versions agree","basis":"‘two or more justices of the peace’ / ‘au moins deux juges de paix’; both include the lawful deputy"},
+      {"rule":"CC-2-MENTAL-DISORDER","result":"versions agree","basis":"‘a disease of the mind’ / ‘Toute maladie mentale’"},
+      {"rule":"CC-2-UNFIT-TO-STAND-TRIAL","result":"versions agree","basis":"the three listed abilities and pre-verdict inability / French lists the same abilities before verdict"},
+      {"rule":"CC-673-1-A","result":"versions agree","basis":"court defined in s. 2 for province or territory of indictment trial / ‘province ou territoire où se tient le procès’"},
+      {"rule":"CC-691-1-A","result":"versions agree","basis":"indictable conviction affirmed and dissent on question of law / French uses ‘acte criminel’, ‘confirmée’ and ‘dissident’"},
+      {"rule":"CC-691-1-B","result":"versions agree","basis":"question of law and Supreme Court leave / ‘question de droit’ and ‘autorisation d’appel’"},
+      {"rule":"CC-691-2-A","result":"versions agree","basis":"acquittal exception and dissent ground / French expressly states the same NCR exception and dissent ground"},
+      {"rule":"CC-691-2-B","result":"versions agree","basis":"question of law if court of appeal enters guilty verdict / ‘si la cour d’appel a consigné un verdict de culpabilité’"},
+      {"rule":"CC-691-2-C","result":"versions agree","basis":"question of law and Supreme Court leave / ‘question de droit’ and ‘autorisation d’appel’"},
+      {"rule":"CC-692-1","result":"versions agree","basis":"affirmed NCR verdict or guilty verdict under 686(4)(b)(ii) / French states the same two alternatives"},
+      {"rule":"CC-692-2","result":"versions agree","basis":"unfitness verdict affirmed / ‘verdict ... confirmé’"},
+      {"rule":"CC-692-3-A","result":"versions agree","basis":"appeal under (1) or (2), dissenting question of law / French says the same appeal and dissent condition"},
+      {"rule":"CC-692-3-B","result":"versions agree","basis":"question of law with Supreme Court leave / French states the same leave condition"},
+      {"rule":"CC-693-1-A","result":"versions agree","basis":"specified conviction set-aside or accused-appeal dismissal routes and dissent / French mirrors each route and dissent ground"},
+      {"rule":"CC-693-1-B","result":"versions agree","basis":"same qualifying routes, question of law and leave / French mirrors the leave condition"},
+      {"rule":"CC-693-2","result":"versions agree","basis":"‘terms as it sees fit’ / ‘conditions qu’elle estime appropriées’"},
+      {"rule":"CC-694","result":"versions agree","basis":"written notice served by appellant on respondent under Supreme Court Act / French states the same service and incorporation"},
+      {"rule":"CC-695-1","result":"versions agree","basis":"orders available to court of appeal and rule/order necessary to give effect to judgment / French carries both powers"},
+      {"rule":"CC-695-2","result":"versions agree","basis":"jury new-trial election with prosecutor consent, deemed re-election under 561(5) / French states same consent, deeming and application"},
+      {"rule":"CC-695-3","result":"versions agree","basis":"Nunavut jury new-trial election, consent and 561.1(6) deeming / French states same limits"},
+      {"rule":"CC-696","result":"versions agree","basis":"same Part XXI appeal rights for specified Government of Canada proceedings / French states identical proceeding and comparator limits"}
+    ],
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "findings": {
+      "defectsByFieldAndClass": "none",
+      "disagreementsWithPriorRuns": "None. After writing this run’s verdicts, compared with the prior blind second-reading artifact summarized in the main registry notes: it reports all 25 corrected-slice rules defensible; this run likewise finds all 25 defensible. That earlier artifact records one applied finding from the preceding draft, which is not a disagreement about the corrected rules."
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-2-COURT-OF-APPEAL",
+      "provision": "Criminal Code s. 2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A statutory definition."},
+        "actor": {"verdict":"ok","reason":"The definition applies in the Act."},
+        "statement": {"verdict":"ok","reason":"Tracks ‘court of appeal means, in all provinces, the Court of Appeal’ and French ‘Dans chaque province, la Cour d’appel’."},
+        "conditions": {"verdict":"ok","reason":"A definition has no additional factual gate."},
+        "amounts": {"verdict":"ok","reason":"No amount appears in this definition."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"The definition displaces or deems no other provision."},
+        "defLinks": {"verdict":"ok","reason":"No further defined term is needed to state this definition."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-2-PERSON",
+      "provision": "Criminal Code s. 2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A statutory inclusion definition."},
+        "actor": {"verdict":"ok","reason":"The definition applies in the Act."},
+        "statement": {"verdict":"ok","reason":"Preserves ‘every one, person and owner, and similar expressions’ and their inclusion of Her Majesty and an organization."},
+        "conditions": {"verdict":"ok","reason":"The inclusion applies to the expressions stated in the definition without a further condition."},
+        "amounts": {"verdict":"ok","reason":"No amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"This is a definition, not an override edge."},
+        "defLinks": {"verdict":"ok","reason":"Links organization, the defined inclusion target in the statement."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-2-ORGANIZATION",
+      "provision": "Criminal Code s. 2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A statutory definition."},
+        "actor": {"verdict":"ok","reason":"The definition applies in the Act."},
+        "statement": {"verdict":"ok","reason":"Retains both statutory routes: the enumerated bodies and the association with common purpose, operational structure and public presentation as an association."},
+        "conditions": {"verdict":"ok","reason":"The three association requirements remain conjunctive in the statement, matching paragraphs (b)(i)-(iii)."},
+        "amounts": {"verdict":"ok","reason":"No amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override or deeming is made."},
+        "defLinks": {"verdict":"ok","reason":"The person link supports the defined phrase ‘association of persons’; the reciprocal organization inclusion is stated in CC-2-PERSON."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-2-PROSECUTOR",
+      "provision": "Criminal Code s. 2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A statutory definition."},
+        "actor": {"verdict":"ok","reason":"The definition applies in the Act."},
+        "statement": {"verdict":"ok","reason":"Preserves the Attorney General route, the non-intervention condition, the person instituting proceedings, and counsel acting for either; EN ‘where the Attorney General does not intervene’ agrees with FR ‘lorsque celui-ci n’intervient pas’."},
+        "conditions": {"verdict":"ok","reason":"The non-intervention condition is preserved in the statement and not broadened to the Attorney General branch."},
+        "amounts": {"verdict":"ok","reason":"No amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No other provision is overridden."},
+        "defLinks": {"verdict":"ok","reason":"Links Attorney General and person, the defined terms used by the definition."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-2-PROVINCIAL-COURT-JUDGE",
+      "provision": "Criminal Code s. 2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A statutory definition."},
+        "actor": {"verdict":"ok","reason":"The definition applies in the Act."},
+        "statement": {"verdict":"ok","reason":"Preserves appointment or authorization under provincial legislation, designation by any title, authority of two or more justices of the peace, and lawful deputy; FR likewise requires powers of at least two justices and includes lawful substitutes."},
+        "conditions": {"verdict":"ok","reason":"The appointment/authorization and authority threshold are included in the statement."},
+        "amounts": {"verdict":"ok","reason":"No monetary or formula amount appears; ‘two or more’ is a legal threshold retained in the statement."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Person is the defined subject class used by the provision."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-2-MENTAL-DISORDER",
+      "provision": "Criminal Code s. 2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A statutory definition."},
+        "actor": {"verdict":"ok","reason":"The definition applies in the Act."},
+        "statement": {"verdict":"ok","reason":"Matches ‘mental disorder means a disease of the mind’ and French ‘Toute maladie mentale’."},
+        "conditions": {"verdict":"ok","reason":"The definition contains no separate condition."},
+        "amounts": {"verdict":"ok","reason":"No amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"The enacted definition is self-contained at this level; its case-law content is a named gap, not an encoded definition link."}
+      },
+      "gapCalls": [{"what":"Case-law content and boundary of ‘disease of the mind’","where":"case law interpreting Criminal Code s. 2, not included in this packet","limits":"CC-2-MENTAL-DISORDER and rules using the mental-disorder definition"}],
+      "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-2-UNFIT-TO-STAND-TRIAL",
+      "provision": "Criminal Code s. 2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A statutory definition."},
+        "actor": {"verdict":"ok","reason":"The definition concerns the accused/person subject to proceedings."},
+        "statement": {"verdict":"ok","reason":"Tracks inability because of mental disorder to conduct a defence or instruct counsel, and retains the three listed abilities: understand nature/object, understand possible consequences, and communicate with counsel."},
+        "conditions": {"verdict":"ok","reason":"The mental-disorder causal requirement and pre-verdict limit are stated; the listed abilities track paragraphs (a)-(c)."},
+        "amounts": {"verdict":"ok","reason":"No amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links mental disorder, the defined causal term in the source definition."}
+      },
+      "gapCalls": [{"what":"Case-law content of the statutory unfitness standard","where":"case law interpreting Criminal Code s. 2, not included in this packet","limits":"CC-2-UNFIT-TO-STAND-TRIAL and the s. 692(2) appeal rule"}],
+      "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-673-1-A",
+      "provision": "Criminal Code s. 673",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A Part XXI definition."},
+        "actor": {"verdict":"ok","reason":"The Act defines the term for Part XXI."},
+        "statement": {"verdict":"ok","reason":"Preserves the s. 2 court-of-appeal definition and the province or territory where the person’s indictment trial is held; the French text likewise says ‘où se tient le procès d’une personne sur acte d’accusation’."},
+        "conditions": {"verdict":"ok","reason":"The venue of the indictment trial selects the relevant court of appeal."},
+        "amounts": {"verdict":"ok","reason":"No amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links the s. 2 court-of-appeal term and person used in the definition."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-691-1-A",
+      "provision": "Criminal Code s. 691(1)(a)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to appeal."},
+        "actor": {"verdict":"ok","reason":"The person convicted of an indictable offence whose conviction is affirmed is the statutory appellant."},
+        "statement": {"verdict":"ok","reason":"Matches the statutory appeal on a question of law on which a court of appeal judge dissents."},
+        "conditions": {"verdict":"ok","reason":"Conviction of an indictable offence and affirmance by the court of appeal are retained."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links court of appeal and the person subject class used by the rule."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-691-1-B",
+      "provision": "Criminal Code s. 691(1)(b)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to appeal."},
+        "actor": {"verdict":"ok","reason":"The person convicted of an indictable offence whose conviction is affirmed is the statutory appellant."},
+        "statement": {"verdict":"ok","reason":"Preserves appeal on a question of law and the Supreme Court of Canada’s grant of leave."},
+        "conditions": {"verdict":"ok","reason":"Conviction, affirmance, question of law and leave are all present."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links the Part XXI court of appeal and person terms used in the rule."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-691-2-A",
+      "provision": "Criminal Code s. 691(2)(a)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to appeal."},
+        "actor": {"verdict":"ok","reason":"The acquitted person whose acquittal is set aside is the appellant."},
+        "statement": {"verdict":"ok","reason":"Preserves the question-of-law and dissent route in paragraph (a)."},
+        "conditions": {"verdict":"ok","reason":"The exclusion for an acquittal by reason of a not-criminally-responsible verdict and the setting aside of the acquittal are stated."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links court of appeal, person and mental disorder terms relevant to the statutory exclusion."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-691-2-B",
+      "provision": "Criminal Code s. 691(2)(b)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to appeal."},
+        "actor": {"verdict":"ok","reason":"The acquitted person whose acquittal is set aside is the appellant."},
+        "statement": {"verdict":"ok","reason":"Preserves the question-of-law route where the court of appeal enters a guilty verdict."},
+        "conditions": {"verdict":"ok","reason":"The mental-disorder verdict exclusion and setting aside by entry of a guilty verdict are stated."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links court of appeal, person and mental disorder terms used in this branch."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-691-2-C",
+      "provision": "Criminal Code s. 691(2)(c)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to appeal."},
+        "actor": {"verdict":"ok","reason":"The acquitted person whose acquittal is set aside is the appellant."},
+        "statement": {"verdict":"ok","reason":"Preserves the question-of-law and leave route in paragraph (c)."},
+        "conditions": {"verdict":"ok","reason":"The exclusion, setting aside, question-of-law and leave conditions are stated."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links court of appeal, person and mental disorder terms used in this branch."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-692-1",
+      "provision": "Criminal Code s. 692(1)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to appeal."},
+        "actor": {"verdict":"ok","reason":"The person found not criminally responsible is the appellant."},
+        "statement": {"verdict":"ok","reason":"Retains both statutory alternatives: affirmance of the verdict on that ground or entry of a guilty verdict under s. 686(4)(b)(ii)."},
+        "conditions": {"verdict":"ok","reason":"The two alternatives are disjunctive, as in paragraphs (a) and (b)."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links court of appeal, person and mental disorder terms used in the rule."}
+      },
+      "gapCalls": [{"what":"Case-law meaning of the mental-disorder verdict and applicable appeal standard","where":"case law and incorporated s. 686(4)(b)(ii), outside this packet’s interpretive materials","limits":"CC-692-1"}],
+      "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-692-2",
+      "provision": "Criminal Code s. 692(2)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to appeal."},
+        "actor": {"verdict":"ok","reason":"The person found unfit to stand trial is the appellant."},
+        "statement": {"verdict":"ok","reason":"Matches appeal where the court of appeal affirms the unfitness verdict."},
+        "conditions": {"verdict":"ok","reason":"Both the initial unfitness finding and appellate affirmance are included."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links the defined unfitness term and person/court terms used in the rule."}
+      },
+      "gapCalls": [{"what":"Case-law content of the unfitness standard and appellate treatment","where":"case law not included in this packet","limits":"CC-692-2"}],
+      "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-692-3-A",
+      "provision": "Criminal Code s. 692(3)(a)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission governing appeal grounds."},
+        "actor": {"verdict":"ok","reason":"The appellant under subsection (1) or (2) is identified."},
+        "statement": {"verdict":"ok","reason":"Tracks an appeal on a question of law on which a court of appeal judge dissents."},
+        "conditions": {"verdict":"ok","reason":"Limits the rule to an appeal under subsection (1) or (2)."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links court and person terms used by the rule."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-692-3-B",
+      "provision": "Criminal Code s. 692(3)(b)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission governing appeal grounds."},
+        "actor": {"verdict":"ok","reason":"The appellant under subsection (1) or (2) is identified."},
+        "statement": {"verdict":"ok","reason":"Preserves the question-of-law and Supreme Court leave route."},
+        "conditions": {"verdict":"ok","reason":"The underlying subsection (1) or (2) appeal, question of law and grant of leave are all included."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No override is made."},
+        "defLinks": {"verdict":"ok","reason":"Links court and person terms used by the rule."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-693-1-A",
+      "provision": "Criminal Code s. 693(1)(a)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to appeal."},
+        "actor": {"verdict":"ok","reason":"The Attorney General is the statutory appellant."},
+        "statement": {"verdict":"ok","reason":"Preserves the dissenting-judge question-of-law ground."},
+        "conditions": {"verdict":"ok","reason":"Retains both specified appellate dispositions and their cross-references to s. 675, s. 676(1)(a)-(c), and s. 676(3)."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"The references are conditions, not displacements of the referenced appeal provisions."},
+        "defLinks": {"verdict":"ok","reason":"Links Attorney General and court-of-appeal terms used by the rule."}
+      },
+      "gapCalls": [{"what":"Substantive and procedural content of the referenced s. 675 and s. 676 appeal classes","where":"Criminal Code ss. 675-676, outside this block’s encoded closure","limits":"CC-693-1-A conditions"}],
+      "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-693-1-B",
+      "provision": "Criminal Code s. 693(1)(b)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to appeal."},
+        "actor": {"verdict":"ok","reason":"The Attorney General is the statutory appellant."},
+        "statement": {"verdict":"ok","reason":"Preserves the question-of-law and Supreme Court leave route."},
+        "conditions": {"verdict":"ok","reason":"The qualifying appellate dispositions, question-of-law ground and grant of leave are retained."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"Cross-references identify qualifying appeal classes and do not modify them."},
+        "defLinks": {"verdict":"ok","reason":"Links Attorney General and court-of-appeal terms used by the rule."}
+      },
+      "gapCalls": [{"what":"Substantive and procedural content of the referenced s. 675 and s. 676 appeal classes","where":"Criminal Code ss. 675-676, outside this block’s encoded closure","limits":"CC-693-1-B conditions"}],
+      "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-693-2",
+      "provision": "Criminal Code s. 693(2)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A discretionary power, matching ‘may impose such terms’ / ‘peut imposer les conditions’."},
+        "actor": {"verdict":"ok","reason":"The Supreme Court of Canada holds the power."},
+        "statement": {"verdict":"ok","reason":"‘Terms it considers appropriate’ preserves ‘such terms as it sees fit’ and French ‘les conditions qu’elle estime appropriées’."},
+        "conditions": {"verdict":"ok","reason":"The power arises on leave under paragraph 693(1)(b)."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"No provision is displaced."},
+        "defLinks": {"verdict":"ok","reason":"The cross-reference to paragraph 693(1)(b) supplies the leave condition; no separate definition link is needed."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-694",
+      "provision": "Criminal Code s. 694",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"An application gate: ‘No appeal lies ... unless’ notice is served."},
+        "actor": {"verdict":"ok","reason":"The appellant serves written notice on the respondent."},
+        "statement": {"verdict":"ok","reason":"Preserves the written-notice prerequisite and its conformity to the Supreme Court Act; the rule expressly identifies that Act’s procedure as outside this slice."},
+        "conditions": {"verdict":"ok","reason":"Service by appellant on respondent in accordance with the Supreme Court Act is retained."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"The Supreme Court Act is incorporated by reference; no override edge is asserted."},
+        "defLinks": {"verdict":"ok","reason":"Appellant and respondent are named procedural roles, not defined in the encoded closure; the gap is explicit."}
+      },
+      "gapCalls": [{"what":"Notice form, timing, service and related procedure incorporated by ‘in accordance with the Supreme Court Act’","where":"Supreme Court Act and applicable rules, outside this block","limits":"CC-694 statement and conditions"}],
+      "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-695-1",
+      "provision": "Criminal Code s. 695(1)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A discretionary judicial power, matching ‘may ... make’ / ‘peut ... rendre’."},
+        "actor": {"verdict":"ok","reason":"The Supreme Court of Canada exercises the power."},
+        "statement": {"verdict":"ok","reason":"Preserves both powers: make any order the court of appeal might have made and make a rule or order necessary to give effect to judgment."},
+        "conditions": {"verdict":"ok","reason":"The power is limited to an appeal under Part XXI."},
+        "amounts": {"verdict":"ok","reason":"No amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"The comparison to orders the court of appeal might have made states the scope of power; it does not override that court’s provision."},
+        "defLinks": {"verdict":"ok","reason":"Links Part XXI court-of-appeal and person terms in the source condition."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-695-2",
+      "provision": "Criminal Code s. 695(2)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to elect, matching ‘the accused may ... elect’."},
+        "actor": {"verdict":"ok","reason":"The accused facing the specified new trial holds the election."},
+        "statement": {"verdict":"ok","reason":"Preserves the jury-trial trigger, prosecutor’s consent, both election choices, deeming as a s. 561(5) re-election and application of ss. 561(5)-(7) with modifications."},
+        "conditions": {"verdict":"ok","reason":"The new trial before judge and jury, the Nunavut exception and prosecutor’s consent are retained."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"The subject-to edge points from subsection (2) to the Nunavut rule in (3); the deeming edge records treatment as a re-election under s. 561(5)."},
+        "defLinks": {"verdict":"ok","reason":"Links the prosecutor, provincial court judge and Part XXI court terms used in the election rule."}
+      },
+      "gapCalls": [{"what":"Detailed operation of the incorporated re-election provisions and their required modifications","where":"Criminal Code ss. 561(5)-(7), outside this block","limits":"CC-695-2 statement and conditions"}],
+      "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-695-3",
+      "provision": "Criminal Code s. 695(3)",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A permission to elect, matching ‘the accused may ... elect’."},
+        "actor": {"verdict":"ok","reason":"The accused facing a new trial in Nunavut holds the election."},
+        "statement": {"verdict":"ok","reason":"Preserves the Nunavut judge-and-jury trigger, prosecutor’s consent, judge-without-jury election, deeming under s. 561.1(6), and application of ss. 561.1(6)-(9) with modifications."},
+        "conditions": {"verdict":"ok","reason":"The Nunavut venue, new trial before judge and jury, and prosecutor’s consent are stated."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"The deeming edge follows ‘is deemed to be a re-election’ and points to s. 561.1(6)."},
+        "defLinks": {"verdict":"ok","reason":"Links prosecutor, the sole encoded definition used by this rule."}
+      },
+      "gapCalls": [{"what":"Detailed operation of the incorporated Nunavut re-election provisions and required modifications","where":"Criminal Code ss. 561.1(6)-(9), outside this block","limits":"CC-695-3 statement and conditions"}],
+      "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    },
+    {
+      "rule": "CC-696",
+      "provision": "Criminal Code s. 696",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"A statutory equivalence of appeal rights."},
+        "actor": {"verdict":"ok","reason":"The Attorney General of Canada is identified as the rights-holder."},
+        "statement": {"verdict":"ok","reason":"Preserves the same-rights rule and its comparator, the provincial Attorney General under Part XXI."},
+        "conditions": {"verdict":"ok","reason":"Both proceedings instituted at the instance of and conducted by or for the Government of Canada are required."},
+        "amounts": {"verdict":"ok","reason":"No monetary amount appears."},
+        "formula": {"verdict":"ok","reason":"No formula is prescribed."},
+        "overrides": {"verdict":"ok","reason":"This creates equivalent appeal rights; it does not displace a named provision."},
+        "defLinks": {"verdict":"ok","reason":"Links Attorney General and Part XXI court terms used by the rule."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [], "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"]
+    }
+  ]
+}

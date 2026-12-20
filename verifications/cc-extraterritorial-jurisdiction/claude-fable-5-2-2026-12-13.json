@@ -1,0 +1,2625 @@
+{
+  "block": "cc-extraterritorial-jurisdiction",
+  "act": "Criminal Code (C-46)",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family blind bilingual judge: independent Anthropic Claude Fable 5.2 judging a Google Gemini 4 Neon block from full Criminal Code Body s. 7 EN/FR packets and docs/rule-shape.md only (two blind sittings, zero exposure to prior runs or registry summaries).",
+  "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, two blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Google Gemini drafter (google/gemini-4-neon)",
+  "model": "Anthropic Claude Fable 5.2",
+  "date": "2026-12-13",
+  "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+  "scope": "49 of 49 rules, 392 of 392 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 49 rules (checkout 08e6405).",
+  "summary": {
+    "rulesJudged": 49,
+    "rulesAllOk": 40,
+    "fieldsJudged": 392,
+    "ok": 382,
+    "wrong": 1,
+    "missing": 0,
+    "contestable": 9,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 30,
+      "divergeSharedMeaning": 16,
+      "divergeEscalate": 3
+    },
+    "gaps": 22,
+    "escalations": 3
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date (lims:pit-date 2026-07-18)"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cc-extraterritorial-jurisdiction-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 1,
+      "summary": "CC-7-2.2 [defLinks/D1] defined term 'convention' is used in the provision text but its definition (CC-7-2.02-CONV) is not linked",
+      "unaccounted": [
+        "CC-7-2.3 [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.31 [defLinks/D1] defined term 'partner state' is used in the provision text but its definition (CC-7-2.34-PS, CC-7-2.38-PS) is not linked",
+        "CC-7-2.31 [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.34-AGR [defLinks/D1] defined term 'space station' is used in the provision text but its definition (CC-7-2.34-SS) is not linked",
+        "CC-7-2.34-CCM [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.34-CMPS [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.34-SS [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.35 [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.36 [defLinks/D1] defined term 'partner state' is used in the provision text but its definition (CC-7-2.34-PS, CC-7-2.38-PS) is not linked",
+        "CC-7-2.36 [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.38-AGR [defLinks/D1] defined term 'lunar gateway' is used in the provision text but its definition (CC-7-2.38-LG) is not linked",
+        "CC-7-2.38-CCM [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.38-CMPS [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.38-LG [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-2.38-SF [defLinks/D1] defined term 'flight' is used in the provision text but its definition (CC-7-8-FLIGHT, CC-7-8-INFLIGHT) is not linked",
+        "CC-7-8-FLIGHT [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...the act of flying or moving through the air and an aircraft is deemed to be in flight from the time when all external doors are closed follo...",
+        "CC-7-10 [overrides/T1] trigger 'in the absence of' in the provision text is not covered by any override edge's words: ...or authority of the person appearing to have signed it and, in the absence of evidence to the contrary, is proof of the facts it states that...",
+        "CC-7-11 [defLinks/D1] defined term 'agreement' is used in the provision text but its definition (CC-7-2.34-AGR, CC-7-2.38-AGR) is not linked",
+        "CC-7-11 [defLinks/D1] defined term 'convention' is used in the provision text but its definition (CC-7-2.02-CONV) is not linked",
+        "accounting: 49 rules, 20 unaccounted items"
+      ]
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py",
+      "exit": 0,
+      "summary": "design-rules: 76 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-7-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions deem an indictable act or omission committed in or outside Canada, on or in respect of a Canadian-registered or dry-leased aircraft in flight, or on any aircraft whose flight ended in Canada, to be committed in Canada. FR 'à bord d'un aéronef ou relativement à un aéronef' matches 'on or in respect of'.",
+        "frenchAnchor": "est réputé avoir commis cette action ou omission au Canada"
+      },
+      "provision": "7(1)"
+    },
+    {
+      "rule": "CC-7-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The paragraph (a) condition drops the double-criminality test and its second hypothetical: the act must be one that would be an offence if committed in Canada OR on an aircraft registered in Canada. The condition only says 's. 76 or 77(a) on an aircraft in flight'. The 'if committed in Canada would be an offence' test is likewise compressed away for paragraphs (b) to (e).",
+          "anchor": "that if committed in Canada or on an aircraft registered in Canada under regulations made under the Aeronautics Act would be an offence against section 76 or paragraph 77(a)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Two wording differences. (1) EN requires the person to be 'present in Canada' after the commission; FR says 's'il y est trouvé' (found there). Being found implies presence, so the shared meaning is presence in Canada after the act, as encoded. (2) EN paragraph (d) says 'at or in relation to an airport'; FR has only 'relativement à un aéroport'. 'In relation to' covers acts at the airport, so the shared meaning is unchanged.",
+        "frenchAnchor": "est réputé avoir commis cette action ou omission au Canada s’il y est trouvé après leur commission"
+      },
+      "provision": "7(2)"
+    },
+    {
+      "rule": "CC-7-2.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'counselling in relation to such an offence' is rendered in FR as 'encouragement à la perpétration', not the Code's usual 'conseiller'. Both name the same secondary-liability mode, so the shared meaning is counselling, as encoded. EN 'is deemed to have committed' against FR 'est réputé commettre' is a tense difference with no legal effect.",
+        "frenchAnchor": "un complot ou une tentative ou un cas de complicité après le fait ou d’encouragement à la perpétration"
+      },
+      "provision": "7(2.01)"
+    },
+    {
+      "rule": "CC-7-2.02-CONV",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same Convention, same place and date. FR folds the schedule reference into one sentence where EN uses two; the content is identical.",
+        "frenchAnchor": "convention s’entend de la Convention pour la protection des biens culturels en cas de conflit armé, conclue à La Haye le 14 mai 1954"
+      },
+      "provision": "7(2.02)"
+    },
+    {
+      "rule": "CC-7-2.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Paragraph (f): EN 'seize' against FR 'retenir' (detain or hold). The common ground is taking and holding a Canadian citizen against their will, which the encoded 'seizing' covers. EN 'shall be deemed to commit' against FR 'est réputée avoir commis' is a tense difference only.",
+        "frenchAnchor": "de façon à retenir, blesser ou tuer, ou menacer de blesser ou tuer, un citoyen canadien"
+      },
+      "provision": "7(2.1)"
+    },
+    {
+      "rule": "CC-7-2.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both require a (2.1)(b) to (g) nexus and that the offender be found in a third state party to the 1988 Rome Convention (ship) or Protocol (fixed platform). FR 'par une personne ou d'une façon mentionnées' and EN 'as described in' incorporate the same paragraphs. FR letters the two instruments a) and b) where EN uses (b)(i) and (ii); 'signée' against 'done' is immaterial.",
+        "frenchAnchor": "si l’acte est commis par une personne ou d’une façon mentionnées aux alinéas (2.1)b) à g)"
+      },
+      "provision": "7(2.2)"
+    },
+    {
+      "rule": "CC-7-2.21",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The four nexus cases (ship, aircraft, Canadian citizen, later presence in Canada) match. 'Encouragement à la perpétration' again stands for counselling.",
+        "frenchAnchor": "l’auteur de l’acte se trouve au Canada après la commission"
+      },
+      "provision": "7(2.21)"
+    },
+    {
+      "rule": "CC-7-2.3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'any means of transportation to or from the Space Station' and FR 'moyen de transport effectuant la navette avec la station' cover the same transport. 'Acte criminel' is the standard equivalent of 'indictable offence'.",
+        "frenchAnchor": "soit à bord d’un moyen de transport effectuant la navette avec la station"
+      },
+      "provision": "7(2.3)"
+    },
+    {
+      "rule": "CC-7-2.31",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition (a) follows the English 'threatens the life or security'. The French says the act 'porte atteinte à' (impairs or harms) life or security, which on its face requires an actual effect and not a mere threat. If the narrower French reading is the shared meaning, the encoded condition is too broad.",
+          "anchor": "le fait porte atteinte à la vie ou à la sécurité d’un membre d’équipage canadien"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Paragraph (a): EN 'threatens' against FR 'porte atteinte à'. The two differ on whether an unrealised threat to a Canadian crew member's life or security is enough. The packet does not settle it. A lesser difference: FR says 'moyen de transport spatial' while EN has no 'space' qualifier; the shared meaning there is space transport to and from the station.",
+        "frenchAnchor": "le fait porte atteinte à la vie ou à la sécurité d’un membre d’équipage canadien"
+      },
+      "provision": "7(2.31)"
+    },
+    {
+      "rule": "CC-7-2.33",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The two subjectTo edges rest on a plain cross-reference, not on override words: the provision contains no 'subject to'. A consent requirement gates prosecution, not the reach of the deeming rules, so the gate convention fits loosely. As drawn, the edges read as if (2.33) were subject to (2.3) and (2.31), when it is proceedings under those subsections that depend on (2.33).",
+          "anchor": "No proceedings in relation to an offence referred to in subsection (2.3) or (2.31) may be instituted without the consent of the Attorney General of Canada."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'no proceedings ... without the consent' and FR 'ne peuvent être intentées qu'avec le consentement' state the same consent bar, with the same Attorney General of Canada.",
+        "frenchAnchor": "Les poursuites pour une infraction visée aux paragraphes (2.3) ou (2.31) ne peuvent être intentées qu’avec le consentement du procureur général du Canada"
+      },
+      "provision": "7(2.33)"
+    },
+    {
+      "rule": "CC-7-2.34-AGR",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both define the term by cross-reference to section 2 of the same implementation Act.",
+        "frenchAnchor": "Accord S’entend au sens de la définition de ce terme à l’article 2 de la Loi de mise en oeuvre de l’Accord sur la Station spatiale internationale civile."
+      },
+      "provision": "7(2.34)"
+    },
+    {
+      "rule": "CC-7-2.34-CCM",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both limbs match: a Canadian citizen, or a citizen of a foreign state other than a Partner State who is authorized by Canada.",
+        "frenchAnchor": "soit un citoyen étranger ressortissant d’un État autre qu’un État partenaire qui est habilité par le Canada à agir au cours d’un vol spatial"
+      },
+      "provision": "7(2.34)"
+    },
+    {
+      "rule": "CC-7-2.34-CMPS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN names the authorizing body outright: 'authorized by a Partner State'. FR uses the pronoun 'celui-ci', whose nearest antecedent is 'un État partenaire' but which is less explicit. Read with the English, the shared meaning is authorization by a Partner State, as encoded.",
+        "frenchAnchor": "soit un citoyen ressortissant d’un État autre que le Canada ou un État partenaire qui est habilité par celui-ci à agir au cours d’un vol spatial"
+      },
+      "provision": "7(2.34)"
+    },
+    {
+      "rule": "CC-7-2.34-FE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same definition. EN 'other implementing arrangement' against FR 'arrangement d'exécution' (no 'other') has no legal effect.",
+        "frenchAnchor": "Élément de la station spatiale fourni par le Canada ou un État partenaire dans le cadre de l’Accord et de tout mémorandum d’accord ou arrangement d’exécution conclu pour la mise en oeuvre de l’Accord"
+      },
+      "provision": "7(2.34)"
+    },
+    {
+      "rule": "CC-7-2.34-PS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'a State ... who contracted to enter into the Agreement' and FR 'chaque partie contractante' name the same class: contracting parties other than Canada for which the Agreement is in force under article 25.",
+        "frenchAnchor": "Chaque partie contractante, sauf le Canada, pour laquelle l’Accord est entré en vigueur en conformité avec son article 25"
+      },
+      "provision": "7(2.34)"
+    },
+    {
+      "rule": "CC-7-2.34-SF",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same three-stage period: launch, stay in orbit, return. EN 'landing on earth' and FR 'retour sur terre' mark the same end point.",
+        "frenchAnchor": "La période commençant au moment du lancement d’un membre d’équipage de la station spatiale, se poursuivant pendant son séjour en orbite et se terminant au moment de son retour sur terre"
+      },
+      "provision": "7(2.34)"
+    },
+    {
+      "rule": "CC-7-2.34-SS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same facility: multi-use, low-earth orbit, flight and dedicated ground elements provided by or on behalf of Canada or the Partner States.",
+        "frenchAnchor": "une installation polyvalente placée sur orbite terrestre basse et composée d’éléments de vol et d’éléments au sol spécifiques"
+      },
+      "provision": "7(2.34)"
+    },
+    {
+      "rule": "CC-7-2.35",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN paragraph (b) says 'any means of transportation to or from the Lunar Gateway'; FR says 'moyen de transport spatial', adding a space qualifier. Transport to or from a lunar-orbit station during a space flight is space transport in any case, so the shared meaning matches the encoding.",
+        "frenchAnchor": "soit à bord d’un moyen de transport spatial effectuant la navette avec la station, soit sur la surface de la Lune"
+      },
+      "provision": "7(2.35)"
+    },
+    {
+      "rule": "CC-7-2.36",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition (a) follows the English 'threatens the life or security'. The French says the act 'porte atteinte à' (impairs or harms) life or security, which on its face requires an actual effect and not a mere threat. If the narrower French reading is the shared meaning, the encoded condition is too broad.",
+          "anchor": "le fait porte atteinte à la vie ou à la sécurité d’un membre d’équipage canadien"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Same divergence as (2.31)(a): EN 'threatens' against FR 'porte atteinte à'. The two differ on whether an unrealised threat is enough, and the packet does not settle it. The FR 'moyen de transport spatial' qualifier is a lesser difference with the same shared meaning as in (2.35).",
+        "frenchAnchor": "le fait porte atteinte à la vie ou à la sécurité d’un membre d’équipage canadien"
+      },
+      "provision": "7(2.36)"
+    },
+    {
+      "rule": "CC-7-2.37",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Same issue as CC-7-2.33: the subjectTo edges rest on a cross-reference with no override words, and they point from the consent bar to the deeming rules. Both edge notes are also empty, while the rule shape puts the full note on the first edge of a shared phrase.",
+          "anchor": "No proceedings in relation to an offence referred to in subsection (2.35) or (2.36) may be instituted without the consent of the Attorney General of Canada."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same consent bar in both versions, with the same Attorney General of Canada.",
+        "frenchAnchor": "Les poursuites pour une infraction visée aux paragraphes (2.35) ou (2.36) ne peuvent être intentées qu’avec le consentement du procureur général du Canada"
+      },
+      "provision": "7(2.37)"
+    },
+    {
+      "rule": "CC-7-2.38-AGR",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both define the term by cross-reference to section 2 of the same implementation Act.",
+        "frenchAnchor": "Accord S’entend au sens de la définition de ce terme à l’article 2 de la Loi de mise en oeuvre de l’Accord sur la station lunaire civile Gateway."
+      },
+      "provision": "7(2.38)"
+    },
+    {
+      "rule": "CC-7-2.38-CCM",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both limbs match: a Canadian citizen, or a citizen of a foreign state other than a Partner State who is authorized by Canada.",
+        "frenchAnchor": "soit un citoyen étranger ressortissant d’un État autre qu’un État partenaire qui est habilité par le Canada à agir, au cours d’un vol spatial, en tant que membre d’équipage"
+      },
+      "provision": "7(2.38)"
+    },
+    {
+      "rule": "CC-7-2.38-CMPS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "As in the (2.34) definition, EN says 'authorized by a Partner State' and FR uses the pronoun 'celui-ci'. Its nearest antecedent is 'un État partenaire'; read with the English, the shared meaning is authorization by a Partner State, as encoded.",
+        "frenchAnchor": "soit un citoyen ressortissant d’un État autre que le Canada ou un État partenaire et qui est habilité par celui-ci à agir, au cours d’un vol spatial"
+      },
+      "provision": "7(2.38)"
+    },
+    {
+      "rule": "CC-7-2.38-FE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same definition in both versions: a Lunar Gateway element provided by Canada or a Partner State under the Agreement and its implementing instruments.",
+        "frenchAnchor": "Élément de la station lunaire Gateway fourni par le Canada ou par un État partenaire dans le cadre de l’Accord"
+      },
+      "provision": "7(2.38)"
+    },
+    {
+      "rule": "CC-7-2.38-LG",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same facility: multi-use, in orbit around the Moon, with flight and dedicated ground elements. FR 'station spatiale lunaire civile Gateway' adds 'spatiale' with no change in meaning.",
+        "frenchAnchor": "une installation polyvalente placée en orbite de la Lune"
+      },
+      "provision": "7(2.38)"
+    },
+    {
+      "rule": "CC-7-2.38-PS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR defines the term the same way: a State other than Canada that is a Gateway partner within the meaning of Article 3.1 of the Agreement.",
+        "frenchAnchor": "État, autre que le Canada, qui est un partenaire de la station lunaire Gateway au sens de l’article 3.1 de l’Accord"
+      },
+      "provision": "7(2.38)"
+    },
+    {
+      "rule": "CC-7-2.38-SF",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN ends the flight at 'landing on earth'; FR ends it at 'retour sur terre' (return), which is slightly wider. Shared meaning is the landing on earth; the statement follows it.",
+        "frenchAnchor": "se terminant au moment de son retour sur terre"
+      },
+      "provision": "7(2.38)"
+    },
+    {
+      "rule": "CC-7-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN deems the person to commit the act in Canada; FR deems the act itself committed in Canada ('tout acte ... est réputé commis au Canada'). Same legal effect; nexus paragraphs (a) to (d) match.",
+        "frenchAnchor": "est réputé commis au Canada dans les cas suivants"
+      },
+      "provision": "7(3)"
+    },
+    {
+      "rule": "CC-7-3.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (e) 'a person taken hostage' (any one hostage) against FR 'la personne prise en otage' (definite). Shared meaning: a hostage is a Canadian citizen. Other paragraphs match.",
+        "frenchAnchor": "la personne prise en otage à la suite d’un acte commis par action ou omission a la citoyenneté canadienne"
+      },
+      "provision": "7(3.1)"
+    },
+    {
+      "rule": "CC-7-3.7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR lists the same offence forms (infraction, complot, tentative, conseil, complicité après le fait) for s. 269.1 and the same five nexus cases.",
+        "frenchAnchor": "le plaignant a la citoyenneté canadienne"
+      },
+      "provision": "7(3.7)"
+    },
+    {
+      "rule": "CC-7-3.71",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR carries the same offence list, inchoate and party forms, and the six nexus cases; 'dans le but de contraindre' matches 'with intent to compel'.",
+        "frenchAnchor": "l’acte est commis dans le but de contraindre le gouvernement du Canada ou d’une province à accomplir un acte quelconque ou à s’en abstenir"
+      },
+      "provision": "7(3.71)"
+    },
+    {
+      "rule": "CC-7-3.72",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR has the same seven nexus cases, including the Government of Canada aircraft and the facility abroad.",
+        "frenchAnchor": "soit mis en service par le gouvernement du Canada ou pour son compte"
+      },
+      "provision": "7(3.72)"
+    },
+    {
+      "rule": "CC-7-3.73",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The deeming edge's words are 'is deemed to commit that act or omission in Canada', but subsection (3.73) reads 'the act or omission'. The words pass the section-level substring check only because other subsections of s. 7 use 'that'; they are not verbatim from the provision the edge sits on.",
+          "anchor": "is deemed to commit the act or omission in Canada if"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Paragraph (f) diverges. EN: the financing act is committed for the purpose of committing a s. 83.02(a) or (b) act against a Canadian facility abroad. FR: the financing act itself is committed against the facility, with a view to committing a s. 83.02(a) or (b) act. The encoding follows EN only. Paragraphs (e) and (g) agree.",
+        "frenchAnchor": "l’acte est commis contre une installation gouvernementale ou publique canadienne située à l’étranger, en vue de commettre un acte prévu aux alinéas 83.02a) ou b)"
+      },
+      "provision": "7(3.73)"
+    },
+    {
+      "rule": "CC-7-3.74",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'is deemed to have committed' against FR present 'est réputé commettre'; tense only. The two exclusions and the three status cases match.",
+        "frenchAnchor": "est réputé commettre l’acte au Canada si, selon le cas"
+      },
+      "provision": "7(3.74)"
+    },
+    {
+      "rule": "CC-7-3.75",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR requires both an indictable offence and a paragraph (b) terrorist activity ('à la fois') and has the same three nexus cases.",
+        "frenchAnchor": "constituerait à la fois un acte criminel et une activité terroriste visée à l’alinéa b) de la définition de activité terroriste au paragraphe 83.01(1)"
+      },
+      "provision": "7(3.75)"
+    },
+    {
+      "rule": "CC-7-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'est censé avoir commis' matches 'shall be deemed to have committed'; same double criminality test and no notwithstanding clause in either version.",
+        "frenchAnchor": "est censé avoir commis l’action ou l’omission au Canada"
+      },
+      "provision": "7(4)"
+    },
+    {
+      "rule": "CC-7-4.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR states the same under-18 victim, the same offence list and the same citizen or permanent resident nexus.",
+        "frenchAnchor": "commet contre une personne âgée de moins de dix-huit ans"
+      },
+      "provision": "7(4.1)"
+    },
+    {
+      "rule": "CC-7-4.11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same four trafficking sections and same citizen or permanent resident nexus.",
+        "frenchAnchor": "constituerait une infraction aux articles 279.01, 279.011, 279.02 ou 279.03 est réputé l’avoir commis au Canada"
+      },
+      "provision": "7(4.11)"
+    },
+    {
+      "rule": "CC-7-4.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same s. 240.1 offence and same citizen or permanent resident nexus.",
+        "frenchAnchor": "constituerait une infraction à l’article 240.1 est réputé l’avoir commis au Canada"
+      },
+      "provision": "7(4.2)"
+    },
+    {
+      "rule": "CC-7-4.3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Two subjectTo edges rest on the cross-reference words 'under subsection (4.1) or (4.2)'. Those words identify which proceedings need consent; they are not override words, and (4.3) is not made subject to (4.1) or (4.2). If the consent rule is treated as a gate on prosecuting those offences the edges are defensible, but then the edge notes should say so; they are empty.",
+          "anchor": "deemed to have been committed in Canada under subsection (4.1) or (4.2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR limits the consent requirement to subsections (4.1) and (4.2) and names the Attorney General without 'of Canada', as EN does.",
+        "frenchAnchor": "ne peuvent être engagées qu’avec le consentement du procureur général"
+      },
+      "provision": "7(4.3)"
+    },
+    {
+      "rule": "CC-7-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'an offence by virtue of this section' against FR 'une infraction visée au présent article' (referred to in). Subsection (6) FR uses 'en raison du présent article'. Shared meaning: an offence that exists because of s. 7.",
+        "frenchAnchor": "un acte ou un fait constituant une infraction visée au présent article"
+      },
+      "provision": "7(5)"
+    },
+    {
+      "rule": "CC-7-5.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN opens 'For greater certainty'; FR has no equivalent ('Il est entendu que' is absent) and states the application as a plain rule. Result is the same either way: the appearance provisions and their exceptions apply. The forGreaterCertainty edge rests on EN words only.",
+        "frenchAnchor": "s’appliquent aux procédures engagées dans une circonscription territoriale en conformité avec le paragraphe (5)"
+      },
+      "provision": "7(5.1)"
+    },
+    {
+      "rule": "CC-7-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'tried and dealt with in Canada' (conjunctive) against FR 'subi son procès ou avait été traitée au Canada' (disjunctive) in the hypothetical clause; FR uses 'et' elsewhere in the subsection. Shared meaning: tried and dealt with, as encoded.",
+        "frenchAnchor": "si elle avait subi son procès ou avait été traitée au Canada"
+      },
+      "provision": "7(6)"
+    },
+    {
+      "rule": "CC-7-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN: no proceedings 'shall be continued unless' consent is obtained. FR: 'il est mis fin aux poursuites, sauf si' consent is given, an affirmative termination. Shared meaning: without the Attorney General of Canada's consent within eight days the proceedings cannot go on. Both set the limit at 'not later than' the eighth day.",
+        "frenchAnchor": "il est mis fin aux poursuites à l’égard desquelles les tribunaux ont compétence aux termes du présent article, sauf si le procureur général du Canada donne son consentement au plus tard huit jours après qu’elles ont été engagées"
+      },
+      "provision": "7(7)"
+    },
+    {
+      "rule": "CC-7-8-FLIGHT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR defines two terms, 'vol' and 'voler', as the fact or action of moving through the air; EN defines 'flight' as flying or moving through the air. Shared meaning: movement through the air.",
+        "frenchAnchor": "vol et voler s’entendent du fait ou de l’action de se déplacer dans l’air"
+      },
+      "provision": "7(8)"
+    },
+    {
+      "rule": "CC-7-8-INFLIGHT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR has the same start (doors closed after embarkation) and the same 'later of' the two events.",
+        "frenchAnchor": "jusqu’au moment où se réalise celui des événements suivants qui est postérieur à l’autre"
+      },
+      "provision": "7(8)"
+    },
+    {
+      "rule": "CC-7-9-INSERVICE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR has the same start, the same three events and 'le plus éloigné' for 'whichever is the latest'; twenty-four hours in both.",
+        "frenchAnchor": "vingt-quatre heures se sont écoulées après que l’aéronef, ayant commencé le vol, atterrit"
+      },
+      "provision": "7(9)"
+    },
+    {
+      "rule": "CC-7-10",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "An evidentiary admissibility and proof rule fits none of the seven kinds; it is carried as definition, which the contract reserves for definitions, computations, purpose and scope provisions, and the statement does not record the strain as Marked gaps (3) requires.",
+          "anchor": "is admissible in evidence without proof of the signature or authority of the person appearing to have signed it"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR: admissible without proof of signature or official capacity and 'fait foi jusqu’à preuve contraire', matching 'in the absence of evidence to the contrary'.",
+        "frenchAnchor": "fait foi jusqu’à preuve contraire des faits qu’il énonce"
+      },
+      "provision": "7(10)"
+    },
+    {
+      "rule": "CC-7-11",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "An evidentiary admissibility and proof rule fits none of the seven kinds; it is carried as definition, which the contract reserves for definitions, computations, purpose and scope provisions, and the statement does not record the strain as Marked gaps (3) requires.",
+          "anchor": "is admissible in evidence in any proceedings without proof of the signature or authority of the person appearing to have issued it"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Paragraph (c) is limited to an armed conflict in which Canada was involved; the condition and the statement say only 'in an armed conflict'.",
+          "anchor": "in an armed conflict in which Canada was involved"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (b): a convention 'was or was not in force' and Canada 'was or was not a party'. FR: 'l’application ou non au Canada' of the convention and Canada's participation in it. FR ties being in force to Canada; EN states it generally. Shared meaning: the certificate proves the instrument's status and Canada's party status at the time. Both versions make the certificate proof with no 'evidence to the contrary' qualifier.",
+        "frenchAnchor": "l’application ou non au Canada d’une convention, d’un traité ou d’une autre entente internationale à une époque donnée"
+      },
+      "provision": "7(11)"
+    }
+  ],
+  "gaps": [
+    "CC-7-2: the paragraph (a) alternative hypothetical ('or on an aircraft registered in Canada under regulations made under the Aeronautics Act') appears only in the quote, not in the statement or conditions, and the Aeronautics Act regulations are not named as an external gap as they are in CC-7-1.",
+    "CC-7-2.1 and CC-7-2.2: the statements say 'a ship navigating beyond the territorial sea' and drop 'or scheduled to navigate'; only the conditions carry it.",
+    "CC-7-2.1, CC-7-2.2 and CC-7-2.21: the ship nexus depends on registration, licensing or an identification number under 'any Act of Parliament', and CC-7-2.21(b) depends on Aeronautics Act regulations. Neither external dependency is named as a gap in the statements.",
+    "CC-7-2.2: the 1988 Rome Convention and Protocol, and which states are party to them, are external instruments not named as gaps.",
+    "CC-7-2.2: the incorporation of paragraphs (2.1)(b) to (g) is carried only in prose; nothing links it to CC-7-2.1.",
+    "CC-7-2.1 and CC-7-2.2: 'fixed platform' and 'ship' have no definition link. Any definition would sit outside section 7 and outside this packet, so it could not be checked here.",
+    "CC-7-2.01, CC-7-2.1 and CC-7-2.21: 'Canadian citizen' and 'ordinarily resides in Canada' are not traced to a definition. Only the IRPA permanent resident reference is named as external.",
+    "CC-7-2.3, CC-7-2.31, CC-7-2.35 and CC-7-2.36: 'indictable offence' is not traced to a definition, and the treatment of hybrid offences is outside the packet and not named as a gap.",
+    "CC-7-2.34-PS: article 25 of the Agreement (entry into force) is an external instrument. CC-7-2.34-AGR and CC-7-2.38-AGR define by reference to implementation Acts outside the slice.",
+    "CC-7-2.33 and CC-7-2.37: the legal effect of proceedings begun without consent is not stated in the text and not encoded.",
+    "CC-7-3.73: the deeming edge words differ from the subsection's own text ('the act or omission', not 'that act or omission'); the mechanical check passes only at section level.",
+    "CC-7-3, CC-7-3.71, CC-7-3.74, CC-7-3.75, CC-7-10: defined terms relied on but not linked in defLinks and not in this chunk: 'internationally protected person', 'United Nations personnel', 'associated personnel', 'terrorism offence', 'Attorney General' (s. 2) and 'terrorist activity' (s. 83.01(1)). They should be named as definition gaps.",
+    "CC-7-3.72, CC-7-3.73, CC-7-3.75: 'Canadian government or public facility' is used as a nexus and is neither defined nor linked in the chunk.",
+    "CC-7-3.74, CC-7-4.1, CC-7-4.11, CC-7-4.2: 'permanent resident' is defined outside the Code (Immigration and Refugee Protection Act, s. 2(1)); recorded only in prose.",
+    "CC-7-10 and CC-7-11: evidentiary rules carried as kind definition with no strain recorded; the seven kinds have no evidence kind.",
+    "CC-7-11: the limit 'in which Canada was involved' in paragraph (c) is not in the conditions or the statement.",
+    "CC-7-10 and CC-7-11: the difference between rebuttable proof in (10) ('in the absence of evidence to the contrary') and unqualified proof in (11) is carried only in prose; no edge or note marks it.",
+    "CC-7-4.3: consent is required only for (4.1) and (4.2); (4.11) trafficking is outside the consent rule. The encoding is right but nothing marks the omission of (4.11) as deliberate.",
+    "CC-7-5.1: the forGreaterCertainty edge has no French counterpart; the edge note is empty.",
+    "CC-7-2.38-SF: 'crew member' of the Lunar Gateway is used but has no stand-alone definition; only the composite terms are defined.",
+    "All deeming rules shorten the ship nexus to 'Canadian ship'; the text is a ship registered or licensed, or issued an identification number, under an Act of Parliament.",
+    "Repealed subsections (3.2) to (3.6) and (3.76) and (3.77) carry no rule; correct, noted for completeness."
+  ],
+  "escalations": [
+    {
+      "rule": "CC-7-2.31",
+      "field": "bilingual",
+      "readingA": "English ('threatens the life or security of a Canadian crew member'): an act that endangers a Canadian crew member's life or security is enough, even if no harm results.",
+      "readingB": "French ('le fait porte atteinte à la vie ou à la sécurité d'un membre d'équipage canadien'): the act must actually impair or affect the crew member's life or security. If this narrower reading is the shared meaning, an unrealised threat is outside the provision and the encoded condition is too broad."
+    },
+    {
+      "rule": "CC-7-2.36",
+      "field": "bilingual",
+      "readingA": "English ('threatens the life or security of a Canadian crew member'): an act that endangers a Canadian crew member's life or security is enough, even if no harm results.",
+      "readingB": "French ('le fait porte atteinte à la vie ou à la sécurité d'un membre d'équipage canadien'): the act must actually impair or affect the crew member's life or security. If this narrower reading is the shared meaning, an unrealised threat is outside the provision and the encoded condition is too broad."
+    },
+    {
+      "rule": "CC-7-3.73",
+      "field": "bilingual",
+      "readingA": "English 7(3.73)(f): the financing act or omission is committed for the purpose of committing an act referred to in paragraph 83.02(a) or (b) against a Canadian government or public facility located outside Canada. The facility is the target of the intended terrorist act.",
+      "readingB": "French 7(3.73)f): the financing act itself is committed against a Canadian government or public facility located abroad, with a view to committing an act referred to in paragraph 83.02a) or b). The facility is the target of the financing act, a narrower and nearly empty class. The encoding adopts the English reading without recording the divergence."
+    }
+  ]
+}

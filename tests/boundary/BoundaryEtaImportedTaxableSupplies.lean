@@ -29,4 +29,3 @@ theorem boundary_ITS_218_1_1A_1 : amountEq (evalExpr [("provTaxRate", ⟨100000,
 -- ITS-218.1-1B (218.1(1)): 2 cases
 theorem boundary_ITS_218_1_1B_0 : amountEq (evalExpr [("provTaxRate", ⟨0, 1⟩), ("considerationValue", ⟨0, 1⟩), ("extentPercent", ⟨0, 1⟩)] (rule_ITS_218_1_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITS_218_1_1B_1 : amountEq (evalExpr [("provTaxRate", ⟨100000, 1⟩), ("considerationValue", ⟨100000, 1⟩), ("extentPercent", ⟨100000, 1⟩)] (rule_ITS_218_1_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1000000000000000, 1⟩ = true := by decide
-

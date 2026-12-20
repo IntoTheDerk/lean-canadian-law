@@ -1,0 +1,2082 @@
+{
+  "schema_version": "1",
+  "block": "cpp-survivor-death-amounts",
+  "act_id": "C-8",
+  "act_title": "Canada Pension Plan",
+  "source_version": "Canada Pension Plan (C-8), English and French Justice Laws XML, consolidation stage 2026-11-13 (lims:pit-date 2026-10-31); snapshot src-data/laws-lois-xml commit 37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+  "reviewer_role": "independent cross-family lawyer agent",
+  "reviewer_model": "OpenAI Codex (gpt-6-luna)",
+  "reviewer_family": "OpenAI Codex",
+  "reviewed_at": "2026-12-15",
+  "independent_of_drafter": true,
+  "bilingual_checked": true,
+  "statement_hash": "stmt-13410e81",
+  "claim_issue": 1007,
+  "brief_metadata_note": "The block agent.txt endpoint displayed a blank scope and statement hash stmt-b0baf188; per task instruction, the main-branch registry entry controls this run's scope and hash (stmt-13410e81).",
+  "rules_reviewed": 38,
+  "fields_per_rule": 8,
+  "summary": {
+    "fields_total": 304,
+    "fields_ok": 294,
+    "fields_wrong": 0,
+    "fields_missing": 9,
+    "fields_contestable": 1,
+    "missing_override_edges": 25,
+    "bilingual": {
+      "agree": 32,
+      "diverge-shared-meaning": 6,
+      "diverge-unresolved": 0
+    }
+  },
+  "mechanical": {
+    "golden": "PASS: python3 tools/check_golden.py --committed-only; 0 faults moved to the table class",
+    "counts": "PASS: python3 tools/check_counts.py; counts agree with recountable CSVs",
+    "sorry_native_decide": "PASS: no sorry or native_decide in CaLaw/Rules",
+    "accounting": "38 rules; 2 flags, both explicitly adjudicated in docs/rules-blocks.json: ‘subject to the limitation’ in CPP-57-2-C-ii and CPP-58-4 is not an override",
+    "comparators": "31 formula rules; 12 flags, all within the comparator/floor interpretation items documented in the block registry. The current checker no longer flags the English ‘shall not exceed $2,500’ cap as an excess base (error pattern 53); the French cap phrase remains unaccounted.",
+    "boundary": "62 theorems over 31 formula rules generated successfully; suite passing in registry, Lean evaluation pending shared lake slot",
+    "slice_lean": "pending shared lake slot",
+    "lake_build": "pending shared lake slot"
+  },
+  "packet": {
+    "draft": "results/cpp-survivor-death-amounts-rules.json",
+    "english": "src-data/laws-lois-xml/eng/acts/C-8.xml",
+    "french": "src-data/laws-lois-xml/fra/lois/C-8.xml",
+    "definitions_and_gaps": "docs/rules-blocks.json entry cpp-survivor-death-amounts; depended-on CPP blocks and named gaps stated there",
+    "patterns": "docs/error-patterns.md",
+    "source_hashes": {
+      "english_sha256": "d58d0345179cc0063aa43653852f907f27c2546dfbaacd17919a2b29335f0a41",
+      "french_sha256": "4d16a4feb0116ae0b29a97a0887b22d7b939bde58dfca77c7aced1730e6a37e4"
+    },
+    "error_patterns_source_version": "docs/error-patterns.md at upstream/main commit 1a191e60, including patterns 53–56"
+  },
+  "rules": [
+    {
+      "rule": "CPP-46-5",
+      "provision": "46(5)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "A statutory amount computation is a definition under rule-shape."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the amount; no personal duty is imposed."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It retains the exception and reduced adjustment base described in the text."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The dual-pension, reduction, adjustment-factor and agreement circumstances are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric constant is stated in this subsection."
+        },
+        "formula": {
+          "status": "contestable",
+          "reason": "The formula floors subtraction at zero, but the text says only ‘the amount remaining when that basic monthly amount is reduced by the product’; it does not expressly impose a nil floor. One reading treats a payable amount as necessarily nonnegative; the other gives the literal arithmetic remainder, which can be negative."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The text says an adjustment factor under subsections ‘(3), (3.1) or (4) ... shall not be applied to the whole’ amount, but only the reduced amount. Edges to 46(3), 46(3.1) and 46(4) are missing; the agreement exception to s. 80 is present."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The linked survivor-pension amount rules supply the referenced s. 58(2) reduction."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English joins receipt of both pensions with ‘and’; French says ‘ou encore’ between them. The surrounding trigger requires a survivor-pension reduction while the retirement pension is being adjusted, so the shared operation requires both pensions."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does ‘amount remaining’ carry an unstated zero floor?",
+          "readingA": "The payable remainder is floored at zero because a pension amount cannot be negative.",
+          "readingB": "The provision directs subtraction and states no floor; use the arithmetic remainder.",
+          "basis": "‘the amount remaining when that basic monthly amount is reduced by the product’",
+      "whatTurnsOnIt": "Whether excess (max with zero) matches the provision.",
+      "independentReading": "An isolated packet-only second reading on gpt-6-luna reached the same contestable result: English ‘the amount remaining when ... reduced by the product’ and French ‘le montant obtenu par la soustraction’ direct subtraction but state no nil floor. The payable-amount rationale supports zero as an operational reading, but does not make the floor unambiguous from the quoted text.",
+      "adjudicationStatus": "unresolved; gpt-6.2-sol was unavailable, so this same-runner second reading is corroboration, not Layer 6 adjudication"
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-57-1-A",
+      "provision": "57(1)(a)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines a death-benefit amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the amount payable to the estate or succession."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement preserves both the six-times and ten-percent alternatives and the date limit."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Death before January 1, 2019 and benefit eligibility are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Six and ten percent match the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Lesser of six times the pension and ten percent of YMPE matches ‘the lesser of’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This paragraph states no override; the later cap is carried by CPP-57-1.1."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The referenced retirement pension and average earnings rules are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The lesser-of amount and date cutoff have the same meaning in both versions."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-57-1-B",
+      "provision": "57(1)(b)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines a fixed death-benefit amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the estate or succession benefit."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It states $2,500 and notes the s. 57(1.2) exception."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Death after December 31, 2018 and benefit eligibility are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "$2,500 matches the printed amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The literal $2,500 matches paragraph (b)."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The s. 57(1.2) displacement is recorded on that rule."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No linked in-block definition is required."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The date and two-thousand-five-hundred-dollar amount agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-57-1.1",
+      "provision": "57(1.1)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause fixes a capped amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act constrains the death-benefit amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It preserves the death-date trigger and cap on paragraph 57(1)(a)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The paragraph (a) benefit and post-1997 death condition are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "$2,500 matches the cap."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The lesser operation implements ‘shall not exceed $2,500’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Despite paragraph 57(1)(a)’ points to the paragraph being capped."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The paragraph (a) death-benefit rule is used directly, without a needed definition link."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "‘Shall not exceed’ and ‘ne peut dépasser’ both state a cap."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-57-1.2",
+      "provision": "57(1.2)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines a special death-benefit amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act sets the benefit payable to the estate or succession."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The $5,000 special case and all four statutory gates are retained."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Death date, s. 44 entitlement, no prior pension receipt and no survivor pension are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "$5,000 matches the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The fixed amount matches the provision."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Despite subsection (1)’ displaces both encoded paragraph outcomes."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The provision's s. 44 eligibility cross-references remain named gaps outside this block."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The amount and cumulative statutory gates agree in both versions."
+      },
+      "gapCalls": [
+        {
+          "what": "The s. 44(1)(c) and (d) eligibility tests are outside this amount provision.",
+          "where": "CPP survivor entitlement block, s. 44(1)",
+          "fields": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-57-2-A",
+      "provision": "57(2)(a)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the pension amount used in the death-benefit calculation."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act calculates the contributor's amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It preserves the pre-1987 rule and pre-1976 ratio adjustment."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Death, pension payable for the death month and contributory-period date are covered."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric constant occurs in this branch."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Multiplication by the contributory-month ratio implements the stated ratio."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The paragraph states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No other encoded definition is needed for this branch."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The dates, payment-month trigger and ratio agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-57-2-B",
+      "provision": "57(2)(b)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the alternative pension amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the amount for the death-benefit calculation."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The 25% measure and modifications to ss. 46–53 are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Pre-1987 death, no pension in death month and the modified calculation are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The 25% amount matches the provision."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Twenty-five percent of average monthly pensionable earnings matches the clause."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Each excluded subsection, read-as provision and subject-to range has an edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No separate in-block definition link is needed for the external earnings calculation."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The exclusions, read-as text and 25% amount agree."
+      },
+      "gapCalls": [
+        {
+          "what": "The contents of external ss. 46–53 and Regulations are not encoded here.",
+          "where": "CPP retirement and contribution blocks; Canada Pension Plan Regulations",
+          "fields": "statement, conditions, overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-57-2-C-i",
+      "provision": "57(2)(c)(i)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines an amount for paragraph 57(1)(a)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the contributor's amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It states the 25% amount for a death-month without a retirement pension."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Post-1986 death and no pension in the death month are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The 25% rate matches the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The rate applied to s. 57(3) average earnings matches the clause."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This subparagraph states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Average monthly earnings are linked to s. 57(3)."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The no-pension trigger and 25% calculation agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-57-2-C-ii",
+      "provision": "57(2)(c)(ii)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the indexed amount for paragraph 57(1)(a)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the contributor's amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It retains the 25% calculation, index ratio and former-limit treatment."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "A pension payable in the death month and pre-1974 index treatment are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Twenty-five percent and 1.02 are carried in the record."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The indexed 25% amount is represented as the product of the ratio."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The ‘as if ... had not been subject’ wording describes the historic index input, not an operative override edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The average earnings rule is linked; historic index material remains an identified gap."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions direct the same pre-1974 index calculation."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-57-3",
+      "provision": "57(3)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines average monthly pensionable earnings."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the contributor's average."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Division, greater divisor and both s. 51 cases are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The 36-month minimum divisor and pension-payable alternatives are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Thirty-six matches the minimum divisor."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Variable division is explicitly identified as prose formula debt."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The rule has the subject-to edges to ss. 48(2)–(4), but no deeming edge for ‘section 51 applies but the reference therein ... shall be read as a reference to the year in which the contributor died’. Target 51 is missing."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No in-block link is needed for the external earnings input."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The division rule and s. 51 alternatives agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-1-A",
+      "provision": "58(1)(a)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the pre-2019 survivor-pension amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the survivor's benefit amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Flat-rate, earnings-related amount, age reductions and exceptions are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Age, other retirement pension, date and both reduction triggers are carried."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Age 65, age 45, 37.5% and 1/120 match the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The formula reduces the whole basic amount and floors it at zero, consistent with an amount payable."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Subject to this section’ points to the section's other calculation rules."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The flat rate and three contributor-portion components are linked."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English says ‘a survivor with dependent children’; French says ‘un survivant avec enfant à charge’. The singular French noun is generic in this class context, so both cover a survivor with one or more dependent children."
+      },
+      "gapCalls": [
+        {
+          "what": "Survivor and disability status are defined outside this block.",
+          "where": "CPP s. 42 and entitlement block",
+          "fields": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-1-A.1",
+      "provision": "58(1)(a.1)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the post-2018 amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the survivor's pension amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Flat-rate and 37.5% components and post-2018 scope are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Age, no other retirement pension and month after 2018 are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Age 65 and 37.5% match the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The formula adds the flat-rate and 37.5% components."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subject-to edge matches the opening words."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The flat rate and contributor-portion rules are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The post-2018 calculation agrees."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-1-B",
+      "provision": "58(1)(b)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the 65-and-over amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the survivor's pension amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It gives 60% of the three stated contributor portions."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Age 65 and absence of a payable retirement pension are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Age 65 and 60% match the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The formula applies 60% to the three portions in aggregate."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subject-to edge matches the opening words."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Each contributor portion is linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The age and 60% calculation agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-1.1-A",
+      "provision": "58(1.1)(a)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the 1986 flat-rate amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act establishes the rate."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The year and dollar amount are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The 1986 year condition is stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "$91.06 matches ninety-one dollars and six cents."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The literal amount matches the provision."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This definition states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No other in-block definition is required."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The amount and 1986 reference agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-1.1-B",
+      "provision": "58(1.1)(b)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines later-year flat-rate indexing."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the indexed amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Prior-year amount and pension-index ratio are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "1987 and subsequent years are covered."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric constant is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The formula multiplies the prior-year amount by the index ratio."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This definition states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The indexed prior-year amount is an external prior-period input."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The annual index method agrees."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-2-A",
+      "provision": "58(2)(a)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the combined pension amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the survivor's benefit amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The aggregate and each base/additional component are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Joint entitlement, age, start date and own-portion calculation are carried."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Age, 37.5%, 40%, 25% and 1/12 match the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The nested aggregates, lesser/greater comparisons and top-up match the clause."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The text repeatedly says ‘without regard to subsections 46(3) to (6)’ and also ‘46(3.1) to (6)’. Missing exception edges must cover the union of targets 46(3), 46(3.1), 46(4), 46(5), 46(6); 46(5) is encoded here."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The flat-rate, contributor portions and survivor-qualification rules are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The calculations and exclusion ranges agree in both versions."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-2-B",
+      "provision": "58(2)(b)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the pre-1998 combined pension amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the survivor's benefit amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Flat-rate and lesser/top-up calculation are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Joint entitlement, age and pre-1998 start date are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "65, 37.5%, 25%, 1/12 and the two preceding years are carried."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The lesser of 37.5% and the top-up amount matches the clause."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "‘Calculated without regard to subsections 46(3) to (6)’ excludes targets 46(3), 46(4), 46(5), 46(6). No exception edges are present; 46(5) is encoded here."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The flat-rate, contributor-portion and qualification rules are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The calculation and exclusions agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-2-C",
+      "provision": "58(2)(c)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the post-1997 amount for the specified age and birth cohort."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the survivor's benefit amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It preserves the birth-date gate and three component calculations."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Joint entitlement, age, birth date and commencement date are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "65, 1932, 60%, 40%, 25% and 1/12 match the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The three components and top-up comparator match the clause."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The text excludes 46(3) to (6) and 46(3.1) to (6). Missing exception edges must cover targets 46(3), 46(3.1), 46(4), 46(5), 46(6); 46(5) is encoded here."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The contributor portions and survivor-qualification rule are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The cohort gates, exclusions and calculations agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-2-D",
+      "provision": "58(2)(d)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the residual combined pension amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the survivor's benefit amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The residual case and three aggregate components are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Joint entitlement, residual scope and own base portion calculation are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "60%, 25%, 1/12 and the two preceding years match the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The lesser top-up and 60% additional portions match the clause."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The text says the survivor's portion is ‘without regard to subsections 46(3) to (6)’. Missing exception edges must cover 46(3), 46(4), 46(5), 46(6); 46(5) is encoded here."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The qualification and contributor-portion rules are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The residual calculation and exclusion agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-3",
+      "provision": "58(3)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the contributor pension portion used in s. 58."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the portion."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The source amount, events and index ratio are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The month and index-year ratio limits are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Age 65 matches the event in paragraph (b)."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Multiplication by the month-to-death index ratio matches the text."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The four s. 57(2) amount branches and s. 58(4) treatment are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The events and index ratio agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-3.1",
+      "provision": "58(3.1)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the indexed first additional portion."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the contributor pension portion."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The s. 58(3.2) amount and event-month index ratio are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The event-month condition is stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate numeric constant appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The amount is multiplied by the stated index ratio."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This subsection states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Both s. 58(3.2) amount alternatives are linked."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English says ‘paragraphs 3(a) to (e)’ without subsection parentheses; French says ‘aux alinéas (3)a) à e)’. The subsection context makes the referent s. 58(3)(a)–(e), as stated in the rule."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-3.2-A",
+      "provision": "58(3.2)(a)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This branch defines the first additional amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The no-pension and 8.33% calculation are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "No retirement pension in death month is stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "8.33% matches the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The percentage is applied to first additional monthly pensionable earnings."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This branch states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The first additional earnings definition is linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The trigger and percentage agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-3.2-B",
+      "provision": "58(3.2)(b)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This branch defines the first additional amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The pension-payable case and index multiplier are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "A retirement pension payable in death month is stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "8.33% matches the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The percentage amount is multiplied by the pension-index ratio."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This branch states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The first additional earnings definition is linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The trigger and calculation agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-3.3",
+      "provision": "58(3.3)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines the first additional earnings input."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act specifies its calculation."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Section 48.1 and s. 51 year treatment are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The two death-month pension cases are distinguished."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric constant appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The source supplies no standalone typed formula; prose states the statutory calculation."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The death-month branch says s. 51 ‘is to be read as a reference to the year in which the contributor died’. A deeming edge to 51 is absent."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The external s. 48.1 calculation is named as a gap, not an in-block link."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The reference and year substitution agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-3.4",
+      "provision": "58(3.4)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This clause defines the indexed second additional portion."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the portion."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The s. 58(3.5) amount and event-month ratio are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The event-month condition is stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate numeric constant appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The formula multiplies the amount by the index ratio."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This subsection states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Both s. 58(3.5) alternatives are linked."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English says ‘paragraphs 3(a) to (e)’ without subsection parentheses; French says ‘aux alinéas (3)a) à e)’. The subsection context makes the referent s. 58(3)(a)–(e), as stated in the rule."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-3.5-A",
+      "provision": "58(3.5)(a)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This branch defines the second additional amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The no-pension and 33.33% calculation are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "No pension payable for death month is stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "33.33% matches the printed percentage."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The rate is applied to second additional earnings."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This branch states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The second additional earnings definition is linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The trigger and amount agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-3.5-B",
+      "provision": "58(3.5)(b)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This branch defines the second additional amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The pension-payable case and index ratio are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "A retirement pension payable in death month is stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "33.33% matches the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The percentage amount is multiplied by the index ratio."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This branch states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The second additional earnings definition is linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The trigger and calculation agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-3.6",
+      "provision": "58(3.6)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines second additional earnings."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act specifies its calculation."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Section 48.2 and s. 51 year treatment are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Both death-month pension cases are distinguished."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric constant appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The source gives a prose calculation and no standalone typed formula."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The death-month branch says s. 51 ‘is to be read as a reference to the year in which the contributor died’. A deeming edge to 51 is absent."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The external s. 48.2 calculation is identified in the statement."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The reference and year substitution agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-4",
+      "provision": "58(4)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines historic index treatment."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act states the calculation rule."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The pre-1974 death and later commencement treatment are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Death before 1974 and pension beginning after 1973 are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The historic 1.02 ratio is recorded."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection changes the ratio input; it does not set a typed formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘As if ... had not been subject to the limitation’ specifies the historic index input rather than displacing an operative rule."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No in-block link is needed."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The historic limitation and dates agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-5",
+      "provision": "58(5)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection prescribes how a pension input is calculated."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act directs the calculation of the survivor's retirement pension."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The age and employment-earnings provincial-plan adjustments are described."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The calculation is tied to subsection 58(2) and the provincial-plan pension."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Age 65 matches the statutory phrase."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The provision modifies a calculation input and sets no standalone formula."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The text requires calculation ‘without regard to any provision of the provincial pension plan’ that reduces pensions after 65 or bars payment because of employment earnings. An exception edge to those external provisions is missing."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The provision's provincial-plan context is stated directly."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions exclude the same provincial-plan restrictions."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-6",
+      "provision": "58(6)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines the combined disability amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act sets the amount of disability pension payable to the survivor."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Joint entitlement, date trigger, survivor amount and all three aggregate components are retained."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Both pensions payable, post-1997 date and applicable year are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "60%, 75%, 25% and 1/12 match the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The excess, greater/lesser branches and survivor-pension subtraction match the provision's equality."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subject-to edge points to subsection (6.1)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The survivor qualification and flat-rate/age-pension calculations are linked."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English opens ‘Subject to subsection (6.1)’; French does not repeat that phrase. French s. 58(6.1) applies when subsection (6) applies and supplies the lower-amount exception, so the cross-reading still subordinates s. 58(6) to (6.1)."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-6.1",
+      "provision": "58(6.1)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines the exceptional disability amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the disability pension amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The s. 58(6) trigger, comparison and subtraction are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The combined amount below the standalone amount is the stated trigger."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric constant appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Standalone disability pension less survivor pension matches the text."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The relation is carried by s. 58(6)'s subject-to edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No in-block definition link is needed."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The condition and subtraction direction agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-6.2",
+      "provision": "58(6.2)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines the alternate combined amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act sets the disability pension amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The fallback trigger and amount formula are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Both pensions payable and s. 58(6) inapplicability are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "25%, 1/12 and the two preceding years are carried."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Greater flat rate and capped earnings sum less survivor pension match the text."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The exception edge points to subsection (6), which does not apply."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The survivor qualification and flat-rate inputs are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The alternate trigger and formula agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-7",
+      "provision": "58(7)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This is a discretionary authority granted to the Minister."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister is the authorized decision-maker."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Discretion, prescribed circumstances, written request, advantage opinion and combined cap are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Each statutory prerequisite and the maximum combined payment are listed."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No independent numeric amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The Act says ‘in a manner similar to’ s. 58(6), so the record correctly keeps it in prose."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Notwithstanding subsection (6)’ points to s. 58(6)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No additional in-block definition link is required."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The discretion, request and cap agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed circumstances and applicant are set by regulations/other CPP provisions.",
+          "where": "Canada Pension Plan Regulations and s. 2 definitions",
+          "fields": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-8",
+      "provision": "58(8)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines the combined survivor/provincial disability amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the survivor pension amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Agreement exception, date trigger and substitution of provincial components are retained."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Both pensions, post-1997 date and agreement exception are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "60%, 75%, 25% and 1/12 match the text."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The analogous aggregate less provincial disability pension matches the equality."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The s. 80 agreement exception is recorded."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The survivor qualification and flat-rate inputs are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The agreement exception and provincial components agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-8.1",
+      "provision": "58(8.1)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines the alternate provincial-plan amount."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act sets the survivor pension amount."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The s. 58(8) fallback and aggregate amount are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Both pensions, s. 58(8) inapplicability and agreement exception are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "25%, 1/12 and the two preceding years match."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The excess top-up and subtraction of provincial disability pension match the text."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Edges cover both the agreement exception and s. 58(8) exception."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The survivor qualification and flat-rate inputs are linked."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The fallback and amount formula agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-58-9",
+      "provision": "58(9)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines when survivor qualification begins."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act fixes the qualification month."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The month after first meeting s. 44(1) criteria is stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "No additional condition is stated in subsection (9)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "One month follows directly from the statutory wording."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "This is a timing definition without a separate typed formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "This subsection states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The s. 44(1) criteria are an external entitlement dependency, identified in the block closure."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The qualification month follows the same criteria in both versions."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-70.1-9",
+      "provision": "70.1(9)",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "This subsection defines minimum pension amounts after reinstatement."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act determines the disability and survivor pension amounts."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The reinstatement, survivor pension, prior-month floor and annual adjustment are stated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Reinstatement and prior-month baseline are carried."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric constant appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The greater operation applies the adjusted earlier minimum to each pension amount."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Edges record ‘Despite subsection (7)’ and ‘subject to any division ... under sections 55 to 55.3’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The referenced division provisions are named as an external CPP dependency."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English says “the amount that was payable” (singular) for both pension amounts; French says “ceux qui devaient être payés” (“those amounts”). The two pension amounts are each measured against the corresponding earlier payment, so the draft’s generic formula applies separately to each."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the s. 70.1(9) floor use one prior amount or a separate prior amount for each pension?",
+          "readingA": "The English singular ‘the amount that was payable’ may supply one earlier reference amount for both the reinstated disability pension and survivor pension.",
+          "readingB": "The two pension amounts are each compared with the corresponding amount previously payable; the French uses the plural ‘ceux’ (‘those amounts’).",
+          "basis": "EN: ‘the basic monthly amount of a reinstated disability pension, and the monthly amount of any survivor’s pension ... are not less than the amount that was payable’; FR: ‘le montant mensuel de base ... et le montant mensuel ... ne peuvent être inférieurs à ceux qui devaient être payés’. ",
+          "resolution": "The French plural and the parallel reference to two pension amounts support the draft’s pension-specific prior amount input; the generic formula can be applied once to each amount."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedMenu": [
+    {
+      "item": "French version",
+      "status": "checked"
+    },
+    {
+      "item": "case law",
+      "status": "not checked"
+    },
+    {
+      "item": "guidance divergence",
+      "status": "not checked"
+    },
+    {
+      "item": "provisions outside the closure",
+      "status": "not checked"
+    },
+    {
+      "item": "versions after the pinned date",
+      "status": "not checked"
+    }
+  ],
+  "prior_run_comparison": {
+    "agreement": "2026-12-14 Gemini: all seven missing-overrides fields on CPP-57-3, CPP-58-3.3, CPP-58-3.6, and CPP-58-2-A through -D are sustained; its five bilingual divergence locations are sustained, with CPP-70.1-9 a sixth shared-meaning divergence here. 2026-12-13 Gemini: the CPP-46-5 formula and overrides findings and missing-overrides findings on CPP-57-3, CPP-58-2-A through -D, CPP-58-3.3, CPP-58-3.6, and CPP-58-5 are sustained.",
+    "additional_findings": "Against 2026-12-14 Gemini, this run additionally finds s. 46(5) adjustment-factor edges to 46(3), 46(3.1), and 46(4), and the s. 58(5) exception edge for provincial-plan provisions; it also contests the s. 46(5) formula floor. Against 2026-12-13 Gemini, 22 field calls are not sustained: CPP-57-1.1 defLinks; CPP-57-2-C-ii overrides; CPP-58-1-A conditions and formula; CPP-58-2-A, -B, -C, and -D formula; CPP-58-2-D statement; CPP-58-3 statement; CPP-58-3.1 and -3.4 defLinks; CPP-58-4 overrides; and CPP-58-6, -6.2, -8, and -8.1 formula and overrides. In particular, the earlier ranges' alleged s. 45(2) deeming edges are not found necessary here. The isolated same-runner statutory re-reading confirms the CPP-46-5 floor remains contestable; it is not a Layer 6 adjudication."
+  },
+  "applicable_error_patterns": [
+    {
+      "pattern": 18,
+      "applies": "Missing exception/deeming edges on CPP-46-5, CPP-57-3, CPP-58-3.3 and CPP-58-3.6."
+    },
+    {
+      "pattern": 52,
+      "applies": "CPP-58-2(a)–(d): omitted encoded s. 46(5) target and remaining subsections in the stated ranges."
+    },
+    {
+      "pattern": 54,
+      "applies": "CPP-58-5: the external provincial-plan provisions named by the composite “without regard” phrase have no exception edge."
+    }
+  ],
+  "registry_source_main_commit": "1a191e60"
+}

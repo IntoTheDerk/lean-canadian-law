@@ -121,4 +121,3 @@ theorem boundary_ITA_44_1_PD_1 : amountEq (evalExpr [("ghRatio", ⟨100000, 1⟩
 -- ITA-44.1-2 (44.1(2)): 2 cases
 theorem boundary_ITA_44_1_2_0 : amountEq (evalExpr [("capitalGain", ⟨0, 1⟩), ("permittedDeferral", ⟨0, 1⟩)] (rule_ITA_44_1_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_44_1_2_1 : amountEq (evalExpr [("capitalGain", ⟨100000, 1⟩), ("permittedDeferral", ⟨100000, 1⟩)] (rule_ITA_44_1_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

@@ -211,4 +211,3 @@ theorem boundary_ITA_108_1_ETCG_1 : amountEq (evalExpr [("trustAnnualGainsLimit"
 -- ITA-108-3 (108(3)): 2 cases
 theorem boundary_ITA_108_3_0 : amountEq (evalExpr [("trustLawIncome", ⟨0, 1⟩), ("excludedNonTaxableDividends", ⟨0, 1⟩)] (rule_ITA_108_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_108_3_1 : amountEq (evalExpr [("trustLawIncome", ⟨100000, 1⟩), ("excludedNonTaxableDividends", ⟨100000, 1⟩)] (rule_ITA_108_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

@@ -61,6 +61,8 @@ def main():
            counts["faults"]["duplicates"])
     expect("divergences", len(rows("divergences.csv")),
            counts["divergences"])
+    expect("historical differences", len(rows("historical-differences.csv")),
+           counts["historicalDifferences"])
     expect("tagging gaps", len(rows("tagging-gaps.csv")),
            counts["taggingGaps"])
     block = rows("block-refs.csv")

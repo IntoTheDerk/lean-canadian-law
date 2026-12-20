@@ -20,14 +20,25 @@ trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/out/CaLaw" "$TMP/out/Gen" "$TMP/out/results"
 python3 tools/generate.py parse --cache "$TMP/cache.json" >/dev/null
 python3 tools/generate.py emit --cache "$TMP/cache.json" --out "$TMP/out" >/dev/null
+# Older releases keep instrument definitions inline. Compare their exact
+# Lean terms in the generator's split layout without editing the checkout.
+reference=.
+if [ ! -d CaLaw/Acts ] && [ ! -d CaLaw/Regs ]; then
+  reference="$TMP/reference"
+  mkdir -p "$reference/CaLaw"
+  cp -R Gen "$reference/Gen"
+  cp CaLaw/Index.lean "$reference/CaLaw/"
+  ln -s "$PWD/results" "$reference/results"
+  python3 tools/generate.py split --out "$reference"
+fi
 fail=0
 checked=0
 for f in $(cd "$TMP/out" && find Gen results CaLaw/Acts CaLaw/Regs -type f | sort | grep -v '^results/counts.json$') CaLaw/Index.lean; do
   checked=$((checked + 1))
-  if [ ! -f "$f" ]; then
+  if [ ! -f "$reference/$f" ]; then
     echo "MISSING in committed tree: $f"
     fail=1
-  elif ! diff -q "$f" "$TMP/out/$f" >/dev/null; then
+  elif ! diff -q "$reference/$f" "$TMP/out/$f" >/dev/null; then
     echo "DIFFERS: $f"
     fail=1
   fi
@@ -55,7 +66,7 @@ PYEOF
 then
   fail=1
 fi
-for f in $(find Gen results CaLaw/Acts CaLaw/Regs -type f | sort); do
+for f in $(find Gen results -type f | sort); do
   if [ ! -f "$TMP/out/$f" ]; then
     echo "note: $f is not a generator output (a later tool owns it)"
   fi

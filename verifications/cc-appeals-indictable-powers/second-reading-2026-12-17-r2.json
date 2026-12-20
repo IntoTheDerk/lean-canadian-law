@@ -1,0 +1,102 @@
+{
+  "scope": "Round 2 second reading of 12 rules in cc-appeals-indictable-powers: CC-686-1-d, CC-686-4-b-ii, CC-686-5-b, CC-686-5-d, CC-686-5.01-b, CC-686-5.01-d, CC-687-1-a, CC-687-1-b, CC-688-2-a, CC-688-2-b, CC-688-2-c, CC-688-4 (Criminal Code ss. 686-688, English and French).",
+  "rules_judged": 12,
+  "fields_judged": 108,
+  "findings": [
+    {
+      "id": "CC-686-4-b-ii",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The statement records that the French text has no equivalent of \"but for the error in law\", but the affected condition (\"in the opinion of the court of appeal the accused should have been found guilty of the offence but for the error in law\") carries the English-only limb with no record of the divergence. The brief (error patterns 24 and 76) requires the difference to be recorded in the statement AND the affected condition.",
+      "suggested_fix": "Append to the third condition: \"(English text; the French text says only the offence of which, in the court's opinion, the accused should have been found guilty; the English limit is kept as the meaning both texts share)\"."
+    },
+    {
+      "id": "CC-686-5-b",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The subjectTo edge targets \"686(5.01)\", which no rule in the slice carries as its provision, so targetEncoded is computed false and the edge reads as a gap outside the slice. Subsection (5.01) is in this block, encoded paragraph by paragraph as 686(5.01)(a) to (d). Error pattern 52: each encoded provision within the named target needs its edge, or the graph never connects (5) to the Nunavut rules that displace it. The same defect sits on the context siblings CC-686-5-a and CC-686-5-c.",
+      "suggested_fix": "Replace the single edge with subjectTo edges to 686(5.01)(a), 686(5.01)(b), 686(5.01)(c) and 686(5.01)(d) (words \"Subject to subsection (5.01)\" on each, full note on the first, empty notes on the rest), or at minimum add an edge to the parallel paragraph 686(5.01)(b) so the link resolves as encoded. Apply the same fix to CC-686-5-a, -5-c and -5-d."
+    },
+    {
+      "id": "CC-686-5-d",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "Same as CC-686-5-b: the subjectTo edge targets \"686(5.01)\", which resolves as unencoded although subsection (5.01) is encoded in this block as 686(5.01)(a) to (d) (error pattern 52). The notwithstanding edge to 686(5)(a) is right.",
+      "suggested_fix": "Keep the notwithstanding edge; replace the subjectTo edge with edges to 686(5.01)(a) to (d) (or at least to the parallel 686(5.01)(d)), words \"Subject to subsection (5.01)\"."
+    },
+    {
+      "id": "CC-686-5.01-b",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement puts in quotation marks French words that are not in the French text: it says the French reads \"sauf ordonnance contraire de la Cour d'appel du Nunavut\", but s. 686(5.01)(b) in French reads \"sauf ordonnance contraire de la cour d'appel\" (lower case, no \"du Nunavut\"). The substance of the recorded divergence (French: unless the court orders otherwise; English: unless it directs the original judge) is right and the narrower English reading is the correct shared meaning, but a recorded bilingual divergence must quote the other text accurately (error pattern 25 spirit: verify every cited text).",
+      "suggested_fix": "Change the quoted French to \"sauf ordonnance contraire de la cour d'appel\" (the court being the Cour d'appel du Nunavut named in the (5.01) chapeau)."
+    },
+    {
+      "id": "CC-686-5.01-b",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The bilingual divergence is recorded in the statement only. The affected condition (\"the Court of Appeal of Nunavut has not directed that the new trial be held before the judge who tried the accused in the first instance\") follows the English text with no record that the French says \"sauf ordonnance contraire\" (any contrary order). The brief requires the record in the affected condition too.",
+      "suggested_fix": "Append to the fourth condition: \"(English text; the French says unless the court of appeal orders otherwise; the English direction is kept as the meaning both texts share)\"."
+    },
+    {
+      "id": "CC-686-5.01-d",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "Same misquotation: the French of s. 686(5.01)(d) reads \"sauf ordonnance contraire de la Cour d'appel\" (no \"du Nunavut\"), not \"sauf ordonnance contraire de la Cour d'appel du Nunavut\" as the statement quotes it. The divergence itself and the choice of the narrower English reading are right.",
+      "suggested_fix": "Change the quoted French to \"sauf ordonnance contraire de la Cour d'appel\"."
+    },
+    {
+      "id": "CC-686-5.01-d",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "As for CC-686-5.01-b: the condition on the Court of Appeal of Nunavut's direction to the original judge carries the English reading without recording the French \"sauf ordonnance contraire\"; the brief requires the divergence to be recorded in the affected condition as well as the statement.",
+      "suggested_fix": "Append to the fourth condition: \"(English text; the French says unless the Court of Appeal orders otherwise; the English direction is kept as the meaning both texts share)\"."
+    },
+    {
+      "id": "CC-687-1-a",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The power is limited by an extent limit in the paragraph's own text: the sentence may be varied only \"within the limits prescribed by law for the offence of which the accused was convicted\" (French: \"dans les limites prescrites par la loi pour l'infraction dont l'accusé a été déclaré coupable\"). The contract says conditions include extent limits, and error pattern 32 says a limit described only in the statement is missing from the structured field. The conditions list carries only \"an appeal is taken against sentence\". Secondary (defensible either way): whether the chapeau's \"unless the sentence is one fixed by law\" reaches the variation power as well as the duty to consider fitness; the grammar ties it to the duty (CC-687-1), so leaving it off is acceptable, but a sentence fixed by law leaves no room to vary in any case.",
+      "suggested_fix": "Add the condition \"the sentence as varied is within the limits prescribed by law for the offence of which the accused was convicted\"."
+    },
+    {
+      "id": "CC-688-2-a",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Parallel-branch check (error pattern 27): the sibling rules carry the proceeding as a condition (\"the proceeding is an application for leave to appeal\", \"the proceedings are preliminary or incidental to an appeal\"), but this rule's conditions do not say the proceeding is the hearing of the appeal; only the statement does. The ground condition (question of law alone) is present, so the rule is still readable.",
+      "suggested_fix": "Add the condition \"the proceeding is the hearing of the appeal\"."
+    },
+    {
+      "id": "CC-688-2-b",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The exception edge targets 688(1) with the note \"Cuts back the s. 688(1) entitlement\", but s. 688(1) entitles an appellant in custody to be present only \"at the hearing of the appeal\"; it confers no entitlement to be present on an application for leave to appeal. The edge is supported by s. 688(1)'s \"Subject to subsection (2)\" and is the only in-block target, so it is acceptable, but the note overstates what it cuts back.",
+      "suggested_fix": "Keep the edge; amend the note: \"s. 688(1) is made subject to s. 688(2); s. 688(1) itself covers only the hearing of the appeal, so this paragraph denies presence at a proceeding that s. 688(1) does not reach.\""
+    },
+    {
+      "id": "CC-688-2-c",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "As for CC-688-2-b: s. 688(1) gives no entitlement to be present at proceedings preliminary or incidental to an appeal, so the note \"Cuts back the s. 688(1) entitlement\" overstates the edge; the edge itself is supported by s. 688(1)'s \"Subject to subsection (2)\".",
+      "suggested_fix": "Keep the edge; amend the note as suggested for CC-688-2-b."
+    },
+    {
+      "id": "CC-688-4",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The notwithstanding edge's target is a fact, not a rule, which the contract allows as an unencoded target. Its wording, \"the appellant's absence from the hearing\", adds \"from the hearing\", which the text does not say (English \"notwithstanding that the appellant is not present\"; French \"même si l'appelant n'est pas présent\").",
+      "suggested_fix": "Change the target to \"the appellant's absence\" (or \"the appellant not being present\")."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 686(4)(b)(ii): French has no equivalent of \"but for the error in law\"; correctly recorded in the statement and the English limit kept as the shared (narrower) meaning; the condition still needs the record (finding above).",
+    "s. 686(5.01)(b) and (d): French says \"sauf ordonnance contraire de la cour d'appel\" / \"de la Cour d'appel\" (any contrary order), English says unless the Court of Appeal of Nunavut directs the new trial be held before the original judge. Divergence recorded and the narrower English reading kept, which is right; the quoted French in both statements wrongly adds \"du Nunavut\" (findings above).",
+    "s. 686(5.01) chapeau: French opens with \"S'agissant de procédures criminelles au Nunavut,\" which has no English counterpart. The meaning is the same in substance (only the Court of Appeal of Nunavut hears such appeals), so no rule is wrong, but under error pattern 76 a one-line record in CC-686-5.01-b and -d (and the context siblings -a and -c) would be prudent.",
+    "s. 686(5)(b) and (d): French matches English, including the direction to the judge who tried the accused at first instance; no divergence.",
+    "s. 686(5.01)(d): English \"indictable offence\" and French \"acte criminel\" agree; both, unlike s. 686(5)(d), omit \"made by a provincial court judge\", and the rule correctly omits it.",
+    "s. 688(2): in both texts the \"unless rules of court provide ... / à moins que les règles de cour ...\" clause trails paragraph (c) (in French it follows c) after the semicolons closing a) and b)). Reading it as reaching all three paragraphs, as CC-688-2-a to -c and CC-688-2-LEAVE do, is the accepted reading; noted only so the choice is visible.",
+    "s. 687(1)(a)-(b), s. 688(4), s. 686(1)(d): French and English agree."
+  ],
+  "summary": "12 rules, 108 fields judged. 8 wrong, 4 defensible, all others right. Kinds, actors, quotes (all verbatim, no marginal-note crossings), amounts, formulas (none expected) and defLinks (none expected) are right for every rule. Wrong: (1) CC-686-4-b-ii, CC-686-5.01-b and CC-686-5.01-d record their bilingual divergence in the statement but not in the affected condition, as the brief requires; (2) CC-686-5.01-b and -d statements misquote the French as \"sauf ordonnance contraire de la Cour d'appel du Nunavut\" when the French text has no \"du Nunavut\"; (3) CC-686-5-b and -5-d carry a subjectTo edge to \"686(5.01)\", which resolves unencoded although (5.01) is encoded in the block as paragraphs (a) to (d) (error pattern 52; same on context siblings -5-a and -5-c); (4) CC-687-1-a omits the \"within the limits prescribed by law for the offence\" extent limit from its conditions. Defensible: CC-688-2-a lacks the hearing-of-the-appeal proceeding condition its siblings carry; CC-688-2-b and -c edge notes overstate s. 688(1), which covers only the hearing; CC-688-4 edge target adds \"from the hearing\". No coverage gaps in scope."
+}

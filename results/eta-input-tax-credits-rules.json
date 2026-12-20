@@ -36,7 +36,7 @@
   "section": "123",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In section 121, Part IX and Schedules V to X, “basic tax content” at a particular time of property of a person means, under paragraph (a) (except where paragraph (b) applies for property brought into a participating province), (A - B) × C, where A is the total of (i) tax payable on last acquisition/importation, (ii) tax payable on subsequent improvements, (iii) notional s. 165 tax absent s. 153(4)/167/167.11/exclusive commercial use, (iv) notional ss. 218/218.1/Div. IV.1 tax absent exclusive commercial use, and (v) SLFI D × E × F / G adjustments; B is the total of exempt tax, SLFI provincial tax under s. 165(2)/212.1, and non-ITC rebates/refunds/remissions recoverable (or that would have been recoverable if acquired exclusively for non-commercial activities); and C is the lesser of 1 and the ratio H/I (FMV at the particular time divided by total original consideration/s. 215 value plus subsequent improvement consideration/value). Note: the ratio H/I is passed as variable fmvToCostRatio because Expr does not divide by a variable.",
+  "statement": "In section 121, Part IX and Schedules V to X, “basic tax content” at a particular time of property of a person means, under paragraph (a) (except where paragraph (b) applies for property brought into a participating province), (A - B) × C (floored at nil by section 125), where A is the total of (i) tax payable on last acquisition/importation, (ii) tax payable on subsequent improvements, (iii) notional s. 165 tax absent s. 153(4)/167/167.11/exclusive commercial use, (iv) notional ss. 218/218.1/Div. IV.1 tax absent exclusive commercial use, and (v) SLFI D × E × F / G adjustments; B is the total of exempt tax, SLFI provincial tax under s. 165(2)/212.1, and non-ITC rebates/refunds/remissions recoverable (or that would have been recoverable if acquired exclusively for non-commercial activities); and C is the lesser of 1 and the ratio H/I (FMV at the particular time divided by total original consideration/s. 215 value plus subsequent improvement consideration/value). Note: the ratio H/I is passed as variable fmvToCostRatio because Expr does not divide by a variable.",
   "conditions": [
    "except where paragraph (b) applies (property brought into a participating province under s. 220.05)",
    "A = sum of (i)-(v): actual tax on last acquisition/importation and improvements, notional s. 165 and ss. 218/218.1/Div. IV.1 tax, plus SLFI D × E × F / G amounts",
@@ -54,24 +54,31 @@
   ],
   "quote": "basic tax content , at a particular time, of property of a person means (a) except where paragraph (b) applies, the amount determined by the formula (A - B) × C",
   "formula": {
-   "mul": [
+   "greater": [
     {
-     "sub": [
-      {
-       "var": "btcTaxTotalA"
-      },
-      {
-       "var": "btcRecoverableB"
-      }
-     ]
+     "lit": "0"
     },
     {
-     "lesser": [
+     "mul": [
       {
-       "lit": "1"
+       "sub": [
+        {
+         "var": "btcTaxTotalA"
+        },
+        {
+         "var": "btcRecoverableB"
+        }
+       ]
       },
       {
-       "var": "fmvToCostRatio"
+       "lesser": [
+        {
+         "lit": "1"
+        },
+        {
+         "var": "fmvToCostRatio"
+        }
+       ]
       }
      ]
     }
@@ -381,7 +388,7 @@
   "section": "123",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In section 121, Part IX and Schedules V to X, under paragraph (b) of “basic tax content”, if the person brought the property into a participating province from another province in circumstances where s. 220.05 tax was payable (or would have been payable absent exclusive commercial use or statutory exemption), the basic tax content is (J - K) × L, where J is the total of (i) basic tax content under paragraph (a) immediately before bringing in, (ii) s. 220.05 tax on bringing in, (iii) tax on post-bringing-in improvements, (iv)-(v) notional s. 165/220.05/218/218.1/Div. IV.1 tax on the property or improvements, and (vi) SLFI M × N × O / P amounts; K is the total of exempt tax, SLFI s. 165(2)/212.1 tax, and recoverable non-ITC rebates/refunds/remissions; and L is lesser(1, Q/R) (FMV divided by s. 220.05/220.06/220.07 value plus post-bringing-in improvements). Note: Q/R is passed as variable fmvToValueRatio because Expr does not divide by a variable.",
+  "statement": "In section 121, Part IX and Schedules V to X, under paragraph (b) of “basic tax content”, if the person brought the property into a participating province from another province in circumstances where s. 220.05 tax was payable (or would have been payable absent exclusive commercial use or statutory exemption), the basic tax content is (J - K) × L (floored at nil by section 125), where J is the total of (i) basic tax content under paragraph (a) immediately before bringing in, (ii) s. 220.05 tax on bringing in, (iii) tax on post-bringing-in improvements, (iv)-(v) notional s. 165/220.05/218/218.1/Div. IV.1 tax on the property or improvements, and (vi) SLFI M × N × O / P amounts; K is the total of exempt tax, SLFI s. 165(2)/212.1 tax, and recoverable non-ITC rebates/refunds/remissions; and L is lesser(1, Q/R) (FMV divided by s. 220.05/220.06/220.07 value plus post-bringing-in improvements). Note: Q/R is passed as variable fmvToValueRatio because Expr does not divide by a variable.",
   "conditions": [
    "applies if property was brought into a participating province from another province where s. 220.05 tax was payable (or would have been absent exclusive commercial use or statutory exemption)",
    "J includes prior paragraph (a) basic tax content plus s. 220.05 tax, post-entry improvement tax, notional tax, and SLFI M × N × O / P amounts",
@@ -391,24 +398,31 @@
   "overrides": [],
   "quote": "if the person brought the property into a participating province from another province for consumption, use or supply in the participating province in circumstances in which the person was required to pay tax in respect of the property under section 220.05",
   "formula": {
-   "mul": [
+   "greater": [
     {
-     "sub": [
-      {
-       "var": "btcProvTotalJ"
-      },
-      {
-       "var": "btcProvRecoverableK"
-      }
-     ]
+     "lit": "0"
     },
     {
-     "lesser": [
+     "mul": [
       {
-       "lit": "1"
+       "sub": [
+        {
+         "var": "btcProvTotalJ"
+        },
+        {
+         "var": "btcProvRecoverableK"
+        }
+       ]
       },
       {
-       "var": "fmvToValueRatio"
+       "lesser": [
+        {
+         "lit": "1"
+        },
+        {
+         "var": "fmvToValueRatio"
+        }
+       ]
       }
      ]
     }
@@ -4144,7 +4158,7 @@
   "section": "171.1",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Where a small supplier is engaged in a taxi business and other commercial activities in Canada (other than sale of real property) and registration does not apply to those other activities, (a) the person is deemed for Part IX not to be a registrant except in respect of the taxi business and anything done in connection with it, and (b) for s. 169 and Subdivision D, those other activities are deemed not to be commercial activities at that time.",
+  "statement": "Where a small supplier is engaged in a taxi business and other commercial activities in Canada (other than sale of real property) and registration does not apply to those other activities, (a) the person is deemed for Part IX not to be a registrant except in respect of the taxi business and anything done by the person in the course of that business or in connection with it (bilingual divergence: EN adds 'or in connection with it'; FR reads 'dans le cadre de cette entreprise' and has no counterpart to the added limb); and (b) for s. 169 and Subdivision D, those other activities are deemed not to be commercial activities at that time.",
   "conditions": [
    "person is a small supplier engaged in a taxi business and other commercial activities in Canada (other than sale of real property)",
    "registration under Part IX does not apply to those other activities"
@@ -4153,8 +4167,8 @@
    {
     "kind": "deeming",
     "target": "taxi-business-only registrant status",
-    "words": "deemed, for the purposes of this Part, not to be a registrant at that time except in respect of that business",
-    "note": "Quarantines small-supplier taxi registration to the taxi business alone.",
+    "words": "deemed, for the purposes of this Part, not to be a registrant at that time except in respect of that business and anything done by the person in the course of that business or in connection with it",
+    "note": "Quarantines small-supplier taxi registration to the taxi business and things done in its course (EN adds 'or in connection with it').",
     "targetEncoded": false
    },
    {
@@ -6818,7 +6832,7 @@
   "section": "177.1",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "If a collecting body or collective society makes a taxable supply to an eligible author, eligible maker, eligible performer, or collective society that includes collecting or distributing the Copyright Act s. 82 private-copying levy, the consideration value for determining tax payable is deemed equal to A - B, where A is the consideration otherwise determined and B is the part exclusively attributable to the levy collection/distribution service.",
+  "statement": "If a collecting body or collective society makes a taxable supply to an eligible author, eligible maker, eligible performer, or collective society that includes collecting or distributing the Copyright Act s. 82 private-copying levy, the consideration value for determining tax payable is deemed equal to A - B (floored at nil by section 125), where A is the consideration otherwise determined and B is the part exclusively attributable to the levy collection/distribution service.",
   "conditions": [
    "supplier is a collecting body or collective society making a taxable supply to an eligible author/maker/performer or collective society",
    "supply includes collecting or distributing the Copyright Act s. 82 levy"
@@ -6834,7 +6848,7 @@
   ],
   "quote": "the value of the consideration for the supply is, for the purpose of determining tax payable in respect of the supply, deemed to be equal to the amount determined by the formula: A – B",
   "formula": {
-   "sub": [
+   "excess": [
     {
      "var": "totalConsideration"
     },
@@ -7540,11 +7554,11 @@
   "section": "178.8",
   "kind": "duty",
   "actor": "constructive importer",
-  "statement": "Under paragraph 178.8(7)(c), on receiving a tax adjustment note indicating a rebate, abatement, or refund, (i) the amount is deemed recovered tax and (except for s. 232) the note is deemed a s. 232 credit note, (ii) the constructive importer must add the amount to net tax for the period of receipt to the extent previously included in an ITC (or to the extent the constructive importer is or was entitled to be compensated under a warranty for loss from those circumstances by receiving a supply of replacement parts or replacement property included in s. 5 of Schedule VII), and (iii) any excess Division VI rebate previously paid/applied must be repaid under s. 264 by the return due date (if registrant) or end of the following calendar month (otherwise).",
+  "statement": "Under paragraph 178.8(7)(c), on receiving a tax adjustment note indicating a rebate, abatement, or refund, (i) the amount is deemed recovered tax and (except for s. 232) the note is deemed a s. 232 credit note, (ii) the constructive importer must add the amount to net tax for the period of receipt to the extent previously included in an ITC (or to the extent the constructive importer is or was entitled to be compensated under a warranty for loss from those circumstances by receiving a supply of replacement parts or replacement property included in s. 5 of Schedule VII), and (iii) if the rebated, abated, or refunded amount was included in determining a Division VI rebate paid to, or applied to a liability of, the constructive importer before the particular day the tax adjustment note is received, and that rebate exceeds the Division VI rebate to which the constructive importer would have been entitled if the amount rebated, abated, or refunded had not been paid, the constructive importer shall pay the excess to the Receiver General under s. 264 as if it were an excess Division VI rebate paid on the day its return for the reporting period including the particular day is due (if registrant), or on the last day of the calendar month immediately following the calendar month including the particular day (otherwise).",
   "conditions": [
    "s. 178.8(5) agreement in effect (no s. 178.8(3) agreement)",
    "constructive importer receives a tax adjustment note indicating a rebate, abatement, or refund amount",
-   "(ii) recaptured to the extent previously included in an ITC or covered by entitlement to Schedule VII s. 5 warranty replacement goods; (iii) excess Division VI rebate repaid under s. 264"
+   "(ii) recaptured to the extent previously included in an ITC or covered by entitlement to Schedule VII s. 5 warranty replacement goods; (iii) the rebated, abated, or refunded amount was included in determining a Division VI rebate paid to, or applied to a liability of, the constructive importer before the particular day the tax adjustment note is received, and that rebate exceeds the Division VI rebate to which the constructive importer would have been entitled if the amount rebated, abated, or refunded had not been paid"
   ],
   "overrides": [
    {
@@ -7566,6 +7580,13 @@
     "target": "232",
     "words": "except for the purposes of section 232",
     "note": "Treats tax adjustment note as a credit note except for s. 232 itself.",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "excess Division VI rebate deemed paid on para. (iii)(A)/(B) due date for s. 264",
+    "words": "as if it were an excess amount of the rebate under that Division paid to the constructive importer",
+    "note": "Treats counterfactual Division VI rebate excess as an excess rebate paid on the para. (iii)(A)/(B) due date for s. 264 recovery.",
     "targetEncoded": false
    }
   ],
@@ -8283,7 +8304,7 @@
   "section": "201",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "For determining a registrant's ITC on a passenger vehicle acquired, imported, or brought into a participating province as capital property in commercial activities, the tax payable is deemed to be the lesser of (a) actual tax payable and (b) (A × B) - C, where A is the tax that would be payable if the registrant acquired the vehicle at that time — (i) in that participating province (where bringing the vehicle into a participating province) or (ii) in Canada (in any other case) — for consideration equal to the applicable ITA s. 13(7)(g)-(i) capital cost ceiling (Reg. 7307(1)(b)/(1.1) read without description of B); B is (i) 100% minus the s. 259 specified percentage if deemed acquired under s. 199(3)/206(2)/(3) or brought into a participating province and the registrant was previously entitled to claim a s. 259 rebate in respect of the vehicle or any improvement to it, or (ii) 100% otherwise; and C is (i) prior vehicle/improvement ITCs when bringing into a participating province, or (ii) zero otherwise.",
+  "statement": "For determining a registrant's ITC on a passenger vehicle acquired, imported, or brought into a participating province as capital property in commercial activities, the tax payable is deemed to be the lesser of (a) actual tax payable and (b) (A × B) - C (floored at nil by section 125), where A is the tax that would be payable if the registrant acquired the vehicle at that time — (i) in that participating province (where bringing the vehicle into a participating province) or (ii) in Canada (in any other case) — for consideration equal to the applicable ITA s. 13(7)(g)-(i) capital cost ceiling (Reg. 7307(1)(b)/(1.1) read without description of B); B is (i) 100% minus the s. 259 specified percentage if deemed acquired under s. 199(3)/206(2)/(3) or brought into a participating province and the registrant was previously entitled to claim a s. 259 rebate in respect of the vehicle or any improvement to it, or (ii) 100% otherwise; and C is (i) prior vehicle/improvement ITCs when bringing into a participating province, or (ii) zero otherwise.",
   "conditions": [
    "passenger vehicle acquired, imported, or brought into a participating province as capital property in commercial activities",
    "A is hypothetical tax on the ITA s. 13(7)(g)-(i) ceiling acquired (i) in that participating province (if bringing in) or (ii) in Canada (otherwise)",
@@ -8306,7 +8327,7 @@
      "var": "actualVehicleTax"
     },
     {
-     "sub": [
+     "excess": [
       {
        "mul": [
         {

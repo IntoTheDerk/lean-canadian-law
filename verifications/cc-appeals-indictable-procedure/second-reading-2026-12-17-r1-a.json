@@ -1,0 +1,119 @@
+{
+  "scope": "Reader A, round 1: 24 rules of cc-appeals-indictable-procedure (CC ss. 679, 680, 682): CC-679-1-a, CC-679-1-b, CC-679-1-c, CC-679-2, CC-679-3, CC-679-4, CC-679-5, CC-679-5.1, CC-679-6, CC-679-7, CC-679-7.1, CC-679-7.1-JUDGE, CC-679-8, CC-679-10, CC-680-1-a, CC-680-1-b, CC-680-2, CC-680-3, CC-682-1, CC-682-2, CC-682-2-d, CC-682-2-DISPENSE, CC-682-4, CC-682-5. Checked against source-en.txt, source-fr.txt, rule-shape.md and error-patterns.md.",
+  "rules_judged": 24,
+  "fields_judged": 216,
+  "findings": [
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "kind",
+      "verdict": "wrong",
+      "reason": "The clause allocates the powers of a justice under s. 515 and of a judge under s. 522 to a judge of the court of appeal. The French makes this an express conferral of power ('le juge de la cour d'appel dispose pour l'appliquer des pouvoirs conférés au juge de paix et au juge par ces articles'). The house convention says a power of a court or judge is kind power, and the parallel provision in the same draft, s. 680(2) ('the powers of the court of appeal under subsection (1) may be exercised by a judge of that court'), is encoded as CC-680-2, kind power, with the judge as actor. Encoding s. 679(7.1)'s clause as a definition with actor 'the Act' is inconsistent with both.",
+      "suggested_fix": "kind: power."
+    },
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "actor",
+      "verdict": "wrong",
+      "reason": "This follows from the kind. The person who holds the powers is a judge of the court of appeal (EN 'are exercised by a judge of the court of appeal'; FR 'le juge de la cour d'appel dispose ... des pouvoirs'), not 'the Act'.",
+      "suggested_fix": "actor: a judge of the court of appeal. Statement, for example: 'When s. 515 or s. 522 applies under s. 679(7.1) pending a new trial or new hearing ordered on appeal, a judge of the court of appeal exercises the powers of a justice under s. 515 or of a judge under s. 522.'"
+    },
+    {
+      "id": "CC-679-8",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "This applicationGate has overrides []. The house convention (error pattern 36) requires a gate that applies other provisions to carry a subjectTo edge to each named provision. The named provision here is 'This section' (s. 679), whose release power for appeals to the Supreme Court of Canada is encoded in CC-679-1-c. Sibling gates CC-679-6, CC-679-7 and CC-679-7.1 all carry their edges. This one leaves the rule graph disconnected from what it gates.",
+      "suggested_fix": "Add {kind: subjectTo, target: 'this section' (or '679(1)(c)', the encoded Supreme Court branch the extension reaches), words: 'This section applies', note: 'Extends s. 679 release to leave applications and appeals to the Supreme Court of Canada in summary conviction proceedings.'}."
+    },
+    {
+      "id": "CC-679-1-a",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "'in accordance with this section' brings in the whole of s. 679 (notice under (2), the test in (3), the mandatory order in (5)). The edge narrows the target to 679(3). That is a reasonable reading of which test governs, and the direction (the power yields to the test) is right. The house convention would also allow target 'this section'.",
+      "suggested_fix": "Optionally retarget to 'this section', or add an edge to 679(5) beside 679(3)."
+    },
+    {
+      "id": "CC-679-1-b",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "Same as CC-679-1-a: 'in accordance with this section' is narrowed to 679(4). That is a reasonable reading, but the words reach the whole section, including (2) and (5).",
+      "suggested_fix": "Optionally retarget to 'this section', or add 679(5)."
+    },
+    {
+      "id": "CC-679-1-c",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "Same as CC-679-1-a: 'in accordance with this section' is narrowed to 679(3), which s. 679(3) does name for paragraph (1)(c).",
+      "suggested_fix": "Optionally retarget to 'this section', or add 679(5)."
+    },
+    {
+      "id": "CC-679-7",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The gate's operative words are 'this section applies to the release or detention of that person'. The subjectTo edge instead reuses the deeming clause ('as though that person were an appellant in an appeal described in paragraph (1)(a)') and targets only 679(1)(a). Its note says ss. 679(1)(a), (3) and (5) apply, but only one of them gets an edge (compare patterns 36 and 55). Treating the person as a (1)(a) appellant is a fair way to connect the gate, so this is not wrong, but the edge does not quote the gate's own application words. s. 679(10) also speaks of expediting 'the hearing of the reference', which ties back to this gate.",
+      "suggested_fix": "Change the gate edge to {kind: subjectTo, target: 'this section' (or one edge each to 679(1)(a), 679(3), 679(5)), words: 'this section applies to the release or detention of that person'}. Keep the deeming edge as it is."
+    },
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "In English the clause is an exception ('except that ...'), so an exception edge is supportable. Its target 679(7.1) is the gate's own provision. What is actually displaced is the deciding officer under ss. 515 and 522 (a justice, or a judge under s. 522), and neither of those named external targets gets an edge (pattern 54). The French has no exception form at all: it is a conjunctive conferral ('et le juge de la cour d'appel dispose ...'). The edge note does not record that.",
+      "suggested_fix": "Keep the edge to 679(7.1), add exception edges (not encoded) to '515' and '522' on the same words, and record in the note that the French frames the clause as a conferral of powers, not an exception."
+    },
+    {
+      "id": "CC-679-10",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "One rule carries two alternative actors (a judge of the court of appeal; a judge of the Supreme Court of Canada), each with its own trigger. The modality and the effect are the same, so this is not a pattern 39 collapse of different norms. Still, a split would keep each actor's conditions separate.",
+      "suggested_fix": "Optionally split into CC-679-10 (judge of the court of appeal) and CC-679-10-SCC (judge of the Supreme Court of Canada), each with its own conditions."
+    },
+    {
+      "id": "CC-679-10",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The conditions follow the English structure, where the 'does not make an order under (5) / cancels an order' trigger attaches only to the court of appeal judge and 'on application by an appellant' to the Supreme Court judge. In French the 'Lorsque, à la suite de la demande de l'appelant, il ne rend pas ... ou lorsqu'il annule ...' clause opens the sentence before both actors, and 'sur demande d'un appelant' follows both. Grammatically the trigger can be read across both actors. The English reading is the sensible shared meaning, since a Supreme Court judge makes no s. 679(5) order, but the divergence is not recorded.",
+      "suggested_fix": "Keep the English allocation and record the French sentence structure in the statement or in a condition note (pattern 24 or 40)."
+    },
+    {
+      "id": "CC-680-3",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "English: 'shall have effect and may be enforced in all respects as though it were the decision originally made'. French: 'peut être exécutée à tous égards comme s'il s'agissait de la décision originale', with no 'shall have effect' limb. The statement carries the English-only limb without recording that it is absent in French (pattern 76).",
+      "suggested_fix": "Add to the statement: 'The French text says only that the decision may be enforced in all respects as the original; the \"shall have effect\" limb is English only.'"
+    },
+    {
+      "id": "CC-682-2",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "The subsection is passive in both languages ('shall be furnished' / 'est fournie') and names no duty-bearer. The actor 'whoever has charge of the trial record under rules of court' is inferred, and the parenthetical '(the subsection is passive)' is commentary sitting in a data field.",
+      "suggested_fix": "Use an actor such as 'the person required by rules of court to furnish the record (the subsection does not name one)', or keep it and move the commentary into the statement as a named gap."
+    },
+    {
+      "id": "CC-682-2-d",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "Same as CC-682-2: the actor is inferred from a passive duty, and the field carries commentary.",
+      "suggested_fix": "As for CC-682-2."
+    },
+    {
+      "id": "CC-682-2",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The exception edge targets '682(2)', the provision of the rule that carries it. The excepting rule is CC-682-2-DISPENSE, which has the same provision designation, so the edge resolves, but only by provision and not to a distinct rule. The words, kind and placement are right.",
+      "suggested_fix": "Keep it. The note already names CC-682-2-DISPENSE, which is the best available under the provision-level target scheme."
+    }
+  ],
+  "coverage_gaps": [
+    "None material. Every operative subsection in scope is encoded: 679(1)(a)-(c), (2), (3), (4), (5), (5.1), (6), (7), (7.1), (8), (10); 680(1)(a)-(b), (2), (3); 682(1), (2) (with (d) and the dispensing power split out), (4), (5). 679(9), 681 and 682(3) are repealed.",
+    "Minor, optional: the implicit power of a judge of the court of appeal to direct to whom notice of a release application is given (s. 679(2) 'or to such other person as a judge of the court of appeal directs') and the chief justice's power to direct a review (s. 680(1)) appear only as conditions. Acceptable, but each could be its own power rule, as CC-682-2-DISPENSE does for s. 682(2)."
+  ],
+  "french_notes": [
+    "s. 679(5): English says the order must include a condition that 'the accused surrender themselves into custody'; French says 'que l'appelant se livre'. Same person in context. CC-679-5 follows the English word 'accused'; consider 'the appellant (English: \"the accused\")'.",
+    "s. 679(7.1): French reads 'le régime ... prévu par les articles 515 et 522' (and), not 'section 515 or 522, as the case may be'. French has no 'pending the new trial or new hearing' in the body; 'détention provisoire' carries the interim sense. French frames the court of appeal judge's role as a conferral of powers ('dispose ... des pouvoirs'), not an exception. Both texts trigger on 'orders a new trial' / 'ordonne un nouveau procès' only, while English also speaks of a 'new hearing'.",
+    "s. 679(7): English 'gives a direction or makes a reference under section 696.3'; French 'prend une ordonnance ou fait un renvoi'. Same s. 696.3 remedies; no divergence of substance.",
+    "s. 679(10): French places the 'Lorsque ... il ne rend pas une ordonnance ... ou ... annule' trigger before both actors (see the CC-679-10 conditions finding).",
+    "s. 680(3): French lacks the English 'shall have effect' limb (see the CC-680-3 statement finding). French 'modifiée ou rendue' corresponds to English 'varied or substituted'.",
+    "s. 682(2)(d): English 'the addresses of the prosecutor and the accused'; French 'des exposés et des plaidoiries du poursuivant et de l'accusé' (two nouns). Same scope in practice; not recorded, which is acceptable.",
+    "ss. 679(1)-(4), 679(5.1), 679(6), 679(8), 680(1)-(2), 682(1), (4), (5): English and French agree on actors, triggers, conjunctions ('à la fois' in (3) and (4) confirms the conjunctive tests) and cross-references."
+  ],
+  "summary": "24 rules, 216 fields. 3 wrong, 11 defensible, everything else right. Wrong: (1) and (2) CC-679-7.1-JUDGE is encoded as a definition with actor 'the Act', but the clause gives a judge of the court of appeal the powers under ss. 515 and 522 (the French makes it an express conferral, and the parallel s. 680(2) is encoded as a power), so it should be kind power with actor a judge of the court of appeal. (3) CC-679-8 is an applicationGate with no edges; 'This section applies' needs a subjectTo edge to 'this section' or 679(1)(c) (pattern 36). The defensible findings: 'in accordance with this section' edges narrowed to single subsections; the CC-679-7 gate edge quoting the deeming words instead of 'this section applies'; the CC-679-7.1-JUDGE exception edge missing the 515/522 targets and the French conferral framing; two actors in CC-679-10 and the French sentence structure of s. 679(10); the English-only 'shall have effect' in s. 680(3); and the inferred actor plus self-targeted edge in s. 682(2). No formulas, amounts or definition links are expected, and none are present. Coverage is complete."
+}

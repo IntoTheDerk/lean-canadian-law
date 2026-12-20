@@ -140,4 +140,3 @@ theorem boundary_ITA_122_63_2_1 : amountEq (evalExpr [("fedE", ⟨100000, 1⟩)]
 -- ITA-122.63-3 (122.63(3)): 2 cases
 theorem boundary_ITA_122_63_3_0 : amountEq (evalExpr [("provTotal", ⟨0, 1⟩), ("fedTotal", ⟨0, 1⟩)] (rule_ITA_122_63_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_122_63_3_1 : amountEq (evalExpr [("provTotal", ⟨100000, 1⟩), ("fedTotal", ⟨100000, 1⟩)] (rule_ITA_122_63_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

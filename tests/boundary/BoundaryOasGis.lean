@@ -202,4 +202,3 @@ theorem boundary_OAS_18_A_1 : amountEq (evalExpr [("paidSupp", ⟨100000, 1⟩),
 -- OAS-18-B (18(b)): 2 cases
 theorem boundary_OAS_18_B_0 : amountEq (evalExpr [("suppOnActual", ⟨0, 1⟩), ("paidSupp", ⟨0, 1⟩)] (rule_OAS_18_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_OAS_18_B_1 : amountEq (evalExpr [("suppOnActual", ⟨100000, 1⟩), ("paidSupp", ⟨100000, 1⟩)] (rule_OAS_18_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

@@ -1,0 +1,908 @@
+{
+  "block": "eta-admin-offences",
+  "act": "Excise Tax Act (E-15)",
+  "layer": "cross-family-judge",
+  "layerNote": "Anthropic Claude Fable 5.2 judging Google Gemini 4 Neon draft",
+  "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+  "model": "Anthropic Claude Fable 5.2",
+  "date": "2026-12-15",
+  "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+  "scope": "24 of 24 rules, 192 of 192 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 24 rules (checkout c85757a)",
+  "summary": {
+    "rulesJudged": 24,
+    "rulesAllOk": 14,
+    "fieldsJudged": 192,
+    "ok": 178,
+    "wrong": 0,
+    "missing": 10,
+    "contestable": 4,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 15,
+      "divergeSharedMeaning": 9,
+      "divergeEscalate": 0
+    },
+    "gaps": 8,
+    "escalations": 0
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "case law",
+    "guidance divergence",
+    "provisions outside this block's XML scope"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py --base upstream/main",
+      "exit": 0,
+      "output": "design-rules: 77 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "ETA-326-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Only the imprisonment term is encoded; the statutory fine figures are absent from amounts. Minimum $1,000 and maximum $25,000 not captured.",
+          "anchor": "a fine of not less than $1,000 and not more than $25,000"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions create the same three-branch summary offence with the same fine range and 12-month maximum.",
+        "frenchAnchor": "qui contrevient à une ordonnance rendue en application du paragraphe (2) commet une infraction"
+      }
+    },
+    {
+      "rule": "ETA-326-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN limits the power to a conviction under subsection (1) for failure to comply with a provision or regulation; FR says only \"coupable d'infraction\" and aims the order at \"défaut visé par l'infraction\". Shared meaning is the narrower EN reading, which the encoding adopts.",
+        "frenchAnchor": "Le tribunal qui déclare une personne coupable"
+      }
+    },
+    {
+      "rule": "ETA-326-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"issued\" vs FR \"envoyé\" (sent). Shared meaning under Daoust is the narrower one: the notice of assessment was both issued and sent before the information or complaint. Encoding follows EN \"issued\"; otherwise the versions agree. FR also says \"même infraction\" where EN says \"same failure\"; same result.",
+        "frenchAnchor": "que si un avis de cotisation pour cette pénalité a été envoyé avant que la dénonciation ou la plainte"
+      }
+    },
+    {
+      "rule": "ETA-327-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Only the imprisonment term is encoded; the statutory fine figures are absent from amounts. 50%, 200%, $1,000 and $25,000 not captured.",
+          "anchor": "a fine of not less than 50%, and not more than 200%, of the amount of the tax or net tax that was sought to be evaded"
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Fine is a percentage of the tax or net tax sought to be evaded or of the rebate or refund sought; a computable relation left as null.",
+          "anchor": "of the amount of the tax or net tax that was sought to be evaded, or of the rebate or refund sought"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN fallback fine applies where \"the amount that was sought to be evaded cannot be ascertained\"; FR \"si le montant n'est pas vérifiable\" also covers the refund sought. Shared meaning covers at least the evaded amount; the statement is neutral on this. Otherwise agree.",
+        "frenchAnchor": "si le montant n’est pas vérifiable"
+      }
+    },
+    {
+      "rule": "ETA-327-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Only the imprisonment term is encoded; the statutory fine figures are absent from amounts. 100%, 200%, $2,000 and $25,000 not captured.",
+          "anchor": "a fine of not less than 100%, and not more than 200%"
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Fine is a percentage of the tax or net tax sought to be evaded or of the rebate or refund sought; a computable relation left as null.",
+          "anchor": "a fine of not less than 100%, and not more than 200%, of the amount of the tax or net tax that was sought to be evaded"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN fallback fine applies where \"the amount that was sought to be evaded cannot be ascertained\"; FR \"si le montant n'est pas vérifiable\" also covers the refund sought. Shared meaning covers at least the evaded amount; the statement is neutral on this. Otherwise agree. FR says \"accusée d'une infraction\" without naming subsection (1); context supplies it.",
+        "frenchAnchor": "peut, au choix du procureur général du Canada, être poursuivie par voie de mise en accusation"
+      }
+    },
+    {
+      "rule": "ETA-327-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"issued\" vs FR \"envoyé\" (sent). Shared meaning under Daoust is the narrower one: the notice of assessment was both issued and sent before the information or complaint. Encoding follows EN \"issued\"; otherwise the versions agree.",
+        "frenchAnchor": "pour la même évasion ou la même tentative d’évasion que si un avis de cotisation pour cette pénalité a été envoyé"
+      }
+    },
+    {
+      "rule": "ETA-327-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"may file a stay of proceedings ... thereupon ... stayed\" vs FR \"peut demander la suspension ... Dès lors, l'appel est suspendu\". FR \"demander\" reads as a request but \"Dès lors\" gives the same automatic effect; FR drops \"final\". Shared meaning: automatic stay on the Minister's filing, as encoded.",
+        "frenchAnchor": "Le ministre peut demander la suspension d’un appel interjeté en vertu de la présente partie"
+      }
+    },
+    {
+      "rule": "ETA-327.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions import the subsection 285.01(1) definitions into the section.",
+        "frenchAnchor": "Les définitions figurant au paragraphe 285.01(1)"
+      }
+    },
+    {
+      "rule": "ETA-327.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Summary drops \"or a similar device or software\" in (a) and \"a right in respect of\" in (b), and restates the (b) to (d) test \"is, or is intended to be, capable of being used in relation to records\" as \"in relation to s. 286 records\".",
+          "anchor": "or a right in respect of an electronic suppression of sales device, that is, or is intended to be, capable of being used"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Only the imprisonment term is encoded; the statutory fine figures are absent from amounts. $10,000 and $500,000 not captured.",
+          "anchor": "a fine of not less than $10,000 and not more than $500,000"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same five branches, same reverse onus, same fine range and two-year maximum; FR \"et ... ou l'une de ces peines\" equals EN \"or ... or to both\".",
+        "frenchAnchor": "toute personne qui, sans excuse légitime, dont la preuve lui incombe"
+      }
+    },
+    {
+      "rule": "ETA-327.1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Only the imprisonment term is encoded; the statutory fine figures are absent from amounts. $50,000 and $1,000,000 not captured.",
+          "anchor": "a fine of not less than $50,000 and not more than $1,000,000"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions give the Attorney General the election and the same fine range and five-year maximum.",
+        "frenchAnchor": "Toute personne accusée d’une infraction visée au paragraphe (2) peut, au choix du procureur général du Canada"
+      }
+    },
+    {
+      "rule": "ETA-327.1-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"issued\" vs FR \"envoyé\" (sent). Shared meaning under Daoust is the narrower one: the notice of assessment was both issued and sent before the information or complaint. Encoding follows EN \"issued\"; otherwise the versions agree.",
+        "frenchAnchor": "pour le même acte que si un avis de cotisation concernant cette pénalité a été envoyé"
+      }
+    },
+    {
+      "rule": "ETA-327.1-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"may file a stay of proceedings ... thereupon ... stayed\" vs FR \"peut demander la suspension ... Dès lors, l'appel est suspendu\". FR \"demander\" reads as a request but \"Dès lors\" gives the same automatic effect; FR drops \"final\". Shared meaning: automatic stay on the Minister's filing, as encoded.",
+        "frenchAnchor": "les faits qui y sont débattus sont pour la plupart les mêmes"
+      }
+    },
+    {
+      "rule": "ETA-328-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Only the imprisonment term is encoded; the statutory fine figures are absent from amounts. $5,000 maximum not captured.",
+          "anchor": "a fine not exceeding $5,000"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: contravention of 295(2), or knowing (\"sciemment\") contravention of a 295(5.1) order; same punishment.",
+        "frenchAnchor": "contrevient sciemment à une ordonnance rendue en application du paragraphe 295(5.1)"
+      }
+    },
+    {
+      "rule": "ETA-328-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Only the imprisonment term is encoded; the statutory fine figures are absent from amounts. $5,000 maximum not captured.",
+          "anchor": "a fine not exceeding $5,000"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same two classes of recipient, same listed paragraphs, same knowing use or disclosure for another purpose.",
+        "frenchAnchor": "et qui, sciemment, utilise ce renseignement, le fournit ou en permet la fourniture ou l’accès à une autre fin"
+      }
+    },
+    {
+      "rule": "ETA-328-3-OFF",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "\"official\" / \"fonctionnaire\" takes its subsection 295(1) meaning in both versions.",
+        "frenchAnchor": "les expressions fonctionnaire et renseignement confidentiel"
+      }
+    },
+    {
+      "rule": "ETA-328-3-CI",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "\"confidential information\" / \"renseignement confidentiel\" takes its subsection 295(1) meaning in both versions.",
+        "frenchAnchor": "les expressions fonctionnaire et renseignement confidentiel"
+      }
+    },
+    {
+      "rule": "ETA-329-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Only the imprisonment term is encoded; the statutory fine figures are absent from amounts. $1,000 and 20% not captured.",
+          "anchor": "a fine not exceeding the aggregate of $1,000 and an amount equal to 20% of the amount of tax or net tax"
+        },
+        "formula": {
+          "verdict": "missing",
+          "reason": "Maximum fine is a stated computation ($1,000 plus 20% of the tax or net tax that should have been paid, collected or remitted) but formula is null.",
+          "anchor": "a fine not exceeding the aggregate of $1,000 and an amount equal to 20% of the amount of tax or net tax"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR \"en application de la présente partie ou selon les modalités de temps ou autres\" matches EN \"as and when required\"; same wilful element, fine cap and six-month maximum.",
+        "frenchAnchor": "de la taxe ou taxe nette qui aurait dû être payée, perçue ou versée"
+      }
+    },
+    {
+      "rule": "ETA-329-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Amounts is empty although the provision fixes a $1,000 maximum fine.",
+          "anchor": "liable to a fine not exceeding $1,000"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions create the residual offence where no other penalty is provided in the Subdivision, with a $1,000 maximum fine.",
+        "frenchAnchor": "pour laquelle aucune autre pénalité n’est prévue à la présente sous-section"
+      }
+    },
+    {
+      "rule": "ETA-330",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Section 330 creates no separate prohibited conduct; it extends party liability for the entity's offence to officers, directors and agents. A liability or deeming kind fits better than prohibition.",
+          "anchor": "is a party to and guilty of the offence"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR spells out \"ait ou non été poursuivie ou déclarée coupable\", which is the evident sense of the elliptical EN \"whether the person has been prosecuted or convicted\"; the encoding reads it that way.",
+        "frenchAnchor": "indépendamment du fait que la personne ait ou non été poursuivie ou déclarée coupable"
+      }
+    },
+    {
+      "rule": "ETA-331",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions deny the court power to go below a Part IX minimum or to suspend sentence, notwithstanding the Criminal Code or any other law.",
+        "frenchAnchor": "le tribunal ne peut, dans une poursuite ou une procédure prévue par la présente partie"
+      }
+    },
+    {
+      "rule": "ETA-332-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR omits an equivalent of \"purports\" (\"déposée ou faite en vertu de la présente partie est réputée\"), but the deeming and the bar on challenge operate the same way.",
+        "frenchAnchor": "est réputée l’avoir été par une personne qui y est autorisée par le ministre"
+      }
+    },
+    {
+      "rule": "ETA-332-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions allow one or more offences in one information and bar objection on that ground.",
+        "frenchAnchor": "peut viser une ou plusieurs infractions"
+      }
+    },
+    {
+      "rule": "ETA-332-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"any court ... within its territorial jurisdiction\" vs FR \"tout tribunal compétent du district judiciaire\". FR adds that the court must be otherwise competent. Shared meaning is the narrower FR reading: a court with subject-matter competence in the district where the accused resides, carries on a commercial activity, is found, apprehended or in custody. The encoding does not contradict it.",
+        "frenchAnchor": "tout tribunal compétent du district judiciaire où l’accusé réside"
+      }
+    },
+    {
+      "rule": "ETA-332-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions set the same eight-year limit from the day the matter arose.",
+        "frenchAnchor": "au plus tard huit ans après le jour où l’objet de la dénonciation ou de la plainte a pris naissance"
+      }
+    }
+  ],
+  "gaps": [
+    "Fine amounts are not encoded in amounts for any offence rule (326(1), 327(1), 327(2), 327.1(2), 327.1(3), 328(1), 328(2), 329(1), 329(2)); only imprisonment terms and the 8-year limitation period are.",
+    "No formula is encoded for the percentage-based fines in 327(1)(f) and 327(2)(a) or the $1,000 plus 20% cap in 329(1)(a).",
+    "The EN \"issued\" / FR \"envoyé\" difference in 326(3), 327(3) and 327.1(4) is not recorded in the encoding.",
+    "The EN/FR difference in 327(1)(f) and 327(2)(a) on which unascertainable amount triggers the fixed fine range is not recorded.",
+    "ETA-329-2 names the subdivision as \"Subdivision F\"; the packet text says only \"this Subdivision\", so the label cannot be checked from the packet.",
+    "Cross-referenced provisions outside the packet (ss. 280.1, 280.11, 283 to 285.1, 285.01(1), 286, 291(2), 295) were not available, so the content of those references and of the imported definitions is unverified.",
+    "All conditions are prose only; mental elements (wilfully, knowingly, for the purpose of evading, without lawful excuse) are named gaps and not structured.",
+    "Coverage: every subsection of ss. 326 to 332 in the packet has a rule; no provision is unencoded."
+  ],
+  "escalations": []
+}

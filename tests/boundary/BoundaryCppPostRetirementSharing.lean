@@ -85,4 +85,3 @@ theorem boundary_CPP_59p1_6_1 : amountEq (evalExpr [("secondAddUPE", ⟨100000, 
 -- CPP-65p1-9 (65.1(9)): 2 cases
 theorem boundary_CPP_65p1_9_0 : amountEq (evalExpr [("baseSharePortion", ⟨0, 1⟩), ("firstAddSharePortion", ⟨0, 1⟩), ("secondAddSharePortion", ⟨0, 1⟩)] (rule_CPP_65p1_9.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_CPP_65p1_9_1 : amountEq (evalExpr [("baseSharePortion", ⟨100000, 1⟩), ("firstAddSharePortion", ⟨100000, 1⟩), ("secondAddSharePortion", ⟨100000, 1⟩)] (rule_CPP_65p1_9.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨300000, 1⟩ = true := by decide
-

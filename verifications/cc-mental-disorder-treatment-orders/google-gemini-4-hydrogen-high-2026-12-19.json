@@ -1,0 +1,367 @@
+{
+  "run": {
+    "role": "cross-family judge (Layer 4)",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor)",
+    "date": "2026-12-19",
+    "block": "cc-mental-disorder-treatment-orders",
+    "claimIssue": 1436,
+    "statementHash": "stmt-1ef89170",
+    "childBriefStatementHash": "stmt-6aafb8fc",
+    "drafterFamily": "OpenAI Codex GPT-6 family, as recorded in docs/rules-blocks.json on main (verifications[0].who)",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518, FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, EN/FR lims:pit-date 2026-07-18, lims:current-date 2026-07-21; Body ss. 672.58–672.62 inforce-start-date 2003-01-01 (1991, c. 43, s. 4; s. 672.6 also 1997, c. 18, s. 87); s. 672.63 inforce-start-date 2006-01-02 (1991, c. 43, s. 4; 2005, c. 22, s. 23)",
+    "applicableInterval": "[2003-01-01, open) for ss. 672.58–672.62 and [2006-01-02, open) for s. 672.63 at pinned pit-date 2026-07-18 (no NifProvs or RelatedProvs sections for ss. 672.58–672.63)",
+    "packetPath": "results/cc-mental-disorder-treatment-orders-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+    "scope": "All 17 rules (136 rule-fields: 17 x 8) in results/cc-mental-disorder-treatment-orders-rules.json across C-46 Part XX.1 ss. 672.58 to 672.63, judged field-by-field in EN and FR, with hard statutory/rule-shape calls reviewed by an isolated Gemini Pro Orchestrator Neon advisor subagent."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+    "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here))",
+    "blockChecker": "PASSED (C-46 cc-mental-disorder-treatment-orders: 17 rules {'applicationGate': 4, 'definition': 2, 'duty': 5, 'permission': 2, 'power': 2, 'prohibition': 1, 'saving': 1}; 5 edges with 4 internal; 54 definition links; 21 prose conditions; 4 combination theorems, 11 Lean golden checks; all bilingual deadlines, quote, override-words and section checks pass)",
+    "leanBuild": "PASSED (lake env lean CaLaw/Rules/CcMentalDisorderTreatmentOrders.lean exited 0; 0 sorry, 0 native_decide in CaLaw/ or Rules/)",
+    "comparators": "not-applicable (prose slice; 0 typed formulas)",
+    "boundarySuite": "not-applicable (prose slice; 0 typed formulas)",
+    "properties": "not-applicable (prose slice; 0 typed formulas)",
+    "accountingWithoutVars": "17 rules, 2 unaccounted T1 items (CC-672.58-TREATMENT and CC-672.58-NONCUSTODIAL on shared phrase 'subject to such conditions as the court considers appropriate'), both confirmed false positives (judicial order terms, not a statutory override of another provision)."
+  },
+  "totals": {
+    "rulesJudged": 17,
+    "rulesTotal": 17,
+    "fieldsJudged": 136,
+    "ok": 100,
+    "wrong": 19,
+    "missing": 3,
+    "contestable": 14,
+    "nonOkTotal": 36,
+    "byField": {
+      "kind": { "ok": 9, "wrong": 2, "missing": 0, "contestable": 6 },
+      "actor": { "ok": 12, "wrong": 5, "missing": 0, "contestable": 0 },
+      "statement": { "ok": 7, "wrong": 7, "missing": 0, "contestable": 3 },
+      "conditions": { "ok": 11, "wrong": 4, "missing": 1, "contestable": 1 },
+      "amounts": { "ok": 17, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 17, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 12, "wrong": 1, "missing": 0, "contestable": 4 },
+      "defLinks": { "ok": 15, "wrong": 0, "missing": 2, "contestable": 0 }
+    }
+  },
+  "gapCalls": [
+    {
+      "whatIsMissing": "Regulations under Criminal Code s. 672.95 prescribing any additional prohibited treatments beyond psychosurgery and electro-convulsive therapy under s. 672.61(1) / s. 672.1(1) 'prescribed' (no regulation in src-data/laws-lois-xml/eng/regs/ cites s. 672.61 or s. 672.95).",
+      "whereItLives": "Regulations made by the Governor in Council under C-46 s. 672.95 (external to C-46.xml).",
+      "ruleFieldsLimited": ["CC-672.61-1.statement", "CC-672.61-1.conditions"]
+    },
+    {
+      "whatIsMissing": "External Part XX.1 provisions interacting with treatment orders and disposition lifecycle: s. 672.54 (general dispositions), s. 672.55 (treatment condition restriction on s. 672.54), ss. 672.11 and 672.121 (assessment orders), ss. 672.45, 672.47, and 672.81 (initial hearings and Review Board review hearings/timelines), s. 672.64 (high-risk accused), and s. 672.95 (regulations).",
+      "whereItLives": "C-46 Part XX.1 ss. 672.11, 672.121, 672.45, 672.47, 672.54, 672.55, 672.64, 672.81, 672.95.",
+      "ruleFieldsLimited": ["CC-672.58-TREATMENT.conditions", "CC-672.59-2.statement", "CC-672.61-1.conditions", "CC-672.63-DURATION.statement"]
+    },
+    {
+      "whatIsMissing": "Case law and provincial substitute-consent legislation governing (a) the scope and timing of hospital/provider consent under s. 672.62(1) (including R. v. Conception cited without a packet extract in CC-672.62-1.statement), and (b) persons authorized to consent for an accused under provincial law in s. 672.62(2).",
+      "whereItLives": "Unincluded judicial decisions (e.g. R. v. Conception) and provincial health-care/substitute-consent statutes.",
+      "ruleFieldsLimited": ["CC-672.62-1.statement", "CC-672.62-2.statement", "CC-672.62-2.conditions"]
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-672.59-1 / CC-672.6-1 / CC-672.62-1",
+      "question": "Should applicationGate rules with negative gating wording ('No disposition may be made under section 672.58 unless', 'shall not make a disposition under section 672.58 unless', 'No court shall make a disposition under section 672.58 without the consent of') encode their edge to '672.58' as kind 'exception' or kind 'subjectTo'?",
+      "readingA": "Keep kind 'exception' per docs/rule-shape.md ('Choose the edge from the operative words', illustrated by applicationGate DIV-83-2.2) and Error Pattern 75, because s. 672.58 yields to ss. 672.59(1), 672.6(1), and 672.62(1) rather than those gates being 'subject to' s. 672.58.",
+      "readingB": "Use kind 'subjectTo' per Error Pattern 44's statement that 'every applicationGate rule ... carries subjectTo on its gate edge'.",
+      "whatTurnsOnIt": "Graph edge semantics (`combo_1`, `combo_2`, `combo_4`) and consistency between docs/rule-shape.md and Error Pattern 44."
+    },
+    {
+      "rule": "CC-672.59-2 / CC-672.59-2-a to CC-672.59-2-d",
+      "question": "What are the correct `kind` and `actor` for s. 672.59(2) and paragraphs (a)–(d) ('The testimony required by the court for the purposes of subsection (1) shall include a statement that the medical practitioner has made an assessment of the accused and is of the opinion, based on the grounds specified, that...' / 'Pour l’application du paragraphe (1), le témoignage comporte une déclaration portant que le médecin a évalué l’état mental de l’accusé et que, selon son avis motivé :')?",
+      "readingA": "Reclassify as kind 'definition' with actor 'the Act' (defining what constitutes sufficient medical testimony under s. 672.59(1)) or 'applicationGate' with actor 'the court' gating s. 672.59(1), removing the unanchored actor 'the proponent of the medical practitioner's testimony'.",
+      "readingB": "Keep kind 'duty' with an explicitly statutory actor (such as 'the medical practitioner giving testimony' or 'the prosecutor seeking a section 672.58 disposition'), noting FR uses indicative 'comporte' rather than 'doit'.",
+      "whatTurnsOnIt": "Eliminating an invented non-statutory actor across 5 rules and accurately modelling an evidentiary sufficiency requirement vs an enforceable personal duty."
+    },
+    {
+      "rule": "CC-672.59-2",
+      "question": "Does 'has made an assessment of the accused' in EN s. 672.59(2) carry the Part XX.1 defined meaning in s. 672.1(1) ('under an assessment order made under section 672.11 or 672.121'), or does FR 'a évalué l’état mental de l’accusé' (avoiding the defined noun 'évaluation') signal a contrary intention allowing a non-order clinical evaluation?",
+      "readingA": "Apply the s. 672.1(1) defined meaning (`CC-672.1-ASSESSMENT`) per EN 'has made an assessment of the accused'.",
+      "readingB": "Read EN and FR shared meaning as not requiring a formal s. 672.11/672.121 order because FR uses the verb phrase 'a évalué l’état mental de l’accusé' rather than the defined term 'évaluation', and retain `CC-672.1-ASSESSMENT` only with an explicit contrary-intention / bilingual note.",
+      "whatTurnsOnIt": "Whether testimony from a treating psychiatrist without a prior s. 672.11 or s. 672.121 assessment order can satisfy s. 672.59(2)."
+    },
+    {
+      "rule": "CC-672.6-1",
+      "question": "Should `conditions` on `CC-672.6-1` preserve positive disposition-gate polarity ('The prosecutor has notified...') when `statement` is phrased negatively ('The court must refrain from making a section 672.58 disposition unless...')?",
+      "readingA": "Align `statement` positively with `CC-672.59-1` and `CC-672.62-1` ('The court may make a section 672.58 disposition only if the prosecutor has notified...'), matching `conditions` and recording the EN 'as soon as practicable' / 'of the application' vs FR 'dans les plus brefs délais' / 'du dépôt de la demande' wording difference.",
+      "readingB": "Keep the negative prohibition phrasing in `statement` and phrase `conditions` as the trigger for refraining ('The prosecutor has not notified...').",
+      "whatTurnsOnIt": "Preventing logical polarity inversion between `conditions` and `statement` on an `applicationGate`."
+    },
+    {
+      "rule": "CC-672.62-2",
+      "question": "Should s. 672.62(2) ('The court may direct that treatment of an accused be carried out pursuant to a disposition made under section 672.58 without the consent of...') be classified as kind 'permission' or kind 'power'?",
+      "readingA": "Classify as 'power' to match sibling `CC-672.58-TREATMENT`, which uses the identical statutory verb phrase 'may ... direct that treatment of the accused be carried out'.",
+      "readingB": "Keep 'permission' because s. 672.62(2) removes a consent requirement ('without the consent of the accused or a person who...') that provincial law might otherwise impose.",
+      "whatTurnsOnIt": "Consistency of `RuleKind` across s. 672.58 and s. 672.62(2)."
+    },
+    {
+      "rule": "CC-672.63-DURATION",
+      "question": "How does s. 672.63 ('A disposition ... shall remain in force until the Review Board holds a hearing to review the disposition and makes another disposition') interact with s. 672.58's 60-day maximum treatment period, given that s. 672.1(1) defines 'disposition' to include 'an order made by a court under section 672.58'?",
+      "readingA": "State only the text of s. 672.63 in `CC-672.63-DURATION.statement` and mark the interaction between s. 672.63 and s. 672.58's 60-day limit (and Review Board review timing under external ss. 672.47 / 672.81) as a statutory gap/ambiguity without asserting a resolution.",
+      "readingB": "Read s. 672.58's specific 60-day limit as limiting treatment duration notwithstanding s. 672.63, while still refusing to embed that external conclusion as enacted text of s. 672.63 without an anchored cross-section basis.",
+      "whatTurnsOnIt": "Whether s. 672.63's statutory text is misrepresented by asserting a s. 672.58 carve-out not present in s. 672.63."
+    }
+  ],
+  "guidanceNotes": [
+    {
+      "rule": "CC-672.62-1",
+      "field": "statement",
+      "note": "The rule asserts 'The consent concerns the disposition and its terms, including timing, as explained in R. v. Conception.' Neither 'terms, including timing' nor R. v. Conception appears in s. 672.62(1) or in any verified packet case extract. Text-only reading: the court may make a s. 672.58 disposition only with the consent of the person in charge of the hospital where the accused is to be treated or the person to whom the court assigns treatment responsibility."
+    },
+    {
+      "rule": "CC-672.63-DURATION",
+      "field": "statement",
+      "note": "The rule asserts 'This general rule does not enlarge the specified treatment duration under section 672.58.' No such qualification appears in s. 672.63 (and s. 672.1(1) defines 'disposition' to include a s. 672.58 order). Text-only reading: a disposition remains in force until the Review Board holds a hearing to review it and makes another disposition."
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "perRule": {
+    "CC-672.58-TREATMENT": {
+      "rule": "CC-672.58-TREATMENT",
+      "provision": "672.58",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'the court may, on application by the prosecutor, by order, direct' and FR 'le tribunal peut, sur demande du poursuivant, rendre une décision'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the court may' and FR 'le tribunal peut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the s. 672.58 treatment-order power and 60-day maximum on conditions the court considers appropriate (noting sentence 2 is a structural cross-reference to ss. 672.59–672.62 and FR 'période maximale de soixante jours' omits EN 'specified')." },
+        "conditions": { "verdict": "ok", "reason": "Captures all three statutory preconditions: unfit verdict rendered, no s. 672.54 disposition made respecting the accused, and prosecutor application." },
+        "amounts": { "verdict": "ok", "reason": "Captures 60-day cap matching EN 'not exceeding sixty days' and FR 'maximale de soixante jours'." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate for this non-formula prose power rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is correct; accounting.py's T1 flag on 'subject to such conditions as the court considers appropriate' / 'sous réserve des modalités que le tribunal fixe' is a false positive because those words authorize court-set order terms rather than overriding another provision." },
+        "defLinks": { "verdict": "ok", "reason": "Links all applicable encoded definitions in the clause: ACCUSED, COURT, DISPOSITION, PROSECUTOR, and UNFIT-TO-STAND-TRIAL." }
+      }
+    },
+    "CC-672.58-NONCUSTODIAL": {
+      "rule": "CC-672.58-NONCUSTODIAL",
+      "provision": "672.58",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'the court may ... direct' and FR 'le tribunal peut ... lui enjoignant'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the court' and FR 'le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Captures both EN 'direct that the accused submit to that treatment by the person or at the hospital specified' and FR 'lui enjoignant de s’y soumettre et de se présenter à la personne ou à l’hôpital indiqué' (including FR attendance wording)." },
+        "conditions": { "verdict": "ok", "reason": "Captures both making the s. 672.58 treatment order (incorporating the chapeau triggers) and that the accused is not detained in custody." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct; no numeric quantity appears in the non-custodial direction clause." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate for this prose power rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is correct; the shared-section T1 flag on 'subject to such conditions' is a confirmed false positive." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED, COURT, DISPOSITION, PERSON, and HOSPITAL." }
+      }
+    },
+    "CC-672.59-1": {
+      "rule": "CC-672.59-1",
+      "provision": "672.59(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'No disposition may be made under section 672.58 unless the court is satisfied' (FR 'Aucune décision ne peut être rendue en vertu de l’article 672.58 à moins que'), which gates exercise of s. 672.58." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the court' and FR 'le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the s. 672.59(1) satisfaction gate based on medical practitioner testimony for making the accused fit to stand trial." },
+        "conditions": { "verdict": "ok", "reason": "States both consideration of a s. 672.58 disposition and the court's satisfaction on medical practitioner testimony that a specific treatment should be administered for making the accused fit to stand trial." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct; no numeric quantity appears in s. 672.59(1)." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate for this prose gate rule." },
+        "overrides": { "verdict": "contestable", "reason": "Uses edge kind 'exception' targeting '672.58' on \"No disposition may be made under section 672.58 unless\". Matches docs/rule-shape.md ('Choose the edge from the operative words' / DIV-83-2.2) and Pattern 75, but conflicts with Error Pattern 44's statement that applicationGate rules carry 'subjectTo'." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED, COURT, DISPOSITION, MEDICAL-PRACTITIONER, and UNFIT-TO-STAND-TRIAL (for 'fit to stand trial')." }
+      }
+    },
+    "CC-672.59-2": {
+      "rule": "CC-672.59-2",
+      "provision": "672.59(2)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Encoded as 'duty' on \"The testimony required by the court for the purposes of subsection (1) shall include\" (FR \"le témoignage comporte\"). Because s. 672.59(2) defines mandatory evidentiary elements for s. 672.59(1) rather than an enforceable personal obligation, 'definition' or 'applicationGate' is a strong alternative reading." },
+        "actor": { "verdict": "wrong", "reason": "Attributes the rule to 'the proponent of the medical practitioner's testimony', which does not appear in EN \"The testimony required by the court for the purposes of subsection (1) shall include\" or FR \"Pour l’application du paragraphe (1), le témoignage comporte\"." },
+        "statement": { "verdict": "contestable", "reason": "Paraphrases EN defined noun \"has made an assessment of the accused\" (CC-672.1-ASSESSMENT, tied to s. 672.11/672.121 orders) as verb 'assessed the accused' and omits FR \"a évalué l’état mental de l’accusé\" without flagging the Step 6 contrary-intention / Step 7 bilingual question." },
+        "conditions": { "verdict": "ok", "reason": "Captures the applicability scope 'for the purposes of subsection (1)' / 'Pour l’application du paragraphe (1)'." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct; the 60-day figure lives in paragraph (2)(b)." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is appropriate under the encoded 'duty' / chapeau framing (would carry an edge to '672.59(1)' only if reclassified as applicationGate)." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED, ASSESSMENT, COURT, and MEDICAL-PRACTITIONER (subject to the assessment contrary-intention escalation)." }
+      }
+    },
+    "CC-672.59-2-a": {
+      "rule": "CC-672.59-2-a",
+      "provision": "672.59(2)(a)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Same 'duty' vs 'definition'/'applicationGate' question as parent CC-672.59-2 on EN \"The testimony required by the court for the purposes of subsection (1) shall include\" / FR \"le témoignage comporte\"." },
+        "actor": { "verdict": "wrong", "reason": "Uses invented non-statutory actor 'the proponent of the medical practitioner's testimony', absent from EN \"The testimony required by the court\" and FR \"le témoignage comporte\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the paragraph (2)(a) opinion element ('the accused, at the time of the assessment, was unfit to stand trial' / 'au moment de l’évaluation, l’accusé était inapte à subir son procès'), with chapeau CC-672.59-2 supplying 'with specified grounds'." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'for the purposes of subsection (1)' / 'Pour l’application du paragraphe (1)'." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is appropriate." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED, ASSESSMENT, MEDICAL-PRACTITIONER, and UNFIT-TO-STAND-TRIAL." }
+      }
+    },
+    "CC-672.59-2-b": {
+      "rule": "CC-672.59-2-b",
+      "provision": "672.59(2)(b)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Same 'duty' vs 'definition'/'applicationGate' question as parent CC-672.59-2 on EN \"The testimony required by the court for the purposes of subsection (1) shall include\" / FR \"le témoignage comporte\"." },
+        "actor": { "verdict": "wrong", "reason": "Uses invented non-statutory actor 'the proponent of the medical practitioner's testimony', absent from EN \"The testimony required by the court\" and FR \"le témoignage comporte\"." },
+        "statement": { "verdict": "wrong", "reason": "Omits 'other' and 'by the medical practitioner' from EN \"the psychiatric treatment and any other related medical treatment specified by the medical practitioner\" and FR \"le traitement psychiatrique et tout autre traitement médical connexe qu’il précise\", leaving unclear that the practitioner (not the court) specifies the treatment in the opinion, and paraphrases EN \"based on the grounds specified\" only as 'reasoned opinion'." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'for the purposes of subsection (1)' / 'Pour l’application du paragraphe (1)'." },
+        "amounts": { "verdict": "ok", "reason": "Captures 60-day maximum forecast matching EN 'within a period not exceeding sixty days' and FR 'dans un délai maximal de soixante jours'." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is appropriate." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED, MEDICAL-PRACTITIONER, and UNFIT-TO-STAND-TRIAL." }
+      }
+    },
+    "CC-672.59-2-c": {
+      "rule": "CC-672.59-2-c",
+      "provision": "672.59(2)(c)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Same 'duty' vs 'definition'/'applicationGate' question as parent CC-672.59-2 on EN \"The testimony required by the court for the purposes of subsection (1) shall include\" / FR \"le témoignage comporte\"." },
+        "actor": { "verdict": "wrong", "reason": "Uses invented non-statutory actor 'the proponent of the medical practitioner's testimony', absent from EN \"The testimony required by the court\" and FR \"le témoignage comporte\"." },
+        "statement": { "verdict": "wrong", "reason": "Drops 'other' and practitioner specification from EN \"the psychiatric and other related medical treatment specified\" and FR \"le traitement psychiatrique et tout autre traitement médical connexe qu’il précise\", and omits EN \"based on the grounds specified\"." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'for the purposes of subsection (1)' / 'Pour l’application du paragraphe (1)'." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is appropriate." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED and MEDICAL-PRACTITIONER." }
+      }
+    },
+    "CC-672.59-2-d": {
+      "rule": "CC-672.59-2-d",
+      "provision": "672.59(2)(d)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Same 'duty' vs 'definition'/'applicationGate' question as parent CC-672.59-2 on EN \"The testimony required by the court for the purposes of subsection (1) shall include\" / FR \"le témoignage comporte\"." },
+        "actor": { "verdict": "wrong", "reason": "Uses invented non-statutory actor 'the proponent of the medical practitioner's testimony', absent from EN \"The testimony required by the court\" and FR \"le témoignage comporte\"." },
+        "statement": { "verdict": "wrong", "reason": "Substitutes 'available in the circumstances' for EN \"that could, in the circumstances, be specified\" and FR \"qui, dans les circonstances, pourraient être prescrits\"; drops 'other' and FR \"qu’il précise\"; and embeds imperative reviewer note 'Reserve disputes that depend on the wording difference.' (Error Pattern 95)." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'for the purposes of subsection (1)' / 'Pour l’application du paragraphe (1)'." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is appropriate." },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-672.1-ACCUSED (Error Pattern 17) despite dereferencing EN \"for the purpose referred to in subsection (1)\" (making \"the accused\" fit to stand trial) to link CC-2-UNFIT-TO-STAND-TRIAL." }
+      }
+    },
+    "CC-672.6-1": {
+      "rule": "CC-672.6-1",
+      "provision": "672.6(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'The court shall not make a disposition under section 672.58 unless' (FR 'Le tribunal ne peut rendre une décision en vertu de l’article 672.58 que si'), gating s. 672.58." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'The court' and FR 'Le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately paraphrases the EN notice gate (noting bilingual nuance that FR uses 'dans les plus brefs délais' and 'du dépôt de la demande')." },
+        "conditions": { "verdict": "contestable", "reason": "Lists positive satisfaction prerequisite 'The prosecutor has notified the accused of the application in writing as soon as practicable' alongside negatively phrased statement 'must refrain ... unless', inverting conditions-to-statement polarity on EN \"shall not make a disposition under section 672.58 unless the prosecutor notifies the accused\" (also omits FR \"dans les plus brefs délais\" / \"du dépôt de la demande\")." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "contestable", "reason": "Uses edge kind 'exception' targeting '672.58' on \"shall not make a disposition under section 672.58 unless\". Matches docs/rule-shape.md and Pattern 75, but conflicts with Error Pattern 44's generalization requiring 'subjectTo' on applicationGate rules." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED, COURT, DISPOSITION, and PROSECUTOR." }
+      }
+    },
+    "CC-672.6-2": {
+      "rule": "CC-672.6-2",
+      "provision": "672.6(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'the accused may challenge the application and adduce evidence' and FR 'peut la contester et présenter des éléments de preuve'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the accused' and FR 'L’accusé'." },
+        "statement": { "verdict": "contestable", "reason": "Accurately records the substantive EN vs FR divergence between EN \"On receiving the notice referred to in subsection (1)\" and FR \"L’accusé visé par une demande mentionnée au paragraphe (1)\", but appends an imperative reviewer instruction 'Reserve disputes that turn on when the right can be exercised.' (Error Pattern 95)." },
+        "conditions": { "verdict": "wrong", "reason": "Encodes only EN \"On receiving the notice referred to in subsection (1)\" with editorial commentary ', with the precise bilingual timing reserved' (Error Pattern 95) while omitting the broader FR condition \"L’accusé visé par une demande mentionnée au paragraphe (1)\" (Error Pattern 74)." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is appropriate." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED." }
+      }
+    },
+    "CC-672.61-1": {
+      "rule": "CC-672.61-1",
+      "provision": "672.61(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'The court shall not direct, and no disposition made under section 672.58 shall include' and FR 'Le tribunal ne peut autoriser ... ne peut pas autoriser'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The court' / 'Le tribunal' (noting limb 2 also constrains the legal effect of a s. 672.58 disposition)." },
+        "statement": { "verdict": "wrong", "reason": "Silently blends FR-only \"ou être réputée avoir autorisé un tel traitement\" into 'or be read as authorizing' alongside EN \"no disposition made under section 672.58 shall include\", without identifying that the anti-deeming clause is absent from EN and softening 'deemed to have authorized' to 'read as authorizing' (cf. Error Patterns 24 and 76)." },
+        "conditions": { "verdict": "wrong", "reason": "Narrows the categorical bar on EN \"The court shall not direct, and no disposition made under section 672.58 shall include\" to cases where 'The proposed treatment is psychosurgery...' and misdescribes EN \"prohibited treatment that is prescribed\" (FR \"traitement interdit désigné par règlement\") as 'an applicable prescription under section 672.95' instead of a regulation." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge targeting '672.58' on 'no disposition made under section 672.58 shall include' matches marginal note 'Exception' and docs/rule-shape.md." },
+        "defLinks": { "verdict": "ok", "reason": "Links COURT, DISPOSITION, ECT, PSYCHOSURGERY, and PRESCRIBED." }
+      }
+    },
+    "CC-672.61-2-ECT": {
+      "rule": "CC-672.61-2-ECT",
+      "provision": "672.61(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'Definitions ... electro-convulsive therapy means' and FR 'Définitions ... sismothérapie'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' convention for definitions in docs/rule-shape.md." },
+        "statement": { "verdict": "contestable", "reason": "Accurately identifies EN \"certain mental disorders\" vs FR \"des troubles mentaux\" (omitting 'certain', and FR adding 'Procédure médicale'), but appends an imperative reviewer instruction 'Reserve any classification that turns on the disorder scope in either text.' (Error Pattern 95)." },
+        "conditions": { "verdict": "ok", "reason": "Empty conditions is appropriate for an unconditional statutory definition." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is appropriate." },
+        "defLinks": { "verdict": "missing", "reason": "Empty defLinks omits CC-2-MENTAL-DISORDER (Error Pattern 17), encoded in dependency block cc-appeals-supreme-court, despite EN \"certain mental disorders\" and FR \"des troubles mentaux\"." }
+      }
+    },
+    "CC-672.61-2-PSYCHOSURGERY": {
+      "rule": "CC-672.61-2-PSYCHOSURGERY",
+      "provision": "672.61(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'Definitions ... psychosurgery means' and FR 'Définitions ... psychochirurgie'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' convention for definitions." },
+        "statement": { "verdict": "wrong", "reason": "Broadens EN \"treating psychiatric illness\" (FR \"le traitement de maladies psychiatriques\") to 'psychiatric treatment' in sentence 1; drops EN \"the continuity of\"; omits that FR drops 'indwelling' and 'pulsed' from EN \"indwelling electrodes for pulsed electrical stimulation\" while adding FR \"dans le cerveau\"; and ends with imperative reviewer command 'Reserve cases that turn on the different wording of these classifications.' (Error Pattern 95)." },
+        "conditions": { "verdict": "missing", "reason": "Empty conditions omits the express conditional exclusion in EN \"but does not include neurological procedures used to diagnose or treat intractable physical pain, organic brain conditions, or epilepsy, where any of those conditions is clearly demonstrable\" and FR \"toutefois, la présente définition ne vise pas des procédures neurologiques utilisées pour diagnostiquer ou traiter des conditions cérébrales organiques ou pour diagnostiquer ou traiter les douleurs physiques irréductibles ou l’épilepsie lorsque l’une de ces conditions existe réellement\" (Error Pattern 42)." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is appropriate; internal exclusions in a definition belong in conditions." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks is correct; 'psychiatric illness' is not the defined term 'mental disorder'." }
+      }
+    },
+    "CC-672.62-1": {
+      "rule": "CC-672.62-1",
+      "provision": "672.62(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'No court shall make a disposition under section 672.58 without the consent of' and FR 'Le tribunal ne peut rendre une décision en vertu de l’article 672.58 sans le consentement'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'No court' and FR 'Le tribunal'." },
+        "statement": { "verdict": "wrong", "reason": "Sentence 2 ('The consent concerns the disposition and its terms, including timing, as explained in R. v. Conception.') imports non-statutory case law not present in the packet and non-textual scope/timing terms absent from EN \"No court shall make a disposition under section 672.58 without the consent of\" and FR \"sans le consentement du responsable de l’hôpital où l’accusé doit subir le traitement, ou de la personne que le tribunal charge de ce traitement\" (violates packet-only authority, Marked Gaps #2, and Error Pattern 95)." },
+        "conditions": { "verdict": "ok", "reason": "States both consideration of a s. 672.58 disposition and consent of the person in charge of the hospital or person assigned treatment responsibility." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "contestable", "reason": "Uses edge kind 'exception' targeting '672.58' on \"No court shall make a disposition under section 672.58 without the consent of\". Matches docs/rule-shape.md and Pattern 75, but conflicts with Error Pattern 44's statement that applicationGate rules carry 'subjectTo'." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED, COURT, DISPOSITION, HOSPITAL, and PERSON." }
+      }
+    },
+    "CC-672.62-2": {
+      "rule": "CC-672.62-2",
+      "provision": "672.62(2)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Encoded as 'permission' ('without the consent of...'), whereas EN \"The court may direct that treatment of an accused be carried out\" (FR \"Le tribunal peut ordonner le traitement de l’accusé\") uses the same discretionary 'may direct' formula encoded as 'power' in sibling CC-672.58-TREATMENT." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'The court' and FR 'Le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the dispensation from consent of the accused or a provincially authorized substitute decision-maker (noting sentence 2 is a cross-reference pointer to s. 672.62(1))." },
+        "conditions": { "verdict": "ok", "reason": "Captures the s. 672.58 disposition nexus without erroneously turning provincial-law authorization into a precondition (though phrasing 'is carried out' instead of 'is directed to be carried out' is slightly compressed)." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is appropriate; 'without the consent of' is not a statutory override phrase targeting another encoded rule." },
+        "defLinks": { "verdict": "ok", "reason": "Links ACCUSED, COURT, DISPOSITION, and PERSON." }
+      }
+    },
+    "CC-672.63-START": {
+      "rule": "CC-672.63-START",
+      "provision": "672.63",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Classified as 'applicationGate' with actor 'the Act' and empty overrides. Under docs/rule-shape.md, an applicationGate fixes when another rule applies and links to it; EN \"A disposition shall come into force on the day on which it is made or on any later day that the court or Review Board specifies in it\" (FR \"La décision entre en vigueur le jour où elle est rendue ou à la date ultérieure que fixe le tribunal ou la commission d’examen\") fixes a disposition's effective commencement rule ('definition'), not when another rule applies." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' convention for a statutory effective-date rule (though noting the court or Review Board may specify a later day)." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both the day-made default and the later-day specification option (noting FR omits EN 'in it')." },
+        "conditions": { "verdict": "wrong", "reason": "Contains only 'A court or Review Board has made a disposition', omitting the branching condition governing whether the effective date is the day made or a later day specified in EN \"or on any later day that the court or Review Board specifies in it\" / FR \"ou à la date ultérieure que fixe le tribunal ou la commission d’examen\" (Error Patterns 31, 32, and 42)." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "contestable", "reason": "Carries empty overrides while encoded as 'applicationGate' on EN \"A disposition shall come into force on the day on which it is made or on any later day\" (FR \"La décision entre en vigueur le jour où elle est rendue ou à la date ultérieure\"), contradicting Error Patterns 36 and 101 (would be clean as empty overrides once reclassified to 'definition')." },
+        "defLinks": { "verdict": "ok", "reason": "Links REVIEW-BOARD, COURT, and DISPOSITION." }
+      }
+    },
+    "CC-672.63-DURATION": {
+      "rule": "CC-672.63-DURATION",
+      "provision": "672.63",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Classified as 'saving' on EN \"and shall remain in force until the Review Board holds a hearing to review the disposition and makes another disposition\" (FR \"et le demeure jusqu’à ce que la commission tienne une audience pour la réviser et rende une nouvelle décision\"). Under docs/rule-shape.md and Error Pattern 103, a saving preserves a right, power, status, or liability against another rule that would affect it; this clause states the general duration rule for dispositions ('definition'), not a saving." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' convention." },
+        "statement": { "verdict": "wrong", "reason": "Sentence 2 ('This general rule does not enlarge the specified treatment duration under section 672.58.') asserts an interpretive gloss absent from EN \"shall remain in force until the Review Board holds a hearing to review the disposition and makes another disposition\" and FR \"et le demeure jusqu’à ce que la commission tienne une audience pour la réviser et rende une nouvelle décision\", despite s. 672.1(1) defining 'disposition' to include a s. 672.58 order (Marked Gaps #2 and Error Pattern 95)." },
+        "conditions": { "verdict": "wrong", "reason": "Contains only 'A disposition is in force', omitting the conjunctive statutory termination boundary in EN \"until the Review Board holds a hearing to review the disposition and makes another disposition\" and FR \"jusqu’à ce que la commission tienne une audience pour la réviser et rende une nouvelle décision\" (Error Patterns 32 and 42)." },
+        "amounts": { "verdict": "ok", "reason": "Empty amounts is correct." },
+        "formula": { "verdict": "ok", "reason": "Null is appropriate." },
+        "overrides": { "verdict": "wrong", "reason": "Fabricates an 'exception' edge targeting \"the disposition's continuing force\" on \"shall remain in force until\". Under docs/rule-shape.md and Error Pattern 94, an ordinary duration boundary is not an exception edge targeting a self-referential phrase." },
+        "defLinks": { "verdict": "ok", "reason": "Links REVIEW-BOARD and DISPOSITION." }
+      }
+    }
+  }
+}

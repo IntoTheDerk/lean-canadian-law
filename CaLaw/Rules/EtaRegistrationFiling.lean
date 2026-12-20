@@ -2002,19 +2002,35 @@ def rule_RF_240_7 : Rule :=
     defLinks := ["RF-123-PERSON", "RF-123-AMOUNT", "RF-123-MINISTER"],
     etaRfCond := some (.and (.fact .isS240_6SecurityRequiredPerson) (.fact .failsToGiveOrMaintainSatisfactorySecurity)) }
 
-def rule_RF_241_1 : Rule :=
-  { id := "RF-241-1",
+def rule_RF_241_1A : Rule :=
+  { id := "RF-241-1A",
     provision := "241(1)",
     sectionLabel := "241",
     kind := .power,
     actor := "the Minister",
-    statement := "Registration by Minister: the Minister may register any applicant and, upon doing so, must assign a registration number and notify the person in writing of the registration number and effective date.",
-    conditions := [],
+    statement := "Registration by Minister: the Minister may register any person who applies to the Minister for registration.",
+    conditions := ["person applies to the Minister for registration"],
+    overrides := [],
+    quote := "The Minister may register any person that applies for registration",
+    formula := none,
+    amounts := [],
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON"],
+    etaRfCond := some (.fact .appliesToMinisterForRegistration) }
+
+def rule_RF_241_1B : Rule :=
+  { id := "RF-241-1B",
+    provision := "241(1)",
+    sectionLabel := "241",
+    kind := .duty,
+    actor := "the Minister",
+    statement := "Registration number assignment and notice: upon registering a person who applied to the Minister for registration, the Minister must assign a registration number to the person and notify the person in writing of the registration number and the effective date of the registration.",
+    conditions := ["person applies to the Minister for registration", "the Minister registers the person"],
     overrides := [],
     quote := "The Minister may register any person that applies for registration and, upon doing so, must assign a registration number to the person and notify the person in writing of the registration number and the effective date of the registration.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON"],
+    etaRfCond := some (.and (.fact .appliesToMinisterForRegistration) (.fact .ministerRegistersPerson)) }
 
 def rule_RF_241_1_1 : Rule :=
   { id := "RF-241-1.1",
@@ -2647,7 +2663,7 @@ def rule_RF_251_2 : Rule :=
     defLinks := ["RF-123-PERSON", "RF-123-REGISTRANT", "RF-123-REPORTING-PERIOD", "RF-123-MONTH"],
     etaRfCond := some (.fact .ceasesToBeRegistrantOnParticularDay) }
 
-def rules : List Rule := [rule_RF_123_AMOUNT, rule_RF_123_BUSINESS, rule_RF_123_CAPITAL_PROPERTY, rule_RF_123_COMMERCIAL_ACTIVITY, rule_RF_123_CONSIDERATION, rule_RF_123_COURIER, rule_RF_123_EMISSION_ALLOWANCE, rule_RF_123_EXEMPT_SUPPLY, rule_RF_123_IMPROVEMENT, rule_RF_123_INDIVIDUAL, rule_RF_123_MINISTER, rule_RF_123_MONTH, rule_RF_123_MUNICIPALITY, rule_RF_123_NON_RESIDENT, rule_RF_123_PARTICIPATING_PROV, rule_RF_123_PE, rule_RF_123_PERSON, rule_RF_123_PERSONAL_PROPERTY, rule_RF_123_PLACE_OF_AMUSEMENT, rule_RF_123_PRESCRIBED, rule_RF_123_PROPERTY, rule_RF_123_PROVINCE, rule_RF_123_REAL_PROPERTY, rule_RF_123_RECIPIENT, rule_RF_123_REGISTRANT, rule_RF_123_REPORTING_PERIOD, rule_RF_123_RES_COMPLEX, rule_RF_123_SALE, rule_RF_123_SERVICE, rule_RF_123_SMALL_SUPPLIER, rule_RF_123_SUPPLIER, rule_RF_123_SUPPLY, rule_RF_123_TAX, rule_RF_123_TAXABLE_SUPPLY, rule_RF_123_ASSESSMENT, rule_RF_123_CALENDAR_QUARTER, rule_RF_123_CHARITY, rule_RF_123_CREDIT_NOTE, rule_RF_123_DEBIT_NOTE, rule_RF_123_EMPLOYEE, rule_RF_123_EXPORT, rule_RF_123_FINANCIAL_INSTITUTION, rule_RF_123_FINANCIAL_SERVICE, rule_RF_123_FISCAL_MONTH, rule_RF_123_FISCAL_QUARTER, rule_RF_123_FISCAL_YEAR, rule_RF_123_GAME_OF_CHANCE, rule_RF_123_GOVERNMENT, rule_RF_123_IMPORT, rule_RF_123_LFI, rule_RF_123_MONEY, rule_RF_123_PUBLIC_INSTITUTION, rule_RF_123_PSB, rule_RF_123_SLFI, rule_RF_123_TAXATION_YEAR, rule_RF_123_TAXI_BUSINESS, rule_RF_148_1, rule_RF_148_1_PSB, rule_RF_148_2, rule_RF_148_2_PSB, rule_RF_148_3, rule_RF_148_4, rule_RF_148_1_1, rule_RF_148_1_2, rule_RF_225_1, rule_RF_225_2, rule_RF_225_3, rule_RF_225_3_1, rule_RF_225_4A_i, rule_RF_225_4A_ii, rule_RF_225_4A_iii, rule_RF_225_4B, rule_RF_225_4C, rule_RF_225_4_1, rule_RF_225_5, rule_RF_225_6A, rule_RF_225_6B, rule_RF_228_1, rule_RF_228_2, rule_RF_228_2_1A_INT, rule_RF_228_2_1A, rule_RF_228_2_1B, rule_RF_228_2_2, rule_RF_228_2_3A, rule_RF_228_2_3B, rule_RF_228_2_3C, rule_RF_228_2_3D_i, rule_RF_228_2_3D_ii, rule_RF_228_2_4, rule_RF_228_3A, rule_RF_228_3B, rule_RF_228_4A, rule_RF_228_4B, rule_RF_228_6, rule_RF_228_7, rule_RF_229_1, rule_RF_229_2, rule_RF_229_2_1, rule_RF_229_3, rule_RF_238_1A_i, rule_RF_238_1A_ii, rule_RF_238_1A_iii, rule_RF_238_1B, rule_RF_238_2, rule_RF_238_2_1, rule_RF_238_3A, rule_RF_238_3B, rule_RF_238_4, rule_RF_240_1, rule_RF_240_1_1, rule_RF_240_1_2, rule_RF_240_1_3A, rule_RF_240_1_3B, rule_RF_240_1_3C, rule_RF_240_1_3D, rule_RF_240_1_4A, rule_RF_240_1_4B, rule_RF_240_1_4C, rule_RF_240_1_4D, rule_RF_240_1_5, rule_RF_240_2, rule_RF_240_2_1, rule_RF_240_3, rule_RF_240_3_1, rule_RF_240_4A, rule_RF_240_4B, rule_RF_240_5, rule_RF_240_6, rule_RF_240_7, rule_RF_241_1, rule_RF_241_1_1, rule_RF_241_1_1B, rule_RF_241_1_1C, rule_RF_241_1_2, rule_RF_241_1_2B, rule_RF_241_1_2C, rule_RF_241_1_3, rule_RF_241_1_4, rule_RF_241_1_5, rule_RF_241_2, rule_RF_242_1, rule_RF_242_1_1, rule_RF_242_1_2, rule_RF_242_1_3, rule_RF_242_1_4, rule_RF_242_2, rule_RF_242_2_1, rule_RF_242_2_2, rule_RF_242_2_3, rule_RF_242_3, rule_RF_242_4A, rule_RF_242_4B, rule_RF_242_5A, rule_RF_242_5B, rule_RF_245_1, rule_RF_245_2, rule_RF_246_1, rule_RF_246_2, rule_RF_246_3, rule_RF_246_4, rule_RF_247_1, rule_RF_247_2, rule_RF_247_3, rule_RF_248_1, rule_RF_248_2, rule_RF_248_3, rule_RF_249_1, rule_RF_249_2, rule_RF_250, rule_RF_251_1, rule_RF_251_2]
+def rules : List Rule := [rule_RF_123_AMOUNT, rule_RF_123_BUSINESS, rule_RF_123_CAPITAL_PROPERTY, rule_RF_123_COMMERCIAL_ACTIVITY, rule_RF_123_CONSIDERATION, rule_RF_123_COURIER, rule_RF_123_EMISSION_ALLOWANCE, rule_RF_123_EXEMPT_SUPPLY, rule_RF_123_IMPROVEMENT, rule_RF_123_INDIVIDUAL, rule_RF_123_MINISTER, rule_RF_123_MONTH, rule_RF_123_MUNICIPALITY, rule_RF_123_NON_RESIDENT, rule_RF_123_PARTICIPATING_PROV, rule_RF_123_PE, rule_RF_123_PERSON, rule_RF_123_PERSONAL_PROPERTY, rule_RF_123_PLACE_OF_AMUSEMENT, rule_RF_123_PRESCRIBED, rule_RF_123_PROPERTY, rule_RF_123_PROVINCE, rule_RF_123_REAL_PROPERTY, rule_RF_123_RECIPIENT, rule_RF_123_REGISTRANT, rule_RF_123_REPORTING_PERIOD, rule_RF_123_RES_COMPLEX, rule_RF_123_SALE, rule_RF_123_SERVICE, rule_RF_123_SMALL_SUPPLIER, rule_RF_123_SUPPLIER, rule_RF_123_SUPPLY, rule_RF_123_TAX, rule_RF_123_TAXABLE_SUPPLY, rule_RF_123_ASSESSMENT, rule_RF_123_CALENDAR_QUARTER, rule_RF_123_CHARITY, rule_RF_123_CREDIT_NOTE, rule_RF_123_DEBIT_NOTE, rule_RF_123_EMPLOYEE, rule_RF_123_EXPORT, rule_RF_123_FINANCIAL_INSTITUTION, rule_RF_123_FINANCIAL_SERVICE, rule_RF_123_FISCAL_MONTH, rule_RF_123_FISCAL_QUARTER, rule_RF_123_FISCAL_YEAR, rule_RF_123_GAME_OF_CHANCE, rule_RF_123_GOVERNMENT, rule_RF_123_IMPORT, rule_RF_123_LFI, rule_RF_123_MONEY, rule_RF_123_PUBLIC_INSTITUTION, rule_RF_123_PSB, rule_RF_123_SLFI, rule_RF_123_TAXATION_YEAR, rule_RF_123_TAXI_BUSINESS, rule_RF_148_1, rule_RF_148_1_PSB, rule_RF_148_2, rule_RF_148_2_PSB, rule_RF_148_3, rule_RF_148_4, rule_RF_148_1_1, rule_RF_148_1_2, rule_RF_225_1, rule_RF_225_2, rule_RF_225_3, rule_RF_225_3_1, rule_RF_225_4A_i, rule_RF_225_4A_ii, rule_RF_225_4A_iii, rule_RF_225_4B, rule_RF_225_4C, rule_RF_225_4_1, rule_RF_225_5, rule_RF_225_6A, rule_RF_225_6B, rule_RF_228_1, rule_RF_228_2, rule_RF_228_2_1A_INT, rule_RF_228_2_1A, rule_RF_228_2_1B, rule_RF_228_2_2, rule_RF_228_2_3A, rule_RF_228_2_3B, rule_RF_228_2_3C, rule_RF_228_2_3D_i, rule_RF_228_2_3D_ii, rule_RF_228_2_4, rule_RF_228_3A, rule_RF_228_3B, rule_RF_228_4A, rule_RF_228_4B, rule_RF_228_6, rule_RF_228_7, rule_RF_229_1, rule_RF_229_2, rule_RF_229_2_1, rule_RF_229_3, rule_RF_238_1A_i, rule_RF_238_1A_ii, rule_RF_238_1A_iii, rule_RF_238_1B, rule_RF_238_2, rule_RF_238_2_1, rule_RF_238_3A, rule_RF_238_3B, rule_RF_238_4, rule_RF_240_1, rule_RF_240_1_1, rule_RF_240_1_2, rule_RF_240_1_3A, rule_RF_240_1_3B, rule_RF_240_1_3C, rule_RF_240_1_3D, rule_RF_240_1_4A, rule_RF_240_1_4B, rule_RF_240_1_4C, rule_RF_240_1_4D, rule_RF_240_1_5, rule_RF_240_2, rule_RF_240_2_1, rule_RF_240_3, rule_RF_240_3_1, rule_RF_240_4A, rule_RF_240_4B, rule_RF_240_5, rule_RF_240_6, rule_RF_240_7, rule_RF_241_1A, rule_RF_241_1B, rule_RF_241_1_1, rule_RF_241_1_1B, rule_RF_241_1_1C, rule_RF_241_1_2, rule_RF_241_1_2B, rule_RF_241_1_2C, rule_RF_241_1_3, rule_RF_241_1_4, rule_RF_241_1_5, rule_RF_241_2, rule_RF_242_1, rule_RF_242_1_1, rule_RF_242_1_2, rule_RF_242_1_3, rule_RF_242_1_4, rule_RF_242_2, rule_RF_242_2_1, rule_RF_242_2_2, rule_RF_242_2_3, rule_RF_242_3, rule_RF_242_4A, rule_RF_242_4B, rule_RF_242_5A, rule_RF_242_5B, rule_RF_245_1, rule_RF_245_2, rule_RF_246_1, rule_RF_246_2, rule_RF_246_3, rule_RF_246_4, rule_RF_247_1, rule_RF_247_2, rule_RF_247_3, rule_RF_248_1, rule_RF_248_2, rule_RF_248_3, rule_RF_249_1, rule_RF_249_2, rule_RF_250, rule_RF_251_1, rule_RF_251_2]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -3169,6 +3185,11 @@ theorem cond_etarf_240_6_neg_3 : (rule_RF_240_6.etaRfCond.map (evalEtaRfCond { f
 theorem cond_etarf_240_7_pos_1 : (rule_RF_240_7.etaRfCond.map (evalEtaRfCond { facts := [.failsToGiveOrMaintainSatisfactorySecurity, .isS240_6SecurityRequiredPerson] })) = some true := by decide
 theorem cond_etarf_240_7_neg_1 : (rule_RF_240_7.etaRfCond.map (evalEtaRfCond { facts := [.failsToGiveOrMaintainSatisfactorySecurity] })) = some false := by decide
 theorem cond_etarf_240_7_neg_2 : (rule_RF_240_7.etaRfCond.map (evalEtaRfCond { facts := [.isS240_6SecurityRequiredPerson] })) = some false := by decide
+theorem cond_etarf_241_1a_pos_1 : (rule_RF_241_1A.etaRfCond.map (evalEtaRfCond { facts := [.appliesToMinisterForRegistration] })) = some true := by decide
+theorem cond_etarf_241_1a_neg_1 : (rule_RF_241_1A.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_241_1b_pos_1 : (rule_RF_241_1B.etaRfCond.map (evalEtaRfCond { facts := [.appliesToMinisterForRegistration, .ministerRegistersPerson] })) = some true := by decide
+theorem cond_etarf_241_1b_neg_1 : (rule_RF_241_1B.etaRfCond.map (evalEtaRfCond { facts := [.ministerRegistersPerson] })) = some false := by decide
+theorem cond_etarf_241_1b_neg_2 : (rule_RF_241_1B.etaRfCond.map (evalEtaRfCond { facts := [.appliesToMinisterForRegistration] })) = some false := by decide
 theorem cond_etarf_241_1_1_pos_1 : (rule_RF_241_1_1.etaRfCond.map (evalEtaRfCond { facts := [.appliesToRegisterPrescribedS240_1_3SlfiGroup] })) = some true := by decide
 theorem cond_etarf_241_1_1_neg_1 : (rule_RF_241_1_1.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
 theorem cond_etarf_241_1_1b_pos_1 : (rule_RF_241_1_1B.etaRfCond.map (evalEtaRfCond { facts := [.memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate, .ministerRegistersSlfiGroupUnderS241_1_1] })) = some true := by decide

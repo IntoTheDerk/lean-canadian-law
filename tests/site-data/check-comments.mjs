@@ -1,6 +1,7 @@
+import { fixture } from "./fixture.mjs";
 // Run with node tests/site-data/check-comments.mjs. No network or token needed.
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync, rmdirSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -24,6 +25,7 @@ let failPageTwo = false;
 const ok = data => ({ ok: true, status: 200, json: async () => data });
 globalThis.fetch = async url => {
   const path = url.slice(repo.length);
+  if (path.startsWith("/commits?")) return ok(commitHistory);
   if (path.startsWith("/issues/comments?")) {
     const params = new URL(url).searchParams;
     assert.equal(params.get("per_page"), "100");
@@ -41,16 +43,17 @@ globalThis.fetch = async url => {
 };
 
 const dir = mkdtempSync(join(tmpdir(), "site-comments-"));
+const { generator, commitHistory } = fixture(dir);
 const out = join(dir, "data.json");
 process.argv[2] = out;
 try {
   // If a later page fails, publishing the first page alone would hide rulings.
   failPageTwo = true;
-  await assert.rejects(import("../../tools/make-site-data.mjs?failed"), /page=2 -> 403/);
+  await assert.rejects(import(generator + "?failed"), /page=2 -> 403/);
   assert.equal(existsSync(out), false);
   failPageTwo = false;
   pages.length = 0;
-  await import("../../tools/make-site-data.mjs");
+  await import(generator);
   const data = JSON.parse(readFileSync(out, "utf8"));
   assert.deepEqual(pages, [1, 2, 3]);
   const prs = data.submissions.open;
@@ -60,5 +63,5 @@ try {
   assert.equal(history.find(c => c.issue === 3).state, "released");
 } finally {
   rmSync(out, { force: true });
-  rmdirSync(dir);
+  rmSync(dir, { recursive: true, force: true });
 }

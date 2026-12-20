@@ -1,0 +1,2733 @@
+{
+  "header": {
+    "agentRole": "independent cross-family lawyer judge",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna",
+    "date": "2026-12-15",
+    "sourceVersion": "Excise Tax Act (E-15), English and French E-15.xml, lims:pit-date 2026-10-29, src-data/laws-lois-xml",
+    "statementHash": "stmt-9efbaca0",
+    "layer": "cross-family-judge",
+    "drafterModelFamily": "Google Gemini (Gemini 4 Neon)",
+    "sameFamilyAsDrafter": false,
+    "packetFile": "verifications/eta-admin-collection-core/openai-codex-gpt-6-luna-2026-12-15-packets.json",
+    "scope": "48 rules, 384 fields; English and French pass; layers 3–7"
+  },
+  "mechanicalLayers": {
+    "golden": "PASS: python3 tools/check_golden.py --committed-only; every committed-file golden expectation reproduced, 0 faults.",
+    "counts": "PASS: python3 tools/check_counts.py.",
+    "accounting": "48 rules, 3 unaccounted items: ETA-313-2.3/T1, ETA-315-1/D1, ETA-315-3/D1; all three are expressly adjudicated non-defects in the main registry notes. No accounting-vars file exists for this block.",
+    "comparators": "2 formula rules, 2 C3 flags on ETA-314-3 (EN and FR); the main registry note already adjudicates the absence of express “amount, if any, by which” floor words as a false positive because the provision requires surrender only to the extent value exceeds amount.",
+    "boundary": "4 generated theorems over both typed formulas; main registry records suite-passing.",
+    "build": "RUNNING: full `CaLaw` build started once through the throttled Lake shim; pending."
+  },
+  "rules": [
+    {
+      "rule": "ETA-313-1-ACTION",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Section 313(1) defines ‘action’, which fits the definition kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act is the defined-term actor under the documented convention."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Section 313 is under Subdivision E, ‘Collection’, so ‘this Division’ accurately expands to Division VIII; the XML says ‘under any provision of this Division’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The definition attaches no condition."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The definition specifies no amount or threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The definition does not compute a value."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The definition contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The term ‘tax debt’ links to its encoded definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-1-LR",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Section 313(1) defines ‘legal representative’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act is the defined-term actor under the documented convention."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the listed fiduciaries and residual like-person/property language in subsection (1)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The definition adds no separate condition."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The definition states no amount or threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The definition performs no computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The provision contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No internal defined term requiring a link is used in this definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-1-TD",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Section 313(1) fixes the meaning of ‘tax debt’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act is the defined-term actor under the documented convention."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks amounts payable or remittable under Part IX, which subsection (1) calls ‘this Part’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The Part IX scope is stated and no other condition attaches."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is specified."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The rule defines a class of amounts without calculating one."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The definition contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "This record is the terminal definition of ‘tax debt’."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-1.1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The legal-status convention supports definition: a tax debt “is a debt due to Her Majesty ... and is recoverable as such.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act states this legal-effect rule."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It records both debt-due status and the recovery avenues stated in subsection (1.1)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The recoverability rule is not conditional."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision specifies no amount or threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No numerical computation is required."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The statement refers back to the encoded tax-debt definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The words ‘may not commence’ in subsection 313(2) state a prohibition."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister is expressly restricted by subsection (2)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the prohibited court collection proceeding and the assessment qualification."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Both the assessable-amount scope and commencement-time assessment proviso are recorded."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision sets no numeric threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The prohibition does not calculate a value."
+        },
+        "overrides": {
+          "status": "wrong",
+          "reason": "“Unless ... when the proceeding is commenced the person has been or may be assessed” is a prerequisite, not an edge overriding another provision; the edge words also omit the statutory comma after “unless”."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Tax debt is linked to its encoded definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-2.1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Subsection 313(2.1) prohibits commencement after limitation expiry."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister is expressly named as the restrained party."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It preserves the action, tax-debt, and expiry elements of subsection (2.1)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Expiry of the collection limitation period is the required condition and is stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric threshold appears in the provision."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "This record states the prohibition while the period computation is encoded separately."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Subsection (2.1) contains no override words."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Action, tax debt, and the related limitation rules are linked."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-2.2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Subsection 313(2.2) defines the period’s start and end dates."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act is the actor for this statutory period definition."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures the three start-date branches and the ten-year end subject to subsection (2.6)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The three start-date branches and subsection (2.6) qualification are separately stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The ten-year period from subsection (2.2) is recorded."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Prose is appropriate because the expression type cannot encode notice-date branching and date arithmetic."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subject-to edge quotes ‘subject to subsection (2.6)’ and targets subsection 313(2.6)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Action and tax debt references resolve to internal definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-2.3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Subsection 313(2.3) defines restart events and their effect on the limitation period."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act is the actor for this statutory period rule."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures restart, a ten-year reset, and all five listed events."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The before-expiry timing limit and occurrence of a listed event are recorded."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The ten-year restarted period in subsection (2.3) is recorded."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Prose appropriately records this event-driven date restart."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subject-to edge matches ‘subject to subsection (2.6)’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Action, tax debt, acknowledgement, and limitation-period references are linked to internal records."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-2.4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Subsection 313(2.4) defines when a person acknowledges a tax debt."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act is the actor for this statutory definition."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It summarizes all three alternatives, including payment by a dishonoured instrument."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The record correctly requires one of the three alternatives in paragraphs (a) to (c)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The acknowledgement definition sets no amount threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The definition performs no calculation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Subsection (2.4) contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Tax debt is linked to its internal definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-2.5",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The convention includes deeming effects under definition; the legal fiction is carried by “has the same effect as if it were made by the person.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act states the legal effect of representative acknowledgements."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The representative and same-effect terms match subsection (2.5)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The stated effect applies to acknowledgements made by the agent or legal representative."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount or threshold is involved."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The rule assigns legal effect without arithmetic."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The deeming edge matches ‘has the same effect as if it were made by the person’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Legal representative and acknowledgement are linked to internal records."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-2.6",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Subsection 313(2.6) prescribes an extension computation under the documented computation convention."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act is the actor for this statutory period-computation rule."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It directs adding the days covered by one or more of the four listed categories."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The ‘one or more’ trigger preserves the statutory condition."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision counts days and gives no fixed amount threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Prose fits the counting of event-days, which the amount expression does not encode."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Subsection (2.6) contains no override edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Limitation period, tax debt, and collection action terms are linked to internal records."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-2.7",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Exemption fits the immunity stated: Her Majesty “is not liable for any claim.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Her Majesty in right of Canada is expressly protected from liability."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It includes the specified collection, causation, and pre-March 4, 2004 window."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The claim must arise because of the described collection during the stated period."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision states no numeric threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No calculation is made by subsection (2.7)."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The notwithstanding edge quotes ‘Despite any law of Canada or a province’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Tax debt is linked to its internal definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-2.8",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The convention includes deeming rules under definition; the statute says the debt “is deemed to have become payable or remittable on March 4, 2004.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act establishes the statutory deeming."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures the post-March 3 order/judgment premise and March 4 deemed date."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The order or judgment and its limitation-period basis are recorded as the trigger."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision sets a date and no numeric amount threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The fixed deemed date is stated in prose rather than computed."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The notwithstanding and deeming edges quote the operative phrases in subsection (2.8)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Tax debt is linked to its internal definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Subsection 313(3) applies interest provisions to judgment-debt nonpayment, fitting applicationGate."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "This application rule names no human norm-bearer; “the Act” is a suitable neutral actor for the rule that the Part’s interest provisions “apply, with such modifications as the circumstances require.”"
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures judgment amounts, necessary modifications, interest recovery, and certificates under section 316."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Obtaining a judgment and failing to pay the judgment debt are the two stated triggers."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The rule specifies no numeric threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The provision applies existing interest rules rather than supplying a calculation here."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "“With such modifications as the circumstances require” qualifies how the provisions apply; it does not name an overridden rule."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The statement expressly identifies tax and net tax under s. 123(1) as external named gaps; defLinks carries links to encoded rules, and none is encoded here."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-313-4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Subsection 313(4) applies specified provisions to litigation-cost amounts, fitting applicationGate."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "This application rule has no named human actor; “the Act” is suitable for a rule directing provisions to “apply to the amount as if the amount were a debt.”"
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures the court-cost amount, Part IX nexus, listed provisions, and as-if debt treatment."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The court order/judgment/award and Part IX litigation nexus are stated."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision sets no numeric threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The as-if treatment is legal treatment rather than arithmetic."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge accurately records the ‘as if’ deeming clause."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No internally encoded defined term is relied on in this rule."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-314-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Subsection 314(1) authorizes discretionary acceptance of security, which is a power."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister is expressly authorized to accept security."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It includes discretion, case-specific advisability, satisfactory amount/form, and covered liabilities."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The advisability and satisfactory-security criteria are both recorded."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The amount is Minister-satisfactory but no numeric threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The provision does not prescribe a calculation for security amount or form."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Subsection (1) contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No internally encoded defined term is relied on."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-314-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The word ‘shall accept’ in subsection 314(2) imposes a duty."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister is expressly named as duty-bearer."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It includes an objection or appeal, security furnished, and the amount in controversy."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The assessment challenge and furnishing of security are stated as triggers."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The amount in controversy is not a fixed threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Subsection (2) does not calculate the amount in controversy."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Subsection (2) contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No internally encoded defined term is relied on."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-314-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Subsection 314(3) directs surrender of excess security, creating a duty."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister is expressly directed to surrender security."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It includes written request, security scope, and measurement at receipt of the request."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Security provenance, written request, and excess-only scope are captured."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision gives no fixed numeric amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The excess expression matches ‘to the extent that the value thereof exceeds the amount’ at request receipt."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Subsection (3) contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No internally encoded defined term is relied on."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-315-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘The Minister may not take’ collection action states a prohibition."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The text expressly identifies the Minister as the person barred from taking the action."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement records the shared result: interest collection is outside the prior-assessment bar; the source covers amounts “payable or remittable ... that may be assessed under this Part.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The condition records both the assessable-amount scope and the statutory proviso “unless the amount has been assessed”; describing the proviso as a carve-out does not omit it."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The subsection states no numeric amount or threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection states no computation."
+        },
+        "overrides": {
+          "status": "wrong",
+          "reason": "“Unless the amount has been assessed” states a prerequisite, not an override edge; “other than interest” supports the exception edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The subsection contains no definition or definition cross-reference requiring a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-315-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘Is payable forthwith’ imposes a payment duty."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The text says the amount is payable ‘by the person’ who received the assessment notice."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It tracks the stated notice trigger and the requirement that an assessed amount remaining unpaid ‘is payable forthwith.’"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The notice and unpaid-balance conditions are both express in ‘If the Minister sends a notice’ and ‘then remaining unpaid.’"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-315-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘The Minister may … postpone’ grants a power."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The subsection expressly gives the postponement power to the Minister."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures postponing collection action for all or part of an assessed amount that ‘is the subject of a dispute.’"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The dispute and stipulated terms are both stated in ‘subject to such terms and conditions’ and ‘the subject of a dispute.’"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "wrong",
+          "reason": "“Subject to such terms and conditions as the Minister may stipulate” qualifies the Minister’s power; it does not identify another rule being overridden, and the condition is already in the statement."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘May be certified by the Minister’ states an authorized power."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister is expressly named as the certifier."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement expressly says the unpaid Part IX amount “may be certified by the Minister,” matching s. 316(1)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "It captures the requirement that the amount ‘has not been paid or remitted as and when required.’"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The certificate ‘shall be registered’ imposes a duty on the Federal Court."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Federal Court is the court where the produced certificate ‘shall be registered.’"
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures both effects: the certificate has the same effect as a judgment and, for proceedings, “shall be deemed to be a judgment of the Court ... for a debt due to Her Majesty and enforceable as such.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Production of a subsection (1) certificate to the Federal Court is the stated trigger."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision refers to the certified amount plus interest and penalty but states no numeric threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The provision adds interest and penalty ‘as provided under this Part’ but specifies no computation here."
+        },
+        "overrides": {
+          "status": "contestable",
+          "reason": "The text says both “as if the certificate were a judgment” and “shall be deemed to be a judgment”; the current edge quotes the latter, while the former’s “as if” may also require a deeming edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-3",
+      "fields": {
+        "kind": {
+          "status": "contestable",
+          "reason": "The text says reasonable costs “are recoverable in like manner as if they had been included” in the certificate; that is a recovery entitlement and deeming effect, and the available kinds do not clearly settle its classification."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The provision states recoverability without naming a particular actor who must act."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It limits recovery to ‘reasonable costs and charges’ incurred or paid for registration or collection proceedings."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Reasonableness and the connection to registration or collection are express limits."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The provision gives no computation for the costs."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘As if they had been included in the amount certified’ supports a deeming edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘May be filed, registered or otherwise recorded’ grants permission."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The clause is passive: a memorial “may be filed, registered or otherwise recorded”; “the Crown or any person filing” makes the implied filer explicit."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement includes filing “to create a charge, lien, priority, or binding interest” and the two provincial-law routes in s. 316(4)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The required provincial-law manner is stated as ‘in the same manner as’ the specified provincial documents."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-5",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The definition/effect convention includes deeming rules; the memorial is treated “as if” it were the specified judgment or Crown-debt document."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Under the encoded definition/effect convention, “the Act” bears the statutory deeming/legal effect; no human actor is commanded in s. 316(5)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement preserves both the “is created” branch and the alternative “otherwise binds” branch, plus the as-if document treatment."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The trigger is expressly that a memorial ‘has been filed, registered or otherwise recorded under subsection (4).’"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘As if the memorial were a document evidencing a judgment’ supports a deeming edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The actual field is empty and the provision requires no definition link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-6",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘Proceedings may be taken’ grants permission."
+        },
+        "actor": {
+          "status": "contestable",
+          "reason": "The subsection states that “proceedings may be taken” but does not name who takes them; the Minister is plausible as the Crown creditor, though the text does not make the Minister exclusive."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures the listed proceedings and the Federal Court substitution for specified provincial orders, consents, or rulings."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "A memorial filed under subsection (4) is the trigger, with the Federal Court alternative applying where provincial law requires an order, consent, or ruling."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Except that’ supports the exception edge and ‘has the same effect … as if’ supports deeming."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-7",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘Shall be accepted’ and ‘access shall be granted’ impose duties."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The described registry official or person controlling access bears the acceptance or access duty."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures acceptance/access and deemed satisfaction of evidence requirements for qualifying Federal Court documents."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Presentation or an access request and Federal Court issuance, signature, or certification match the subsection’s conditions."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Except that’ identifies the exception, and ‘is deemed to have been provided’ supports the deeming edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-8",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘Shall not … sell or otherwise dispose’ prohibits the conduct without written consent."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The provision expressly names ‘a sheriff or other person.’"
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement explicitly records the EN “any process issued” / FR “l’émission d’un bref” difference and the retroactive effect; whether that wording has one shared legal scope is separately escalated."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The prohibition applies ‘without the written consent of the Minister,’ and the statement notes subsequent consent."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Despite any law of Canada or of a province’ supports notwithstanding, and ‘as it would be if that consent had been given at the time’ supports deeming."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "rule": "ETA-316-8",
+          "field": "statement",
+          "question": "Do “pursuant to any process issued” (EN) and “par suite de l’émission d’un bref” (FR) have the same shared legal scope?",
+          "readingA": "The English phrase ordinarily reaches a disposition under any issued process in a collection proceeding, potentially including non-writ enforcement processes. The French phrase ties the disposition to an issued writ, and its retroactivity clause repeats that reference to issuance of a writ.",
+          "readingB": "The narrowest shared core is a disposition pursuant to or resulting from an issued writ in a proceeding to collect the certified amount, interest, penalty, or costs. The French text does not resolve whether the English additionally reaches non-writ processes.",
+          "quotedBasis": "EN: “pursuant to any process issued”; FR: “par suite de l’émission d’un bref”.",
+          "whatTurnsOnIt": "Whether the prohibition and retroactive consent rule extend beyond writs to other issued processes.",
+          "adjudication": {
+            "result": "Shared core identified; scope beyond writs remains contestable and is preserved as an escalation.",
+            "basis": "An issued writ falls within the ordinary scope of both versions; the English uses the broader “any process” while the French specifies a writ, and the later retroactivity clauses repeat the same difference.",
+            "adjudicatorRole": "independent isolated text-only statutory reader",
+            "modelFamily": "OpenAI Codex",
+            "modelVersion": "GPT-6 Luna"
+          }
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-9",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘Shall complete’ imposes a duty."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The subsection names ‘any sheriff or other person.’"
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures completing the document as far as possible, followed by a further document once consent is given."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The information must be impossible to set out because of subsection (8) without written consent."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Is deemed to have complied’ supports the deeming edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-10",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘Is bound by any order’ states a legal duty."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The statement identifies the sheriff or other person who ‘is unable’ to comply as the duty-bearer."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It accurately states that the person is bound by a Federal Court judge’s order made on the Minister’s ex parte application."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Inability because of subsection (8) or (9) and a Federal Court judge’s order on the Minister’s ex parte application are stated triggers."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-10.1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The definition convention includes deeming rules; the source says the registered interest “is deemed” to be the specified claim types."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "“The Act” is the rule-shape convention for the encoded definition/effect rule; the subsection does not command a human actor."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures the two deemed claim classifications and the qualification ‘subject to subsection 87(2).’"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Registration in accordance with BIA subsection 87(1) is expressly required."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘It is deemed’ supports the deeming edge and ‘subject to subsection 87(2)’ supports the subjectTo edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "ETA-316-5 is the provision creating the interest referred to in subsection (10.1)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-316-11",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘It is sufficient for all purposes’ states a legal sufficiency rule."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The operative subject is the document whose contents are sufficient: “in any certificate ... memorial ... writ or document ... it is sufficient for all purposes”; the subsection does not name the listed parties as actors."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "It captures aggregate statement without itemization and general references to interest and penalty rates."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule applies to the documents enumerated in the subsection, with no additional conditions asserted."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The text concerns amounts in documents but gives no numeric threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Notwithstanding any law of Canada or of a province’ supports the edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "‘The Minister may … require’ grants a power."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister is expressly named as the person who may issue the requirement."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The bilingual parenthetical equates the English “within one year” with French “dans les douze mois”; both state the same twelve-month horizon."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Knowledge or suspicion, liability within one year, and notice in writing are all stated in the subsection."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The recorded one-year horizon matches ‘within one year.’"
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection contains no override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition or definition cross-reference requires a link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The Minister is authorized to act by notice: “the Minister may, by notice in writing, require.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister exercises the authority, while the notice is directed to the institution or person, as applicable."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The source distinguishes a current debtor who “is employed” from one “who was or will be, within ninety days, so employed”; the draft’s “is/was/will within 90 days” applies the window too broadly and omits “in whole or in part.”"
+        },
+        "conditions": {
+          "status": "wrong",
+          "reason": "The conditions apply the 90-day window to current employment and omit the separate knowledge test; the source says “is employed ... or was or will be, within ninety days, so employed” and separately tests arm’s-length status."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision specifies “within ninety days” (French: “dans les 90 jours”), matching the recorded 90-day horizon."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Subsection (2) states no formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "“Without limiting the generality of subsection (1)” supports the for-greater-certainty edge, and “are deemed to have been loaned, advanced or paid” supports the deeming edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link is expressed or required by the text of subsection (2)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The Minister is authorized to require payment by notice: “the Minister may, by notice in writing, require.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister exercises the authority under subsection (3)."
+        },
+        "statement": {
+          "status": "contestable",
+          "reason": "The text makes “the amount of those moneys that is so required to be paid” become Crown property, to the extent of assessed liability, whereas the draft describes the required moneys more generally as becoming Crown property."
+        },
+        "conditions": {
+          "status": "wrong",
+          "reason": "The conditions omit when the payment must be made; the source says “without delay, if the moneys are payable immediately, and in any other case as and when the moneys become payable.”"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The liability horizon is “within one year” (French: “dans les douze mois”), matching the recorded one-year amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Subsection (3) states no formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "“Despite any other provision of this Part” and the federal enactment wording support the notwithstanding edge and BIA exception, while “despite any security interest in those moneys” supports the other notwithstanding edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link is expressed or required by the text of subsection (3)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-5",
+      "fields": {
+        "kind": {
+          "status": "contestable",
+          "reason": "Subsection (5) gives a receipt the legal effect of “a good and sufficient discharge” rather than fixing a term or computed amount under the stated definition convention."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The rule-shape contract says definition rules carry actor “the Act”; s. 317(5) assigns receipt effect: “is a good and sufficient discharge.”"
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures that a qualifying receipt discharges the original liability “to the extent of the payment.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The text requires moneys to be paid “as required under this section” and a receipt issued by the Minister."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision specifies only the extent of the payment and no separate numeric threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Subsection (5) states no formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override words occur in subsection (5)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link is expressed or required by the text of subsection (5)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-6",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision fixes how the requirement applies to later periodic payments: “the requirement applies to all such payments … until the liability … is satisfied.”"
+        },
+        "actor": {
+          "status": "contestable",
+          "reason": "The text identifies a requirement imposed by the Minister on a person, and does not identify “the Act” as the actor."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "“Liability under this Part” is accurately rendered as the Part IX liability because the cited provision is in Part IX of the Excise Tax Act."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The listed interest, rent, remuneration, dividend, annuity, or other periodic payments and unsatisfied-liability condition track the statutory text."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The amount is stipulated in the Minister’s written notice; subsection (6) sets no numeric threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Subsection (6) states no formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override words occur in subsection (6)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link is expressed or required by the text of subsection (6)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-7",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "This is a non-compliance sanction measured by an amount; the statute says “Every person who fails to comply ... is liable to pay ... an amount equal to the amount,” fitting `penalty` better than `duty`."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor is the “person who fails to comply,” matching the person whom s. 317(7) says “is liable to pay.”"
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures liability to the Crown for an amount equal to that required under the applicable subsection."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The stated trigger matches failure to comply with a requirement under subsection (1), (3), or (6)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The measure is the amount required under the applicable subsection, as specified by “an amount equal to the amount.”"
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The amount measure is expressed in statutory prose and no typed formula is required."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override words occur in subsection (7)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link is expressed or required by the text of subsection (7)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-8",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "This is a non-compliance sanction with a lesser-of measure; the statute says the person “is liable to pay ... an amount equal to the lesser of,” fitting `penalty` better than `duty`."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor identifies the “institution or person that fails to comply,” matching s. 317(8)’s liable class."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the liability and lesser-of measure stated in paragraphs (a) and (b)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The trigger matches failure to comply with a subsection (2) requirement “with respect to moneys to be loaned, advanced or paid.”"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The provision specifies two amount measures, “the aggregate” of sums loaned, advanced, or paid and the amount required under subsection (2), without a fixed threshold."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The lesser expression records the two statutory limbs: aggregate moneys loaned, advanced or paid, and the amount required to be paid to the Receiver General."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override words occur in subsection (8)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link is expressed or required by the text of subsection (8)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-9",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The Minister is authorized to assess an amount payable under the section (s. 317(9): ‘The Minister may assess any person’)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The subsection expressly identifies the Minister as the actor (s. 317(9): ‘The Minister may assess’)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the assessment power and notice-triggered application of ss. 296–311 (s. 317(9): ‘where the Minister sends a notice of assessment, sections 296 to 311 apply’)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The amount must be payable by the person under s. 317, and ss. 296–311 apply only where a notice is sent (s. 317(9))."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount or threshold is separately encoded in this record (s. 317(9))."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection establishes no computation formula (s. 317(9))."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection states no override of another provision (s. 317(9))."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The subsection relies on no defined term requiring a definition link (s. 317(9))."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-10",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The subsection bars an assessment after the stated period (s. 317(10): ‘shall not be made more than four years’)."
+        },
+        "actor": {
+          "status": "contestable",
+          "reason": "The text limits when an assessment may be made but does not expressly name the responsible actor (s. 317(10): ‘An assessment … shall not be made’)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement accurately states the four-year limit measured from receipt of the payment notice (s. 317(10))."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The condition accurately captures the limit running from the person’s receipt of the notice requiring payment (s. 317(10))."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The four-year period is accurately represented (s. 317(10): ‘more than four years’)."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection states a deadline rather than a computation formula (s. 317(10))."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection states no override of another provision (s. 317(10))."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The subsection relies on no defined term requiring a definition link (s. 317(10))."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-11",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The subsection assigns a deemed legal effect to the payment (s. 317(11): ‘is deemed, for all purposes, to have paid’)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The person making the payment bears the stated deemed effect (s. 317(11): ‘the person is deemed’)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the effect of payment made under a notice or assessment (s. 317(11))."
+        },
+        "conditions": {
+          "status": "missing",
+          "reason": "The conditions omit that the payment must be of an amount otherwise payable to or on behalf of the tax debtor; s. 317(11) begins “an amount that would otherwise have been payable to or on behalf of a tax debtor is paid”."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount or threshold is separately encoded in this record (s. 317(11))."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection states no computation formula (s. 317(11))."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The deeming edge reflects the express deemed-payment language (s. 317(11): ‘is deemed, for all purposes’)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The subsection relies on no cross-referenced definition requiring a link (s. 317(11))."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-317-12",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The subsection extends the application of specified Part provisions to the provincial Crown (s. 317(12): ‘apply to Her Majesty in right of a province’)."
+        },
+        "actor": {
+          "status": "contestable",
+          "reason": "The text identifies Her Majesty in right of a province as the class to which the provisions apply, while ‘the Act’ does not identify that class (s. 317(12))."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the covered payment provisions and the application to the provincial Crown, including the secured-creditor alternative (s. 317(12))."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions describe the provisions to which the subsection applies by reference to their required payment under the Minister’s requirement (s. 317(12))."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount or threshold is separately encoded in this record (s. 317(12))."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection states no computation formula (s. 317(12))."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection extends application and states no override edge (s. 317(12))."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The subsection relies on no defined term requiring a definition link (s. 317(12))."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-318",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The Minister is authorized to require retention by deduction or set-off (s. 318: ‘the Minister may require the retention’)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The subsection expressly names the Minister as actor (s. 318)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the debt condition, eligible payable amounts, and retention by deduction or set-off (s. 318)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions match the debt under this Part and an amount payable or becoming payable by Canada (s. 318)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount or threshold is separately encoded; the Minister specifies the amount (s. 318: ‘such amount as the Minister may specify’)."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection gives the Minister discretion to specify an amount and states no formula (s. 318)."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection states no override of another provision (s. 318)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The subsection relies on no defined term requiring a definition link (s. 318)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-319",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The subsection authorizes acquisition and disposal of property interests (s. 319: ‘the Minister may purchase or otherwise acquire’)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The subsection expressly names the Minister as actor (s. 319)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the collection purpose, eligible interests, and reasonable manner of disposal (s. 319)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the collection purpose and the statutory classes of interests the Minister may acquire (s. 319)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount or threshold is separately encoded in this record (s. 319)."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection states no computation formula (s. 319)."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection states no override of another provision (s. 319)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The subsection relies on no defined term requiring a definition link (s. 319)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-320-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The Minister is authorized to require turnover of the seized money in writing (s. 320(1): ‘the Minister may, in writing, require’)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The subsection expressly names the Minister as actor (s. 320(1))."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the knowledge-or-suspicion trigger, seized and restorable money, written requirement, partial turnover, and application to liability (s. 320(1))."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the statutory seizure, restorable-money, and written-requirement predicates (s. 320(1))."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount or threshold is separately encoded in this record (s. 320(1))."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection states no computation formula (s. 320(1))."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection states no override of another provision (s. 320(1))."
+        },
+        "defLinks": {
+          "status": "missing",
+          "reason": "Section 320(1) locally defines “tax debtor” (“in this section referred to as the tax debtor”), but no standalone definition rule or corresponding link is present, contrary to the one-rule-per-defined-term convention."
+        }
+      },
+      "gapCalls": [
+        {
+          "rule": "ETA-320-1",
+          "field": "defLinks",
+          "what": "Section 320(1) defines “tax debtor” for this section (“in this section referred to as the tax debtor”), but the block has no separate definition record/link for that local defined term.",
+          "where": "Excise Tax Act s. 320(1), official EN and FR XML",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-320-2",
+      "fields": {
+        "kind": {
+          "status": "contestable",
+          "reason": "The subsection creates a discharge status (‘is a good and sufficient discharge’) rather than defining a term or computation, and no existing definition-kind rationale is explicit here (s. 320(2))."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Under the definition-rule convention, the rule states the legal effect fixed by the Act (s. 320(2))."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement captures the receipt’s discharge effect and its limit to the amount turned over (s. 320(2))."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The discharge requires money turned over as required under the section and a receipt issued by the Minister (s. 320(2))."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The extent of discharge is limited to the amount turned over as stated (s. 320(2): ‘to the extent of the amount so turned over’)."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The subsection states no computation formula (s. 320(2))."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The subsection states a discharge effect and no override edge (s. 320(2))."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The subsection relies on no cross-referenced definition requiring a link (s. 320(2))."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "fieldStatusCounts": {
+    "actor.contestable": 4,
+    "actor.ok": 43,
+    "actor.wrong": 1,
+    "amounts.ok": 48,
+    "conditions.missing": 1,
+    "conditions.ok": 45,
+    "conditions.wrong": 2,
+    "defLinks.missing": 1,
+    "defLinks.ok": 47,
+    "formula.ok": 48,
+    "kind.contestable": 3,
+    "kind.ok": 43,
+    "kind.wrong": 2,
+    "overrides.contestable": 1,
+    "overrides.ok": 44,
+    "overrides.wrong": 3,
+    "statement.contestable": 1,
+    "statement.ok": 46,
+    "statement.wrong": 1
+  },
+  "bilingualPass": {
+    "s. 315(1)": {
+      "finding": "English “other than interest” and French “outre exiger des intérêts” both leave interest demands outside the prior-assessment collection bar; no substantive divergence established from the two texts."
+    },
+    "s. 316(8)": {
+      "finding": "English “pursuant to any process issued” and French “par suite de l’émission d’un bref” use different scope words; the shared legal meaning is unresolved on this text-only packet.",
+      "escalate": true
+    },
+    "s. 317(1),(3)": {
+      "finding": "English “within one year” and French “dans les douze mois” state the same twelve-month period."
+    },
+    "s. 317(2)": {
+      "finding": "The 90-day employment timing distinction is preserved in both texts and remains a finding against the draft paraphrase."
+    },
+    "otherRules": "EN/FR full provisions were checked; no other material divergence requiring escalation identified."
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "disagreements": [
+    {
+      "rule": "ETA-313-1.1",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRun": "contestable",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-313-2",
+      "field": "overrides",
+      "thisRun": "wrong",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-313-2.5",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRun": "contestable",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-313-2.8",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRun": "contestable",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-313-3",
+      "field": "overrides",
+      "thisRun": "ok",
+      "priorRun": "contestable",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-315-1",
+      "field": "overrides",
+      "thisRun": "wrong",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-315-3",
+      "field": "overrides",
+      "thisRun": "wrong",
+      "priorRun": "contestable",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-316-2",
+      "field": "overrides",
+      "thisRun": "contestable",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-316-3",
+      "field": "kind",
+      "thisRun": "contestable",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-316-11",
+      "field": "actor",
+      "thisRun": "wrong",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-2",
+      "field": "conditions",
+      "thisRun": "wrong",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-3",
+      "field": "statement",
+      "thisRun": "contestable",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-3",
+      "field": "conditions",
+      "thisRun": "wrong",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-5",
+      "field": "kind",
+      "thisRun": "contestable",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-6",
+      "field": "actor",
+      "thisRun": "contestable",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-7",
+      "field": "kind",
+      "thisRun": "wrong",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-8",
+      "field": "kind",
+      "thisRun": "wrong",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-10",
+      "field": "actor",
+      "thisRun": "contestable",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-11",
+      "field": "conditions",
+      "thisRun": "missing",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-317-12",
+      "field": "actor",
+      "thisRun": "contestable",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-320-1",
+      "field": "defLinks",
+      "thisRun": "missing",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    },
+    {
+      "rule": "ETA-320-2",
+      "field": "kind",
+      "thisRun": "contestable",
+      "priorRun": "ok",
+      "priorArtifact": "Claude Fable 5.2 Pass 2 reread when available; otherwise Pass 1 (2026-12-15)"
+    }
+  ],
+  "aggregate": {
+    "defectsByFieldAndClass": {
+      "overrides": {
+        "wrong": 3,
+        "contestable": 1
+      },
+      "kind": {
+        "contestable": 3,
+        "wrong": 2
+      },
+      "actor": {
+        "contestable": 4,
+        "wrong": 1
+      },
+      "statement": {
+        "wrong": 1,
+        "contestable": 1
+      },
+      "conditions": {
+        "wrong": 2,
+        "missing": 1
+      },
+      "defLinks": {
+        "missing": 1
+      }
+    },
+    "gapCalls": [
+      {
+        "rule": "ETA-320-1",
+        "field": "defLinks",
+        "what": "Section 320(1) defines “tax debtor” for this section (“in this section referred to as the tax debtor”), but the block has no separate definition record/link for that local defined term.",
+        "where": "Excise Tax Act s. 320(1), official EN and FR XML",
+        "limits": [
+          "defLinks"
+        ]
+      }
+    ],
+    "escalations": [
+      {
+        "rule": "ETA-316-8",
+        "field": "statement",
+        "question": "Do “pursuant to any process issued” (EN) and “par suite de l’émission d’un bref” (FR) have the same shared legal scope?",
+        "readingA": "English may cover enforcement processes beyond writs; the draft records this as wider English scope.",
+        "readingB": "The French wording may use “bref” as the corresponding enforcement-process category, yielding a shared meaning no narrower than the English phrase.",
+        "quotedBasis": "EN: “pursuant to any process issued”; FR: “par suite de l’émission d’un bref”.",
+        "whatTurnsOnIt": "Which process types are covered by the prohibition and retroactive consent rule."
+      }
+    ],
+    "guidanceNotes": [],
+    "notCheckedMenu": {
+      "French version": "checked",
+      "case law": "not checked",
+      "guidance divergence": "not checked",
+      "provisions outside the closure": "not checked",
+      "versions after the pinned date": "not checked"
+    },
+    "adjudications": {
+      "fallback": "gpt-6.2-sol was unavailable; two isolated current-runner subagents adjudicated listed field disagreements from statutory XML, draft fields, shape contract, and both field calls. The adjudicators were OpenAI Codex (GPT-6 Luna), different family from the earlier Anthropic Claude reading.",
+      "resolved": [
+        {
+          "rule": "ETA-313-1.1",
+          "field": "kind",
+          "ruling": "ok",
+          "basis": "“is a debt due to Her Majesty ... and is recoverable as such.”"
+        },
+        {
+          "rule": "ETA-313-2",
+          "field": "overrides",
+          "ruling": "wrong",
+          "basis": "“unless ... the person has been or may be assessed” is a prerequisite, not an override target."
+        },
+        {
+          "rule": "ETA-313-2.5",
+          "field": "kind",
+          "ruling": "ok",
+          "basis": "“has the same effect as if it were made by the person.”"
+        },
+        {
+          "rule": "ETA-313-2.7",
+          "field": "kind",
+          "ruling": "ok",
+          "basis": "Her Majesty “is not liable for any claim.”"
+        },
+        {
+          "rule": "ETA-313-2.8",
+          "field": "kind",
+          "ruling": "ok",
+          "basis": "“is deemed to have become payable or remittable on March 4, 2004.”"
+        },
+        {
+          "rule": "ETA-313-3",
+          "field": "actor",
+          "ruling": "ok",
+          "basis": "“the provisions of this Part ... apply, with such modifications as the circumstances require.”"
+        },
+        {
+          "rule": "ETA-313-3",
+          "field": "overrides",
+          "ruling": "ok",
+          "basis": "“with such modifications” qualifies application and names no overridden rule."
+        },
+        {
+          "rule": "ETA-313-4",
+          "field": "actor",
+          "ruling": "ok",
+          "basis": "specified provisions “apply to the amount as if the amount were a debt.”"
+        },
+        {
+          "rule": "ETA-315-1",
+          "field": "statement",
+          "ruling": "ok",
+          "basis": "“other than interest” and “payable or remittable ... may be assessed under this Part.”"
+        },
+        {
+          "rule": "ETA-315-1",
+          "field": "overrides",
+          "ruling": "wrong",
+          "basis": "“unless the amount has been assessed” is a prerequisite, not an override."
+        },
+        {
+          "rule": "ETA-315-3",
+          "field": "overrides",
+          "ruling": "wrong",
+          "basis": "“subject to such terms and conditions as the Minister may stipulate” qualifies the power, not another rule."
+        },
+        {
+          "rule": "ETA-316-2",
+          "field": "statement",
+          "ruling": "ok",
+          "basis": "“shall be deemed to be a judgment of the Court ... for a debt due to Her Majesty and enforceable as such.”"
+        },
+        {
+          "rule": "ETA-316-2",
+          "field": "overrides",
+          "ruling": "contestable",
+          "basis": "“as if the certificate were a judgment” plus the separate “shall be deemed” clause."
+        },
+        {
+          "rule": "ETA-316-3",
+          "field": "kind",
+          "ruling": "contestable",
+          "basis": "costs “are recoverable in like manner as if they had been included” in the certificate."
+        },
+        {
+          "rule": "ETA-316-4",
+          "field": "actor",
+          "ruling": "ok",
+          "basis": "memorial “may be filed, registered or otherwise recorded.”"
+        },
+        {
+          "rule": "ETA-316-5",
+          "field": "kind",
+          "ruling": "ok",
+          "basis": "memorial treated “as if” it were a judgment or provincial Crown debt document."
+        },
+        {
+          "rule": "ETA-316-8",
+          "field": "statement",
+          "ruling": "ok",
+          "basis": "EN “any process issued”; FR “l’émission d’un bref”; statement records the divergence."
+        },
+        {
+          "rule": "ETA-316-10.1",
+          "field": "kind",
+          "ruling": "ok",
+          "basis": "registered interest “is deemed” to be specified claim types."
+        },
+        {
+          "rule": "ETA-316-11",
+          "field": "actor",
+          "ruling": "wrong",
+          "basis": "document contents are “sufficient for all purposes”; listed actors are not named."
+        },
+        {
+          "rule": "ETA-317-2",
+          "field": "statement",
+          "ruling": "wrong",
+          "basis": "“is employed” vs “was or will be, within ninety days, so employed”; also “in whole or in part.”"
+        },
+        {
+          "rule": "ETA-317-2",
+          "field": "conditions",
+          "ruling": "wrong",
+          "basis": "separate knowledge alternatives and the 90-day temporal scope are misstated."
+        },
+        {
+          "rule": "ETA-317-3",
+          "field": "statement",
+          "ruling": "contestable",
+          "basis": "vesting concerns “the amount of those moneys that is so required to be paid ... to the extent of that liability as assessed.”"
+        },
+        {
+          "rule": "ETA-317-3",
+          "field": "conditions",
+          "ruling": "wrong",
+          "basis": "payment timing is “without delay ... and ... as and when the moneys become payable.”"
+        },
+        {
+          "rule": "ETA-317-5",
+          "field": "kind",
+          "ruling": "contestable",
+          "basis": "receipt “is a good and sufficient discharge”; no kind clearly fits."
+        },
+        {
+          "rule": "ETA-317-5",
+          "field": "actor",
+          "ruling": "ok",
+          "basis": "definition actor convention is “the Act.”"
+        },
+        {
+          "rule": "ETA-317-6",
+          "field": "actor",
+          "ruling": "contestable",
+          "basis": "“the requirement applies to all such payments ... until the liability ... is satisfied”; actor convention for a gate is not explicit."
+        },
+        {
+          "rule": "ETA-317-7",
+          "field": "kind",
+          "ruling": "wrong",
+          "basis": "non-complier “is liable to pay ... an amount equal to the amount.”"
+        },
+        {
+          "rule": "ETA-317-8",
+          "field": "kind",
+          "ruling": "wrong",
+          "basis": "non-complier “is liable to pay ... an amount equal to the lesser of.”"
+        },
+        {
+          "rule": "ETA-317-10",
+          "field": "actor",
+          "ruling": "contestable",
+          "basis": "“An assessment ... shall not be made” is passive; Minister is plausible but implicit."
+        },
+        {
+          "rule": "ETA-317-11",
+          "field": "conditions",
+          "ruling": "missing",
+          "basis": "“an amount that would otherwise have been payable to or on behalf of a tax debtor is paid.”"
+        },
+        {
+          "rule": "ETA-317-12",
+          "field": "actor",
+          "ruling": "contestable",
+          "basis": "the extended application applies “to Her Majesty in right of a province.”"
+        },
+        {
+          "rule": "ETA-320-1",
+          "field": "defLinks",
+          "ruling": "missing",
+          "basis": "“in this section referred to as the tax debtor” is an inline defined term without its own record."
+        },
+        {
+          "rule": "ETA-320-2",
+          "field": "kind",
+          "ruling": "contestable",
+          "basis": "receipt “is a good and sufficient discharge”; no kind clearly fits."
+        }
+      ]
+    }
+  },
+  "notCheckedMenu": {
+    "French version": "checked",
+    "case law": "not checked",
+    "guidance divergence": "not checked",
+    "provisions outside the closure": "not checked",
+    "versions after the pinned date": "not checked"
+  }
+}

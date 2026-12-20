@@ -1,26 +1,17 @@
 #!/usr/bin/env python3
-"""Run the three Semantica Part II pilots through the PUBLIC
-Semantica interfaces only (semantica.api, semantica.binding,
-semantica.leanproof, semantica.workspace, semantica.envelope).
+"""Run the original comparison probes against the prepared v2 project.
 
-Semantica is located via SEMANTICA_HOME (a checkout of the pinned
-freeze commit 37958a6, see semantica.toml). It is never modified.
-
-Outputs: semantic/certificates/*.json and a machine-readable
-summary on stdout. Verdicts come only from the trusted paths.
+Use the pinned Semantica installation. This diagnostic cannot issue certificates.
 """
-import json, os, sys
+import json
 from fractions import Fraction
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-SEM = Path(os.environ.get("SEMANTICA_HOME", "~/workspace/semantica-universal")).expanduser()
-sys.path.insert(0, str(SEM))
+from v2 import PROJECT as ROOT
 
 from semantica.api import SemanticProject
 from semantica.binding import load_bindings
-from semantica.sir import Expr, Domain, merge_domains
-from semantica.leanproof import verify_route_b, verify_route_c
+from semantica.sir import Expr, Domain
+from semantica.leanproof import verify_route_b
 from semantica.workspace import resolve_declaration
 
 def term_cwb(threshold=22944, rate_num=27, swap=False):
@@ -39,9 +30,7 @@ def eq_prop(t1, t2):
 def main():
     project = SemanticProject.open(ROOT)
     bindings = {b.semantic_id: b for b in load_bindings(ROOT / "semantic" / "bindings.json")}
-    out = {"semantica_home": str(SEM), "pilots": {}}
-    certs = ROOT / "semantic" / "certificates"
-    certs.mkdir(parents=True, exist_ok=True)
+    out = {"pilots": {}}
 
     # ---------- Pilot A: CWB ----------
     a = {}
@@ -67,15 +56,8 @@ def main():
     rb = verify_route_b(ROOT, bA)
     a["route_b"] = rb.to_json()
     if rb.state == "VERIFIED":
-        vr = rb.to_verification_result()
-        env = project.export_envelope(
-            vr, binding_id=bA.semantic_id, declaration=bA.declaration,
-            module=bA.lean_module, toolchain="leanprover/lean4:v4.23.0",
-            scope=bA.expected_scope, assumptions=bA.assumptions,
-            interpretation_repr=bA.reference_representation,
-            workspace_revision="ac31ac8")
-        (certs / "calaw-cwb-122.7-2-single-arithmetic.envelope.json").write_text(json.dumps(env, indent=2) + "\n")
-        ok, problems = project.replay_envelope(env)
+        env = json.loads((ROOT / "semantic/certificates" / (bA.semantic_id + ".json")).read_text())
+        ok, problems = project.replay_binding(env)
         a["envelope_replay"] = {"ok": ok, "problems": problems}
     ra = resolve_declaration(ROOT, "CaLaw.Rules.CanadaWorkersBenefit", "benefit2Single")
     a["route_a_on_benefit2Single"] = ra.to_json()

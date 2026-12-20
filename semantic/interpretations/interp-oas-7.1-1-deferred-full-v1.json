@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-oas-7.1-1-deferred-full-v1",
+  "provision": "Old Age Security Act s. 7.1(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:7.1(1)",
+      "language": "en",
+      "text": "(1)If a person applies for their pension after they become qualified to receive a full monthly pension, the amount of that pension, as it is calculated in accordance with subsections 7(1) to (4), is increased by 0.6% for each month in the period that begins in the month after the month in which the person becomes qualified for that pension and that ends in the month in which the person’s application is approved.",
+      "sha256": "c95937848fd039be82c46ecfe2cef660835573fc263b38ce67962d0e0dd43b03"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:7.1(1)",
+      "language": "fr",
+      "text": "(1)Lorsqu’une personne présente une demande de pension après le moment où elle devient admissible à la pleine pension, le montant de cette pension, calculé conformément aux paragraphes 7(1) à (4), est majoré de 0,6 pour cent pour chaque mois de la période commençant le mois suivant celui où elle y devient admissible et se terminant le mois où sa demande de pension est agréée.",
+      "sha256": "4e55c00a54a71c7cae67ba20ffc46d2639975b143df3aa3f024171cdfc68e914"
+    }
+  ],
+  "readings": {
+    "en": "If a person applies after becoming qualified to receive a full monthly pension, the amount of that pension, as calculated under subsections 7(1) to (4), is increased by 0.6% for each month in the period from the month after the month of qualification to the month in which the application is approved. Formal term: base + months * (6/1000 * base).",
+    "fr": "The French gives the same increase, 'majoré de 0,6 pour cent pour chaque mois de la période', on the amount 'calculé conformément aux paragraphes 7(1) à (4)', over the same period.",
+    "joint": "Both versions add 0.6% of the calculated amount for each month of the period. Each month's increase is taken on the amount as calculated, so the total is (1000 + 6 * months) thousandths of it."
+  },
+  "assumptions": [
+    "base is supplied as the full monthly pension calculated under subsections 7(1) to (4), as an exact amount with a positive denominator.",
+    "months is supplied as the whole number of months that count in the period after the subsection 7.1(4) limits are applied."
+  ],
+  "unresolved": [
+    "Counting of the months in the period, including the subsection 7.1(4) limits: no month before July 2013, none after the month the person attains 70, and none in which the pension would not be paid or would be suspended.",
+    "Whether and when the person became qualified, and when the application is approved.",
+    "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction.",
+    "Determination of the base amount under subsections 7(1) to (4)."
+  ],
+  "authorities": []
+}

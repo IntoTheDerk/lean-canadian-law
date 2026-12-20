@@ -252,11 +252,22 @@ DATA = [
         "(a) one year before the day the application was received and (b) "
         "the day the applicant turned 65. The 'later of' floor is recorded as "
         "a condition, not a typed formula (it chooses a date, not an amount). "
-        "Named gap: the prescribed earlier day." + DEBT,
+        "Named gap: the prescribed earlier day. Bilingual note: English says "
+        "the applicant must have attained 65 before the day the application "
+        "was received; French says the applicant has already attained 65 at "
+        "receipt (‘a déjà atteint l’âge de soixante-cinq ans au moment de la "
+        "réception de la demande’). On receipt on the 65th birthday, after "
+        "the birthday has occurred, the French wording may include the "
+        "application while the English wording does not. The shared meaning "
+        "is unresolved." + DEBT,
         [
             "the person has applied to receive a pension",
             "the person attained the age of 65 years before the day on which "
-            "the application was received",
+            "the application was received (bilingual note: the French says "
+            "‘a déjà atteint l’âge de soixante-cinq ans au moment de la "
+            "réception de la demande’, which may include receipt on the "
+            "65th birthday after the birthday has occurred; shared meaning "
+            "unresolved)",
             "the earlier effective day is as prescribed by regulation",
             "the earlier effective day is not before the later of (a) the day "
             "one year before the day on which the application was received "

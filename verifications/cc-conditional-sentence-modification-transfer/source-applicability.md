@@ -1,0 +1,14 @@
+# Conditional sentence modification and transfer
+
+Claim #1455 covers both operative Body sections, 742.4 and 742.5, in the partition approved on retained claim #1451. There are nine paired subsections. The English text includes six lettered paragraphs. Four corresponding hearing and decision limbs in s. 742.4 appear inline in French. The renderer checks each exact French phrase at its corresponding subsection. [Approved partition](https://github.com/richardsondx/lean-canadian-law/issues/1451#issuecomment-7795813240) · [English provisions](https://www.lois-laws.justice.gc.ca/eng/acts/c-46/page-135.html)
+
+## Versions
+
+- Justice Canada XML revision `855cdfc65207a6906c414e09a77d7f93267c5356`, July 18, 2026 point-in-time and XML currency July 21, 2026. Reviewed December 17, 2026, Toronto. English C-46 SHA-256 `acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518`. French SHA-256 `b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679`. Both sources date these Body records and their subsections to January 1, 2003 in the pin.
+- S.C. 1995, c. 22, s. 6 introduced the provisions. Their original conditional sentence framework commenced September 3, 1996 under SI/96-79. S.C. 1999, c. 5, ss. 39–40 revised the s. 742.4 hearing rules and the s. 742.5 transfer and consent provisions. Those revisions commenced July 1, 1999 under SI/99-24. Earlier versions, savings questions on particular orders and later editions beyond the pin remain outside the encoding. [Federal commencement table](https://laws-lois.justice.gc.ca/PDF/tops/eng/C.pdf#page=138) · [Enacted 1999 amendments](https://www.parl.ca/Content/Bills/361/Government/C-51/C-51_4/C-51_4.pdf) · [1999 commencement record](https://gazette.gc.ca/rp-pr/p3/1999/g3-02201.pdf#page=426)
+
+## Scope and dependencies
+
+- Reuse the s. 742 definitions of change, optional conditions and supervisor, s. 716 court and s. 2 prosecutor and Attorney General. Subsection 742.3(2) remains the source of which conditions are optional. Case-specific designations, mode-of-trial jurisdiction and applicable time computation require the underlying order, procedural law and the Interpretation Act. Offender, territorial division and equivalence of jurisdiction remain named external scope terms.
+- Subsection 742.4(1) preserves the English desirability and French justification wording. Subsection 742.4(4) preserves the English after-14-days and French within-14-days formulations and records the English court-order trigger alongside the French request wording. An outcome that depends on those differences is reserved.
+- Subsection 742.5(1) distinguishes transfer from the receiving court's separate treatment and enforcement power. The provincial and federal consent branches stand separately. Reserve overlap cases turning on the different connective framing of subsection (1.1). The inability-to-act substitute is tied to equivalence and the province of the unable issuing or transferee court.

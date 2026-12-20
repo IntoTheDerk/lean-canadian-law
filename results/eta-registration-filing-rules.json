@@ -5425,13 +5425,39 @@
   }
  },
  {
-  "id": "RF-241-1",
+  "id": "RF-241-1A",
   "provision": "241(1)",
   "section": "241",
   "kind": "power",
   "actor": "the Minister",
-  "statement": "Registration by Minister: the Minister may register any applicant and, upon doing so, must assign a registration number and notify the person in writing of the registration number and effective date.",
-  "conditions": [],
+  "statement": "Registration by Minister: the Minister may register any person who applies to the Minister for registration.",
+  "conditions": [
+   "person applies to the Minister for registration"
+  ],
+  "overrides": [],
+  "quote": "The Minister may register any person that applies for registration",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "RF-123-MINISTER",
+   "RF-123-PERSON"
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "appliesToMinisterForRegistration"
+  }
+ },
+ {
+  "id": "RF-241-1B",
+  "provision": "241(1)",
+  "section": "241",
+  "kind": "duty",
+  "actor": "the Minister",
+  "statement": "Registration number assignment and notice: upon registering a person who applied to the Minister for registration, the Minister must assign a registration number to the person and notify the person in writing of the registration number and the effective date of the registration.",
+  "conditions": [
+   "person applies to the Minister for registration",
+   "the Minister registers the person"
+  ],
   "overrides": [],
   "quote": "The Minister may register any person that applies for registration and, upon doing so, must assign a registration number to the person and notify the person in writing of the registration number and the effective date of the registration.",
   "formula": null,
@@ -5439,7 +5465,18 @@
   "defLinks": [
    "RF-123-MINISTER",
    "RF-123-PERSON"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "appliesToMinisterForRegistration"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "ministerRegistersPerson"
+   }
+  }
  },
  {
   "id": "RF-241-1.1",

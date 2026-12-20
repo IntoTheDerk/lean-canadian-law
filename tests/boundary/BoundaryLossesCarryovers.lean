@@ -37,4 +37,3 @@ theorem boundary_ITA_111_8_NONCL_1 : amountEq (evalExpr [("nonclE", ⟨100000, 1
 -- ITA-111-12 (111(12)): 2 cases
 theorem boundary_ITA_111_12_0 : amountEq (evalExpr [("fxA", ⟨0, 1⟩), ("fxB", ⟨0, 1⟩), ("fxC", ⟨0, 1⟩)] (rule_ITA_111_12.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_111_12_1 : amountEq (evalExpr [("fxA", ⟨100000, 1⟩), ("fxB", ⟨100000, 1⟩), ("fxC", ⟨100000, 1⟩)] (rule_ITA_111_12.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
-

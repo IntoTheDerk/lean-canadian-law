@@ -77,6 +77,17 @@ setup, and tools/check_golden.py --committed-only.
 4. docs/error-patterns.md: the pattern library. It is part of
    your packet for every rule.
 
+### Applicability preflight
+
+Independently reconstruct the applicable law for the target facts and period.
+Follow [the source protocol](law-sources.md). Check both languages of the
+instrument, provisions, definitions, overrides and dependencies against
+the pinned XML. Record the source pair, checking date, applicable interval,
+commencement, repeal, savings and transition evidence in the packet.
+Test both sides of effective boundaries. A repeal placeholder supplies no
+operative rule. An out-of-period rule fails review. Escalate missing or
+conflicting evidence and withhold affected current-law claims until resolved.
+
 ## 3. Assemble the packets
 
 Locate the block's encoded rules (the registry entry and the

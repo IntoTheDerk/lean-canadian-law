@@ -1,0 +1,1585 @@
+{
+  "block": "pcmltfr-msb-vasp-reporting-a",
+  "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
+  "layer": "cross-family-judge",
+  "layerNote": "Google Gemini 4 Neon judging Moonshot Kimi (kimi-k3.1-pro) draft",
+  "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Moonshot Kimi kimi-k3.1-pro draft; operated by @muzammilrahimi)",
+  "model": "Google Gemini 4 Neon",
+  "date": "2026-12-15",
+  "sourceVersion": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501), SOR-2002-184.xml, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31, src-data/laws-lois-xml",
+  "scope": "44 of 44 rules, 352 of 352 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 44 rules (checkout c85757a)",
+  "summary": {
+    "rulesJudged": 44,
+    "rulesAllOk": 29,
+    "fieldsJudged": 352,
+    "ok": 337,
+    "wrong": 8,
+    "missing": 5,
+    "contestable": 2,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 42,
+      "divergeSharedMeaning": 2,
+      "divergeEscalate": 0
+    },
+    "gaps": 3,
+    "escalations": 0
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "case law",
+    "guidance divergence",
+    "provisions outside this block's XML scope"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py --base upstream/main",
+      "exit": 0,
+      "output": "design-rules: 77 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "PCMLTFR-D-ACT",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'Act' and French 'Loi' both define the term as the Proceeds of Crime (Money Laundering) and Terrorist Financing Act / Loi sur le recyclage des produits de la criminalité et le financement des activités terroristes.",
+        "frenchAnchor": "Loi La Loi sur le recyclage des produits de la criminalité et le financement des activités terroristes."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-CASH",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement paraphrases 'coins referred to in section 7 of the Currency Act' as 'Currency Act coins' and omits 'issued by the Bank of Canada under the Bank of Canada Act' while leaving conditions empty, widening the rule beyond section 7 current coins and failing to name section 7 even though the next sentence refers to 'The referenced Currency Act and Bank of Canada Act provisions'.",
+          "anchor": "coins referred to in section 7 of the Currency Act, notes issued by the Bank of Canada under the Bank of Canada Act that are intended for circulation in Canada or coins or bank notes of countries other than Canada."
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'cash' and French 'espèces' agree across all three limbs: section 7 Currency Act coins, Bank of Canada notes intended for circulation in Canada under the Bank of Canada Act, and coins or bank notes of foreign countries ('countries other than Canada' / 'un pays étranger').",
+        "frenchAnchor": "espèces Pièces de monnaie visées à l’article 7 de la Loi sur la monnaie, billets émis aux fins de circulation au Canada par la Banque du Canada en vertu de la Loi sur la Banque du Canada ou pièces de monnaie ou billets de banque d’un pays étranger."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-CENTRE",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Although PCMLTFA s. 2(1) itself reads 'established by section 41', inside a SOR/2002-184 (PCMLTFR) slice where bare section citations refer to the Regulations (e.g., 'section 76' in PCMLTFR-D-FINANCIAL-ENTITY), stating 'established by section 41. Section 41 is not encoded in this block.' without specifying 'of the Act' creates ambiguity as to whether section 41 refers to the parent Act (PCMLTFA) or SOR/2002-184.",
+          "anchor": "Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41."
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both parent-Act s. 2(1) versions define 'Centre' as FINTRAC established by section 41 of the Act.",
+        "frenchAnchor": "Centre Le Centre d’analyse des opérations et déclarations financières du Canada constitué par l’article 41."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-CLIENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both parent-Act s. 2(1) versions give an inclusive (non-exhaustive) definition ('includes' / 'S’entend notamment de') covering a person or entity engaging in a financial transaction with another person or entity.",
+        "frenchAnchor": "client S’entend notamment de toute personne ou entité qui se livre à une opération financière avec une autre personne ou entité."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-CPS",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'crowdfunding platform services' and French 'services de plateforme de sociofinancement' match in substance: provision and maintenance of a crowdfunding platform for use by other persons or entities to raise funds or virtual currency for themselves or for persons or entities they specify.",
+        "frenchAnchor": "services de plateforme de sociofinancement La fourniture et la maintenance d’une plateforme de sociofinancement destinée à être utilisée par d’autres personnes ou entités afin de recueillir des fonds ou de la monnaie virtuelle pour leur propre compte ou au bénéfice de personnes ou entités qu’elles désignent."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-EFT",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The definition uses 'initiated' (French: 'amorcée') and 'finally received' (French: 'reçue à titre de destinataire') in the chapeau and paragraphs (e) and (f), invoking the defined terms 'initiation' (PCMLTFR-D-INITIATION) and 'final receipt' (PCMLTFR-D-FINAL-RECEIPT) in this block's def_ids, but omits both links from defLinks (error pattern 17).",
+          "anchor": "including a transmission of instructions that is initiated and finally received by the same person or entity."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'electronic funds transfer' and French 'télévirement' agree across the chapeau, self-initiated/self-received inclusion, SWIFT MT-103 limitation, repealed paragraph (a), and exclusions (b) through (f) (French 'de son propre compte' in (b) shares the same meaning as English 'from their account').",
+        "frenchAnchor": "télévirement Transmission par voie électronique, magnétique ou optique d’instructions pour le transfert de fonds y compris la transmission d’instructions amorcée et reçue à titre de destinataire par la même personne ou entité."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-ENTITY",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both parent-Act s. 2(1) versions list the same five categories: body corporate, trust, partnership, fund, or unincorporated association or organization.",
+        "frenchAnchor": "entité Personne morale, fiducie, société de personnes ou fonds, ou organisation ou association non dotée de la personnalité morale."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-FINAL-RECEIPT",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English defines the event 'final receipt' (receipt of instructions by the person or entity that is to make the remittance to a beneficiary), whereas French defines the actor 'destinataire' (the person or entity that receives the instructions and will make the remittance to the beneficiary). Under R. v. Daoust (2004 SCC 6), the two versions reconcile to the same shared legal meaning in operation because French operative rules pair 'destinataire' with receipt ('réception à titre de destinataire' / 'reçue à titre de destinataire'), corresponding to English 'final receipt' / 'finally received'.",
+        "frenchAnchor": "destinataire S’agissant d’un télévirement, la personne ou entité qui reçoit les instructions et qui effectuera la remise au bénéficiaire."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-FINANCIAL-ENTITY",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement mis-cites paragraph (a)'s scope as 'Act section 5(a) to (f)', erroneously pulling in paragraph 5(c) of the Act, whereas both official texts cover only 'paragraphs 5(a), (b) and (d) to (f) of the Act' ('alinéas 5a), b) et d) à f) de la Loi') because life insurance companies/brokers are governed separately with express limits and exclusions in paragraph (c) (error patterns 23 and 25). Statement also compresses paragraph (e) to 'government departments or agents', dropping the qualifier 'an entity that is' on Crown agents (which is retained in conditions[7]).",
+          "anchor": "an entity that is referred to in any of paragraphs 5(a), (b) and (d) to (f) of the Act;"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'financial entity' and French 'entité financière' agree across paragraphs (a) through (e), including the exclusion of Act paragraph 5(c) from (a), the three life-insurance exclusions in (c)(i)-(iii), the credit union central scope in (d), and the standard bijural rendering of 'agent or mandatary' as 'mandataire' in (e).",
+        "frenchAnchor": "entité financière S’entend :a)de l’entité visée à l’un ou l’autre des alinéas 5a), b) et d) à f) de la Loi;"
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-FMSB",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions define 'foreign money services business' / 'entreprise de services monétaires étrangère' as a person or entity referred to in paragraph 5(h.1) of the Act.",
+        "frenchAnchor": "entreprise de services monétaires étrangère Personne ou entité visée à l’alinéa 5h.1) de la Loi."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-INITIATION",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English noun 'initiation' and French verb 'amorcer' ('du fait de transmettre pour la première fois') convey the identical meaning: the first transmission of instructions for the transfer of funds in respect of an EFT.",
+        "frenchAnchor": "amorcer S’entend, à l’égard d’un télévirement, du fait de transmettre pour la première fois les instructions pour le transfert des fonds."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-IEFT",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions define 'international electronic funds transfer' / 'télévirement international' as an electronic funds transfer other than one for the transfer of funds within Canada.",
+        "frenchAnchor": "télévirement international Télévirement, sauf celui pour le transfert de fonds à l’intérieur du Canada."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-LARGE-CASH-RECORD",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions agree on the $10,000 or more single-transaction cash receipt threshold and all required elements (a) through (k)(iii), including 'if applicable' / 'le cas échéant' in (f); minor idiomatic differences ('normal business hours' vs 'heures d’ouverture' in (b), 'wholesale value' vs 'prix de gros' in (k)(iii)) share the same legal meaning.",
+        "frenchAnchor": "relevé d’opération importante en espèces Document constatant la réception d’une somme en espèces de 10 000 $ ou plus au cours d’une seule opération et où sont consignés les renseignements suivants :"
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-LARGE-VC-RECORD",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[5] ('paragraph (e) requires the exchange rates used and their source') follows only the unqualified English text of paragraph (e) and omits the French statutory qualifier 'le cas échéant,' ('if applicable'), which under R. v. Daoust establishes the narrower shared meaning (parallel to 'if applicable' / 'le cas échéant' in both versions of large cash transaction record paragraph (f)).",
+          "anchor": "e)le cas échéant, les taux de change utilisés et leur source;"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English paragraph (e) states unconditionally 'the exchange rates used and their source', whereas French paragraph e) expressly qualifies this with 'le cas échéant,' ('if applicable'). Under R. v. Daoust (2004 SCC 6), the shared meaning is the narrower conditional obligation to record exchange rates and their source where applicable (when exchange rates are used). In paragraph (f), French adds 'au cours de laquelle la réception a lieu', matching the chapeau's single transaction.",
+        "frenchAnchor": "e)le cas échéant, les taux de change utilisés et leur source;"
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-MSB",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions define 'money services business' / 'entreprise de services monétaires' as a person or entity referred to in paragraph 5(h) of the Act.",
+        "frenchAnchor": "entreprise de services monétaires Personne ou entité visée à l’alinéa 5h) de la Loi."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-PERSON",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both parent-Act s. 2(1) versions define 'person' / 'personne' as an individual ('un particulier').",
+        "frenchAnchor": "personne S’entend d’un particulier."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-PRESCRIBED",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English parent-Act s. 2(1) explicitly marks the definition '(Version anglaise seulement)'; there is no standalone French defined term in s. 2(1) because French legislative drafting expresses the same Governor-in-Council regulatory prescription contextually (e.g., 'par règlement', 'réglementaire', or 'Sont visés' in s. 29.1). No substantive divergence exists.",
+        "frenchAnchor": "Les définitions qui suivent s’appliquent à la présente loi."
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-PUBLIC-BODY",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'public body' and French 'organisme public' agree across paragraphs (a) to (c), with standard bijural equivalence of 'agent or mandatary' and 'mandataire'.",
+        "frenchAnchor": "organisme public S’entend :a)d’un ministère ou d’un mandataire de Sa Majesté du chef du Canada ou d’une province;"
+      }
+    },
+    {
+      "rule": "PCMLTFR-D-VIRTUAL-CURRENCY",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'virtual currency' and French 'monnaie virtuelle' agree across both limbs: (a) a qualifying digital representation of value usable for payment or investment, not fiat currency, and readily exchangeable for funds or another qualifying virtual currency; and (b) a cryptographic private key giving access to it.",
+        "frenchAnchor": "monnaie virtuelle S’entend :a)de la représentation numérique de valeur pouvant être utilisée comme mode de paiement ou à titre de placement, qui n’est pas une monnaie fiduciaire et qui peut être facilement échangée contre des fonds ou contre une autre monnaie virtuelle qui peut être facilement échangée contre des fonds;"
+      }
+    },
+    {
+      "rule": "PCMLTFR-29.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions prescribe crowdfunding platform services and cheque-cashing services for subparagraphs 5(h)(v) and (h.1)(v) of the Act (English 'are prescribed services' corresponds to French 'Sont visés').",
+        "frenchAnchor": "29.1Sont visés, pour l’application des sous-alinéas 5h)(v) et h.1)(v) de la Loi, les services de plateforme de sociofinancement et les services d’encaissement de chèques."
+      }
+    },
+    {
+      "rule": "PCMLTFR-30-1A",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions impose the same duty on a money services business to report to the Centre the receipt from a person or entity of $10,000 or more in cash in a single transaction together with Schedule 1 information.",
+        "frenchAnchor": "30(1)L’entreprise de services monétaires est tenue de déclarer au Centre :a)la réception d’une personne ou entité, au cours d’une seule opération, d’une somme en espèces de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 1;"
+      }
+    },
+    {
+      "rule": "PCMLTFR-30-1B",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions impose the same duty on a money services business to report to the Centre its initiation, at the request of a person or entity, of an international electronic funds transfer of $10,000 or more in a single transaction together with Schedule 2 information (French 'le fait qu’elle a amorcé' makes explicit that the MSB itself initiated the transfer, matching English context).",
+        "frenchAnchor": "b)le fait qu’elle a amorcé, au cours d’une seule opération, à la demande d’une personne ou entité, un télévirement international de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 2;"
+      }
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'final receipt' and French 'réception à titre de destinataire' express the same statutory concept; actor, $10,000 single-transaction threshold, Centre recipient, and Schedule 3 requirement match.",
+        "frenchAnchor": "la réception à titre de destinataire, au cours d’une seule opération, d’un télévirement international de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 3;"
+      },
+      "rule": "PCMLTFR-30-1C"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "The statement omits the statutory recipient of the report ('to the Centre' / 'au Centre') from the s. 30(1) chapeau; neither conditions nor quote states the recipient, leaving who receives the report unstated in the rule text despite linking PCMLTFR-D-CENTRE.",
+          "anchor": "A money services business shall report the following transactions and information to the Centre:",
+          "verdict": "missing"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'if the money services business also finally receives or is to finally receive the electronic funds transfer' and French 'dont elle est ou sera également la destinataire' carry identical meaning; threshold, requester, and Schedule 2 requirement match.",
+        "frenchAnchor": "le fait qu’elle a amorcé, au cours d’une seule opération, à la demande d’une personne ou entité, un télévirement international de 10 000 $ ou plus dont elle est ou sera également la destinataire ainsi que les renseignements prévus à l’annexe 2;"
+      },
+      "rule": "PCMLTFR-30-1D"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "The statement omits the statutory recipient of the report ('to the Centre' / 'au Centre') from the s. 30(1) chapeau; neither conditions nor quote states the recipient, leaving who receives the report unstated in the rule text despite linking PCMLTFR-D-CENTRE.",
+          "anchor": "A money services business shall report the following transactions and information to the Centre:",
+          "verdict": "missing"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'if the money services business also initiated the electronic funds transfer' and French 'qu’elle a amorcé' carry identical meaning; threshold, final receipt, and Schedule 3 requirement match.",
+        "frenchAnchor": "la réception à titre de destinataire, au cours d’une seule opération, d’un télévirement international de 10 000 $ ou plus qu’elle a amorcé ainsi que les renseignements prévus à l’annexe 3;"
+      },
+      "rule": "PCMLTFR-30-1E"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match on virtual currency receipt, $10,000 single-transaction threshold, person or entity counterparty, Centre recipient, and Schedule 4 information.",
+        "frenchAnchor": "la réception, au cours d’une seule opération, d’une personne ou entité, d’une somme en monnaie virtuelle de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 4."
+      },
+      "rule": "PCMLTFR-30-1F"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages exempt only paragraph (1)(a) reporting when the amount is received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body.",
+        "frenchAnchor": "L’entreprise de services monétaires n’est pas tenue de faire la déclaration visée à l’alinéa (1)a) si la somme est reçue d’une entité financière ou d’un organisme public, ou d’une personne qui agit pour le compte d’un client qui est une entité financière ou un organisme public."
+      },
+      "rule": "PCMLTFR-30-2"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Duplicate definition link: 'PCMLTFR-D-PERSON' appears twice in defLinks (at indices 3 and 8). Each used defined term should be linked once.",
+          "anchor": "receive from a person or entity in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client",
+          "verdict": "wrong"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "French present indicative 'tient' carries the same mandatory duty as English 'shall keep'; threshold, single-transaction condition, and financial-entity/public-body carve-out match.",
+        "frenchAnchor": "L’entreprise de services monétaires tient un relevé d’opération importante en espèces à l’égard de toute somme en espèces de 10 000 $ ou plus qu’elle reçoit d’une personne ou entité au cours d’une seule opération, sauf celle qu’elle reçoit d’une entité financière ou d’un organisme public, ou d’une personne qui agit pour le compte d’un client qui est une entité financière ou un organisme public."
+      },
+      "rule": "PCMLTFR-31"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Duplicate definition link: 'PCMLTFR-D-PERSON' appears twice in defLinks (at indices 3 and 8). Each used defined term should be linked once.",
+          "anchor": "receive from a person or entity in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client",
+          "verdict": "wrong"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "French present indicative 'tient' matches English 'shall keep'; virtual currency record duty, $10,000 threshold, and financial-entity/public-body carve-out match.",
+        "frenchAnchor": "L’entreprise de services monétaires tient un relevé d’opération importante en monnaie virtuelle à l’égard de toute somme en monnaie virtuelle de 10 000 $ ou plus qu’elle reçoit d’une personne ou entité au cours d’une seule opération, sauf celle qu’elle reçoit d’une entité financière ou d’un organisme public, ou d’une personne qui agit pour le compte d’un client qui est une entité financière ou un organisme public."
+      },
+      "rule": "PCMLTFR-32"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Condition 2 ('that person or entity requests the transport') narrows the enacted text. Both English ('at the request of such a person or entity') and French ('à la demande d’une telle personne ou entité') require the request to come from any person or entity referred to in section 5 of the Act, not necessarily the same section 5 person or entity to or from whom the cash or virtual currency is transported (contrast paragraph (c), which deliberately uses 'that person or entity' / 'à sa demande').",
+          "anchor": "to or from a person or entity referred to in section 5 of the Act, if the transport is carried out at the request of such a person or entity",
+          "verdict": "wrong"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages exempt paragraphs 30(1)(a)/(f) and sections 31/32 for transport-only receipts to or from a s. 5 person or entity at the request of such a person or entity ('d’une telle personne ou entité') when the amount is undeclared and not readily determinable; French 'la somme' refers anaphorically to the cash or virtual currency in the referenced provisions.",
+        "frenchAnchor": "en provenance ou à destination d’une personne ou entité visée à l’article 5 de la Loi, si le transport est effectué à la demande d’une telle personne ou entité et si la somme est d’un montant qui n’est pas déclaré à l’entreprise de services monétaires et que cette dernière ne peut déterminer facilement;"
+      },
+      "rule": "PCMLTFR-32.1-A"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages match on the transport-only exemption between the Bank of Canada and a person or entity in Canada for paragraphs 30(1)(a)/(f) and sections 31/32.",
+        "frenchAnchor": "entre la Banque du Canada et une personne ou entité se trouvant au Canada;"
+      },
+      "rule": "PCMLTFR-32.1-B"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'between two places of business of the same person or entity ... at their request' and French 'entre deux établissements d’une même personne ou entité ... à sa demande' match.",
+        "frenchAnchor": "entre deux établissements d’une même personne ou entité, si cette personne ou entité est visée à l’article 5 de la Loi et si le transport est effectué à sa demande."
+      },
+      "rule": "PCMLTFR-32.1-C"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages match on the foreign money services business duty to report cash receipts of $10,000 or more in a single transaction from a person or entity in Canada to the Centre with Schedule 1 information.",
+        "frenchAnchor": "la réception d’une personne ou entité se trouvant au Canada, au cours d’une seule opération, d’une somme en espèces de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 1;"
+      },
+      "rule": "PCMLTFR-33-1A"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'sent or is to be sent from one country to another' and French 'qui est ou qui sera exécuté d’un pays à un autre' match; both intentionally use general EFT ('electronic funds transfer' / 'télévirement') rather than IEFT, with identical threshold, Canadian requester, and Schedule 2 requirement.",
+        "frenchAnchor": "le fait qu’elle a amorcé, au cours d’une seule opération, à la demande d’une personne ou entité se trouvant au Canada, un télévirement de 10 000 $ ou plus qui est ou qui sera exécuté d’un pays à un autre ainsi que les renseignements prévus à l’annexe 2;"
+      },
+      "rule": "PCMLTFR-33-1B"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'final receipt ... sent from one country to another and the beneficiary is in Canada' and French 'réception à titre de destinataire ... exécuté d’un pays à un autre et dont le bénéficiaire se trouve au Canada' match; threshold and Schedule 3 requirement agree.",
+        "frenchAnchor": "la réception à titre de destinataire, au cours d’une seule opération, d’un télévirement de 10 000 $ ou plus qui a été exécuté d’un pays à un autre et dont le bénéficiaire se trouve au Canada ainsi que les renseignements prévus à l’annexe 3;"
+      },
+      "rule": "PCMLTFR-33-1C"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "The statement omits the statutory recipient of the report ('to the Centre' / 'au Centre') from the s. 33(1) chapeau; neither conditions nor quote states the recipient, leaving who receives the report unstated in the rule text despite linking PCMLTFR-D-CENTRE.",
+          "anchor": "A foreign money services business shall report the following transactions and information to the Centre:",
+          "verdict": "missing"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'if the foreign money services business also finally receives or is to finally receive the electronic funds transfer' and French 'dont elle est ou sera également la destinataire' match; Canadian requester, $10,000 threshold, IEFT term, and Schedule 2 requirement agree.",
+        "frenchAnchor": "le fait qu’elle a amorcé, au cours d’une seule opération, à la demande d’une personne ou entité se trouvant au Canada, un télévirement international de 10 000 $ ou plus dont elle est ou sera également la destinataire ainsi que les renseignements prévus à l’annexe 2;"
+      },
+      "rule": "PCMLTFR-33-1D"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "reason": "The statement omits the statutory recipient of the report ('to the Centre' / 'au Centre') from the s. 33(1) chapeau; neither conditions nor quote states the recipient, leaving who receives the report unstated in the rule text despite linking PCMLTFR-D-CENTRE.",
+          "anchor": "A foreign money services business shall report the following transactions and information to the Centre:",
+          "verdict": "missing"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'if the foreign money services business also initiated the electronic funds transfer and the beneficiary is in Canada' and French 'qu’elle a amorcé et dont le bénéficiaire se trouve au Canada' match; threshold, IEFT term, and Schedule 3 requirement agree.",
+        "frenchAnchor": "la réception à titre de destinataire, au cours d’une seule opération, d’un télévirement international de 10 000 $ ou plus qu’elle a amorcé et dont le bénéficiaire se trouve au Canada ainsi que les renseignements prévus à l’annexe 3;"
+      },
+      "rule": "PCMLTFR-33-1E"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages match on the foreign money services business duty to report virtual currency receipts of $10,000 or more in a single transaction from a person or entity in Canada to the Centre with Schedule 4 information.",
+        "frenchAnchor": "la réception, au cours d’une seule opération, d’une personne ou entité se trouvant au Canada, d’une somme en monnaie virtuelle de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 4."
+      },
+      "rule": "PCMLTFR-33-1F"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages exempt only paragraph (1)(a) reporting when the amount is received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body.",
+        "frenchAnchor": "L’entreprise de services monétaires étrangère n’est pas tenue de faire la déclaration visée à l’alinéa (1)a) si la somme est reçue d’une entité financière ou d’un organisme public, ou d’une personne qui agit pour le compte d’un client qui est une entité financière ou un organisme public."
+      },
+      "rule": "PCMLTFR-33-2"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Duplicate definition link: 'PCMLTFR-D-PERSON' appears twice in defLinks (at indices 3 and 8). Each used defined term should be linked once.",
+          "anchor": "receive from a person or entity in Canada in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client",
+          "verdict": "wrong"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "French present indicative 'tient' matches English 'shall keep'; foreign MSB cash record duty, $10,000 threshold, Canadian counterparty, and financial-entity/public-body carve-out agree.",
+        "frenchAnchor": "L’entreprise de services monétaires étrangère tient un relevé d’opération importante en espèces à l’égard de toute somme en espèces de 10 000 $ ou plus qu’elle reçoit d’une personne ou entité se trouvant au Canada au cours d’une seule opération, sauf celle qu’elle reçoit d’une entité financière ou d’un organisme public, ou d’une personne qui agit pour le compte d’un client qui est une entité financière ou un organisme public."
+      },
+      "rule": "PCMLTFR-34"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "reason": "Duplicate definition link: 'PCMLTFR-D-PERSON' appears twice in defLinks (at indices 3 and 8). Each used defined term should be linked once.",
+          "anchor": "receive from a person or entity in Canada in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client",
+          "verdict": "wrong"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "French present indicative 'tient' matches English 'shall keep'; foreign MSB virtual currency record duty, $10,000 threshold, Canadian counterparty, and financial-entity/public-body carve-out agree.",
+        "frenchAnchor": "L’entreprise de services monétaires étrangère tient un relevé d’opération importante en monnaie virtuelle à l’égard de toute somme en monnaie virtuelle de 10 000 $ ou plus qu’elle reçoit d’une personne ou entité se trouvant au Canada au cours d’une seule opération, sauf celle qu’elle reçoit d’une entité financière ou d’un organisme public, ou d’une personne qui agit pour le compte d’un client qui est une entité financière ou un organisme public."
+      },
+      "rule": "PCMLTFR-35"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "reason": "Condition 2 ('that person or entity requests the transport') narrows the enacted text. Both English ('at the request of such a person or entity') and French ('à la demande d’une telle personne ou entité') require the request to come from any person or entity referred to in section 5 of the Act, not necessarily the same section 5 person or entity to or from whom the cash or virtual currency is transported (contrast paragraph (c), which deliberately uses 'that person or entity' / 'à sa demande').",
+          "anchor": "to or from a person or entity referred to in section 5 of the Act, if the transport is carried out at the request of such a person or entity",
+          "verdict": "wrong"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages exempt paragraphs 33(1)(a)/(f) and sections 34/35 for transport-only receipts to or from a s. 5 person or entity at the request of such a person or entity ('d’une telle personne ou entité') when the amount is undeclared and not readily determinable; French 'la somme' refers anaphorically to the cash or virtual currency in the referenced provisions.",
+        "frenchAnchor": "en provenance ou à destination d’une personne ou entité visée à l’article 5 de la Loi, si le transport est effectué à la demande d’une telle personne ou entité et si la somme est d’un montant qui n’est pas déclaré à l’entreprise de services monétaires étrangère et que cette dernière ne peut déterminer facilement;"
+      },
+      "rule": "PCMLTFR-35.1-A"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages match on the transport-only exemption between the Bank of Canada and a person or entity in Canada for paragraphs 33(1)(a)/(f) and sections 34/35.",
+        "frenchAnchor": "entre la Banque du Canada et une personne ou entité se trouvant au Canada;"
+      },
+      "rule": "PCMLTFR-35.1-B"
+    },
+    {
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "English 'between two places of business of the same person or entity ... at their request' and French 'entre deux établissements d’une même personne ou entité ... à sa demande' match.",
+        "frenchAnchor": "entre deux établissements d’une même personne ou entité, si cette personne ou entité est visée à l’article 5 de la Loi et si le transport est effectué à sa demande."
+      },
+      "rule": "PCMLTFR-35.1-C"
+    }
+  ],
+  "gaps": [
+    "Parent-Act attribution ambiguity: the five PCMLTFA s. 2(1) definitions (PCMLTFR-D-CENTRE, PCMLTFR-D-CLIENT, PCMLTFR-D-ENTITY, PCMLTFR-D-PERSON, PCMLTFR-D-PRESCRIBED) carry section='2', provision='2(1)' inside a SOR/2002-184 slice without noting in their statements that their statutory source is the parent Act (PCMLTFA, P-24.501) rather than SOR/2002-184 s. 2(1) (which defines prescribed family members for s. 9.3(1) of the Act).",
+    "Unmarked external reference gap in PCMLTFR-D-EFT: statement names 'funds' and 'SWIFT' as gaps, but does not name 'paragraphs 5(a) to (h.1) of the Act' referenced in paragraph (f) as unencoded.",
+    "Unmarked external reference gap in PCMLTFR-29.1: statement cites Act subparagraphs 5(h)(v) and (h.1)(v) and notes cheque-cashing services is undefined, but does not note that Act subparagraphs 5(h)(v) and (h.1)(v) are unencoded in this block."
+  ],
+  "escalations": []
+}

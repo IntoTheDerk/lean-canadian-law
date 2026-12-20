@@ -183,16 +183,31 @@ def rule_BIA_104_2 : Rule :=
     defLinks := [],
     claimProofCond := none }
 
-def rule_BIA_105_1 : Rule :=
-  { id := "BIA-105-1",
+def rule_BIA_105_1A : Rule :=
+  { id := "BIA-105-1A",
     provision := "105(1)",
     sectionLabel := "105",
-    kind := .power,
-    actor := "the official receiver or its nominee",
-    statement := "The official receiver or its nominee chairs the first meeting and decides questions and disputes arising at it; any creditor may appeal a decision to the court.",
+    kind := .duty,
+    actor := "the official receiver or his nominee",
+    statement := "The official receiver or his nominee shall chair the first meeting of creditors and decide any questions or disputes arising at the meeting.",
     conditions := ["At the first meeting of creditors"],
     overrides := [],
     quote := "shall be the chair at the first meeting of creditors and shall decide any questions or disputes arising at the meeting",
+    formula := none,
+    amounts := [],
+    defLinks := [],
+    claimProofCond := none }
+
+def rule_BIA_105_1B : Rule :=
+  { id := "BIA-105-1B",
+    provision := "105(1)",
+    sectionLabel := "105",
+    kind := .permission,
+    actor := "any creditor",
+    statement := "Any creditor may appeal to the court from any decision of the chair on a question or dispute arising at the first meeting of creditors.",
+    conditions := ["Where the chair makes a decision on any question or dispute arising at the first meeting of creditors"],
+    overrides := [],
+    quote := "from any such decision any creditor may appeal to the court",
     formula := none,
     amounts := [],
     defLinks := [],
@@ -2132,15 +2147,15 @@ def rule_BIA_149_3 : Rule :=
     provision := "149(3)",
     sectionLabel := "149",
     kind := .exemption,
-    actor := "the Crown",
-    statement := "Despite 149(2), a claim under the Income Tax Act, the listed CPP and EI Act provisions, similar provincial legislation, the Excise Tax Act, the Excise Act, 2001, the Customs Act, the Air Travellers Security Charge Act, the Underused Housing Tax Act, the Select Luxury Items Tax Act or the Global Minimum Tax Act may be filed within the 149(2) time or within three months after the return or other evidence is filed or comes to the minister's attention. Those Acts are outside the encoding.",
-    conditions := ["The amount is payable under an Act or provision listed in 149(3)"],
+    actor := "the federal or provincial Crown, or a provincial pension-plan or taxing authority claiming under 149(3)(a)-(k)",
+    statement := "Despite 149(2), a claim for an amount payable under (a) the Income Tax Act, (b) any provision of the Canada Pension Plan (CPP) or Employment Insurance Act (EIA) referring to the Income Tax Act that provides for collecting a CPP-defined contribution, an EIA-defined employee's or employer's premium, or an EIA Part VII.1 premium (and related interest, penalties or other amounts), (c) provincial legislation with a similar purpose to or referring to the Income Tax Act — to the extent it provides for collecting a sum (and related interest, penalties or other amounts) that either (i) was withheld or deducted by a person from a payment to another person in respect of a tax similar in nature to the income tax imposed on individuals under the Income Tax Act or (ii) is of the same nature as a CPP contribution where the province is a 'province providing a comprehensive pension plan' and the provincial legislation establishes a 'provincial pension plan', both as defined in CPP s. 3(1) — (d) the Excise Tax Act, (e) the Excise Act, 2001, (f) the Customs Act, (g) the Air Travellers Security Charge Act, (h) the Underused Housing Tax Act, (i) the Select Luxury Items Tax Act or (k) the Global Minimum Tax Act (paragraph (j) is repealed) may be filed within a 149(2) time limit or within three months after the return of income or other evidence of the facts on which the claim is based is filed with or comes to the attention of the Minister of National Revenue (or, for an amount payable under paragraph (c) legislation, the minister in that province responsible for the legislation). The provision is in the passive; those external Acts, provisions, definitions and provincial legislation are outside the encoding.",
+    conditions := ["The claim is for an amount payable under an Act or provision in 149(3)(a)-(i) or (k) (paragraph (j) is repealed); for paragraph (b), the CPP or Employment Insurance Act provision refers to the Income Tax Act and provides for collecting a CPP-defined contribution, an EIA-defined employee's or employer's premium, or an EIA Part VII.1 premium (and related interest, penalties or other amounts)", "For paragraph (c), the provincial legislation has a similar purpose to or refers to the Income Tax Act, and paragraph (c) applies only to the extent the legislation provides for collecting a sum (and related interest, penalties or other amounts) that either (i) was withheld or deducted by a person from a payment to another person in respect of a tax similar in nature to the income tax imposed on individuals under the Income Tax Act or (ii) is of the same nature as a CPP contribution where the province is a 'province providing a comprehensive pension plan' and the provincial legislation establishes a 'provincial pension plan' (both as defined in CPP s. 3(1))", "Filed within a 149(2) time limit, or within three months after the return of income or other evidence of the facts on which the claim is based is filed with or comes to the attention of the Minister of National Revenue (or, for paragraph (c), the minister in that province responsible for the legislation)"],
     overrides := [
-      { kind := .notwithstanding, target := "149(2)", targetEncoded := true, words := "Despite subsection (2)", note := "" },
+      { kind := .notwithstanding, target := "149(2)", targetEncoded := true, words := "Despite subsection (2)", note := "Targets the exclusion rule BIA-149-2: allows qualifying claims to be filed within a 149(2) time limit or within three months after the return of income or factual evidence is filed or comes to the relevant minister's attention." },
     ],
     quote := "a claim may be filed for an amount payable under the following Acts or provisions within the time limit referred to in subsection (2)",
     formula := none,
-    amounts := [("months after the return or evidence", ⟨3, 1⟩)],
+    amounts := [("months after return of income or evidence of claim facts", ⟨3, 1⟩)],
     defLinks := [],
     claimProofCond := none }
 
@@ -2591,7 +2606,7 @@ def rule_BIA_157 : Rule :=
     defLinks := [],
     claimProofCond := none }
 
-def rules : List Rule := [rule_BIA_102_1, rule_BIA_102_1_OR, rule_BIA_102_1_1, rule_BIA_102_2, rule_BIA_102_3, rule_BIA_102_4, rule_BIA_102_5, rule_BIA_103_1, rule_BIA_103_2, rule_BIA_104_1, rule_BIA_104_2, rule_BIA_105_1, rule_BIA_105_2, rule_BIA_105_3, rule_BIA_105_4, rule_BIA_105_5, rule_BIA_106_1, rule_BIA_106_2_a, rule_BIA_106_2_b, rule_BIA_106_2_1, rule_BIA_106_3, rule_BIA_107, rule_BIA_108_1, rule_BIA_108_2, rule_BIA_108_3, rule_BIA_109_1, rule_BIA_109_2, rule_BIA_109_3, rule_BIA_109_4, rule_BIA_109_5, rule_BIA_109_6, rule_BIA_109_6_C, rule_BIA_110_1, rule_BIA_110_2, rule_BIA_111, rule_BIA_112, rule_BIA_113_1, rule_BIA_113_2, rule_BIA_113_3, rule_BIA_114_1, rule_BIA_114_2, rule_BIA_115, rule_BIA_115_1, rule_BIA_116_1, rule_BIA_116_2, rule_BIA_116_3, rule_BIA_116_4, rule_BIA_116_5, rule_BIA_117_1, rule_BIA_117_1_1, rule_BIA_117_2, rule_BIA_118, rule_BIA_119_1, rule_BIA_119_2, rule_BIA_120_1, rule_BIA_120_2, rule_BIA_120_3, rule_BIA_120_4, rule_BIA_120_5, rule_BIA_120_6, rule_BIA_121_1, rule_BIA_121_2, rule_BIA_121_3, rule_BIA_121_4, rule_BIA_122_1, rule_BIA_122_2, rule_BIA_123, rule_BIA_124_1, rule_BIA_124_2, rule_BIA_124_3, rule_BIA_124_4, rule_BIA_125, rule_BIA_126_1, rule_BIA_126_2, rule_BIA_127_1, rule_BIA_127_2, rule_BIA_128_1, rule_BIA_128_1_1, rule_BIA_128_2, rule_BIA_128_3, rule_BIA_129_1, rule_BIA_129_2, rule_BIA_129_4, rule_BIA_130, rule_BIA_131, rule_BIA_132_1, rule_BIA_132_2, rule_BIA_132_3_a, rule_BIA_132_3_b, rule_BIA_133, rule_BIA_134, rule_BIA_135_1, rule_BIA_135_1_1, rule_BIA_135_2, rule_BIA_135_3, rule_BIA_135_4, rule_BIA_135_5, rule_BIA_136_1, rule_BIA_136_1_a, rule_BIA_136_1_b, rule_BIA_136_1_c, rule_BIA_136_1_d, rule_BIA_136_1_d_01, rule_BIA_136_1_d_02, rule_BIA_136_1_d_1, rule_BIA_136_1_e, rule_BIA_136_1_f, rule_BIA_136_1_g, rule_BIA_136_1_h, rule_BIA_136_1_i, rule_BIA_136_1_j, rule_BIA_136_2, rule_BIA_136_3, rule_BIA_137_1, rule_BIA_139, rule_BIA_140, rule_BIA_140_1, rule_BIA_141, rule_BIA_142_1, rule_BIA_142_2, rule_BIA_142_3, rule_BIA_142_4, rule_BIA_142_5, rule_BIA_143, rule_BIA_144, rule_BIA_145, rule_BIA_146, rule_BIA_147_1, rule_BIA_147_2, rule_BIA_148_1, rule_BIA_148_2, rule_BIA_148_3, rule_BIA_148_3_C, rule_BIA_149_1, rule_BIA_149_2, rule_BIA_149_2_T, rule_BIA_149_3, rule_BIA_149_4, rule_BIA_150, rule_BIA_151, rule_BIA_152_1, rule_BIA_152_2, rule_BIA_152_3, rule_BIA_152_4, rule_BIA_152_5, rule_BIA_152_6, rule_BIA_153, rule_BIA_154_1, rule_BIA_154_2, rule_BIA_155, rule_BIA_155_a, rule_BIA_155_b, rule_BIA_155_c, rule_BIA_155_d, rule_BIA_155_d_1, rule_BIA_155_e, rule_BIA_155_f, rule_BIA_155_g, rule_BIA_155_h, rule_BIA_155_i, rule_BIA_155_j, rule_BIA_155_k, rule_BIA_156, rule_BIA_156_1, rule_BIA_157]
+def rules : List Rule := [rule_BIA_102_1, rule_BIA_102_1_OR, rule_BIA_102_1_1, rule_BIA_102_2, rule_BIA_102_3, rule_BIA_102_4, rule_BIA_102_5, rule_BIA_103_1, rule_BIA_103_2, rule_BIA_104_1, rule_BIA_104_2, rule_BIA_105_1A, rule_BIA_105_1B, rule_BIA_105_2, rule_BIA_105_3, rule_BIA_105_4, rule_BIA_105_5, rule_BIA_106_1, rule_BIA_106_2_a, rule_BIA_106_2_b, rule_BIA_106_2_1, rule_BIA_106_3, rule_BIA_107, rule_BIA_108_1, rule_BIA_108_2, rule_BIA_108_3, rule_BIA_109_1, rule_BIA_109_2, rule_BIA_109_3, rule_BIA_109_4, rule_BIA_109_5, rule_BIA_109_6, rule_BIA_109_6_C, rule_BIA_110_1, rule_BIA_110_2, rule_BIA_111, rule_BIA_112, rule_BIA_113_1, rule_BIA_113_2, rule_BIA_113_3, rule_BIA_114_1, rule_BIA_114_2, rule_BIA_115, rule_BIA_115_1, rule_BIA_116_1, rule_BIA_116_2, rule_BIA_116_3, rule_BIA_116_4, rule_BIA_116_5, rule_BIA_117_1, rule_BIA_117_1_1, rule_BIA_117_2, rule_BIA_118, rule_BIA_119_1, rule_BIA_119_2, rule_BIA_120_1, rule_BIA_120_2, rule_BIA_120_3, rule_BIA_120_4, rule_BIA_120_5, rule_BIA_120_6, rule_BIA_121_1, rule_BIA_121_2, rule_BIA_121_3, rule_BIA_121_4, rule_BIA_122_1, rule_BIA_122_2, rule_BIA_123, rule_BIA_124_1, rule_BIA_124_2, rule_BIA_124_3, rule_BIA_124_4, rule_BIA_125, rule_BIA_126_1, rule_BIA_126_2, rule_BIA_127_1, rule_BIA_127_2, rule_BIA_128_1, rule_BIA_128_1_1, rule_BIA_128_2, rule_BIA_128_3, rule_BIA_129_1, rule_BIA_129_2, rule_BIA_129_4, rule_BIA_130, rule_BIA_131, rule_BIA_132_1, rule_BIA_132_2, rule_BIA_132_3_a, rule_BIA_132_3_b, rule_BIA_133, rule_BIA_134, rule_BIA_135_1, rule_BIA_135_1_1, rule_BIA_135_2, rule_BIA_135_3, rule_BIA_135_4, rule_BIA_135_5, rule_BIA_136_1, rule_BIA_136_1_a, rule_BIA_136_1_b, rule_BIA_136_1_c, rule_BIA_136_1_d, rule_BIA_136_1_d_01, rule_BIA_136_1_d_02, rule_BIA_136_1_d_1, rule_BIA_136_1_e, rule_BIA_136_1_f, rule_BIA_136_1_g, rule_BIA_136_1_h, rule_BIA_136_1_i, rule_BIA_136_1_j, rule_BIA_136_2, rule_BIA_136_3, rule_BIA_137_1, rule_BIA_139, rule_BIA_140, rule_BIA_140_1, rule_BIA_141, rule_BIA_142_1, rule_BIA_142_2, rule_BIA_142_3, rule_BIA_142_4, rule_BIA_142_5, rule_BIA_143, rule_BIA_144, rule_BIA_145, rule_BIA_146, rule_BIA_147_1, rule_BIA_147_2, rule_BIA_148_1, rule_BIA_148_2, rule_BIA_148_3, rule_BIA_148_3_C, rule_BIA_149_1, rule_BIA_149_2, rule_BIA_149_2_T, rule_BIA_149_3, rule_BIA_149_4, rule_BIA_150, rule_BIA_151, rule_BIA_152_1, rule_BIA_152_2, rule_BIA_152_3, rule_BIA_152_4, rule_BIA_152_5, rule_BIA_152_6, rule_BIA_153, rule_BIA_154_1, rule_BIA_154_2, rule_BIA_155, rule_BIA_155_a, rule_BIA_155_b, rule_BIA_155_c, rule_BIA_155_d, rule_BIA_155_d_1, rule_BIA_155_e, rule_BIA_155_f, rule_BIA_155_g, rule_BIA_155_h, rule_BIA_155_i, rule_BIA_155_j, rule_BIA_155_k, rule_BIA_156, rule_BIA_156_1, rule_BIA_157]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide

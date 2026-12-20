@@ -43,8 +43,8 @@ The Lift of claim #843 types the conditions of five rules
 (ITA-123-1, ITA-123.1-SURTAX, ITA-125-3.2, ITA-125-5B,
 ITA-125-8: 14 prose entries). ITA-123.4-1B stays prose
 because findings #222, #224 and #492 name it. The formulas
-and the override edges are not part of this lift: findings
-#232 and #478 stay open.
+and the other override edges are not part of this lift:
+finding #232 stays open (finding #478 is fixed on ITA-125-5B).
 
 Run: python3 tools/rules_ita-corp-basics.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
@@ -78,6 +78,9 @@ COMBOS = [
     ("ITA-125-5A", "125(2)", "notwithstanding"),
     ("ITA-125-5A", "125(3)", "notwithstanding"),
     ("ITA-125-5A", "125(4)", "notwithstanding"),
+    ("ITA-125-5B", "125(2)", "notwithstanding"),
+    ("ITA-125-5B", "125(3)", "notwithstanding"),
+    ("ITA-125-5B", "125(4)", "notwithstanding"),
     ("ITA-125-5.1", "125(2)", "notwithstanding"),
     ("ITA-125-5.1", "125(5)", "notwithstanding"),
     ("ITA-125-6.2", "this section", "notwithstanding"),
@@ -320,8 +323,12 @@ R("ITA-125-2", "125(2)", "125", "definition", "the Act",
              O("exception", "125(5.1)", "except as otherwise provided in this section")],
   defLinks=["ITA-125-7-CCPC"]),
 R("ITA-125-3", "125(3)", "125", "definition", "the Act",
-  "Notwithstanding subsection (2), if all the Canadian-controlled private corporations that are associated with each other in a taxation year file with the Minister in prescribed form an agreement that assigns for the purpose of section 125 a percentage to one or more of them for the year, the business limit for the year of each of the corporations is (a) if the total of the percentages assigned in the agreement does not exceed 100%, $500,000 multiplied by the percentage assigned to that corporation in the agreement, and (b) in any other case, nil. The typed formula carries paragraph (a).",
+  "Notwithstanding subsection (2), if all the Canadian-controlled private corporations that are associated with each other in a taxation year file with the Minister in prescribed form an agreement that assigns for the purpose of section 125 a percentage to one or more of them for the year, the business limit for the year of each of the corporations is (a) if the total of the percentages assigned in the agreement does not exceed 100%, $500,000 multiplied by the percentage assigned to that corporation in the agreement, and (b) in any other case, nil. The typed formula carries paragraph (a); CaLaw.Rules.Expr cannot encode the discontinuous cliff to nil when total assigned percentages exceed 100%, which is carried in conditions as a marked gap.",
   "if all the Canadian-controlled private corporations that are associated with each other in a taxation year file with the Minister in prescribed form an agreement that assigns for the purpose of this section a percentage to one or more of them for the year, the business limit for the year of each of the corporations is (a) if the total of the percentages assigned in the agreement does not exceed 100%, $500,000 multiplied by the percentage assigned to that corporation in the agreement",
+  conditions=[
+    "All Canadian-controlled private corporations that are associated with each other in the taxation year file with the Minister in prescribed form an agreement assigning a percentage to one or more of them for the year for section 125",
+    "For paragraph 125(3)(a)'s formula ($500,000 * pct): the total of the percentages assigned in the agreement does not exceed 100% (in any other case, paragraph 125(3)(b) makes the business limit nil)",
+  ],
   overrides=[O("notwithstanding", "125(2)", "Notwithstanding subsection (2)")],
   formula={"mul": [{"lit": "500000"}, {"var": "pct"}]},
   amounts=[["business limit", 500000, 1],
@@ -347,20 +354,31 @@ R("ITA-125-4", "125(4)", "125", "power", "the Minister",
   "the Minister shall, for the purpose of this section, allocate an amount to one or more of them for the taxation year",
   defLinks=["ITA-125-7-CCPC", "ITA-125-2"]),
 R("ITA-125-5A", "125(5)", "125", "definition", "the Act",
-  "Special rules for business limit, paragraph (a): notwithstanding subsections (2), (3) and (4), where a Canadian-controlled private corporation has more than one taxation year ending in the same calendar year and it is associated in two or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to paragraph (b), an amount equal to the lesser of (i) its business limit determined under subsection (3) or (4) for the first such taxation year and (ii) its business limit determined under subsection (3) or (4) for the particular taxation year. The typed formula carries the lesser.",
-  "where a Canadian-controlled private corporation (in this paragraph referred to as the “first corporation”) has more than one taxation year ending in the same calendar year and it is associated in 2 or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to the application of paragraph 125(5)(b), an amount equal to the lesser of",
+  "Special rules for business limit, paragraph (a): notwithstanding subsections (2), (3) and (4), where a Canadian-controlled private corporation has more than one taxation year ending in the same calendar year and it is associated in two or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to paragraph (b), an amount equal to the lesser of (i) its business limit determined under subsection (3) or (4) for the first such taxation year and (ii) its business limit determined under subsection (3) or (4) for the particular taxation year. The typed formula carries the lesser: `blFirst` is the first corporation's business limit determined under subsection (3) or (4) for the first such taxation year, and `blPart` is its business limit determined under subsection (3) or (4) for the particular taxation year.",
+  "Notwithstanding subsections (2), (3) and (4), (a) where a Canadian-controlled private corporation (in this paragraph referred to as the “first corporation”) has more than one taxation year ending in the same calendar year and it is associated in 2 or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to the application of paragraph 125(5)(b), an amount equal to the lesser of",
   overrides=[O("notwithstanding", "125(2)", "Notwithstanding subsections (2), (3) and (4)",
-               "One quoted phrase carries the three edges to subsections (2), (3) and (4); the full note sits on this first edge."),
+               "The subsection 125(5) chapeau introduces paragraph (a) and carries three edges to subsections (2), (3) and (4); the full note sits on this first edge."),
              O("notwithstanding", "125(3)", "Notwithstanding subsections (2), (3) and (4)"),
              O("notwithstanding", "125(4)", "Notwithstanding subsections (2), (3) and (4)"),
              O("subjectTo", "125(5)(b)", "subject to the application of paragraph 125(5)(b)",
                "The target is the sibling paragraph of the same subsection; no rule in the slice carries provision 125(5)(b) (ITA-125-5B carries 125(5)), so the edge is marked unencoded.")],
+  conditions=[
+    "The corporation is a CCPC that has more than one taxation year ending in the same calendar year",
+    "The corporation is associated in 2 or more of those taxation years with another CCPC that has a taxation year ending in that calendar year",
+    "Applies to each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year",
+    "Subject to paragraph 125(5)(b)",
+  ],
   formula={"lesser": [{"var": "blFirst"}, {"var": "blPart"}]},
+  amounts=[["minimum associated taxation years in calendar year", 2, 1]],
   defLinks=["ITA-125-7-CCPC", "ITA-125-2"]),
 R("ITA-125-5B", "125(5)", "125", "definition", "the Act",
   "Special rules for business limit, paragraph (b): where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, its business limit for the year is that proportion of its business limit for the year determined without reference to this paragraph that the number of days in the year is of 365. The typed formula carries the proportion over the constant 365.",
   "where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, its business limit for the year is that proportion of its business limit for the year determined without reference to this paragraph that the number of days in the year is of 365",
   conditions=["The taxation year is less than 51 weeks"],
+  overrides=[O("notwithstanding", "125(2)", "Notwithstanding subsections (2), (3) and (4)",
+               "One quoted phrase carries the three edges to subsections (2), (3) and (4) from the shared s. 125(5) chapeau; the full note sits on this first edge."),
+             O("notwithstanding", "125(3)", "Notwithstanding subsections (2), (3) and (4)"),
+             O("notwithstanding", "125(4)", "Notwithstanding subsections (2), (3) and (4)")],
   formula={"mul": [{"var": "busLimit"}, {"rate": ["1/365", {"var": "days"}]}]},
   amounts=[["days in a full year", 365, 1]],
   defLinks=["ITA-125-7-CCPC", "ITA-125-2"]),
@@ -516,7 +534,7 @@ R("ITA-125.1-3-CMPP", "125.1(3)", "125.1", "definition", "the Act",
   "Canadian manufacturing and processing profits of a corporation for a taxation year means such portion of the total of all amounts each of which is the income of the corporation for the year from an active business carried on in Canada as is determined under rules prescribed for that purpose by regulation made on the recommendation of the Minister of Finance",
   defLinks=["ITA-125-7-IAB"]),
 R("ITA-125.1-3-MP", "125.1(3)", "125.1", "definition", "the Act",
-  "Manufacturing or processing does not include (a) farming or fishing, (b) logging, (c) construction, (d) operating an oil or gas well or extracting petroleum or natural gas from a natural accumulation of petroleum or natural gas, (e) extracting minerals from a mineral resource, (f) processing (i) ore (other than iron ore or tar sands ore) from a mineral resource located in Canada to any stage not beyond the prime metal stage or its equivalent, (ii) iron ore from a mineral resource located in Canada to any stage not beyond the pellet stage or its equivalent, or (iii) tar sands ore from a mineral resource located in Canada to any stage not beyond the crude oil stage or its equivalent, (g) producing industrial minerals, (h) producing or processing electrical energy or steam, for sale, (i) processing natural gas as part of the business of selling or distributing gas in the course of operating a public utility, (j) processing heavy crude oil recovered from a natural reservoir in Canada to a stage not beyond the crude oil stage or its equivalent, (k) Canadian field processing, or (l) any manufacturing or processing of goods for sale or lease if, for any taxation year of a corporation in respect of which the expression is being applied, less than 10% of its gross revenue from all active businesses carried on in Canada was from the selling or leasing of goods manufactured or processed in Canada by it and the manufacturing or processing in Canada of goods for sale or lease, other than by it.",
+  "Manufacturing or processing does not include (a) farming or fishing, (b) logging, (c) construction, (d) operating an oil or gas well or extracting petroleum or natural gas from a natural accumulation of petroleum or natural gas, (e) extracting minerals from a mineral resource, (f) processing (i) ore (other than iron ore or tar sands ore) from a mineral resource located in Canada to any stage not beyond the prime metal stage or its equivalent, (ii) iron ore from a mineral resource located in Canada to any stage not beyond the pellet stage or its equivalent, or (iii) tar sands ore from a mineral resource located in Canada to any stage not beyond the crude oil stage or its equivalent, (g) producing industrial minerals, (h) producing or processing electrical energy or steam, for sale, (i) processing natural gas as part of the business of selling or distributing gas in the course of operating a public utility, (j) processing heavy crude oil recovered from a natural reservoir in Canada to a stage not beyond the crude oil stage or its equivalent, (k) Canadian field processing, or (l) any manufacturing or processing of goods for sale or lease if, for any taxation year of a corporation in respect of which the expression is being applied, less than 10% of its gross revenue from all active businesses carried on in Canada was from (i) the selling or leasing of goods manufactured or processed in Canada by it, and (ii) the manufacturing or processing in Canada of goods for sale or lease, other than goods for sale or lease by it.",
   "manufacturing or processing does not include (a) farming or fishing, (b) logging, (c) construction, (d) operating an oil or gas well or extracting petroleum or natural gas from a natural accumulation of petroleum or natural gas, (e) extracting minerals from a mineral resource",
   amounts=[["gross revenue threshold in paragraph (l)", 10, 100]]),
 R("ITA-125.1-4", "125.1(4)", "125.1", "definition", "the Act",
@@ -530,7 +548,10 @@ R("ITA-125.1-5", "125.1(5)", "125.1", "definition", "the Act",
                "electrical energy and steam are deemed to be goods",
                "First deeming in the provision."),
              O("deeming", "the generation of electrical energy and the production of steam as manufacturing or processing",
-               "the generation of electrical energy for sale, and the production of steam for sale, are deemed to be, subject to paragraph (l) of the definition manufacturing or processing in subsection (3), manufacturing or processing")],
+               "the generation of electrical energy for sale, and the production of steam for sale, are deemed to be, subject to paragraph (l) of the definition manufacturing or processing in subsection (3), manufacturing or processing"),
+             O("subjectTo", "125.1(3)",
+               "subject to paragraph (l) of the definition manufacturing or processing in subsection (3)",
+               "The edge targets encoded subsection 125.1(3) only for paragraph (l) of the manufacturing-or-processing definition, including its 10% gross-revenue threshold.")],
   defLinks=["ITA-125.1-3-MP"]),
 ]
 
@@ -1322,8 +1343,8 @@ def render(rules, labels, definition_ids, path):
     lines.append("-- Lifted corporate conditions: ITA-123-1, "
                  "ITA-123.1-SURTAX, ITA-125-3.2, ITA-125-5B, ITA-125-8.")
     lines.append("-- ITA-123.4-1B stays prose (findings #222, #224, #492).")
-    lines.append("-- Formulas and override edges are unchanged "
-                 "(findings #232 and #478 stay open).")
+    lines.append("-- Formulas and other override edges are unchanged "
+                 "(finding #232 stays open; #478 fixed).")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")

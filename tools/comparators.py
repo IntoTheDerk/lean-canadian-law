@@ -72,6 +72,14 @@ Scope limits, stated plainly:
     branch rules sharing one text are the known shape. On the
     Canada Workers Benefit block the reverse check is clean
     (see results/seeded-defects-2026-12-09.json).
+  - C2 groups formulas by the selected XML packet, so when a
+    standalone cap provision (e.g., EI ss. 96(8.9), 96(8.93),
+    96(8.96), whose formula is the literal 1000) caps a
+    companion calculation encoded in a separate subsection
+    (EI-96-8-7, EI-96-8-91, EI-96-8-94, which compute the
+    lesser of 1000 and the premium difference), C2 cannot see
+    the companion lesser across packets and emits a `cap`
+    warning on the standalone cap subsection.
 
 Usage:
   python3 tools/comparators.py --rules results/stage1-cwb-rules.json \
@@ -170,6 +178,30 @@ def en_amount(v):
     return f"{int(v):,}" if v.denominator == 1 else None
 
 
+EN_MULTIPLIERS = {
+    "million": 1_000_000,
+    "billion": 1_000_000_000,
+}
+
+
+def en_amount_re(v):
+    """Regex fragment matching `v` in English text, including '$N million/billion' forms."""
+    a = en_amount(v)
+    if a is None:
+        return None
+    forms = [re.escape(a) + r"(?:\.0+)?"]
+    for unit, mult in EN_MULTIPLIERS.items():
+        if v >= mult // 10 and v % (mult // 1_000) == 0:
+            q, r = divmod(int(v), mult)
+            if r == 0:
+                forms.append(re.escape(f"{q:,}") + r"(?:\.0+)?\s+" + unit)
+            else:
+                dec = str(r).zfill(len(str(mult)) - 1).rstrip("0")
+                forms.append(re.escape(f"{q:,}.{dec}") + r"0*\s+" + unit)
+    units = "|".join(EN_MULTIPLIERS)
+    return "(?:" + "|".join(forms) + rf")(?![.,]?\d)(?!\s+(?:{units})\b)"
+
+
 def fr_amount(v):
     """How an integer dollar value appears in French text
     (space thousands separator, dollar sign after)."""
@@ -183,12 +215,14 @@ EN_PATTERNS = [
     ("cap", r"lesser of \${A}\b"),
     ("cap", r"lesser of (?:(?!\$)[^.;]){0,90}\${A}\b"),
     ("cap", r"not exceeding \${A}\b"),
+    ("cap", r"\bnot (?:to )?exceed \${A}\b"),
     ("cap", r"not more than \${A}\b"),
     ("cap", r"maximum of \${A}\b"),
     ("excess-base", r"exceeds \${A}\b"),
-    ("excess-base", r"exceed \${A}\b"),
+    ("excess-base", r"(?<!\bnot )(?<!\bnot to )exceed \${A}\b"),
     ("excess-base", r"in excess of \${A}\b"),
     ("excess-base", r"excess over \${A}\b"),
+    ("excess-base", r"\bc\s*[−–-]\s*\${A}\b"),
     ("floor-value", r"greater of \${A}\b"),
     ("floor-value", r"greater of (?:(?!\$)[^.;]){0,90}\${A}\b"),
     ("ge", r"at least \${A}\b"),
@@ -256,18 +290,22 @@ FR_FORMULA = re.compile(
 EN_GENERAL_FLOOR = re.compile(r"algebraic formula.*negative.*deemed to be nil")
 FR_GENERAL_FLOOR = re.compile(r"formule algébrique.*négatif.*égal à zéro")
 
-EN_AMOUNTS = re.compile(r"\$([\d,]+(?:\.\d+)?)")
+EN_AMOUNTS = re.compile(
+    rf"\$([\d,]+(?:\.\d+)?)(?:\s+({'|'.join(EN_MULTIPLIERS)}))?\b"
+)
 FR_AMOUNTS = re.compile(r"(\d{1,3}(?: \d{3})+|\d+)\s*\$")
 
 
 def attachments(text, patterns, render, value):
     """The set of comparator kinds the text attaches to `value`."""
-    a = render(value)
-    if a is None:
+    a_re = en_amount_re(value) if render is en_amount else (
+        re.escape(render(value)) if render(value) is not None else None
+    )
+    if a_re is None:
         return set()
     kinds = set()
     for kind, pat in patterns:
-        if re.search(pat.replace("{A}", re.escape(a)), text):
+        if re.search(pat.replace("{A}", a_re), text):
             kinds.add(kind)
     return kinds
 
@@ -276,7 +314,10 @@ def text_amounts(text, amount_re):
     vals = set()
     for m in amount_re.finditer(text):
         try:
-            vals.add(Fraction(m.group(1).replace(",", "").replace(" ", "")))
+            val = Fraction(m.group(1).replace(",", "").replace(" ", ""))
+            if m.lastindex and m.lastindex >= 2 and m.group(2):
+                val *= EN_MULTIPLIERS[m.group(2).lower()]
+            vals.add(val)
         except Exception:
             pass
     return vals

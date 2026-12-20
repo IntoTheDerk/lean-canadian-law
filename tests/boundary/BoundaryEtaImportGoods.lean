@@ -29,4 +29,3 @@ theorem boundary_IMP_215_1_1_1 : amountEq (evalExpr [("taxPaidOnGoods", ⟨10000
 -- IMP-216-6 (216(6)): 2 cases
 theorem boundary_IMP_216_6_0 : amountEq (evalExpr [("taxPaidOnGoods", ⟨0, 1⟩), ("taxRequiredOnGoods", ⟨0, 1⟩)] (rule_IMP_216_6.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_IMP_216_6_1 : amountEq (evalExpr [("taxPaidOnGoods", ⟨100000, 1⟩), ("taxRequiredOnGoods", ⟨100000, 1⟩)] (rule_IMP_216_6.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

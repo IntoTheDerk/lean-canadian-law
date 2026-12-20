@@ -1,6 +1,6 @@
 {
-  "interpretation_bundle_id": "interp-cc-222-v1",
-  "provision": "Criminal Code s. 222(1), with (5) and (6) recorded as dependencies",
+  "interpretation_bundle_id": "interp-cc-222-v2",
+  "provision": "Criminal Code s. 222(1), (4), (5) and (6)",
   "snapshot_revision": "855cdfc",
   "spans": [
     {
@@ -18,15 +18,22 @@
   ],
   "readings": {
     "en_222_1": "A person commits homicide when, directly or indirectly, by any means, he causes the death of a human being. Declared predicate shape: homicide iff causesDeathOfHumanBeing, where the causation fact is declared, not analysed.",
-    "fr_222_1": "Commet un homicide quiconque, directement ou indirectement, par quelque moyen, cause la mort d'un etre humain. Same declared predicate shape."
+    "fr_222_1": "Commet un homicide quiconque, directement ou indirectement, par quelque moyen, cause la mort d'un etre humain. Same declared predicate shape.",
+    "classification": "(4) Murder, manslaughter or infanticide. The list does not select an offence.",
+    "means": "(5) Death by unlawful act, criminal negligence, threats/fear of violence/deception causing the fatal self-act, or wilfully frightening a child or sick person.",
+    "exception": "(6) Procurement of conviction and death by sentence must be the only basis. Both readings include false testimony. Only the broad reading includes other false evidence."
   },
   "assumptions": [
-    "causesDeathOfHumanBeing is an opaque declared fact. This bundle does not formalize any causation test."
+    "The pilot reads the declared fact before overrides. The separate findings model assumes ordinary but-for causation and significant contribution after any interventions.",
+    "The pathway facts are complete findings tied to this death. Detailed procurement facts replace the summary flag for (6)."
   ],
   "unresolved": [
-    "Direct vs indirect causation: the text names both and analyses neither; the case-law causation tests are not in the source text and are recorded as unresolved dependencies, not formalized.",
-    "s. 222(5) culpable homicide means (unlawful act, criminal negligence, threats/deception, wilfully frightening a child or sick person) are separate predicates, outside the s. 222(1) scope.",
-    "s. 222(6) exception: causing death only by procuring, by false evidence, the conviction and death of that person by sentence of law is not homicide. Recorded as a competing scope limit on the s. 222(1) predicate; not resolved in this pilot.",
-    "No Lean declaration for s. 222 exists in this repository at ac31ac8 (no rule_CC_222_1, no HomicideCond type), so no Lean-side correspondence is claimed."
+    "Assessment of evidence, including significance and cases outside ordinary but-for analysis.",
+    "Selection between false evidence and faux témoignages for non-testimonial evidence.",
+    "Pathway predicates and offence-specific elements outside section 222."
+  ],
+  "authorities": [
+    "R. v. Nette, 2001 SCC 78, paras. 44–47, 71, 77",
+    "R. v. Maybin, 2012 SCC 24, paras. 15–16, 28–30, 57"
   ]
 }

@@ -1,5 +1,7 @@
 # Pilot A: Canada Workers Benefit (ita-cwb)
 
+[Current block status and outstanding work](ita-cwb-status.md).
+
 Target: `rule_CWB_122_7_2_single` and `benefit2Single`
 (CaLaw/Rules/CanadaWorkersBenefit.lean, module
 CaLaw.Rules.CanadaWorkersBenefit, declarations at top level).
@@ -23,7 +25,7 @@ semantic/reports/pilot-run.json.
   - Axioms: [Quot.sound], inside the permitted set.
   - Proof identity: 0b28c43a9bc59bf93825cade9e33dba58d73ddae7feeba5352d03b1964a9d88d
   - Certificate envelope:
-    semantic/certificates/calaw-cwb-122.7-2-single-arithmetic.envelope.json
+    semantic/certificates/calaw-cwb-122.7-2-single-arithmetic.json
     Replay through the public SDK: ok, no problems.
 - SIR kernel check (Semantica side, declared probe grid):
   VERIFIED over 72 worlds (wi in {0, 2999, 3000, 3001, 8000,

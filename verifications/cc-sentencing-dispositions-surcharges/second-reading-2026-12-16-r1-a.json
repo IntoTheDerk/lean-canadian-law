@@ -1,0 +1,74 @@
+{
+  "scope": "Reader A, round 1: CC-735-1-a, CC-735-1-b, CC-735-1.1, CC-735-2, CC-736-1-a, CC-736-1-b, CC-736-2-RATE, CC-736-2-OTHER, CC-736-3, CC-736-4, CC-737.1-1, CC-737.1-2, CC-737.1-3, CC-737.1-4-a, CC-737.1-4-b, CC-737.1-5 (Criminal Code ss. 735, 736, 737.1), English and French",
+  "rules_judged": 16,
+  "fields_judged": 144,
+  "findings": [
+    {
+      "id": "CC-735-1-a",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The s. 735(1) chapeau carries the override phrase 'except where otherwise provided by law' (FR: 'Sauf disposition contraire de la loi'), which makes the organization fine subordinate to any other law that provides otherwise. The rule records it only as a condition and has overrides: []. Under rule-shape.md an 'except...' / 'subject to' phrase needs an edge, and a target outside the slice is recorded with targetEncoded false (error patterns 18 and 54). Secondary point: 'in lieu of any imprisonment that is prescribed as punishment for that offence' displaces the imprisonment the offence provision prescribes (error pattern 18, displacement), which also supports an unencoded edge.",
+      "suggested_fix": "Add {kind: subjectTo (or exception), target: 'other law providing otherwise', words: 'except where otherwise provided by law', note: 'The fine measure yields to any other law that provides otherwise.'} (targetEncoded false). Consider also {kind: exception, target: 'imprisonment prescribed as punishment for the offence', words: 'in lieu of any imprisonment that is prescribed as punishment for that offence', note: 'An organization is fined instead of imprisoned.'} (targetEncoded false). Keep the existing condition."
+    },
+    {
+      "id": "CC-735-1-b",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "Same shared-chapeau phrase 'except where otherwise provided by law' governs paragraph (b), yet overrides: []. A chapeau override must sit on every split branch (error pattern 48). The 'in lieu of any imprisonment' displacement applies here too.",
+      "suggested_fix": "Add the same edge(s) as on CC-735-1-a (words 'except where otherwise provided by law', and optionally 'in lieu of any imprisonment that is prescribed as punishment for that offence'), targetEncoded false; the full note may sit on CC-735-1-a and an empty note here."
+    },
+    {
+      "id": "CC-736-1-a",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The permission carries a statutory time limit: credits are earned 'for work performed during a period not greater than two years' (FR: 'sur une période maximale de deux ans'). It is in the statement and amounts but not in conditions. The contract puts extent limits in conditions, and error pattern 32 requires attached time limits in the structured field even when the statement carries them.",
+      "suggested_fix": "Add a condition: 'the credits are earned for work performed during a period not greater than two years'."
+    },
+    {
+      "id": "CC-736-1-b",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "Same as CC-736-1-a: the shared two-year period limit from the s. 736(1) chapeau is in the statement but missing from conditions (error patterns 28 and 32: a sibling branch must carry the shared chapeau limits). Amounts correctly left empty under the record-once convention; the condition is still needed.",
+      "suggested_fix": "Add a condition: 'the credits are earned for work performed during a period not greater than two years'."
+    },
+    {
+      "id": "CC-736-1-a",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote stops at '(a) of the province in which the fine was imposed, or' and so does not include the closing words 'if the offender is admissible to such a program', which the rule carries as a condition and in its statement. The cut is natural (the proviso follows paragraph (b)), but the verbatim check never sees the admissibility condition for this rule (compare error pattern 79). CC-736-1-b's quote does run to the end.",
+      "suggested_fix": "Optionally extend the quote to the end of s. 736(1), the same span as CC-736-1-b. That span is contiguous operative text with no marginal note in between."
+    },
+    {
+      "id": "CC-736-2-OTHER",
+      "field": "kind",
+      "verdict": "defensible",
+      "reason": "'may provide for the manner of crediting any amounts earned against the fine and any other matters necessary for or incidental to carrying out the program' authorizes the program to set terms that bind participants, which reads more like a rule-making power than a permission. permission is a reasonable reading of 'may'. The shall/may split from CC-736-2-RATE is right (error pattern 93).",
+      "suggested_fix": "Consider kind power; no other change."
+    },
+    {
+      "id": "CC-736-3",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The deeming is limited to 'for the purposes of this Act' (FR: 'pour l'application de la présente loi'). The statement records this scope but conditions does not. Error pattern 42 asks for 'for the purposes of ...' scope limits in conditions. Here the scope is the whole Code, so it limits little.",
+      "suggested_fix": "Optionally add a condition: 'the deeming applies for the purposes of the Criminal Code'."
+    },
+    {
+      "id": "CC-736-4",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "'in a fine option program of a province pursuant to subsection (1)' brings in the s. 736(1) terms (offender admissible to the program, work during a period not greater than two years). The statement keeps them by reference ('under s. 736(1)'), but conditions lists only the s. 734.4(2) federal-proceeds test and the Canada-province agreement (compare error pattern 90 on opening cross-references).",
+      "suggested_fix": "Optionally add a condition: 'the discharge is made in a provincial fine option program on the terms of s. 736(1), including the offender's admissibility to it'."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 735(1): FR opens with 'Sauf disposition contraire de la loi', matching EN 'except where otherwise provided by law'. Paragraph (a) 'dont le montant est fixé par le tribunal' matches 'in the discretion of the court'. Paragraph (b) 'maximale de cent mille dollars' matches 'not exceeding one hundred thousand dollars' (same cap and comparator). No divergence.",
+    "s. 735(1.1): FR (c) 'l'échéance de tout paiement' is a compressed form of EN 'the time or times by which the fine, or any portion of it, must be paid'. Same meaning. The marginal notes differ (EN 'Application of certain provisions — fines', FR 'Contenu de l'ordonnance'), but marginal notes are not enacted text.",
+    "s. 735(2): FR 'L'article 734.6 s'applique, avec les adaptations nécessaires, à l'organisation qui fait défaut de payer l'amende selon les modalités de l'ordonnance' matches EN. No divergence.",
+    "s. 736(1)(b): FR says 'la province où la peine a été infligée' ('the sentence') where EN says 'the province in which the fine was imposed'. Here the sentence is the fine, so the meaning is shared and nothing needs recording. FR puts 'auquel il est admissible' in the chapeau and EN puts the admissibility proviso after (b). Both apply it to both paragraphs.",
+    "s. 736(3): FR 'Les crédits visés au paragraphe (1) ... réputés constituer le paiement de l'amende' and EN 'Credits earned for work performed as provided by subsection (1) ... deemed to be payment in respect of a fine' have the same effect.",
+    "s. 737.1(1): FR has no equivalent of EN 'of an offence' after 'absous en vertu de l'article 730'. This is implicit and does not change the meaning.",
+    "s. 737.1(4): EN 'the province in which the court is exercising its jurisdiction' and FR 'la province dans laquelle le tribunal a compétence' ('has jurisdiction'). EN is the narrower shared meaning, and the rule (CC-737.1-4-a) encodes the EN wording, which is correct. The difference can go in the verification record and should stay out of the statement (error pattern 95). FR splits the provision into two sentences ('Le cas échéant, elle établit...'), matching the EN split into CC-737.1-4-a (may) and CC-737.1-4-b (shall)."
+  ],
+  "summary": "I judged 16 rules across 144 fields: 4 wrong and 4 defensible. Wrong: (1)-(2) CC-735-1-a and CC-735-1-b have no override edge for the shared chapeau phrase 'except where otherwise provided by law' (also arguably 'in lieu of any imprisonment...'). Both only carry it as a condition. (3)-(4) CC-736-1-a and CC-736-1-b leave the two-year work-period limit out of conditions, though it is in the statements. Defensible: the CC-736-1-a quote stops before the admissibility proviso; CC-736-2-OTHER could be power instead of permission; the CC-736-3 'for the purposes of this Act' scope is missing from conditions; CC-736-4 conditions do not spell out the s. 736(1) terms imported by 'pursuant to subsection (1)'. All quotes and edge words are verbatim (checked mechanically). Kinds, actors, amounts ($100,000 cap; 2 years recorded once), the absence of formulas (none needed in scope) and empty defLinks (no in-scope rule uses 'undue hardship') are all right. Coverage of ss. 735, 736 and 737.1 is complete. No bilingual divergence calls for a change to a statement."
+}

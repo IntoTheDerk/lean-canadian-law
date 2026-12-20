@@ -245,4 +245,3 @@ theorem boundary_ITA_207_062_1 : amountEq (evalExpr [("taxPayableUnder20705", �
 -- ITA-207.07-1-B (207.07(1)): 2 cases
 theorem boundary_ITA_207_07_1_B_0 : amountEq (evalExpr [("taxPayableUnderPartXI01", ⟨0, 1⟩), ("allowableRefund", ⟨0, 1⟩)] (rule_ITA_207_07_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_207_07_1_B_1 : amountEq (evalExpr [("taxPayableUnderPartXI01", ⟨100000, 1⟩), ("allowableRefund", ⟨100000, 1⟩)] (rule_ITA_207_07_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

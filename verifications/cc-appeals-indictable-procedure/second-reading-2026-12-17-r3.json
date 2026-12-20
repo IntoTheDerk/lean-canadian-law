@@ -1,0 +1,44 @@
+{
+  "scope": "Round 3: CC-679-7.1-JUDGE, CC-685-1-REFER, CC-685-1-DISMISS (Criminal Code ss. 679(7.1) and 685(1)), English and French",
+  "rules_judged": 3,
+  "fields_judged": 27,
+  "findings": [
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement keeps the English-only limb 'pending the new trial or new hearing' without recording the divergence. The enacted French text of s. 679(7.1) has no pendency phrase and no 'nouvelle audition' at all: 'le régime de mise en liberté ou de détention provisoire prévu par les articles 515 et 522 s'applique à la personne en cause comme si elle était accusée pour la première fois'. 'nouvelle audition' appears only in the French marginal note ('Mise en liberté ou détention en attendant le nouveau procès ou la nouvelle audition'), which is not enacted text. Under error patterns 24 and 76 (and the brief), an extra limb in one language must be recorded in the statement, not silently carried. The practical effect is small (the trigger in both texts is an order for a new trial, and the French marginal note shows the same intent), but the record is missing.",
+      "suggested_fix": "Add to the statement: 'The English text says \"pending the new trial or new hearing\"; the enacted French text has no pendency phrase and does not mention a new hearing (\"détention provisoire\", \"comme si elle était accusée pour la première fois\"); the French marginal note, which is not enacted, mentions \"la nouvelle audition\". The rule encodes release or detention pending the new trial, the meaning both texts share.' Keep the rest of the statement."
+    },
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "Same defect as the statement (one defect, two fields): condition 2 reads 'pending the new trial or new hearing' and carries the English-only 'new hearing' limb without marking it as English-only. The brief asks for the divergence to be recorded in the affected condition too. The conditions are otherwise complete: the new-trial order by the court of appeal or the Supreme Court of Canada, and the application of s. 515 or s. 522 under s. 679(7.1).",
+      "suggested_fix": "Change condition 2 to: 's. 515 or s. 522 applies under s. 679(7.1) to the release or detention of the person pending the new trial (the English adds \"or new hearing\"; the enacted French text has neither phrase)'."
+    },
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "All three edges quote verbatim words from s. 679(7.1). Two points a reader could take the other way. (1) The exception edge targets '679(7.1)', the rule's own provision designation, which CC-679-7.1 (the gate) and CC-679-7.1-JUDGE both carry, so the encoded edge resolves to the gate only by convention; the note says it narrows the gate, which is a fair reading. (2) The clause 'except that the powers of a justice under section 515 or of a judge under section 522 are exercised by a judge of the court of appeal' displaces the allocation of those powers that ss. 515 and 522 make (to a justice, and to a superior court judge). The edges to 515 and 522 are typed subjectTo, though the quoted words are not 'subject to' words; read with error pattern 94, these are the provisions whose powers are borrowed and whose allocation is displaced, so exception edges to 515 and 522 would describe the relation as closely or more closely. The French ('le juge de la cour d'appel dispose pour l'appliquer des pouvoirs conférés au juge de paix et au juge par ces articles') is a grant, and the first edge's note records that difference in form, which is right.",
+      "suggested_fix": "Optional: retype the edges to 515 and 522 as exception (the clause displaces who exercises the s. 515 and s. 522 powers), keeping subjectTo only if the house reads 'powers ... under section 515' as the judge's power being governed by s. 515; say in the first edge's note that the target 679(7.1) means the gate rule CC-679-7.1."
+    },
+    {
+      "id": "CC-685-1-DISMISS",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Condition 2 reads 'the appeal is referred under s. 685(1)', while the English text says 'where an appeal is referred under this section', which in the current s. 685 also takes in s. 685(2). The narrowing is sound because the French text says 'lorsqu'un appel est renvoyé devant la cour d'appel en vertu du présent article', and only s. 685(1) refers an appeal to the court of appeal (s. 685(2) refers it to a judge of the court of appeal, who has his own dismissal power, encoded as CC-685-2-DISMISS). The reason for reading 'this section' as s. 685(1) is not stated, though.",
+      "suggested_fix": "Optional: write condition 2 as 'the appeal is referred to the court of appeal under s. 685 (in practice s. 685(1): the French reads \"renvoyé devant la cour d'appel\"; a referral under s. 685(2) goes to a judge)', or add that sentence to the statement."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 685(1): the French limits the referral to 'un avis d'appel d'une condamnation'; the English says only 'a notice of appeal'. Both rules record this in the statement and in a condition and encode the narrower meaning both texts share (R. v. Daoust). Right.",
+    "s. 685(1): the French dismissal limb applies when an appeal is 'renvoyé devant la cour d'appel en vertu du présent article', which supports reading the English 'referred under this section' as a referral under s. 685(1).",
+    "s. 685(1): 'frivolous or vexatious' / 'futile ou vexatoire', 'substantial ground of appeal' / 'motif d'appel sérieux', 'purports to be on' / 'donné comme reposant sur', 'without calling on any person to attend the hearing or to appear for the respondent' / 'sans assigner de personnes à l'audition ou sans les y faire comparaître pour l'intimé': same meaning in both languages.",
+    "s. 679(7.1): the enacted French has no 'pending the new trial or new hearing'; it says 'détention provisoire' and 'comme si elle était accusée pour la première fois'. 'nouvelle audition' appears only in the French marginal note (not enacted). Not recorded in CC-679-7.1-JUDGE (finding above); the gate rule CC-679-7.1, outside this scope, carries the same unrecorded English-only phrase in its statement and quote.",
+    "s. 679(7.1): English 'section 515 or 522, as the case may be' and French 'le régime ... prévu par les articles 515 et 522' differ in wording only: both apply whichever of the two release regimes fits the offence. The French grants the powers ('dispose ... des pouvoirs') where the English uses 'except that ... are exercised by'; the first edge's note records this. Kind power fits both texts."
+  ],
+  "summary": "3 rules, 27 fields: 2 wrong, 2 defensible, 23 right. The two wrong fields are one defect: CC-679-7.1-JUDGE keeps the English-only 'pending the new trial or new hearing' (the enacted French has no pendency phrase and no 'nouvelle audition', which appears only in the French marginal note) without recording the divergence in the statement and condition 2. The s. 685(1) rules are sound: the split between the registrar's referral power and the court's summary dismissal power is correct, kinds and actors are right, quotes are verbatim, the conviction-only French limit is recorded and the shared meaning is encoded. No formulas, amounts or defLinks are needed. Coverage of ss. 679(7.1) and 685(1) is complete."
+}

@@ -1,0 +1,1159 @@
+{
+  "block": "oas-gis",
+  "act": "Old Age Security Act (O-9)",
+  "statementHash": "stmt-ec42e752",
+  "layer": "adversarial",
+  "layerNote": "Layer 5 adversarial rereading with evidence-only third-family adjudication of the two prior verification records.",
+  "agentRole": "lawyer agent; Layer 5 adversarial rereading / third-family adjudicator",
+  "modelFamily": "OpenAI Codex",
+  "modelVersion": "gpt-6-luna",
+  "date": "2026-12-15",
+  "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; Old Age Security Act O-9 English and French; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14.",
+  "sourcePair": {
+    "english": "src-data/laws-lois-xml/eng/acts/O-9.xml",
+    "french": "src-data/laws-lois-xml/fra/lois/O-9.xml",
+    "checked": "2026-12-15",
+    "applicableInterval": "through 2025-10-01 point-in-time consolidation",
+    "commencement": "O-9 instrument metadata: in-force=yes; s. 18 text is present in both files",
+    "repealSavingsTransition": "No current s. 18 repeal or transition language identified; versions after PIT not checked."
+  },
+  "scope": {
+    "currentRules": 105,
+    "priorReportRules": 104,
+    "currentChangedRuleIds": [
+      "OAS-18-A",
+      "OAS-18-B"
+    ],
+    "method": "Two blind current-runner sittings independently read all 105 current rules (53 and 52 rules) across all eight fields against both official languages; their detailed non-ok fields and pattern findings were consolidated here. A third-family evidence-only adjudication compared all 55 prior disputed field verdicts using only the two prior JSON records’ quoted anchors and docs/rule-shape.md. The complete disagreement list and all pattern 1-95 classifications are recorded below.",
+    "fieldsJudged": "105 rules × 8 fields by two independent blind sittings; only non-ok fields are individually detailed to avoid templated clean verdicts."
+  },
+  "mechanical": [
+    "python3 tools/rules_oas-gis.py: 105 rules (55 definitions), 63 override edges (32 resolved inside block, 31 marked unencoded), 23 combination theorems; quote, override-words, and section checks pass.",
+    "python3 tools/check_golden.py --committed-only: pass.",
+    "python3 tools/check_counts.py: pass.",
+    "python3 tools/accounting.py --rules results/oas-gis-rules.json --xml src-data/laws-lois-xml/eng/acts/O-9.xml: 105 rules, 51 unaccounted items; flags are recorded as findings for review, not declared clean.",
+    "python3 tools/comparators.py --rules results/oas-gis-rules.json --xml-en src-data/laws-lois-xml/eng/acts/O-9.xml --xml-fr src-data/laws-lois-xml/fra/lois/O-9.xml: 26 formula rules, 12 unaccounted items; EN flags include local-floor/comparator matches, FR flags include spelled-out-number and OAS-18 floor phrase matches.",
+    "python3 tools/boundary.py: 151 theorems over 26 formula rules; generated suite compiled successfully.",
+    "lake env lean CaLaw/Rules/OasGis.lean; OasGisProperties.lean; generated boundary file: pass. Full lake build CaLaw: pass (150 jobs; existing linter warnings).",
+    "No source rule or generated file was modified by this verification."
+  ],
+  "adjudications": [
+    {
+      "rule": "OAS-11-2",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "The current record is `prohibition` with actor `the Crown`. Prior quoted English says “No supplement may be paid”; docs/rule-shape.md defines prohibition as something that “must not be done or may not happen.” The former Claude `wrong` kind call is not sustained."
+    },
+    {
+      "rule": "OAS-11-2",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "Current conditions retain the no-application/no-approval alternatives and the “unless waived” carve-out. The contrary prior finding is not sustained on the current rule data."
+    },
+    {
+      "rule": "OAS-15-8",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "docs/rule-shape.md expressly includes `saving` among its nine rule kinds and describes preserving a power with an exception edge. The Claude `wrong` verdict relied on a stale seven-kind description; current rule-shape supports the encoded kind."
+    },
+    {
+      "rule": "OAS-12-1-SINGLE",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Current formula is `excess`, and French s. 12(1)(a) uses “l’excédent sur”; docs/rule-shape.md defines typed excess as subtraction floored at zero. The prior bare-subtraction finding concerns an earlier draft."
+    },
+    {
+      "rule": "OAS-12-1-COUPLE",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Current formula is `excess`; French s. 12(1)(b) uses “l’excédent sur”. The earlier bare-subtraction finding is stale for the current draft."
+    },
+    {
+      "rule": "OAS-12-5.1",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Current formula is `excess`; French s. 12(5.1) says “l’excédent du montant visé à l’alinéa a) sur le total visé à l’alinéa b)”. The earlier bare-subtraction finding is stale for this draft."
+    },
+    {
+      "rule": "OAS-18-A",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "English s. 18(a) requires deduction of “any amount by which the supplement paid … exceeds the supplement that would have been paid … if the shown income had been equal to the actual income”; French says the overpayment “fait l’objet … d’une retenue”. The formula excess(paidSupp, suppOnActual) captures the comparison and nonnegative amount."
+    },
+    {
+      "rule": "OAS-18-B",
+      "field": "formula",
+      "verdict": "contestable",
+      "reason": "French s. 18(b) states “le moins-perçu est versé au demandeur”, supporting payment of excess(suppOnActual, paidSupp). English instead says “if the actual income had been equal to the shown income”, which does not yield that comparator on its literal wording. Prior readings agree this is a real bilingual conflict; the formula remains contestable pending adjudication."
+    },
+    {
+      "rule": "OAS-18-B",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The operative English text ends with “exceeds the supplement paid to the applicant for those months.” The rule statement then appends “Bilingual divergence (R. v. Daoust escalation, previously flagged in PR #37)” and a full reviewer explanation. Those words are not in s. 18(b), so the statement contains reviewer commentary (error pattern 95).",
+      "anchor": "“Bilingual divergence (R. v. Daoust escalation, previously flagged in PR #37)”"
+    },
+    {
+      "rule": "OAS-12-6-B",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement appends a “Bilingual divergence (R. v. Daoust escalation)” and an interim choice “provisionally encoded pending Layer 6 adjudication”; this is review commentary, not statutory operative text (error pattern 95). The underlying language divergence remains contestable."
+    },
+    {
+      "rule": "OAS-12-6-C2",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement appends a “Bilingual divergence (R. v. Daoust escalation)” and a provisional resolution pending adjudication. That reviewer commentary is not part of the enacted statement (error pattern 95). The underlying language divergence remains contestable."
+    },
+    {
+      "rule": "OAS-17",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement includes a “Bilingual wording note” and concludes “EN is provisionally encoded pending Layer 6 adjudication.” These are reviewer conclusions embedded in the operative statement (error pattern 95); the underlying language question is unresolved."
+    },
+    {
+      "rule": "OAS-15-6.1",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement appends “(Note: s. 15(6) is repealed; the statutory text in both EN and FR omits separate trigger-month wording...)”. This is editorial review commentary, not operative statutory content (error pattern 95)."
+    },
+    {
+      "rule": "OAS-15-7.1",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement appends “(Note: s. 15(7) is repealed.)”, which is a reviewer note embedded in the proposition (error pattern 95)."
+    },
+    {
+      "rule": "OAS-16-1",
+      "field": "kind",
+      "verdict": "wrong",
+      "reason": "The quote combines a mandatory duty (“The Minister shall…consider whether the applicant is entitled”) with discretionary powers (“may approve payment…or may determine”). Pattern 93 and rule-shape’s one-operative-statement rule require separate rules for those modalities."
+    },
+    {
+      "rule": "OAS-16-1",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The official quote makes the duty/power conditional on acting “after receiving an application…or after waiving the requirement for an application” under specified subsections. The structured `conditions` list is empty; patterns 30 and 32 apply."
+    },
+    {
+      "rule": "OAS-15-3.1A",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The quote limits the deeming to “A direction made under subsection (3) in respect of a payment period,” but the structured conditions are empty. This is a conditional deeming with its trigger only in statement/quote (patterns 42 and 45)."
+    },
+    {
+      "rule": "OAS-15-3.3A",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The quote limits continuation to “A direction made under subsection (3.2)” and until the release-related endpoint, while structured conditions are empty. This is a conditional deeming/continuance with its trigger only in statement/quote (patterns 42 and 45)."
+    },
+    {
+      "rule": "OAS-12-6-A",
+      "field": "defLinks",
+      "verdict": "wrong",
+      "reason": "Paragraph 12(6)(a) defines monthly base income as one-twelfth of the person’s income for the base calendar year. Its current links also include `OAS-2-SUPPLEMENT` and `OAS-2-PAYMENT-QUARTER`, neither of which appears in that defining clause (French: “du douzième de son revenu pour l’année de référence”). These are surplus definition links, pattern 19.",
+      "anchor": "“monthly base income … is 1/12 of that person’s income for the base calendar year”"
+    },
+    {
+      "rule": "OAS-11-8",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The encoded edge targets all of s. 11(7), but both official texts limit the exception to paragraph (7)(e): EN “Paragraph (7)(e) does not apply”; FR “L’alinéa (7)e) ne s’applique pas.” The target is therefore broader than the enacted exception. This is a scope/target precision defect discovered in the adversarial pass.",
+      "anchorEN": "“Paragraph (7)(e) does not apply”",
+      "anchorFR": "“L’alinéa (7)e) ne s’applique pas”"
+    },
+    {
+      "rule": "OAS-2-APPLICATION",
+      "field": "statement",
+      "verdict": "missing",
+      "reason": "English s. 2 labels this a definition in the English version only; the current statement gives the term as if bilingual without recording that scope. French s. 2 has no corresponding application definition. The wording difference is explicit rather than a silent disjoint category, but the rule should preserve the language-specific status.",
+      "anchorEN": "“application means an application for a benefit; (English version only)”"
+    },
+    {
+      "rule": "OAS-2-PRESCRIBED",
+      "field": "statement",
+      "verdict": "contestable",
+      "reason": "English s. 2 labels this definition English-version-only; the current statement does not preserve that scope marker. French uses its own “prévu par règlement” formulation and has no corresponding definition. Flag the asymmetry for bilingual treatment; do not assume the English definition supplies a French term definition.",
+      "anchorEN": "“prescribed means prescribed by the regulations; (English version only)”"
+    },
+    {
+      "rule": "OAS-11-3.5",
+      "field": "kind",
+      "verdict": "wrong",
+      "reason": "The rule combines discretionary “may … require” with mandatory “shall notify”; French likewise distinguishes “peut exiger” from “le ministre l’en avise par écrit.” Pattern 93 requires separate operative statements/modalities."
+    },
+    {
+      "rule": "OAS-11-6",
+      "field": "kind",
+      "verdict": "wrong",
+      "reason": "The single `power` rule includes discretionary “may require” and a mandatory notification duty (“shall … notify”); French likewise says “ne l’empêche pas d’assujettir” and “le ministre est tenu … d’en notifier”. Pattern 93 applies."
+    },
+    {
+      "rule": "OAS-16-1",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement combines the mandatory entitlement review with discretionary approval/denial powers in one operative proposition. English “shall…consider… and may approve…or may determine” and French “vérifie…; il peut soit approuver…soit décider” show the mixed modalities; split under pattern 93."
+    }
+  ],
+  "patternSweep": {
+    "library": "docs/error-patterns.md",
+    "reviewedNumberedPatterns": "1-95 inclusive; headings were checked including out-of-order entries.",
+    "triggered": {
+      "30": [
+        "OAS-16-1"
+      ],
+      "32": [
+        "OAS-16-1"
+      ],
+      "39": [
+        "OAS-16-1"
+      ],
+      "42": [
+        "OAS-15-3.1A",
+        "OAS-15-3.3A"
+      ],
+      "45": [
+        "OAS-15-3.1A",
+        "OAS-15-3.3A"
+      ],
+      "93": [
+        "OAS-11-3.5",
+        "OAS-11-6",
+        "OAS-16-1"
+      ],
+      "95": [
+        "OAS-12-6-B",
+        "OAS-12-6-C2",
+        "OAS-15-6.1",
+        "OAS-15-7.1",
+        "OAS-17",
+        "OAS-18-B"
+      ],
+      "19": [
+        "OAS-12-6-A"
+      ],
+      "24": [
+        "OAS-2-APPLICATION",
+        "OAS-2-PRESCRIBED (language-specific definition scope disclosed in source)"
+      ]
+    },
+    "screenedNoTrigger": [
+      14,
+      15,
+      20,
+      21,
+      23,
+      25,
+      27,
+      28,
+      33,
+      34,
+      35,
+      37,
+      40,
+      43,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      63,
+      64,
+      66,
+      67,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      78,
+      79,
+      80,
+      81,
+      86,
+      89,
+      91,
+      94
+    ],
+    "notApplicable": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      22,
+      26,
+      29,
+      31,
+      36,
+      38,
+      41,
+      44,
+      46,
+      47,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      65,
+      68,
+      69,
+      77,
+      82,
+      83,
+      84,
+      85,
+      87,
+      88,
+      90,
+      92
+    ],
+    "pendingAdversarialResolution": [
+      16,
+      17,
+      18
+    ],
+    "note": "Pattern 95 verdict for OAS-15-6.1 and OAS-15-7.1 treats the parenthetical repealed-section notes as reviewer commentary, not statutory proposition text. Pattern 16-18 remain pending because the accounting/comparator scans report flags and prior reports disagree; their mechanical output is not itself a legal verdict. Structural patterns 1-12 are outside the rules-layer pattern scope, though source-pair and quote/section mechanical checks were run. Independent blind sittings reviewed the full 105-rule field set; additional findings include mixed-modality rules OAS-11-3.5, OAS-11-6, and OAS-16-1, and English-only definition scope in OAS-2-APPLICATION/OAS-2-PRESCRIBED.",
+    "additionalTargetScopeFinding": {
+      "rule": "OAS-11-8",
+      "field": "overrides.target",
+      "patternMatch": "No single numbered pattern precisely describes a too-broad edge target; recorded as a direct edge-scope defect."
+    }
+  },
+  "disagreementSummary": "Prior records do not describe the same exact source snapshot: Gemini used 37bd482 (2026-12-11); Claude used 855cdfc (2026-11-16). Both carry statementHash stmt-ec42e752 and PIT 2025-10-01. The current source checkout is 855cdfc. Current rule data has split OAS-18 into OAS-18-A/B and is at 105 rules; conclusions about old OAS-18 and pre-fix OAS-12 formulas do not carry forward automatically. Evidence-only adjudication decisions above resolve only claims directly supported by the quoted anchors; unresolved EN/FR issues remain contestable.",
+  "gapCalls": [
+    "Case law and purpose-based resolution of OAS-18(b) are outside this packet; determine shared meaning before treating its formula as settled.",
+    "External statutes and regulations remain outside the Part II closure as listed in the registry.",
+    "Accounting/comparator flags require field-level resolution; mechanical flag counts are not legal verdicts."
+  ],
+  "escalations": [
+    {
+      "question": "Does English s. 18(b) transpose the counterfactual income references, and should the formula therefore pay the French-described underpayment shortfall?",
+      "readingA": "English literal text: “if the actual income had been equal to the shown income” (may yield no difference).",
+      "readingB": "French text: “si le revenu déclaré dépasse le revenu réel, le moins-perçu est versé au demandeur” (underpayment is payable).",
+      "turnsOn": "OAS-18-B statement/formula; require Layer 6 adjudication."
+    }
+  ],
+  "guidanceNotes": [],
+  "notChecked": [
+    "Case law and purpose-based statutory interpretation beyond cited record evidence",
+    "Guidance divergence (ESDC / Service Canada)",
+    "Provisions outside Part II definition closure and identified dependencies",
+    "Versions after the 2025-10-01 point-in-time date",
+    "Clean field verdicts are not expanded individually in the report; the blind sittings recorded that all other fields appeared supported, with specific non-ok findings included above."
+  ],
+  "jurisdiction": "Federal (Canada)",
+  "priorityIntersections": "OAS income definition has dependencies on the Income Tax Act and other external statutes; no CBCA or provincial Securities Act intersection identified in the Part II closure. Corporate tax, GST/HST, securities, and insolvency provisions are outside this block.",
+  "priorDisagreements": {
+    "sourceReports": [
+      "verifications/oas-gis/google-gemini-4-neon-2026-12-11.json",
+      "verifications/oas-gis/anthropic-claude-opus-5-5-2026-12-10.json"
+    ],
+    "count": 55,
+    "rows": [
+      {
+        "id": "DIS-01",
+        "rule": "OAS-11-2",
+        "field": "kind",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "wrong",
+          "quote": "no supplement may be paid to a pensioner for a month in any payment period unless"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-02",
+        "rule": "OAS-11-2",
+        "field": "actor",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "wrong",
+          "quote": "no supplement may be paid to a pensioner"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-03",
+        "rule": "OAS-11-2",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "no supplement may be paid to a pensioner for a month in any payment period unless an application for payment of a supplement has been made by the pensioner and payment of the supplement for months in that year has been approved under this Part."
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-04",
+        "rule": "OAS-11-4",
+        "field": "defLinks",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "Le ministre peut dispenser le pensionné de l’obligation de présenter une demande de supplément"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-05",
+        "rule": "OAS-11-7",
+        "field": "statement",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "any month during which the pensioner is a person in respect of whom an undertaking by a sponsor is in effect as provided under the Immigration and Refugee Protection Act"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-06",
+        "rule": "OAS-11-7",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "any month during which the pensioner is a person in respect of whom an undertaking by a sponsor is in effect as provided under the Immigration and Refugee Protection Act"
+        },
+        "claude": {
+          "verdict": "contestable",
+          "quote": "having ceased to reside in Canada, either before or after becoming a pensioner, six months before the beginning of that month"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-07",
+        "rule": "OAS-12-1-COUPLE",
+        "field": "formula",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "wrong",
+          "quote": "est l’excédent sur un dollar par tranche de deux dollars de son revenu mensuel de base"
+        },
+        "evidenceOnlyAdjudication": "Claude supported by prohibition wording + rule-shape"
+      },
+      {
+        "id": "DIS-08",
+        "rule": "OAS-12-1-SINGLE",
+        "field": "formula",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "wrong",
+          "quote": "est l’excédent sur un dollar par tranche de deux dollars de son revenu mensuel de base"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-09",
+        "rule": "OAS-12-1.1-COUPLE",
+        "field": "formula",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "(b) fourteen dollars and fifty cents, in the case of a person described in subparagraph (1)(b)(ii)."
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-10",
+        "rule": "OAS-12-1.1-SINGLE",
+        "field": "formula",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "is the amount of the supplement that would otherwise be payable plus (a) eighteen dollars, in the case of a person described in paragraph (1)(a) or subparagraph (1)(b)(i);"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-11",
+        "rule": "OAS-12-1.2-COUPLE",
+        "field": "formula",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "(b) fourteen dollars and fifty cents, in the case of a person described subparagraph (1)(b)(ii)."
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-12",
+        "rule": "OAS-12-1.2-SINGLE",
+        "field": "formula",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "is the amount of the supplement that would otherwise be payable plus (a) eighteen dollars, in the case of a person described in paragraph (1)(a) or subparagraph (1)(b)(i);"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-13",
+        "rule": "OAS-12-2",
+        "field": "statement",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "the ratio that the Consumer Price Index for the first adjustment quarter that relates to that payment quarter bears to the Consumer Price Index for the second adjustment quarter that relates to that payment quarter"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "Claude supported on formula operator by quoted French excédent; current draft uses excess"
+      },
+      {
+        "id": "DIS-14",
+        "rule": "OAS-12-2",
+        "field": "formula",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "est égal à l’excédent, sur un dollar par tranche de deux dollars de son revenu mensuel de base, du produit des éléments suivants"
+        },
+        "evidenceOnlyAdjudication": "Claude supported on formula operator by quoted French excédent; current draft uses excess"
+      },
+      {
+        "id": "DIS-15",
+        "rule": "OAS-12-3",
+        "field": "formula",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "shall be not less than the maximum amount of the supplement that was or may be paid to a pensioner for any month in the three month period immediately before that payment quarter"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-16",
+        "rule": "OAS-12-5",
+        "field": "formula",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "the amount of the supplement that may be paid to a pensioner for any month after December 1997 is the amount determined by the formula"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-17",
+        "rule": "OAS-12-5.1",
+        "field": "formula",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "the amount of supplement that would be payable for that month to that pensioner, if the other were not a pensioner"
+        },
+        "claude": {
+          "verdict": "wrong",
+          "quote": "payer à l’un des pensionnés pour ce mois l’excédent du montant visé à l’alinéa a) sur le total visé à l’alinéa b)"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-18",
+        "rule": "OAS-12-6-B",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "pour les mois de la période de paiement où l’époux ou conjoint de fait ne peut recevoir de pension"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-19",
+        "rule": "OAS-12-6-B",
+        "field": "formula",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "the amount determined by the formula A/24 - B/2"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-20",
+        "rule": "OAS-12-6-C2",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "pour les autres mois, du vingt-quatrième du total des revenus des époux ou conjoints de fait pour l’année de référence."
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "Claude supported on typed operation by rule-shape and quoted FR formula"
+      },
+      {
+        "id": "DIS-21",
+        "rule": "OAS-12.1-1A",
+        "field": "amounts",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "rounded, if it is not a multiple of four dollars, to the next lower multiple of four dollars"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "Claude supported on typed comparator by rule-shape and quoted EN formula"
+      },
+      {
+        "id": "DIS-22",
+        "rule": "OAS-12.1-1B",
+        "field": "statement",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "on the day immediately before the current payment period, had a spouse or common-law partner to whom no benefit may be paid for any month in the current payment period"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-23",
+        "rule": "OAS-12.1-1B",
+        "field": "amounts",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "rounded, if it is not a multiple of four dollars, to the next lower multiple of four dollars"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "Claude supported on formula operator by quoted French excédent; current draft uses excess"
+      },
+      {
+        "id": "DIS-24",
+        "rule": "OAS-12.1-2.1",
+        "field": "overrides",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "the amount determined for A in subsection (1) is the amount that would otherwise have been determined for A in that subsection for any month in that payment quarter plus $78.92"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-25",
+        "rule": "OAS-12.1-2.1",
+        "field": "defLinks",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "the amount that would otherwise have been determined for A in that subsection"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-26",
+        "rule": "OAS-12.1-2A",
+        "field": "amounts",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "rounded, if it is not a multiple of four dollars, to the next lower multiple of four dollars"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-27",
+        "rule": "OAS-12.1-2B",
+        "field": "amounts",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "rounded, if it is not a multiple of four dollars, to the next lower multiple of four dollars"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-28",
+        "rule": "OAS-12.1-3",
+        "field": "overrides",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "the amount to be determined for A in that subsection is the amount obtained by multiplying"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-29",
+        "rule": "OAS-13",
+        "field": "statement",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "contestable",
+          "quote": "peuvent être déduites des gains du cotisant"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-30",
+        "rule": "OAS-13",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "that is neither a program prescribed under the Income Tax Act nor a program under which the amounts referred to in subparagraph (i) are paid."
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-31",
+        "rule": "OAS-13",
+        "field": "formula",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "equal to the lesser of five hundred dollars and one fifth of the person’s or applicant’s income from office or employment for that year"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-32",
+        "rule": "OAS-13",
+        "field": "defLinks",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "the income for a calendar year of a person or an applicant is the income of that person or applicant for that year computed in accordance with the Income Tax Act"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "Claude supported that quoted replacement wording calls for an override edge; specific current edge list still requires review"
+      },
+      {
+        "id": "DIS-33",
+        "rule": "OAS-14-1.01",
+        "field": "overrides",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "may waive the requirement to make a statement of income under subsection (1)"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-34",
+        "rule": "OAS-15-2.1",
+        "field": "overrides",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "may waive the requirement to submit the information described in subsection (1)"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-35",
+        "rule": "OAS-15-2.2",
+        "field": "defLinks",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "Il peut dispenser l’époux ou conjoint de fait du demandeur de l’obligation de produire la déclaration visée à l’alinéa (2)a)"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-36",
+        "rule": "OAS-15-2.3",
+        "field": "statement",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "on which the Minister intends to rely to approve the payment of a supplement"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-37",
+        "rule": "OAS-15-3",
+        "field": "statement",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "was not living with the spouse or common-law partner in a dwelling maintained by the person or the spouse or common-law partner at the time the application was made"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "Claude supported on need for typed lesser formula by quoted comparator phrase and typed-form contract"
+      },
+      {
+        "id": "DIS-38",
+        "rule": "OAS-15-3",
+        "field": "defLinks",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "lui-même est convaincu que le demandeur, par suite de circonstances indépendantes de sa volonté"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-39",
+        "rule": "OAS-15-3.1B",
+        "field": "statement",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "A direction made under subsection (3) in respect of a payment period is deemed to be a direction made in respect of every subsequent payment period, but the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction."
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "Claude supported that explicit waiver phrase calls for an override edge; current edge list must be inspected"
+      },
+      {
+        "id": "DIS-40",
+        "rule": "OAS-15-3.3B",
+        "field": "statement",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "A direction made under subsection (3.2) continues to apply in respect of every subsequent month until the month before the month in which the spouse or common-law partner is released. However, the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction."
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "Claude supported that explicit waiver phrase calls for an override edge; current edge list must be inspected"
+      },
+      {
+        "id": "DIS-41",
+        "rule": "OAS-15-4.1",
+        "field": "defLinks",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "s’il est convaincu que le demandeur est séparé de son époux depuis au moins trois mois"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-42",
+        "rule": "OAS-15-5.1",
+        "field": "overrides",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "soit calculé comme si les époux ou conjoints de fait étaient époux ou conjoints de fait l’un de l’autre le dernier jour de la période de paiement précédente"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-43",
+        "rule": "OAS-15-6.1",
+        "field": "statement",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "a person in respect of whom a direction is made under subsection (3) based on paragraph (3)(b) who no longer meets the conditions set out in that paragraph"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-44",
+        "rule": "OAS-15-6.1",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "missing",
+          "anchor": "a person in respect of whom a direction is made under subsection (3) based on paragraph (3)(b) who no longer meets the conditions set out in that paragraph"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-45",
+        "rule": "OAS-15-8",
+        "field": "kind",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "wrong",
+          "quote": "Nothing in subsections (6.1) to (7.2) shall be construed as limiting or restricting the authority of the Minister to make a direction under subsections (3) to (5.1)."
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-46",
+        "rule": "OAS-16-2",
+        "field": "statement",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "contestable",
+          "quote": "the Minister shall forthwith in writing notify the applicant"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-47",
+        "rule": "OAS-17",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "si l’agrément de la demande de supplément intervient"
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "except that where payment of a supplement in respect of months in any payment period is approved after the end of the month for which the first payment of the supplement may be made"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-48",
+        "rule": "OAS-18",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "contestable",
+          "anchor": "if the actual income had been equal to the shown income exceeds the supplement paid to the applicant for those months"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-49",
+        "rule": "OAS-18",
+        "field": "formula",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "any amount by which the supplement paid to the applicant for months in the payment period exceeds the supplement that would have been paid to the applicant for those months if the shown income had been equal to the actual income"
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "any amount by which the supplement paid to the applicant for months in the payment period exceeds the supplement that would have been paid to the applicant for those months if the shown income had been equal to the actual income"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-50",
+        "rule": "OAS-2-INCOME",
+        "field": "statement",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "the amount of any death benefit under the Canada Pension Plan or a provincial pension plan as defined in section 3 of that Act"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-51",
+        "rule": "OAS-2-INCOME",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "there shall be included in the person’s income for the year any amount that may be deducted under paragraph 60(y) or (z) of that Act"
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "that is neither a program prescribed under the Income Tax Act nor a program under which the amounts referred to in subparagraph (i) are paid"
+        },
+        "evidenceOnlyAdjudication": "Gemini supported: rule-shape expressly includes saving kind"
+      },
+      {
+        "id": "DIS-52",
+        "rule": "OAS-2-INCOME-D",
+        "field": "statement",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "the total of any amounts that may be deducted under section 121 of the Income Tax Act in computing the person’s tax payable for the year"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-53",
+        "rule": "OAS-2-INCOME-D",
+        "field": "conditions",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": null
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "within the meaning assigned by subsection 126(7) of the Income Tax Act for the purposes of paragraph 126(1)(b) of that Act"
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-54",
+        "rule": "OAS-2-PENSION",
+        "field": "statement",
+        "gemini": {
+          "verdict": "wrong",
+          "anchor": "pension means a monthly pension authorized to be paid under Part I;"
+        },
+        "claude": {
+          "verdict": "ok",
+          "quote": null
+        },
+        "evidenceOnlyAdjudication": "unresolved/contestable on quoted evidence"
+      },
+      {
+        "id": "DIS-55",
+        "rule": "OAS-2-SQF",
+        "field": "formula",
+        "gemini": {
+          "verdict": "ok",
+          "anchor": "and (ii) the denominator is 10;"
+        },
+        "claude": {
+          "verdict": "missing",
+          "quote": "the fraction of which (i) the numerator is the aggregate period (expressed in the number of years and, where the number of years is not a whole number, rounded down to the next lower whole number)"
+        },
+        "evidenceOnlyAdjudication": "Claude supported on presence of a computational comparison requiring typed formula; polarity dispute persists"
+      }
+    ],
+    "note": "Every differing prior field verdict is listed with that record’s quoted anchor; a missing quote on an `ok` field is explicit. The adjudicator had access only to these quoted evidence fields and docs/rule-shape.md. Current-source/draft checks are recorded separately in adjudications."
+  },
+  "blindReadings": [
+    {
+      "agentRole": "blind second-reading reviewer",
+      "modelFamily": "OpenAI Codex",
+      "modelVersion": "gpt-6-luna",
+      "rules": "53 current rules",
+      "method": "Read only assigned current draft rules, O-9 EN/FR XML, docs/rule-shape.md, and docs/error-patterns.md; no prior verdicts. All eight fields reviewed; only non-ok items individually listed."
+    },
+    {
+      "agentRole": "blind second-reading reviewer",
+      "modelFamily": "OpenAI Codex",
+      "modelVersion": "gpt-6-luna",
+      "rules": "52 current rules",
+      "method": "Read only assigned current draft rules, O-9 EN/FR XML, docs/rule-shape.md, and docs/error-patterns.md; no prior verdicts. All eight fields reviewed; only non-ok items individually listed."
+    }
+  ]
+}

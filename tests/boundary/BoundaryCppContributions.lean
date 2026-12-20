@@ -120,4 +120,3 @@ theorem boundary_CPP_34_3_10 : amountEq (evalExpr [("contribRequired", ⟨41, 1�
 theorem boundary_CPP_34_3_11 : amountEq (evalExpr [("contribRequired", ⟨41, 1⟩), ("prevContrib", ⟨0, 1⟩), ("noticeAmt", ⟨100400, 1⟩)] (rule_CPP_34_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_CPP_34_3_12 : amountEq (evalExpr [("contribRequired", ⟨41, 1⟩), ("prevContrib", ⟨100400, 1⟩), ("noticeAmt", ⟨0, 1⟩)] (rule_CPP_34_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_CPP_34_3_13 : amountEq (evalExpr [("contribRequired", ⟨41, 1⟩), ("prevContrib", ⟨100400, 1⟩), ("noticeAmt", ⟨100400, 1⟩)] (rule_CPP_34_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1, 1⟩ = true := by decide
-

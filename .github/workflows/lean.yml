@@ -53,6 +53,8 @@ jobs:
           fi
       - name: Golden corpus check (committed files)
         run: python3 tools/check_golden.py --committed-only
+      - name: Check legislative history and repeal handling
+        run: python3 tools/test_law_history.py
       - name: Counts agree with the CSVs
         run: python3 tools/check_counts.py
       - name: Smoke shards (golden corpus instruments)

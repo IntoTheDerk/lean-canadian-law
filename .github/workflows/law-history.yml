@@ -1,0 +1,34 @@
+name: Compare legislative sources
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "35 8 * * 1"
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve and compare immutable archives
+        run: |
+          set -eu
+          pin=$(cat docs/source-commit.txt)
+          next=$(git ls-remote https://github.com/justicecanada/laws-lois-xml.git HEAD | cut -f1)
+          for revision in "$pin" "$next"; do
+            curl --fail --location --retry 3 "https://codeload.github.com/justicecanada/laws-lois-xml/tar.gz/$revision" -o "$revision.tar.gz"
+          done
+          python3 tools/law_history.py "$pin.tar.gz" "$next.tar.gz" --out review.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          with open("review.json") as f:
+              data = json.load(f)
+          print("## Source comparison", data["candidate"])
+          for block, item in data["blocks"].items():
+              if item["review"]:
+                  print("-", block, "·", ", ".join(item["review"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legislative-review
+          path: review.json

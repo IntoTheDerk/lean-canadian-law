@@ -1,0 +1,19 @@
+# Division IV.1 lift second reading
+
+Separate OpenAI Codex (GPT-6) runs drafted and reviewed the typed conditions against the English and French Justice Canada XML for sections 220.01 through 220.09. The reader requested explicit tangible-property scope for transit, a complete pension-exemption branch, and both parts of the deduction gate. The revised lift incorporates those corrections.
+
+Facts in a case concern the same applicable person, property or supply, province and event. In particular, the property evaluated for incidental storage is the same tangible personal property brought into the province in transit. An established pension amount means that at least one complete paragraph (a) through (d) of the relevant exemption yields an amount greater than zero. The branch must use the specified pension plan, employer and deemed supplies. For paragraphs (c) and (d), evaluate every relevant deemed supply of employer resources consumed or used in making the particular supply. Calculating those amounts and establishing the underlying facts remain outside the typed gate.
+
+| Lifted rule | Typed gate and retained prose |
+| --- | --- |
+| IPI-220.03-1 | Tangible personal property brought into the province in transit between two outside places, with no non-incidental storage. The Division-specific deeming remains in the statement. |
+| IPI-220.05-1 | Tangible personal property brought from another province into a participating province. Part IX priority, prescribed calculation, exceptions and payment timing remain prose. |
+| IPI-220.05-3.1 | The participating employer's supply to the pension entity of the same plan and a strictly positive amount under a complete statutory branch. The deemed-supply computation and matching requirements remain prose. |
+| IPI-220.06-1 | Qualifying taxable supply of tangible personal property by a non-resident supplier unregistered under Subdivision D of Division V, and either delivery or availability to the recipient in the participating province or mail or courier to an address there. Part IX priority and valuation branches remain prose beyond the existing paragraph (a) formula. English paragraph (b) refers to a prescribed manner and French to a manner determined by the Minister. |
+| IPI-220.07-1 | A specified motor vehicle or commercial goods accounted for under Customs Act section 32 enter a participating province from outside Canada. The same person must owe duties or would owe them if the goods were dutiable. Part IX priority, the section 212 charge, valuation, timing and exceptions remain prose. |
+| IPI-220.08-1 | Residence in a participating province, receipt of a taxable supply of intangible personal property or a service, and acquisition for consumption, use or supply in a participating province different from the province of supply. Each payment or due event, Part IX priority, prescribed calculation and offshore provisions remain prose. |
+| IPI-220.08-3.1 | The participating employer's supply to the pension entity of the same plan and a strictly positive amount under a complete statutory branch. The deemed-supply computation and matching requirements remain prose. |
+| IPI-220.09-1 | Division IV.1 tax becomes payable by the person. Registrant and non-registrant deadlines and reporting routes remain prose. |
+| IPI-220.09-3 | Division IV.1 tax becomes payable and an amount prescribed for subsection 234(3) is all or a portion of that same tax. The valid portion cannot exceed the tax. Existing arithmetic behavior outside that domain does not express a statutory rule. |
+
+The scope is the nine rule records with populated condition fields. Applicability limits encoded only in the other statements, including the carrier deeming, listed-financial-institution exception and downstream timing rules, remain available as prose.

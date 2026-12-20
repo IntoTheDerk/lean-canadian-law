@@ -1,0 +1,2383 @@
+{
+  "block": "cc-jury-joinder-bench-warrants",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-d32e0add",
+  "layer": "cross-family-judge",
+  "layerNote": "Google Gemini (Gemini Hydrogen (High) runner; Orchestrator (Neon) isolated statutory advisor) judging OpenAI Codex (GPT-6) draft recorded via verifications[0].who on main",
+  "who": "independent cross-family lawyer agent (Google Gemini; Gemini Hydrogen (High) runner with Orchestrator (Neon) isolated statutory advisor)",
+  "model": "Google Gemini (Gemini Hydrogen (High) + Orchestrator (Neon) advisor)",
+  "date": "2026-12-19",
+  "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; eng/acts/C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and fra/lois/C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21; checked 2026-12-19; applicable interval [2019-12-18, open) for current s. 597(3) and earlier pinned commencement dates per section",
+  "packetPath": "src-data/laws-lois-xml/eng/acts/C-46.xml, src-data/laws-lois-xml/fra/lois/C-46.xml, results/cc-jury-joinder-bench-warrants-rules.json",
+  "scope": "39 of 39 rules, 312 of 312 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 39 rules; ss. 594 to 596 repealed placeholder verified",
+  "summary": {
+    "rulesJudged": 39,
+    "rulesAllOk": 22,
+    "fieldsJudged": 312,
+    "ok": 288,
+    "wrong": 12,
+    "missing": 2,
+    "contestable": 10,
+    "byField": {
+      "kind": {
+        "wrong": 3
+      },
+      "actor": {
+        "wrong": 3,
+        "contestable": 1
+      },
+      "overrides": {
+        "wrong": 4,
+        "contestable": 2
+      },
+      "conditions": {
+        "wrong": 1,
+        "contestable": 2
+      },
+      "defLinks": {
+        "missing": 2,
+        "contestable": 3
+      },
+      "statement": {
+        "wrong": 1,
+        "contestable": 2
+      }
+    },
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 34,
+      "divergeSharedMeaning": 3,
+      "divergeEscalate": 2
+    },
+    "gaps": 31,
+    "escalations": 2
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "mechanical": {
+    "blockChecker": {
+      "command": "python3 -c 'import sys; sys.path.insert(0, \"tools\"); import importlib; importlib.import_module(\"rules_cc-jury-joinder-bench-warrants\").check()'",
+      "exit": 0,
+      "summary": "C-46 cc-jury-joinder-bench-warrants: 39 rules, 15 edges (1 internal), 37 definition links, 69 prose conditions, 6 combination and 10 Lean golden checks; all bilingual designation, commencement, repeal, quote, override-words and section checks pass"
+    },
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accountingEn": {
+      "command": "python3 tools/accounting.py --rules results/cc-jury-joinder-bench-warrants-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 1,
+      "output": "CC-591-1-FORM-4 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words (known split-rule false positive documented in docs/rules-blocks.json; CC-591-1 carries the edge)"
+    },
+    "accountingFr": {
+      "command": "python3 tools/accounting.py --rules results/cc-jury-joinder-bench-warrants-rules.json --xml src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "exit": 1,
+      "output": "3 raw quote/T0 source-selection flags (CC-588, CC-589, CC-592) caused by matching English quotes against French XML, documented in docs/rules-blocks.json"
+    },
+    "comparators": {
+      "command": "python3 tools/comparators.py --rules results/cc-jury-joinder-bench-warrants-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "exit": 0,
+      "output": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    },
+    "leanEnvSlice": {
+      "command": "\"$LEANLAWBAR_LAKE_SHIM\" env lean CaLaw/Rules/CcJuryJoinderBenchWarrants.lean",
+      "exit": 0,
+      "output": "clean exit 0"
+    },
+    "lawHistory": {
+      "command": "python3 tools/test_law_history.py",
+      "exit": 0,
+      "output": "Ran 4 tests in 0.001s: OK"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-588",
+      "provision": "588",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Pattern 13 / rule-shape mismatch: s. 588 is a statutory deeming provision fixing property attribution for indictments and proceedings, not an applicationGate fixing when another rule applies. Under docs/rule-shape.md, deeming rules take kind 'definition'.",
+          "anchor": "be deemed to be the property of the person who has the management, control or custody of it"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Definition/deeming rules carry actor 'the Act' under docs/rule-shape.md, and s. 588 names no institutional actor.",
+          "anchor": "The real and personal property of which a person has, by law, the management, control or custody shall"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 588 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 588 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 588 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 588 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 588 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 588 EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'be deemed to be' matches FR 'sont tenus ... pour'; EN 'management, control or custody' matches FR 'l’administration, le contrôle ou la garde'."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-589",
+      "provision": "589",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 589 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 589 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 589 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 589 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 589 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 589 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Encodes a self-referential exception edge (targetEncoded: false) on 'unless' targeting a prose paraphrase of s. 589 itself, while paragraphs 589(a) and 589(b) are encoded siblings and conditions[1] already states 'Neither paragraph (a) nor paragraph (b) is satisfied.' Under docs/rule-shape.md, internal 'unless' carve-outs belong in conditions rather than a prose self-loop.",
+          "anchor": "unless"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 589 EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'No count ... shall be joined ... unless' agrees with FR 'Aucun chef d’accusation ... ne peut être joint ... sauf dans les cas suivants :'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count' (encoded in cc-jury-qualifications-empanelling as CC-2-COUNT, not in this block's dependsOn)",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-589-a",
+      "provision": "589(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 589(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 589(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 589(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 589(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 589(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 589(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 589(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 589(a) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'arises out of the same transaction' and FR 'découlent de la même affaire' express the shared same-transaction exception."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-589-b",
+      "provision": "589(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 589(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 589(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 589(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 589(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 589(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 589(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 589(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 589(b) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'signifies consent to the joinder of the counts' agrees with FR 'consent à la réunion des chefs d’accusation'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-590-1",
+      "provision": "590(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 590(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 590(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 590(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 590(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 590(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 590(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Follows the saving exception-edge convention using 'A count is not objectionable by reason only that', but leaves note empty contrary to docs/rule-shape.md ('Record the saving in the edge note') and targets a prose self-description of s. 590(1) itself.",
+          "anchor": "A count is not objectionable by reason only that"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 590(1) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'not objectionable by reason only that' agrees with FR 'n’est pas inadmissible du seul fait que'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-590-1-a",
+      "provision": "590(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'in an enactment that describes as an indictable offence' agrees with FR 'dans une disposition qui désigne comme constituant un acte criminel'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-590-1-b",
+      "provision": "590(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 590(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'double or multifarious' agrees with FR 'double ou multiple'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-590-2-a",
+      "provision": "590(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[2] compresses 'that are stated in the alternative in the enactment' (FR 'énoncées sous cette forme dans la disposition') to 'as alternatives taken from the enactment', omitting the statutory prerequisite that the enactment itself states those matters, acts, or omissions in the alternative (compare CC-590-1-a).",
+          "anchor": "charges in the alternative different matters, acts or omissions that are stated in the alternative in the enactment"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(a) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'embarrasses him in his defence' and 'stated in the alternative in the enactment' agree with FR 'l’embarrasse dans sa défense' and 'énoncées sous cette forme dans la disposition'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-590-2-b",
+      "provision": "590(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 590(2)(b) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree on double/multifarious count amendment or division application."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-590-3",
+      "provision": "590(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'satisfied that the ends of justice require it' agrees with FR 'convaincu que les fins de la justice l’exigent'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-590-3-FORMAL-COMMENCEMENT",
+      "provision": "590(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 590(3) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'thereupon a formal commencement may be inserted' agrees with FR 'dès lors, un préambule formel peut être inséré'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-1",
+      "provision": "591(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Subject to section 589' and 'distinguished in the manner shown in Form 4' agree with FR 'Sous réserve de l’article 589' and 'distingués de la façon prévue par la formule 4'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        },
+        {
+          "what": "Form 4 (Part XXVIII)",
+          "where": "C-46 Schedule Part XXVIII",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-1-FORM-4",
+      "provision": "591(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(1) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'counts shall be distinguished in the manner shown in Form 4' agrees with FR 'doivent être distingués de la façon prévue par la formule 4'. Layer 1 EN accounting T1 flag on 'subject to' is a split-rule false positive because 'Subject to section 589' qualifies the joinder permission in CC-591-1, not the Form 4 formatting duty."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        },
+        {
+          "what": "Form 4 (Part XXVIII)",
+          "where": "C-46 Schedule Part XXVIII",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-2",
+      "provision": "591(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Encodes permissive 'each count may be treated as a separate indictment' (FR 'peut être traité comme un acte d’accusation distinct') as a deeming edge duplicating the rule quote, whereas docs/rule-shape.md defines deeming as a mandatory statutory direction treating one thing as another.",
+          "anchor": "each count may be treated as a separate indictment"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(2) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may be treated as a separate indictment' agrees with FR 'peut être traité comme un acte d’accusation distinct'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-3-a",
+      "provision": "591(3)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(a) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'accused or defendant be tried separately on one or more of the counts' agrees with FR 'l’accusé ou le défendeur subisse son procès séparément sur un ou plusieurs chefs d’accusation'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-3-b",
+      "provision": "591(3)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(3)(b) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Under R. v. Daoust, FR plural 'qu’ils subissent leur procès séparément' is ambiguous between collective and subset severance, while EN 'that one or more of them be tried separately' is clear and confirmed by singular 'appelé à subir un procès séparé' in FR s. 591(4)(b) and 'le prévenu ou le défendeur peut être jugé séparément' in FR s. 591(6). Statement accurately encodes the shared meaning and conservatively notes the FR wording."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-4",
+      "provision": "591(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(4) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may be made before or during the trial' agrees with FR 'peut être rendue avant ou pendant le procès'."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-4-a",
+      "provision": "591(4)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(a) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'jury shall be discharged from giving a verdict on the counts (a) on which the trial does not proceed' agrees with FR 'le jury est dispensé de rendre un verdict sur les chefs d’accusation : a) soit à l’égard desquels le procès ne suit pas son cours'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-4-b",
+      "provision": "591(4)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(4)(b) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'in respect of the accused or defendant who has been granted a separate trial' agrees with FR 'concernant l’accusé ou le défendeur appelé à subir un procès séparé'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-4.1",
+      "provision": "591(4.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.1) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'specified later date or on the occurrence of a specified event' and 'ensure consistent decisions' agree with FR 'à une date ultérieure ou à la survenance d’un évènement qu’il précise' and 'assurant l’uniformité des décisions'."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-4.2",
+      "provision": "591(4.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "While CC-591-4.2 is a saving rule, its exception edge quotes 'Unless the court is satisfied that it would not be in the interests of justice' (the internal defeater already carried in conditions[3]) rather than the saving phrase ('continue to bind the parties'), creating a self-loop where the provision's own carve-out targets its own main effect.",
+          "anchor": "Unless the court is satisfied that it would not be in the interests of justice"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(4.2) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'before the stage at which the evidence on the merits is presented' agrees with FR 'avant le stade de la présentation de la preuve sur le fond'."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-5",
+      "provision": "591(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(5) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'as if they were contained in a separate indictment' agrees with FR 'comme s’ils étaient contenus dans un acte d’accusation distinct'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-591-6",
+      "provision": "591(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 591(6) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 591(6) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 591(6) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 591(6) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 591(6) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 591(6) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 591(6) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 591(6) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may be tried separately ... as if they were contained in a separate indictment' agrees with FR 'peut être jugé séparément ... comme s’ils étaient contenus dans un acte d’accusation distinct'."
+      },
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'count'",
+          "where": "C-46 s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-592",
+      "provision": "592",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 592 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 592 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 592 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 592 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 592 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 592 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 592 EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: omits CC-21-1 and CC-21-2 (party to an offence, encoded as definitions in imported pilot-cc / results/f6-rules.json under dependsOn), even though s. 592 expressly governs indictment regardless of whether 'the principal or any other party to the offence' has been indicted or convicted.",
+          "anchor": "whether or not the principal or any other party to the offence has been indicted or convicted"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'principal or any other party to the offence' agrees with FR 'l’auteur principal de l’infraction ou tout autre participant à l’infraction'."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-593-1",
+      "provision": "593(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 593(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 593(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 593(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 593(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 593(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 593(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Encodes concessive 'even though' (FR 'même dans l’un ou l’autre des cas suivants') as an exception edge targeting a prose self-description of s. 593(1) itself (targetEncoded: false). 'even though' defeats potential objections from paragraphs (a) and (b) rather than carving an exception out of the joint-charging permission.",
+          "anchor": "even though"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 593(1) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Any number of persons may be charged in the same indictment' agrees with FR 'N’importe quel nombre de personnes peuvent être inculpées, dans un même acte d’accusation'."
+      },
+      "gapCalls": [
+        {
+          "what": "External offence provisions ss. 354, 355.4, 356(1)(b)",
+          "where": "C-46 Part IX",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-593-1-a",
+      "provision": "593(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: omits CC-4-3 (s. 4(3) Act-wide definition of having anything in possession, encoded in imported cc-foundations-general under dependsOn), although s. 593(1)(a) turns on 'the property was had in possession at different times'.",
+          "anchor": "the property was had in possession at different times"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Under R. v. Daoust, impersonal EN 'the property was had in possession at different times' is clarified and narrowed by FR 'les biens ont été en leur possession en différents temps' (linking possession to the jointly charged persons); statement and conditions[1] properly adopt the shared meaning."
+      },
+      "gapCalls": [
+        {
+          "what": "External offence provisions ss. 354, 355.4, 356(1)(b)",
+          "where": "C-46 Part IX",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-593-1-b-i",
+      "provision": "593(1)(b)(i)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(i) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(i) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(i) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(i) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(i) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(i) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(i) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Uses 'is not indicted with them' (and conditions[0] references 'The same indictment') without linking CC-2-IND, whereas CC-592 linked CC-2-IND for 'may be indicted'; contestable because CC-2-IND defines the noun 'indictment' rather than the verb 'indicted' and parent CC-593-1 already links CC-2-IND.",
+          "anchor": "is not indicted with them"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'is not indicted with them' agrees with FR 'n’est pas mise en accusation avec elles'."
+      },
+      "gapCalls": [
+        {
+          "what": "External offence provisions ss. 354, 355.4, 356(1)(b)",
+          "where": "C-46 Part IX",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-593-1-b-ii",
+      "provision": "593(1)(b)(ii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(ii) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(ii) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(ii) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(ii) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(ii) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(ii) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(ii) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 593(1)(b)(ii) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'is not in custody or is not amenable to justice' agrees with FR 'ne se trouve pas sous garde ou ne peut pas être traduite en justice'."
+      },
+      "gapCalls": [
+        {
+          "what": "External offence provisions ss. 354, 355.4, 356(1)(b)",
+          "where": "C-46 Part IX",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-593-2",
+      "provision": "593(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 593(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 593(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 593(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 593(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 593(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 593(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 593(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 593(2) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'any one or more of those persons who separately committed the offence in respect of the property or any part of it' agrees with FR 'l’une ou plusieurs d’entre elles, qui ont séparément commis l’infraction à l’égard des biens, ou d’une partie de ceux-ci'."
+      },
+      "gapCalls": [
+        {
+          "what": "External offence provisions ss. 354, 355.4, 356(1)(b)",
+          "where": "C-46 Part IX",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-597-1",
+      "provision": "597(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 597(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 597(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 597(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 597(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 597(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 597(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 597(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 597(1) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'preferred against a person who is at large' and 'warrant in Form 7' agree with FR 'présenté contre une personne qui est en liberté' and 'mandat selon la formule 7'."
+      },
+      "gapCalls": [
+        {
+          "what": "Form 7 (Part XXVIII); note s. 493 definitions of 'accused'/'warrant' are scoped to Part XVI",
+          "where": "C-46 Part XXVIII / s. 493",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-597-2",
+      "provision": "597(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 597(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 597(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adds an extra-textual subordination clause ('subject to the court's applicable order and other statutory requirements') not present in s. 597(2) EN ('A warrant issued under subsection (1) may be executed anywhere in Canada.') or FR ('Un mandat émis sous le régime du paragraphe (1) peut être exécuté en tout endroit du Canada.').",
+          "anchor": "A warrant issued under subsection (1) may be executed anywhere in Canada."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 597(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 597(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 597(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 597(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 597(2) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may be executed anywhere in Canada' agrees with FR 'peut être exécuté en tout endroit du Canada'."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-597-3",
+      "provision": "597(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 597(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 597(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Bilingual divergence requiring Layer 6 adjudication: EN (S.C. 2019, c. 25, s. 266) conditions the s. 515 release-order power on arrest under the warrant ('If an accused is arrested under a warrant issued under subsection (1)'), whereas FR omits the arrest condition ('Le juge du tribunal qui lance le mandat d’arrestation prévu au paragraphe (1) peut rendre l’ordonnance de mise en liberté visée à l’article 515.'). Given s. 597(5)'s deemed execution on voluntary appearance, the draft reserves the conflict without resolving it.",
+          "anchor": "If an accused is arrested under a warrant issued under subsection (1), a judge of the court that issued the warrant may make a release order referred to in section 515."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[1] records and reserves the EN-only arrest precondition ('The English requires that the accused has been arrested under that warrant. The French does not state this separately, so reserve any outcome turning on that difference.'), leaving an unresolved statutory precondition pending Layer 6 adjudication.",
+          "anchor": "Le juge du tribunal qui lance le mandat d’arrestation prévu au paragraphe (1) peut rendre l’ordonnance de mise en liberté visée à l’article 515."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 597(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 597(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 597(3) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 597(3) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN requires arrest under the s. 597(1) warrant; FR omits that condition. Both enacted simultaneously by S.C. 2019, c. 25, s. 266 (in force 2019-12-18). Escalated for Layer 6 adjudication."
+      },
+      "gapCalls": [
+        {
+          "what": "External s. 515 release-order regime and transitional s. 357 of S.C. 2019, c. 25",
+          "where": "C-46 s. 515; S.C. 2019, c. 25, s. 357",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the power of a judge of the issuing court to make a s. 515 release order under s. 597(3) require prior arrest under the s. 597(1) warrant?",
+          "readingA": "Arrest under the s. 597(1) warrant is required (narrower shared meaning under R. v. Daoust Step 1). Basis: EN 'If an accused is arrested under a warrant issued under subsection (1), a judge of the court that issued the warrant may make a release order referred to in section 515.'",
+          "readingB": "Arrest is not a separate statutory precondition where the issuing court's judge acts (e.g., on voluntary appearance under s. 597(4)-(5) where the warrant is deemed executed). Basis: FR 'Le juge du tribunal qui lance le mandat d’arrestation prévu au paragraphe (1) peut rendre l’ordonnance de mise en liberté visée à l’article 515.'",
+          "whatTurnsOnIt": "Whether a judge of the issuing court has jurisdiction under s. 597(3) to make a s. 515 release order when an accused appears voluntarily without physical arrest under the bench warrant."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-597-4",
+      "provision": "597(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 597(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Bilingual institutional divergence requiring Layer 6 adjudication: EN names 'A judge who issues a warrant' whereas FR names 'Le tribunal qui décerne un mandat d’arrestation' ('the court'); actor preserves both ('the issuing judge or court as named by the applicable text') without adjudication.",
+          "anchor": "A judge who issues a warrant may specify in the warrant the period before which the warrant shall not be executed"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN names 'A judge' as issuing authority and 'a judge having jurisdiction' as voluntary-appearance forum, whereas FR names 'Le tribunal' and 'le tribunal ayant compétence'; the statement reserves any outcome turning on that distinction pending Layer 6 adjudication.",
+          "anchor": "Le tribunal qui décerne un mandat d’arrestation peut y indiquer une période pendant laquelle l’exécution du mandat est suspendue pour permettre à l’accusé de comparaître volontairement devant le tribunal ayant compétence dans la circonscription territoriale où le mandat a été décerné."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Uses 'The authority is issuing a warrant', carrying forward the unresolved judge-versus-court ambiguity between EN and FR texts.",
+          "anchor": "to allow the accused to appear voluntarily before a judge having jurisdiction in the territorial division in which the warrant was issued"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 597(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 597(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 597(4) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 597(4) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN specifies 'A judge' ... 'before a judge having jurisdiction'; FR specifies 'Le tribunal' ... 'devant le tribunal ayant compétence' (court). Note EN 'before which' vs FR 'pendant laquelle' harmonizes cleanly to 'during which'. Institutional divergence escalated for Layer 6 adjudication."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 597(4) vest deferral discretion in an individual judge and require voluntary appearance before a judge (EN), or vest it in the court and allow appearance before the court (FR)?",
+          "readingA": "An individual judge exercises the discretion and the accused must appear before a judge having jurisdiction. Basis: EN 'A judge who issues a warrant ... to allow the accused to appear voluntarily before a judge having jurisdiction in the territorial division in which the warrant was issued.'",
+          "readingB": "The court (consistent with s. 597(1) 'the court' / 'le tribunal') exercises the deferral discretion and the accused appears before the competent court. Basis: FR 'Le tribunal qui décerne un mandat d’arrestation ... pour permettre à l’accusé de comparaître volontairement devant le tribunal ayant compétence dans la circonscription territoriale où le mandat a été décerné.'",
+          "whatTurnsOnIt": "Whether the court as institution versus a single judge may endorse deferral on the warrant, and which judicial officer/court satisfies voluntary appearance."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-597-5",
+      "provision": "597(5)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Pattern 13 / rule-shape mismatch: s. 597(5) is a pure deeming rule ('the warrant is deemed to be executed' / FR 'le mandat est réputé avoir été exécuté') that fixes warrant-execution status rather than gating when another rule applies. Under docs/rule-shape.md, deeming rules carry kind 'definition'.",
+          "anchor": "the warrant is deemed to be executed"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Definition/deeming rules carry actor 'the Act' under docs/rule-shape.md, and s. 597(5) names no institutional actor.",
+          "anchor": "Where the accused appears voluntarily for the offence in respect of which the accused is charged, the warrant is deemed to be executed."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 597(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 597(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 597(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 597(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 597(5) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 597(5) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Under R. v. Daoust, EN specifies 'for the offence in respect of which the accused is charged' while FR specifies 'l’accusé visé par un mandat d’arrestation'; complementary specificity harmonizes to an accused subject to a s. 597 warrant appearing voluntarily for the charged offence, which statement and conditions capture."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-598-1",
+      "provision": "598(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 598(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 598(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 598(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 598(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 598(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 598(1) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Second override edge (kind: exception, targetEncoded: false) quotes the prohibition's own main clause ('he shall not be tried by a court composed of a judge and jury unless') and targets a prose self-description of s. 598(1) itself, when paragraphs 598(1)(a) and 598(1)(b) are encoded siblings and conditions[3] already carries 'Neither paragraph (a) nor paragraph (b) applies.' (First 'notwithstanding' edge is ok.)",
+          "anchor": "he shall not be tried by a court composed of a judge and jury unless"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 598(1) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'he shall not be tried by a court composed of a judge and jury unless' agrees with FR 'ne sera jugée selon son premier choix que dans les cas suivants :' (referring back to judge-and-jury election)."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-598-1-a",
+      "provision": "598(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(a) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Provision text includes 'in which he is indicted', omitting CC-2-IND, whereas CC-592 links CC-2-IND for 'may be indicted'; contestable because CC-2-IND defines the noun 'indictment' rather than the verb 'indicted' and here 'court in which he is indicted' identifies the forum.",
+          "anchor": "he establishes to the satisfaction of a judge of the court in which he is indicted"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'legitimate excuse for his failure to appear or remain in attendance for his trial' agrees with FR 'l’existence d’excuses légitimes' in the context of the s. 598(1) chapeau."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-598-1-b",
+      "provision": "598(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 598(1)(b) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the Attorney General requires pursuant to section 568 or 569' agrees with FR 'le procureur général le requiert, conformément aux articles 568 ou 569'."
+      },
+      "gapCalls": [
+        {
+          "what": "External sections 568 and 569 (Attorney General requirement for jury trial)",
+          "where": "C-46 ss. 568-569",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-598-2",
+      "provision": "598(2)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Pattern 13 / rule-shape mismatch: s. 598(2)'s first limb deems a non-jury election ('is deemed to have elected under section 536 or 536.1') rather than gating when another rule applies (unlike its sibling CC-598-2-REELECTION). Under docs/rule-shape.md, deeming rules carry kind 'definition'.",
+          "anchor": "is deemed to have elected under section 536 or 536.1"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Definition/deeming rules carry actor 'the Act' under docs/rule-shape.md, and s. 598(2) operates by statutory deeming without naming an actor.",
+          "anchor": "An accused who, under subsection (1), may not be tried by a court composed of a judge and jury is deemed to have elected"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Provision text includes 'where the accused was indicted', omitting CC-2-IND whereas CC-592 links CC-2-IND for 'may be indicted'; contestable (and weaker than CC-598-1-a) because CC-2-IND defines the noun 'indictment' and FR reads 'où il est accusé'.",
+          "anchor": "by a judge of the court where the accused was indicted"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'is deemed to have elected under section 536 or 536.1 to be tried without a jury' agrees with FR 'est réputé avoir choisi, en vertu des articles 536 ou 536.1, d’être jugé sans jury'."
+      },
+      "gapCalls": [
+        {
+          "what": "External election sections 536 and 536.1",
+          "where": "C-46 ss. 536, 536.1",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-598-2-REELECTION",
+      "provision": "598(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches 598(2) EN/FR statutory text and docs/rule-shape.md."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'section 561 or 561.1, as the case may be, does not apply in respect of the accused' agrees with FR 'les articles 561 ou 561.1 ne s’appliquant pas au prévenu'."
+      },
+      "gapCalls": [
+        {
+          "what": "External re-election sections 561 and 561.1",
+          "where": "C-46 ss. 561, 561.1",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
