@@ -95,25 +95,62 @@ def elem_text(el):
 
 # ---------------------------------------------------------------- XML
 
-STRUCTURAL = {"Definition", "Paragraph", "Subsection", "Section"}
+STRUCTURAL = {"Definition", "Paragraph", "Subsection", "Section", "Provision", "Group", "Schedule"}
+
+
+def _schedule_keys(sch_label, group_label=None):
+    """Map an English/French Schedule (and optional Part) heading label
+    to the canonical 'Sch. ...' key used by rules slices."""
+    t = " ".join((sch_label or "").split())
+    for pfx in ("SCHEDULE ", "ANNEXE "):
+        if t.upper().startswith(pfx):
+            sch_num = t[len(pfx):].strip()
+            base = f"Sch. {sch_num}"
+            if group_label is None:
+                return base
+            g = " ".join((group_label or "").split())
+            for gpfx in ("PART ", "PARTIE "):
+                if g.upper().startswith(gpfx):
+                    part_num = g[len(gpfx):].strip()
+                    return f"{base}, Part {part_num}"
+            return None
+    return None
 
 
 def load_sections(xml_path, wanted):
-    """Return ({section label: Section element}, parent map)."""
+    """Return ({section label: Section/Schedule element}, parent map)."""
     tree = ET.parse(xml_path)
     root = tree.getroot()
     parent = {c: p for p in root.iter() for c in p}
+    wanted_norm = {norm(w): w for w in wanted}
     sections = {}
     for el in root.iter():
-        if el.tag != "Section":
-            continue
-        label = None
-        for child in el:
-            if child.tag == "Label":
-                label = norm(child.text)
-                break
-        if label in wanted and label not in sections:
-            sections[label] = el
+        if el.tag == "Section":
+            label = None
+            for child in el:
+                if child.tag == "Label":
+                    label = norm(child.text)
+                    break
+            if label in wanted_norm:
+                key = wanted_norm[label]
+                if key not in sections:
+                    sections[key] = el
+        elif el.tag == "Schedule":
+            lbl_el = el.find("ScheduleFormHeading/Label")
+            sch_lbl = lbl_el.text if lbl_el is not None else None
+            key = _schedule_keys(sch_lbl)
+            if key and norm(key) in wanted_norm:
+                wkey = wanted_norm[norm(key)]
+                if wkey not in sections:
+                    sections[wkey] = el
+            for grp in el.findall(".//Group"):
+                gl = grp.find("GroupHeading/Label")
+                if gl is not None and gl.text:
+                    gkey = _schedule_keys(sch_lbl, gl.text)
+                    if gkey and norm(gkey) in wanted_norm:
+                        wkey = wanted_norm[norm(gkey)]
+                        if wkey not in sections:
+                            sections[wkey] = grp
     return sections, parent
 
 
@@ -125,8 +162,10 @@ def label_of(el):
 
 
 def find_labelled(scope, component):
-    """First element in document order inside scope whose own Label
-    matches the provision path component (e.g. '1.3' or 'a')."""
+    """Prefer a direct labelled child before searching wrapped descendants."""
+    for child in scope:
+        if label_of(child) == component:
+            return child
     for el in scope.iter():
         if el is scope:
             continue
@@ -573,6 +612,11 @@ def run_checks(rules, packets, texts, term_rules, varmap, parent):
             carried |= formula_numbers(r.get("formula"), set())
             for a in (r.get("amounts") or []):
                 vals = a if isinstance(a, (list, tuple)) else [a]
+                if (len(vals) == 3 and isinstance(vals[0], str)
+                        and type(vals[1]) is int and type(vals[2]) is int
+                        and vals[2] > 0):
+                    carried.add(Fraction(vals[1], vals[2]))
+                    continue
                 for x in vals:
                     if isinstance(x, (int, float)):
                         carried.add(Fraction(x).limit_denominator(10**9))

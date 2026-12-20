@@ -1,0 +1,79 @@
+{
+  "rules": [
+    {
+      "id": "CC-645-3",
+      "verdicts": {
+        "kind": "correct",
+        "actor": "correct",
+        "statement": "correct",
+        "conditions": "correct",
+        "amounts/formula": "correct",
+        "overrides": "correct",
+        "defLinks": "correct",
+        "quote": "correct"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-647-3",
+      "verdicts": {
+        "kind": "correct",
+        "actor": "correct",
+        "statement": "correct",
+        "conditions": "correct",
+        "amounts/formula": "correct",
+        "overrides": "correct",
+        "defLinks": "correct",
+        "quote": "correct"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-648-1",
+      "verdicts": {
+        "kind": "correct",
+        "actor": "correct",
+        "statement": "correct",
+        "conditions": "correct",
+        "amounts/formula": "correct",
+        "overrides": "correct",
+        "defLinks": "correct",
+        "quote": "correct"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-648-2",
+      "verdicts": {
+        "kind": "correct",
+        "actor": "correct",
+        "statement": "correct",
+        "conditions": "correct",
+        "amounts/formula": "correct",
+        "overrides": "correct",
+        "defLinks": "correct",
+        "quote": "correct"
+      },
+      "issues": []
+    }
+  ],
+  "dependencies": {
+    "CC-645-3": [
+      "Override target 645(2) resolves to encoded rule CC-645-2."
+    ],
+    "CC-647-3": [
+      "Override target 647(2) resolves to encoded rules CC-647-2 and CC-647-2-COMMUNICATION."
+    ],
+    "CC-648-1": [
+      "Trigger condition references 647(1), encoded as CC-647-1; external case-law note references 645(5), encoded as CC-645-5."
+    ],
+    "CC-648-2": [
+      "Condition references 648(1), encoded as CC-648-1; defLinks references CC-2-PERSON (s. 2 definition of 'every one, person and owner' / 'quiconque, individu, personne et propriétaire' is in the official provisions)."
+    ]
+  },
+  "limitations": [
+    "External case law cited in CC-648-1 and CC-648-2 (La Presse, 2023 SCC 22, including para. 66) cannot be verified from this statutory packet alone.",
+    "CC-2-PERSON is referenced in CC-648-2.defLinks and its statutory text appears in s. 2, but no CC-2-PERSON rule record is present in the supplied RULE DATA array.",
+    "No mechanical Lean kernel or Python checker verification was executed (tool use disabled)."
+  ]
+}

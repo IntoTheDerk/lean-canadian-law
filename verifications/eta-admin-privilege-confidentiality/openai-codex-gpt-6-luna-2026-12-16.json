@@ -1,0 +1,170 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent; Layer 5 adversarial and bilingual parity re-reading",
+    "modelFamilyVersion": "OpenAI Codex (gpt-6-luna)",
+    "date": "2026-12-16",
+    "layer": "adversarial",
+    "drafterFamily": "Google Gemini (google/gemini-4-neon), per block registry second-reading entry",
+    "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, EN and FR; source snapshot 855cdfc65207a6906c414e09a77d7f93267c5356",
+    "statementHash": "stmt-b88b577b",
+    "scope": "Adversarial screen of all 49 rule records against applicable error patterns 1-98; targeted field verdicts on the concrete source-backed findings below. This report does not claim a fresh 392-field second reading; prior same-family bilingual second reading is compared at block-summary level only."
+  },
+  "mechanical": {
+    "golden": "PASS: python3 tools/check_golden.py; every expectation reproduced, 0 faults.",
+    "counts": "PASS: python3 tools/check_counts.py; all recountable CSV counts agree.",
+    "accountingEnglish": "13 unaccounted items: 12 D1 link warnings and one T1 subject-to trigger (full details in report).",
+    "accountingFrench": "1 unaccounted item: APC-294 quote unavailable to tool selector; direct XML substring check confirms quote is present verbatim in s. 294.",
+    "comparators": "NOT APPLICABLE: 0 typed formula rules.",
+    "boundary": "NOT APPLICABLE: 0 typed formula rules; 0 theorems generated.",
+  "leanBuild": "Not completed: the command remained queued at the shared LeanLawBar build slot for over eight minutes while other worktrees held build processes; the queued command was stopped without starting a concurrent build."
+  },
+  "patternReview": {
+    "reviewed": "Error-pattern library entries 1-98 considered against the block. Entries 1-12 are structural-reference patterns and do not apply to rule-field encoding. Rule-level potential matches: 17, 18, 23, 24, 25, 95. No formula patterns 16, 20-22 apply because there are no typed formulas.",
+    "findings": [
+      "17: APC-293-12 uses the locally defined term officer without linking APC-293-1-OF.",
+      "18: APC-295-5 omits the subject-to conditions attached to the Minister-authorized recipient class.",
+      "24: EN/FR divergence in APC-293-1-SCP and APC-294 is not documented in the encoded statement.",
+      "95: no reviewer commentary marker found in encoded statements."
+    ],
+    "limits": "Patterns requiring full branch-by-branch field comparisons were screened for the entire rule list; this run’s detailed verdicts are limited to the source-backed findings below. No seeded defects were supplied."
+  },
+  "rules": [
+    {
+      "rule": "APC-293-1-SCP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Both versions define solicitor-client privilege: EN “solicitor-client privilege means”; FR “privilège des communications entre client et avocat”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The definition identifies a right held by a person: EN “that a person has”; FR “qu’une personne peut posséder”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The encoded statement limits the communication to “oral/documentary,” but FR says only “une communication entre elle et son avocat en confidence professionnelle”; under R. v. Daoust the shared category does not carry the English-only oral/documentary limitation. The statement also must preserve the lawyer-record limit: EN “an accounting record of a lawyer”; FR “le relevé comptable d’un avocat”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule carries professional confidence and the lawyer-client relationship in the encoded summary."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears in the definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The definition states no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming exclusion is quoted: “shall be deemed not to be such a communication”; it is attached to the definition rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The lawyer term links to APC-293-1-LW."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence"
+      ]
+    },
+    {
+      "rule": "APC-293-12",
+      "fields": {
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The prohibition text uses “officer” (“except to any officer or servant of the custodian”), and s. 293(1) defines officer; APC-293-1-OF is absent from this rule’s defLinks."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence"
+      ]
+    },
+    {
+      "rule": "APC-294",
+      "fields": {
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English source says “prescribed information”; the French says “les renseignements déterminés par celui-ci.” The encoding repeats the English concept without recording the French formulation or a shared-meaning analysis. The common scope is information required for the transactions; whether the Minister-determined language narrows or displaces the incorporated prescribed standard requires adjudication against the interpretation provisions."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "“Filed within six months after the end of the year” is encoded as a condition, although EN “shall ... file ... within six months” and FR “doit ... présenter ... dans les six mois” state a deadline on the duty, not a condition precedent."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning and legal source of “prescribed” versus information determined by the Minister in the French text.",
+          "where": "ETA s. 123(1), regulations and any applicable rules; outside this block closure.",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Do EN “prescribed information” and FR “renseignements déterminés par celui-ci” have the same scope?",
+          "readingA": "English requires information prescribed under the Act.",
+          "readingB": "French text expressly assigns determination to the Minister.",
+          "basis": "EN “prescribed information”; FR “les renseignements déterminés par celui-ci”.",
+          "turnsOn": "Whether this rule can state one unified information standard."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence"
+      ]
+    },
+    {
+      "rule": "APC-295-5",
+      "fields": {
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The s. 295(5)(c)(i) recipient class is authorized “subject to such conditions as the Minister may specify” / “sous réserve de conditions précisées par le ministre.” The statement compresses this to “Minister-authorized” and conditions is empty; the existing subjectTo edge only covers subsection (5.01), not these authorization conditions."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The recorded subjectTo edge targets (5.01), while the quoted trigger in the same provision imposes conditions specified by the Minister on recipients authorized under (c)(i); no edge/field carries that limitation."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence"
+      ]
+    }
+  ],
+  "aggregate": {
+  "fieldCounts": {
+   "wrong": 3,
+   "missing": 2,
+   "contestable": 1
+  },
+    "classes": [
+      "definition-link omission",
+      "condition/deadline kind-of-field error",
+      "bilingual divergence",
+      "subject-to limitation omission"
+    ],
+    "priorDisagreements": "Prior same-family second-reading summary says bilingual pass with nuances in s. 293(6)(b)(i), s. 295(4)(b), and s. 295(5)(l)(i), and reports all minor items resolved. It contains no raw quotations for these fields; this run newly records the s. 293(1) and s. 294 textual divergences. No earlier raw verification files exist in this block directory.",
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside ss. 293-295 and their linked closure",
+      "versions after 2026-10-29"
+    ]
+  }
+}

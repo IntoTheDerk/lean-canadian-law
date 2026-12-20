@@ -123,7 +123,8 @@ def rule_CC_2_2_1 : Rule :=
     quote := "For the purposes of sections 606, 672.5, 715.37, 722, 737.1 and 745.63, any of the following individuals may act on the victim’s behalf if the victim is dead or incapable of acting on their own behalf: (a) the victim’s spouse, or if the victim is dead, their spouse at the time of death; (b) the victim’s common-law partner, or if the victim is dead, their common-law partner at the time of death; (c) a relative or dependant of the victim; (d) an individual who has in law or fact custody, or is responsible for the care or support, of the victim; and (e) an individual who has in law or fact custody, or is responsible for the care or support, of a dependant of the victim",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-VICTIM", "CC-2-CLP"] }
+    defLinks := ["CC-2-VICTIM", "CC-2-CLP"],
+    ccFgCond := some (CcFgCond.and (CcFgCond.hasFact .provisionInListedVictimSections) (CcFgCond.hasFact .victimDeadOrIncapable)) }
 
 def rule_CC_2_2_2 : Rule :=
   { id := "CC-2.2-2",
@@ -139,7 +140,8 @@ def rule_CC_2_2_2 : Rule :=
     quote := "An individual is not entitled to act on a victim’s behalf if the individual is an accused in relation to the offence or alleged offence that resulted in the victim suffering harm or loss or is an individual who is found guilty of that offence or who is found not criminally responsible on account of mental disorder or unfit to stand trial in respect of that offence",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-VICTIM"] }
+    defLinks := ["CC-2-VICTIM"],
+    ccFgCond := some (CcFgCond.or (CcFgCond.or (CcFgCond.or (CcFgCond.hasFact .isAccusedInRelationToOffence) (CcFgCond.hasFact .foundGuiltyOfOffence)) (CcFgCond.hasFact .foundNotCriminallyResponsibleMentalDisorder)) (CcFgCond.hasFact .foundUnfitToStandTrial)) }
 
 def rule_CC_2_3_1 : Rule :=
   { id := "CC-2.3-1",
@@ -171,7 +173,8 @@ def rule_CC_2_3_2 : Rule :=
     quote := "For greater certainty, the Attorney General of Canada or his or her lawful deputy may, in respect of an offence referred to in subsection (1) or an offence under any Act of Parliament — other than this Act or the Canada Elections Act — or any regulation made under such an Act, exercise all the powers and perform all the duties and functions assigned to the Attorney General by or under this Act, and those powers include the power to commence and to conduct (a) a proceeding for conspiring or attempting to commit such an offence or for being an accessory after the fact or counselling a person to be a party to such an offence; (b) a proceeding in relation to a criminal organization offence that arises out of conduct that relates, in whole or in part, to any offence for which he or she has the power to commence and to conduct a proceeding; (c) a proceeding in relation to an offence referred to in section 354, 355.2, 355.4 or 462.31 that arises out of conduct that relates, in whole or in part, to any offence for which he or she has the power to commence and to conduct a proceeding or out of any act or omission that, if it had occurred in Canada, would have constituted such an offence; (d) a proceeding for the breach of any court order made in the course of a proceeding commenced or conducted by him or her; (e) a proceeding for the failure to comply with any condition associated with the release of a person by a peace officer or other competent authority — including a condition to appear at a specified time and place — in relation to any offence for which he or she has the power to commence and to conduct a proceeding; and (f) any ancillary proceedings in relation to any offence for which he or she has the power to commence and to conduct a proceeding",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-AG"] }
+    defLinks := ["CC-2-AG"],
+    ccFgCond := some (CcFgCond.or (CcFgCond.hasFact .proceedingArisesFromRelatedConduct) (CcFgCond.hasFact .proceedingArisesFromActThatWouldBeOffenceInCanada)) }
 
 def rule_CC_2_3_3 : Rule :=
   { id := "CC-2.3-3",
@@ -188,7 +191,8 @@ def rule_CC_2_3_3 : Rule :=
     quote := "For greater certainty, in respect of an offence under the Canada Elections Act , the Director of Public Prosecutions, subject to the Director of Public Prosecutions Act , exercises the powers and performs the duties and functions of the Attorney General of Canada referred to in subsection (2)",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-AG"] }
+    defLinks := ["CC-2-AG"],
+    ccFgCond := some (CcFgCond.hasFact .subjectToDppAct) }
 
 def rule_CC_3 : Rule :=
   { id := "CC-3",
@@ -218,7 +222,8 @@ def rule_CC_3_1_1 : Rule :=
     quote := "Unless otherwise provided or ordered, anything done by a court, justice or judge is effective from the moment it is done, whether or not it is reduced to writing",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.not (CcFgCond.hasFact .otherwiseProvidedOrOrdered)) }
 
 def rule_CC_3_1_2 : Rule :=
   { id := "CC-3.1-2",
@@ -232,7 +237,8 @@ def rule_CC_3_1_2 : Rule :=
     quote := "Unless otherwise provided or ordered, if anything is done from the bench by a court, justice or judge and it is reduced to writing, the clerk of the court may sign the writing",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.and (CcFgCond.not (CcFgCond.hasFact .otherwiseProvidedOrOrdered)) (CcFgCond.hasFact .doneFromBenchAndReducedToWriting)) }
 
 def rule_CC_4_1 : Rule :=
   { id := "CC-4-1",
@@ -262,7 +268,8 @@ def rule_CC_4_2 : Rule :=
     quote := "the following rules apply for the purpose of determining the value of a valuable security where value is material: (a) where the valuable security is one mentioned in paragraph (a) or (b) of the definition valuable security in section 2, the value is the value of the share, interest, deposit or unpaid money, as the case may be, that is secured by the valuable security; (b) where the valuable security is one mentioned in paragraph (c) or (d) of the definition valuable security in section 2, the value is the value of the lands, goods, chattel personal or interest in the chattel personal, as the case may be; and (c) where the valuable security is one mentioned in paragraph (e) of the definition valuable security in section 2, the value is the amount of money that has been paid",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-VS"] }
+    defLinks := ["CC-2-VS"],
+    ccFgCond := some (CcFgCond.hasFact .valueOfValuableSecurityIsMaterial) }
 
 def rule_CC_4_3 : Rule :=
   { id := "CC-4-3",
@@ -294,7 +301,8 @@ def rule_CC_4_4 : Rule :=
     quote := "Where an offence that is dealt with in this Act relates to a subject that is dealt with in another Act, the words and expressions used in this Act with respect to that offence have, subject to this Act, the meaning assigned to them in that other Act",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.hasFact .offenceRelatesToSubjectDealtWithInAnotherAct) }
 
 def rule_CC_4_5 : Rule :=
   { id := "CC-4-5",
@@ -407,7 +415,8 @@ def rule_CC_6_1 : Rule :=
     quote := "Where an enactment creates an offence and authorizes a punishment to be imposed in respect of that offence, (a) a person shall be deemed not to be guilty of the offence until he is convicted or discharged under section 730 of the offence",
     formula := none,
     amounts := [],
-    defLinks := ["CC-6-3"] }
+    defLinks := ["CC-6-3"],
+    ccFgCond := some (CcFgCond.hasFact .enactmentCreatesOffenceAndAuthorizesPunishment) }
 
 def rule_CC_6_1B : Rule :=
   { id := "CC-6-1B",
@@ -421,7 +430,8 @@ def rule_CC_6_1B : Rule :=
     quote := "a person who is convicted or discharged under section 730 of the offence is not liable to any punishment in respect thereof other than the punishment prescribed by this Act or by the enactment that creates the offence",
     formula := none,
     amounts := [],
-    defLinks := ["CC-6-3"] }
+    defLinks := ["CC-6-3"],
+    ccFgCond := some (CcFgCond.hasFact .enactmentCreatesOffenceAndAuthorizesPunishment) }
 
 def rule_CC_6_2 : Rule :=
   { id := "CC-6-2",
@@ -465,7 +475,8 @@ def rule_CC_10_1 : Rule :=
     quote := "Where a court, judge, justice or provincial court judge summarily convicts a person for a contempt of court committed in the face of the court and imposes punishment in respect thereof, that person may appeal (a) from the conviction; or (b) against the punishment imposed",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.and (CcFgCond.hasFact .summaryContemptInFaceOfCourt) (CcFgCond.hasFact .punishmentImposed)) }
 
 def rule_CC_10_2 : Rule :=
   { id := "CC-10-2",
@@ -479,7 +490,8 @@ def rule_CC_10_2 : Rule :=
     quote := "Where a court or judge summarily convicts a person for a contempt of court not committed in the face of the court and punishment is imposed in respect thereof, that person may appeal (a) from the conviction; or (b) against the punishment imposed",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.and (CcFgCond.hasFact .summaryContemptNotInFaceOfCourt) (CcFgCond.hasFact .punishmentImposed)) }
 
 def rule_CC_10_3 : Rule :=
   { id := "CC-10-3",
@@ -525,7 +537,8 @@ def rule_CC_12 : Rule :=
     quote := "Where an act or omission is an offence under more than one Act of Parliament, whether punishable by indictment or on summary conviction, a person who does the act or makes the omission is, unless a contrary intention appears, subject to proceedings under any of those Acts, but is not liable to be punished more than once for the same offence",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.and (CcFgCond.hasFact .offenceUnderMoreThanOneAct) (CcFgCond.not (CcFgCond.hasFact .contraryIntentionAppears))) }
 
 def rule_CC_13 : Rule :=
   { id := "CC-13",
@@ -539,7 +552,8 @@ def rule_CC_13 : Rule :=
     quote := "No person shall be convicted of an offence in respect of an act or omission on his part while that person was under the age of twelve years",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.ageBelow 12) }
 
 def rule_CC_14 : Rule :=
   { id := "CC-14",
@@ -567,7 +581,8 @@ def rule_CC_15 : Rule :=
     quote := "No person shall be convicted of an offence in respect of an act or omission in obedience to the laws for the time being made and enforced by persons in de facto possession of the sovereign power in and over the place where the act or omission occurs",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.hasFact .actInObedienceToDeFactoSovereignLaws) }
 
 def rule_CC_16_1 : Rule :=
   { id := "CC-16-1",
@@ -581,7 +596,8 @@ def rule_CC_16_1 : Rule :=
     quote := "No person is criminally responsible for an act committed or an omission made while suffering from a mental disorder that rendered the person incapable of appreciating the nature and quality of the act or omission or of knowing that it was wrong",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.and (CcFgCond.hasFact .sufferingFromMentalDisorder) (CcFgCond.or (CcFgCond.hasFact .incapableOfAppreciatingNatureAndQuality) (CcFgCond.hasFact .incapableOfKnowingActWasWrong))) }
 
 def rule_CC_16_2 : Rule :=
   { id := "CC-16-2",
@@ -625,7 +641,8 @@ def rule_CC_17 : Rule :=
     quote := "A person who commits an offence under compulsion by threats of immediate death or bodily harm from a person who is present when the offence is committed is excused for committing the offence if the person believes that the threats will be carried out and if the person is not a party to a conspiracy or association whereby the person is subject to compulsion, but this section does not apply where the offence that is committed is high treason or treason, murder, piracy, attempted murder, sexual assault, sexual assault with a weapon, threats to a third party or causing bodily harm, aggravated sexual assault, forcible abduction, hostage taking, robbery, assault with a weapon or causing bodily harm, aggravated assault, unlawfully causing bodily harm, arson or an offence under sections 280 to 283 (abduction and detention of young persons)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccFgCond := some (CcFgCond.and (CcFgCond.and (CcFgCond.and (CcFgCond.hasFact .compulsionByThreatsFromPresentPerson) (CcFgCond.hasFact .believesThreatsWillBeCarriedOut)) (CcFgCond.not (CcFgCond.hasFact .partyToConspiracyOrAssociationSubjectToCompulsion))) (CcFgCond.not (CcFgCond.hasFact .offenceIsExcludedFromS17))) }
 
 def rule_CC_18 : Rule :=
   { id := "CC-18",
@@ -681,5 +698,57 @@ theorem golden_17_compulsion_four_conditions : (rule_CC_17.kind == .exemption &&
 theorem golden_6_presumption_deeming_and_territorial_bar : (edgeExists rules "CC-6-1" "guilt of the offence" .deeming && rule_CC_6_2.kind == .prohibition) = true := by decide
 theorem golden_4_7_court_power_despite_both_proof_rules : (edgeExists rules "CC-4-7" "4(6)" .notwithstanding && edgeExists rules "CC-4-7" "4(6.1)" .notwithstanding) = true := by decide
 theorem golden_2_2_victim_definitions_close : (rule_CC_2_2_1.defLinks.contains "CC-2-VICTIM" && rule_CC_2_2_1.defLinks.contains "CC-2-CLP") = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.ccFgCond.isSome) = true := by decide
+theorem cond_ccfg_2_2_1_true : evalRuleCcFgCond rule_CC_2_2_1 { facts := [.provisionInListedVictimSections, .victimDeadOrIncapable] } = true := by decide
+theorem cond_ccfg_2_2_1_unlisted_section_false : evalRuleCcFgCond rule_CC_2_2_1 { facts := [.victimDeadOrIncapable] } = false := by decide
+theorem cond_ccfg_2_2_1_victim_capable_false : evalRuleCcFgCond rule_CC_2_2_1 { facts := [.provisionInListedVictimSections] } = false := by decide
+theorem cond_ccfg_2_2_2_accused_true : evalRuleCcFgCond rule_CC_2_2_2 { facts := [.isAccusedInRelationToOffence] } = true := by decide
+theorem cond_ccfg_2_2_2_guilty_true : evalRuleCcFgCond rule_CC_2_2_2 { facts := [.foundGuiltyOfOffence] } = true := by decide
+theorem cond_ccfg_2_2_2_ncr_true : evalRuleCcFgCond rule_CC_2_2_2 { facts := [.foundNotCriminallyResponsibleMentalDisorder] } = true := by decide
+theorem cond_ccfg_2_2_2_unfit_true : evalRuleCcFgCond rule_CC_2_2_2 { facts := [.foundUnfitToStandTrial] } = true := by decide
+theorem cond_ccfg_2_2_2_none_false : evalRuleCcFgCond rule_CC_2_2_2 {} = false := by decide
+theorem cond_ccfg_2_3_2_related_true : evalRuleCcFgCond rule_CC_2_3_2 { facts := [.proceedingArisesFromRelatedConduct] } = true := by decide
+theorem cond_ccfg_2_3_2_would_be_offence_true : evalRuleCcFgCond rule_CC_2_3_2 { facts := [.proceedingArisesFromActThatWouldBeOffenceInCanada] } = true := by decide
+theorem cond_ccfg_2_3_2_neither_false : evalRuleCcFgCond rule_CC_2_3_2 {} = false := by decide
+theorem cond_ccfg_2_3_3_true : evalRuleCcFgCond rule_CC_2_3_3 { facts := [.subjectToDppAct] } = true := by decide
+theorem cond_ccfg_2_3_3_false : evalRuleCcFgCond rule_CC_2_3_3 {} = false := by decide
+theorem cond_ccfg_3_1_1_true : evalRuleCcFgCond rule_CC_3_1_1 {} = true := by decide
+theorem cond_ccfg_3_1_1_otherwise_ordered_false : evalRuleCcFgCond rule_CC_3_1_1 { facts := [.otherwiseProvidedOrOrdered] } = false := by decide
+theorem cond_ccfg_3_1_2_true : evalRuleCcFgCond rule_CC_3_1_2 { facts := [.doneFromBenchAndReducedToWriting] } = true := by decide
+theorem cond_ccfg_3_1_2_not_from_bench_false : evalRuleCcFgCond rule_CC_3_1_2 {} = false := by decide
+theorem cond_ccfg_3_1_2_otherwise_ordered_false : evalRuleCcFgCond rule_CC_3_1_2 { facts := [.doneFromBenchAndReducedToWriting, .otherwiseProvidedOrOrdered] } = false := by decide
+theorem cond_ccfg_4_2_true : evalRuleCcFgCond rule_CC_4_2 { facts := [.valueOfValuableSecurityIsMaterial] } = true := by decide
+theorem cond_ccfg_4_2_false : evalRuleCcFgCond rule_CC_4_2 {} = false := by decide
+theorem cond_ccfg_4_4_true : evalRuleCcFgCond rule_CC_4_4 { facts := [.offenceRelatesToSubjectDealtWithInAnotherAct] } = true := by decide
+theorem cond_ccfg_4_4_false : evalRuleCcFgCond rule_CC_4_4 {} = false := by decide
+theorem cond_ccfg_6_1_true : evalRuleCcFgCond rule_CC_6_1 { facts := [.enactmentCreatesOffenceAndAuthorizesPunishment] } = true := by decide
+theorem cond_ccfg_6_1_false : evalRuleCcFgCond rule_CC_6_1 {} = false := by decide
+theorem cond_ccfg_6_1b_true : evalRuleCcFgCond rule_CC_6_1B { facts := [.enactmentCreatesOffenceAndAuthorizesPunishment] } = true := by decide
+theorem cond_ccfg_6_1b_false : evalRuleCcFgCond rule_CC_6_1B {} = false := by decide
+theorem cond_ccfg_10_1_true : evalRuleCcFgCond rule_CC_10_1 { facts := [.summaryContemptInFaceOfCourt, .punishmentImposed] } = true := by decide
+theorem cond_ccfg_10_1_no_punishment_false : evalRuleCcFgCond rule_CC_10_1 { facts := [.summaryContemptInFaceOfCourt] } = false := by decide
+theorem cond_ccfg_10_1_not_in_face_false : evalRuleCcFgCond rule_CC_10_1 { facts := [.summaryContemptNotInFaceOfCourt, .punishmentImposed] } = false := by decide
+theorem cond_ccfg_10_2_true : evalRuleCcFgCond rule_CC_10_2 { facts := [.summaryContemptNotInFaceOfCourt, .punishmentImposed] } = true := by decide
+theorem cond_ccfg_10_2_no_punishment_false : evalRuleCcFgCond rule_CC_10_2 { facts := [.summaryContemptNotInFaceOfCourt] } = false := by decide
+theorem cond_ccfg_10_2_in_face_false : evalRuleCcFgCond rule_CC_10_2 { facts := [.summaryContemptInFaceOfCourt, .punishmentImposed] } = false := by decide
+theorem cond_ccfg_10_1_10_2_mutual_exclusion : (evalRuleCcFgCond rule_CC_10_1 { facts := [.summaryContemptInFaceOfCourt, .punishmentImposed] } && !evalRuleCcFgCond rule_CC_10_2 { facts := [.summaryContemptInFaceOfCourt, .punishmentImposed] }) = true := by decide
+theorem cond_ccfg_12_true : evalRuleCcFgCond rule_CC_12 { facts := [.offenceUnderMoreThanOneAct] } = true := by decide
+theorem cond_ccfg_12_contrary_intention_false : evalRuleCcFgCond rule_CC_12 { facts := [.offenceUnderMoreThanOneAct, .contraryIntentionAppears] } = false := by decide
+theorem cond_ccfg_12_single_act_false : evalRuleCcFgCond rule_CC_12 {} = false := by decide
+theorem cond_ccfg_13_age11_true : evalRuleCcFgCond rule_CC_13 { ageYears := 11 } = true := by decide
+theorem cond_ccfg_13_age12_false : evalRuleCcFgCond rule_CC_13 { ageYears := 12 } = false := by decide
+theorem cond_ccfg_13_age0_true : evalRuleCcFgCond rule_CC_13 { ageYears := 0 } = true := by decide
+theorem cond_ccfg_15_true : evalRuleCcFgCond rule_CC_15 { facts := [.actInObedienceToDeFactoSovereignLaws] } = true := by decide
+theorem cond_ccfg_15_false : evalRuleCcFgCond rule_CC_15 {} = false := by decide
+theorem cond_ccfg_16_1_appreciating_true : evalRuleCcFgCond rule_CC_16_1 { facts := [.sufferingFromMentalDisorder, .incapableOfAppreciatingNatureAndQuality] } = true := by decide
+theorem cond_ccfg_16_1_knowing_wrong_true : evalRuleCcFgCond rule_CC_16_1 { facts := [.sufferingFromMentalDisorder, .incapableOfKnowingActWasWrong] } = true := by decide
+theorem cond_ccfg_16_1_no_incapacity_false : evalRuleCcFgCond rule_CC_16_1 { facts := [.sufferingFromMentalDisorder] } = false := by decide
+theorem cond_ccfg_16_1_no_disorder_false : evalRuleCcFgCond rule_CC_16_1 { facts := [.incapableOfAppreciatingNatureAndQuality] } = false := by decide
+theorem cond_ccfg_17_true : evalRuleCcFgCond rule_CC_17 { facts := [.compulsionByThreatsFromPresentPerson, .believesThreatsWillBeCarriedOut] } = true := by decide
+theorem cond_ccfg_17_no_belief_false : evalRuleCcFgCond rule_CC_17 { facts := [.compulsionByThreatsFromPresentPerson] } = false := by decide
+theorem cond_ccfg_17_no_compulsion_false : evalRuleCcFgCond rule_CC_17 { facts := [.believesThreatsWillBeCarriedOut] } = false := by decide
+theorem cond_ccfg_17_party_to_conspiracy_false : evalRuleCcFgCond rule_CC_17 { facts := [.compulsionByThreatsFromPresentPerson, .believesThreatsWillBeCarriedOut, .partyToConspiracyOrAssociationSubjectToCompulsion] } = false := by decide
+theorem cond_ccfg_17_excluded_offence_false : evalRuleCcFgCond rule_CC_17 { facts := [.compulsionByThreatsFromPresentPerson, .believesThreatsWillBeCarriedOut, .offenceIsExcludedFromS17] } = false := by decide
 
 end CaLaw.Rules.FoundationsGeneral

@@ -445,7 +445,15 @@ DATA = [
     rule(
         'CPP-6-2', '6(2)', '6', 'definition', 'the Act',
         '“Excepted employment” is the employments listed in paragraphs (a) to (k): agriculture and similar work under the $250 cash remuneration or 25 working day limits in paragraph (a), casual employment not for the employer’s trade or business, exchange teachers, employment by a spouse or common-law partner (unless the remuneration is deductible under the Income Tax Act), members of a religious order who have taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order, employment for which no cash remuneration is paid where the person employed is the child of or maintained by the employer, Canadian Forces and RCMP employment except as provided by another Act, employment under a reciprocal agreement exemption, employment by Her Majesty in right of a province or a provincial agent, employment by a foreign government or an international organization, employment of an Indian whose earnings are not included in computing income under the Income Tax Act, and employment excepted by regulation under section 7. The paragraph (a) thresholds carry the amounts.',
-        conditions=['paragraph (a): the employer pays the employee less than $250 in cash remuneration in a year, or employs the employee for less than 25 working days in a year on terms providing for payment of cash remuneration'],
+        conditions=[
+            'paragraph (a): the employer pays the employee less than $250 in cash remuneration in a year, or employs the employee for less than 25 working days in a year on terms providing for payment of cash remuneration',
+            'paragraph (b): employment of a casual nature otherwise than for the purpose of the employer\u2019s trade or business',
+            'paragraph (d): employment of a person by the person\u2019s spouse or common-law partner, unless the remuneration paid to the person may be deducted under the Income Tax Act in computing the income of the spouse or common-law partner',
+            'paragraph (e): employment of a member of a religious order who has taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order',
+            'paragraph (f): employment for which no cash remuneration is paid where the person employed is the child of, or is maintained by, the employer',
+            'paragraph (h): employment in Canada by an employer who employs persons in Canada but under the terms of a reciprocal agreement between the Government of Canada and the government of another country is exempt from liability to make the contributions imposed on an employer by this Act',
+            'paragraph (j.1): employment of an Indian, as defined in the Indian Act, in respect of which the earnings are not included in computing income for purposes of the Income Tax Act',
+        ],
         quote='Excepted employment is (a) employment in agriculture or an agricultural enterprise, horticulture, fishing, hunting, trapping, forestry, logging or lumbering by an employer who either pays the employee less than two hundred and fifty dollars in cash remuneration in a year or employs the employee, on terms providing for payment of cash remuneration, for a period of less than twenty-five working days in a year;',
         amounts=[('250 dollars', 250, 1), ('25 working days', 25, 1)],
         def_links=['CPP-2-PENSIONABLEEMP'],
@@ -654,7 +662,13 @@ DATA = [
     rule(
         'CPP-11-6', '11(6)', '11', 'power', 'the Minister',
         'The Minister shall certify a religious sect or division for the purposes of section 11 where satisfied that the sect is a religious organization that has established tenets and teachings opposing acceptance of benefits from private or public insurance providing payments on death, disability, old age or retirement, does as a practice make reasonable provision for the support of dependent members, and was in existence in Canada on January 1, 1966 and has maintained those tenets, teachings and practices since that date, and that the sect or division has applied in prescribed form for certification.',
-        conditions=['the sect was in existence in Canada on January 1, 1966'],
+        conditions=[
+            'the religious sect is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement',
+            'the religious sect does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living',
+            'the sect was in existence in Canada on January 1, 1966',
+            'the religious sect has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since January 1, 1966',
+            'the religious sect or division thereof has applied to the Minister in prescribed form for certification',
+        ],
         quote='The Minister shall certify a religious sect or a division of a religious sect for the purposes of this section where (a) he is satisfied that the religious sect (i) is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement, (ii) does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living, and (iii) was in existence in Canada on January 1, 1966 and has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since that date;',
     ),
     rule(
@@ -1854,6 +1868,13 @@ def and_all(nodes):
     return acc
 
 
+def or_all(nodes):
+    acc = nodes[0]
+    for node in nodes[1:]:
+        acc = cor(acc, node)
+    return acc
+
+
 # Facts a ContributionCond tree may name. A string that is not
 # in this set is rejected: there is no string atom.
 CONTRIB_FACTS = {
@@ -1862,10 +1883,25 @@ CONTRIB_FACTS = {
     "agreementUnderSubsection4_3InForce",
     "employmentInParagraph6_2_aIndustries",
     "termsProvideForCashRemuneration",
+    "employmentOfACasualNature",
+    "otherwiseThanForEmployersTradeOrBusiness",
+    "employmentBySpouseOrCommonLawPartner",
+    "remunerationDeductibleUnderIncomeTaxAct",
+    "memberOfReligiousOrderWithVowOfPerpetualPoverty",
+    "remunerationPaidDirectlyOrByMemberToTheOrder",
+    "noCashRemunerationPaid",
+    "employedPersonIsChildOfEmployer",
+    "employedPersonIsMaintainedByEmployer",
+    "employmentInCanadaByEmployerEmployingPersonsInCanada",
+    "employerExemptUnderReciprocalAgreement",
+    "earningsNotIncludedInIncomeUnderIncomeTaxAct",
     "residentInCanadaForItaDuringYear",
     "hasContributorySelfEmployedEarnings",
     "sectExistedInCanadaOn1966Jan1",
     "sectMaintainedTenetsSince1966Jan1",
+    "sectIsReligiousOrganizationOpposingInsuranceBenefits",
+    "sectMakesReasonableProvisionForDependentMembers",
+    "sectAppliedInPrescribedFormForCertification",
     "electionMadeUnderSubsection13_3",
     "isIndianAsDefinedInIndianAct",
     "withinExtentProvidedByRegulations",
@@ -1885,19 +1921,45 @@ RESIDENT_WITH_EARNINGS = cand(
 # One tree per rule that carries prose conditions. The prose
 # strings are left in place. A tree may be stricter than the
 # prose where the official text of that condition says more
-# (the industry class in s. 6(2)(a), both limbs of
-# s. 11(6)(a)(iii), the s. 10(1) earnings chapeau, the
-# s. 13(3) election, the s. 21.01(1) "if" limbs).
+# (the industry class in s. 6(2)(a), the s. 10(1) earnings
+# chapeau, the s. 13(3) election, the s. 21.01(1) "if" limbs).
 CONTRIB_CONDS = {
     "CPP-3-2": cand(
         cfact("noticeGivenAsInParagraph3_1_b"),
         cfact("legislatureProvidedForPlanAndAssumptionInTime")),
     "CPP-4-2": cnot(cfact("agreementUnderSubsection4_3InForce")),
-    "CPP-6-2": cand(
-        cfact("employmentInParagraph6_2_aIndustries"),
-        cor(cash_below(250),
-            cand(cfact("termsProvideForCashRemuneration"),
-                 days_below(25)))),
+    # Disjunction of the s. 6(2) paragraphs that write their own
+    # qualifier. Paragraph (a) still requires the industry class,
+    # which its prose condition does not spell out. Paragraphs
+    # (c), (i), (j) and (k) are class descriptions. Paragraph (g)'s
+    # "except as provided by any other Act of Parliament" is an
+    # override, not a limb of this tree.
+    "CPP-6-2": or_all([
+        cand(
+            cfact("employmentInParagraph6_2_aIndustries"),
+            cor(cash_below(250),
+                cand(cfact("termsProvideForCashRemuneration"),
+                     days_below(25)))),
+        cand(
+            cfact("employmentOfACasualNature"),
+            cfact("otherwiseThanForEmployersTradeOrBusiness")),
+        cand(
+            cfact("employmentBySpouseOrCommonLawPartner"),
+            cnot(cfact("remunerationDeductibleUnderIncomeTaxAct"))),
+        cand(
+            cfact("memberOfReligiousOrderWithVowOfPerpetualPoverty"),
+            cfact("remunerationPaidDirectlyOrByMemberToTheOrder")),
+        cand(
+            cfact("noCashRemunerationPaid"),
+            cor(cfact("employedPersonIsChildOfEmployer"),
+                cfact("employedPersonIsMaintainedByEmployer"))),
+        cand(
+            cfact("employmentInCanadaByEmployerEmployingPersonsInCanada"),
+            cfact("employerExemptUnderReciprocalAgreement")),
+        cand(
+            cfact("isIndianAsDefinedInIndianAct"),
+            cfact("earningsNotIncludedInIncomeUnderIncomeTaxAct")),
+    ]),
     "CPP-8-1.1": year_at_least(2019),
     "CPP-8-1.2": year_at_least(2024),
     "CPP-9-1.1": year_at_least(2019),
@@ -1905,9 +1967,13 @@ CONTRIB_CONDS = {
     "CPP-10-1": RESIDENT_WITH_EARNINGS,
     "CPP-10-1.1": cand(year_at_least(2019), RESIDENT_WITH_EARNINGS),
     "CPP-10-1.2": cand(year_at_least(2024), RESIDENT_WITH_EARNINGS),
-    "CPP-11-6": cand(
+    "CPP-11-6": and_all([
+        cfact("sectIsReligiousOrganizationOpposingInsuranceBenefits"),
+        cfact("sectMakesReasonableProvisionForDependentMembers"),
         cfact("sectExistedInCanadaOn1966Jan1"),
-        cfact("sectMaintainedTenetsSince1966Jan1")),
+        cfact("sectMaintainedTenetsSince1966Jan1"),
+        cfact("sectAppliedInPrescribedFormForCertification"),
+    ]),
     "CPP-13-3.1": cand(year_at_least(2019),
                        cfact("electionMadeUnderSubsection13_3")),
     "CPP-13-3.2": cand(year_at_least(2024),
@@ -1936,6 +2002,20 @@ CONTRIB_CONDS = {
 # Every lifted rule is decided true and false. Year and amount
 # boundaries are the year before and the year of the test, or
 # the dollar and the day on each side of "less than".
+def cpp116(*off):
+    """All five s. 11(6) facts true, with the named facts turned off."""
+    fields = {
+        "sectIsReligiousOrganizationOpposingInsuranceBenefits": True,
+        "sectMakesReasonableProvisionForDependentMembers": True,
+        "sectExistedInCanadaOn1966Jan1": True,
+        "sectMaintainedTenetsSince1966Jan1": True,
+        "sectAppliedInPrescribedFormForCertification": True,
+    }
+    for name in off:
+        fields[name] = False
+    return fields
+
+
 CONTRIB_CASES = [
     ("cond_cpp_3_2_both", "case_cpp_3_2_both",
      {"noticeGivenAsInParagraph3_1_b": True,
@@ -1981,6 +2061,70 @@ CONTRIB_CASES = [
     ("cond_cpp_6_2_not_industry", "case_cpp_6_2_not_industry",
      {"cashRemuneration": 249, "workingDays": 24,
       "termsProvideForCashRemuneration": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_b_casual_not_for_trade", "case_cpp_6_2_b_both",
+     {"employmentOfACasualNature": True,
+      "otherwiseThanForEmployersTradeOrBusiness": True},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_b_casual_for_trade", "case_cpp_6_2_b_for_trade",
+     {"employmentOfACasualNature": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_b_not_casual", "case_cpp_6_2_b_not_casual",
+     {"otherwiseThanForEmployersTradeOrBusiness": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_d_spouse_not_deductible", "case_cpp_6_2_d_excepted",
+     {"employmentBySpouseOrCommonLawPartner": True},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_d_spouse_deductible", "case_cpp_6_2_d_deductible",
+     {"employmentBySpouseOrCommonLawPartner": True,
+      "remunerationDeductibleUnderIncomeTaxAct": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_d_not_spouse", "case_cpp_6_2_d_not_spouse",
+     {},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_e_vow_and_paid_to_order", "case_cpp_6_2_e_both",
+     {"memberOfReligiousOrderWithVowOfPerpetualPoverty": True,
+      "remunerationPaidDirectlyOrByMemberToTheOrder": True},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_e_vow_not_paid_to_order", "case_cpp_6_2_e_no_pay",
+     {"memberOfReligiousOrderWithVowOfPerpetualPoverty": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_e_paid_without_vow", "case_cpp_6_2_e_no_vow",
+     {"remunerationPaidDirectlyOrByMemberToTheOrder": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_f_no_cash_child", "case_cpp_6_2_f_child",
+     {"noCashRemunerationPaid": True,
+      "employedPersonIsChildOfEmployer": True},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_f_no_cash_maintained", "case_cpp_6_2_f_maintained",
+     {"noCashRemunerationPaid": True,
+      "employedPersonIsMaintainedByEmployer": True},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_f_no_cash_neither", "case_cpp_6_2_f_neither",
+     {"noCashRemunerationPaid": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_f_cash_child", "case_cpp_6_2_f_cash_child",
+     {"employedPersonIsChildOfEmployer": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_h_exempt", "case_cpp_6_2_h_exempt",
+     {"employmentInCanadaByEmployerEmployingPersonsInCanada": True,
+      "employerExemptUnderReciprocalAgreement": True},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_h_not_exempt", "case_cpp_6_2_h_not_exempt",
+     {"employmentInCanadaByEmployerEmployingPersonsInCanada": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_h_no_employment", "case_cpp_6_2_h_no_employment",
+     {"employerExemptUnderReciprocalAgreement": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_j1_indian_excluded", "case_cpp_6_2_j1_both",
+     {"isIndianAsDefinedInIndianAct": True,
+      "earningsNotIncludedInIncomeUnderIncomeTaxAct": True},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_j1_indian_included", "case_cpp_6_2_j1_included",
+     {"isIndianAsDefinedInIndianAct": True},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_j1_not_indian", "case_cpp_6_2_j1_not_indian",
+     {"earningsNotIncludedInIncomeUnderIncomeTaxAct": True},
      "CPP-6-2", False),
     ("cond_cpp_8_1_1_2018", "case_y2018", {"year": 2018}, "CPP-8-1.1", False),
     ("cond_cpp_8_1_1_2019", "case_y2019", {"year": 2019}, "CPP-8-1.1", True),
@@ -2038,10 +2182,24 @@ CONTRIB_CASES = [
     ("cond_cpp_10_1_2_2024_nonresident", "case_cpp_10_2024_nonresident",
      {"year": 2024, "hasContributorySelfEmployedEarnings": True},
      "CPP-10-1.2", False),
-    ("cond_cpp_11_6_both", "case_cpp_11_6_both",
-     {"sectExistedInCanadaOn1966Jan1": True,
-      "sectMaintainedTenetsSince1966Jan1": True},
+    ("cond_cpp_11_6_all", "case_cpp_11_6_all",
+     cpp116(),
      "CPP-11-6", True),
+    ("cond_cpp_11_6_no_organization", "case_cpp_11_6_no_organization",
+     cpp116("sectIsReligiousOrganizationOpposingInsuranceBenefits"),
+     "CPP-11-6", False),
+    ("cond_cpp_11_6_no_support", "case_cpp_11_6_no_support",
+     cpp116("sectMakesReasonableProvisionForDependentMembers"),
+     "CPP-11-6", False),
+    ("cond_cpp_11_6_no_existence", "case_cpp_11_6_no_existence",
+     cpp116("sectExistedInCanadaOn1966Jan1"),
+     "CPP-11-6", False),
+    ("cond_cpp_11_6_no_maintenance", "case_cpp_11_6_no_maintenance",
+     cpp116("sectMaintainedTenetsSince1966Jan1"),
+     "CPP-11-6", False),
+    ("cond_cpp_11_6_no_application", "case_cpp_11_6_no_application",
+     cpp116("sectAppliedInPrescribedFormForCertification"),
+     "CPP-11-6", False),
     ("cond_cpp_11_6_existence_only", "case_cpp_11_6_existence_only",
      {"sectExistedInCanadaOn1966Jan1": True},
      "CPP-11-6", False),

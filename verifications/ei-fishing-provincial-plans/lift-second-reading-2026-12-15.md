@@ -1,0 +1,16 @@
+# Fishing and provincial plans lift, second reading
+
+The drafter was OpenAI Codex (GPT-6). A separate OpenAI Codex (GPT-6) reader received the generated rule data, complete English and French text of sections 153 and 153.2 extracted from the local Justice Canada XML, and the rule shape guide. The two runs are from the same model family. The reader passed all four typed fields as partial applicability encodings.
+
+| Rule | Typed applicability | Remaining prose limits |
+| --- | --- | --- |
+| EIA-153-1 | Governor in Council approval. | The Commission's necessity judgment, the purpose of establishing and operating the fishing EI scheme, related or incidental activity under (a), and the occupation-specific contractual or commercial relationship under (b). |
+| EIA-153-6-SPEAKER | The repeal-motion debate has ended. | The qualifying motion under (4) and (5), the immediate duty, the bar on further debate or amendment in the English text, and the limitation to questions necessary to dispose of the motion. |
+| EIA-153.2-1 | An agreement between Canada and a province about a provincial law, that law's reduction or elimination of the benefits described in 69(2), and Governor in Council approval are cumulative. | The Commission's necessity judgment and both purposes of implementing the agreement and taking account of the law's application or effect. The benefit-effect fact covers special benefits or Part VII.1 benefits. Subsection 69(2) remains a source gap. |
+| EIA-153.2-2 | The regulations were made under subsection (1). | Permitted content, including the administrative-agreement prerequisite in (a)(iii), information obtained under the provincial law or the federal Act in (b), and eligible populations in (c). The provincial employment or work, residence, or provincial-law claim nexus and the incorporated definition in 152.01(1) remain prose. The power in (c) can change the amount, the number of weeks, or both. |
+
+The existing statements carry the remaining section 153 conditions and timing. EIA-153-2 stays scoped to the scheme established by the regulations. EIA-153-3 retains the three-sitting-day tabling deadline after making the regulations. EIA-153-4 retains the default tenth sitting day, any later date specified in the regulations, and the exception for a motion signed by at least 30 members and filed before the tenth sitting day. EIA-153-5 retains the qualifying filing and five-sitting-day deadline. EIA-153-6 retains the after-adjournment start and four-hour limit. EIA-153-7 retains the separate adoption and defeat outcomes, including commencement on the following day or a later specified date after defeat. EIA-153-8 retains the prorogation or dissolution timing. The French in subsection (8) refers to putting the motion to a vote, while the English refers to disposing of it. EIA-153-9 defines sitting day and has no separate applicability gate.
+
+The lift leaves those existing statements and their statement hash intact. The factual predicates consume established facts. The carry-forward timing items need a representation for parliamentary events and sitting days.
+
+[Employment Insurance Act, official English](https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-153.html) · [Official French](https://laws-lois.justice.gc.ca/fra/lois/E-5.6/section-153.html)

@@ -1,0 +1,1398 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-15",
+    "layer": "second-reading",
+    "statementHash": "stmt-4718e36e (claim issue 1131; verified in current main registry)",
+    "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada bilingual XML snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (2026-12-11); lims:pit-date 2026-06-18; lims:current-date 2026-06-21; English and French",
+    "packetPath": "verifications/ei-admin-reconsideration/openai-codex-gpt-6-luna-2026-12-15-packet.json",
+    "scope": "32 rules; all eight fields per rule (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), with bilingual comparison and quote audit",
+    "mainDrafterFamily": "not recorded in the ei-admin-reconsideration entry on main; this run is second-reading",
+    "mechanical": {
+      "golden": "PASS: python3 tools/check_golden.py --committed-only; 0 faults",
+      "counts": "PASS: python3 tools/check_counts.py",
+      "accounting": "1 T1 item on EIA-125-1-AUTH; known false positive explicitly recorded in the main registry notes: the shared s. 125(1) deeming phrase is seen in both authorization/deeming records and the latter carries the edge",
+      "comparators": "not applicable: 0 typed formula rules; 0 unaccounted items",
+      "boundary": "not applicable: 0 typed formula rules",
+      "lakeBuild": "pending at time of writing; LeanLawBar throttled lake slot occupied"
+    }
+  },
+  "rules": [
+    {
+      "rule": "EIA-111",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A power to rescind or amend decisions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission is the statutory actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both new facts and material-fact error grounds are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both statutory grounds are preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No statutory quantity in this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount computation is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override edge."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The draft has no s. 2 Commission, benefit, or claimant definition record to link; the closure is absent."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-112-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A claimant or affected person has permission to request reconsideration."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Claimant, affected person, and employer are named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Request form, manner, ordinary period, and extra time are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The statutory form, manner, time, and extension limits are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 30-day ordinary period is recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computed amount is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The draft has no s. 2 definition records for claimant, employer, Commission, benefits, or prescribed form to link."
+        }
+      },
+      "gapCalls": [
+        "The prescribed form and manner of a reconsideration request depend on Employment Insurance Regulations provisions outside the packet."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-112-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Commission must reconsider on a qualifying request."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission is named as duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The duty and request trigger are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The subsection (1) request trigger is preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount is in subsection (2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The Commission definition has no definition rule in the block or its dependency."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-112-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A regulation-making power is described."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Governor in Council is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Regulations may set circumstances for longer request periods."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The power is limited to subsection (1) requests."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed number is prescribed here."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission is a defined term with no available definition record/link."
+        }
+      },
+      "gapCalls": [
+        "The circumstances prescribed under subsection (3) require Employment Insurance Regulations text outside the packet."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-112.1-WRITE-OFF",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This gates review under section 112 for specified write-offs."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is a neutral holder for this legal exclusion."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Write-off of penalty, amount payable, or related interest is covered."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The decision must be under the Regulations and concern a write-off."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edges to 112(1) and 112(2) represent the review exclusion."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission is a defined term and the draft has no s. 2 definition rule."
+        }
+      },
+      "gapCalls": [
+        "The Employment Insurance Regulations provisions governing write-off decisions are outside the packet."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-113",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A dissatisfied party is permitted to appeal."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The dissatisfied party is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Appeal right includes decision on additional time."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "A Commission decision under section 112 and dissatisfaction are required."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission lacks a linked s. 2 definition record."
+        }
+      },
+      "gapCalls": [
+        "The appeal forum is established under Department of Employment and Social Development Act s. 43.01, outside this block packet."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-114-1-PAY",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection sets when interim benefits are payable."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision states a legal consequence without naming a payer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Payment follows a qualifying claim-allowance decision pending appeal."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The specified decision bodies and subsection (2) exceptions are reflected."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (2) carries the express exception edges to subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The statutory term benefits has no s. 2 definition record or link."
+        }
+      },
+      "gapCalls": [
+        "The General Division and Board of Appeal institutional provisions are in the Department of Employment and Social Development Act, outside this block packet."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-114-1-PROTECT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The rule preserves paid benefits against later recovery."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no human duty bearer for this legal treatment."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Duly-paid and non-recovery consequences despite an adverse outcome are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Payment under section 114 and subsection (2) exceptions are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exceptions are carried by subsection (2) rules."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Claimant and benefits are defined in s. 2 but have no definition records/links."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-114-2A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This qualifies the interim-payment rule by appeal circumstances."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is a neutral holder for the statutory exception."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Appeal destination, timing, and disentitlement ground are captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three statutory prerequisites are preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 21-day limit is recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computed amount is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception points to subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Claimant is defined in s. 2 and lacks a definition record/link."
+        }
+      },
+      "gapCalls": [
+        "The meaning and application of EIA s. 36 disentitlement are outside this block packet."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-114-2B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This qualifies subsection (1) by prescribed cases."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act carries the legal gate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Commission regulation and Governor in Council approval are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "A prescribed case and required approval are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed number appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge points to subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission and the defined prescribed term have no definition records/links."
+        }
+      },
+      "gapCalls": [
+        "Other prescribed cases require Employment Insurance Regulations provisions outside this packet."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-115",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A regulation-making power is stated."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Procedure for reconsideration under s. 112 is the subject."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Governor in Council approval is included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission has no linked s. 2 definition record."
+        }
+      },
+      "gapCalls": [
+        "The prescribed reconsideration procedure requires Employment Insurance Regulations text outside this packet."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-124-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Governor in Council may direct an investigation and report."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Governor in Council is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Investigation and reporting on advisable or necessary matters are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The statutory judgment about subject matter is preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission is a defined term without a definition record/link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-124-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Commission is authorized to use incorporated inquiry powers."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission is named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Part I Inquiries Act powers for an EIA investigation are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "An investigation under this Act is required."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission has no available s. 2 definition rule/link."
+        }
+      },
+      "gapCalls": [
+        "Inquiries Act Part I text is outside this block packet; scope of incorporated powers is not independently verified."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-124-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection imposes notice and representation duties."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Commission is the duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both public notice and receipt of representations are included."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The investigation must concern matters the Commission is empowered to investigate; interested submitters are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission has no s. 2 definition record/link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-124-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A mandatory tabling duty is encoded."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is named as duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Every report and both sitting/non-sitting timing branches are covered."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Submission to Governor in Council and parliamentary sitting status are captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Both 30-day periods are recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is typed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Minister is defined in s. 2 for this Part and has no definition record/link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-1-AUTH",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection permits specified persons to lay an information or complaint."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "RCMP member and Commission representative match the text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Part IV exclusion and authorized filers are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The non-Part-IV scope is included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated on the authorization rule."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission has no available s. 2 definition record/link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-1-DEEM",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection deems an apparently compliant filing to be by a Commission representative."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act carries the statutory deeming."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Deeming and the limited authority challenge are both stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Appearance under the Act outside Part IV is the trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both deeming and authority-challenge exception edges are present."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission has no s. 2 definition record/link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The rule combines permission to charge multiple offences with a procedural protection; the text says “may be for one or more offences” and “is objectionable or insufficient because it relates to two or more offences.”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "No named human actor bears this procedural rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Permission and the protection against objection/insufficiency are both stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prosecution must be under the Act outside Part IV."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No section 2 defined term is required by this record."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the mixed permission/protection norm fit the single saving kind or require separate records?",
+          "readingA": "saving captures the protection against objection or insufficiency",
+          "basis": "“may be for one or more offences”",
+          "readingB": "permission captures the separate authority to include multiple offences",
+          "whatTurnsOnIt": "Whether the kind properly describes the whole combined norm."
+        }
+      ]
+    },
+    {
+      "rule": "EIA-125-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection grants territorial jurisdiction to a provincial court judge."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge is the authorized actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The listed accused connections and matter arising elsewhere are captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Territorial nexus alternatives are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No linked section 2 definition record is implicated by this statement."
+        }
+      },
+      "gapCalls": [
+        "Criminal Code s. 2 definition of provincial court judge is outside this packet; the EIA cross-reference itself is stated."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The limitation period gates prosecution commencement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision states a prosecution limit without naming a duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Five years from Commission awareness is stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Part IV exclusion and awareness trigger are preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The five-year period is recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission is defined in s. 2 but has no definition rule/link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The rule states an evidentiary application condition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the relevant recipient of evidence."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Admissibility and conclusive proof of awareness date are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Apparent Commission issuance and certification of awareness date are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission, affidavit, and document definitions in s. 2 have no records/links."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provides an evidentiary rule subject to stated prerequisites."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court is the recipient; the affidavit is from a Commission representative."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Evidence of service and the request/notice/demand is described."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Personal-service trigger and each affidavit prerequisite are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission, affidavit, and documents/records are s. 2 terms without definition records/links."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The affidavit rule operates only if statutory prerequisites are met."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court receives evidence; Commission representative supplies affidavit."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Evidence of failure to file or make the required document is captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Required filing duty and affidavit statements are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission, affidavit, and records/documents lack section 2 definition records/links."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The evidentiary effect is gated by affidavit prerequisites."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court receives evidence; Commission representative swears affidavit."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The date proved and no-earlier-date effect are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Required document and careful examination prerequisites are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission, affidavit, and records/documents have no s. 2 definition records/links."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection states an affidavit-based evidentiary effect."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court receives evidence; affidavit is by a Commission representative."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Nature, contents, admissibility, and original probative force are captured."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Charge of records and document provenance requirements are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission, employer, affidavit, and documents/records have no definition records/links."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-10",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision dispenses with specified proof requirements."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the recipient of the evidentiary rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Signature, authority, and attestor proof dispensations are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Affidavit apparent authority for the Commission is preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Affidavit is a section 2 defined term with no definition record/link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court must take judicial notice."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the addressee of the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Judicial notice without special pleading or proof is stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Orders under the Act outside Part IV are covered."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No section 2 defined term is required by this record."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-12",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection deems a qualifying document signed, made, and issued."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act carries the legal deeming."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The apparent-document conditions and challenge qualification are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Administration/enforcement, Part IV, and written-name limits are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Only the deeming edge is recorded; no exception edge carries “unless it has been called into question by the Commission or by a person acting for it or for Her Majesty.”"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission, affidavit-related records, and documents have no s. 2 definition records/links."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-13",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection deems a qualifying form authorized."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act carries the statutory deeming."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Apparent Commission authorization and challenge qualification are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The no-challenge prerequisite is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is involved."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Only the deeming edge is recorded; no exception edge carries “unless called into question by the Commission or a person acting for it or for Her Majesty.”"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission is a defined term and no s. 2 definition record/link exists."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-14",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The rule states an evidentiary presumption subject to contrary evidence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the recipient of the proof rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Production proves the listed filing/making/signing absent contrary evidence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Non-Part-IV prosecution, required document, and apparent conduct are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The contrary-evidence exception is recorded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No section 2 defined term is required by this record."
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "EIA-125-16",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The affidavit evidence rule applies on stated prerequisites."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the recipient of evidence."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both language formulations and their unresolved scope difference are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prosecution, affidavit, record custody, and examination are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded as a typed number; the categories are quoted in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Commission, affidavit, and records/documents are defined in s. 2 but lack records/links."
+        }
+      },
+      "gapCalls": [
+        "The English amount categories and French cotisations remit differ; no shared scope is resolved from the two texts."
+      ],
+      "escalations": [
+        {
+          "question": "What shared meaning governs the amount whose non-receipt is proved?",
+          "readingA": "English covers fines, penalties, interest, and repayment of overpayments of benefits",
+          "basis": "“une somme dont le versement à celui-ci au titre des cotisations était requis”",
+          "readingB": "French confines it to required contributions remitted to the Receiver General",
+          "whatTurnsOnIt": "Scope of the affidavit evidence rule in subsection (16)."
+        }
+      ]
+    },
+    {
+      "rule": "EIA-125-17",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision imposes derivative guilt and liability to punishment, but does not itself state the punishment measure; it says “is a party to and guilty of the offence and is liable on conviction to the punishment provided for the offence.”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Officer, director, or agent who participates is named as liable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Participation, guilt, conviction, and corporate-prosecution independence are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Corporate offence and each listed participation mode are captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No penalty amount is set in subsection (17)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is encoded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No section 2 defined term is required by this record."
+        }
+      },
+      "gapCalls": [
+        "The provision adopts “the punishment provided for the offence”; the offence-specific punishment measure lies outside this subsection and block."
+      ],
+      "escalations": [
+        {
+          "question": "Does penalty accurately name a rule that establishes derivative offence liability but adopts punishment provided elsewhere?",
+          "readingA": "penalty fits because conviction carries liability to the punishment",
+          "basis": "“is a party to and guilty of the offence”",
+          "readingB": "penalty may overstate this provision because it creates party/guilty status and no measure",
+          "whatTurnsOnIt": "Whether penalty is the right kind under the project's rule-shape definition."
+        }
+      ]
+    }
+  ],
+  "bilingualReview": {
+    "versionsAgree": [
+      "EIA-111",
+      "EIA-112-1",
+      "EIA-112-2",
+      "EIA-112-3",
+      "EIA-112.1-WRITE-OFF",
+      "EIA-113",
+      "EIA-114-1-PAY",
+      "EIA-114-1-PROTECT",
+      "EIA-114-2A",
+      "EIA-114-2B",
+      "EIA-115",
+      "EIA-124-1",
+      "EIA-124-2",
+      "EIA-124-3",
+      "EIA-124-4",
+      "EIA-125-1-AUTH",
+      "EIA-125-1-DEEM",
+      "EIA-125-2",
+      "EIA-125-3",
+      "EIA-125-4",
+      "EIA-125-5",
+      "EIA-125-6",
+      "EIA-125-7",
+      "EIA-125-8",
+      "EIA-125-9",
+      "EIA-125-10",
+      "EIA-125-11",
+      "EIA-125-12",
+      "EIA-125-13",
+      "EIA-125-14",
+      "EIA-125-17"
+    ],
+    "versionsDivergeSharedMeaning": [],
+    "versionsDivergeContestable": [
+      {
+        "rule": "EIA-125-16",
+        "sharedMeaning": "Not settled from the packet: English lists several kinds of amounts while French limits the phrase to contributions.",
+        "english": "on account of fines, penalties, interest and repayment of overpayments of benefits",
+        "french": "au titre des cotisations",
+        "escalation": "See EIA-125-16 escalation."
+      }
+    ]
+  },
+  "aggregate": {
+    "fieldCounts": {
+      "ok": 225,
+      "wrong": 0,
+      "missing": 29,
+      "contestable": 2
+    },
+    "defectsByField": {
+      "defLinks missing": 27,
+      "overrides missing": 2,
+      "kind contestable": 2
+    },
+    "rulesAllFieldsOk": 3,
+    "bilingual": true,
+    "priorRunDisagreements": "No field-level prior verdict artifact is present in the block entry. The registry-level finding says investigation/certificates/challenge rights were clarified; this run independently identifies missing challenge exception edges in EIA-125-12 and EIA-125-13, but cannot confirm field-by-field disagreement without the prior raw verdict artifact.",
+    "notCheckedMenu": [
+      "French version",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "checked": [
+      "French version"
+    ],
+    "calibration": "No seeded defects were supplied in this packet."
+  }
+}

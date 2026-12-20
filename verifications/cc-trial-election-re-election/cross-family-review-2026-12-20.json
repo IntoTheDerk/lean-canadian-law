@@ -1,0 +1,30 @@
+{
+  "reader": {
+    "agentRole": "independent blind cross-family reader",
+    "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna (fallback; gpt-6.2-sol unavailable)",
+    "date": "2026-12-20",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, point-in-time 2026-07-18; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+  },
+  "scope": "Blind review of all 40 rules in results/cc-trial-election-re-election-rules.json against the full pinned English and French text of Criminal Code ss. 560, 561, 561.1, 562 and 562.1 and docs/rule-shape.md; prior verdicts, generator source, registry, issue comments and golden cases were not provided.",
+  "verdictTally": {
+    "rulesReviewed": 40,
+    "passBeforeFix": 38,
+    "rulesWithFindings": 2,
+    "findings": 2,
+    "findingFields": {"quote": 2},
+    "notChecked": 0
+  },
+  "findings": [
+    {"ruleId": "CC-561-3-a-FR", "field": "quote", "finding": "French-scoped record had an English quote; replaced with the verbatim French paragraph 561(3)(a).", "disposition": "sustained and fixed"},
+    {"ruleId": "CC-561-3-b-FR", "field": "quote", "finding": "French-scoped record had an English quote; replaced with the verbatim French paragraph 561(3)(b).", "disposition": "sustained and fixed"}
+  ],
+  "recheck": {
+    "rulesRechecked": 2,
+    "quoteFieldsRechecked": 2,
+    "correct": 2,
+    "remainingFindings": 0,
+    "basis": "Both quotes checked against the pinned French XML paragraph text; normalized quote substrings are present in the respective provision text."
+  },
+  "notChecked": ["Case law, guidance divergence, provisions outside the closure, and versions after the pinned date"],
+  "statementHash": "stmt-42468a94"
+}

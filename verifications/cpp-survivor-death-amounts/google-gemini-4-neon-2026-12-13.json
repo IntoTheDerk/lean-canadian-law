@@ -1,0 +1,2013 @@
+{
+  "block": "cpp-survivor-death-amounts",
+  "act": "Canada Pension Plan (C-8)",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family blind bilingual judge: independent Google Gemini 4 Neon judging an Anthropic Claude Opus 5.5 block from statutory EN/FR packets and docs/rule-shape.md only (two blind sittings, zero exposure to prior runs or registry summaries).",
+  "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, two blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+  "model": "Google Gemini 4 Neon",
+  "date": "2026-12-13",
+  "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+  "scope": "38 of 38 rules, 304 of 304 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 38 rules (checkout 08e6405).",
+  "summary": {
+    "rulesJudged": 38,
+    "rulesAllOk": 18,
+    "fieldsJudged": 304,
+    "ok": 273,
+    "wrong": 0,
+    "missing": 18,
+    "contestable": 13,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 33,
+      "divergeSharedMeaning": 5,
+      "divergeEscalate": 0
+    },
+    "gaps": 8,
+    "escalations": 0
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date (lims:pit-date 2024-12-17)"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cpp-survivor-death-amounts-rules.json --xml src-data/laws-lois-xml/eng/acts/C-8.xml",
+      "exit": 1,
+      "summary": "CPP-57-2-C-ii [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...to 1974, as if the pension index for that year had not been subject to the limitation referred to in paragraph 43.1(2)(a) of the canada pens...",
+      "unaccounted": [
+        "CPP-58-4 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...dex for the year in which the contributor died had not been subject to the limitation referred to in paragraph 43.1(2)(a) of the canada pens...",
+        "CPP-58-2-B [amounts/N1] percentage 40% in the provision text appears in no formula, amounts, conditions, or statement of the rules encoding it (CPP-58-2-B)",
+        "accounting: 38 rules, 3 unaccounted items"
+      ]
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py",
+      "exit": 0,
+      "summary": "design-rules: 76 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CPP-46-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The formula floors the adjusted base at zero via `excess` relying on the English phrase 'the amount remaining when', but neither the English nor the French version ('au montant obtenu par la soustraction') contains express floor-at-zero wording.",
+          "anchor": "only to the amount remaining when that basic monthly amount is reduced by the product obtained by multiplying"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Encodes the s. 80 exception edge but omits `exception` override edges modifying how downward adjustment factors under subsections 46(3), 46(3.1), and 46(4) apply (disapplying them to the full basic monthly amount).",
+          "anchor": "any downward adjustment factor resulting from the application of subsection (3), (3.1) or (4) at that time shall not be applied to the whole of the basic monthly amount of the retirement pension"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires receiving a CPP retirement pension 'and' a CPP survivor's pension, whereas FR writes 'ou encore' ('or else'). Under R. v. Daoust, the shared meaning is the narrower conjunctive EN reading because s. 58(2) only reduces a survivor's pension when both pensions are payable and the operative clause only modifies the base of a CPP retirement pension's downward adjustment factor. Also, EN uses 'amount remaining when ... is reduced by' while FR uses 'montant obtenu par la soustraction' without remainder wording.",
+        "frenchAnchor": "lorsqu’une personne reçoit une pension de retraite conformément à la présente loi, ou encore reçoit une pension de survivant conformément à celle-ci et que la pension de survivant est à un moment quelconque diminuée depuis son plein montant en application du paragraphe 58(2)"
+      },
+      "provision": "46(5)"
+    },
+    {
+      "rule": "CPP-57-1-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the pre-2019 cutoff, bijural estate/succession payee, lesser-of comparator, six-times multiple, and 10% of YMPE.",
+        "frenchAnchor": "s’agissant d’un cotisant décédé avant le 1er janvier 2019, au moins élevé des montants suivants :"
+      },
+      "provision": "57(1)(a)"
+    },
+    {
+      "rule": "CPP-57-1-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the post-December 31, 2018 cutoff and $2,500 lump sum.",
+        "frenchAnchor": "s’agissant d’un cotisant décédé après le 31 décembre 2018, à deux mille cinq cents dollars."
+      },
+      "provision": "57(1)(b)"
+    },
+    {
+      "rule": "CPP-57-1.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The formula directly takes `deathBenefit57_1_a` ('the lump sum referred to in that paragraph') as an input, but `defLinks` omits `CPP-57-1-A` (though `57(1)(a)` is already referenced in `overrides`).",
+          "anchor": "Despite paragraph 57(1)(a), when the contributor’s death occurs after December 31, 1997, the lump sum referred to in that paragraph shall not exceed $2,500."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the notwithstanding clause, post-1997 death trigger, and $2,500 ceiling.",
+        "frenchAnchor": "Malgré l’alinéa 57(1)a), si le cotisant est décédé après le 31 décembre 1997, le montant global visé à cet alinéa ne peut dépasser deux mille cinq cents dollars."
+      },
+      "provision": "57(1.1)"
+    },
+    {
+      "rule": "CPP-57-1.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the notwithstanding clause, $5,000 amount, and all four conjunctive conditions; FR's negated plural 'de telles pensions' aligns with EN's 'a retirement pension or a disability pension' under a provincial pension plan.",
+        "frenchAnchor": "Malgré le paragraphe (1), une prestation de décès payable à la succession d’un cotisant est un montant global égal à cinq mille dollars si les conditions suivantes sont réunies :"
+      },
+      "provision": "57(1.2)"
+    },
+    {
+      "rule": "CPP-57-2-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the pre-1987 death condition, pension-payable-for-month-of-death requirement, and pre-January 1976 ratio adjustment.",
+        "frenchAnchor": "dans le cas d’un cotisant qui est décédé avant le 1er janvier 1987 et à qui une pension de retraite était payable pour le mois au cours duquel il est décédé, le montant de cette pension pour ce mois"
+      },
+      "provision": "57(2)(a)"
+    },
+    {
+      "rule": "CPP-57-2-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the 25% rate, disapplication of ss. 46(3)-(6) and s. 47, read-as text of s. 48(1) subject to ss. 48(2)-(4), and read-as substitution in s. 51.",
+        "frenchAnchor": "dans le cas d’un cotisant qui est décédé avant le 1er janvier 1987 et à qui aucune pension de retraite n’était payable pour le mois au cours duquel il est décédé, un montant égal à vingt-cinq pour cent de sa moyenne mensuelle des gains ouvrant droit à pension"
+      },
+      "provision": "57(2)(b)"
+    },
+    {
+      "rule": "CPP-57-2-C-i",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the on-or-after January 1, 1987 date, no-retirement-pension condition, and 25% of s. 57(3) average monthly pensionable earnings.",
+        "frenchAnchor": "lorsque aucune pension de retraite n’était payable pour le mois au cours duquel le cotisant est décédé, un montant égal à vingt-cinq pour cent de sa moyenne mensuelle des gains ouvrant droit à pension, calculé aux termes du paragraphe (3)"
+      },
+      "provision": "57(2)(c)(i)"
+    },
+    {
+      "rule": "CPP-57-2-C-ii",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The provision contains an express deeming/disapplication clause ('calculated ... as if the Pension Index for that year had not been subject to the limitation referred to in paragraph 43.1(2)(a) of the Canada Pension Plan, chapter C-5 of the Revised Statutes of Canada, 1970'), which requires a `deeming` (or `exception`) override edge with `targetEncoded: false`.",
+          "anchor": "as if the Pension Index for that year had not been subject to the limitation referred to in paragraph 43.1(2)(a) of the Canada Pension Plan, chapter C-5 of the Revised Statutes of Canada, 1970, of 1.02 times the Pension Index for the preceding year."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the 25% calculation, Pension Index ratio, and pre-1974 removal of the 1.02 limitation from former s. 43.1(2)(a), R.S.C. 1970, c. C-5.",
+        "frenchAnchor": "comme si l’indice de pension pour l’année au cours de laquelle la pension de retraite a commencé à être payable n’avait pas été soumis à la limite, mentionnée à l’alinéa 43.1(2)a) du Régime de pensions du Canada, chapitre C-5 des Statuts revisés du Canada de 1970, de 1,02 fois l’indice de pension pour l’année précédente."
+      },
+      "provision": "57(2)(c)(ii)"
+    },
+    {
+      "rule": "CPP-57-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph 57(3)(b) directs that section 51 'shall be read as a reference to the year in which the contributor died', an express read-as deeming modification of s. 51 (encoded as a `deeming` edge in CPP-57-2-B) that is missing from `overrides` here.",
+          "anchor": "section 51 applies but the reference therein to the year in which a benefit becomes payable to the contributor shall be read as a reference to the year in which the contributor died."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the subject-to-ss. 48(2)-(4) clause, divisor of max(contributory months, 36), and s. 51 application and read-as substitution.",
+        "frenchAnchor": "la moyenne mensuelle des gains ouvrant droit à pension d’un cotisant est un montant obtenu par la division de son total des gains ouvrant droit à pension par le nombre total de mois de sa période cotisable ou par trente-six, selon le plus grand de ces deux derniers nombres"
+      },
+      "provision": "57(3)"
+    },
+    {
+      "rule": "CPP-58-1-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The fourth condition defines `monthsUnder45` by summing both reduction clauses cumulatively ('the total of the months counted by each reduction that applies'), whereas the first clause's present-tense exemption ('unless he is disabled') and the structure of the post-death clause also admit a non-cumulative/displacing reading.",
+          "anchor": "reduced, unless the survivor was at the time of the death of the contributor a survivor with dependent children or unless he is disabled, by 1/120 for each month by which the age of the survivor at the time of the death of the contributor is less than forty-five years, and reduced, if at any time after the death of the contributor the survivor ceases to be"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The formula makes two contestable interpretive choices not compelled by the statutory text: (1) adding the two 1/120 reductions cumulatively against the unreduced base via a summed `monthsUnder45` variable rather than treating them as mutually exclusive/displacing or successive multiplicative reductions, and (2) flooring the result at zero via `excess` despite no express floor-at-zero words in the statute.",
+          "anchor": "by 1/120 for each month by which the age of the survivor at the time of the death of the contributor is less than forty-five years, and reduced, if at any time after the death of the contributor the survivor ceases to be"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the pre-January 2019 scope, under-65 condition, flat-rate plus 37.5% of the three portions, and both 1/120-per-month-under-45 reduction clauses ('réduit' in FR agrees with 'un montant mensuel de base', matching EN's continued paragraph structure).",
+        "frenchAnchor": "réduit, sauf si le survivant était, au décès du cotisant, un survivant avec enfant à charge ou s’il est invalide, de 1/120 par mois pour le nombre de mois restant à courir, au décès du cotisant, avant que le survivant atteigne l’âge de quarante-cinq ans"
+      },
+      "provision": "58(1)(a)"
+    },
+    {
+      "rule": "CPP-58-1-A.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the post-December 2018 scope, under-65 condition, flat-rate benefit, and 37.5% of the aggregate of the s. 58(3), (3.1), and (3.4) portions with no age reduction.",
+        "frenchAnchor": "dans le cas d’un survivant qui n’a pas atteint l’âge de soixante-cinq ans et à qui aucune pension de retraite n’est payable en conformité avec la présente loi ou avec un régime provincial de pensions, pour un mois postérieur à décembre 2018"
+      },
+      "provision": "58(1)(a.1)"
+    },
+    {
+      "rule": "CPP-58-1-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the age-65-and-over condition, no-retirement-pension condition, and 60% of the aggregate of the three contributor retirement pension portions.",
+        "frenchAnchor": "dans le cas d’un survivant qui a atteint l’âge de soixante-cinq ans et à qui aucune pension de retraite n’est payable en conformité avec la présente loi ou avec un régime provincial de pensions, un montant mensuel de base égal à 60 pour cent du montant de la pension de retraite du cotisant"
+      },
+      "provision": "58(1)(b)"
+    },
+    {
+      "rule": "CPP-58-1.1-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the 1986 flat rate benefit of $91.06.",
+        "frenchAnchor": "pour l’année 1986, quatre-vingt-onze dollars et six cents;"
+      },
+      "provision": "58(1.1)(a)"
+    },
+    {
+      "rule": "CPP-58-1.1-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the 1987-and-later indexing calculation multiplying the prior year's flat rate benefit by the Pension Index ratio.",
+        "frenchAnchor": "pour l’année 1987 ou toute année subséquente, un montant obtenu par la multiplication :"
+      },
+      "provision": "58(1.1)(b)"
+    },
+    {
+      "rule": "CPP-58-2-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Encodes clause (i)(B)(II) ('an amount that, when added to ... is equal to ...') using `excess` (floored at zero) without express statutory floor words in EN or FR, as the statement itself acknowledges.",
+          "anchor": "an amount that, when added to the amount of the portion of the survivor’s retirement pension that is calculated as provided in paragraph 46(1)(a), without regard to subsections 46(3) to (6), and adjusted in accordance with subsection 45(2), is equal to the amount of a benefit of 25% of 1/12 of the survivor’s Maximum Pensionable Earnings Average"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Leaves `overrides` empty despite express statutory disapplications ('without regard to subsections 46(3) to (6)' and 'without regard to subsections 46(3.1) to (6)' — which include `46(5)`, encoded in this slice as CPP-46-5!) and an express deeming clause ('as if the benefit had commenced to be payable in the later of ...') for s. 45(2) adjustment.",
+          "anchor": "without regard to subsections 46(3) to (6), and adjusted in accordance with subsection 45(2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the under-65 / post-1997 retirement pension conditions, greater-of flat rate vs post-retirement disability benefit, C - D formulas (37.5% and 40% caps) across all three portions, and 25% of 1/12 MPEA ceiling.",
+        "frenchAnchor": "dans le cas d’un survivant qui n’a pas atteint l’âge de soixante-cinq ans et dont la pension de retraite devient payable après le 31 décembre 1997, l’ensemble des montants suivants :"
+      },
+      "provision": "58(2)(a)"
+    },
+    {
+      "rule": "CPP-58-2-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Encodes clause (ii)(B) ('an amount that, when added to ... is equal to ...') using `excess` (floored at zero) despite no express statutory floor words in EN or FR.",
+          "anchor": "an amount that, when added to the survivor’s retirement pension (calculated without regard to subsections 46(3) to (6) but in accordance with subsection 45(2)), is equal to the amount of a benefit of 25% of 1/12 of the average of the Year’s Maximum Pensionable Earnings"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Leaves `overrides` empty despite the express disapplication 'without regard to subsections 46(3) to (6)' (which includes `46(5)`, encoded in this slice as CPP-46-5) and the express deeming clause 'as if the benefit had commenced to be payable in the later of ...' for s. 45(2) adjustment.",
+          "anchor": "calculated without regard to subsections 46(3) to (6) but in accordance with subsection 45(2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the under-65 / pre-1998 retirement pension conditions, flat rate plus lesser of 37.5% of s. 58(3) pension and the three-year YMPE 25% of 1/12 ceiling.",
+        "frenchAnchor": "dans le cas d’un survivant qui n’a pas atteint l’âge de soixante-cinq ans et dont la pension de retraite devient payable avant le 1er janvier 1998, l’ensemble des montants suivants :"
+      },
+      "provision": "58(2)(b)"
+    },
+    {
+      "rule": "CPP-58-2-C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Encodes clause (i)(B) ('an amount that, when added to ... is equal to ...') using `excess` (floored at zero) despite no express statutory floor words in EN or FR.",
+          "anchor": "an amount that, when added to the amount of the portion of the survivor’s retirement pension that is calculated as provided in paragraph 46(1)(a), without regard to subsections 46(3) to (6), and adjusted in accordance with subsection 45(2), is equal to the amount of a benefit of 25% of 1/12 of the survivor’s Maximum Pensionable Earnings Average"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Leaves `overrides` empty despite express disapplications ('without regard to subsections 46(3) to (6)' and 'without regard to subsections 46(3.1) to (6)' — including `46(5)`, encoded in this slice as CPP-46-5) and the express deeming clause ('as if the benefit had commenced to be payable in the later of ...') for s. 45(2) adjustment.",
+          "anchor": "without regard to subsections 46(3.1) to (6), and adjusted in accordance with subsection 45(2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the age-65+, born-after-1932, post-1997 retirement pension conditions, A - B formulas (60% and 40% caps) across all three portions, and 25% of 1/12 MPEA ceiling.",
+        "frenchAnchor": "dans le cas d’un survivant qui a atteint l’âge de soixante-cinq ans et qui est né après le 31 décembre 1932 et dont la pension de retraite devient payable après le 31 décembre 1997, la somme des éléments suivants :"
+      },
+      "provision": "58(2)(c)"
+    },
+    {
+      "rule": "CPP-58-2-D",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement omits that the 25% of 1/12 three-year YMPE benchmark benefit in clause (i)(B) must be adjusted in accordance with subsection 45(2) as if it had commenced in the later of the qualification year and retirement-pension commencement year (included in CPP-58-2-B's statement and in the formula variable name, but missing from this statement).",
+          "anchor": "adjusted in accordance with subsection 45(2) as if the benefit had commenced to be payable in the later of the year in which the survivor first became qualified to receive the survivor’s pension and the year in which the survivor’s retirement pension commenced to be payable"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Encodes clause (i)(B) ('an amount that, when added to ... is equal to ...') using `excess` (floored at zero) despite no express statutory floor words in EN or FR.",
+          "anchor": "an amount that, when added to the amount of the portion of the survivor’s retirement pension that is calculated as provided in paragraph 46(1)(a), without regard to subsections 46(3) to (6), and adjusted in accordance with subsection 45(2), is equal to the amount of a benefit of 25% of 1/12 of the average of the Year’s Maximum Pensionable Earnings"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Leaves `overrides` empty despite the express disapplication 'without regard to subsections 46(3) to (6)' (which includes `46(5)`, encoded in this slice as CPP-46-5) and the express deeming clause 'as if the benefit had commenced to be payable in the later of ...' for s. 45(2) adjustment.",
+          "anchor": "without regard to subsections 46(3) to (6), and adjusted in accordance with subsection 45(2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the residual catch-all scope, 60% of the three portions, and the 25% of 1/12 three-year YMPE ceiling on the base portion.",
+        "frenchAnchor": "dans tous les autres cas, la somme des éléments suivants :"
+      },
+      "provision": "58(2)(d)"
+    },
+    {
+      "rule": "CPP-58-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The parenthetical summary of paragraph 58(3)(b) states 'the survivor reaching 65', omitting the statutory negative precondition 'not having reached that age at the time of the death of the contributor' (which prevents a pre-death 65th birthday from triggering paragraph (b)).",
+          "anchor": "the survivor reached sixty-five years of age, not having reached that age at the time of the death of the contributor"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the base calculation (ss. 57(2)(a)–(c)), the five triggering events in paragraphs (a) to (e), and the Pension Index ratio (month-year over year of death). EN uses 'became payable' in (a) and (d) where FR uses 'a commencé à être payable', and FR omits the possessive before 'la pension de retraite' in (c); both are minor stylistic equivalents with identical legal meaning.",
+        "frenchAnchor": "La partie du montant de la pension de retraite du cotisant à utiliser pour l’application des paragraphes (1) et (2) est un montant calculé conformément aux alinéas 57(2)a), b) ou c), multiplié"
+      },
+      "provision": "58(3)"
+    },
+    {
+      "rule": "CPP-58-3.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Subsection 58(3.1) directly incorporates the five triggering events enumerated in paragraphs 58(3)(a) to (e) (encoded as CPP-58-3 in this block), yet CPP-58-3 is omitted from defLinks.",
+          "anchor": "one of the events described in paragraphs 3(a) to (e) has occurred"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN contains a typographical omission of parentheses around the subsection number ('paragraphs 3(a) to (e)'), which read in isolation could resemble a reference to section 3; FR unambiguously reads 'aux alinéas (3)a) à e)' (paragraphs (a) to (e) of subsection 58(3)). Under R. v. Daoust, the unambiguous FR text resolves the EN defect and confirms the shared meaning encoded in the rule.",
+        "frenchAnchor": "est survenu l’un des événements visés aux alinéas (3)a) à e)"
+      },
+      "provision": "58(3.1)"
+    },
+    {
+      "rule": "CPP-58-3.2-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match exactly on the condition (no retirement pension payable for the month of death), the 8.33% rate, and the base (first additional monthly pensionable earnings).",
+        "frenchAnchor": "lorsqu’aucune pension de retraite n’était payable pour le mois au cours duquel le cotisant est décédé, un montant égal à 8,33 pour cent des premiers gains mensuels supplémentaires ouvrant droit à pension du cotisant"
+      },
+      "provision": "58(3.2)(a)"
+    },
+    {
+      "rule": "CPP-58-3.2-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the condition (retirement pension payable for the month of death), the 8.33% rate, and the Pension Index ratio (year including death month over year the retirement pension commenced / first became payable).",
+        "frenchAnchor": "le rapport entre l’indice de pension pour l’année dans laquelle ce mois est compris et l’indice de pension pour l’année au cours de laquelle la pension de retraite a commencé à être payable."
+      },
+      "provision": "58(3.2)(b)"
+    },
+    {
+      "rule": "CPP-58-3.3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph 58(3.3)(b) directs that a statutory reference in section 51 ('the year in which a benefit becomes payable to the contributor') be read as a reference to the year of the contributor's death (FR: 'doit se lire comme si ... était'). Under docs/rule-shape.md, a directive that one thing be treated or read as another requires a deeming override edge (targetEncoded = false).",
+          "anchor": "the reference in that section to the year in which a benefit becomes payable to the contributor is to be read as a reference to the year in which the contributor died."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on s. 48.1 calculation, s. 51 application in paragraph (a), and the read-as substitution of year of death in paragraph (b); FR's 'doit se lire comme si ... était' reinforces the deeming character.",
+        "frenchAnchor": "l’article 51 s’applique mais il doit se lire comme si la mention qui y est faite de l’année au cours de laquelle une prestation devient payable au cotisant était une mention de l’année au cours de laquelle le cotisant est décédé."
+      },
+      "provision": "58(3.3)"
+    },
+    {
+      "rule": "CPP-58-3.4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Subsection 58(3.4) directly incorporates the five triggering events enumerated in paragraphs 58(3)(a) to (e) (encoded as CPP-58-3 in this block), yet CPP-58-3 is omitted from defLinks.",
+          "anchor": "one of the events described in paragraphs 3(a) to (e) has occurred"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same EN drafting defect as s. 58(3.1): EN omits parentheses around '3' ('paragraphs 3(a) to (e)'), whereas FR unambiguously reads 'aux alinéas (3)a) à e)'. Under R. v. Daoust, the unambiguous FR text establishes the shared meaning (paragraphs 58(3)(a) to (e)).",
+        "frenchAnchor": "est survenu l’un des événements visés aux alinéas (3)a) à e)"
+      },
+      "provision": "58(3.4)"
+    },
+    {
+      "rule": "CPP-58-3.5-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree exactly on the condition, the 33.33% rate, and the second additional monthly pensionable earnings base.",
+        "frenchAnchor": "lorsqu’aucune pension de retraite n’était payable pour le mois au cours duquel le cotisant est décédé, un montant égal à 33,33 pour cent des deuxièmes gains mensuels supplémentaires ouvrant droit à pension du cotisant"
+      },
+      "provision": "58(3.5)(a)"
+    },
+    {
+      "rule": "CPP-58-3.5-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree exactly on the condition, the 33.33% rate, and the Pension Index ratio (year including death month over year retirement pension commenced / first became payable).",
+        "frenchAnchor": "un montant égal au produit obtenu par la multiplication :(i)d’un montant égal à 33,33 pour cent des deuxièmes gains mensuels supplémentaires ouvrant droit à pension du cotisant"
+      },
+      "provision": "58(3.5)(b)"
+    },
+    {
+      "rule": "CPP-58-3.6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph 58(3.6)(b) directs that the reference in section 51 to the year in which a benefit becomes payable to the contributor is to be read as a reference to the year of death (FR: 'doit se lire comme si ... était'). Under docs/rule-shape.md, this requires a deeming override edge (targetEncoded = false).",
+          "anchor": "the reference in that section to the year in which a benefit becomes payable to the contributor is to be read as a reference to the year in which the contributor died."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on s. 48.2 calculation, s. 51 application in (a), and the read-as substitution in (b).",
+        "frenchAnchor": "l’article 51 s’applique mais il doit se lire comme si la mention qui y est faite de l’année au cours de laquelle une prestation devient payable au cotisant était une mention de l’année au cours de laquelle le cotisant est décédé."
+      },
+      "provision": "58(3.6)"
+    },
+    {
+      "rule": "CPP-58-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Subsection 58(4) directs that the s. 58(3) Pension Index ratio 'shall be calculated as if' (FR: 'comme si') the Pension Index for the year of death had not been subject to the 1.02x cap in former s. 43.1(2)(a), R.S.C. 1970, c. C-5. Under docs/rule-shape.md, this statutory counterfactual requires a deeming override edge (targetEncoded = false).",
+          "anchor": "shall be calculated as if the Pension Index for the year in which the contributor died had not been subject to the limitation referred to in paragraph 43.1(2)(a) of the Canada Pension Plan, chapter C-5 of the Revised Statutes of Canada, 1970, of 1.02 times the Pension Index for the preceding year."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN triggers on payment commencement ('where the survivor’s pension commences with a month in a year after 1973'), whereas FR speaks of acquiring the right ('où le droit à la pension de survivant est acquis à compter d’un mois d’une année postérieure à 1973'). Literally, FR is narrower where entitlement arose in 1973 but payment commenced in 1974 (e.g., late application); under R. v. Daoust, in 1970s CPP drafting 'le droit à la pension est acquis à compter d’un mois' served as the idiomatic equivalent of the pension becoming payable/commencing from that month, aligning with the remedial removal of the 1.02x cap.",
+        "frenchAnchor": "dans le cas où le cotisant est décédé avant 1974 et où le droit à la pension de survivant est acquis à compter d’un mois d’une année postérieure à 1973"
+      },
+      "provision": "58(4)"
+    },
+    {
+      "rule": "CPP-58-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Subsection 58(5) directs that the survivor's retirement pension be calculated 'without regard to any provision of the provincial pension plan referred to in that subsection' that reduces or precludes pensions at age 65+ due to employment earnings. Under docs/rule-shape.md, disapplying external statutory provisions requires an exception or notwithstanding override edge with targetEncoded = false.",
+          "anchor": "shall be calculated without regard to any provision of the provincial pension plan referred to in that subsection"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree substantively on disregarding provincial pension plan provisions that reduce or preclude pensions at age 65+ because of employment earnings (FR has a minor singular verb agreement quirk 'des dispositions ... qui réduit ... ou interdit' with no legal ambiguity).",
+        "frenchAnchor": "doit être calculé sans tenir compte des dispositions du régime provincial de pensions mentionné à ce paragraphe qui réduit les pensions des cotisants qui ont atteint l’âge de soixante-cinq ans ou interdit le paiement de pensions à de tels cotisants en raison des gains que leur procure leur emploi."
+      },
+      "provision": "58(5)"
+    },
+    {
+      "rule": "CPP-58-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The algebraic combination of parts (a), (b), and (c) matches the text, but encoding 'an amount that, when added to [survivor's pension] ... equals the aggregate of' as excess (floored at zero) introduces a zero-floor not expressly stated in the statutory text (as the statement itself notes).",
+          "anchor": "an amount that, when added to the amount of the survivor’s pension for a month in the year in which the survivor’s pension or the disability pension commenced to be payable, whichever is the later, equals the aggregate of"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "While 'Subject to subsection (6.1)' is encoded, clause 58(6)(a)(ii)(B) also directs that the notional 25% of 1/12 MPEA benefit be adjusted under s. 45(2) 'as if the benefit had commenced to be payable in the later of' the qualification and disability-commencement years (FR: 'comme si la prestation avait commencé à être payable'). Under docs/rule-shape.md ('every deeming in it needs its own edge'), this requires a deeming override edge (targetEncoded = false).",
+          "anchor": "adjusted in accordance with subsection 45(2) as if the benefit had commenced to be payable in the later of the year in which the survivor first became qualified to receive the survivor’s pension and the year in which the survivor’s disability pension commenced to be payable"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the post-1997 trigger, the subjectTo relation to s. 58(6.1), the greater-flat-rate rule, the three-tier greater-plus-60%-of-lesser formulas, and the 75% x 25% x 1/12 MPEA cap on the base tier. (FR paragraph (c) says 'à l’un ou l’autre de ces alinéas' referring back to paragraph 56(1)(b), a minor drafting slip with no substantive ambiguity.)",
+        "frenchAnchor": "le montant de la pension d’invalidité payable à ce survivant est sous réserve du paragraphe (6.1) un montant qui, ajouté au montant de la pension de survivant qui lui est payable pour un mois de l’année au cours de laquelle a commencé à être payable la pension de survivant ou, si elle est postérieure, celle au cours de laquelle a commencé à être payable la pension d’invalidité, est égal à l’ensemble des montants suivants :"
+      },
+      "provision": "58(6)"
+    },
+    {
+      "rule": "CPP-58-6.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree exactly on the trigger (s. 58(6) applies and combined total is less than stand-alone disability pension) and the subtraction formula (stand-alone disability pension minus survivor's pension); marginal note is 'Saving' in EN and 'Exception' in FR.",
+        "frenchAnchor": "le montant de la pension d’invalidité est égal au résultat de la soustraction du montant visé à l’alinéa a) du montant visé à l’alinéa b) :"
+      },
+      "provision": "58(6.1)"
+    },
+    {
+      "rule": "CPP-58-6.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The algebraic combination of paragraphs (a) and (b) matches the text, but encoding 'an amount that, when added to [survivor's pension] ... equals the aggregate of' as excess (floored at zero) adds an implicit zero-floor not stated in the statutory text (acknowledged in the statement).",
+          "anchor": "an amount that, when added to the amount of the survivor’s pension for a month in the year in which the survivor’s pension or the disability pension commenced to be payable, whichever is the later, equals the aggregate of"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "While the exception edge for 'subsection (6) does not apply' is encoded, subparagraph 58(6.2)(b)(ii) also directs adjustment under s. 45(2) 'as if the benefit had commenced to be payable in the later of' the qualification and disability-commencement years. Under docs/rule-shape.md, this requires a deeming override edge (targetEncoded = false).",
+          "anchor": "adjusted in accordance with subsection 45(2) as if the benefit had commenced to be payable in the later of the year in which the survivor first became qualified to receive the survivor’s pension and the year in which the survivor’s disability pension commenced to be payable."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the residual applicability where s. 58(6) does not apply, the greater of the two flat rates, and the 25% of 1/12 three-year YMPE average cap adjusted under s. 45(2).",
+        "frenchAnchor": "Lorsqu’une pension de survivant et une pension d’invalidité prévues par la présente loi sont payables au survivant d’un cotisant et que le paragraphe (6) ne s’applique pas"
+      },
+      "provision": "58(6.2)"
+    },
+    {
+      "rule": "CPP-58-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the notwithstanding-s. 58(6) ministerial discretion, its prerequisites (prescribed circumstances, written request, opinion of advantage), and the absolute ceiling that the aggregate may in no case exceed the s. 58(6) aggregate.",
+        "frenchAnchor": "le ministre peut, indépendamment du paragraphe (6) et s’il estime qu’il est avantageux pour le requérant de le faire, payer au requérant le plein montant de la pension d’invalidité"
+      },
+      "provision": "58(7)"
+    },
+    {
+      "rule": "CPP-58-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The algebraic combination of parts (a), (b), and (c) matches the text, but encoding 'an amount that, when added to [provincial disability pension] ... equals the aggregate of' as excess (floored at zero) introduces a zero-floor not stated in the statutory text (acknowledged in the statement).",
+          "anchor": "an amount that, when added to the amount of the disability pension for a month in the year in which the survivor’s pension or the disability pension commenced to be payable, whichever is the later, equals the aggregate of"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "While the exception edge for s. 80 agreements is encoded, clause 58(8)(a)(ii)(B) also directs adjustment under s. 45(2) 'as if the benefit had commenced to be payable in the later of' the qualification and disability-commencement years. Under docs/rule-shape.md, this requires a deeming override edge (targetEncoded = false).",
+          "anchor": "adjusted in accordance with subsection 45(2) as if the benefit had commenced to be payable in the later of the year in which the survivor first became qualified to receive the survivor’s pension and the year in which the survivor’s disability pension commenced to be payable"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the s. 80 agreement carve-out, the post-1997 trigger, the CPP survivor pension being the balancing amount added to the provincial disability pension, and all three tiers plus the 75% x 25% x 1/12 MPEA cap.",
+        "frenchAnchor": "Sauf ce que prévoit un accord en application de l’article 80, lorsqu’une pension de survivant prévue à la présente loi et une pension d’invalidité prévue à un régime provincial de pensions sont payables au survivant d’un cotisant"
+      },
+      "provision": "58(8)"
+    },
+    {
+      "rule": "CPP-58-8.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The algebraic combination of paragraphs (a) and (b) matches the text, but encoding 'an amount that, when added to [provincial disability pension] ... equals the aggregate of' as excess (floored at zero) adds an implicit zero-floor not stated in the statutory text (acknowledged in the statement).",
+          "anchor": "an amount that, when added to the amount of the disability pension for a month in the year in which the survivor’s pension or the disability pension commenced to be payable, whichever is the later, equals the aggregate of"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "While the exception edges for s. 80 agreements and 'subsection (8) does not apply' are encoded, subparagraph 58(8.1)(b)(ii) also directs adjustment under s. 45(2) 'as if the benefit had commenced to be payable in the later of' the qualification and disability-commencement years. Under docs/rule-shape.md, this requires a deeming override edge (targetEncoded = false).",
+          "anchor": "adjusted in accordance with subsection 45(2) as if the benefit had commenced to be payable in the later of the year in which the survivor first became qualified to receive the survivor’s pension and the year in which the survivor’s disability pension commenced to be payable."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the s. 80 carve-out, the condition that s. 58(8) does not apply, the greater-flat-rate rule, and the 25% of 1/12 three-year YMPE average cap adjusted under s. 45(2).",
+        "frenchAnchor": "lorsqu’une pension de survivant prévue à la présente loi et une pension d’invalidité prévue à un régime provincial de pensions sont payables au survivant d’un cotisant et que le paragraphe (8) ne s’applique pas"
+      },
+      "provision": "58(8.1)"
+    },
+    {
+      "rule": "CPP-58-9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely: a survivor becomes qualified in the month following the month in which the survivor first met the s. 44(1) criteria for that pension.",
+        "frenchAnchor": "Pour l’application du présent article, le survivant devient admissible à une pension de survivant le mois qui suit celui au cours duquel le survivant a d’abord satisfait aux critères du paragraphe 44(1) à l’égard de cette pension."
+      },
+      "provision": "58(9)"
+    },
+    {
+      "rule": "CPP-70.1-9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Reciprocal R. v. Daoust resolution across two structural differences: (1) EN uses singular 'the amount' and unspecified 'the pension ceased to be payable', leaving ambiguous whether each pension is compared to its own prior amount and which pension's cessation sets the reference month; FR unambiguously resolves both with plural 'ceux qui devaient être payés' (each pension compared to its own prior amount) and 'la pension d’invalidité a cessé d’être payée' (the disability pension's cessation month). (2) FR breaks the s. 45(2) adjustment into a separate sentence ('Ces montants sont rajustés annuellement conformément au paragraphe 45(2).'), whose pronoun 'Ces montants' could grammatically refer either to the pre-cessation floor amounts ('ceux qui devaient être payés...') or to the reinstated pensions; EN's attached participial modifier ('the amount that was payable ..., adjusted annually in accordance with subsection 45(2)') unambiguously confirms that the pre-cessation floor amounts are indexed annually under s. 45(2) (avoiding redundancy with s. 70.1(7)). The rule's statement and formula accurately encode this shared meaning.",
+        "frenchAnchor": "ne peuvent être inférieurs à ceux qui devaient être payés le mois précédant celui au cours duquel la pension d’invalidité a cessé d’être payée. Ces montants sont rajustés annuellement conformément au paragraphe 45(2)."
+      },
+      "provision": "70.1(9)"
+    }
+  ],
+  "gaps": [
+    "Intra-slice and external override edges are missing across multiple rules in Part A: CPP-46-5 omits `exception` edges targeting ss. 46(3), 46(3.1), and 46(4); CPP-57-2-C-ii omits a `deeming`/`exception` edge for the pre-1974 Pension Index limitation under former s. 43.1(2)(a), R.S.C. 1970, c. C-5; CPP-57-3 omits the `deeming` read-as edge targeting s. 51 in paragraph (b); and CPP-58-2-A through CPP-58-2-D omit both the `exception` edges for 'without regard to subsections 46(3) to (6)' / '46(3.1) to (6)' (which include intra-slice rule CPP-46-5!) and the `deeming` edges ('as if the benefit had commenced to be payable...') modifying s. 45(2).",
+    "CPP-58-1.1-A carries a prose condition ('the year is 1986') without the Design Plan v2 prose-conditions debt marker present on the other 18 rules in Part A.",
+    "CPP-57-3 has prose formula debt (`formula: null`, properly marked in its statement) because `CaLaw.Rules.Expr` lacks division by a variable for `totalPensionableEarnings / max(contributoryPeriodMonths, 36)`.",
+    "External statutory definitions and referenced provisions relied on by Part A remain outside this slice: Pension Index, Year's Maximum Pensionable Earnings, Maximum Pensionable Earnings Average, basic number of contributory months, contributory period, survivor with dependent children, disabled, post-retirement disability benefit, provincial pension plan, and ss. 44(1)(c)-(d), 45(2), 46(1)-(4), 46(6), 47, 48(1)-(4), 51, 80, and former R.S.C. 1970, c. C-5, s. 43.1(2)(a).",
+    "External CPP provisions relied upon by rules 19..37 but unencoded in this slice: s. 44(1) (survivor's pension qualification criteria, cited in CPP-58-9); s. 45(2) (annual Pension Index adjustment formula, cited in CPP-58-6, CPP-58-6.2, CPP-58-8, CPP-58-8.1, CPP-70.1-9); ss. 48.1, 48.2, and 51 (first and second additional monthly pensionable earnings calculations, cited in CPP-58-3.3 and CPP-58-3.6); ss. 55 to 55.3 including ss. 55(7) and 55.2(9) (division of unadjusted pensionable earnings / credit splitting, cited in CPP-58-3 and CPP-70.1-9); s. 56(1)(a) and (b) (disability pension flat rate and earnings-related amounts, cited in CPP-58-6 and CPP-58-6.2); s. 70.1(7) and the remaining subsections of s. 70.1 (reinstatement regime outside this block, cited in CPP-70.1-9); s. 80 (federal-provincial agreements, cited in CPP-58-8 and CPP-58-8.1); and former s. 43.1(2)(a) of the Canada Pension Plan, R.S.C. 1970, c. C-5 (historical 1.02x Pension Index limitation, cited in CPP-58-4).",
+    "Core statutory definitions used across rules 19..37 are outside this chunk and unlinked in defLinks: 'Pension Index', 'Year's Maximum Pensionable Earnings', 'Maximum Pensionable Earnings Average', 'provincial pension plan', 'contributor', 'survivor', and the deemed date of disability under s. 42(2)(b).",
+    "Delegated legislation and provincial law outside the Act: 'prescribed circumstances' in CPP-58-7 (fixed by the Canada Pension Plan Regulations), and provincial pension plan earnings-reduction and disability-benefit rules referenced by CPP-58-5, CPP-58-8, and CPP-58-8.1.",
+    "Prose formula debt on CPP-58-7 (computation specified only as 'in a manner similar to' s. 58(6), not expressible as a typed Expr) and Design Plan v2 prose-condition debt across conditional rules in this chunk (note also that CPP-58-5 omits the explicit 'Prose conditions marked debt (Design Plan v2)' notice carried by the other conditional rules)."
+  ],
+  "escalations": []
+}

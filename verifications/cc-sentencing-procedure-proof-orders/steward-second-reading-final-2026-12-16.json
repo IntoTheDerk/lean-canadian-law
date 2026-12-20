@@ -1,0 +1,498 @@
+{
+  "metadata": {
+    "reviewer": "Steward independent second reader",
+    "reviewStage": "corrected-recheck",
+    "reviewDate": "2026-12-16",
+    "claim": 1310,
+    "statementHash": "stmt-c0c70f5a",
+    "scope": "Criminal Code ss. 727–729.2",
+    "sourcePin": "855cdfc65207a6906c414e09a77d7f93267c5356",
+    "pointInTime": "2026-07-18",
+    "draft": "rules-corrected.json",
+    "reviewedSha256": "d5c7f8324dddd84fd01e0b52e01dece8d9f154bb84f9396cbe44e2a4464d4a5a",
+    "outcome": "accepted",
+    "ruleCount": 27,
+    "officialSupplementalSources": [
+      "https://www.parl.ca/documentviewer/en/45-1/bill/C-16/royal-assent?col=2",
+      "https://www.parl.ca/documentviewer/en/42-1/bill/c-46/royal-assent",
+      "https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2018_21/FullText.html",
+      "https://gazette.gc.ca/rp-pr/p2/2014/2014-12-31/html/si-tr105-eng.html",
+      "https://www.laws-lois.justice.gc.ca/eng/acts/C-46/section-729-20181017.html",
+      "https://www.parl.ca/documentviewer/en/42-1/bill/c-46/royal-assent?col=2"
+    ],
+    "initialReviewedSha256": "4071768071a119126bca8639e7f552e01f12ca7aac6d82c53cc136259b0d63f3",
+    "initialVerdict": "verdict-initial.json",
+    "goldensInput": "golden-with-addendum.md",
+    "reviewedFieldCount": 216,
+    "goldensPassed": 7,
+    "subprovisionQuoteChecks": 27,
+    "subprovisionEdgeQuoteChecks": 12
+  },
+  "reviewedSha256": "d5c7f8324dddd84fd01e0b52e01dece8d9f154bb84f9396cbe44e2a4464d4a5a",
+  "scopeReview": {
+    "status": "complete-local-coverage-with-named-external-dependencies",
+    "findings": [
+      "All five section labels and all operative in-scope subsection functions are represented. Subsections 729(4) and (5) are repealed in both languages and have no live rule. The exact quoted English passage and each edge quotation were verified within operative text of the particular cited provision, excluding marginal notes. No supplied provision computes an amount suitable for the permitted rational formula representation. The two-year incarceration maximum is expressed in prose.",
+      "The July 18 pinned extracts reproduce the June 18 text for ss. 727–729.1, in both languages. The historical evidence verifies s. 729.1 commencement on 2015-03-31, its current meaning cross-reference from 2018-12-18, and the dual-statute s. 729(2) designation from 2018-10-17. Treat these as versions, not a case-specific temporal exclusion from the July 2026 statute.",
+      "The corrected packet names the external definitions and related rules. Specific scope dependencies are signposted in the corrected records for s. 785 summary conviction court and Code s. 2 intimate partner and superior court of criminal jurisdiction. The s. 38 transitional deeming and s. 320.11 class-designation route are explicit. The s. 2 extended victim limb and s. 2.2 are inapplicable by their listed scopes.",
+      "Keep Code s. 724(3)(e) as a separate disputed-sentencing-fact proof dependency. Keep the underlying probation and conditional-sentence enforcement provisions and prescription rules as separate dependencies. YCJA ss. 50 and 74 exclude this slice in ordinary youth proceedings and apply Part XXIII where an adult sentence was ordered, subject to the statutory adult-sentence conviction timing.",
+      "Civilian s. 729.2 was enacted by S.C. 2026, c. 19, s. 69. Sections 96, 114 and 205(1), read with June 18 Royal Assent, support July 18 as the inclusive offence-date boundary for the section. Branches triggered by a valid s. 729.2(1) order inherit that date through the covered order. The external military receiving-order route has its own parallel restriction under ss. 164, 171, 177 and 205(1).",
+      "Definition-link verdicts recognize the statutorily named external dependencies documented in the packet as coverage gaps where no rule record is included. They do not claim that an external definition has been added to the formal rule graph."
+    ]
+  },
+  "goldens": [
+    {
+      "case": "Notice and proof of prior convictions",
+      "status": "pass",
+      "findings": [
+        "The ordinary increase requires pre-plea notice established by the prosecutor, subject to the two special trials. Upon the prosecution application and notice finding the court must ask about prior convictions. No admission permits evidence. The beyond-reasonable-doubt standard for disputed previous convictions comes separately from Code s. 724(3)(e)."
+      ]
+    },
+    {
+      "case": "Unnotified absentees and excluded case",
+      "status": "pass",
+      "findings": [
+        "The s. 803(2) conviction and proven prior are distinct from ordinary notice. For the absent organization tried under s. 623 the English requires conviction and proof and provides inquiry/evidence language. The French expressly requires prior inquiry before increase. The difference is stated without deciding that French permits a pre-conviction increase. A person in s. 745(b) is excluded from all operative branches."
+      ]
+    },
+    {
+      "case": "Single sentence on multiple indictment counts",
+      "status": "pass",
+      "findings": [
+        "One adequate count suffices for a single sentence passed on a guilty verdict on at least two counts of an indictment. With no adequate count the rule supplies no validation."
+      ]
+    },
+    {
+      "case": "Two certificate regimes",
+      "status": "pass",
+      "findings": [
+        "The notice/copy requirements, statutory certification and different condition types are preserved. In s. 729(3) French the reasonable period applies to the notice and copy; in s. 729.1(3) French the text qualifies notice as reasonable and requires both before the proceeding. A compliant certificate remains admissible with contrary evidence, which defeats the special proof effect. Cross-examination requires leave. The two scope-specific analyst meanings include the transitional dual designation where applicable to s. 729.1. Repealed s. 729(4)–(5) remains excluded."
+      ]
+    },
+    {
+      "case": "Order eligibility and duration",
+      "status": "pass",
+      "findings": [
+        "July 17 commission fails even for later sentencing or conditional discharge; July 18 commission passes the date condition. Qualifying conviction and probation-conditioned discharge are covered; unconditional discharge is excluded. Protected people must be identified and permitted contact depends on conditions specified by the court. Life and shorter desirable durations are available."
+      ]
+    },
+    {
+      "case": "Variation and military jurisdiction",
+      "status": "pass",
+      "findings": [
+        "Application can come from an identified person or the prosecutor. Appearance is discretionary and hearing the parties plus sufficient changed circumstances matter to variation. The civilian issuing court has priority over same-province equivalent jurisdiction. Military application goes to the Chief Military Judge if at application the offender is subject to the Code of Service Discipline or is an officer or non-commissioned member of the primary reserve; otherwise a superior criminal court receives the application. Code s. 729.2(4)(b) supplies the fallback by incorporation."
+      ]
+    },
+    {
+      "case": "Breach",
+      "status": "pass",
+      "findings": [
+        "An unlawful failure in the sense of failure without lawful excuse to comply with a s. 729.2(1) order gives the indictable branch with a two-year imprisonment cap or the summary branch. An NDA s. 203.73(1) order alone cannot trigger this civilian breach. The summary penalty and separate military regime remain dependencies."
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "CC-727-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-727-2-ASK",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-727-2-EVIDENCE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-727-3-INQUIRE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The statement names s. 785 for the summary conviction court. The general Part XXIII court link is contextual."
+      ]
+    },
+    {
+      "id": "CC-727-3-INCREASE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The statement identifies s. 785 and preserves the independent proof prerequisite."
+      ]
+    },
+    {
+      "id": "CC-727-4-INQUIRE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The statement expressly attributes the independent inquiry and hearing language to English and the prior-inquiry requirement to French. French expresses no separate evidence-hearing clause."
+      ]
+    },
+    {
+      "id": "CC-727-4-INCREASE",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-727-5",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-728-VALID",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-729-1-ADMIT",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The corrected statement and conditions require the certificate to attribute the analysis or examination to the apparent signer and to state the result. Contrary evidence is still absent from the admission gate."
+      ]
+    },
+    {
+      "id": "CC-729-1-PROOF",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-729-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-729-3",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The revised conditions use provision by the producing party, identify the notice of intention and preserve the French reasonable time for both items. English still requires reasonable notice and a copy before the trial or hearing."
+      ]
+    },
+    {
+      "id": "CC-729-6",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-729.1-1-ADMIT",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The statement correctly says admissible and the corrected certificate condition includes analysis of a bodily-substance sample by the analyst and the result."
+      ]
+    },
+    {
+      "id": "CC-729.1-1-PROOF",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-729.1-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The record retains the s. 320.11 incorporation, includes individual and class designations under the two alternative statutory routes, and names the s. 38 dual deemed designation for former individual designees. The addendum fixes the December 18, 2018 changeover. No sample-date prerequisite is added."
+      ]
+    },
+    {
+      "id": "CC-729.1-3",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The corrected conditions use provision by the producing party and preserve the statutory content of notice. French reasonableness qualifies notice and both items precede the proceeding."
+      ]
+    },
+    {
+      "id": "CC-729.1-4",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-729.2-1",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The statement and addendum identify the s. 2 intimate-partner dependency. The definition remains an external dependency; this acceptance does not treat it as a formally linked definition."
+      ]
+    },
+    {
+      "id": "CC-729.2-2",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-729.2-3-APPEAR",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The French placement of its at-any-time phrase is identified. Subsection (3) continues to supply a distinct discretion to compel appearance."
+      ]
+    },
+    {
+      "id": "CC-729.2-3-VARY",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The statement preserves both placements without treating an appearance order as prerequisite or displacing the hearing and changed-circumstances tests."
+      ]
+    },
+    {
+      "id": "CC-729.2-4A",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-729.2-4B",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": [
+        "The statement now points to the s. 2 definition of superior court of criminal jurisdiction. The Part XXIII court link is contextual and the exact military jurisdiction test stays incorporated via the NDA."
+      ]
+    },
+    {
+      "id": "CC-729.2-5A",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    },
+    {
+      "id": "CC-729.2-5B",
+      "fields": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "overrides": "ok",
+        "quote": "ok",
+        "formula": "ok",
+        "defLinks": "ok"
+      },
+      "findings": []
+    }
+  ]
+}

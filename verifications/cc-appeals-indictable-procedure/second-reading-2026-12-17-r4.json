@@ -1,0 +1,22 @@
+{
+  "scope": "Round 4: CC-679-7.1 and CC-679-7.1-JUDGE (Criminal Code s. 679(7.1)), English and French",
+  "rules_judged": 2,
+  "fields_judged": 18,
+  "findings": [
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The operative sentence is right and matches the English. The bilingual note in the statement is copied from the gate and covers only the gate's phrases ('pending the new trial or new hearing', 'section 515 or 522, as the case may be'). It does not record the divergence in this rule's own clause: the English says 'except that the powers of a justice under section 515 or of a judge under section 522 are exercised by a judge of the court of appeal', while the French says 'et le juge de la cour d'appel dispose pour l'appliquer des pouvoirs conférés au juge de paix et au juge par ces articles' (a conferral joined by 'et', with 'et' rather than 'or' between the two officers and no exception wording). That difference is recorded only in the note of the first override edge. The shared meaning (a judge of the court of appeal is the officer who exercises the s. 515 and s. 522 powers for this release or detention) is what the rule encodes, so this is not wrong, but patterns 24 and 76 ask for the record in the statement.",
+      "suggested_fix": "Append one sentence to the statement, for example: 'The French states this clause as a grant (\"le juge de la cour d'appel dispose pour l'appliquer des pouvoirs conférés au juge de paix et au juge par ces articles\"), without the English exception wording and with \"et\" for \"or\"; the rule encodes the meaning both texts share, that a judge of the court of appeal exercises those powers.'"
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 679(7.1) FR has no counterpart to 'pending the new trial or new hearing'; 'le régime de mise en liberté ou de détention provisoire' carries the interim (pending trial) sense, so 'pending the new trial' is the shared meaning and 'or new hearing' is an English-only limb. Both rules record this. The French marginal note ('Mise en liberté ou détention en attendant le nouveau procès ou la nouvelle audition') mentions the new hearing, but marginal notes are not enacted text and do not supply the limb.",
+    "s. 679(7.1) FR 'les articles 515 et 522' against EN 'section 515 or 522, as the case may be': same meaning (whichever provision governs the offence applies); recorded in both statements; no disjoint divergence.",
+    "s. 679(7.1) FR 'et le juge de la cour d'appel dispose pour l'appliquer des pouvoirs conférés au juge de paix et au juge par ces articles' against EN 'except that the powers of a justice under section 515 or of a judge under section 522 are exercised by a judge of the court of appeal': form differs (grant versus exception), shared meaning is that the judge of the court of appeal exercises the powers. Recorded in CC-679-7.1-JUDGE's first edge note only; see the finding.",
+    "s. 679(7.1) FR has no 'with respect to any person'; 'à la personne en cause' does the same work. No effect on either rule."
+  ],
+  "summary": "Both rules for s. 679(7.1) hold up on every field against the English, the French and the contract. CC-679-7.1: applicationGate, actor the Act, trigger condition complete, subjectTo edges to 515 and 522 (pattern 36) and a deeming edge for 'as though that person were charged with the offence for the first time', quote verbatim and stopping before the exception clause, bilingual divergence on the 'pending' phrase recorded under patterns 24 and 76. CC-679-7.1-JUDGE: power, actor a judge of the court of appeal, both conditions carried (the trigger and the gate's application, with the English-only 'or new hearing' recorded), exception edges to the gate (679(7.1)) and to the displaced officers' powers under 515 and 522, quote verbatim. 0 wrong, 1 defensible: the JUDGE statement's bilingual note does not cover its own clause's French form (grant joined by 'et', no exception wording), which is recorded only in an edge note. Minor, not marked: on CC-679-7.1 the two subjectTo edges sharing one phrase repeat the full note where the contract suggests an empty note on the second; the JUDGE rule's first edge target '679(7.1)' also matches its own provision, which the edge note disambiguates. No amounts, formulas or defLinks are called for. Coverage of s. 679(7.1) is complete: the application, the deeming and the change of deciding officer are each encoded."
+}

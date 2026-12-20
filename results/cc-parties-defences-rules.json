@@ -11,7 +11,8 @@
   "quote": "organization means (a) a public body, body corporate, society, company, firm, partnership, trade union or municipality, or (b) an association of persons that (i) is created for a common purpose, (ii) has an operational structure, and (iii) holds itself out to the public as an association of persons",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": null
  },
  {
   "id": "CC-2-REP",
@@ -27,7 +28,8 @@
   "amounts": [],
   "defLinks": [
    "CC-2-ORG"
-  ]
+  ],
+  "ccPdCond": null
  },
  {
   "id": "CC-2-SO",
@@ -44,7 +46,8 @@
   "defLinks": [
    "CC-2-ORG",
    "CC-2-REP"
-  ]
+  ],
+  "ccPdCond": null
  },
  {
   "id": "CC-2-WPN",
@@ -58,7 +61,8 @@
   "quote": "weapon means any thing used, designed to be used or intended for use (a) in causing death or injury to any person, or (b) for the purpose of threatening or intimidating any person and, without restricting the generality of the foregoing, includes a firearm and, for the purposes of sections 88, 267 and 272, any thing used, designed to be used or intended for use in binding or tying up a person against their will",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": null
  },
  {
   "id": "CC-22-2",
@@ -76,7 +80,24 @@
   "quote": "Every one who counsels another person to be a party to an offence is a party to every offence that the other commits in consequence of the counselling that the person who counselled knew or ought to have known was likely to be committed in consequence of the counselling.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "counselsAnotherToBeParty"
+      },
+      {
+       "hasFact": "otherCommitsOffenceInConsequenceOfCounselling"
+      }
+     ]
+    },
+    {
+     "hasFact": "knewOrOughtToHaveKnownOffenceLikely"
+    }
+   ]
+  }
  },
  {
   "id": "CC-22.1-NEGL",
@@ -98,7 +119,24 @@
    "CC-2-ORG",
    "CC-2-REP",
    "CC-2-SO"
-  ]
+  ],
+  "ccPdCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "offenceRequiresProofOfNegligence"
+      },
+      {
+       "hasFact": "representativePartyWithinAuthority"
+      }
+     ]
+    },
+    {
+     "hasFact": "seniorOfficerMarkedlyDepartsStandardOfCare"
+    }
+   ]
+  }
  },
  {
   "id": "CC-22.2-FAULT",
@@ -120,7 +158,38 @@
    "CC-2-ORG",
    "CC-2-REP",
    "CC-2-SO"
-  ]
+  ],
+  "ccPdCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "offenceRequiresProofOfFaultOtherThanNegligence"
+      },
+      {
+       "hasFact": "intentAtLeastInPartToBenefitOrganization"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "hasFact": "seniorOfficerPartyWithinAuthority"
+        },
+        {
+         "hasFact": "seniorOfficerDirectsWorkOfRepresentatives"
+        }
+       ]
+      },
+      {
+       "hasFact": "seniorOfficerFailsToStopRepresentative"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CC-23-1",
@@ -137,7 +206,17 @@
   "quote": "An accessory after the fact to an offence is one who, knowing that a person has been a party to the offence, receives, comforts or assists that person for the purpose of enabling that person to escape.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": {
+   "and": [
+    {
+     "hasFact": "knowsOtherHasBeenPartyToOffence"
+    },
+    {
+     "hasFact": "receivesComfortsOrAssistsToEnableEscape"
+    }
+   ]
+  }
  },
  {
   "id": "CC-23.1-FGC",
@@ -180,7 +259,8 @@
   "quote": "For greater certainty, sections 21 to 23 apply in respect of an accused notwithstanding the fact that the person whom the accused aids or abets, counsels or procures or receives, comforts or assists cannot be convicted of the offence.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": null
  },
  {
   "id": "CC-24-1",
@@ -197,7 +277,17 @@
   "quote": "Every one who, having an intent to commit an offence, does or omits to do anything for the purpose of carrying out the intention is guilty of an attempt to commit the offence whether or not it was possible under the circumstances to commit the offence.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": {
+   "and": [
+    {
+     "hasFact": "intentToCommitOffence"
+    },
+    {
+     "hasFact": "actOrOmissionToCarryOutIntention"
+    }
+   ]
+  }
  },
  {
   "id": "CC-24-2",
@@ -211,7 +301,8 @@
   "quote": "The question whether an act or omission by a person who has an intent to commit an offence is or is not mere preparation to commit the offence, and too remote to constitute an attempt to commit the offence, is a question of law.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": null
  },
  {
   "id": "CC-33.1-1",
@@ -241,7 +332,31 @@
   "defLinks": [
    "CC-33.1-3",
    "CC-33.1-4"
-  ]
+  ],
+  "ccPdCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "offenceWithin33_1_3"
+        },
+        {
+         "hasFact": "lacksGeneralIntentOrVoluntarinessByExtremeIntoxication"
+        }
+       ]
+      },
+      {
+       "hasFact": "allOtherElementsOfOffencePresent"
+      }
+     ]
+    },
+    {
+     "hasFact": "markedDepartureBeforeExtremeIntoxication"
+    }
+   ]
+  }
  },
  {
   "id": "CC-33.1-2",
@@ -257,7 +372,8 @@
   "amounts": [],
   "defLinks": [
    "CC-33.1-4"
-  ]
+  ],
+  "ccPdCond": null
  },
  {
   "id": "CC-33.1-3",
@@ -271,7 +387,8 @@
   "quote": "This section applies in respect of an offence under this Act or any other Act of Parliament that includes as an element an assault or any other interference or threat of interference by a person with the bodily integrity of another person.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": null
  },
  {
   "id": "CC-33.1-4",
@@ -285,7 +402,8 @@
   "quote": "In this section, extreme intoxication means intoxication that renders a person unaware of, or incapable of consciously controlling, their behaviour.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": null
  },
  {
   "id": "CC-34-2",
@@ -301,7 +419,8 @@
   "amounts": [],
   "defLinks": [
    "CC-2-WPN"
-  ]
+  ],
+  "ccPdCond": null
  },
  {
   "id": "CC-35-1",
@@ -320,7 +439,31 @@
   "quote": "A person is not guilty of an offence if (a) they either believe on reasonable grounds that they are in peaceable possession of property or are acting under the authority of, or lawfully assisting, a person whom they believe on reasonable grounds is in peaceable possession of property; (b) they believe on reasonable grounds that another person (i) is about to enter, is entering or has entered the property without being entitled by law to do so, (ii) is about to take the property, is doing so or has just done so, or (iii) is about to damage or destroy the property, or make it inoperative, or is doing so; (c) the act that constitutes the offence is committed for the purpose of (i) preventing the other person from entering the property, or removing that person from the property, or (ii) preventing the other person from taking, damaging or destroying the property or from making it inoperative, or retaking the property from that person; and (d) the act committed is reasonable in the circumstances.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "beliefOnReasonableGroundsPeaceablePossession"
+        },
+        {
+         "hasFact": "beliefOnReasonableGroundsOtherEnteringTakingOrDamaging"
+        }
+       ]
+      },
+      {
+       "hasFact": "actForPurposeOfPreventingOrRetaking"
+      }
+     ]
+    },
+    {
+     "hasFact": "actReasonableInCircumstances"
+    }
+   ]
+  }
  },
  {
   "id": "CC-35-2",
@@ -345,7 +488,17 @@
   "quote": "Subsection (1) does not apply if the person who believes on reasonable grounds that they are, or who is believed on reasonable grounds to be, in peaceable possession of the property does not have a claim of right to it and the other person is entitled to its possession by law.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": {
+   "and": [
+    {
+     "hasFact": "possessorHasNoClaimOfRight"
+    },
+    {
+     "hasFact": "otherEntitledToPossessionByLaw"
+    }
+   ]
+  }
  },
  {
   "id": "CC-35-3",
@@ -370,7 +523,19 @@
   "quote": "Subsection (1) does not apply if the other person is doing something that they are required or authorized by law to do in the administration or enforcement of the law, unless the person who commits the act that constitutes the offence believes on reasonable grounds that the other person is acting unlawfully.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": {
+   "and": [
+    {
+     "hasFact": "otherActingUnderLawInAdministrationOrEnforcement"
+    },
+    {
+     "not": {
+      "hasFact": "beliefOnReasonableGroundsOtherActingUnlawfully"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CC-43",
@@ -388,7 +553,24 @@
   "quote": "Every schoolteacher, parent or person standing in the place of a parent is justified in using force by way of correction toward a pupil or child, as the case may be, who is under his care, if the force does not exceed what is reasonable under the circumstances.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "forceUsedByWayOfCorrection"
+      },
+      {
+       "hasFact": "forceTowardPupilOrChildUnderCare"
+      }
+     ]
+    },
+    {
+     "hasFact": "forceDoesNotExceedReasonable"
+    }
+   ]
+  }
  },
  {
   "id": "CC-45",
@@ -406,7 +588,24 @@
   "quote": "Every one is protected from criminal responsibility for performing a surgical operation on any person for the benefit of that person if (a) the operation is performed with reasonable care and skill; and (b) it is reasonable to perform the operation, having regard to the state of health of the person at the time the operation is performed and to all the circumstances of the case.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "operationForBenefitOfPerson"
+      },
+      {
+       "hasFact": "operationWithReasonableCareAndSkill"
+      }
+     ]
+    },
+    {
+     "hasFact": "reasonableToPerformOperation"
+    }
+   ]
+  }
  },
  {
   "id": "CC-46-4",
@@ -430,6 +629,9 @@
   "quote": "Where it is treason to conspire with any person, the act of conspiring is an overt act of treason.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccPdCond": {
+   "hasFact": "treasonToConspire"
+  }
  }
 ]

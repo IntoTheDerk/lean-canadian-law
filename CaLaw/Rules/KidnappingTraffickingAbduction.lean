@@ -25,7 +25,8 @@ def rule_CC_279_1 : Rule :=
     quote := "(1) Every person commits an offence who kidnaps a person with intent (a) to cause the person to be confined or imprisoned against the person’s will; (b) to cause the person to be unlawfully sent or transported out of Canada against the person’s will; or (c) to hold the person for ransom or to service against the person’s will.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .kidnapsPerson) (.or (.fact .intentToConfineOrImprisonAgainstWill) (.or (.fact .intentToUnlawfullySendOrTransportOutOfCanadaAgainstWill) (.fact .intentToHoldForRansomOrServiceAgainstWill)))) }
 
 def rule_CC_279_1_1_a : Rule :=
   { id := "CC-279-1.1-a",
@@ -39,7 +40,8 @@ def rule_CC_279_1_1_a : Rule :=
     quote := "(a) if a restricted firearm or prohibited firearm is used in the commission of the offence or if any firearm is used in the commission of the offence and the offence is committed for the benefit of, at the direction of, or in association with, a criminal organization, to imprisonment for life and to a minimum punishment of imprisonment for a term of (i) in the case of a first offence, five years, and (ii) in the case of a second or subsequent offence, seven years;",
     formula := none,
     amounts := [("minimum term of imprisonment, first offence, years", ⟨5, 1⟩), ("minimum term of imprisonment, second or subsequent offence, years", ⟨7, 1⟩)],
-    defLinks := ["CC-279-1.2", "CC-279-1.3"] }
+    defLinks := ["CC-279-1.2", "CC-279-1.3"],
+    ccKtaCond := some (.and (.fact .committedS279_1Kidnapping) (.or (.fact .restrictedOrProhibitedFirearmUsed) (.and (.fact .anyFirearmUsed) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg)))) }
 
 def rule_CC_279_1_1_a_1 : Rule :=
   { id := "CC-279-1.1-a.1",
@@ -53,7 +55,8 @@ def rule_CC_279_1_1_a_1 : Rule :=
     quote := "(a.1) in any other case where a firearm is used in the commission of the offence, to imprisonment for life and to a minimum punishment of imprisonment for a term of four years;",
     formula := none,
     amounts := [("minimum term of imprisonment, years", ⟨4, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .committedS279_1Kidnapping) (.and (.fact .anyFirearmUsed) (.and (.not (.fact .restrictedOrProhibitedFirearmUsed)) (.not (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg))))) }
 
 def rule_CC_279_1_1_a_2 : Rule :=
   { id := "CC-279-1.1-a.2",
@@ -67,7 +70,8 @@ def rule_CC_279_1_1_a_2 : Rule :=
     quote := "(a.2) if the person referred to in paragraph (1)(a), (b) or (c) is under 16 years of age, to imprisonment for life and, unless the person who commits the offence is a parent, guardian or person having the lawful care or charge of the person referred to in that paragraph, to a minimum punishment of imprisonment for a term of five years; and",
     formula := none,
     amounts := [("minimum term of imprisonment, years", ⟨5, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .committedS279_1Kidnapping) (.and (.victimAgeUnder 16) (.not (.fact .offenderIsParentGuardianOrLawfulCaregiverForS279)))) }
 
 def rule_CC_279_1_1_b : Rule :=
   { id := "CC-279-1.1-b",
@@ -81,7 +85,8 @@ def rule_CC_279_1_1_b : Rule :=
     quote := "(b) in any other case, to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .committedS279_1Kidnapping) (.and (.not (.fact .anyFirearmUsed)) (.and (.not (.fact .restrictedOrProhibitedFirearmUsed)) (.not (.victimAgeUnder 16))))) }
 
 def rule_CC_279_1_2 : Rule :=
   { id := "CC-279-1.2",
@@ -97,7 +102,8 @@ def rule_CC_279_1_2 : Rule :=
     quote := "In determining, for the purpose of paragraph (1.1)(a), whether a convicted person has committed a second or subsequent offence, if the person was earlier convicted of any of the following offences, that offence is to be considered as an earlier offence: (a) an offence under subsection (1); (b) an offence under subsection 85(1) or (2) or section 244 or 244.2; or (c) an offence under section 220, 236, 239, 272, 273, 279.1, 344 or 346 if a firearm was used in the commission of the offence. However, an earlier offence shall not be taken into account if 10 years have elapsed between the day on which the person was convicted of the earlier offence and the day on which the person was convicted of the offence for which sentence is being imposed, not taking into account any time in custody.",
     formula := none,
     amounts := [("lapse after which an earlier offence is not taken into account, years", ⟨10, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.or (.fact .earlierConvictionUnderS279_1) (.or (.fact .earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2) (.and (.fact .earlierConvictionUnderS220_236_239_272_273_279pt1_344_Or_346) (.fact .firearmUsedInEarlierPredicateOffence)))) (.yearsElapsedNonCustodyUnder 10)) }
 
 def rule_CC_279_1_21 : Rule :=
   { id := "CC-279-1.21",
@@ -111,7 +117,8 @@ def rule_CC_279_1_21 : Rule :=
     quote := "(1.21) In imposing a sentence under paragraph (1.1)(a.2), the court shall take into account the age and vulnerability of the victim.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.fact .courtImposingSentenceUnderS279_1_1_a_2) }
 
 def rule_CC_279_1_3 : Rule :=
   { id := "CC-279-1.3",
@@ -139,7 +146,8 @@ def rule_CC_279_2 : Rule :=
     quote := "(2) Every one who, without lawful authority, confines, imprisons or forcibly seizes another person is guilty of (a) an indictable offence and liable to imprisonment for a term not exceeding ten years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .confinesImprisonsOrForciblySeizesAnotherPerson) (.not (.fact .actsWithLawfulAuthority))) }
 
 def rule_CC_279_01_1_a : Rule :=
   { id := "CC-279.01-1-a",
@@ -153,7 +161,8 @@ def rule_CC_279_01_1_a : Rule :=
     quote := "(1) Every person who recruits, transports, transfers, receives, holds, conceals or harbours a person, or exercises control, direction or influence over the movements of a person, for the purpose of exploiting them or facilitating their exploitation is guilty of an indictable offence and liable (a) to imprisonment for life and to a minimum punishment of imprisonment for a term of five years if they kidnap, commit an aggravated assault or aggravated sexual assault against, or cause death to, the victim during the commission of the offence; or",
     formula := none,
     amounts := [("minimum term of imprisonment, years", ⟨5, 1⟩)],
-    defLinks := ["CC-279.04-1", "CC-279.04-3"] }
+    defLinks := ["CC-279.04-1", "CC-279.04-3"],
+    ccKtaCond := some (.and (.and (.fact .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements) (.fact .actsForPurposeOfExploitingOrFacilitatingExploitation)) (.or (.fact .kidnapsVictimDuringOffence) (.or (.fact .commitsAggravatedAssaultAgainstVictimDuringOffence) (.or (.fact .commitsAggravatedSexualAssaultAgainstVictimDuringOffence) (.fact .causesDeathToVictimDuringOffence))))) }
 
 def rule_CC_279_01_1_b : Rule :=
   { id := "CC-279.01-1-b",
@@ -167,7 +176,8 @@ def rule_CC_279_01_1_b : Rule :=
     quote := "(b) to imprisonment for a term of not more than 14 years and to a minimum punishment of imprisonment for a term of four years in any other case.",
     formula := none,
     amounts := [("minimum term of imprisonment, years", ⟨4, 1⟩)],
-    defLinks := ["CC-279.04-1", "CC-279.04-3"] }
+    defLinks := ["CC-279.04-1", "CC-279.04-3"],
+    ccKtaCond := some (.and (.and (.fact .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements) (.fact .actsForPurposeOfExploitingOrFacilitatingExploitation)) (.not (.or (.fact .kidnapsVictimDuringOffence) (.or (.fact .commitsAggravatedAssaultAgainstVictimDuringOffence) (.or (.fact .commitsAggravatedSexualAssaultAgainstVictimDuringOffence) (.fact .causesDeathToVictimDuringOffence)))))) }
 
 def rule_CC_279_01_2 : Rule :=
   { id := "CC-279.01-2",
@@ -195,7 +205,8 @@ def rule_CC_279_01_3 : Rule :=
     quote := "(3) For the purposes of subsections (1) and 279.011(1), evidence that a person who is not exploited lives with or is habitually in the company of a person who is exploited is, in the absence of evidence to the contrary, proof that the person exercises control, direction or influence over the movements of that person for the purpose of exploiting them or facilitating their exploitation.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-279.04-1", "CC-279.04-3"] }
+    defLinks := ["CC-279.04-1", "CC-279.04-3"],
+    ccKtaCond := some (.and (.fact .evidenceNonExploitedPersonLivesWithOrHabituallyInCompanyOfExploitedPerson) (.not (.fact .evidenceToTheContraryPresent))) }
 
 def rule_CC_279_011_1_a : Rule :=
   { id := "CC-279.011-1-a",
@@ -209,7 +220,8 @@ def rule_CC_279_011_1_a : Rule :=
     quote := "(1) Every person who recruits, transports, transfers, receives, holds, conceals or harbours a person under the age of eighteen years, or exercises control, direction or influence over the movements of a person under the age of eighteen years, for the purpose of exploiting them or facilitating their exploitation is guilty of an indictable offence and liable (a) to imprisonment for life and to a minimum punishment of imprisonment for a term of six years if they kidnap, commit an aggravated assault or aggravated sexual assault against, or cause death to, the victim during the commission of the offence; or",
     formula := none,
     amounts := [("minimum term of imprisonment, years", ⟨6, 1⟩)],
-    defLinks := ["CC-279.04-1", "CC-279.04-3"] }
+    defLinks := ["CC-279.04-1", "CC-279.04-3"],
+    ccKtaCond := some (.and (.and (.fact .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements) (.fact .actsForPurposeOfExploitingOrFacilitatingExploitation)) (.and (.victimAgeUnder 18) (.or (.fact .kidnapsVictimDuringOffence) (.or (.fact .commitsAggravatedAssaultAgainstVictimDuringOffence) (.or (.fact .commitsAggravatedSexualAssaultAgainstVictimDuringOffence) (.fact .causesDeathToVictimDuringOffence)))))) }
 
 def rule_CC_279_011_1_b : Rule :=
   { id := "CC-279.011-1-b",
@@ -223,7 +235,8 @@ def rule_CC_279_011_1_b : Rule :=
     quote := "(b) to imprisonment for a term of not more than fourteen years and to a minimum punishment of imprisonment for a term of five years, in any other case.",
     formula := none,
     amounts := [("minimum term of imprisonment, years", ⟨5, 1⟩)],
-    defLinks := ["CC-279.04-1", "CC-279.04-3"] }
+    defLinks := ["CC-279.04-1", "CC-279.04-3"],
+    ccKtaCond := some (.and (.and (.fact .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements) (.fact .actsForPurposeOfExploitingOrFacilitatingExploitation)) (.and (.victimAgeUnder 18) (.not (.or (.fact .kidnapsVictimDuringOffence) (.or (.fact .commitsAggravatedAssaultAgainstVictimDuringOffence) (.or (.fact .commitsAggravatedSexualAssaultAgainstVictimDuringOffence) (.fact .causesDeathToVictimDuringOffence))))))) }
 
 def rule_CC_279_011_2 : Rule :=
   { id := "CC-279.011-2",
@@ -251,7 +264,8 @@ def rule_CC_279_02_1 : Rule :=
     quote := "(1) Every person who receives a financial or other material benefit, knowing that it is obtained by or derived directly or indirectly from the commission of an offence under subsection 279.01(1), is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than 10 years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .receivesFinancialOrOtherMaterialBenefit) (.fact .knowsBenefitDerivedFromS279_01_1Offence)) }
 
 def rule_CC_279_02_2 : Rule :=
   { id := "CC-279.02-2",
@@ -265,7 +279,8 @@ def rule_CC_279_02_2 : Rule :=
     quote := "(2) Everyone who receives a financial or other material benefit, knowing that it is obtained by or derived directly or indirectly from the commission of an offence under subsection 279.011(1), is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years and to a minimum punishment of imprisonment for a term of two years.",
     formula := none,
     amounts := [("minimum term of imprisonment, years", ⟨2, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .receivesFinancialOrOtherMaterialBenefit) (.fact .knowsBenefitDerivedFromS279_011_1Offence)) }
 
 def rule_CC_279_03_1 : Rule :=
   { id := "CC-279.03-1",
@@ -279,7 +294,8 @@ def rule_CC_279_03_1 : Rule :=
     quote := "(1) Every person who, for the purpose of committing or facilitating an offence under subsection 279.01(1), conceals, removes, withholds or destroys any travel document that belongs to another person or any document that establishes or purports to establish another person’s identity or immigration status — whether or not the document is of Canadian origin or is authentic — is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument) (.fact .actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence)) }
 
 def rule_CC_279_03_2 : Rule :=
   { id := "CC-279.03-2",
@@ -293,7 +309,8 @@ def rule_CC_279_03_2 : Rule :=
     quote := "(2) Everyone who, for the purpose of committing or facilitating an offence under subsection 279.011(1), conceals, removes, withholds or destroys any travel document that belongs to another person or any document that establishes or purports to establish another person’s identity or immigration status — whether or not the document is of Canadian origin or is authentic — is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years and to a minimum punishment of imprisonment for a term of one year.",
     formula := none,
     amounts := [("minimum term of imprisonment, year", ⟨1, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument) (.fact .actsForPurposeOfCommittingOrFacilitatingS279_011_1Offence)) }
 
 def rule_CC_279_04_1 : Rule :=
   { id := "CC-279.04-1",
@@ -307,7 +324,8 @@ def rule_CC_279_04_1 : Rule :=
     quote := "(1) For the purposes of sections 279.01 to 279.03, a person exploits another person if they cause them to provide, or offer to provide, labour or a service by engaging in conduct that, in all the circumstances, could reasonably be expected to cause the other person to believe that their safety or the safety of a person known to them would be threatened if they failed to provide, or offer to provide, the labour or service.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-279.04-4"] }
+    defLinks := ["CC-279.04-4"],
+    ccKtaCond := some (.and (.fact .causesOtherPersonToProvideOrOfferLabourOrService) (.fact .conductCouldReasonablyCauseBeliefSafetyOfPersonOrKnownPersonThreatened)) }
 
 def rule_CC_279_04_2 : Rule :=
   { id := "CC-279.04-2",
@@ -321,7 +339,8 @@ def rule_CC_279_04_2 : Rule :=
     quote := "(2) In determining whether an accused exploits a complainant under subsection (1), the Court must consider all the circumstances, including the nature of the relationship between the accused and the complainant and all of the following facts with respect to which there is evidence:",
     formula := none,
     amounts := [],
-    defLinks := ["CC-279.04-1"] }
+    defLinks := ["CC-279.04-1"],
+    ccKtaCond := some (.fact .courtDeterminingWhetherAccusedExploitsComplainantUnderS279_04_1) }
 
 def rule_CC_279_04_3 : Rule :=
   { id := "CC-279.04-3",
@@ -335,7 +354,8 @@ def rule_CC_279_04_3 : Rule :=
     quote := "(3) For the purposes of sections 279.01 to 279.03, a person exploits another person if they cause them, by means of deception or the use or threat of force or of any other form of coercion, to have an organ or tissue removed.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .causesOtherPersonToHaveOrganOrTissueRemoved) (.or (.fact .byDeception) (.fact .byUseOrThreatOfForceOrOtherCoercion))) }
 
 def rule_CC_279_04_4 : Rule :=
   { id := "CC-279.04-4",
@@ -365,7 +385,8 @@ def rule_CC_279_1_1 : Rule :=
     quote := "(1) Everyone takes a person hostage who — with intent to induce any person, other than the hostage, or any group of persons or any state or international or intergovernmental organization to commit or cause to be committed any act or omission as a condition, whether express or implied, of the release of the hostage — (a) confines, imprisons, forcibly seizes or detains that person; and (b) in any manner utters, conveys or causes any person to receive a threat that the death of, or bodily harm to, the hostage will be caused or that the confinement, imprisonment or detention of the hostage will be continued.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .confinesImprisonsForciblySeizesOrDetainsAnotherPerson) (.and (.or (.fact .threatensDeathOrBodilyHarmToHostage) (.fact .threatensContinuedConfinementImprisonmentOrDetentionOfHostage)) (.fact .intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition))) }
 
 def rule_CC_279_1_2_a : Rule :=
   { id := "CC-279.1-2-a",
@@ -379,7 +400,8 @@ def rule_CC_279_1_2_a : Rule :=
     quote := "(2) Every person who takes a person hostage is guilty of an indictable offence and liable (a) if a restricted firearm or prohibited firearm is used in the commission of the offence or if any firearm is used in the commission of the offence and the offence is committed for the benefit of, at the direction of, or in association with, a criminal organization, to imprisonment for life and to a minimum punishment of imprisonment for a term of (i) in the case of a first offence, five years, and (ii) in the case of a second or subsequent offence, seven years;",
     formula := none,
     amounts := [("minimum term of imprisonment, first offence, years", ⟨5, 1⟩), ("minimum term of imprisonment, second or subsequent offence, years", ⟨7, 1⟩)],
-    defLinks := ["CC-279.1-1", "CC-279.1-2.1", "CC-279.1-2.2"] }
+    defLinks := ["CC-279.1-1", "CC-279.1-2.1", "CC-279.1-2.2"],
+    ccKtaCond := some (.and (.fact .takesPersonHostage) (.or (.fact .restrictedOrProhibitedFirearmUsed) (.and (.fact .anyFirearmUsed) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg)))) }
 
 def rule_CC_279_1_2_a_1 : Rule :=
   { id := "CC-279.1-2-a.1",
@@ -393,7 +415,8 @@ def rule_CC_279_1_2_a_1 : Rule :=
     quote := "(a.1) in any other case where a firearm is used in the commission of the offence, to imprisonment for life and to a minimum punishment of imprisonment for a term of four years; and",
     formula := none,
     amounts := [("minimum term of imprisonment, years", ⟨4, 1⟩)],
-    defLinks := ["CC-279.1-1"] }
+    defLinks := ["CC-279.1-1"],
+    ccKtaCond := some (.and (.fact .takesPersonHostage) (.and (.fact .anyFirearmUsed) (.and (.not (.fact .restrictedOrProhibitedFirearmUsed)) (.not (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg))))) }
 
 def rule_CC_279_1_2_b : Rule :=
   { id := "CC-279.1-2-b",
@@ -407,7 +430,8 @@ def rule_CC_279_1_2_b : Rule :=
     quote := "(b) in any other case, to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-279.1-1"] }
+    defLinks := ["CC-279.1-1"],
+    ccKtaCond := some (.and (.fact .takesPersonHostage) (.and (.not (.fact .anyFirearmUsed)) (.not (.fact .restrictedOrProhibitedFirearmUsed)))) }
 
 def rule_CC_279_1_2_1 : Rule :=
   { id := "CC-279.1-2.1",
@@ -423,7 +447,8 @@ def rule_CC_279_1_2_1 : Rule :=
     quote := "(2.1) In determining, for the purpose of paragraph (2)(a), whether a convicted person has committed a second or subsequent offence, if the person was earlier convicted of any of the following offences, that offence is to be considered as an earlier offence: (a) an offence under this section; (b) an offence under subsection 85(1) or (2) or section 244 or 244.2; or (c) an offence under section 220, 236, 239, 272 or 273, subsection 279(1) or section 344 or 346 if a firearm was used in the commission of the offence. However, an earlier offence shall not be taken into account if 10 years have elapsed between the day on which the person was convicted of the earlier offence and the day on which the person was convicted of the offence for which sentence is being imposed, not taking into account any time in custody.",
     formula := none,
     amounts := [("lapse after which an earlier offence is not taken into account, years", ⟨10, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.or (.fact .earlierConvictionUnderS279pt1) (.or (.fact .earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2) (.and (.fact .earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346) (.fact .firearmUsedInEarlierPredicateOffence)))) (.yearsElapsedNonCustodyUnder 10)) }
 
 def rule_CC_279_1_2_2 : Rule :=
   { id := "CC-279.1-2.2",
@@ -451,7 +476,8 @@ def rule_CC_280_1 : Rule :=
     quote := "(1) Every person who, without lawful authority, takes or causes to be taken a person under the age of 16 years out of the possession of and against the will of the parent or guardian of that person or of any other person who has the lawful care or charge of that person is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-280-2"] }
+    defLinks := ["CC-280-2"],
+    ccKtaCond := some (.and (.victimAgeUnder 16) (.and (.fact .takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver) (.and (.fact .takingIsAgainstWillOfParentGuardianOrCaregiver) (.not (.fact .actsWithLawfulAuthority))))) }
 
 def rule_CC_280_2 : Rule :=
   { id := "CC-280-2",
@@ -479,7 +505,8 @@ def rule_CC_281 : Rule :=
     quote := "Every person who, not being the parent, guardian or person having the lawful care or charge of a person under the age of 14 years, unlawfully takes, entices away, conceals, detains, receives or harbours that person with intent to deprive a parent or guardian, or any other person who has the lawful care or charge of that person, of the possession of that person is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than 10 years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-280-2"] }
+    defLinks := ["CC-280-2"],
+    ccKtaCond := some (.and (.not (.fact .offenderIsParentGuardianOrLawfulCaregiverS281To283)) (.and (.victimAgeUnder 14) (.and (.fact .unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild) (.fact .intentToDepriveParentGuardianOrCaregiverOfPossession)))) }
 
 def rule_CC_282_1 : Rule :=
   { id := "CC-282-1",
@@ -493,7 +520,8 @@ def rule_CC_282_1 : Rule :=
     quote := "(1) Every one who, being the parent, guardian or person having the lawful care or charge of a child under the age of 14 years, takes, entices away, conceals, detains, receives or harbours that child, in contravention of a custody order or a parenting order made by a court anywhere in Canada, with intent to deprive a parent or guardian, or any other person who has the lawful care or charge of that child, of the possession of that child is guilty of (a) an indictable offence and is liable to imprisonment for a term not exceeding ten years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-280-2"] }
+    defLinks := ["CC-280-2"],
+    ccKtaCond := some (.and (.fact .offenderIsParentGuardianOrLawfulCaregiverS281To283) (.and (.victimAgeUnder 14) (.and (.fact .takesEnticesConcealsDetainsReceivesOrHarboursChild) (.and (.fact .contravenesCanadianCustodyOrParentingOrder) (.fact .intentToDepriveParentGuardianOrCaregiverOfPossession))))) }
 
 def rule_CC_282_2 : Rule :=
   { id := "CC-282-2",
@@ -507,7 +535,8 @@ def rule_CC_282_2 : Rule :=
     quote := "(2) If a count charges an offence under subsection (1) and the offence is not proven only because the accused did not believe that there was a valid custody order or parenting order but the evidence does prove an offence under section 283, the accused may be convicted of an offence under that section.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .countChargesS282_1Offence) (.and (.fact .s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder) (.fact .evidenceProvesS283Offence))) }
 
 def rule_CC_283_1 : Rule :=
   { id := "CC-283-1",
@@ -521,7 +550,8 @@ def rule_CC_283_1 : Rule :=
     quote := "(1) Everyone who, being the parent, guardian or person having the lawful care or charge of a child under the age of 14 years, takes, entices away, conceals, detains, receives or harbours that child, whether or not there is an order referred to in subsection 282(1) in respect of the child , with intent to deprive a parent, guardian or any other person who has the lawful care or charge of that child, of the possession of that child, is guilty of (a) an indictable offence and is liable to imprisonment for a term not exceeding ten years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-280-2"] }
+    defLinks := ["CC-280-2"],
+    ccKtaCond := some (.and (.fact .offenderIsParentGuardianOrLawfulCaregiverS281To283) (.and (.victimAgeUnder 14) (.and (.fact .takesEnticesConcealsDetainsReceivesOrHarboursChild) (.fact .intentToDepriveParentGuardianOrCaregiverOfPossession)))) }
 
 def rule_CC_283_2 : Rule :=
   { id := "CC-283-2",
@@ -535,7 +565,8 @@ def rule_CC_283_2 : Rule :=
     quote := "(2) No proceedings may be commenced under subsection (1) without the consent of the Attorney General or counsel instructed by him for that purpose.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.fact .proceedingsToBeCommencedUnderS283_1) (.not (.fact .attorneyGeneralOrInstructedCounselConsented))) }
 
 def rule_CC_284 : Rule :=
   { id := "CC-284",
@@ -553,7 +584,8 @@ def rule_CC_284 : Rule :=
     quote := "No one shall be found guilty of an offence under sections 281 to 283 if he establishes that the taking, enticing away, concealing, detaining, receiving or harbouring of any young person was done with the consent of the parent, guardian or other person having the lawful possession, care or charge of that young person.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.or (.fact .chargedUnderS281) (.or (.fact .chargedUnderS282) (.fact .chargedUnderS283))) (.fact .accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver)) }
 
 def rule_CC_285 : Rule :=
   { id := "CC-285",
@@ -572,7 +604,8 @@ def rule_CC_285 : Rule :=
     quote := "No one shall be found guilty of an offence under sections 280 to 283 if the court is satisfied that the taking, enticing away, concealing, detaining, receiving or harbouring of any young person was necessary to protect the young person from danger of imminent harm or if the person charged with the offence was escaping from danger of imminent harm.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccKtaCond := some (.and (.or (.fact .chargedUnderS280) (.or (.fact .chargedUnderS281) (.or (.fact .chargedUnderS282) (.fact .chargedUnderS283)))) (.or (.fact .courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm) (.fact .accusedEscapingFromDangerOfImminentHarm))) }
 
 def rule_CC_286 : Rule :=
   { id := "CC-286",
@@ -609,5 +642,173 @@ theorem golden_earlier_offences_are_deemed_not_encoded : (edgeExists rules "CC-2
 theorem golden_exploitation_defined_once_for_trafficking : ([rule_CC_279_04_1, rule_CC_279_04_3, rule_CC_279_04_4].all (·.kind == .definition) && [rule_CC_279_01_1_a, rule_CC_279_01_1_b, rule_CC_279_011_1_a, rule_CC_279_011_1_b, rule_CC_279_01_3].all (fun r => r.defLinks == ["CC-279.04-1", "CC-279.04-3"]) && edgeExists rules "CC-279.04-4" "279.04(1)" .forGreaterCertainty && rule_CC_279_04_4.overrides.all (·.targetEncoded)) = true := by decide
 theorem golden_abduction_defences_reach_every_tier : (rule_CC_284.kind == .exemption && rule_CC_285.kind == .exemption && ["281", "282(1)", "283(1)"].all (fun t => edgeExists rules "CC-284" t .exception && edgeExists rules "CC-285" t .exception) && edgeExists rules "CC-285" "280(1)" .exception && !(edgeExists rules "CC-284" "280(1)" .exception) && rule_CC_284.overrides.length == 3 && rule_CC_285.overrides.length == 4 && rule_CC_284.overrides.all (·.targetEncoded) && rule_CC_285.overrides.all (·.targetEncoded) && rule_CC_286.kind == .definition) = true := by decide
 theorem golden_guardian_reaches_280_to_283 : (rule_CC_280_2.kind == .definition && [rule_CC_280_1, rule_CC_281, rule_CC_282_1, rule_CC_283_1].all (fun r => r.defLinks == ["CC-280-2"])) = true := by decide
+
+theorem lift_CC_279_1_pos_1 : evalRuleCcKtaCond rule_CC_279_1 { facts := [.intentToConfineOrImprisonAgainstWill, .kidnapsPerson] } = true := by decide
+theorem lift_CC_279_1_neg_2 : evalRuleCcKtaCond rule_CC_279_1 { facts := [.intentToConfineOrImprisonAgainstWill] } = false := by decide
+theorem lift_CC_279_1_pos_3 : evalRuleCcKtaCond rule_CC_279_1 { facts := [.intentToUnlawfullySendOrTransportOutOfCanadaAgainstWill, .kidnapsPerson] } = true := by decide
+theorem lift_CC_279_1_pos_4 : evalRuleCcKtaCond rule_CC_279_1 { facts := [.intentToHoldForRansomOrServiceAgainstWill, .kidnapsPerson] } = true := by decide
+theorem lift_CC_279_1_neg_5 : evalRuleCcKtaCond rule_CC_279_1 { facts := [.kidnapsPerson] } = false := by decide
+theorem lift_CC_279_1_1_a_pos_1 : evalRuleCcKtaCond rule_CC_279_1_1_a { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .committedS279_1Kidnapping, .restrictedOrProhibitedFirearmUsed] } = true := by decide
+theorem lift_CC_279_1_1_a_neg_2 : evalRuleCcKtaCond rule_CC_279_1_1_a { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed] } = false := by decide
+theorem lift_CC_279_1_1_a_neg_3 : evalRuleCcKtaCond rule_CC_279_1_1_a { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .committedS279_1Kidnapping] } = false := by decide
+theorem lift_CC_279_1_1_a_pos_4 : evalRuleCcKtaCond rule_CC_279_1_1_a { facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .committedS279_1Kidnapping] } = true := by decide
+theorem lift_CC_279_1_1_a_neg_5 : evalRuleCcKtaCond rule_CC_279_1_1_a { facts := [.anyFirearmUsed, .committedS279_1Kidnapping] } = false := by decide
+theorem lift_CC_279_1_1_a_1_pos_1 : evalRuleCcKtaCond rule_CC_279_1_1_a_1 { facts := [.anyFirearmUsed, .committedS279_1Kidnapping] } = true := by decide
+theorem lift_CC_279_1_1_a_1_neg_2 : evalRuleCcKtaCond rule_CC_279_1_1_a_1 { facts := [.anyFirearmUsed] } = false := by decide
+theorem lift_CC_279_1_1_a_1_neg_3 : evalRuleCcKtaCond rule_CC_279_1_1_a_1 { facts := [.anyFirearmUsed, .committedS279_1Kidnapping, .restrictedOrProhibitedFirearmUsed] } = false := by decide
+theorem lift_CC_279_1_1_a_1_neg_4 : evalRuleCcKtaCond rule_CC_279_1_1_a_1 { facts := [.committedS279_1Kidnapping] } = false := by decide
+theorem lift_CC_279_1_1_a_1_neg_5 : evalRuleCcKtaCond rule_CC_279_1_1_a_1 { facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .committedS279_1Kidnapping] } = false := by decide
+theorem lift_CC_279_1_1_a_2_pos_1 : evalRuleCcKtaCond rule_CC_279_1_1_a_2 { facts := [.committedS279_1Kidnapping], victimAgeYears := 15 } = true := by decide
+theorem lift_CC_279_1_1_a_2_neg_2 : evalRuleCcKtaCond rule_CC_279_1_1_a_2 { facts := [], victimAgeYears := 15 } = false := by decide
+theorem lift_CC_279_1_1_a_2_neg_3 : evalRuleCcKtaCond rule_CC_279_1_1_a_2 { facts := [.committedS279_1Kidnapping], victimAgeYears := 16 } = false := by decide
+theorem lift_CC_279_1_1_a_2_neg_4 : evalRuleCcKtaCond rule_CC_279_1_1_a_2 { facts := [.committedS279_1Kidnapping, .offenderIsParentGuardianOrLawfulCaregiverForS279], victimAgeYears := 15 } = false := by decide
+theorem lift_CC_279_1_1_b_pos_1 : evalRuleCcKtaCond rule_CC_279_1_1_b { facts := [.committedS279_1Kidnapping], victimAgeYears := 16 } = true := by decide
+theorem lift_CC_279_1_1_b_neg_2 : evalRuleCcKtaCond rule_CC_279_1_1_b { facts := [], victimAgeYears := 16 } = false := by decide
+theorem lift_CC_279_1_1_b_neg_3 : evalRuleCcKtaCond rule_CC_279_1_1_b { facts := [.committedS279_1Kidnapping], victimAgeYears := 15 } = false := by decide
+theorem lift_CC_279_1_1_b_neg_4 : evalRuleCcKtaCond rule_CC_279_1_1_b { facts := [.anyFirearmUsed, .committedS279_1Kidnapping], victimAgeYears := 16 } = false := by decide
+theorem lift_CC_279_1_1_b_neg_5 : evalRuleCcKtaCond rule_CC_279_1_1_b { facts := [.committedS279_1Kidnapping, .restrictedOrProhibitedFirearmUsed], victimAgeYears := 16 } = false := by decide
+theorem lift_CC_279_1_1_b_neg_6 : evalRuleCcKtaCond rule_CC_279_1_1_b { facts := [.committedS279_1Kidnapping, .offenderIsParentGuardianOrLawfulCaregiverForS279], victimAgeYears := 15 } = false := by decide
+theorem lift_CC_279_1_2_pos_1 : evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS279_1, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_279_1_2_neg_2 : evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 } = false := by decide
+theorem lift_CC_279_1_2_pos_3 : evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS220_236_239_272_273_279pt1_344_Or_346, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_279_1_2_neg_4 : evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS279_1, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 10 } = false := by decide
+theorem lift_CC_279_1_2_pos_5 : evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_279_1_2_neg_6 : evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS220_236_239_272_273_279pt1_344_Or_346], yearsElapsedNonCustody := 9 } = false := by decide
+theorem lift_CC_279_1_2_pos_7 : evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS279_1], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_279_1_2_pos_8 : evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_279_1_21_pos_1 : evalRuleCcKtaCond rule_CC_279_1_21 { facts := [.courtImposingSentenceUnderS279_1_1_a_2] } = true := by decide
+theorem lift_CC_279_1_21_neg_2 : evalRuleCcKtaCond rule_CC_279_1_21 { facts := [] } = false := by decide
+theorem lift_CC_279_2_pos_1 : evalRuleCcKtaCond rule_CC_279_2 { facts := [.confinesImprisonsOrForciblySeizesAnotherPerson] } = true := by decide
+theorem lift_CC_279_2_neg_2 : evalRuleCcKtaCond rule_CC_279_2 { facts := [] } = false := by decide
+theorem lift_CC_279_2_neg_3 : evalRuleCcKtaCond rule_CC_279_2 { facts := [.actsWithLawfulAuthority, .confinesImprisonsOrForciblySeizesAnotherPerson] } = false := by decide
+theorem lift_CC_279_01_1_a_pos_1 : evalRuleCcKtaCond rule_CC_279_01_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = true := by decide
+theorem lift_CC_279_01_1_a_neg_2 : evalRuleCcKtaCond rule_CC_279_01_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence] } = false := by decide
+theorem lift_CC_279_01_1_a_pos_3 : evalRuleCcKtaCond rule_CC_279_01_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedSexualAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = true := by decide
+theorem lift_CC_279_01_1_a_neg_4 : evalRuleCcKtaCond rule_CC_279_01_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = false := by decide
+theorem lift_CC_279_01_1_a_pos_5 : evalRuleCcKtaCond rule_CC_279_01_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = true := by decide
+theorem lift_CC_279_01_1_a_pos_6 : evalRuleCcKtaCond rule_CC_279_01_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .causesDeathToVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = true := by decide
+theorem lift_CC_279_01_1_a_neg_7 : evalRuleCcKtaCond rule_CC_279_01_1_a { facts := [.kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = false := by decide
+theorem lift_CC_279_01_1_b_pos_1 : evalRuleCcKtaCond rule_CC_279_01_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = true := by decide
+theorem lift_CC_279_01_1_b_neg_2 : evalRuleCcKtaCond rule_CC_279_01_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation] } = false := by decide
+theorem lift_CC_279_01_1_b_neg_3 : evalRuleCcKtaCond rule_CC_279_01_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedSexualAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = false := by decide
+theorem lift_CC_279_01_1_b_neg_4 : evalRuleCcKtaCond rule_CC_279_01_1_b { facts := [.recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = false := by decide
+theorem lift_CC_279_01_1_b_neg_5 : evalRuleCcKtaCond rule_CC_279_01_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = false := by decide
+theorem lift_CC_279_01_1_b_neg_6 : evalRuleCcKtaCond rule_CC_279_01_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = false := by decide
+theorem lift_CC_279_01_1_b_neg_7 : evalRuleCcKtaCond rule_CC_279_01_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .causesDeathToVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements] } = false := by decide
+theorem lift_CC_279_01_3_pos_1 : evalRuleCcKtaCond rule_CC_279_01_3 { facts := [.evidenceNonExploitedPersonLivesWithOrHabituallyInCompanyOfExploitedPerson] } = true := by decide
+theorem lift_CC_279_01_3_neg_2 : evalRuleCcKtaCond rule_CC_279_01_3 { facts := [] } = false := by decide
+theorem lift_CC_279_01_3_neg_3 : evalRuleCcKtaCond rule_CC_279_01_3 { facts := [.evidenceNonExploitedPersonLivesWithOrHabituallyInCompanyOfExploitedPerson, .evidenceToTheContraryPresent] } = false := by decide
+theorem lift_CC_279_011_1_a_pos_1 : evalRuleCcKtaCond rule_CC_279_011_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = true := by decide
+theorem lift_CC_279_011_1_a_neg_2 : evalRuleCcKtaCond rule_CC_279_011_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence], victimAgeYears := 17 } = false := by decide
+theorem lift_CC_279_011_1_a_pos_3 : evalRuleCcKtaCond rule_CC_279_011_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedSexualAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = true := by decide
+theorem lift_CC_279_011_1_a_neg_4 : evalRuleCcKtaCond rule_CC_279_011_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = false := by decide
+theorem lift_CC_279_011_1_a_neg_5 : evalRuleCcKtaCond rule_CC_279_011_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 18 } = false := by decide
+theorem lift_CC_279_011_1_a_pos_6 : evalRuleCcKtaCond rule_CC_279_011_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = true := by decide
+theorem lift_CC_279_011_1_a_pos_7 : evalRuleCcKtaCond rule_CC_279_011_1_a { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .causesDeathToVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = true := by decide
+theorem lift_CC_279_011_1_a_neg_8 : evalRuleCcKtaCond rule_CC_279_011_1_a { facts := [.kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = false := by decide
+theorem lift_CC_279_011_1_b_pos_1 : evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = true := by decide
+theorem lift_CC_279_011_1_b_neg_2 : evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation], victimAgeYears := 17 } = false := by decide
+theorem lift_CC_279_011_1_b_neg_3 : evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedSexualAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = false := by decide
+theorem lift_CC_279_011_1_b_neg_4 : evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 18 } = false := by decide
+theorem lift_CC_279_011_1_b_neg_5 : evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = false := by decide
+theorem lift_CC_279_011_1_b_neg_6 : evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .kidnapsVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = false := by decide
+theorem lift_CC_279_011_1_b_neg_7 : evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .commitsAggravatedAssaultAgainstVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = false := by decide
+theorem lift_CC_279_011_1_b_neg_8 : evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.actsForPurposeOfExploitingOrFacilitatingExploitation, .causesDeathToVictimDuringOffence, .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements], victimAgeYears := 17 } = false := by decide
+theorem lift_CC_279_02_1_pos_1 : evalRuleCcKtaCond rule_CC_279_02_1 { facts := [.knowsBenefitDerivedFromS279_01_1Offence, .receivesFinancialOrOtherMaterialBenefit] } = true := by decide
+theorem lift_CC_279_02_1_neg_2 : evalRuleCcKtaCond rule_CC_279_02_1 { facts := [.knowsBenefitDerivedFromS279_01_1Offence] } = false := by decide
+theorem lift_CC_279_02_1_neg_3 : evalRuleCcKtaCond rule_CC_279_02_1 { facts := [.receivesFinancialOrOtherMaterialBenefit] } = false := by decide
+theorem lift_CC_279_02_2_pos_1 : evalRuleCcKtaCond rule_CC_279_02_2 { facts := [.knowsBenefitDerivedFromS279_011_1Offence, .receivesFinancialOrOtherMaterialBenefit] } = true := by decide
+theorem lift_CC_279_02_2_neg_2 : evalRuleCcKtaCond rule_CC_279_02_2 { facts := [.knowsBenefitDerivedFromS279_011_1Offence] } = false := by decide
+theorem lift_CC_279_02_2_neg_3 : evalRuleCcKtaCond rule_CC_279_02_2 { facts := [.receivesFinancialOrOtherMaterialBenefit] } = false := by decide
+theorem lift_CC_279_03_1_pos_1 : evalRuleCcKtaCond rule_CC_279_03_1 { facts := [.actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence, .concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument] } = true := by decide
+theorem lift_CC_279_03_1_neg_2 : evalRuleCcKtaCond rule_CC_279_03_1 { facts := [.actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence] } = false := by decide
+theorem lift_CC_279_03_1_neg_3 : evalRuleCcKtaCond rule_CC_279_03_1 { facts := [.concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument] } = false := by decide
+theorem lift_CC_279_03_2_pos_1 : evalRuleCcKtaCond rule_CC_279_03_2 { facts := [.actsForPurposeOfCommittingOrFacilitatingS279_011_1Offence, .concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument] } = true := by decide
+theorem lift_CC_279_03_2_neg_2 : evalRuleCcKtaCond rule_CC_279_03_2 { facts := [.actsForPurposeOfCommittingOrFacilitatingS279_011_1Offence] } = false := by decide
+theorem lift_CC_279_03_2_neg_3 : evalRuleCcKtaCond rule_CC_279_03_2 { facts := [.concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument] } = false := by decide
+theorem lift_CC_279_04_1_pos_1 : evalRuleCcKtaCond rule_CC_279_04_1 { facts := [.causesOtherPersonToProvideOrOfferLabourOrService, .conductCouldReasonablyCauseBeliefSafetyOfPersonOrKnownPersonThreatened] } = true := by decide
+theorem lift_CC_279_04_1_neg_2 : evalRuleCcKtaCond rule_CC_279_04_1 { facts := [.conductCouldReasonablyCauseBeliefSafetyOfPersonOrKnownPersonThreatened] } = false := by decide
+theorem lift_CC_279_04_1_neg_3 : evalRuleCcKtaCond rule_CC_279_04_1 { facts := [.causesOtherPersonToProvideOrOfferLabourOrService] } = false := by decide
+theorem lift_CC_279_04_2_pos_1 : evalRuleCcKtaCond rule_CC_279_04_2 { facts := [.courtDeterminingWhetherAccusedExploitsComplainantUnderS279_04_1] } = true := by decide
+theorem lift_CC_279_04_2_neg_2 : evalRuleCcKtaCond rule_CC_279_04_2 { facts := [] } = false := by decide
+theorem lift_CC_279_04_3_pos_1 : evalRuleCcKtaCond rule_CC_279_04_3 { facts := [.byDeception, .causesOtherPersonToHaveOrganOrTissueRemoved] } = true := by decide
+theorem lift_CC_279_04_3_neg_2 : evalRuleCcKtaCond rule_CC_279_04_3 { facts := [.byDeception] } = false := by decide
+theorem lift_CC_279_04_3_pos_3 : evalRuleCcKtaCond rule_CC_279_04_3 { facts := [.byUseOrThreatOfForceOrOtherCoercion, .causesOtherPersonToHaveOrganOrTissueRemoved] } = true := by decide
+theorem lift_CC_279_04_3_neg_4 : evalRuleCcKtaCond rule_CC_279_04_3 { facts := [.causesOtherPersonToHaveOrganOrTissueRemoved] } = false := by decide
+theorem lift_CC_279_1_1_pos_1 : evalRuleCcKtaCond rule_CC_279_1_1 { facts := [.confinesImprisonsForciblySeizesOrDetainsAnotherPerson, .intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition, .threatensDeathOrBodilyHarmToHostage] } = true := by decide
+theorem lift_CC_279_1_1_neg_2 : evalRuleCcKtaCond rule_CC_279_1_1 { facts := [.intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition, .threatensDeathOrBodilyHarmToHostage] } = false := by decide
+theorem lift_CC_279_1_1_neg_3 : evalRuleCcKtaCond rule_CC_279_1_1 { facts := [.confinesImprisonsForciblySeizesOrDetainsAnotherPerson, .intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition] } = false := by decide
+theorem lift_CC_279_1_1_pos_4 : evalRuleCcKtaCond rule_CC_279_1_1 { facts := [.confinesImprisonsForciblySeizesOrDetainsAnotherPerson, .intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition, .threatensContinuedConfinementImprisonmentOrDetentionOfHostage] } = true := by decide
+theorem lift_CC_279_1_1_neg_5 : evalRuleCcKtaCond rule_CC_279_1_1 { facts := [.confinesImprisonsForciblySeizesOrDetainsAnotherPerson, .threatensDeathOrBodilyHarmToHostage] } = false := by decide
+theorem lift_CC_279_1_2_a_pos_1 : evalRuleCcKtaCond rule_CC_279_1_2_a { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed, .takesPersonHostage] } = true := by decide
+theorem lift_CC_279_1_2_a_neg_2 : evalRuleCcKtaCond rule_CC_279_1_2_a { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed] } = false := by decide
+theorem lift_CC_279_1_2_a_neg_3 : evalRuleCcKtaCond rule_CC_279_1_2_a { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .takesPersonHostage] } = false := by decide
+theorem lift_CC_279_1_2_a_pos_4 : evalRuleCcKtaCond rule_CC_279_1_2_a { facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .takesPersonHostage] } = true := by decide
+theorem lift_CC_279_1_2_a_neg_5 : evalRuleCcKtaCond rule_CC_279_1_2_a { facts := [.anyFirearmUsed, .takesPersonHostage] } = false := by decide
+theorem lift_CC_279_1_2_a_1_pos_1 : evalRuleCcKtaCond rule_CC_279_1_2_a_1 { facts := [.anyFirearmUsed, .takesPersonHostage] } = true := by decide
+theorem lift_CC_279_1_2_a_1_neg_2 : evalRuleCcKtaCond rule_CC_279_1_2_a_1 { facts := [.anyFirearmUsed] } = false := by decide
+theorem lift_CC_279_1_2_a_1_neg_3 : evalRuleCcKtaCond rule_CC_279_1_2_a_1 { facts := [.anyFirearmUsed, .restrictedOrProhibitedFirearmUsed, .takesPersonHostage] } = false := by decide
+theorem lift_CC_279_1_2_a_1_neg_4 : evalRuleCcKtaCond rule_CC_279_1_2_a_1 { facts := [.takesPersonHostage] } = false := by decide
+theorem lift_CC_279_1_2_a_1_neg_5 : evalRuleCcKtaCond rule_CC_279_1_2_a_1 { facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .takesPersonHostage] } = false := by decide
+theorem lift_CC_279_1_2_b_pos_1 : evalRuleCcKtaCond rule_CC_279_1_2_b { facts := [.takesPersonHostage] } = true := by decide
+theorem lift_CC_279_1_2_b_neg_2 : evalRuleCcKtaCond rule_CC_279_1_2_b { facts := [] } = false := by decide
+theorem lift_CC_279_1_2_b_neg_3 : evalRuleCcKtaCond rule_CC_279_1_2_b { facts := [.anyFirearmUsed, .takesPersonHostage] } = false := by decide
+theorem lift_CC_279_1_2_b_neg_4 : evalRuleCcKtaCond rule_CC_279_1_2_b { facts := [.restrictedOrProhibitedFirearmUsed, .takesPersonHostage] } = false := by decide
+theorem lift_CC_279_1_2_1_pos_1 : evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS279pt1, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_279_1_2_1_neg_2 : evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 } = false := by decide
+theorem lift_CC_279_1_2_1_pos_3 : evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_279_1_2_1_neg_4 : evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS279pt1, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 10 } = false := by decide
+theorem lift_CC_279_1_2_1_pos_5 : evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2, .firearmUsedInEarlierPredicateOffence], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_279_1_2_1_neg_6 : evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346], yearsElapsedNonCustody := 9 } = false := by decide
+theorem lift_CC_279_1_2_1_pos_7 : evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS279pt1], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_279_1_2_1_pos_8 : evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2], yearsElapsedNonCustody := 9 } = true := by decide
+theorem lift_CC_280_1_pos_1 : evalRuleCcKtaCond rule_CC_280_1 { facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 15 } = true := by decide
+theorem lift_CC_280_1_neg_2 : evalRuleCcKtaCond rule_CC_280_1 { facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 16 } = false := by decide
+theorem lift_CC_280_1_neg_3 : evalRuleCcKtaCond rule_CC_280_1 { facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver], victimAgeYears := 15 } = false := by decide
+theorem lift_CC_280_1_neg_4 : evalRuleCcKtaCond rule_CC_280_1 { facts := [.takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 15 } = false := by decide
+theorem lift_CC_280_1_neg_5 : evalRuleCcKtaCond rule_CC_280_1 { facts := [.actsWithLawfulAuthority, .takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 15 } = false := by decide
+theorem lift_CC_281_pos_1 : evalRuleCcKtaCond rule_CC_281 { facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = true := by decide
+theorem lift_CC_281_neg_2 : evalRuleCcKtaCond rule_CC_281 { facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_281_neg_3 : evalRuleCcKtaCond rule_CC_281 { facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_281_neg_4 : evalRuleCcKtaCond rule_CC_281 { facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 14 } = false := by decide
+theorem lift_CC_281_neg_5 : evalRuleCcKtaCond rule_CC_281 { facts := [.unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_282_1_pos_1 : evalRuleCcKtaCond rule_CC_282_1 { facts := [.contravenesCanadianCustodyOrParentingOrder, .intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = true := by decide
+theorem lift_CC_282_1_neg_2 : evalRuleCcKtaCond rule_CC_282_1 { facts := [.contravenesCanadianCustodyOrParentingOrder, .intentToDepriveParentGuardianOrCaregiverOfPossession, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_282_1_neg_3 : evalRuleCcKtaCond rule_CC_282_1 { facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_282_1_neg_4 : evalRuleCcKtaCond rule_CC_282_1 { facts := [.contravenesCanadianCustodyOrParentingOrder, .intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 14 } = false := by decide
+theorem lift_CC_282_1_neg_5 : evalRuleCcKtaCond rule_CC_282_1 { facts := [.contravenesCanadianCustodyOrParentingOrder, .intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_282_1_neg_6 : evalRuleCcKtaCond rule_CC_282_1 { facts := [.contravenesCanadianCustodyOrParentingOrder, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_282_2_pos_1 : evalRuleCcKtaCond rule_CC_282_2 { facts := [.countChargesS282_1Offence, .evidenceProvesS283Offence, .s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder] } = true := by decide
+theorem lift_CC_282_2_neg_2 : evalRuleCcKtaCond rule_CC_282_2 { facts := [.evidenceProvesS283Offence, .s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder] } = false := by decide
+theorem lift_CC_282_2_neg_3 : evalRuleCcKtaCond rule_CC_282_2 { facts := [.countChargesS282_1Offence, .evidenceProvesS283Offence] } = false := by decide
+theorem lift_CC_282_2_neg_4 : evalRuleCcKtaCond rule_CC_282_2 { facts := [.countChargesS282_1Offence, .s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder] } = false := by decide
+theorem lift_CC_283_1_pos_1 : evalRuleCcKtaCond rule_CC_283_1 { facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = true := by decide
+theorem lift_CC_283_1_neg_2 : evalRuleCcKtaCond rule_CC_283_1 { facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_283_1_neg_3 : evalRuleCcKtaCond rule_CC_283_1 { facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_283_1_neg_4 : evalRuleCcKtaCond rule_CC_283_1 { facts := [.intentToDepriveParentGuardianOrCaregiverOfPossession, .offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 14 } = false := by decide
+theorem lift_CC_283_1_neg_5 : evalRuleCcKtaCond rule_CC_283_1 { facts := [.offenderIsParentGuardianOrLawfulCaregiverS281To283, .takesEnticesConcealsDetainsReceivesOrHarboursChild], victimAgeYears := 13 } = false := by decide
+theorem lift_CC_283_2_pos_1 : evalRuleCcKtaCond rule_CC_283_2 { facts := [.proceedingsToBeCommencedUnderS283_1] } = true := by decide
+theorem lift_CC_283_2_neg_2 : evalRuleCcKtaCond rule_CC_283_2 { facts := [] } = false := by decide
+theorem lift_CC_283_2_neg_3 : evalRuleCcKtaCond rule_CC_283_2 { facts := [.attorneyGeneralOrInstructedCounselConsented, .proceedingsToBeCommencedUnderS283_1] } = false := by decide
+theorem lift_CC_284_pos_1 : evalRuleCcKtaCond rule_CC_284 { facts := [.accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver, .chargedUnderS281] } = true := by decide
+theorem lift_CC_284_neg_2 : evalRuleCcKtaCond rule_CC_284 { facts := [.accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver] } = false := by decide
+theorem lift_CC_284_pos_3 : evalRuleCcKtaCond rule_CC_284 { facts := [.accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver, .chargedUnderS282] } = true := by decide
+theorem lift_CC_284_pos_4 : evalRuleCcKtaCond rule_CC_284 { facts := [.accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver, .chargedUnderS283] } = true := by decide
+theorem lift_CC_284_neg_5 : evalRuleCcKtaCond rule_CC_284 { facts := [.chargedUnderS281] } = false := by decide
+theorem lift_CC_285_pos_1 : evalRuleCcKtaCond rule_CC_285 { facts := [.chargedUnderS280, .courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm] } = true := by decide
+theorem lift_CC_285_neg_2 : evalRuleCcKtaCond rule_CC_285 { facts := [.courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm] } = false := by decide
+theorem lift_CC_285_pos_3 : evalRuleCcKtaCond rule_CC_285 { facts := [.accusedEscapingFromDangerOfImminentHarm, .chargedUnderS282] } = true := by decide
+theorem lift_CC_285_pos_4 : evalRuleCcKtaCond rule_CC_285 { facts := [.chargedUnderS281, .courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm] } = true := by decide
+theorem lift_CC_285_pos_5 : evalRuleCcKtaCond rule_CC_285 { facts := [.chargedUnderS283, .courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm] } = true := by decide
+theorem lift_CC_285_neg_6 : evalRuleCcKtaCond rule_CC_285 { facts := [.chargedUnderS280] } = false := by decide
+
+theorem all_conditional_rules_lifted : (rules.filter (fun r => !r.conditions.isEmpty && r.ccKtaCond.isNone)).isEmpty = true := by decide
+theorem s279_1_1_kidnapping_tiers_disjointness_and_coverage : ∀ c : CcKtaCase, c.facts.contains .committedS279_1Kidnapping = true → !(evalRuleCcKtaCond rule_CC_279_1_1_a c && evalRuleCcKtaCond rule_CC_279_1_1_a_1 c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_1_a c && evalRuleCcKtaCond rule_CC_279_1_1_b c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_1_a_1 c && evalRuleCcKtaCond rule_CC_279_1_1_b c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_1_a_2 c && evalRuleCcKtaCond rule_CC_279_1_1_b c) ∧ ((evalRuleCcKtaCond rule_CC_279_1_1_a c || evalRuleCcKtaCond rule_CC_279_1_1_a_1 c || evalRuleCcKtaCond rule_CC_279_1_1_a_2 c || evalRuleCcKtaCond rule_CC_279_1_1_b c) = true ∨ (c.facts.contains .anyFirearmUsed = false ∧ c.facts.contains .restrictedOrProhibitedFirearmUsed = false ∧ decide (c.victimAgeYears < 16) = true ∧ c.facts.contains .offenderIsParentGuardianOrLawfulCaregiverForS279 = true)) := by intro c hk; dsimp only [evalRuleCcKtaCond, rule_CC_279_1_1_a, rule_CC_279_1_1_a_1, rule_CC_279_1_1_a_2, rule_CC_279_1_1_b, evalCcKtaCond]; rw [hk]; cases c.facts.contains .restrictedOrProhibitedFirearmUsed <;> cases c.facts.contains .anyFirearmUsed <;> cases c.facts.contains .committedForBenefitDirectionOrAssociationWithCriminalOrg <;> cases c.facts.contains .offenderIsParentGuardianOrLawfulCaregiverForS279 <;> cases decide (c.victimAgeYears < 16) <;> decide
+theorem s279_1_hostage_three_tiers_exact_partition : ∀ c : CcKtaCase, c.facts.contains .takesPersonHostage = true → !(evalRuleCcKtaCond rule_CC_279_1_2_a c && evalRuleCcKtaCond rule_CC_279_1_2_a_1 c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_2_a c && evalRuleCcKtaCond rule_CC_279_1_2_b c) ∧ !(evalRuleCcKtaCond rule_CC_279_1_2_a_1 c && evalRuleCcKtaCond rule_CC_279_1_2_b c) ∧ (evalRuleCcKtaCond rule_CC_279_1_2_a c || evalRuleCcKtaCond rule_CC_279_1_2_a_1 c || evalRuleCcKtaCond rule_CC_279_1_2_b c) = true := by intro c hh; dsimp only [evalRuleCcKtaCond, rule_CC_279_1_2_a, rule_CC_279_1_2_a_1, rule_CC_279_1_2_b, evalCcKtaCond]; rw [hh]; cases c.facts.contains .restrictedOrProhibitedFirearmUsed <;> cases c.facts.contains .anyFirearmUsed <;> cases c.facts.contains .committedForBenefitDirectionOrAssociationWithCriminalOrg <;> decide
+theorem s279_01_and_s279_011_trafficking_a_b_disjoint : ∀ c : CcKtaCase, !(evalRuleCcKtaCond rule_CC_279_01_1_a c && evalRuleCcKtaCond rule_CC_279_01_1_b c) ∧ !(evalRuleCcKtaCond rule_CC_279_011_1_a c && evalRuleCcKtaCond rule_CC_279_011_1_b c) := by intro c; dsimp only [evalRuleCcKtaCond, rule_CC_279_01_1_a, rule_CC_279_01_1_b, rule_CC_279_011_1_a, rule_CC_279_011_1_b, evalCcKtaCond]; cases c.facts.contains .recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements <;> cases c.facts.contains .actsForPurposeOfExploitingOrFacilitatingExploitation <;> cases c.facts.contains .kidnapsVictimDuringOffence <;> cases c.facts.contains .commitsAggravatedAssaultAgainstVictimDuringOffence <;> cases c.facts.contains .commitsAggravatedSexualAssaultAgainstVictimDuringOffence <;> cases c.facts.contains .causesDeathToVictimDuringOffence <;> cases decide (c.victimAgeYears < 18) <;> decide
+theorem s279_1_2_and_s279_1_2_1_ten_year_lapse_exact_boundaries : evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS279_1], yearsElapsedNonCustody := 9 } = true ∧ evalRuleCcKtaCond rule_CC_279_1_2 { facts := [.earlierConvictionUnderS279_1], yearsElapsedNonCustody := 10 } = false ∧ evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS279pt1], yearsElapsedNonCustody := 9 } = true ∧ evalRuleCcKtaCond rule_CC_279_1_2_1 { facts := [.earlierConvictionUnderS279pt1], yearsElapsedNonCustody := 10 } = false := by decide
+theorem age_boundaries_14_16_18_strict_less_than : evalRuleCcKtaCond rule_CC_281 { facts := [.unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild, .intentToDepriveParentGuardianOrCaregiverOfPossession], victimAgeYears := 13 } = true ∧ evalRuleCcKtaCond rule_CC_281 { facts := [.unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild, .intentToDepriveParentGuardianOrCaregiverOfPossession], victimAgeYears := 14 } = false ∧ evalRuleCcKtaCond rule_CC_280_1 { facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 15 } = true ∧ evalRuleCcKtaCond rule_CC_280_1 { facts := [.takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver, .takingIsAgainstWillOfParentGuardianOrCaregiver], victimAgeYears := 16 } = false ∧ evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements, .actsForPurposeOfExploitingOrFacilitatingExploitation], victimAgeYears := 17 } = true ∧ evalRuleCcKtaCond rule_CC_279_011_1_b { facts := [.recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements, .actsForPurposeOfExploitingOrFacilitatingExploitation], victimAgeYears := 18 } = false := by decide
+theorem s281_disjoint_from_parental_abduction_s282_s283 : ∀ c : CcKtaCase, !(evalRuleCcKtaCond rule_CC_281 c && evalRuleCcKtaCond rule_CC_282_1 c) ∧ !(evalRuleCcKtaCond rule_CC_281 c && evalRuleCcKtaCond rule_CC_283_1 c) := by intro c; dsimp only [evalRuleCcKtaCond, rule_CC_281, rule_CC_282_1, rule_CC_283_1, evalCcKtaCond]; cases c.facts.contains .offenderIsParentGuardianOrLawfulCaregiverS281To283 <;> simp
+theorem s282_1_implies_s283_1 : ∀ c : CcKtaCase, evalRuleCcKtaCond rule_CC_282_1 c = true → evalRuleCcKtaCond rule_CC_283_1 c = true := by intro c; dsimp only [evalRuleCcKtaCond, rule_CC_282_1, rule_CC_283_1, evalCcKtaCond]; cases c.facts.contains .offenderIsParentGuardianOrLawfulCaregiverS281To283 <;> cases decide (c.victimAgeYears < 14) <;> cases c.facts.contains .takesEnticesConcealsDetainsReceivesOrHarboursChild <;> cases c.facts.contains .contravenesCanadianCustodyOrParentingOrder <;> cases c.facts.contains .intentToDepriveParentGuardianOrCaregiverOfPossession <;> decide
 
 end CaLaw.Rules.KidnappingTraffickingAbduction

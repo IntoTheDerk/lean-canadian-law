@@ -264,6 +264,17 @@ Before a run, a packet is assembled mechanically, one per rule:
 - The block's stated source version and the not-checked menu
   (below).
 
+### Applicability preflight
+
+Independently reconstruct the applicable law for the target facts and period.
+Follow [the source protocol](law-sources.md). Check both languages of the
+instrument, provisions, definitions, overrides and dependencies against
+the pinned XML. Record the source pair, checking date, applicable interval,
+commencement, repeal, savings and transition evidence in the packet.
+Test both sides of effective boundaries. A repeal placeholder supplies no
+operative rule. An out-of-period rule fails review. Escalate missing or
+conflicting evidence and withhold affected current-law claims until resolved.
+
 ## Procedure
 
 1. Pin and state the source version. Refuse the run if the
@@ -386,8 +397,9 @@ in docs/rules-blocks.json:
   cross-family-judge, adversarial, adjudication, external.
 - `who`: agent role plus model family and version (never a
   credential; this project has no human sign-off).
-- `date` and `sourceVersion`: the consolidation date checked
-  against.
+- `date` records when this run examined the rules. `sourceVersion` records
+  the full Justice Canada commit and both consolidation dates. Preserve
+  the file digests, applicability window and evidence in the packet.
 - `scope`: rules and fields judged, or the sample design.
 - `found`: defects by field and class, with the fix record or
   the contestable-point link.

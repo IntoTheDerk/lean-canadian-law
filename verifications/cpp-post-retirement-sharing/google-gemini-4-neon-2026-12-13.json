@@ -1,0 +1,4040 @@
+{
+  "block": "cpp-post-retirement-sharing",
+  "act": "Canada Pension Plan (C-8)",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family blind bilingual judge: independent Google Gemini 4 Neon judging an Anthropic Claude / Muse Spark block from full Canada Pension Plan Body EN/FR packets and docs/rule-shape.md only (three blind sittings, zero exposure to prior runs or registry summaries).",
+  "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, three blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+  "model": "Google Gemini 4 Neon",
+  "date": "2026-12-13",
+  "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+  "scope": "77 of 77 rules, 616 of 616 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 77 rules (checkout 6d5088d).",
+  "summary": {
+    "rulesJudged": 77,
+    "rulesAllOk": 37,
+    "fieldsJudged": 616,
+    "ok": 559,
+    "wrong": 3,
+    "missing": 44,
+    "contestable": 10,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 63,
+      "divergeSharedMeaning": 12,
+      "divergeEscalate": 2
+    },
+    "gaps": 15,
+    "escalations": 2
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date (lims:pit-date 2024-12-17)"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cpp-post-retirement-sharing-rules.json --xml src-data/laws-lois-xml/eng/acts/C-8.xml",
+      "exit": 1,
+      "summary": "CPP-55p1-3 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ... cohabitation (3) for the purposes of this section, persons subject to a division of unadjusted pensionable earnings must have cohabited for...",
+      "unaccounted": [
+        "CPP-55p1-4 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...or which the unadjusted pensionable earnings of the persons subject to a division shall be divided, only those months during which the two p...",
+        "CPP-55p1-5 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...t (a) benefits are payable to or in respect of both persons subject to the division; and (b) the amount of both benefits decreased at the ti...",
+        "CPP-55p2-3 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ... minister (3) where (a) a written agreement between persons subject to a division under section 55 or 55.1 entered into on or after june 4, ...",
+        "CPP-55p2-4 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ... or paragraph 55.1(1)(b) or (c), notify each of the persons subject to the division, in the prescribed manner, of the periods of unadjusted ...",
+        "CPP-55p2-5 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...1, the base unadjusted pensionable earnings for each person subject to the division for the period of cohabitation attributable to base cont...",
+        "CPP-55p2-5p1 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ... additional unadjusted pensionable earnings for each person subject to the division for the period of cohabitation attributable to first add...",
+        "CPP-55p2-5p2 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ... additional unadjusted pensionable earnings for each person subject to the division for the period of cohabitation attributable to second ad...",
+        "CPP-55p2-7 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...n 55.1 is to be made for any month during which the persons subject to the division cohabited and for which either of them contributed to a ...",
+        "CPP-55p2-8 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...er section 55.1 for a period of cohabitation of the persons subject to the division is to be made (a) for a year in which the total base una...",
+        "CPP-55p2-8p1 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...er section 55.1 for a period of cohabitation of the persons subject to the division is to be made (a) for a year in which the total first ad...",
+        "CPP-55p2-8p2 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...er section 55.1 for a period of cohabitation of the persons subject to the division is to be made (a) for the period before which one of the...",
+        "CPP-55p2-10 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ... where there is a division under section 55.1, both persons subject to the division, or their respective estates, shall be notified in the p...",
+        "CPP-44-1G [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...pension would have been payable at the time the contributor is deemed to have become disabled if an application for a disability pension had...",
+        "CPP-44-1G [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...pension would have been payable at the time the contributor is deemed to have become disabled if a division of unadjusted pensionable earnin...",
+        "CPP-44-1G [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...benefit would have been payable at the time the contributor is deemed to have become disabled if an application for a disability pension or ...",
+        "CPP-44-1G [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...benefit would have been payable at the time the contributor is deemed to have become disabled if a division of unadjusted pensionable earnin...",
+        "CPP-44-1G [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...benefit would have been payable at the time the contributor is deemed to have become disabled if an application for a postretirement disabil...",
+        "CPP-44-1G [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...benefit would have been payable at the time the contributor is deemed to have become disabled if a division of unadjusted pensionable earnin...",
+        "CPP-65p1-4 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ... minister (4) where (a) a written agreement between persons subject to an assignment under this section entered into on or after june 4, 198...",
+        "CPP-65p1-11 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...a) and (b) (and in those paragraphs a reference to \"persons subject to a division\" shall be read as a reference to \"spouses or commonlaw par...",
+        "accounting: 77 rules, 21 unaccounted items"
+      ]
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py",
+      "exit": 0,
+      "summary": "design-rules: 77 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CPP-48-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Subsection 48(2) uses impersonal passive phrasing ('there may be deducted') and does not name the Minister, unlike sections 55(1)/(4)/(8); subsections 48(3) and 48(4) use the same passive calculation framing and carry actor 'the Act'.",
+          "anchor": "In calculating the average monthly pensionable earnings of a contributor in accordance with subsection (1) for the purpose of calculating or recalculating benefits payable for a month commencing on or after January 1, 1978, there may be deducted"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Omits exception/notwithstanding override edges for the carve-out 'calculated without regard to subsections (3) and (4)' targeting encoded provisions 48(3) and 48(4).",
+          "anchor": "calculated without regard to subsections (3) and (4)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on the child-rearing drop-out conditions, the basic contributory months floor, the 48/24/36-month disability and death/survivor deeming readings, and the exclusion of subsections (3) and (4).",
+        "frenchAnchor": "il peut être déduit, dans le but de calculer ou recalculer les prestations payables à l’égard d’un mois à compter du 1er janvier 1978"
+      },
+      "provision": "48(2)"
+    },
+    {
+      "rule": "CPP-48-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the post-65 end-of-period trigger, the lesser-of-two month count formula, and the lowest-aggregate earnings selection excluding months already deducted under s. 48(2).",
+        "frenchAnchor": "le nombre de mois compris dans cette période et postérieurs à ses soixante-cinq ans ou le nombre de mois par lequel le total excède le nombre de base des mois cotisables, en choisissant le moins élevé des deux chiffres"
+      },
+      "provision": "48(3)"
+    },
+    {
+      "rule": "CPP-48-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Subparagraph 48(4)(a)(i) contains a deeming rule directing that any fraction of a month be taken to be a complete month; no deeming override edge is encoded for it.",
+          "anchor": "if that per cent includes a fraction of a month, the fraction shall be taken to be a complete month"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN presents the 15%, 16%, and 17% date tiers inline in subparagraph (a)(i) while FR splits them into clauses (A), (B), and (C) with equivalent inclusive dates (Jan 1, 2012 to Dec 31, 2013; after Dec 31, 2013); both carry the exact same legal meaning.",
+        "frenchAnchor": "si la pension de retraite ou toute autre prestation devient payable, selon le cas :(A)à compter de tout mois précédant le 1er janvier 2012, quinze pour cent du nombre ainsi restant, toute fraction de mois étant comptée pour un mois entier"
+      },
+      "provision": "48(4)"
+    },
+    {
+      "rule": "CPP-48-5",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Subsection 48(5) does not gate whether another rule applies; it locks in the drop-out percentage already used under s. 48(4) for subsequent benefits calculated from the same average, making it a computation rule/override ('definition' or 'duty') rather than an 'applicationGate'.",
+          "anchor": "The percentage used in a calculation of the amount of average monthly pensionable earnings under subsection (4) is to be used in the calculation of other benefits based on that amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions is empty despite the triggering prerequisites that a deduction/calculation has been made under s. 48(4) (explicit in FR) and that another benefit is being calculated based on that same average monthly pensionable earnings.",
+          "anchor": "Lorsqu’une déduction a été faite en application du paragraphe (4), le calcul de toute autre prestation qui utilise la même moyenne mensuelle des gains ouvrant droit à pension est effectué au moyen du même pourcentage."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR explicitly states the triggering condition 'Lorsqu’une déduction a été faite en application du paragraphe (4)' ('where a deduction has been made under subsection (4)'), whereas EN refers simply to 'The percentage used in a calculation... under subsection (4)'. Under R. v. Daoust, the shared meaning is that once a s. 48(4) drop-out deduction has been calculated with a given percentage, other benefits using that same average must use that same percentage.",
+        "frenchAnchor": "Lorsqu’une déduction a été faite en application du paragraphe (4), le calcul de toute autre prestation qui utilise la même moyenne mensuelle des gains ouvrant droit à pension est effectué au moyen du même pourcentage."
+      },
+      "provision": "48(5)"
+    },
+    {
+      "rule": "CPP-53p3-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Inaccurately groups F with A to E as ratios for the five years before the year the contributor became a family allowance recipient; in fact A to E cover those five prior years, whereas F applies to the year in which the contributor became a family allowance recipient (either a previously attributed amount under s. 53.3, 0 if January, or min(1, G/[H × (M6/12)])). The statement also omits the definitions of M1–M6, Q (including the 36-month / 0.4 factor), R (floor of 36), and T.",
+          "anchor": "in the case where an amount has been previously attributed by this section for the year in which the contributor became a family allowance recipient with respect to the child, that amount"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Amounts is empty while formula is null, omitting explicit statutory constants and thresholds in s. 53.3(1): the 36-month threshold/floor in Q and R, the 0.4 factor in Q, the 12-month divisor/minuend in F and M1, the cap of 1 in F, and the 5-year lookback.",
+          "anchor": "if the sum of M1, M2, M3, M4, M5 and M6 is less than 36, the number determined by the formula[36 − (M1 + M2 + M3 + M4 + M5 + M6)] × 0.4"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In paragraph (a) of the description of F, EN says 'previously attributed by this section' while FR says 'tout montant attribué au cotisant en application du présent article' without 'préalablement' (previously). Under R. v. Daoust, the narrower EN meaning governs: an amount already/previously attributed under s. 53.3 for that year.",
+        "frenchAnchor": "tout montant attribué au cotisant en application du présent article pour l’année au cours de laquelle le cotisant est devenu bénéficiaire d’une allocation familiale relativement à cet enfant"
+      },
+      "provision": "53.3(1)"
+    },
+    {
+      "rule": "CPP-53p3-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The typed formula applies binary 'greater' to only two child variables (attributedAmountChildA, attributedAmountChildB), whereas s. 53.3(2) applies to any number of children greater than one; although the statement notes this two-child specialization, the typed formula does not model 3 or more children.",
+          "anchor": "If the contributor is a family allowance recipient with respect to more than one child in a year, an amount shall be attributed to the contributor for that year that is the greater of each amount determined under subsection (1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN uses 'the greater of each amount' and FR uses the superlative 'le plus élevé des montants'; both mean the maximum per-child amount calculated under s. 53.3(1) without regard to the other children.",
+        "frenchAnchor": "le plus élevé des montants calculés en application du paragraphe (1) relativement à chacun de ceux-ci — sans tenir compte des autres enfants — lui est attribué pour cette année."
+      },
+      "provision": "53.3(2)"
+    },
+    {
+      "rule": "CPP-53p3-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on prorating the Year's Basic Exemption by months in the year before the retirement pension becomes payable divided by 12; FR explicitly states 'à un cotisant', which is implicit in EN 'the contributor's basic exemption'.",
+        "frenchAnchor": "le montant de son exemption de base est égal à la proportion du montant de l’exemption de base de l’année que représente, par rapport à douze, le nombre de mois dans l’année qui précèdent le moment où sa pension de retraite lui devient payable."
+      },
+      "provision": "53.3(3)"
+    },
+    {
+      "rule": "CPP-53p3-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on prorating the s. 53.3(1) attributed amount by the number of months included in the contributor's first additional contributory period in that year divided by 12.",
+        "frenchAnchor": "le montant à attribuer à celui-ci est égal à la proportion du montant calculé en application de ce paragraphe que représente, par rapport à douze, le nombre de mois dans l’année qui sont inclus dans sa première période cotisable supplémentaire."
+      },
+      "provision": "53.3(4)"
+    },
+    {
+      "rule": "CPP-53p3-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the 5-year lookback window ('five years before the year in which they became a family allowance recipient'), which is a statutory numeric threshold not carried in the typed formula.",
+          "anchor": "if the contributor’s first additional contributory period begins in the five years before the year in which they became a family allowance recipient"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match exactly on the five-year lookback trigger and the YMPE proration formula A × (M ÷ 12) for descriptions A to E in s. 53.3(1).",
+        "frenchAnchor": "le maximum des gains annuels ouvrant droit à pension pour l’année au cours de laquelle sa première période cotisable supplémentaire commence est remplacé par la part proportionnelle déterminée par la formule suivante :A × (M ÷ 12)"
+      },
+      "provision": "53.3(5)"
+    },
+    {
+      "rule": "CPP-53p4-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Accurately summarizes A to E but omits the operative definitions of F (prior attribution, January zero, or min(1, G/[H × (M6/12)])), M1–M6 (including 12 − M6), R (greater of 36 and sum of M1–M6), and T (YAMPE minus YMPE), leaving key variables in the prose formula unexplained.",
+          "anchor": "Ris the greater of 36 and the sum of M1, M2, M3, M4, M5 and M6; andTis the difference between the Year’s Additional Maximum Pensionable Earnings and the Year’s Maximum Pensionable Earnings for the year for which the amount is to be attributed."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Amounts is empty while formula is null, omitting explicit statutory constants in s. 53.4(1): the 36-month floor in R, the 12-month divisor/minuend in F and M1, the cap of 1 in F, and the 5-year lookback.",
+          "anchor": "Ris the greater of 36 and the sum of M1, M2, M3, M4, M5 and M6"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "As in s. 53.3(1), paragraph (a) of F says 'previously attributed by this section' in EN vs 'tout montant attribué au cotisant en application du présent article' in FR (without 'préalablement'). Under R. v. Daoust, the narrower EN reading governs: an amount already/previously attributed under s. 53.4 for that year.",
+        "frenchAnchor": "tout montant attribué au cotisant en application du présent article pour l’année au cours de laquelle le cotisant est devenu bénéficiaire d’une allocation familiale relativement à cet enfant"
+      },
+      "provision": "53.4(1)"
+    },
+    {
+      "rule": "CPP-53p4-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The typed formula applies binary 'greater' to only two child variables, whereas s. 53.4(2) applies to any number of children greater than one; although documented in the statement, the formula does not model 3 or more children.",
+          "anchor": "If the contributor is a family allowance recipient with respect to more than one child in a year, an amount shall be attributed to the contributor for that year that is the greater of each amount determined under subsection (1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('greater of each amount') and FR ('le plus élevé des montants') agree on attributing the maximum per-child s. 53.4(1) amount without regard to the other children.",
+        "frenchAnchor": "le plus élevé des montants calculés en application du paragraphe (1) relativement à chacun de ceux-ci — sans tenir compte des autres enfants — lui est attribué pour cette année."
+      },
+      "provision": "53.4(2)"
+    },
+    {
+      "rule": "CPP-53p4-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on prorating the s. 53.4(1) attributed amount by months included in the second additional contributory period in that year divided by 12.",
+        "frenchAnchor": "le montant à attribuer à celui-ci est égal à la proportion du montant calculé en application de ce paragraphe que représente, par rapport à douze, le nombre de mois dans l’année qui sont inclus dans sa deuxième période cotisable supplémentaire."
+      },
+      "provision": "53.4(3)"
+    },
+    {
+      "rule": "CPP-53p4-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Amounts is empty while formula is null, omitting both the 5-year lookback window and the 12-month divisor in A × (M ÷ 12).",
+          "anchor": "if the contributor’s second additional contributory period begins in the five years before the year in which they became a family allowance recipient"
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Left as prose formula debt because of two parallel replacements, even though both paragraphs (a) and (b) use the exact same Expr-representable formula A × (M ÷ 12) typed in CPP-53p3-5 and could have been split into two rules with typed formulas.",
+          "anchor": "is replaced by the prorated portion determined by the formulaA × (M ÷ 12)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on the five-year lookback condition and both A × (M ÷ 12) proration formulas for YMPE and YAMPE.",
+        "frenchAnchor": "le maximum des gains annuels ouvrant droit à pension pour l’année au cours de laquelle sa deuxième période cotisable supplémentaire commence est remplacé par la part proportionnelle déterminée par la formule suivante :A × (M ÷ 12)"
+      },
+      "provision": "53.4(4)"
+    },
+    {
+      "rule": "CPP-53p5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('is to be replaced by that amount and that amount is considered to be') and FR ('est remplacé par ce montant, lequel est considéré comme étant') align completely.",
+        "frenchAnchor": "est remplacé par ce montant, lequel est considéré comme étant celui des premiers gains non ajustés supplémentaires ouvrant droit à pension du cotisant pour cette année."
+      },
+      "provision": "53.5"
+    },
+    {
+      "rule": "CPP-53p6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on replacing s. 53.2 second additional UPE with the s. 53.4 attributed amount and deeming it to be the contributor's second additional UPE for that year.",
+        "frenchAnchor": "est remplacé par ce montant, lequel est considéré comme étant celui des deuxièmes gains non ajustés supplémentaires ouvrant droit à pension du cotisant pour cette année."
+      },
+      "provision": "53.6"
+    },
+    {
+      "rule": "CPP-54",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Section 54 applies to a division under section 55 or section 55.1, but defLinks only links CPP-55-4 and omits the corresponding s. 55.1 / s. 55.2(5) base-division rule in this slice (compare CPP-54p1 and CPP-54p2, which link CPP-55p2-5p1 and CPP-55p2-5p2).",
+          "anchor": "for each year in which there is a division of base unadjusted pensionable earnings under section 55 or 55.1 and under a provincial pension plan."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('is to be adjusted for each year') and FR ('doit être ajusté tous les ans') match completely, including the references to s. 53, ss. 55 or 55.1, and a provincial pension plan.",
+        "frenchAnchor": "doit être ajusté tous les ans où est effectué un partage des gains non ajustés de base ouvrant droit à pension en vertu des articles 55 ou 55.1 et d’un régime provincial de pensions."
+      },
+      "provision": "54"
+    },
+    {
+      "rule": "CPP-54p1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on adjusting s. 53.1 first additional UPE for years of division under s. 55.1 and a provincial pension plan.",
+        "frenchAnchor": "doit être ajusté tous les ans où est effectué un partage de ces gains en vertu de l’article 55.1 et d’un régime provincial de pensions."
+      },
+      "provision": "54.1"
+    },
+    {
+      "rule": "CPP-54p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on adjusting s. 53.2 second additional UPE for years of division under s. 55.1 and a provincial pension plan.",
+        "frenchAnchor": "doit être ajusté tous les ans où est effectué un partage de ces gains en vertu de l’article 55.1 et d’un régime provincial de pensions."
+      },
+      "provision": "54.2"
+    },
+    {
+      "rule": "CPP-55-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The override phrase 'Subject to this section, subsections 55.2(2), (3) and (4) and section 55.3' omits any subjectTo edge for 'this section' (FR: 'des autres dispositions du présent article', which subordinates s. 55(1) to the rest of s. 55 such as ss. 55(2) and 55(6)), and narrows 'section 55.3' to only '55.3(1)'.",
+          "anchor": "Subject to this section, subsections 55.2(2), (3) and (4) and section 55.3"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR express the same rules with standard federal bijural phrasing ('estate or succession' / 'sa succession'; 'on or after January 1, 1978 and before January 1, 1987' / 'avant le 1er janvier 1987 sans l’avoir été avant le 1er janvier 1978'; written agreement to apply after 36 months).",
+        "frenchAnchor": "Sous réserve des autres dispositions du présent article, des paragraphes 55.2(2), (3) et (4) et de l’article 55.3, une demande écrite de partage des gains non ajustés ouvrant droit à pension d’ex-époux peut, dans les trente-six mois suivant la date d’un jugement accordant un divorce ou d’un jugement accordant la nullité d’un mariage, s’il est rendu avant le 1er janvier 1987 sans l’avoir été avant le 1er janvier 1978, être présentée au ministre"
+      },
+      "provision": "55(1)"
+    },
+    {
+      "rule": "CPP-55-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Paragraph (b) summary says 'preceding the registered date of the marriage or the judgment', collapsing 'the effective date of the judgment granting a divorce' into 'the judgment'; under divorce law a divorce judgment's rendering date and effective date can fall in different calendar years.",
+          "anchor": "the registered date of the marriage or the judgment of nullity or the effective date of the judgment granting a divorce"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph (c) contains two distinct deeming clauses (deemed cohabitation throughout the year of marriage, and deemed non-cohabitation at any time during the year of divorce or annulment), but only one deeming edge is encoded and its words quote only the first deeming.",
+          "anchor": "and shall be deemed not to have cohabited at any time during the year of divorce or of annulment of the marriage."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align across paragraphs (a), (b), and (c) on the 36-consecutive-month override, the preceding-year-end deeming dates (including 'prise d’effet du jugement accordant le divorce'), and the marriage-year/divorce-year cohabitation deemings.",
+        "frenchAnchor": "par dérogation aux alinéas b) et c), les ex-époux doivent avoir cohabité durant le mariage pendant au moins trente-six mois consécutifs avant qu’une demande visée au paragraphe (1) puisse être approuvée par le ministre"
+      },
+      "provision": "55(2)"
+    },
+    {
+      "rule": "CPP-55-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('in the prescribed manner') and FR ('de la manière prescrite par règlement') agree completely on restricting the divisible period to months of cohabitation during the marriage determined by regulation.",
+        "frenchAnchor": "Seuls les mois où les ex-époux ont cohabité durant le mariage sont pris en ligne de compte pour déterminer la période à laquelle s’applique le partage des gains non ajustés des ex-époux ouvrant droit à pension."
+      },
+      "provision": "55(3)"
+    },
+    {
+      "rule": "CPP-55-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on adding both former spouses' CPP-attributable UPE for the period of cohabitation (determined as in s. 78) and dividing and attributing them equally.",
+        "frenchAnchor": "l’addition des gains non ajustés ouvrant droit à pension afférents à des cotisations versées selon la présente loi et déterminés, de la même manière qu’est déterminé le total des gains visés à l’article 78, pour chaque ex-époux durant la période de cohabitation et, d’autre part, la division et l’attribution en parts égales à chaque ex-époux de ces gains non ajustés ouvrant droit à pension."
+      },
+      "provision": "55(4)"
+    },
+    {
+      "rule": "CPP-55-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN refers specifically to UPE 'attributed under subsection (4)', whereas FR writes more broadly 'attribués tant en vertu de la présente loi' ('under this Act'). In context of the shared chapeau ('un partage en vertu du paragraphe (4)'), R. v. Daoust yields the shared narrower meaning: UPE attributed under s. 55(4) plus UPE attributed under a provincial pension plan.",
+        "frenchAnchor": "correspond à l’ensemble des gains non ajustés ouvrant droit à pension qui lui sont attribués tant en vertu de la présente loi que d’un régime provincial de pensions."
+      },
+      "provision": "55(5)"
+    },
+    {
+      "rule": "CPP-55-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Paragraph (d) in the statement omits 'under this Act or a provincial pension plan', omitting that disability-excluded months under a provincial pension plan (e.g., QPP) are also barred from division.",
+          "anchor": "for any month that is excluded from the contributory period of one of the former spouses under this Act or a provincial pension plan by reason of disability."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions is empty even though s. 55(6)(a)–(d) sets out four distinct statutory triggers/periods in which division is prohibited.",
+          "anchor": "No division of unadjusted pensionable earnings for a period of cohabitation shall be made(a)where the total unadjusted pensionable earnings of the former spouses in a year does not exceed twice the Year’s Basic Exemption;"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the statutory multiplier 2 ('twice the Year's Basic Exemption' / 'le double de l'exemption de base de l'année') in paragraph (a).",
+          "anchor": "where the total unadjusted pensionable earnings of the former spouses in a year does not exceed twice the Year’s Basic Exemption;"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align across all four prohibited-division grounds (combined UPE not exceeding 2 × YBE, before age 18 or after age 70, retirement pension beneficiary period, and disability-excluded months under the Act or a provincial pension plan).",
+        "frenchAnchor": "Aucun partage des gains non ajustés ouvrant droit à pension pour une période de cohabitation n’est effectué :a)lorsque, pour une année, le total des gains de cette nature des ex-époux ne dépasse pas le double de l’exemption de base de l’année;"
+      },
+      "provision": "55(6)"
+    },
+    {
+      "rule": "CPP-55-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on recalculating and adjusting in-pay benefits under s. 45 subject to the s. 55 division, payable effective the month following receipt of the s. 55(1) application.",
+        "frenchAnchor": "calculé et ajusté conformément à l’article 45, compte tenu cependant du partage des gains non ajustés ouvrant droit à pension effectué en vertu du présent article, et la prestation ajustée est payable à compter du mois qui suit celui de la réception de la demande visée au paragraphe (1)."
+      },
+      "provision": "55(7)"
+    },
+    {
+      "rule": "CPP-55-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Subsection 55(8) both imposes a notification duty (on the Minister) and grants a right of appeal to the applicant, the former spouse, or the former spouse's estate; naming only 'the Minister' omits the actors holding the appeal right.",
+          "anchor": "where the applicant or the former spouse or the former spouse’s estate is dissatisfied with the division or the result thereof, the right of appeal as set out in this Part applies."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Overstates appeal standing as 'a person dissatisfied with the division or its result', whereas s. 55(8) restricts the right of appeal specifically to 'the applicant or the former spouse or the former spouse's estate'.",
+          "anchor": "where the applicant or the former spouse or the former spouse’s estate is dissatisfied with the division or the result thereof, the right of appeal as set out in this Part applies."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the condition triggering the right of appeal ('where the applicant or the former spouse or the former spouse’s estate is dissatisfied with the division or the result thereof').",
+          "anchor": "where the applicant or the former spouse or the former spouse’s estate is dissatisfied with the division or the result thereof, the right of appeal as set out in this Part applies."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN specifies 'the former spouse’s estate' whereas FR uses 'son ayant droit' (which can encompass a broader class of legal representatives/assigns than 'sa succession' used in s. 55(1)); EN also explicitly conditions appeal on being 'dissatisfied' while FR says 'peuvent en appeler'. Under R. v. Daoust, reading s. 55(8) together with s. 55(1) yields the shared narrower meaning: the estate/succession of a deceased former spouse.",
+        "frenchAnchor": "Tout requérant ainsi que l’ex-époux ou son ayant droit doivent être avisés de la manière prescrite par règlement, dès l’approbation par le ministre de toute demande de partage des gains non ajustés ouvrant droit à pension et peuvent en appeler du partage ou de son résultat, conformément à la présente partie."
+      },
+      "provision": "55(8)"
+    },
+    {
+      "rule": "CPP-55-9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR confer the same regulation-making power on the Governor in Council over deadlines, modalities/forms of making or withdrawing s. 55 applications, review/approval procedures, and required information and evidence.",
+        "frenchAnchor": "Le gouverneur en conseil peut, par règlement, fixer les délais et les modalités de présentation ou de retrait des demandes de partage des gains non ajustés ouvrant droit à pension"
+      },
+      "provision": "55(9)"
+    },
+    {
+      "rule": "CPP-55p1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The condition for paragraph (c) omits the statutory alternative in subparagraph (c)(i) that one of the former common-law partners died during the one-year separation period, making the encoded condition stricter than the Act.",
+          "anchor": "the former common-law partners have been living separate and apart for a period of one year or more, or one of the former common-law partners has died during that period"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The amounts list is empty despite four explicit statutory time thresholds/deadlines in s. 55.1(1): the 1-year separation period in (b)(i) and (c)(i), the 3-year post-death application limit in (b)(ii), and the 4-year application limit in (c)(ii).",
+          "anchor": "the spouses have been living separate and apart for a period of one year or more, and(ii)in the event of the death of one of the spouses after they have been living separate and apart for a period of one year or more, the application is made within three years after the death; and(c)in the case of common-law partners, following the approval by the Minister of an application made by or on behalf of either former common-law partner, by the estate or succession of one of those former common-law partners or by any person that may be prescribed, if(i)the former common-law partners have been living separate and apart for a period of one year or more, or one of the former common-law partners has died during that period, and(ii)the application is made within four years after the day on which the former common-law partners commenced to live separate and apart"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The chapeau 'Subject to this section and sections 55.2 and 55.3' is encoded with subjectTo edges only to 55.2(3) and 55.3(1), omitting encoded gating, discretionary, barring, and incapacity provisions in the same slice: 55.1(3), 55.1(5), 55.2(7), 55.2(8), 55.2(8.1), 55.2(8.2), and 55.3(2).",
+          "anchor": "Subject to this section and sections 55.2 and 55.3"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align across paragraphs (a), (b), and (c) on the mandatory division triggers, separation and death periods, and filing deadlines; EN 'estate or succession' corresponds bijurally to FR 'succession'.",
+        "frenchAnchor": "Sous réserve des autres dispositions du présent article et des articles 55.2 et 55.3, il doit y avoir partage des gains non ajustés ouvrant droit à pension dans les circonstances suivantes"
+      },
+      "provision": "55.1(1)"
+    },
+    {
+      "rule": "CPP-55p1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement summarizes subparagraph (b)(i) only as incapacity to form or have the intention to live separate and apart, omitting the second statutory alternative of becoming incapable of continuing to live separate and apart of the person's own volition.",
+          "anchor": "by reason only that either person has become incapable of forming or having an intention to continue to live separate and apart or of continuing to live separate and apart of the person’s own volition"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the deeming of separation, the two incapacity non-interruption grounds, and the 90-day reconciliation resumption cap; FR 'effectivement l’intention de vivre ainsi' aligns substantively with EN 'had the intention to live separate and apart from the other'.",
+        "frenchAnchor": "les personnes visées par le partage des gains non ajustés ouvrant droit à pension sont réputées avoir vécu séparément pendant toute période de vie séparée au cours de laquelle l’une d’elles avait effectivement l’intention de vivre ainsi"
+      },
+      "provision": "55.1(2)"
+    },
+    {
+      "rule": "CPP-55p1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions impose the same one-year continuous cohabitation prerequisite for a s. 55.1 division and delegate its meaning/determination to regulations ('determined in a manner prescribed by regulation' / 'au sens que lui donnent les règlements').",
+        "frenchAnchor": "Pour l’application du présent article, il faut, pour qu’ait lieu un partage des gains non ajustés ouvrant droit à pension, que les personnes visées par le partage aient cohabité pendant une période continue d’au moins un an"
+      },
+      "provision": "55.1(3)"
+    },
+    {
+      "rule": "CPP-55p1-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree verbatim in substance that only months of cohabitation are considered in determining the division period and that those months are determined in the prescribed manner.",
+        "frenchAnchor": "Seuls les mois où les personnes visées par le partage ont cohabité sont pris en considération pour déterminer la période à laquelle s’applique le partage des gains non ajustés ouvrant droit à pension de ces personnes"
+      },
+      "provision": "55.1(4)"
+    },
+    {
+      "rule": "CPP-55p1-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions capture paragraphs (a) and (b) but omit the chapeau temporal limitation that refusal must occur before the division is made and cancellation within the prescribed period after the division is made (as well as the Minister's satisfaction requirement).",
+          "anchor": "Before a division of unadjusted pensionable earnings is made under this section, or within the prescribed period after such a division is made, the Minister may refuse to make the division or may cancel the division, as the case may be, if the Minister is satisfied that"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align on the timing window, the discretionary refusal/cancellation power, and both substantive conditions (benefits payable to or in respect of both persons and actual or prospective decrease of both benefits).",
+        "frenchAnchor": "Avant qu’ait lieu, en application du présent article, un partage des gains non ajustés ouvrant droit à pension, ou encore au cours de la période prescrite après qu’a eu lieu un tel partage, le ministre peut refuser d’effectuer ce partage, comme il peut l’annuler, selon le cas"
+      },
+      "provision": "55.1(5)"
+    },
+    {
+      "rule": "CPP-55p2-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'written agreement ... are not binding on the Minister' and FR 'contrat écrit ... sont sans effet quant au ministre' express the identical rule under Canadian bijural drafting, both carving out s. 55.2(3) and applying on or after June 4, 1986.",
+        "frenchAnchor": "Sauf selon ce qui est prévu au paragraphe (3), sont sans effet quant au ministre en ce qui concerne le partage, en application de l’article 55 ou 55.1, des gains non ajustés ouvrant droit à pension, les dispositions d’un contrat écrit"
+      },
+      "provision": "55.2(2)"
+    },
+    {
+      "rule": "CPP-55p2-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list omits two statutory requirements of paragraph (a): that the agreement must be a written agreement and that it must have been entered into on or after June 4, 1986.",
+          "anchor": "a written agreement between persons subject to a division under section 55 or 55.1 entered into on or after June 4, 1986 contains a provision that expressly mentions this Act"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match across all four cumulative conditions (a)–(d) and the mandatory prohibition on making a division ('shall not make a division' / 'n’effectue pas le partage').",
+        "frenchAnchor": "Dans les cas où les conditions ci-après sont réunies, le ministre est lié par la disposition visée à l’alinéa a) et n’effectue pas le partage en application de l’article 55 ou 55.1"
+      },
+      "provision": "55.2(3)"
+    },
+    {
+      "rule": "CPP-55p2-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list is empty, omitting the statutory triggers that activate the Minister's notification duty: being informed of a divorce or nullity judgment or receiving an application under s. 55 or s. 55.1(1)(b) or (c).",
+          "anchor": "after being informed of a judgment granting a divorce or a judgment of nullity of a marriage or after receiving an application under section 55 or paragraph 55.1(1)(b) or (c)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN uses plural 'the periods' while FR uses singular 'la période', a non-substantive grammatical number difference reconciled by s. 33(2) of the Interpretation Act; all triggers and notice duties agree.",
+        "frenchAnchor": "le ministre donne à chacune des personnes visées par le partage, en la manière prescrite, un avis de la période pour laquelle il y aura partage des gains non ajustés ouvrant droit à pension"
+      },
+      "provision": "55.2(4)"
+    },
+    {
+      "rule": "CPP-55p2-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on adding each person's base unadjusted pensionable earnings for the cohabitation period (determined as in s. 78), dividing equally, and attributing half to each person.",
+        "frenchAnchor": "il y a addition des gains non ajustés de base ouvrant droit à pension de chacune des personnes visées par le partage pour la période de cohabitation se rapportant à des cotisations de base versées selon la présente loi"
+      },
+      "provision": "55.2(5)"
+    },
+    {
+      "rule": "CPP-55p2-5p1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN opens broadly ('If there is a division under section 55.1') while FR narrows the trigger to a division of first additional UPE ('Dans les cas où il y a partage en application de l’article 55.1 des premiers gains non ajustés supplémentaires ouvrant droit à pension'). Under R. v. Daoust, the narrower FR meaning is the shared meaning and harmonizes with tier-specific bars in ss. 55.2(8)–(8.2).",
+        "frenchAnchor": "Dans les cas où il y a partage en application de l’article 55.1 des premiers gains non ajustés supplémentaires ouvrant droit à pension"
+      },
+      "provision": "55.2(5.1)"
+    },
+    {
+      "rule": "CPP-55p2-5p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "As in s. 55.2(5.1), EN opens broadly ('If there is a division under section 55.1') while FR specifies a division of second additional UPE ('des deuxièmes gains non ajustés supplémentaires ouvrant droit à pension'). Under R. v. Daoust, the narrower FR reading is the shared meaning and harmonizes with the tier-specific exclusions in ss. 55.2(8)–(8.2).",
+        "frenchAnchor": "Dans les cas où il y a partage en application de l’article 55.1 des deuxièmes gains non ajustés supplémentaires ouvrant droit à pension"
+      },
+      "provision": "55.2(5.2)"
+    },
+    {
+      "rule": "CPP-55p2-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('the aggregate of') and FR ('la somme de') agree completely on summing base UPE attributed under s. 55.2(5) and under a provincial pension plan for a year of division.",
+        "frenchAnchor": "le total des gains non ajustés de base ouvrant droit à pension d’un cotisant pour une année de partage est la somme de ses gains non ajustés de base ouvrant droit à pension attribués en application du paragraphe (5)"
+      },
+      "provision": "55.2(6)"
+    },
+    {
+      "rule": "CPP-55p2-6p1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on summing first additional UPE attributed under s. 55.2(5.1) and under a provincial pension plan for benefit calculation and payment.",
+        "frenchAnchor": "le total des premiers gains non ajustés supplémentaires ouvrant droit à pension d’un cotisant pour une année de partage est la somme de ses premiers gains non ajustés supplémentaires ouvrant droit à pension attribués en application du paragraphe (5.1)"
+      },
+      "provision": "55.2(6.1)"
+    },
+    {
+      "rule": "CPP-55p2-6p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on summing second additional UPE attributed under s. 55.2(5.2) and under a provincial pension plan for benefit calculation and payment.",
+        "frenchAnchor": "le total des deuxièmes gains non ajustés supplémentaires ouvrant droit à pension d’un cotisant pour une année de partage est la somme de ses deuxièmes gains non ajustés supplémentaires ouvrant droit à pension attribués en application du paragraphe (5.2)"
+      },
+      "provision": "55.2(6.2)"
+    },
+    {
+      "rule": "CPP-55p2-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list is empty, omitting both the trigger condition (a cohabitation month for which either person contributed to a provincial pension plan) and the internal 'unless' carve-out where provincial-plan UPE are divided in a substantially similar manner.",
+          "anchor": "unless the unadjusted pensionable earnings attributed to the persons under the provincial pension plan are divided for that month in a manner substantially similar to that described in this section and section 55.1"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'either of them contributed' corresponds to the explicit inclusive FR wording 'l’une ou l’autre de ces personnes, ou les deux, ont versé des cotisations'; both versions express the same prohibition and substantially-similar-division carve-out.",
+        "frenchAnchor": "Il n’y a pas lieu de partager des gains non ajustés ouvrant droit à pension en application de l’article 55.1 pour un mois au cours duquel les personnes visées par le partage ont cohabité"
+      },
+      "provision": "55.2(7)"
+    },
+    {
+      "rule": "CPP-55p2-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Paragraph (d) in the statement omits 'under this Act or a provincial pension plan', omitting that disability-excluded months under a provincial pension plan also bar division of base UPE.",
+          "anchor": "for any month that is excluded from the contributory period of one of the persons under this Act or a provincial pension plan by reason of disability."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list is empty despite four explicit statutory prohibition triggers in paragraphs (a) through (d).",
+          "anchor": "(a)for a year in which the total base unadjusted pensionable earnings of the persons do not exceed twice the Year’s Basic Exemption;(b)for the period before which one of the persons reached eighteen years of age or after which one of the persons reached seventy years of age;(c)for the period in which one of the persons was a beneficiary of a retirement pension under this Act or under a provincial pension plan; and(d)for any month that is excluded from the contributory period of one of the persons under this Act or a provincial pension plan by reason of disability."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The amounts list captures ages 18 and 70 but omits the statutory threshold multiplier 'twice' (2x) the Year's Basic Exemption in paragraph (a).",
+          "anchor": "for a year in which the total base unadjusted pensionable earnings of the persons do not exceed twice the Year’s Basic Exemption"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree across all four base-UPE division bars (2x Year's Basic Exemption, under 18 / over 70, retirement pension beneficiary, and disability-excluded months under CPP or a provincial pension plan).",
+        "frenchAnchor": "Il n’est effectué, en ce qui concerne une période de cohabitation de personnes visées par le partage, aucun partage des gains non ajustés de base ouvrant droit à pension en application de l’article 55.1"
+      },
+      "provision": "55.2(8)"
+    },
+    {
+      "rule": "CPP-55p2-8p1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list is empty despite three explicit statutory prohibition triggers in paragraphs (a) through (c).",
+          "anchor": "(a)for a year in which the total first additional unadjusted pensionable earnings of the persons do not exceed twice the Year’s Basic Exemption;(b)for the period before which one of the persons reached 18 years of age or after which one of the persons reached 70 years of age; and(c)for the period in which one of the persons was a beneficiary of a retirement pension under this Act or under a provincial pension plan."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The amounts list captures ages 18 and 70 but omits the statutory threshold multiplier 'twice' (2x) the Year's Basic Exemption in paragraph (a).",
+          "anchor": "for a year in which the total first additional unadjusted pensionable earnings of the persons do not exceed twice the Year’s Basic Exemption"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree across all three first-additional-UPE division bars (2x Year's Basic Exemption, ages 18 and 70, and retirement pension beneficiary).",
+        "frenchAnchor": "Il n’est effectué, en ce qui concerne une période de cohabitation de personnes visées par le partage, aucun partage des premiers gains non ajustés supplémentaires ouvrant droit à pension en application de l’article 55.1"
+      },
+      "provision": "55.2(8.1)"
+    },
+    {
+      "rule": "CPP-55p2-8p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list is empty despite the two explicit statutory prohibition triggers in paragraphs (a) and (b).",
+          "anchor": "(a)for the period before which one of the persons reached 18 years of age or after which one of the persons reached 70 years of age; and(b)for the period in which one of the persons was a beneficiary of a retirement pension under this Act or under a provincial pension plan."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on both second-additional-UPE division bars (ages 18 and 70, and retirement pension beneficiary) and on the absence of any Year's Basic Exemption bar.",
+        "frenchAnchor": "Il n’est effectué, en ce qui concerne une période de cohabitation de personnes visées par le partage, aucun partage des deuxièmes gains non ajustés supplémentaires ouvrant droit à pension en application de l’article 55.1"
+      },
+      "provision": "55.2(8.2)"
+    },
+    {
+      "rule": "CPP-55p2-9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The phrase 'but subject to the division' is given a subjectTo edge only to 55.2(5), omitting subjectTo edges to the encoded additional-tier division rules 55.2(5.1) and 55.2(5.2) even though the edge note itself states that subsections 55.2(5) to (5.2) effect the division.",
+          "anchor": "but subject to the division"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'but subject to the division' and FR 'mais compte tenu de ce partage' carry the same legal effect, and both versions align on the recalculation under ss. 46 and 45(2), the effective payment month, and the non-retroactivity bar.",
+        "frenchAnchor": "le montant de base de la prestation est calculé et ajusté conformément à l’article 46, de même qu’ajusté conformément au paragraphe 45(2), mais compte tenu de ce partage"
+      },
+      "provision": "55.2(9)"
+    },
+    {
+      "rule": "CPP-55p2-10",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN refers to 'their respective estates' while FR uses the broader civil-law phrase 'leurs ayants droit' (successors/assigns/legal representatives), and FR adds immediacy ('Dès qu’il y a partage' vs EN 'Where there is a division'). Under R. v. Daoust, the shared meaning covers the estate/legal representatives succeeding a deceased party upon a s. 55.1 division.",
+        "frenchAnchor": "Dès qu’il y a partage en application de l’article 55.1, les personnes visées par le partage, ou leurs ayants droit, en sont avisées de la manière prescrite."
+      },
+      "provision": "55.2(10)"
+    },
+    {
+      "rule": "CPP-55p2-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align across all three paragraphs (a)–(c) of the Governor in Council's regulation-making power for s. 55.1 divisions.",
+        "frenchAnchor": "Le gouverneur en conseil peut, par règlement :a)fixer les délais et les modalités de présentation ou de retrait des demandes de partage des gains non ajustés ouvrant droit à pension"
+      },
+      "provision": "55.2(11)"
+    },
+    {
+      "rule": "CPP-55p3-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Missing defLink to CPP-55p3-3 (s. 55.3(3)), which expressly defines 'a period of incapacity' for the purposes of subsections 55.3(1) and (2).",
+          "anchor": "in the month that the Minister considers the person’s last relevant period of incapacity to have commenced"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "For s. 55.1(1)(a) divorces/nullities, EN requires incapacity to form or express an intention 'to provide the information to the Minister' (prescribed information), whereas FR requires incapacity 'd’informer le ministre du jugement visé à l’alinéa 55.1(1)a)' (to inform the Minister of the judgment). Because informing of the judgment and providing prescribed information are distinct statutory elements in s. 55.1(1)(a) rather than a broad/narrow pair, no pure subset shared meaning resolves the divergence under R. v. Daoust.",
+        "frenchAnchor": "la personne n’avait pas la capacité de former ou d’exprimer l’intention de faire une demande de partage des gains non ajustés ouvrant droit à pension ou d’informer le ministre du jugement visé à l’alinéa 55.1(1)a)"
+      },
+      "provision": "55.3(1)"
+    },
+    {
+      "rule": "CPP-55p3-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list omits the chapeau triggering prerequisites (that the application is made under s. 55(1) or s. 55.1(1)(b)/(c) or prescribed information is received under s. 55.1(1)(a), and that the Minister is satisfied on evidence provided by or on behalf of a person subject to the division).",
+          "anchor": "Where an application for a division of unadjusted pensionable earnings is made under subsection 55(1) or paragraph 55.1(1)(b) or (c) or the Minister receives the prescribed information referred to in paragraph 55.1(1)(a) and the Minister is satisfied, on the basis of evidence provided by or on behalf of a person subject to the division"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The amounts list captures 12 months and 30 days but omits the 1-month deadline cap ('not more than one month after the month in which the person had ceased to be so incapable') in subparagraph (c)(ii).",
+          "anchor": "where the period referred to in subparagraph (i) comprises fewer than thirty days, not more than one month after the month in which the person had ceased to be so incapable"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Missing defLink to CPP-55p3-3 (s. 55.3(3)), which expressly defines 'a period of incapacity' for the purposes of subsections 55.3(1) and (2).",
+          "anchor": "comprises the same number of days, not exceeding twelve months, as in the period of incapacity"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Four EN/FR divergences appear in s. 55.3(2): (1) FR chapeau erroneously refers to 'une demande de prestation' (benefit application) instead of EN 'an application for a division of unadjusted pensionable earnings'; (2) FR omits 'last relevant' ('la période d’incapacité' vs EN 'the person’s last relevant period of incapacity'); (3) for s. 55.1(1)(a), EN paragraphs (a) and (c) measure incapacity cessation and the filing window against when 'the information was actually received by the Minister', whereas FR measures them against when 'le ministre a été informé du jugement' (two potentially different dates); and (4) in (c)(ii), EN allows filing 'not more than one month after the month' of cessation while FR says 'au cours du mois qui suit celui' (literally only the following month). Divergences (2)–(4) materially affect eligibility and cannot be resolved purely by subset shared meaning under R. v. Daoust.",
+        "frenchAnchor": "Le ministre peut réputer une demande de prestation avoir été faite au titre du paragraphe 55(1) ou des alinéas 55.1(1)b) ou c) ou les renseignements prescrits avoir été reçus le premier mois au cours duquel un partage aurait pu avoir lieu ou, s’il est postérieur, celui au cours duquel la période d’incapacité, selon le ministre, a commencé"
+      },
+      "provision": "55.3(2)"
+    },
+    {
+      "rule": "CPP-55p3-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Missing an exception override edge (targetEncoded=false) for the words 'except as otherwise prescribed', which point outside the slice to exceptions in the Regulations.",
+          "anchor": "except as otherwise prescribed"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree that for ss. 55.3(1) and (2) a period of incapacity must be continuous unless otherwise prescribed by regulation.",
+        "frenchAnchor": "Pour l’application des paragraphes (1) et (2), une période d’incapacité doit être continue à moins qu’il n’en soit prescrit autrement."
+      },
+      "provision": "55.3(3)"
+    },
+    {
+      "rule": "CPP-55p3-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Per docs/rule-shape.md, an application gate carries subjectTo override edges sitting on the gate provision targeting the gated rules; CPP-55p3-4 has no edges linking 'This section applies only to...' to 55.3(1) and 55.3(2).",
+          "anchor": "This section applies only to individuals who were incapacitated on or after January 1, 1991."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'incapacitated on or after January 1, 1991' and FR 'incapables le 1er janvier 1991 ou dont la période d’incapacité commence à compter de cette date' are extensionally equivalent for continuous periods of incapacity under s. 55.3(3).",
+        "frenchAnchor": "Le présent article ne s’applique qu’aux personnes incapables le 1er janvier 1991 ou dont la période d’incapacité commence à compter de cette date."
+      },
+      "provision": "55.3(4)"
+    },
+    {
+      "rule": "CPP-44-1G",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Subject to this Part' and 'the post-retirement benefit' align in legal effect with FR 'Sous réserve des autres dispositions de la présente partie' and 'une prestation après-retraite'; both impose a mandatory payment duty.",
+        "frenchAnchor": "g)une prestation après-retraite doit être payée au bénéficiaire d’une pension de retraite au titre de la présente loi ou d’un régime provincial de pensions qui a versé une cotisation relativement à une prestation après-retraite;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The override words are 'Subject to this Part' (Part II as a whole, including commencement, calculation, and eligibility rules), but the encoded target narrows this to '60(1)', which is not named in s. 44(1). Under rule-shape.md, an override aiming outside the slice should name the statutory target ('this Part').",
+          "anchor": "Subject to this Part"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "44(1)"
+    },
+    {
+      "rule": "CPP-59p1-1",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'basic monthly amount that is equal to the aggregate of the amounts calculated as provided in subsections (1.1), (3) and (5)' matches FR 'le montant de base mensuel égal à la somme des montants calculés conformément aux paragraphes (1.1), (3) et (5)'.",
+        "frenchAnchor": "La prestation après-retraite payable au cotisant est le montant de base mensuel égal à la somme des montants calculés conformément aux paragraphes (1.1), (3) et (5)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "59.1(1)"
+    },
+    {
+      "rule": "CPP-59p1-1p1",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR state the identical formula [(A × F/B) × C × D × E]/12 and identical definitions for A, B, C (0.00625), D, E, F, G, and H.",
+        "frenchAnchor": "Sous réserve des paragraphes (2) et (7), le montant à utiliser pour l’application du paragraphe (1) est déterminé par la formule suivante :[(A x F/B) x C x D x E]/12"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Because formula is null (prose formula debt), amounts captures C = 0.00625 but omits the explicit annual-to-monthly divisor 12 in the statutory formula [(A × F/B) × C × D × E]/12.",
+          "anchor": "[(A × F/B) × C × D × E]/12"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "59.1(1.1)"
+    },
+    {
+      "rule": "CPP-59p1-2",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN explicitly limits the proration count to 'the number of months in the year before the retirement pension becomes payable', while FR says 'le nombre de mois antérieurs à celui où la pension de retraite devient payable' (omitting 'dans l'année' while explicitly specifying prior to the month). Under R. v. Daoust, in the context of prorating that year's YMPE by 12, the shared meaning is the number of months in that year prior to the month in which the retirement pension becomes payable.",
+        "frenchAnchor": "le maximum des gains annuels ouvrant droit à pension pour l’année multiplié par le nombre de mois antérieurs à celui où la pension de retraite devient payable, divisé par 12"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "59.1(2)"
+    },
+    {
+      "rule": "CPP-59p1-3",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN indexes the phase-in by benefit commencement year (2020–2023) while FR indexes it by the prior year ('si l’année antérieure est 2019' through 2022), which are mathematically equivalent given the chapeau of A; formula and all variables agree.",
+        "frenchAnchor": "a)si l’année antérieure est 2019, ce montant multiplié par 0,15,b)si l’année antérieure est 2020, ce montant multiplié par 0,3,c)si l’année antérieure est 2021, ce montant multiplié par 0,5,d)si l’année antérieure est 2022, ce montant multiplié par 0,75;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Because formula is null (prose formula debt), amounts captures C = 0.00208 and the 0.15/0.3/0.5/0.75 phase-in multipliers, but omits the explicit annual-to-monthly divisor 12 in [(A × F/B) × C × D × E]/12.",
+          "anchor": "[(A × F/B) × C × D × E]/12"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "59.1(3)"
+    },
+    {
+      "rule": "CPP-59p1-4",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same minor drafting asymmetry as s. 59.1(2): EN specifies 'in the year' whereas FR omits 'dans l'année' while specifying 'antérieurs à celui' (prior to the month). Under R. v. Daoust, the shared meaning is the months in that year before the month the retirement pension becomes payable.",
+        "frenchAnchor": "le maximum des gains annuels ouvrant droit à pension pour l’année multiplié par le nombre de mois antérieurs à celui où la pension de retraite devient payable, divisé par 12"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "59.1(4)"
+    },
+    {
+      "rule": "CPP-59p1-5",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR state the identical formula [(A × F/B) × C × D × E]/12 and identical definitions for A (s. 53.2), B (YMPE), C (0.00833), D (MPEA), E (s. 46(3.1)), F, G, and H.",
+        "frenchAnchor": "Sous réserve des paragraphes (6) et (7), le montant à utiliser pour l’application du paragraphe (1) est déterminé par la formule suivante :[(A × F/B) × C × D × E]/12"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Because formula is null (prose formula debt), amounts captures C = 0.00833 but omits the explicit annual-to-monthly divisor 12 in [(A × F/B) × C × D × E]/12.",
+          "anchor": "[(A × F/B) × C × D × E]/12"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "59.1(5)"
+    },
+    {
+      "rule": "CPP-59p1-6",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same minor drafting asymmetry as s. 59.1(2) and (4): EN specifies 'in the year' while FR omits 'dans l'année' and specifies 'antérieurs à celui' (prior to the month); both use YAMPE ('maximum supplémentaire des gains annuels ouvrant droit à pension'). Under R. v. Daoust, the shared meaning is the months in that year preceding the month the retirement pension becomes payable.",
+        "frenchAnchor": "le maximum supplémentaire des gains annuels ouvrant droit à pension pour l’année multiplié par le nombre de mois antérieurs à celui où la pension de retraite devient payable, divisé par 12"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "59.1(6)"
+    },
+    {
+      "rule": "CPP-59p1-7",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '70 years of age or older' and FR 'âgé de soixante-dix ans et plus' both set an inclusive age-70 threshold and cap factor E at the age-70 factor for ss. 59.1(1.1), (3), and (5).",
+        "frenchAnchor": "si le cotisant est âgé de soixante-dix ans et plus, le facteur d’ajustement visé à l’élément E de la formule figurant dans chacun de ces paragraphes représente celui qui s’applique au cotisant âgé de soixante-dix ans."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Subsection 59.1(7) expressly modifies factor E for the calculations under subsections (1.1), (3), and (5) (all encoded as CPP-59p1-1p1, CPP-59p1-3, and CPP-59p1-5), yet defLinks is empty, inconsistent with CPP-59p1-2, CPP-59p1-4, and CPP-59p1-6 which link to the calculation subsections they modify.",
+          "anchor": "For the purposes of the calculations under subsections (1.1), (3) and (5)"
+        }
+      },
+      "provision": "59.1(7)"
+    },
+    {
+      "rule": "CPP-65p1-1",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Notwithstanding subsection 65(1) but subject to this section, the Minister may approve' matches FR 'Indépendamment du paragraphe 65(1) mais sous réserve des autres dispositions du présent article, le ministre peut ... approuver'.",
+        "frenchAnchor": "Indépendamment du paragraphe 65(1) mais sous réserve des autres dispositions du présent article, le ministre peut, sur demande faite par un cotisant ou son époux ou conjoint de fait de la manière et en la forme prescrites, approuver la cession d’une partie de la pension de retraite du cotisant à son époux ou conjoint de fait"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The phrase 'but subject to this section' is mapped to subjectTo edges only for 65.1(6) and 65.1(7), omitting a subjectTo edge to 65.1(4) (CPP-65p1-4), which directly prohibits the Minister from approving an assignment where a binding opt-out agreement exists (and omitting other governing rules of s. 65.1 such as 65.1(9)-(11)).",
+          "anchor": "but subject to this section"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(1)"
+    },
+    {
+      "rule": "CPP-65p1-3",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'not binding on the Minister' and FR 'sont sans effet quant au ministre' carry the same legal effect for written agreements entered into or court orders made on or after June 4, 1986, subject to s. 65.1(4).",
+        "frenchAnchor": "Sauf selon ce qui est prévu au paragraphe (4), sont sans effet quant au ministre en ce qui concerne une cession en application du présent article les dispositions d’un contrat écrit entre les personnes visées par la cession ou d’une ordonnance d’un tribunal respectivement conclu ou rendue le 4 juin 1986 ou après cette date."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(3)"
+    },
+    {
+      "rule": "CPP-65p1-4",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'is binding on the Minister and, consequently, the Minister shall not approve' matches FR 'Le ministre est lié par la disposition visée à l’alinéa a) et ne donne pas son approbation'; all four conditions (a)-(d) align.",
+        "frenchAnchor": "Le ministre est lié par la disposition visée à l’alinéa a) et ne donne pas son approbation à la cession en application du présent article dans les cas où les conditions suivantes sont réunies :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list omits three explicit preconditions in paragraph 65.1(4)(a): that the agreement is in writing, that it is between persons subject to an assignment under s. 65.1, and that it was entered into on or after June 4, 1986.",
+          "anchor": "a written agreement between persons subject to an assignment under this section entered into on or after June 4, 1986"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(4)"
+    },
+    {
+      "rule": "CPP-65p1-5",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'The Minister shall, forthwith after receiving an application... notify' matches FR 'Sans délai après avoir reçu ... le ministre donne ... un avis'.",
+        "frenchAnchor": "Sans délai après avoir reçu d’un époux ou conjoint de fait une demande de cession, en application du présent article, le ministre donne à l’autre époux ou conjoint de fait, en la manière prescrite, un avis de la demande"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The Minister's duty to notify the other spouse or common-law partner is triggered upon receiving an application from one spouse or common-law partner for an assignment under s. 65.1, yet conditions is empty (unlike CPP-65p1-12, which encodes its analogous trigger in conditions).",
+          "anchor": "after receiving an application from one spouse or from one common-law partner for an assignment under this section"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(5)"
+    },
+    {
+      "rule": "CPP-65p1-6",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the assignment shall be made in respect of both retirement pensions and, in the case described in paragraph (b), in accordance with the agreement' matches FR 'La cession a lieu à l’égard des deux pensions de retraite et, dans les cas visés à l’alinéa b), en conformité avec l’accord'.",
+        "frenchAnchor": "La cession a lieu à l’égard des deux pensions de retraite et, dans les cas visés à l’alinéa b), en conformité avec l’accord, dans les cas où :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as applicationGate because s. 65.1(1) incorporates its circumstances as an eligibility condition, but its own operative text imposes a mandatory directive ('the assignment shall be made in respect of both retirement pensions and, in the case described in paragraph (b), in accordance with the agreement'), which also supports kind 'duty' (with actor 'the Minister').",
+          "anchor": "the assignment shall be made in respect of both retirement pensions and, in the case described in paragraph (b), in accordance with the agreement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(6)"
+    },
+    {
+      "rule": "CPP-65p1-7",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN clearly states 'only in respect of the retirement pension of the contributor', whereas FR awkwardly reads 'seulement à l’égard de la pension de retraite des époux ou conjoints de fait dont l’un d’eux est un cotisant'. Under R. v. Daoust, read with paragraph (b) (pension payable to the contributor), the shared meaning is unambiguously that only the contributor's retirement pension is assigned.",
+        "frenchAnchor": "La cession a lieu seulement à l’égard de la pension de retraite des époux ou conjoints de fait dont l’un d’eux est un cotisant dans les cas où les conditions suivantes sont réunies :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as applicationGate because s. 65.1(1) incorporates its circumstances as an eligibility condition, but its own operative text imposes a mandatory restriction ('the assignment shall be made only in respect of the retirement pension of the contributor'), which also supports kind 'duty'.",
+          "anchor": "the assignment shall be made only in respect of the retirement pension of the contributor."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(7)"
+    },
+    {
+      "rule": "CPP-65p1-8JCP",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on start date (later of Jan 1, 1966 or elder reaching 18), end date under (a) and (b) (age 70 or approval), and the exclusion under s. 65.1(6) of months excluded from both contributory periods under s. 49(c) or (d).",
+        "frenchAnchor": "période cotisable conjointe La période commençant soit le 1er janvier 1966, soit avec le mois au cours duquel le plus âgé des époux ou conjoints de fait atteint l’âge de dix-huit ans, selon le dernier de ces événements à survenir"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(8)"
+    },
+    {
+      "rule": "CPP-65p1-8FJCP",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on Jan 1, 2019 / elder age 18 start and the (a) two-contributor and (b) single-contributor (age 70 / approval) end rules.",
+        "frenchAnchor": "première période cotisable conjointe supplémentaire La période commençant soit le 1er janvier 2019, soit avec le mois au cours duquel le plus âgé des époux ou conjoints de fait atteint l’âge de dix-huit ans, selon le dernier de ces événements à survenir"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(8)"
+    },
+    {
+      "rule": "CPP-65p1-8SJCP",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on Jan 1, 2024 / elder age 18 start and the (a) two-contributor and (b) single-contributor (age 70 / approval) end rules.",
+        "frenchAnchor": "deuxième période cotisable conjointe supplémentaire La période commençant soit le 1er janvier 2024, soit avec le mois au cours duquel le plus âgé des époux ou conjoints de fait atteint l’âge de dix-huit ans, selon le dernier de ces événements à survenir"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(8)"
+    },
+    {
+      "rule": "CPP-65p1-8COHAB",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN uses deeming wording ('shall be deemed to end') while FR states the fixed end directly ('se termine, dans tous les cas'); both establish the identical mandatory rule that the period of cohabitation ends with the month in which the joint contributory period ends.",
+        "frenchAnchor": "période de cohabitation S’entend au sens prescrit à cet égard, mais se termine, dans tous les cas, avec le mois au cours duquel prend fin la période cotisable conjointe."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(8)"
+    },
+    {
+      "rule": "CPP-65p1-9",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on the aggregate of the three 50%-prorated portions under ss. 46(1)(a)-(c), each adjusted in accordance with s. 45.",
+        "frenchAnchor": "La partie de la pension de retraite d’un cotisant qui est cédée à son époux ou conjoint de fait conformément au présent article est égale à la somme des éléments suivants :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement notes 'adjusted under s. 45' only for paragraph (a), omitting the statutory requirement that the paragraph (b) (s. 46(1)(b)) and paragraph (c) (s. 46(1)(c)) portions are also adjusted in accordance with section 45.",
+          "anchor": "calculated as provided in paragraph 46(1)(b) and adjusted in accordance with section 45"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(9)"
+    },
+    {
+      "rule": "CPP-65p1-10",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'commences with the month following the month in which the application for the assignment is approved' matches FR 'prend effet avec le mois suivant le mois au cours duquel est approuvée la demande de cession'.",
+        "frenchAnchor": "Une cession, en application du présent article, prend effet avec le mois suivant le mois au cours duquel est approuvée la demande de cession."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(10)"
+    },
+    {
+      "rule": "CPP-65p1-11",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'ceases with the earliest of' and FR 'prennent fin à la première des éventualités suivantes à survenir' align across all five cessation triggers (a)-(e), including the reading-as directive in para. (b).",
+        "frenchAnchor": "Les effets d’une cession faite en application du présent article prennent fin à la première des éventualités suivantes à survenir :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph 65.1(11)(b) contains an explicit deeming/reading-as directive ('a reference to “persons subject to a division” shall be read as a reference to “spouses or common-law partners”'), which requires a deeming override edge under rule-shape.md, yet overrides is empty.",
+          "anchor": "(and in those paragraphs a reference to “persons subject to a division” shall be read as a reference to “spouses or common-law partners”)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(11)"
+    },
+    {
+      "rule": "CPP-65p1-11p1",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'either spouse or either common-law partner may make a request in writing' matches FR 'chaque époux ou conjoint de fait peut présenter par écrit ... une demande', both conferring a unilateral right to request reinstatement after a para. (11)(e) cancellation.",
+        "frenchAnchor": "Dans les cas d’application de l’alinéa (11)e), chaque époux ou conjoint de fait peut présenter par écrit au ministre une demande de rétablissement de la cession."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(11.1)"
+    },
+    {
+      "rule": "CPP-65p1-11p2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall be reinstated on the first day of the month following the month in which the Minister approves the request referred to in subsection (11.1)' matches FR 'est rétablie le premier jour du mois suivant le mois au cours duquel le ministre agrée la demande visée au paragraphe (11.1)'.",
+        "frenchAnchor": "La cession est rétablie le premier jour du mois suivant le mois au cours duquel le ministre agrée la demande visée au paragraphe (11.1)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(11.2)"
+    },
+    {
+      "rule": "CPP-65p1-12",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'On approval by the Minister... both spouses or both common-law partners shall be notified in the prescribed manner' matches FR 'Dès approbation par le ministre... les deux époux ou conjoints de fait en sont avisés de la manière prescrite'.",
+        "frenchAnchor": "Dès approbation par le ministre d’une cession en application du présent article, les deux époux ou conjoints de fait en sont avisés de la manière prescrite."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "provision": "65.1(12)"
+    }
+  ],
+  "gaps": [
+    "Section 55(9) (Governor in Council regulation-making power for s. 55 division applications, withdrawals, approval procedures, and evidence) is present in section 55 but unencoded.",
+    "Section 48(1) (base calculation of average monthly pensionable earnings for pensions commencing after December 1975) is present in section 48 and referenced by ss. 48(2)–(4), encoded externally in cpp-retirement.",
+    "Sections 53, 53.1, and 53.2 (determination of base, first additional, and second additional unadjusted pensionable earnings) are referenced by ss. 53.3(1), 53.4(1), 53.5, 53.6, 54, 54.1, and 54.2 and are unencoded.",
+    "Section 78 (method for determining total pensionable earnings attributable to contributions under the Act, referenced in s. 55(4)) is unencoded.",
+    "Section 45 (referenced in s. 55(7), encoded in cpp-retirement) and Part II appeal provisions (referenced in s. 55(8), in cpp-admin-appeals) are outside this slice.",
+    "Regulations delegated by ss. 55(1) (prescribed persons), 55(3) (prescribed manner of determining months of cohabitation), and 55(8) (prescribed manner of notification) are unencoded.",
+    "Statutory definitions relied upon by rules 0..25 are not encoded in this chunk: 'family allowance recipient', 'basic number of contributory months', 'contributory period', 'first additional contributory period', 'second additional contributory period', 'Year's Basic Exemption', 'Year's Maximum Pensionable Earnings', 'Year's Additional Maximum Pensionable Earnings', 'unadjusted pensionable earnings', and 'provincial pension plan'.",
+    "Canada Pension Plan Regulations prescribed matters referenced in ss. 55(9), 55.1(1)(a)–(c), 55.1(3), 55.1(4), 55.1(5), 55.2(4), 55.2(7), 55.2(10), 55.2(11), and 55.3(3) are not encoded (and the prescribed-period and prescribed-manner gaps are not explicitly marked in the statements of CPP-55p1-5, CPP-55p2-4, and CPP-55p2-10).",
+    "External CPP computation and benefit-adjustment provisions referenced in this chunk are outside the slice: ss. 78, 78.1, and 78.2 (referenced in ss. 55.2(5), (5.1), (5.2)) and ss. 46 and 45(2) (referenced in s. 55.2(9)).",
+    "Statutory definitions defined outside this chunk are not encoded here: 'unadjusted pensionable earnings', 'Year's Basic Exemption', 'provincial pension plan', 'contributory period', 'spouse', 'common-law partner', and 'estate or succession'.",
+    "Provincial family law governing express opt-out agreements (s. 55.2(3)(b)) and substantially similar provincial pension plan division regimes (ss. 55.2(6)–(6.2) and 55.2(7)) live outside the federal Act and are not encoded.",
+    "Typed Cond predicates are not yet encoded (prose conditions debt across the chunk, and several prohibition/duty rules leave the conditions list empty).",
+    "Unencoded regulatory details not explicitly marked as gaps in their statements: the prescribed manner and form of a pension-sharing application (s. 65.1(1)) and the prescribed manner of spousal/partner notifications (ss. 65.1(5) and 65.1(12)), which reside in the Canada Pension Plan Regulations.",
+    "Unencoded statutory definitions referenced in s. 59.1 and not linked in defLinks: Year's Maximum Pensionable Earnings (YMPE), Year's Additional Maximum Pensionable Earnings (YAMPE), and Maximum Pensionable Earnings Average (MPEA).",
+    "Unencoded graph link between s. 65.1(1) (Minister's discretionary power to approve an assignment, 'subject to this section') and s. 65.1(4) (mandatory prohibition on approving an assignment when a qualifying opt-out agreement binds the Minister)."
+  ],
+  "escalations": [
+    {
+      "rule": "CPP-55p3-1",
+      "field": "bilingual",
+      "readingA": "EN s. 55.3(1): incapacity of a divorced/annulled spouse to form or express an intention 'to provide the information to the Minister' (the prescribed information referred to in s. 55.1(1)(a)).",
+      "readingB": "FR s. 55.3(1): incapacity to form or express an intention 'd’informer le ministre du jugement visé à l’alinéa 55.1(1)a)' (to inform the Minister of the divorce or nullity judgment), a distinct element of s. 55.1(1)(a)."
+    },
+    {
+      "rule": "CPP-55p3-2",
+      "field": "bilingual",
+      "readingA": "EN s. 55.3(2): applies to an application for a division of unadjusted pensionable earnings, measures the cessation and filing window under s. 55.1(1)(a) from when 'the information was actually received by the Minister', allows filing 'not more than one month after the month' of cessation when the incapacity period is under 30 days, and backdates to the commencement of 'the person’s last relevant period of incapacity'.",
+      "readingB": "FR s. 55.3(2): refers in the chapeau to 'une demande de prestation' (benefit application), measures the cessation and filing window under s. 55.1(1)(a) from when 'le ministre a été informé du jugement', specifies 'au cours du mois qui suit celui' (literally only the following month) for periods under 30 days, and omits 'last relevant' ('la période d’incapacité')."
+    }
+  ]
+}

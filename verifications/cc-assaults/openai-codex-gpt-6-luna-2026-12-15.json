@@ -1,0 +1,2194 @@
+{
+  "header": {
+    "block": "cc-assaults",
+    "statementHash": "stmt-fc509f1b",
+    "layer": "second-reading",
+    "reviewerRole": "independent lawyer agent",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna",
+    "date": "2026-12-15",
+    "sourceVersion": "Criminal Code (C-46), consolidated 2026-07-22; Justice Canada laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f; lims:pit-date 2026-07-18; lims:current-date 2026-07-21; English and French",
+    "sourceDigests": {
+      "en": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+      "fr": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+    },
+    "applicableInterval": "Text reviewed as the Criminal Code consolidation current to 2026-07-21 (LIMS point-in-time 2026-07-18); each section’s commencement/amendment metadata is in the packet. Event-specific savings and transitional applications were not reviewed.",
+    "scope": "All 40 rules, all eight fields; EN/FR comparison; direct definition closure, override neighbourhood, six golden assertions, and named case-law/external-law gaps.",
+    "packet": "verifications/cc-assaults/openai-codex-gpt-6-luna-2026-12-15-packet.json",
+    "fieldsJudged": [
+      "kind",
+      "actor",
+      "statement",
+      "conditions",
+      "amounts",
+      "formula",
+      "overrides",
+      "defLinks"
+    ],
+    "notChecked": [
+      "French version",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "priorRun": "One Kimi K3 cross-family run is recorded in docs/rules-blocks.json. Its entry summarizes fixes but has no raw field verdict artifact; field-level disagreement comparison is unavailable.",
+    "quoteScopeFindings": [
+      {
+        "id": "CC-268.1-2",
+        "issue": "Statement contains full definition, but quote is only tail: “regardless of whether the procedure is reversible through a subsequent surgical procedure”. It does not substantiate the listed organs/actions/permanent-prevention content; expand quote to operative definition run."
+      },
+      {
+        "id": "CC-269.1-TORTURE",
+        "reason": "Quote stops at “intentionally inflicted on a person”; it does not evidence purposes or lawful-sanctions exclusion in the statement."
+      },
+      {
+        "id": "CC-270-1",
+        "reason": "Quote contains only mode (a), while statement covers modes (a), (b), and (c)."
+      },
+      {
+        "id": "CC-270.1-3",
+        "reason": "Quote gives indictable half only, omitting “or (b) an offence punishable on summary conviction.”"
+      },
+      {
+        "id": "CC-264.1-1",
+        "reason": "Quote ends at the introductory threat lead-in (“Every one commits an offence who, in any manner, knowingly utters, conveys or causes any person to receive a threat”), while statement and conditions restate all three target categories in paragraphs (a)–(c)."
+      },
+      {
+        "id": "CC-265-1",
+        "reason": "Quote ends after mode (a), while statement and conditions restate modes (b) and (c) as well."
+      },
+      {
+        "id": "CC-265-3",
+        "reason": "Quote ends at the lead-in “no consent is obtained where the complainant submits or does not resist by reason of”, while statement and conditions restate the four listed reasons."
+      },
+      {
+        "id": "CC-270.1-1",
+        "reason": "Quote omits the duty condition at the end of subsection (1): “when the peace officer is engaged in the execution of his or her duty.”"
+      }
+    ],
+    "mechanical": {
+      "blockChecker": "C-46 cc-assaults: 40 rules (15 definitions), 6 override edges (4 resolved inside the block, 2 marked unencoded), 39 defLinks, 3 combination theorems; all quote, override-words and section checks pass.",
+      "golden": "python3 tools/check_golden.py --committed-only passed.",
+      "counts": "python3 tools/check_counts.py passed.",
+      "accounting": "No tools/accounting-vars-cc-assaults.json exists; no typed formulas. Registry notes four known weapon-link flags from s. 270.1(2) outside express scope; affected rules use general definition in cc-parties-defences, documented as known false positives.",
+      "comparators": "not-applicable: no typed formulas.",
+      "boundary": "not-applicable: no typed formulas.",
+      "properties": "not-applicable: no typed formulas."
+    },
+    "isolatedSecondReader": {
+      "role": "independent second reader for disputed fields",
+      "modelFamily": "OpenAI Codex",
+      "modelVersion": "GPT-6 Luna",
+      "date": "2026-12-15",
+      "scope": "Five disputed rule packets; draft data, official EN/FR statutory text, and docs/rule-shape.md only.",
+      "modelAvailability": "gpt-6.2-sol was unavailable; this same-runner isolated review was used per task fallback."
+    },
+    "isolatedSecondReaderResults": [
+      {
+        "rule": "CC-269.1-1 and CC-269.1-1P",
+        "result": "The English actor phrase “Every official, or every person acting at the instigation of or with the consent or acquiescence of an official” expressly includes both actor classes; French emphasizes the torturer with official request/consent. The bilingual scope issue remains contestable."
+      },
+      {
+        "rule": "CC-270.03",
+        "result": "“A sentence imposed on a person” supports the sentenced person as actor, not the court; the current actor verdict wrong is confirmed. EN “same event or series of events” and FR “les mêmes faits” differ in wording; retain the bilingual escalation."
+      },
+      {
+        "rule": "CC-268-4",
+        "result": "Corrected independent reading: “For the purposes of this section and section 265” supports a section 268 scope as well as section 265. It does not name subsection 268(1); the target 268(1) may be too narrow unless the edge convention uses it as a section-level proxy. Contestable verdict retained."
+      },
+      {
+        "rule": "CC-270.02-P",
+        "result": "Penalty-only text does not use “peace officer”; CC-2-PO is surplus. The draft rule’s direct “the complainant” wording supports CC-2-COMP; no broader penalty-only links were justified."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "CC-2-BH",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Section 2 fixes the meaning of bodily harm."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act is the definitional source."
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Contestable wording: statement says ‘The French uses blessure’; French defined term is ‘lésions corporelles’, glossed by ‘Blessure’. It otherwise preserves EN ‘health or comfort’ / FR ‘santé ou bien-être’ and each language’s threshold wording."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No attached conditions."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No further defined term needed."
+      },
+      "bilingual": {
+        "classification": "versions diverge, shared meaning recorded",
+        "reason": "EN “health or comfort” and “more than merely transient or trifling”; FR “santé ou bien-être” and “pas de nature passagère ou sans importance.” The statement notes both formulations; its phrase “French uses blessure” is imprecise because that is the French gloss, not the defined headword."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-2-COMP",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Section 2 definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act is the definitional source."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches EN ‘victim of an alleged offence’ and FR ‘victime présumée d’une infraction’. "
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No attached conditions."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked definition required."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "EN “victim of an alleged offence”; FR “victime présumée d’une infraction”."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-2-PO",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Section 2 inclusive definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act is definitional source."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Summary retains listed custodial, police/process, cross-border, customs/excise, immigration, fishery, pilot, and Canadian Forces classes with statutory qualifications."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "Paragraphs (c.1), (d), (d.1), (e), (f) and (g) limit the defined class by operation, duty or in-flight status, but conditions is empty. The definition says “when participating in an integrated cross-border operation” and “while the aircraft is in flight”; statement paraphrase alone does not put these scope limits in the structured field."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-CF is a declared dependency."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "The EN inclusive list and FR “agent de la paix” list carry corresponding classes and qualifications, including designated cross-border officers and in-flight pilots."
+      },
+      "gapCalls": [
+        {
+          "what": "External statutes named by the peace-officer definition supply qualifications not reproduced in the Criminal Code definition.",
+          "where": "Criminal Code s. 2(b), (c.1), (d), (d.1), (e), (f), (g) and referenced federal Acts",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-2-PUBO",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Section 2 inclusive definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act is definitional source."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches EN customs/excise, Canadian Forces, RCMP, and officers enforcing specified laws; FR fonctionnaire public lists corresponding classes and paragraph (d) limitation."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "Paragraph (d) limits the class to an officer “while the officer is engaged in enforcing” the listed federal laws, but conditions is empty."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-CF is a declared dependency."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "EN customs/excise, Canadian Forces, RCMP and enforcement classes correspond to FR “douanes”, “Forces canadiennes”, “Gendarmerie royale du Canada” and the enforcement limb."
+      },
+      "gapCalls": [
+        {
+          "what": "External Acts supply the statutory offices/authority referred to in the public-officer definition.",
+          "where": "Criminal Code s. 2 and referenced Customs, Excise, National Defence and RCMP laws",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-264.1-1",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Subsection (1) creates offence; prohibition classification fits."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Every one matches EN; FR quiconque."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Includes knowing utterance/conveyance/causing receipt and all targets: death/bodily harm, property damage, or killing/poisoning/injuring another’s owned animal or bird."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Restates the knowing conduct and three statutory target categories; case-law mens rea marked as gap."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No measure in subsection (1)."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-BH and declared CC-2-PROP dependencies support terms used."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "The three categories align: death/bodily harm; damage to real/personal property; and killing, poisoning or injuring another’s owned animal/bird."
+      },
+      "gapCalls": [
+        {
+          "what": "The case-law content of the offence mental element is not supplied in the statutory packet.",
+          "where": "Criminal Code s. 264.1(1) case law",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-264.1-2",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Subsection (2) is penalty provision."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Offender under paragraph (1)(a)."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Indictable maximum and summary-conviction alternative captured."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Expressly limited to paragraph (1)(a)."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Five years: EN not exceeding five years; FR maximal de cinq ans."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked definition needed."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both versions give a five-year maximum on indictment and a summary-conviction alternative."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-264.1-3",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Subsection (3) is penalty provision."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Offender under paragraphs (1)(b) or (c)."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Indictable maximum and summary-conviction alternative captured."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Expressly limited to paragraphs (1)(b) and (c)."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Two years: EN not exceeding two years; FR maximal de deux ans."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked definition needed."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both versions give a two-year maximum on indictment and a summary-conviction alternative."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-265-1",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Defines conduct constituting assault; prohibition/offence classification fits."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "A person matches EN; FR quiconque."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Captures all modes: intentional force without consent; attempt/threat by act/gesture with present ability or reasonable-ground belief; open weapon/imitation plus accosting, impeding, or begging."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Separately records each mode and present-ability/reasonable-belief alternative."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-WPN is a declared dependency."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "The three assault modes align, including EN “by an act or a gesture” and FR “par un acte ou un geste”."
+      },
+      "gapCalls": [
+        {
+          "what": "The case-law mental elements for assault are not supplied in the statutory packet.",
+          "where": "Criminal Code s. 265(1) case law",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-265-2",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Scope provision carried as definition under rule-shape convention; statement discloses convention."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act states scope of s.265."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Lists all forms and examples; EN sexual assault with a weapon corresponds to FR agressions sexuelles armées."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No attached conditions."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Direct application scope; no override edge needed."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-WPN and CC-2-BH are declared dependencies."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both versions apply s. 265 to all forms of assault and give the listed forms as examples."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-265-3",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition/deeming rule with subject-matter deeming edge."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act states when consent is not obtained."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Includes submission/non-resistance due to force, threats/fear, fraud, or authority; force/threat may concern complainant or another."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The rule lists all four no-consent circumstances but leaves out the express scope “For the purposes of this section” from conditions."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Deeming edge targets consent as subject matter; quoted lead-in states direction."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-COMP is declared and supports complainant."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both versions deny consent for submission/non-resistance caused by force, threats or fear, fraud, or authority."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-265-4",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Duty follows shall instruct / FR demande … de prendre en considération."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Judge bears instruction duty."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Includes accused belief allegation, evidence/defence threshold, jury instruction, honesty assessment, and reasonable grounds."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both statutory prerequisites recorded."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-COMP is declared dependency."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "EN “shall instruct” and FR “demande … de prendre en considération” both direct the judge’s jury instruction on the stated belief issue."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-266",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Section 266 sets punishment."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Whoever commits assault; EN Every one, FR Quiconque."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Indictable, five-year cap, or summary offence; correctly notes s.787 measure outside block."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No condition beyond committing assault."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Five years: EN not exceeding five years; FR maximal de cinq ans."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No term link required."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both versions set a five-year indictable maximum or summary conviction."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-267",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Penalty for enumerated assault aggravators."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Every person committing assault with a listed aggravator."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Weapon/imitation, bodily harm, or choking/suffocating/strangling; ten-year maximum or summary alternative. French verbs align."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Assault plus three disjunctive aggravators."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Ten years: EN not more than 10 years; FR maximal de dix ans."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-WPN, CC-2-BH, and CC-2-COMP declared dependencies."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Weapon/imitation, bodily harm, and choking/suffocating/strangling alternatives and the ten-year maximum align."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-268-1",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Defines aggravated assault conduct/offence."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Every one matches EN; FR quiconque."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Wounds, maims, disfigures, or endangers complainant life; notes statutory extension in (3) and ordinary-meaning gap."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No internal conditions."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-COMP is declared dependency."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "The listed serious injury acts and endangering the complainant’s life align: EN “wounds, maims, disfigures”; FR “blesse, mutile ou défigure”."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-268-2",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Subsection (2) sets punishment."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Every one committing aggravated assault."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Indictable offence, fourteen-year maximum."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Class limitation in actor/statement."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Fourteen years: EN not exceeding fourteen years; FR maximal de quatorze ans."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No additional defined term needed."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both versions prescribe an indictable offence with a fourteen-year maximum."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-268-3",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Clarifies statutory reach of wounds/maims."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act states clarification."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Retains anatomy, partial/whole acts, and both exceptions. EN says includes; FR says constitute a wound or maim, equivalent in context but differently phrased."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The definitional extension is scoped by “For greater certainty, in this section”; conditions has the exceptions but omits that scope limit."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "18-year threshold recorded."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "For-greater-certainty edge targets 268(1), where wounds/maims appear."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-BH is declared; exception (b) uses bodily harm."
+      },
+      "bilingual": {
+        "classification": "versions diverge, shared meaning recorded",
+        "reason": "EN says “wounds” or “maims” “includes”; FR says the acts “constituent une blessure ou une mutilation.” Both extend those concepts to the specified acts subject to the same exceptions."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-268-4",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Consent validity rule carried under definition convention."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act prescribes consent validity."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "No valid consent to listed acts except cases in (3)(a)/(b), applying s.268 and s.265."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The statutory rule applies “For the purposes of this section and section 265”; conditions lists exceptions but omits this application scope."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "contestable",
+        "reason": "Contestable target granularity: source says “For the purposes of this section and section 265”; edge targets 268(1). Defensible as encoded offence rule, but not literal section-wide target. s.265 edge is separately marked unencoded with explanation."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-BH supports bodily-harm exception in 268(3)(b)."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both texts invalidate consent to the listed acts except in the specified subsection (3) cases, for s. 268 and s. 265."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the s. 268 exception edge target adequately represent the provision’s section-wide words?",
+          "readingA": "Target 268(1) because this block encodes the aggravated-assault offence to which the invalid-consent provision applies.",
+          "readingB": "The text says “For the purposes of this section”, which is broader than subsection (1).",
+          "whatTurnsOnIt": "Whether the exception edge target is complete."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-268.1-1",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Subsection (1) clarifies sterilization procedure relation to s.268(1)."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act states clarification."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Sterilization procedure is an act that wounds or maims for s.268(1); FR says constitutes a wound or maim."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The rule is expressly limited “For greater certainty, for the purposes of subsection (1)”; conditions is empty."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "For-greater-certainty edge targets 268(1), explicitly named."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-268.1-2 declared dependency defines the term."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both say a sterilization procedure constitutes wounding or maiming for s. 268(1)."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-268.1-2",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Subsection (2) defines sterilization procedure."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Act defines term."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Includes listed organs/actions, other procedures permanently preventing reproduction, and irrelevance of reversibility; EN/FR agree."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The definition is expressly scoped “For the purposes of this section”; conditions is empty."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked defined term needed."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "The listed reproductive organs/procedures, permanence criterion and irrelevance of reversibility align."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Offence conduct separately carried from penalty rule in same section."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Every one / quiconque."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Unlawfully causing bodily harm to any person; identifies paired CC-269-P penalty and marks unlawfulness/case-law mental content as gap."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No additional statutory condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No measure on offence-only record; paired rule carries it."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-BH is declared dependency."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "EN “unlawfully causes bodily harm”; FR “cause illégalement des lésions corporelles”."
+      },
+      "gapCalls": [
+        {
+          "what": "The text-only significance of “unlawfully” depends on case law not included in the packet.",
+          "where": "Criminal Code s. 269 case law",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269-P",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Section 269 punishment carried separately."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Every one unlawfully causing bodily harm."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Indictable ten-year maximum or summary offence."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Offender class stated; no further statutory condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Ten years: EN not exceeding ten years; FR maximal de dix ans."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-BH is declared dependency."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both versions give a ten-year indictable maximum or a summary-conviction alternative."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269.01-1",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Duty captures mandatory sentencing direction."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The court imposes the sentence."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "EN “it shall consider as an aggravating circumstance”; FR “est tenu de considérer comme circonstance aggravante”."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Records listed offence trigger and victim duty status."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links employee and victim terms."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "EN “shall consider as an aggravating circumstance”; FR “est tenu de considérer comme circonstance aggravante” express the same mandatory sentencing direction."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269.01-EMPLOYEE",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The Act defines the term."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Captures working for or contracting to work for a public passenger transport organization."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The definition chapeau says “The following definitions apply in this section”; conditions is empty and the statement alone carries the scope."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links organization term."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both include persons working for or contracted to work for an organization providing passenger transport to the public."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269.01-VEHICLE",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The Act defines the term."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "List matches EN “vehicle includes” and FR “S’entend notamment”."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The definition chapeau says “The following definitions apply in this section”; conditions is empty and the statement alone carries the scope."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked defined term required."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "The bus, paratransit, licensed taxi, train, subway, tram and ferry examples correspond."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269.1-1",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Prohibition/offence encoding fits the offence rule."
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Follows EN “acting at the instigation of or with the consent or acquiescence”; FR says “avec le consentement exprès ou tacite … ou à sa demande”. Potential actor scope is not demonstrably identical."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "The statement accurately carries the English offence rule and fourteen-year penalty structure; the bilingual difference is isolated to the actor clause and recorded under actor."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Offence elements are in statement/actor."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Penalty is split to CC-269.1-1P."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No typed formula."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links official and torture definitions."
+      },
+      "bilingual": {
+        "classification": "versions diverge, shared meaning contestable; escalate",
+        "reason": "EN covers a person acting “at the instigation of” an official or with “consent or acquiescence”; FR says with “consentement exprès ou tacite” or “à sa demande”. The extent of instigation/request and consent/acquiescence is not resolved by the packet."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "EN covers a person acting “at the instigation of” an official or with “consent or acquiescence”; FR says with “consentement exprès ou tacite” or “à sa demande”. The extent of instigation/request and consent/acquiescence is not resolved by the packet.",
+          "readingA": "As expressed by the English clause quoted in the bilingual reason.",
+          "readingB": "As expressed by the French clause quoted in the bilingual reason.",
+          "whatTurnsOnIt": "The scope of the offence, exception or consecutive-sentence rule under the affected provision."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269.1-1P",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Penalty."
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "This repeated penalty actor follows EN “Every official, or every person acting at the instigation of or with the consent or acquiescence of an official”; FR uses “le fonctionnaire … ou la personne qui, avec le consentement exprès ou tacite … ou à sa demande”. This is the same unresolved actor-scope issue recorded for CC-269.1-1."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Indictable offence and 14-year ceiling."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Predicate offender is in actor."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "14 years matches text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No typed formula."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links torture and official definitions."
+      },
+      "bilingual": {
+        "classification": "versions diverge, same actor-scope question as CC-269.1-1",
+        "reason": "The penalty rule repeats the actor for the underlying offence; its English and French formulations differ as quoted on CC-269.1-1."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the English “instigation” actor scope match the French “à sa demande” in the incorporated offence?",
+          "readingA": "Penalty actor carries the English actor formulation.",
+          "readingB": "French offence uses express/tacit consent or a request by the official.",
+          "whatTurnsOnIt": "Which persons are subject to the s. 269.1(1) offence and its penalty."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269.1-OFFICIAL",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The Act defines the term."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Includes listed Canadian and foreign-law officials and exercise in or outside Canada."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The definition chapeau says “The definitions in this subsection apply in this section”; conditions is empty."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links peace officer, public officer and Canadian Forces terms."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Canadian and foreign-law official categories and territorial scope align."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269.1-TORTURE",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The Act defines the term."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Captures intentional severe pain/suffering, purposes and lawful-sanctions exclusion; EN “for a purpose including” versus FR “soit afin notamment…; soit pour tout autre motif…” warrants bilingual adjudication of list structure."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The definition chapeau says “The definitions in this subsection apply in this section”; conditions records the lawful-sanctions exclusion but omits this scope limit."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked defined term required."
+      },
+      "bilingual": {
+        "classification": "versions diverge, shared meaning contestable; escalate",
+        "reason": "EN says “for a purpose including” the listed purposes or “for any reason based on discrimination”; FR sets out “soit afin notamment” and “soit pour tout autre motif”. The packet does not resolve whether the purpose-list structures carry identical scope."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "EN says “for a purpose including” the listed purposes or “for any reason based on discrimination”; FR sets out “soit afin notamment” and “soit pour tout autre motif”. The packet does not resolve whether the purpose-list structures carry identical scope.",
+          "readingA": "As expressed by the English clause quoted in the bilingual reason.",
+          "readingB": "As expressed by the French clause quoted in the bilingual reason.",
+          "whatTurnsOnIt": "The scope of the offence, exception or consecutive-sentence rule under the affected provision."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269.1-3",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Prohibition apt for barred defenses."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Accused charged under the section."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Captures superior/public authority orders and exceptional circumstances."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No condition; provision bars defenses."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "contestable",
+        "reason": "Text says “a charge under this section” / FR “une accusation fondée sur le présent article”, but edge targets encoded 269.1(1). Defense-exclusion convention is noted; target may better be whole section (outside slice)."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No defined term link required."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both disallow superior/public-authority orders and exceptional circumstances as defences."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the defence exclusion’s exception edge correctly target subsection (1)?",
+          "readingA": "The edge applies the defence exclusion to the offence in encoded s. 269.1(1).",
+          "readingB": "The text says “a charge under this section” / “une accusation fondée sur le présent article”, the whole section.",
+          "whatTurnsOnIt": "The edge target scope."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-269.1-4",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Prohibition/inadmissibility rule."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Applies in proceedings over which Parliament has jurisdiction."
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Matches EN “except as evidence that the statement was so obtained”; FR instead says “sauf à titre de preuve de cette infraction”."
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "Exception follows EN provenance wording, not FR “preuve de cette infraction”."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception is an admissibility condition; no edge needed."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No defined term link required."
+      },
+      "bilingual": {
+        "classification": "versions diverge, shared meaning contestable; escalate",
+        "reason": "EN preserves evidence “that the statement was so obtained”; FR preserves evidence “de cette infraction”. These describe different apparent exceptions."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "EN preserves evidence “that the statement was so obtained”; FR preserves evidence “de cette infraction”. These describe different apparent exceptions.",
+          "readingA": "As expressed by the English clause quoted in the bilingual reason.",
+          "readingB": "As expressed by the French clause quoted in the bilingual reason.",
+          "whatTurnsOnIt": "The scope of the offence, exception or consecutive-sentence rule under the affected provision."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270-1",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Offence/prohibition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Every one."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Includes all three statutory offence modes."
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "Mode (c) compresses two statutory limbs using “anything so taken”: EN distinguishes a victim “engaged in the lawful execution of a process against lands or goods or in making a lawful distress or seizure” from an assault “with intent to rescue anything taken under lawful process, distress or seizure”. The shorthand may obscure the second limb’s full objects."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount here; penalty is CC-270-2."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-PO/PUBO support mode (a)."
+      },
+      "bilingual": {
+        "classification": "versions diverge, shared meaning contestable; escalate",
+        "reason": "EN mode (c)(ii) covers intent to “rescue anything taken under lawful process, distress or seizure”; FR says “reprendre une chose saisie ou prise en vertu d’un acte judiciaire”, without an express distress limb."
+      },
+      "gapCalls": [
+        {
+          "what": "The underlying assault mental element is case-law dependent and no case extract is in the packet.",
+          "where": "Criminal Code s. 270(1) case law",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "EN mode (c)(ii) covers intent to “rescue anything taken under lawful process, distress or seizure”; FR says “reprendre une chose saisie ou prise en vertu d’un acte judiciaire”, without an express distress limb.",
+          "readingA": "As expressed by the English clause quoted in the bilingual reason.",
+          "readingB": "As expressed by the French clause quoted in the bilingual reason.",
+          "whatTurnsOnIt": "The scope of the offence, exception or consecutive-sentence rule under the affected provision."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270-2",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Penalty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Offender under 270(1)."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Indictable five-year ceiling plus summary route."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Predicate offence is in actor."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Five years matches EN/FR."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No typed formula."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked term in penalty rule."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both provide a five-year indictable maximum or a summary-conviction alternative."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270.01-1",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Offence/prohibition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Everyone."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Predicate s.270 assault plus weapon/imitation or bodily-harm alternative."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Records predicate and both alternatives."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount here; penalty is CC-270.01-2."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links weapon, bodily harm and complainant terms."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "The predicate s. 270 assault and weapon/imitation or bodily-harm alternatives align."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270.01-2",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Penalty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Offender under 270.01(1)."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Indictable 10-year ceiling plus summary route."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Predicate offence is in actor."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Ten years matches EN/FR."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No typed formula."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked term in penalty rule."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both provide a ten-year indictable maximum or summary conviction."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270.02",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Offence/prohibition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Everyone."
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "“The aggravated assault of a peace officer” is not statutory naming and narrows the rule: 270.02 covers a 270-referred assault and harm to “the complainant”; s.270 includes other victim/intent modes."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The offence requires that, “in committing an assault referred to in section 270,” the person wounds, maims, disfigures or endangers the complainant’s life; conditions is empty."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "14-year ceiling is carried by companion CC-270.02-P; split is coherent."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No typed formula."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "The offence text includes “the complainant” and incorporates an assault “referred to in section 270”; the linked definitions support those terms."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "The predicate s. 270 assault, four injury/life-endangerment alternatives and fourteen-year maximum align."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270.02-P",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Penalty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Offender under s.270.02."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Indictable offence, 14-year maximum."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Predicate offence is in actor."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "14 years matches EN/FR."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No typed formula."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "wrong",
+        "reason": "Wrong, one surplus link (error pattern 19): the operative clause says “the complainant,” supporting CC-2-COMP, but the operative text has no peace-officer element. “Aggravated assault of peace officer” is only the marginal heading; CC-2-PO is not used by this penalty-only rule."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both versions prescribe an indictable offence with a fourteen-year maximum."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270.03",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Mandatory consecutive-sentence rule."
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Wrong under the penalty actor check: “A sentence imposed on a person” “shall be served consecutively”; s.270.03 does not direct the court to impose consecutive sentences, and the person sentenced bears the service obligation."
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Matches EN “same event or series of events”; FR says “basée sur les mêmes faits”, a potential scope difference requiring adjudication."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The provision applies to listed offences against a “law enforcement officer, as defined in subsection 445.01(4)” and requires another punishment for an offence arising from the same event or series; conditions is empty."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No in-slice link expected; 445.01(4) is external and named in statement."
+      },
+      "bilingual": {
+        "classification": "versions diverge, shared meaning contestable; escalate",
+        "reason": "EN says “same event or series of events”; FR says “les mêmes faits”. Whether the latter captures the full event-series scope is unresolved."
+      },
+      "gapCalls": [
+        {
+          "what": "The definition of law enforcement officer is outside this block.",
+          "where": "Criminal Code s. 445.01(4)",
+          "limits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "EN says “same event or series of events”; FR says “les mêmes faits”. Whether the latter captures the full event-series scope is unresolved.",
+          "readingA": "As expressed by the English clause quoted in the bilingual reason.",
+          "readingB": "As expressed by the French clause quoted in the bilingual reason.",
+          "whatTurnsOnIt": "The scope of the offence, exception or consecutive-sentence rule under the affected provision."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270.1-1",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Offence/prohibition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Every one."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Taking/attempting to take weapon without officer consent while officer executes duty."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Records weapon possession, officer duty and lack of consent."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount here; penalty is CC-270.1-3."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links peace officer and subsection weapon definition."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Taking or attempting to take the officer’s possessed weapon without consent while the officer executes duty aligns."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270.1-2",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The Act defines the term."
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "“Designed to injure, kill…” omits EN “designed to be used to cause injury or death to”; FR “conçue pour blesser ou tuer quelqu’un” is differently phrased. Preserve EN designed-for-use criterion and adjudicate translation scope."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "The definition is limited “For the purpose of subsection (1)”; conditions is empty."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No amount."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No computation."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked defined term required."
+      },
+      "bilingual": {
+        "classification": "versions diverge, shared meaning contestable; escalate",
+        "reason": "EN says “designed to be used to cause injury or death to”; FR says “conçue pour blesser ou tuer quelqu’un”. The statement drops the English “to be used to cause” formulation."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "EN says “designed to be used to cause injury or death to”; FR says “conçue pour blesser ou tuer quelqu’un”. The statement drops the English “to be used to cause” formulation.",
+          "readingA": "As expressed by the English clause quoted in the bilingual reason.",
+          "readingB": "As expressed by the French clause quoted in the bilingual reason.",
+          "whatTurnsOnIt": "The scope of the offence, exception or consecutive-sentence rule under the affected provision."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "id": "CC-270.1-3",
+      "kind": {
+        "verdict": "ok",
+        "reason": "Penalty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Offender under 270.1(1)."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Includes indictment ceiling and summary route."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Predicate offence stated."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Five years matches EN/FR."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "No typed formula."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override stated."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No linked term in penalty rule."
+      },
+      "bilingual": {
+        "classification": "versions agree",
+        "reason": "Both provide a five-year indictable maximum or summary conviction."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

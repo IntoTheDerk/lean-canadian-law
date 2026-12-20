@@ -465,4 +465,3 @@ theorem boundary_ITA_122_5_3_05_1 : amountEq (evalExpr [("fA", ⟨100000, 1⟩),
 -- ITA-122.5-3.06 (122.5(3.06)): 2 cases
 theorem boundary_ITA_122_5_3_06_0 : amountEq (evalExpr [("fA", ⟨0, 1⟩), ("fB", ⟨0, 1⟩)] (rule_ITA_122_5_3_06.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_122_5_3_06_1 : amountEq (evalExpr [("fA", ⟨100000, 1⟩), ("fB", ⟨100000, 1⟩)] (rule_ITA_122_5_3_06.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
-

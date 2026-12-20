@@ -1,0 +1,50 @@
+{
+  "scope": "Round 4 re-reading after maintainer review: all 9 fields of CC-688-1, CC-688-2-a, CC-688-2-b, CC-688-2-c, CC-688-2-LEAVE, CC-688-4 (6 rules x 9 = 54 fields), plus the defLinks field of the other 42 rules (42 fields), judged against the English and French texts of ss. 686-690, rule-shape.md and linked-definitions.json.",
+  "rules_judged": 48,
+  "fields_judged": 96,
+  "findings": [
+    {
+      "id": "CC-688-2-LEAVE",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The statement limits the leave power to 'a proceeding listed in s. 688(2)' (the hearing of an appeal on a ground involving a question of law alone, an application for leave to appeal, or proceedings preliminary or incidental to an appeal), but the conditions carry only 'the appellant is in custody and is represented by counsel'. The statement narrows its own conditions: read from the conditions alone, the power would reach any proceeding. The text gives the power only as the 'unless' carve-out to the three listed proceedings.",
+      "suggested_fix": "Add a condition: 'the proceeding is the hearing of an appeal on a ground involving a question of law alone, an application for leave to appeal, or proceedings preliminary or incidental to an appeal'."
+    },
+    {
+      "id": "CC-688-1",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The first subjectTo edge (to 688(2)(a)) is right, and the note correctly explains why (b) and (c) carry no edge (s. 688(1) covers only the hearing of the appeal). The second subjectTo edge targets '688(2)', which resolves to CC-688-2-LEAVE, the leave power. 'Subject to subsection (2)' literally names the whole subsection, so the target is supportable, but the leave power is a carve-out from the exemption that works in the appellant's favour; it does not limit the s. 688(1) entitlement, so a reader combining edges may read s. 688(1) as cut back by the leave power.",
+      "suggested_fix": "Either drop the second edge (the leave carve-out is already carried as conditions of CC-688-2-a), or keep it and say in its note that it records the literal target, subsection (2) as a whole, and that the leave power restores rather than limits attendance."
+    },
+    {
+      "id": "CC-688-4",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "'the Act' follows the convention for definition-type rules; the provision's norm is borne by the court of appeal ('A court of appeal may exercise its power ...'), so 'the court of appeal' is the more natural actor for a saving of the court's own power. Either is allowed by the contract.",
+      "suggested_fix": "Optionally use 'the court of appeal'."
+    },
+    {
+      "id": "CC-688-4",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "All four targets are powers to impose or vary sentence and the words are verbatim, so the edges are supportable. But the edge to 686(4)(b)(ii) deserves a note: s. 686(4) appeals are in practice Crown appeals, in which the accused is the respondent, while s. 688(4) (EN 'the appellant', FR 'l'appelant') speaks only of the appellant's absence. The saving applies to the power literally, but it says nothing about the absence of the accused respondent in that case.",
+      "suggested_fix": "Keep the edge and add to its note that s. 688(4) refers to the appellant's absence; where the accused is the respondent (a Crown appeal under s. 686(4)), the text does not address the accused's absence."
+    }
+  ],
+  "coverage_gaps": [
+    "Counsel (s. 2) is used by CC-688-2-a, -2-b, -2-c and -2-LEAVE ('represented by counsel', FR 'représenté par un avocat') and by the linked definitions; no landed block encodes it, so it cannot be linked: name it as a gap.",
+    "Judge for Part XIX (s. 552) governs 'a judge ... acting under Part XIX' in ss. 686(5)(b),(d), 686(5.01)(b),(d) and the 'judge without a jury' in ss. 686(5.1)(a) and 686(5.2); not in the linkable list, so a gap.",
+    "Audioconference and videoconference are defined in s. 2 and used by CC-688-2.1-a and CC-688-2.1-b; not encoded by a landed block, so a gap.",
+    "Verdict of not criminally responsible on account of mental disorder is defined in s. 672.1 (Part XX.1) and used throughout s. 686(1) and (4); not in the linkable list, so a gap (the links to mental disorder are right).",
+    "The s. 673 court of appeal definition relies on the s. 2 definition of court of appeal, itself a named gap in CC-673-1A.",
+    "Observation, not a finding: defLinks follow each rule's quoted text, and several quotes are cumulative (they include earlier paragraphs), so some rules link a term used only in an earlier paragraph of the quote (for example CC-686-1-a-iii and trial court, CC-686-1-d and sentence, CC-686-5.01-d and indictment). This matches the brief's criterion ('whose term its quoted text actually uses') and is applied consistently across the block."
+  ],
+  "french_notes": [
+    "s. 688(1): 'a droit, s'il le désire, d'être présent à l'audition de l'appel' matches the English; the rule reads the same in both.",
+    "s. 688(2): 'n'a pas le droit d'être présent' matches 'is not entitled to be present'; paragraphs (a) to (c) match. In the flattened French, the clause 'à moins que les règles de cour ne déclarent ... ou que la cour d'appel ou un de ses juges ne l'autorise à être présent' follows (c) after a comma, as the English 'unless' clause does; the flat text does not show its indent, but both languages read the same way and the draft's reading (the carve-out applies to all three paragraphs) is consistent in both.",
+    "s. 688(4): 'Le pouvoir d'une cour d'appel d'imposer une sentence peut être exercé même si l'appelant n'est pas présent' matches the English, including the reference to the appellant only.",
+    "No new bilingual divergence found in the six rules in scope."
+  ],
+  "summary": "96 fields judged on 48 rules. 1 wrong: CC-688-2-LEAVE conditions omit the limit to the three s. 688(2) proceedings that its statement states. 3 defensible: CC-688-1's second subjectTo edge to the leave power; CC-688-4's actor 'the Act'; CC-688-4's edge to 686(4)(b)(ii), where the accused is the respondent and s. 688(4) speaks only of the appellant. All 42 defLinks fields outside the six rules are right; gaps to name: counsel (s. 2), judge (s. 552), audioconference/videoconference (s. 2), verdict of not criminally responsible (s. 672.1)."
+}

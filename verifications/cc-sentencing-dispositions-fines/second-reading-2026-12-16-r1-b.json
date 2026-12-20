@@ -1,0 +1,169 @@
+{
+  "scope": "Reader B, round 1: CC-734.4-1-BELONG, CC-734.4-1-PAY, CC-734.4-2-BELONG, CC-734.4-2-PAY, CC-734.4-3-a, CC-734.4-3-b, CC-734.5-a, CC-734.5-b, CC-734.5-c, CC-734.6-1-c, CC-734.6-1-d, CC-734.6-2, CC-734.7-1, CC-734.7-2, CC-734.7-2.1, CC-734.7-3, CC-734.7-4, CC-734.8-1, CC-734.8-2, CC-734.8-3-a, CC-734.8-3-b, CC-734.8-4, CC-734.8-5 (Criminal Code ss. 734.4 to 734.8), English and French",
+  "rules_judged": 23,
+  "fields_judged": 207,
+  "findings": [
+    {
+      "id": "CC-734.4-1-BELONG",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Condition 3, 's. 734.4(2) does not apply', is the right legal result but is not in the text of s. 734.4(1); it imports the displacement stated by the neighbouring subsection (error pattern 66). The displacement belongs as an edge on the s. 734.4(2) rule (see the CC-734.4-2-BELONG overrides finding).",
+      "suggested_fix": "Keep the condition only if the s. 734.4(2) edge is also added; otherwise move the relation to an exception edge on CC-734.4-2-BELONG and drop condition 3."
+    },
+    {
+      "id": "CC-734.4-2-BELONG",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "s. 734.4(2) takes 'the proceeds described in subsection (1)' and gives them to Her Majesty in right of Canada (FR 'est attribué à Sa Majesté du chef du Canada'), displacing the provincial attribution in s. 734.4(1) for the listed cases. overrides is empty, so the displacement of an encoded rule has no edge (error pattern 18); it survives only as an imported condition on CC-734.4-1-BELONG.",
+      "suggested_fix": "Add {kind: exception, target: '734.4(1)', words: 'The proceeds described in subsection (1) belong to Her Majesty in right of Canada', note: 'Displaces the provincial attribution of s. 734.4(1) for revenue-law, federal-officer and federally conducted proceedings, and the federal payee replaces the provincial treasurer.'}. An empty-note companion edge on CC-734.4-2-PAY (words 'must be paid by the person who receives them to the Receiver General', target 734.4(1)) is optional."
+    },
+    {
+      "id": "CC-734.4-2-BELONG",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The subsection applies only to 'the proceeds described in subsection (1)', which imports s. 734.4(1)'s requirement that no provision other than s. 734.4 is made by law for the application of the proceeds. The single condition omits that antecedent (error pattern 90), so it reads as reaching proceeds whose application another law already fixes. It also closes with 'in connection with such proceedings', which, after a list ending in subparagraph (iii), reads as limited to (iii); the text says 'proceedings mentioned in paragraph (a)' (FR 'des poursuites visées à l'alinéa a)').",
+      "suggested_fix": "Add a condition: 'the proceeds are those described in s. 734.4(1): a fine or forfeiture imposed, or an amount set out in an undertaking, release order or recognizance forfeited, with no provision other than s. 734.4 made by law for the application of the proceeds'. In the existing condition, replace 'in connection with such proceedings' with 'in connection with proceedings mentioned in s. 734.4(2)(a)'."
+    },
+    {
+      "id": "CC-734.4-2-BELONG",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "Paragraph (b) is paraphrased as 'in connection with those proceedings'. Coming right after (iii), the anaphora reads as (iii)'s proceedings only, while the statute refers to 'proceedings mentioned in paragraph (a)' as a whole (error pattern 51). Whether (i) and (ii) 'mention' proceedings is arguable, so the narrow reading is not impossible, but the encoding should not settle it silently.",
+      "suggested_fix": "Use the statutory words: '... or (b) an amount set out in an undertaking, release order or recognizance is forfeited in connection with proceedings mentioned in paragraph (a).'"
+    },
+    {
+      "id": "CC-734.4-3-b",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote covers only paragraph (b)'s operative words and leaves out the shared chapeau ('If a provincial, municipal or local authority bears ... is forfeited,'), which carries the trigger the statement and conditions restate. Sibling CC-734.4-3-a and the s. 734.5 and s. 734.6 branch rules all quote from the chapeau. A contiguous quote would have to run through paragraph (a), so the choice is understandable, but it is inconsistent with the block's own practice and leaves the trigger outside the verbatim check (error pattern 79).",
+      "suggested_fix": "For consistency, quote from 'If a provincial, municipal or local authority bears' through '...right of Canada shall be paid to that authority.', as the s. 734.5(b) and (c) rules do."
+    },
+    {
+      "id": "CC-734.5-a",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote ends with '; (b)', taking in paragraph (b)'s label. It is verbatim and crosses no marginal note, but the label belongs to another paragraph and is not needed for uniqueness, because the opening words already make the quote unique.",
+      "suggested_fix": "End the quote at '... proof of which lies on the offender;'."
+    },
+    {
+      "id": "CC-734.6-1-c",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The forfeiture limb follows the English 'a forfeiture imposed by law is not paid as required by the order imposing it'. The French trigger is only 'lorsqu'une confiscation est imposée par la loi', with no non-payment requirement, and the French filing is 'du jugement infligeant l'amende ou de l'ordonnance de confiscation' rather than 'the order'. The English is the narrower shared meaning, so the encoded result is supportable, but the divergence is encoded silently from one language and not recorded.",
+      "suggested_fix": "Add a sentence to the statement or a condition note recording that the French forfeiture limb has no 'not paid as required by the order' element, and that the narrower English is encoded as the shared meaning."
+    },
+    {
+      "id": "CC-734.6-1-d",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "Same unrecorded divergence as CC-734.6-1-c: the French forfeiture trigger ('lorsqu'une confiscation est imposée par la loi') has no non-payment element; the English shared meaning is encoded without saying so.",
+      "suggested_fix": "Record the divergence as for CC-734.6-1-c."
+    },
+    {
+      "id": "CC-734.6-2",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The subsection makes an order entered as a judgment enforceable 'in the same manner as if it were a judgment obtained by the Attorney General ... in civil proceedings' (FR 'comme s'il s'agissait d'un jugement rendu contre lui ... au terme d'une action civile'). That is a legal fiction treating one thing as another, which the contract carries as a deeming edge (rule-shape, Override edges; error pattern 15). overrides is empty.",
+      "suggested_fix": "Add {kind: deeming, target: 'an order entered as a judgment under s. 734.6, treated for enforcement as a judgment obtained by the Attorney General in civil proceedings', words: 'as if it were a judgment obtained by the Attorney General of the province or the Attorney General of Canada, as the case may be, in civil proceedings', note: 'Enforcement fiction only; the order stays a criminal fine or forfeiture order.'}."
+    },
+    {
+      "id": "CC-734.7-3",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The gate applies the compelling-appearance provisions of Parts XVI and XVIII to proceedings under s. 734.7(1)(b), but carries no edge, so the reliance on those Parts is not shown as a marked gap (rule-shape, Marked gaps 1; error pattern 36). The target sits outside the block, which is why this is not marked wrong.",
+      "suggested_fix": "Add an unencoded gate edge: {kind: exception, target: 'Parts XVI and XVIII, compelling the appearance of an accused before a justice', words: 'The provisions of Parts XVI and XVIII with respect to compelling the appearance of an accused before a justice apply', note: 'Applied with such modifications as the circumstances require to proceedings under s. 734.7(1)(b); outside the block.'} (or subjectTo, under whichever gate convention the block settles on)."
+    },
+    {
+      "id": "CC-734.7-4",
+      "field": "kind",
+      "verdict": "defensible",
+      "reason": "'terminates the operation of sections 734.5 and 734.6 in relation to that fine' fixes when other rules apply, which is what applicationGate is for (rule-shape: 'New rules use applicationGate for that case'; error pattern 13). definition is defensible under the house convention for timing and commencement rules, and the exception edges are present, so the graph is right.",
+      "suggested_fix": "Prefer kind applicationGate, keeping the exception edges."
+    },
+    {
+      "id": "CC-734.7-4",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The text ends the operation of all of section 734.6, but the edges reach only 734.6(1)(c) and 734.6(1)(d). Encoded CC-734.6-2 (provision 734.6(2), enforceability of the order entered as a judgment) is in the named range and has no edge (error pattern 52).",
+      "suggested_fix": "Add {kind: exception, target: '734.6(2)', words: 'terminates the operation of sections 734.5 and 734.6', note: ''}."
+    },
+    {
+      "id": "CC-734.8-1",
+      "field": "formula",
+      "verdict": "wrong",
+      "reason": "penalty is a computed amount: 'the aggregate of (a) the fine, and (b) the costs and charges of committing and conveying the defaulter to prison'. Unlike s. 734(5)(a) and s. 734.8(2), this needs no division or rounding, and the expression type can state it with add. The contract says new blocks that compute amounts use the typed form, and prose is kept only where the expression type cannot state the computation.",
+      "suggested_fix": "formula {\"add\": [{\"var\": \"fine\"}, {\"var\": \"committalCostsAndCharges\"}]}, with the statement naming the second input as the costs and charges calculated under regulations made under s. 734(7). This makes the block a typed-formula block, so its comparators, boundary and properties fields must then be recorded."
+    },
+    {
+      "id": "CC-734.8-1",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The definition's scope limit 'In this section' (FR 'Au présent article') is in the statement but not in conditions; error pattern 42 lists such scope limits as conditions.",
+      "suggested_fix": "conditions: ['for the purposes of s. 734.8 only']."
+    },
+    {
+      "id": "CC-734.8-3-a",
+      "field": "amounts",
+      "verdict": "wrong",
+      "reason": "The rule's text uses a number, 'a reduction of sentence of one day, or a whole number multiple of one day' (the minimum unit a post-committal part payment must buy), but amounts is empty. The brief requires each number the rule's text uses to be recorded, as the block does for s. 734(5).",
+      "suggested_fix": "amounts: [[\"minimum reduction of sentence a post-committal part payment must secure, in whole multiples, days\", 1, 1]]."
+    },
+    {
+      "id": "CC-734.8-3-b",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "Bilingual divergence encoded silently from the English. In English the fee bar is a separate clause ('and no part payment shall be accepted until any fee ... has been paid') with no time limit. In French it sits inside the same post-committal 'à moins que' clause: 'Aucune somme ... ne peut être acceptée après l'exécution du mandat d'incarcération, à moins qu'elle ne soit suffisante ... et que les frais afférents au mandat ou à son exécution n'aient été acquittés'. So the French bars only part payments offered after execution of the warrant. The shared meaning is the narrower French one; the statement encodes the wider English without recording the divergence.",
+      "suggested_fix": "Either limit the rule to part payments offered after the execution of the warrant of committal, recording that the English sentence has no such limit and the French narrower text is taken as the shared meaning, or keep the English reading and record the divergence and the reason. Do not leave it silent."
+    },
+    {
+      "id": "CC-734.8-3-b",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "Same defect as the statement: conditions has only the unpaid-fee test. It lacks the French post-execution limit (or a recorded reason for leaving it out). It also does not say the payment is a part payment of a penalty under s. 734.8.",
+      "suggested_fix": "conditions: ['a part payment of a penalty under s. 734.8 is offered', 'the part payment is offered after the execution of a warrant of committal (French text; English has no such limit: divergence recorded)', 'a fee payable in respect of the warrant or its execution has not been paid']."
+    },
+    {
+      "id": "CC-734.8-3-b",
+      "field": "defLinks",
+      "verdict": "defensible",
+      "reason": "The quoted English clause says only 'no part payment' and does not use 'penalty'; the link rests on context (the first clause, 'part payment of a penalty', and the French single sentence 'paiement partiel d'une peine'). This is acceptable but not a textual use in the rule's own quote.",
+      "suggested_fix": "Keep the link and make the statement's 'part payment of a penalty' explicit in conditions (see above), or extend the quote to the whole subsection."
+    },
+    {
+      "id": "CC-734.8-4",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "conditions is empty, but the custodian branch is conditional: payment may go to 'the person who has lawful custody of the prisoner' only 'if the offender is imprisoned' (FR 'si le délinquant est détenu en prison'). The rule also applies only to payment 'under this section' (error pattern 30).",
+      "suggested_fix": "conditions: ['the payment is a payment under s. 734.8', 'for payment to the person who has lawful custody of the prisoner: the offender is imprisoned']."
+    },
+    {
+      "id": "CC-734.8-4",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "The text is passive ('Payment may be made under this section to ...') and names no payer. 'the offender, or a person paying on the offender's behalf' is a reasonable inference, but it adds a limit the text does not state.",
+      "suggested_fix": "'a person making a payment under s. 734.8'."
+    },
+    {
+      "id": "CC-734.8-5",
+      "field": "formula",
+      "verdict": "defensible",
+      "reason": "The order of application is carried in prose. Each head is expressible with lesser and excess; for example, the amount applied to the fine is lesser(unpaidFine, excess(payment, add(costsAndCharges, victimSurcharge))). One rule can carry only one formula and this is an ordering rule rather than a single computed amount, so prose is defensible.",
+      "suggested_fix": "Optional: type the amount applied to the fine as above, or keep prose."
+    }
+  ],
+  "coverage_gaps": [
+    "None in scope. Every operative subsection and paragraph of ss. 734.4 to 734.8 is encoded: 734.4(1) (two rules), 734.4(2) (two rules), 734.4(3)(a) and (b), 734.5(a), (b) and (c), 734.6(1)(c) and (d) (with (a) and (b) as conditions), 734.6(2), 734.7(1), (2), (2.1), (3) and (4), and 734.8(1) to (5), with 734.8(3) split in two.",
+    "Definition links: 'default of payment' (s. 734(3), for ss. 734 to 737) is linked from every in-scope rule whose text uses it (734.5(a)-(c), 734.6(1)(c)-(d), 734.7(1), (2), (2.1), (4), 734.8(2)), and from none that do not use it. 'penalty' (s. 734.8(1), s. 734.8 only) is linked from 734.8(2) and 734.8(3) only, and from nothing outside s. 734.8. No missing or surplus links apart from the contextual 734.8(3)-b link noted above."
+  ],
+  "french_notes": [
+    "s. 734.6(1): the French forfeiture trigger is only 'lorsqu'une confiscation est imposée par la loi'; it has no counterpart to the English 'is not paid as required by the order imposing it'. The French files 'le jugement infligeant l'amende ou l'ordonnance de confiscation' where the English says 'the order', and enters 'ce produit' where the English says 'the amount of the fine or forfeiture'. The English is the narrower shared meaning; record it (see the CC-734.6-1-c and -d findings).",
+    "s. 734.8(3): in French the unpaid-fee bar is part of the same post-execution 'à moins que' clause, so it applies only after the warrant of committal is executed; in English it is a free-standing clause. This divergence affects CC-734.8-3-b (finding above). The French 'un nombre entier de jours' matches the English 'one day, or a whole number multiple of one day'.",
+    "s. 734.5(a)-(c): English 'a licence, permit or other similar instrument'; French 'un document — licence ou permis —'. The French has no explicit 'other similar'; 'document' read generally covers it, so there is no divergence in effect. A note in the statements would do no harm.",
+    "s. 734.5(c): the English says 'His Majesty' (2026 amendment) while (a) and (b) say 'Her Majesty'; the French says 'Sa Majesté' throughout. There is no difference in effect, and the draft rightly quotes each paragraph as enacted.",
+    "s. 734.4(2): the French subject is 'Le produit d'une amende ou d'une confiscation visé au paragraphe (1)', without the recognizance sums, but paragraph (b) brings them back ('les sommes ... sont confisquées'). There is no divergence in effect.",
+    "s. 734.6(2): the French adds 'contre le délinquant' and 'devant ce tribunal'; this is consistent with the English, with no divergence in effect.",
+    "s. 734.8(1)(a): French 'les amendes' (plural) against English 'the fine'; there is no divergence in effect.",
+    "ss. 734.4(1), 734.4(3), 734.7(1)-(4), 734.8(2), (4) and (5): the French reads the same as the English for every encoded rule."
+  ],
+  "summary": "23 rules and 207 fields judged against the English and French texts. 9 wrong, 12 defensible, everything else right. Wrong: (1) CC-734.4-2-BELONG has no exception edge to 734.4(1), which it displaces; (2) its conditions omit the 'proceeds described in subsection (1)' antecedent (no other provision of law) and narrow 'proceedings mentioned in paragraph (a)' to 'such proceedings'; (3) CC-734.6-2 has no deeming edge for the 'as if it were a judgment ... in civil proceedings' fiction; (4) CC-734.7-4 has no edge to encoded 734.6(2), although the whole of s. 734.6 stops operating; (5) CC-734.8-1 penalty is a simple sum (fine plus committal costs) that the expression type can state but carries no formula; (6) CC-734.8-3-a amounts omit the one-day unit; (7)-(8) CC-734.8-3-b statement and conditions silently encode the English, although the French ties the unpaid-fee bar to part payments after execution of the warrant; (9) CC-734.8-4 conditions are empty despite 'if the offender is imprisoned'. Coverage is complete and definition links are correct in both directions. All quotes and edge words are verbatim and stay within their own provisions."
+}

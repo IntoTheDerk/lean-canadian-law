@@ -17,4 +17,3 @@ theorem boundary_ITA_69_1_2_1 : amountEq (evalExpr [("proceeds", ⟨100000, 1⟩
 -- ITA-74.4-2 (74.4(2)): 2 cases
 theorem boundary_ITA_74_4_2_0 : amountEq (evalExpr [("prescribedInterest", ⟨0, 1⟩), ("interestReceived", ⟨0, 1⟩), ("dividendsIncluded", ⟨0, 1⟩), ("splitIncomeDividends", ⟨0, 1⟩)] (rule_ITA_74_4_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_74_4_2_1 : amountEq (evalExpr [("prescribedInterest", ⟨100000, 1⟩), ("interestReceived", ⟨100000, 1⟩), ("dividendsIncluded", ⟨100000, 1⟩), ("splitIncomeDividends", ⟨100000, 1⟩)] (rule_ITA_74_4_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

@@ -1,0 +1,113 @@
+{
+  "scope": "Reader A, round 1: Criminal Code ss. 333.11, 333.2, 335, 336, 338 and 339 (27 rules: CC-333.11-1, CC-333.11-2, CC-333.2-1 to CC-333.2-5, CC-335-1-TAKE, CC-335-1-OCC, CC-335-1.1, CC-335-2, CC-336, CC-338-1-a, CC-338-1-b, CC-338-2, CC-338-3, CC-338-4, CC-339-1-a, CC-339-1-b, CC-339-1-c, CC-339-2 to CC-339-5, CC-339-6-CW, CC-339-6-LUM, CC-339-6-LE), English and French.",
+  "rules_judged": 27,
+  "fields_judged": 243,
+  "findings": [
+    {
+      "id": "CC-333.11-2",
+      "field": "quote",
+      "verdict": "wrong",
+      "reason": "The quote ends '... same event or series of events. 2026', running into the amendment history line '2026, c. 11, s. 9', which is not enacted text.",
+      "suggested_fix": "End the quote at '... arising out of the same event or series of events.'"
+    },
+    {
+      "id": "CC-333.2-2",
+      "field": "quote",
+      "verdict": "wrong",
+      "reason": "The quote ends '... motor vehicle theft offence. Punishment', crossing into the marginal note of s. 333.2(3) ('Punishment'), which is not part of s. 333.2(2) and not enacted text (rule-shape.md: quotes must not cross a marginal note).",
+      "suggested_fix": "End the quote at '... intended to be used to commit a motor vehicle theft offence.'"
+    },
+    {
+      "id": "CC-338-2",
+      "field": "quote",
+      "verdict": "wrong",
+      "reason": "The quote ends '... an offence punishable on summary conviction. Evidence', crossing into the marginal note of s. 338(3) ('Evidence of property in cattle').",
+      "suggested_fix": "End the quote at '... (b) an offence punishable on summary conviction.'"
+    },
+    {
+      "id": "CC-339-2",
+      "field": "quote",
+      "verdict": "wrong",
+      "reason": "The quote ends '... is guilty of an offence punishable on summary conviction. Search', crossing into the marginal note of s. 339(3) ('Search for timber unlawfully detained').",
+      "suggested_fix": "End the quote at '... is guilty of an offence punishable on summary conviction.'"
+    },
+    {
+      "id": "CC-339-1-a",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement compresses the location test to 'lying on or embedded in the bed, bottom, bank or beach', which extends 'embedded in' to the bank or beach. EN reads 'lying on or embedded in the bed or bottom, or on the bank or beach'; FR reads 'reposant sur ou dans le lit ou le fond, ou sur le bord ou la grève'. In both, the bank and beach limb is 'on' only. The statement widens the text (the conditions field carries the words correctly).",
+      "suggested_fix": "Say 'lying on or embedded in the bed or bottom, or on the bank or beach, of a river, stream or lake in Canada'."
+    },
+    {
+      "id": "CC-335-1-TAKE",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "'Subject to subsection (1.1)' opens s. 335(1) and governs both limbs, but the taking limb carries no subjectTo edge. The drafter records why: s. 335(1.1) reaches only an occupant. That is a reasonable legal reading. Error pattern 48 (a shared chapeau override omitted from a sibling branch) and the literal text favour carrying the edge on both split rules. CC-335-1.1's own exception edge targets '335(1)', which resolves to both rules anyway.",
+      "suggested_fix": "Optionally add a subjectTo edge to 335(1.1) with words 'Subject to subsection (1.1)' and a note that (1.1) bites only on occupants, then drop the explanation from the statement."
+    },
+    {
+      "id": "CC-335-1-TAKE",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote ends with 'or is an occupant', which belongs to the sibling occupant limb. It also does not reach the shared operative words 'is guilty of an offence punishable on summary conviction', which follow the occupant limb, so a contiguous quote cannot carry them without that limb. No marginal note is crossed.",
+      "suggested_fix": "Either end at '... used, navigated or operated,' or quote the whole of s. 335(1) from 'every one who' through 'summary conviction.'"
+    },
+    {
+      "id": "CC-335-1-TAKE",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The statement carries drafting rationale ('The opening words ... govern the whole of s. 335(1), but s. 335(1.1) reaches only an occupant, so this taking limb carries no edge to it'). That is reviewer commentary rather than the operative rule (error pattern 95). The operative content is right.",
+      "suggested_fix": "Move the rationale to an edge note, or add the edge as suggested above, and keep the statement to the offence."
+    },
+    {
+      "id": "CC-335-1.1",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The conditions follow EN: 'attempted to leave ..., to the extent that it was feasible to do so, or actually left'. There the feasibility qualifier sits on the attempt only. FR reads 'quitte le véhicule ou le bateau ou tente de le faire dès que les circonstances le permettent': a timing qualifier ('as soon as circumstances permit') that reads naturally on both leaving and attempting. EN 'on becoming aware' gives a comparable promptness element, so the versions are reconcilable. The difference is not recorded, though.",
+      "suggested_fix": "Add a short note in the statement that FR frames the qualifier as 'dès que les circonstances le permettent', which may apply to actually leaving as well. Keep the EN conditions."
+    },
+    {
+      "id": "CC-335-1.1",
+      "field": "defLinks",
+      "verdict": "defensible",
+      "reason": "s. 335(2) defines vessel only 'For the purposes of subsection (1)' ('Pour l'application du paragraphe (1)'). s. 335(1.1) uses 'vessel' to carve occupants out of subsection (1), so applying the definition there is a reasonable reading. Strictly, though, the definition's stated scope does not name (1.1).",
+      "suggested_fix": "Keep the link and note in CC-335-2's statement that (1.1) reads 'vessel' through subsection (1), or drop the link."
+    },
+    {
+      "id": "CC-335-2",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The definition carries a scope limit narrower than its section ('For the purposes of subsection (1)'), and conditions is empty. The statement records the limit. Error pattern 42 lists 'for the purposes of' scope limits among conditions a definition rule should carry.",
+      "suggested_fix": "Add the condition 'the term is used for the purposes of s. 335(1)'."
+    },
+    {
+      "id": "CC-338-3",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The scope limit 'In any proceedings under this Act' ('Dans toute poursuite engagée en vertu de la présente loi') appears in the statement but not in conditions. Sibling CC-339-4 does list its proceedings scope ('the proceedings are under s. 339(1)') as a condition.",
+      "suggested_fix": "Add the condition 'the proceedings are under the Criminal Code', for consistency with CC-339-4 and error pattern 42."
+    },
+    {
+      "id": "CC-338-4",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The 'unless' limb follows EN verbatim: 'without the knowledge and authority, sanction or approval of the accused'. FR reads 'à son insu ou sans son autorisation' (without the accused's knowledge OR without the accused's authorization), and drops 'sanction or approval'. EN's 'without the knowledge and authority' can be read conjunctively (both lacking) or as 'not with both' (either lacking). FR settles it as disjunctive. Under the shared-meaning rule the encoding is reconcilable, but the connective difference (and / ou) is not recorded (error patterns 24 and 51).",
+      "suggested_fix": "Record in the statement or the third condition that FR reads 'à son insu ou sans son autorisation' (either absence suffices) and that EN is read the same way."
+    }
+  ],
+  "coverage_gaps": [
+    "None in scope. Every operative subsection and paragraph of ss. 333.11, 333.2, 335, 336, 338 and 339 is encoded, and s. 337 is repealed. s. 338(1)(b)(i) and (ii) share one rule. They are alternative acts under the same 'fraudulently, in whole or in part' qualifier, so that is acceptable.",
+    "Definition closure note (not a field defect): s. 336 uses 'trustee', which s. 2 of the Code defines. CC-336 does not mention it as relied on by reference, as other rules do for motor vehicle, cattle and peace officer. Consider naming it in the closure."
+  ],
+  "french_notes": [
+    "s. 333.11(1) and (2): EN 'arising out of the same event or series of events'; FR 'basée sur les mêmes faits'. Reconcilable. In (2), FR 'qui se trouve en état de récidive' (in a state of recidivism) renders 'second or subsequent offence', and FR 'une autre infraction' corresponds to EN 'an offence'. No divergence in effect.",
+    "s. 333.2(5): EN 'not a party to the offence under subsection (1) or (2)'; FR 'qui n'a pas participé à l'infraction' (no subsection reference, but the context is the same). Not a divergence in effect.",
+    "s. 335(1): FR lists only 'conduire ou ... utiliser' (drive or use) where EN has 'drive, use, navigate or operate'. FR 'utiliser' covers navigation and operation, so the meanings are reconcilable. FR's occupant limb reads 'sachant que le véhicule ou le bateau a été ainsi pris, se trouve à son bord'. 'ainsi pris' points back to the taking without consent, matching EN 'knowing that it was taken without the consent of the owner'. One reading could carry the taker's intent into the knowledge requirement. The shared meaning is the EN one.",
+    "s. 335(1.1): see the CC-335-1.1 conditions finding ('dès que les circonstances le permettent' against 'to the extent that it was feasible').",
+    "s. 338(4): see the CC-338-4 conditions finding ('à son insu ou sans son autorisation' against 'without the knowledge and authority, sanction or approval').",
+    "s. 339(4): FR names the object as 'le bois ou l'outillage' at the end, where EN has 'it' (lumber or lumbering equipment). 'outillage' is a different word from the defined 'matériel d'exploitation forestière'. A drafting variation, not a divergence in effect.",
+    "s. 339(6) lumber: EN is exhaustive ('lumber means timber, mast, spar, shingle bolt, sawlog or lumber of any description'). FR is open ('Bois de toute sorte, y compris du bois d'oeuvre, des mâts, des espars, du bois à bardeaux et du bois en grume'). EN's own 'timber ... or lumber of any description' makes the two reconcilable, but a one-line note in CC-339-6-LUM would make the bilingual check visible.",
+    "All other in-scope rules read the same way in French (ss. 333.2(1)-(4), 336, 338(1)-(3), 339(1)-(3), (5) and the coastal waters and lumbering equipment definitions)."
+  ],
+  "summary": "27 rules, 243 fields. 5 wrong, 8 defensible. Four quotes run past their provision into non-enacted text: CC-333.11-2 into the amendment history ('2026'), and CC-333.2-2, CC-338-2 and CC-339-2 into the next subsection's marginal note ('Punishment', 'Evidence', 'Search'). CC-339-1-a's statement widens the location test ('embedded in' extended to bank or beach). Defensible: no subjectTo edge on the taking limb of s. 335(1), with the reason recorded as commentary in the statement; a quote that spills into the sibling limb; unrecorded French nuances in ss. 335(1.1) and 338(4); missing scope conditions on CC-335-2 and CC-338-3; and the vessel link from s. 335(1.1). Kinds, actors, amounts (10, 14, 5, 10, 5 years, recorded once per shared chapeau), absent formulas, and override edges (333.2(5) exception to 333.2(4), 335(1.1) exception to 335(1), occupant subjectTo 335(1.1)) are right. Unverified from the packet: the glosses in CC-333.11-1 on s. 333.1(3) ('with violence') and s. 333.1(4) ('for a criminal organization'). s. 333.1 is not in the source files; check them against cc-theft-robbery. Most statements end with the 'Prose conditions marked debt (Design Plan v2)' marker, which error pattern 95 flags as non-operative text. It is a house convention, so it is not marked per rule."
+}

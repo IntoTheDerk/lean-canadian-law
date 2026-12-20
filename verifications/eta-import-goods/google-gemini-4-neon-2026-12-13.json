@@ -1,0 +1,1503 @@
+{
+  "block": "eta-import-goods",
+  "act": "Excise Tax Act (E-15)",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family blind bilingual judge: independent Google Gemini 4 Neon judging an Anthropic Claude / Muse Spark block from full Excise Tax Act Body EN/FR packets and docs/rule-shape.md only (zero exposure to prior runs or registry summaries).",
+  "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+  "model": "Google Gemini 4 Neon",
+  "date": "2026-12-13",
+  "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+  "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 28 rules (checkout 6d5088d).",
+  "summary": {
+    "rulesJudged": 28,
+    "rulesAllOk": 17,
+    "fieldsJudged": 224,
+    "ok": 209,
+    "wrong": 2,
+    "missing": 7,
+    "contestable": 6,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 22,
+      "divergeSharedMeaning": 6,
+      "divergeEscalate": 0
+    },
+    "gaps": 7,
+    "escalations": 0
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date (lims:pit-date 2026-10-29)"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/eta-import-goods-rules.json --xml src-data/laws-lois-xml/eng/acts/E-15.xml",
+      "exit": 1,
+      "summary": "IMP-213.1-1 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...ovide security, in an amount determined by the minister and subject to such terms and conditions as the minister may specify, for the paymen...",
+      "unaccounted": [
+        "IMP-213.2-IC [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...of a registrant who imports goods, issue to the registrant, subject to such conditions as the minister may specify, a written authorization ...",
+        "IMP-213.2-1 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...of a registrant who imports goods, issue to the registrant, subject to such conditions as the minister may specify, a written authorization ...",
+        "IMP-215.1-3 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...nder subdivision d of division v; (b) if the goods had been subject to duties paid under that act, an abatement or refund of the whole or pa...",
+        "accounting: 28 rules, 4 unaccounted items"
+      ]
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py",
+      "exit": 0,
+      "summary": "design-rules: 77 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "IMP-212-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Subject to this Part' corresponds idiomatically to FR 'Sous réserve des autres dispositions de la présente partie'; payer scope, 5% rate, and tax base ('on the value of the goods' / 'sur la valeur des produits') match identically.",
+        "frenchAnchor": "Sous réserve des autres dispositions de la présente partie, la personne qui est redevable de droits imposés, en vertu de la Loi sur les douanes, sur des produits importés, ou qui serait ainsi redevable si les produits étaient frappés de droits, est tenue de payer à Sa Majesté du chef du Canada une taxe calculée au taux de 5 % sur la valeur des produits."
+      },
+      "provision": "212"
+    },
+    {
+      "rule": "IMP-212.1-CG",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN uses plural 'commercial goods' and 'occupational', while FR uses standard singular 'produit commercial' and 'professionnel'; both define the same scope for s. 212.1.",
+        "frenchAnchor": "Au présent article, produit commercial s’entend d’un produit qui est importé pour vente ou pour usage commercial, industriel, professionnel, institutionnel ou semblable."
+      },
+      "provision": "212.1(1)"
+    },
+    {
+      "rule": "IMP-212.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions impose the additional participating-province tax on the same mutually exclusive disjunctive routes (a) prescribed goods imported at a place in the participating province and (b) non-prescribed goods where the person is resident in the participating province (FR omits 'ou' between mutually exclusive paragraphs (a) and (b), standard federal drafting).",
+        "frenchAnchor": "est tenue de payer à Sa Majesté du chef du Canada, outre la taxe imposée par l’article 212, une taxe sur les produits calculée au taux de taxe applicable à une province participante sur la valeur des produits si :a)les produits sont visés par règlement et sont importés à un endroit situé dans la province participante;b)les produits ne sont pas visés par règlement pour l’application de l’alinéa a) et la personne réside dans la province participante."
+      },
+      "provision": "212.1(2)"
+    },
+    {
+      "rule": "IMP-212.1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list contains only the generic precondition ('The goods would otherwise be taxed under the paragraph 212.1(2)(b) route') and omits the three statutory classes of goods that trigger the exemption (goods accounted for as commercial goods under s. 32 of the Customs Act, specified motor vehicles, and a mobile home or floating home that has been used or occupied in Canada by any individual).",
+          "anchor": "Paragraph (2)(b) does not apply to goods that are accounted for as commercial goods under section 32 of the Customs Act, specified motor vehicles or a mobile home or a floating home that has been used or occupied in Canada by any individual."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'accounted for as commercial goods under section 32 of the Customs Act' corresponds to FR 'déclarés, en détail ou provisoirement, à titre de produits commerciaux en vertu de l’article 32 de la Loi sur les douanes' (standard Customs Act s. 32 bilingual terminology covering final and interim accounting); the three excluded classes match.",
+        "frenchAnchor": "L’alinéa (2)b) ne s’applique pas aux produits déclarés, en détail ou provisoirement, à titre de produits commerciaux en vertu de l’article 32 de la Loi sur les douanes, aux véhicules à moteur déterminés, ni aux maisons mobiles ou aux maisons flottantes qu’un particulier a utilisées ou occupées au Canada."
+      },
+      "provision": "212.1(3)"
+    },
+    {
+      "rule": "IMP-212.1-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition 1 states 'The person is resident in the Nova Scotia offshore area or the Newfoundland offshore area', omitting the statutory 'imported by or on behalf of' link (present in statement) that allows an agent or importer of record acting on behalf of an offshore resident to fall within the exemption.",
+          "anchor": "goods imported by or on behalf of a person that is resident in the Nova Scotia offshore area or the Newfoundland offshore area"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR identically carve out goods imported by or on behalf of an offshore-area resident from s. 212.1(2)(b) unless imported for consumption, use or supply in an offshore activity or the person is also resident in a non-offshore participating province.",
+        "frenchAnchor": "L’alinéa (2)b) ne s’applique pas aux produits importés par une personne résidant dans la zone extracôtière de la Nouvelle-Écosse ou la zone extracôtière de Terre-Neuve, ou pour son compte, à moins qu’ils ne soient importés pour consommation, utilisation ou fourniture dans le cadre d’une activité extracôtière ou que la personne ne réside également dans une province participante qui n’est pas une zone extracôtière."
+      },
+      "provision": "212.1(4)"
+    },
+    {
+      "rule": "IMP-213-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Operative texts agree exactly (marginal notes differ—'Exception' vs 'Produits détaxés'—but marginal notes are non-operative).",
+        "frenchAnchor": "La taxe prévue à la présente section n’est pas payable sur les produits figurant à l’annexe VII."
+      },
+      "provision": "213"
+    },
+    {
+      "rule": "IMP-213.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN attaches the customs-law carve-out as a trailing 'where ... do not apply' clause, while FR expresses the same limit as a second sentence ('Le présent article ne s’applique pas lorsque... s’appliquent'); both yield the identical discretionary power and precondition.",
+        "frenchAnchor": "Le présent article ne s’applique pas lorsque les dispositions de la Loi sur les douanes, du Tarif des douanes ou d’autres lois douanières en vertu desquelles une garantie peut être exigée s’appliquent au paiement de ce montant."
+      },
+      "provision": "213.1"
+    },
+    {
+      "rule": "IMP-213.2-IC",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions define 'import certificate' / 'certificat d’importation' parenthetically within s. 213.2(1) as the written authorization for applying s. 8.1 of Schedule VII on and after the specified effective date.",
+        "frenchAnchor": "une autorisation écrite (appelée « certificat d’importation » au présent article) en vue de l’application, à compter de la date de prise d’effet indiquée dans l’autorisation, de l’article 8.1 de l’annexe VII à des produits d’une catégorie donnée importés par l’inscrit."
+      },
+      "provision": "213.2(1)"
+    },
+    {
+      "rule": "IMP-213.2-1",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Subsection 213.2(1) contains both a discretionary power ('The Minister may ... issue') and a distinct mandatory consequential duty ('in which event the Minister shall assign to the registrant a number to be disclosed when the goods are accounted for under section 32 of the Customs Act', set out as a separate sentence in FR); encoding the whole subsection as a single 'power' rule conflates the discretionary power with the mandatory duty.",
+          "anchor": "in which event the Minister shall assign to the registrant a number to be disclosed when the goods are accounted for under section 32 of the Customs Act"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN combines the issuance power and number-assignment duty in one sentence while FR separates the mandatory assignment into a second sentence using present indicative ('attribue'); 'accounted for' matches 'déclaration en détail ou provisoire'.",
+        "frenchAnchor": "Dans ce cas, le ministre attribue à l’inscrit un numéro à indiquer lors de la déclaration en détail ou provisoire des produits en application de l’article 32 de la Loi sur les douanes."
+      },
+      "provision": "213.2(1)"
+    },
+    {
+      "rule": "IMP-213.2-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses 'prescribed information' and 'in prescribed manner' (relying on the unencoded s. 123(1) definition of 'prescribed', which in isolation could suggest regulations), whereas FR explicitly specifies Ministerial administrative determination ('les renseignements requis par le ministre' and 'selon les modalités qu’il détermine'). Under R. v. Daoust, the shared meaning aligns with FR and s. 123(1): information required and manner determined by the Minister, not by regulation.",
+        "frenchAnchor": "La demande de certificat d’importation contient les renseignements requis par le ministre et lui est présentée selon les modalités qu’il détermine."
+      },
+      "provision": "213.2(2)"
+    },
+    {
+      "rule": "IMP-213.2-3",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Subsection 213.2(3) contains both a discretionary cancellation power ('The Minister may ... cancel') and a distinct mandatory consequential duty upon cancellation ('where the Minister cancels the import certificate of a person, the Minister shall notify the person in writing of the cancellation and the effective date of the cancellation', a standalone sentence in FR); encoding the whole subsection as a single 'power' rule conflates the power with the mandatory notice duty.",
+          "anchor": "where the Minister cancels the import certificate of a person, the Minister shall notify the person in writing of the cancellation and the effective date of the cancellation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'reasonable written notice' matches FR 'préavis écrit suffisant', 'cancel' matches 'révoquer', and the three grounds (a)–(c) plus mandatory written notice of cancellation and effective date align in substance across both versions.",
+        "frenchAnchor": "Le ministre peut, sur préavis écrit suffisant donné au titulaire, révoquer le certificat d’importation si, selon le cas :"
+      },
+      "provision": "213.2(3)"
+    },
+    {
+      "rule": "IMP-213.2-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Two subtle EN/FR differences resolve under shared meaning: (1) EN omits 'to the person' ('shall not issue a new certificate'), whereas FR explicitly includes 'lui' ('ne peut lui en délivrer un autre'), confirming the bar applies to that person; (2) EN 'before the day that is two years after the day on which the cancellation is effective' unambiguously permits issuance on the two-year anniversary day, whereas FR 'avant l’expiration d’un délai de deux ans suivant la prise d’effet de la révocation' could otherwise be read to bar the anniversary day itself; harmonized under R. v. Daoust to the clear EN day-boundary.",
+        "frenchAnchor": "En cas de révocation du certificat d’une personne en application de l’alinéa (3)a), le ministre ne peut lui en délivrer un autre avant l’expiration d’un délai de deux ans suivant la prise d’effet de la révocation."
+      },
+      "provision": "213.2(4)"
+    },
+    {
+      "rule": "IMP-213.2-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR presents the two cessation dates in reverse prose order without paragraphs (a)/(b), but both versions fix cessation at the earlier of the cancellation effective date under s. 213.2(3) and three years after the certificate's effective date.",
+        "frenchAnchor": "Le certificat d’importation cesse d’avoir effet trois ans après la date de sa prise d’effet ou, si elle est antérieure, à la date de la prise d’effet de la révocation du certificat en application du paragraphe (3)."
+      },
+      "provision": "213.2(5)"
+    },
+    {
+      "rule": "IMP-214-1",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Section 214 combines payment, collection, and interest/penalty-imposition machinery with an explicit application gate ('the Customs Act, with such modifications as the circumstances require, applies subject to this Division', a separate sentence in FR), whereas parallel Customs Act application clauses in ss. 215.1(3) and 216(2), (3), (5), (7) are encoded as 'applicationGate'.",
+          "anchor": "for those purposes, the Customs Act, with such modifications as the circumstances require, applies subject to this Division"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Assigning 'every person who pays tax under this Division' as the sole actor captures only the payer and fails to cover tax collection ('collected'), the imposition and calculation of interest and penalties ('interest and penalties shall be imposed, calculated, paid and collected'), and the statutory application of the Customs Act, which are borne by customs authorities / the Crown and 'the Act', not by the taxpayer.",
+          "anchor": "Tax on goods under this Division shall be paid and collected under the Customs Act, and interest and penalties shall be imposed, calculated, paid and collected under that Act"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN uses singular 'Tax on goods' while FR uses plural 'Les taxes sur les produits' (encompassing ss. 212 and 212.1) and splits the Customs Act application clause into a second sentence; both establish identical Customs Act administration and deeming.",
+        "frenchAnchor": "Les taxes sur les produits prévues à la présente section sont payées et perçues aux termes de la Loi sur les douanes et les intérêts et pénalités sont imposés, calculés, payés et perçus aux termes de cette loi, comme s’il s’agissait de droits de douane imposés sur les produits en vertu du Tarif des douanes. À cette fin et sous réserve des dispositions de la présente section, la Loi sur les douanes s’applique, avec les adaptations nécessaires."
+      },
+      "provision": "214"
+    },
+    {
+      "rule": "IMP-214.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'prescribed for the purposes of subsection 234(3)' matches FR 'déterminé par règlement pour l’application du paragraphe 234(3)'; both mandate deducting that prescribed amount from s. 212.1 tax when computing the s. 214 amount.",
+        "frenchAnchor": "Le montant déterminé par règlement pour l’application du paragraphe 234(3) doit être déduit, dans le calcul du montant à payer et à percevoir aux termes de l’article 214, de la taxe payable par une personne aux termes de l’article 212.1 s’il représente tout ou partie de cette taxe."
+      },
+      "provision": "214.1"
+    },
+    {
+      "rule": "IMP-215-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN uses 'goods' throughout while FR uses 'produits' in the chapeau/(a) and 'marchandises' in (b), and FR uses cumulative 'et de tout autre texte législatif' where EN uses 'or any other law'; both deem the value of goods to equal the exact same sum.",
+        "frenchAnchor": "Pour l’application de la présente section, la valeur des produits est réputée égale au total des montants suivants :"
+      },
+      "provision": "215(1)"
+    },
+    {
+      "rule": "IMP-215-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Notwithstanding subsection (1) ... prescribed circumstances ... prescribed manner' matches FR 'Par dérogation au paragraphe (1) ... circonstances prévues par règlement ... modalités réglementaires', confirming both refer to regulations.",
+        "frenchAnchor": "Par dérogation au paragraphe (1) et pour l’application de la présente section, la valeur des produits importés dans les circonstances prévues par règlement est établie selon les modalités réglementaires."
+      },
+      "provision": "215(2)"
+    },
+    {
+      "rule": "IMP-215-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'outside Canada' matches FR 'à l’étranger', and EN cumulative 'and' matches FR 'si, à la fois'; both disapply s. 13 of the Value of Imported Goods (GST/HST) Regulations under identical conditions.",
+        "frenchAnchor": "La valeur, pour l’application de la présente section, de produits qui sont importés pour la première fois après avoir été traités (au sens du paragraphe 2(1) du Règlement sur la valeur des importations (TPS/TVH)) à l’étranger est déterminée sans égard à l’article 13 de ce règlement si, à la fois :"
+      },
+      "provision": "215(3)"
+    },
+    {
+      "rule": "IMP-215.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'in prescribed form containing prescribed information' relies on the unencoded s. 123(1) definition of 'prescribed', while FR explicitly clarifies Ministerial form determination ('établie en la forme déterminée par celui-ci et contenant les renseignements requis'); under R. v. Daoust, the shared meaning is a Minister-determined form (not a regulatory form). Time windows (60 days, 2 years) and consignment/return criteria agree.",
+        "frenchAnchor": "dans les deux ans suivant le paiement de la taxe, la personne présente au ministre une demande de remboursement de la taxe, établie en la forme déterminée par celui-ci et contenant les renseignements requis."
+      },
+      "provision": "215.1(1)"
+    },
+    {
+      "rule": "IMP-215.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Two EN/FR nuances resolve via shared meaning: (1) EN 'in prescribed form containing prescribed information' is specified in FR as Minister-determined ('établie en la forme déterminée par celui-ci et contenant les renseignements requis'), consistent with s. 123(1); (2) EN elliptical 'has not been and is not entitled to be compensated under a warranty' is clarified by FR 'n’a pas reçu, et ne peut recevoir, aux termes d’une garantie' (neither received nor entitled to receive warranty replacement). The formula (A × B) + [A × (B/C) × D] and all four definitions A–D match identically.",
+        "frenchAnchor": "la personne n’a pas reçu, et ne peut recevoir, aux termes d’une garantie, une fourniture de pièces de rechange, ou de biens de remplacement, qui constituent des produits figurant à l’article 5 de l’annexe VII, en dédommagement des pertes découlant de l’une des circonstances visées aux articles 73, 74 ou 76 de la Loi sur les douanes;"
+      },
+      "provision": "215.1(2)"
+    },
+    {
+      "rule": "IMP-215.1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Paragraph 215.1(3)(d) imposes the same two-year rebate application window ('within two years after the day on which the amount was paid as tax under this Division') that is encoded as ['applicationWindowYears', 2, 1] in IMP-215.1-1 and IMP-215.1-2, but amounts is empty ([]) on IMP-215.1-3.",
+          "anchor": "within two years after the day on which the amount was paid as tax under this Division, the person files with the Minister an application, in prescribed form containing prescribed information, for a rebate of the amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "As in s. 215.1(2), FR explicitly clarifies EN 'in prescribed form containing prescribed information' as Minister-determined ('établie en la forme déterminée par celui-ci et contenant les renseignements requis') and resolves EN's elliptical 'has not been and is not entitled to be compensated' as 'n’a pas reçu, et ne peut recevoir'. The Customs Act ss. 73, 74, and 76 application gate and deeming match identically.",
+        "frenchAnchor": "dans les deux ans suivant le paiement du montant au titre de la taxe prévue à la présente section, la personne présente au ministre une demande de remboursement du montant, établie en la forme déterminée par celui-ci et contenant les renseignements requis."
+      },
+      "provision": "215.1(3)"
+    },
+    {
+      "rule": "IMP-216-DTS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN defines 'determination of the tax status of goods' without calling it tariff classification (leaving the tariff-classification analogy to s. 216(2)), whereas FR defines 'classement' as 'du classement tarifaire de produits, de la révision de ce classement ou du réexamen de cette révision, effectué en vue d’établir si les produits sont inclus ou non à l’annexe VII'. Read together with s. 216(2)'s deeming ('comme s’il s’agissait du classement tarifaire'), the shared meaning under R. v. Daoust is a determination, re-determination, or further re-determination establishing whether goods are included in Schedule VII.",
+        "frenchAnchor": "Au présent article, classement s’entend du classement tarifaire de produits, de la révision de ce classement ou du réexamen de cette révision, effectué en vue d’établir si les produits sont inclus ou non à l’annexe VII."
+      },
+      "provision": "216(1)"
+    },
+    {
+      "rule": "IMP-216-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The overrides array captures the three subjectTo edges and the deeming edge, but omits an exception override edge (targetEncoded: false) for the explicit statutory carve-out excluding subsections 67(2) and (3) and sections 68 and 70 of the Customs Act (FR: 'sauf les paragraphes 67(2) et (3) et les articles 68 et 70').",
+          "anchor": "the Customs Act (other than subsections 67(2) and (3) and sections 68 and 70)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'other than subsections 67(2) and (3) and sections 68 and 70' matches FR 'sauf les paragraphes 67(2) et (3) et les articles 68 et 70', and FR 'classement de produits' tracks the s. 216(1) defined term; the scope, carve-outs, and deeming match.",
+        "frenchAnchor": "Sous réserve des paragraphes (4) à (6), la Loi sur les douanes, sauf les paragraphes 67(2) et (3) et les articles 68 et 70, ainsi que les règlements d’application de cette loi s’appliquent, avec les adaptations nécessaires, au classement de produits pour l’application de la présente section comme s’il s’agissait du classement tarifaire des produits ou de la révision ou du réexamen de ce classement."
+      },
+      "provision": "216(2)"
+    },
+    {
+      "rule": "IMP-216-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Subsection 216(3) expressly relies on 'the value of goods for the purposes of this Division' (defined by s. 215(1), IMP-215-1), yet defLinks is empty ([]), inconsistent with IMP-212-1 and IMP-212.1-2 which link 'the value of the goods' to IMP-215-1.",
+          "anchor": "the value of goods for the purposes of this Division"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions apply the Customs Act and its regulations with necessary modifications to appraisal, re-appraisal, and further re-appraisal of the value of goods for Division III as if it were value for duty.",
+        "frenchAnchor": "La Loi sur les douanes et ses règlements d’application s’appliquent, avec les adaptations nécessaires, à l’appréciation de la valeur de produits pour l’application de la présente section, à la révision de cette appréciation ou au réexamen de cette révision, comme s’il s’agissait de l’appréciation de la valeur en douane des produits, de la révision de cette appréciation ou du réexamen de cette révision, selon le cas."
+      },
+      "provision": "216(3)"
+    },
+    {
+      "rule": "IMP-216-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions is empty ([]) despite the essential scoping condition 'In applying the Customs Act to a determination of the tax status of goods', which limits the Tax Court of Canada substitution strictly to tax-status determinations (leaving valuation appeals under s. 216(3) with the CITT); while noted in statement and the edge note, it is omitted from structured conditions.",
+          "anchor": "In applying the Customs Act to a determination of the tax status of goods"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall be read as references to' matches FR 'valent mention de'; both substitute the Tax Court of Canada for the Canadian International Trade Tribunal strictly in applying the Customs Act to a determination of tax status.",
+        "frenchAnchor": "Pour l’application de la Loi sur les douanes au classement de produits, les mentions, dans cette loi, du Tribunal canadien du commerce extérieur valent mention de la Cour canadienne de l’impôt."
+      },
+      "provision": "216(4)"
+    },
+    {
+      "rule": "IMP-216-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions identically apply Part IX and Tax Court of Canada Act s. 302 appeal provisions to s. 67(1) Customs Act appeals from CBSA President decisions under ss. 60–61 in tax-status determinations, deeming the President's decision to be a Minister's s. 301(3)/(4) confirmation or reassessment.",
+        "frenchAnchor": "Les dispositions de la présente partie et de la Loi sur la Cour canadienne de l’impôt concernant les appels interjetés en vertu de l’article 302 s’appliquent, avec les adaptations nécessaires, aux appels interjetés en vertu du paragraphe 67(1) de la Loi sur les douanes d’une décision du président de l’Agence des services frontaliers du Canada rendue conformément aux articles 60 ou 61 de cette loi quant au classement de produits, comme si cette décision était la confirmation d’une cotisation ou d’une nouvelle cotisation établie par le ministre en application des paragraphes 301(3) ou (4)"
+      },
+      "provision": "216(5)"
+    },
+    {
+      "rule": "IMP-216-6",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Subsection 216(6) combines a mandatory rebate obligation ('a rebate of the excess shall, subject to section 263, be paid') with a separate application gate for Customs Act refund and interest provisions ('and the provisions of the Customs Act that relate to the payment of such refunds and interest on such refunds apply... as if the rebate of the excess were a refund of duty', a standalone second sentence in FR); encoding the whole subsection solely as 'duty' bundles the application gate into the duty rule.",
+          "anchor": "and the provisions of the Customs Act that relate to the payment of such refunds and interest on such refunds apply, with any modifications that the circumstances require, as if the rebate of the excess were a refund of duty."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Unlike ss. 215.1(1) and (2) which expressly name 'the Minister' (Minister of National Revenue), s. 216(6) deliberately uses passive voice ('a rebate of the excess shall, subject to section 263, be paid' / 'l’excédent est remboursé') without naming 'the Minister' and routes payment and interest through the Customs Act refund machinery (ss. 59(3)(b) and 65(1)(b), administered by CBSA / Minister of Public Safety and Emergency Preparedness); assigning 'the Minister' injects an actor absent from the text.",
+          "anchor": "a rebate of the excess shall, subject to section 263, be paid to the person who paid the excess"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Subsection 216(6) turns on an appraisal, re-appraisal, or further re-appraisal of 'the value of goods' for Division III purposes, yet defLinks links only IMP-216-DTS and omits IMP-215-1, inconsistent with IMP-212-1 and IMP-212.1-2.",
+          "anchor": "an appraisal, a re-appraisal or a further re-appraisal of the value of goods"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN uses one sentence while FR splits the Customs Act refund/interest application clause into a second sentence ('Dès lors...'); both use passive obligation for the excess rebate and identical deeming ('as if the rebate of the excess were a refund of duty' / 'comme si le remboursement de l’excédent de taxe était un remboursement de droits').",
+        "frenchAnchor": "l’excédent est remboursé à la personne qui l’a payé, sous réserve de l’article 263. Dès lors, les dispositions de la Loi sur les douanes qui portent sur le versement du montant remboursé et des intérêts afférents s’appliquent, avec les adaptations nécessaires, comme si le remboursement de l’excédent de taxe était un remboursement de droits."
+      },
+      "provision": "216(6)"
+    },
+    {
+      "rule": "IMP-216-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions is empty ([]), omitting the explicit statutory 'where' gating condition (FR: 'dans le cas où') that an appeal in respect of the value of goods or a determination of tax status is taken for the purpose of determining whether Division III tax is payable or determining its amount.",
+          "anchor": "where an appeal in respect of the value of goods or a determination of the tax status of goods is taken for the purpose of determining whether tax under this Division on the goods is payable or of determining the amount of such tax."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Subsection 216(7) refers to an appeal in respect of 'the value of goods' for Division III tax purposes, yet defLinks links only IMP-216-DTS and omits IMP-215-1, inconsistent with IMP-212-1 and IMP-212.1-2.",
+          "anchor": "an appeal in respect of the value of goods"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match identically in applying s. 69 of the Customs Act, subject to s. 263 and with necessary modifications, when an appeal concerning value of goods or tax status determination is taken to determine whether Division III tax is payable or its amount.",
+        "frenchAnchor": "Sous réserve de l’article 263, l’article 69 de la Loi sur les douanes s’applique, avec les adaptations nécessaires, dans le cas où un appel concernant la valeur de produits ou leur classement est interjeté en vue de déterminer si la taxe prévue à la présente section est payable sur les produits ou d’établir le montant de cette taxe."
+      },
+      "provision": "216(7)"
+    }
+  ],
+  "gaps": [
+    "Unencoded Part IX definitions from outside Division III (principally s. 123(1) and Schedule VIII) relied upon across ss. 212–216: 'prescribed' (materially distinguishing Ministerial forms/information/manner in ss. 213.2(2) and 215.1(1)–(3) from regulatory prescription in ss. 212.1(2), 214.1, and 215(2)), 'tax rate for a participating province', 'participating province', 'registrant', 'commercial activity', 'small supplier', 'specified motor vehicle', 'mobile home', 'floating home', 'Nova Scotia offshore area', 'Newfoundland offshore area', 'offshore activity', 'Minister', 'release', and 'supply'.",
+    "Unencoded Schedule VII (non-taxable importations) referenced throughout the block, including specifically sections 5, 8.1, and 11 of Schedule VII (ss. 213, 213.2(1), 213.2(3)(c), 215(3)(b), 215.1(2)(c), 215.1(3)(c), 216(1)).",
+    "Unencoded external Excise Tax Act provisions cross-referenced by Division III: s. 263 (rebate duplication restriction, ss. 215.1(1)–(3) and 216(6)–(7)), s. 234(3) (prescribed provincial tax deduction, s. 214.1), Subdivision D of Division V (registration, s. 215.1(2)(a)(ii) and (3)(a)(ii)), and ss. 301(1.1), 301(3)–(4), and 302 (objections and Tax Court appeals, s. 216(5)).",
+    "Unencoded regulatory instruments incorporated by reference: prescribed goods under s. 212.1(2)(a), prescribed amounts for s. 234(3) under s. 214.1, prescribed circumstances and valuation manner under s. 215(2), and ss. 2(1) and 13 of the Value of Imported Goods (GST/HST) Regulations under s. 215(3).",
+    "Unencoded external statutory regimes incorporated or referenced: Customs Act (ss. 32, 58(2), 59–61, 59(3)(b), 65(1)(b), 67–70, 73, 74, 76), Customs Tariff, Excise Act, 2001, Special Import Measures Act, and Tax Court of Canada Act.",
+    "Prose-only formula in IMP-215.1-2: the statutory rebate formula (A × B) + [A × (B/C) × D] divides one variable by another (B/C), which CaLaw.Rules.Expr cannot currently represent; properly marked as a gap in statement.",
+    "Bundled secondary norms not split into standalone rules: IMP-213.2-1 (Minister's mandatory duty to assign a number and registrant disclosure upon Customs Act s. 32 accounting), IMP-213.2-3 (Minister's mandatory written notice of cancellation and effective date), IMP-214-1 (Customs Act application gate), and IMP-216-6 (Customs Act refund and interest application gate)."
+  ],
+  "escalations": []
+}

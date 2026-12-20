@@ -25,7 +25,8 @@ def rule_CC_229_a_i : Rule :=
     quote := "Culpable homicide is murder (a) where the person who causes the death of a human being (i) means to cause his death",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.and (.fact .isCulpableHomicide) (.fact .meansToCauseDeath)) }
 
 def rule_CC_229_a_ii : Rule :=
   { id := "CC-229-a-ii",
@@ -39,7 +40,8 @@ def rule_CC_229_a_ii : Rule :=
     quote := "means to cause him bodily harm that he knows is likely to cause his death, and is reckless whether death ensues or not",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.and (.fact .isCulpableHomicide) (.and (.fact .meansToCauseBodilyHarm) (.and (.fact .knowsBodilyHarmLikelyToCauseDeath) (.fact .recklessWhetherDeathEnsues)))) }
 
 def rule_CC_229_b : Rule :=
   { id := "CC-229-b",
@@ -53,7 +55,8 @@ def rule_CC_229_b : Rule :=
     quote := "where a person, meaning to cause death to a human being or meaning to cause him bodily harm that he knows is likely to cause his death, and being reckless whether death ensues or not, by accident or mistake causes death to another human being, notwithstanding that he does not mean to cause death or bodily harm to that human being",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.and (.fact .isCulpableHomicide) (.and (.or (.fact .meansToCauseDeath) (.and (.fact .meansToCauseBodilyHarm) (.and (.fact .knowsBodilyHarmLikelyToCauseDeath) (.fact .recklessWhetherDeathEnsues)))) (.fact .causesDeathOfAnotherHumanBeingByAccidentOrMistake))) }
 
 def rule_CC_229_c : Rule :=
   { id := "CC-229-c",
@@ -67,7 +70,8 @@ def rule_CC_229_c : Rule :=
     quote := "if a person, for an unlawful object, does anything that they know is likely to cause death, and by doing so causes the death of a human being, even if they desire to effect their object without causing death or bodily harm to any human being",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.and (.fact .isCulpableHomicide) (.and (.fact .actsForUnlawfulObject) (.and (.fact .doesAnythingKnownLikelyToCauseDeath) (.fact .therebyCausesDeathOfHumanBeing)))) }
 
 def rule_CC_231_1 : Rule :=
   { id := "CC-231-1",
@@ -95,7 +99,8 @@ def rule_CC_231_2 : Rule :=
     quote := "Murder is first degree murder when it is planned and deliberate.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .isMurder) (.fact .isPlannedAndDeliberate)) }
 
 def rule_CC_231_3 : Rule :=
   { id := "CC-231-3",
@@ -111,7 +116,8 @@ def rule_CC_231_3 : Rule :=
     quote := "murder is planned and deliberate when it is committed pursuant to an arrangement under which money or anything of value passes or is intended to pass from one person to another, or is promised by one person to another, as consideration for that other’s causing or assisting in causing the death of anyone or counselling another person to do any act causing or assisting in causing that death.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-2"] }
+    defLinks := ["CC-231-2"],
+    ccMurderCond := some (.and (.fact .isMurder) (.and (.fact .committedUnderArrangementForMoneyOrValueToPassOrPromised) (.or (.fact .considerationForCausingOrAssistingDeath) (.fact .considerationForCounsellingActCausingOrAssistingDeath)))) }
 
 def rule_CC_231_4 : Rule :=
   { id := "CC-231-4",
@@ -125,7 +131,8 @@ def rule_CC_231_4 : Rule :=
     quote := "Irrespective of whether a murder is planned and deliberate on the part of any person, murder is first degree murder when the victim is (a) a police officer, police constable, constable, sheriff, deputy sheriff, sheriff’s officer or other person employed for the preservation and maintenance of the public peace, acting in the course of his duties; (b) a warden, deputy warden, instructor, keeper, jailer, guard or other officer or a permanent employee of a prison, acting in the course of his duties; or (c) a person working in a prison with the permission of the prison authorities and acting in the course of his work therein.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .isMurder) (.or (.and (.fact .victimIsPeaceOrPublicPeaceOfficer) (.fact .victimActingInCourseOfDuties)) (.or (.and (.fact .victimIsPrisonOfficerOrPermanentEmployee) (.fact .victimActingInCourseOfDuties)) (.and (.fact .victimWorkingInPrisonWithAuthorityPermission) (.fact .victimActingInCourseOfPrisonWork))))) }
 
 def rule_CC_231_5 : Rule :=
   { id := "CC-231-5",
@@ -139,7 +146,8 @@ def rule_CC_231_5 : Rule :=
     quote := "Irrespective of whether a murder is planned and deliberate on the part of any person, murder is first degree murder in respect of a person when the death is caused by that person while committing or attempting to commit an offence under one of the following sections: (a) section 76 (hijacking an aircraft); (b) section 271 (sexual assault); (c) section 272 (sexual assault with a weapon, threats to a third party or causing bodily harm); (d) section 273 (aggravated sexual assault); (e) section 279 (kidnapping and forcible confinement); or (f) section 279.1 (hostage taking).",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .isMurder) (.or (.fact .whileCommittingOrAttemptingS76Hijacking) (.or (.fact .whileCommittingOrAttemptingS271SexualAssault) (.or (.fact .whileCommittingOrAttemptingS272WeaponOrHarmSexualAssault) (.or (.fact .whileCommittingOrAttemptingS273AggravatedSexualAssault) (.or (.fact .whileCommittingOrAttemptingS279KidnappingConfinement) (.fact .whileCommittingOrAttemptingS279_1HostageTaking))))))) }
 
 def rule_CC_231_5_1 : Rule :=
   { id := "CC-231-5.1",
@@ -153,7 +161,8 @@ def rule_CC_231_5_1 : Rule :=
     quote := "Irrespective of whether a murder is planned and deliberate on the part of any person, murder is first degree murder when the death is caused by that person (a) while engaging in, or after having engaged in, a pattern of coercive or controlling conduct with intent to cause the victim to believe that the victim’s physical or psychological safety is threatened, in the case where the victim is that person’s intimate partner; (b) while exercising control, direction or influence over the movements of the victim with intent to exploit the victim, within the meaning of section 279.04; (c) while committing or attempting to commit an offence of a sexual nature or an offence for a sexual purpose; or (d) while motivated by hate based on colour, race, religion, national or ethnic origin, age, sex, sexual orientation, gender identity or expression, or mental or physical disability.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .isMurder) (.or (.and (.fact .victimIsIntimatePartner) (.fact .coerciveOrControllingConductPatternWithSafetyThreatIntent)) (.or (.fact .controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04) (.or (.fact .whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose) (.fact .motivatedByHateOnListedGround))))) }
 
 def rule_CC_231_6 : Rule :=
   { id := "CC-231-6",
@@ -167,7 +176,8 @@ def rule_CC_231_6 : Rule :=
     quote := "Irrespective of whether a murder is planned and deliberate on the part of any person, murder is first degree murder when the death is caused by that person while committing or attempting to commit an offence under section 264 (criminal harassment) with intent to cause the victim to believe that the victim’s physical or psychological safety, or the physical or psychological safety of anyone known to the victim, is threatened.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .isMurder) (.and (.fact .whileCommittingOrAttemptingS264CriminalHarassment) (.fact .intentToCauseFearForVictimOrKnownPersonsSafety))) }
 
 def rule_CC_231_6_01 : Rule :=
   { id := "CC-231-6.01",
@@ -181,7 +191,8 @@ def rule_CC_231_6_01 : Rule :=
     quote := "Irrespective of whether a murder is planned and deliberate on the part of a person, murder is first degree murder when the death is caused by that person while committing or attempting to commit an indictable offence under this or any other Act of Parliament if the act or omission constituting the offence also constitutes a terrorist activity.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .isMurder) (.and (.fact .whileCommittingOrAttemptingFederalIndictableOffence) (.fact .offenceActOrOmissionConstitutesTerroristActivity))) }
 
 def rule_CC_231_6_1 : Rule :=
   { id := "CC-231-6.1",
@@ -195,7 +206,8 @@ def rule_CC_231_6_1 : Rule :=
     quote := "Irrespective of whether a murder is planned and deliberate on the part of a person, murder is first degree murder when (a) the death is caused by that person for the benefit of, at the direction of or in association with a criminal organization; or (b) the death is caused by that person while committing or attempting to commit an indictable offence under this or any other Act of Parliament for the benefit of, at the direction of or in association with a criminal organization.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .isMurder) (.or (.fact .deathCausedForBenefitDirectionOrAssociationWithCriminalOrg) (.and (.fact .whileCommittingOrAttemptingFederalIndictableOffence) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg)))) }
 
 def rule_CC_231_6_2 : Rule :=
   { id := "CC-231-6.2",
@@ -209,7 +221,8 @@ def rule_CC_231_6_2 : Rule :=
     quote := "Irrespective of whether a murder is planned and deliberate on the part of a person, murder is first degree murder when the death is caused by that person while committing or attempting to commit an offence under section 423.1.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-231-1", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .isMurder) (.fact .whileCommittingOrAttemptingS423_1Intimidation)) }
 
 def rule_CC_231_7 : Rule :=
   { id := "CC-231-7",
@@ -223,7 +236,8 @@ def rule_CC_231_7 : Rule :=
     quote := "All murder that is not first degree murder is second degree murder.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-231-1", "CC-231-2", "CC-231-3", "CC-231-4", "CC-231-5", "CC-231-5.1", "CC-231-6", "CC-231-6.01", "CC-231-6.1", "CC-231-6.2"] }
+    defLinks := ["CC-231-1", "CC-231-2", "CC-231-3", "CC-231-4", "CC-231-5", "CC-231-5.1", "CC-231-6", "CC-231-6.01", "CC-231-6.1", "CC-231-6.2"],
+    ccMurderCond := some (.and (.fact .isMurder) (.not (.fact .isFirstDegreeMurder))) }
 
 def rule_CC_232_1 : Rule :=
   { id := "CC-232-1",
@@ -242,7 +256,8 @@ def rule_CC_232_1 : Rule :=
     quote := "Culpable homicide that otherwise would be murder may be reduced to manslaughter if the person who committed it did so in the heat of passion caused by sudden provocation.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-232-2", "CC-234", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-232-2", "CC-234", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .culpableHomicideWouldOtherwiseBeMurder) (.fact .committedInHeatOfPassionCausedBySuddenProvocation)) }
 
 def rule_CC_232_2 : Rule :=
   { id := "CC-232-2",
@@ -256,7 +271,8 @@ def rule_CC_232_2 : Rule :=
     quote := "Conduct of the victim that would constitute an indictable offence under this Act that is punishable by five or more years of imprisonment and that is of such a nature as to be sufficient to deprive an ordinary person of the power of self-control is provocation for the purposes of this section, if the accused acted on it on the sudden and before there was time for their passion to cool.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.and (.fact .victimConductConstitutesCriminalCodeIndictableOffence) (.and (.victimOffenceMaxYearsAtLeast 5) (.and (.fact .sufficientToDepriveOrdinaryPersonOfSelfControl) (.fact .accusedActedOnSuddenBeforePassionCooled)))) }
 
 def rule_CC_232_3 : Rule :=
   { id := "CC-232-3",
@@ -286,7 +302,8 @@ def rule_CC_232_3_NOPROV : Rule :=
     quote := "no one shall be deemed to have given provocation to another by doing anything that he had a legal right to do, or by doing anything that the accused incited him to do in order to provide the accused with an excuse for causing death or bodily harm to any human being",
     formula := none,
     amounts := [],
-    defLinks := ["CC-232-2"] }
+    defLinks := ["CC-232-2"],
+    ccMurderCond := some (.or (.fact .victimHadLegalRightToDoAct) (.fact .accusedIncitedVictimToProvideExcuseForDeathOrBodilyHarm)) }
 
 def rule_CC_232_4 : Rule :=
   { id := "CC-232-4",
@@ -300,7 +317,8 @@ def rule_CC_232_4 : Rule :=
     quote := "Culpable homicide that otherwise would be murder is not necessarily manslaughter by reason only that it was committed by a person who was being arrested illegally, but the fact that the illegality of the arrest was known to the accused may be evidence of provocation for the purpose of this section.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-232-1", "CC-232-2", "CC-234"] }
+    defLinks := ["CC-232-1", "CC-232-2", "CC-234"],
+    ccMurderCond := some (.and (.fact .culpableHomicideWouldOtherwiseBeMurder) (.fact .committedByPersonBeingArrestedIllegally)) }
 
 def rule_CC_233 : Rule :=
   { id := "CC-233",
@@ -314,7 +332,8 @@ def rule_CC_233 : Rule :=
     quote := "A female person commits infanticide when by a wilful act or omission she causes the death of her newly-born child, if at the time of the act or omission she is not fully recovered from the effects of giving birth to the child and by reason thereof or of the effect of lactation consequent on the birth of the child her mind is then disturbed.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.and (.fact .femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission) (.and (.fact .notFullyRecoveredFromEffectsOfGivingBirth) (.or (.fact .mindDisturbedByReasonOfBirthEffects) (.fact .mindDisturbedByReasonOfLactationConsequentOnBirth)))) }
 
 def rule_CC_234 : Rule :=
   { id := "CC-234",
@@ -328,7 +347,8 @@ def rule_CC_234 : Rule :=
     quote := "Culpable homicide that is not murder or infanticide is manslaughter.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-233", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-233", "CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .isCulpableHomicide) (.and (.not (.fact .isMurder)) (.not (.fact .isInfanticide)))) }
 
 def rule_CC_235_2 : Rule :=
   { id := "CC-235-2",
@@ -372,7 +392,8 @@ def rule_CC_236_1_a : Rule :=
     quote := "Every person who commits manslaughter is guilty of an indictable offence and liable (a) where a firearm is used in the commission of the offence, to imprisonment for life and to a minimum punishment of imprisonment for a term of four years",
     formula := none,
     amounts := [],
-    defLinks := ["CC-234"] }
+    defLinks := ["CC-234"],
+    ccMurderCond := some (.fact .anyFirearmUsed) }
 
 def rule_CC_236_1_b : Rule :=
   { id := "CC-236-1-b",
@@ -386,7 +407,8 @@ def rule_CC_236_1_b : Rule :=
     quote := "(b) in any other case, to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-234"] }
+    defLinks := ["CC-234"],
+    ccMurderCond := some (.not (.fact .anyFirearmUsed)) }
 
 def rule_CC_236_2 : Rule :=
   { id := "CC-236-2",
@@ -400,7 +422,8 @@ def rule_CC_236_2 : Rule :=
     quote := "The court that imposes a sentence for manslaughter shall consider imposing a sentence of imprisonment for life if the person committed the manslaughter (a) while engaging in, or after having engaged in, a pattern of coercive or controlling conduct with intent to cause the victim to believe that the victim’s physical or psychological safety is threatened, in the case where the victim is that person’s intimate partner; (b) while exercising control, direction or influence over the movements of the victim with intent to exploit the victim, within the meaning of section 279.04; (c) while committing or attempting to commit an offence of a sexual nature or an offence for a sexual purpose; or (d) while motivated by hate based on colour, race, religion, national or ethnic origin, age, sex, sexual orientation, gender identity or expression, or mental or physical disability.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-234"] }
+    defLinks := ["CC-234"],
+    ccMurderCond := some (.and (.fact .committedManslaughter) (.or (.and (.fact .victimIsIntimatePartner) (.fact .coerciveOrControllingConductPatternWithSafetyThreatIntent)) (.or (.fact .controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04) (.or (.fact .whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose) (.fact .motivatedByHateOnListedGround))))) }
 
 def rule_CC_237 : Rule :=
   { id := "CC-237",
@@ -428,7 +451,8 @@ def rule_CC_238_1 : Rule :=
     quote := "Every one who causes the death, in the act of birth, of any child that has not become a human being, in such a manner that, if the child were a human being, he would be guilty of murder, is guilty of an indictable offence and liable to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"] }
+    defLinks := ["CC-229-a-i", "CC-229-a-ii", "CC-229-b", "CC-229-c"],
+    ccMurderCond := some (.and (.fact .causesDeathInActOfBirthOfChildNotYetHumanBeing) (.fact .mannerWouldBeMurderIfChildWereHumanBeing)) }
 
 def rule_CC_238_2 : Rule :=
   { id := "CC-238-2",
@@ -444,7 +468,8 @@ def rule_CC_238_2 : Rule :=
     quote := "This section does not apply to a person who, by means that, in good faith, he considers necessary to preserve the life of the mother of a child, causes the death of that child.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.fact .causesDeathByMeansInGoodFaithConsideredNecessaryToPreserveMotherLife) }
 
 def rule_CC_239_1 : Rule :=
   { id := "CC-239-1",
@@ -472,7 +497,8 @@ def rule_CC_239_1_a_i : Rule :=
     quote := "(a) if a restricted firearm or prohibited firearm is used in the commission of the offence or if any firearm is used in the commission of the offence and the offence is committed for the benefit of, at the direction of, or in association with, a criminal organization, to imprisonment for life and to a minimum punishment of imprisonment for a term of (i) in the case of a first offence, five years",
     formula := none,
     amounts := [],
-    defLinks := ["CC-239-2", "CC-239-2-LAPSE", "CC-239-3"] }
+    defLinks := ["CC-239-2", "CC-239-2-LAPSE", "CC-239-3"],
+    ccMurderCond := some (.and (.or (.fact .restrictedOrProhibitedFirearmUsed) (.and (.fact .anyFirearmUsed) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg))) (.not (.fact .isSecondOrSubsequentOffenceUnderS239_2))) }
 
 def rule_CC_239_1_a_ii : Rule :=
   { id := "CC-239-1-a-ii",
@@ -486,7 +512,8 @@ def rule_CC_239_1_a_ii : Rule :=
     quote := "(ii) in the case of a second or subsequent offence, seven years",
     formula := none,
     amounts := [],
-    defLinks := ["CC-239-2", "CC-239-2-LAPSE", "CC-239-3"] }
+    defLinks := ["CC-239-2", "CC-239-2-LAPSE", "CC-239-3"],
+    ccMurderCond := some (.and (.or (.fact .restrictedOrProhibitedFirearmUsed) (.and (.fact .anyFirearmUsed) (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg))) (.fact .isSecondOrSubsequentOffenceUnderS239_2)) }
 
 def rule_CC_239_1_a_1 : Rule :=
   { id := "CC-239-1-a.1",
@@ -500,7 +527,8 @@ def rule_CC_239_1_a_1 : Rule :=
     quote := "(a.1) in any other case where a firearm is used in the commission of the offence, to imprisonment for life and to a minimum punishment of imprisonment for a term of four years",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.and (.fact .anyFirearmUsed) (.and (.not (.fact .restrictedOrProhibitedFirearmUsed)) (.not (.fact .committedForBenefitDirectionOrAssociationWithCriminalOrg)))) }
 
 def rule_CC_239_1_b : Rule :=
   { id := "CC-239-1-b",
@@ -514,7 +542,8 @@ def rule_CC_239_1_b : Rule :=
     quote := "(b) in any other case, to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.and (.not (.fact .anyFirearmUsed)) (.not (.fact .restrictedOrProhibitedFirearmUsed))) }
 
 def rule_CC_239_2 : Rule :=
   { id := "CC-239-2",
@@ -530,7 +559,8 @@ def rule_CC_239_2 : Rule :=
     quote := "In determining, for the purpose of paragraph (1)(a), whether a convicted person has committed a second or subsequent offence, if the person was earlier convicted of any of the following offences, that offence is to be considered as an earlier offence: (a) an offence under this section; (b) an offence under subsection 85(1) or (2) or section 244 or 244.2; or (c) an offence under section 220, 236, 272 or 273, subsection 279(1) or section 279.1, 344 or 346 if a firearm was used in the commission of the offence.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccMurderCond := some (.or (.fact .earlierConvictionUnderS239) (.or (.fact .earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2) (.and (.fact .earlierConvictionUnderS220_236_272_273_279_1_Or_279pt1_344_Or_346) (.fact .firearmUsedInEarlierPredicateOffence)))) }
 
 def rule_CC_239_2_LAPSE : Rule :=
   { id := "CC-239-2-LAPSE",
@@ -546,7 +576,8 @@ def rule_CC_239_2_LAPSE : Rule :=
     quote := "However, an earlier offence shall not be taken into account if 10 years have elapsed between the day on which the person was convicted of the earlier offence and the day on which the person was convicted of the offence for which sentence is being imposed, not taking into account any time in custody.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-239-2"] }
+    defLinks := ["CC-239-2"],
+    ccMurderCond := some (.yearsElapsedNonCustodyAtLeast 10) }
 
 def rule_CC_239_3 : Rule :=
   { id := "CC-239-3",
@@ -600,5 +631,150 @@ theorem golden_231_3_contracted_murder_extends_231_2 : edgeExists rules "CC-231-
 theorem golden_239_2_ten_year_lapse_excepts_earlier_offences : (edgeExists rules "CC-239-2-LAPSE" "239(2)" .exception && rule_CC_239_1_a_ii.defLinks.contains "CC-239-2-LAPSE") = true := by decide
 theorem golden_235_2_life_is_a_minimum_punishment : (rule_CC_235_2.kind == .definition && edgeExists rules "CC-235-2" "a minimum punishment" .deeming) = true := by decide
 theorem golden_232_1_provocation_reduces_murder : (rule_CC_232_1.defLinks.contains "CC-232-2" && rule_CC_232_1.defLinks.contains "CC-234" && edgeExists rules "CC-232-1" "229(a)(ii)" .exception && edgeExists rules "CC-232-1" "229(b)" .exception) = true := by decide
+
+theorem lift_CC_229_a_i_pos_1 : evalRuleCcMurderCond rule_CC_229_a_i { facts := [.isCulpableHomicide, .meansToCauseDeath] } = true := by decide
+theorem lift_CC_229_a_i_neg_2 : evalRuleCcMurderCond rule_CC_229_a_i { facts := [.meansToCauseDeath] } = false := by decide
+theorem lift_CC_229_a_i_neg_3 : evalRuleCcMurderCond rule_CC_229_a_i { facts := [.isCulpableHomicide] } = false := by decide
+theorem lift_CC_229_a_ii_pos_1 : evalRuleCcMurderCond rule_CC_229_a_ii { facts := [.isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] } = true := by decide
+theorem lift_CC_229_a_ii_neg_2 : evalRuleCcMurderCond rule_CC_229_a_ii { facts := [.knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] } = false := by decide
+theorem lift_CC_229_a_ii_neg_3 : evalRuleCcMurderCond rule_CC_229_a_ii { facts := [.isCulpableHomicide, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] } = false := by decide
+theorem lift_CC_229_a_ii_neg_4 : evalRuleCcMurderCond rule_CC_229_a_ii { facts := [.isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .recklessWhetherDeathEnsues] } = false := by decide
+theorem lift_CC_229_a_ii_neg_5 : evalRuleCcMurderCond rule_CC_229_a_ii { facts := [.isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm] } = false := by decide
+theorem lift_CC_229_b_pos_1 : evalRuleCcMurderCond rule_CC_229_b { facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseDeath, .recklessWhetherDeathEnsues] } = true := by decide
+theorem lift_CC_229_b_neg_2 : evalRuleCcMurderCond rule_CC_229_b { facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseDeath, .recklessWhetherDeathEnsues] } = false := by decide
+theorem lift_CC_229_b_neg_3 : evalRuleCcMurderCond rule_CC_229_b { facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] } = false := by decide
+theorem lift_CC_229_b_pos_4 : evalRuleCcMurderCond rule_CC_229_b { facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm, .recklessWhetherDeathEnsues] } = true := by decide
+theorem lift_CC_229_b_neg_5 : evalRuleCcMurderCond rule_CC_229_b { facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .recklessWhetherDeathEnsues] } = false := by decide
+theorem lift_CC_229_b_neg_6 : evalRuleCcMurderCond rule_CC_229_b { facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseBodilyHarm] } = false := by decide
+theorem lift_CC_229_b_neg_7 : evalRuleCcMurderCond rule_CC_229_b { facts := [.isCulpableHomicide, .knowsBodilyHarmLikelyToCauseDeath, .meansToCauseDeath, .recklessWhetherDeathEnsues] } = false := by decide
+theorem lift_CC_229_b_pos_8 : evalRuleCcMurderCond rule_CC_229_b { facts := [.causesDeathOfAnotherHumanBeingByAccidentOrMistake, .isCulpableHomicide, .meansToCauseDeath] } = true := by decide
+theorem lift_CC_229_c_pos_1 : evalRuleCcMurderCond rule_CC_229_c { facts := [.actsForUnlawfulObject, .doesAnythingKnownLikelyToCauseDeath, .isCulpableHomicide, .therebyCausesDeathOfHumanBeing] } = true := by decide
+theorem lift_CC_229_c_neg_2 : evalRuleCcMurderCond rule_CC_229_c { facts := [.actsForUnlawfulObject, .doesAnythingKnownLikelyToCauseDeath, .therebyCausesDeathOfHumanBeing] } = false := by decide
+theorem lift_CC_229_c_neg_3 : evalRuleCcMurderCond rule_CC_229_c { facts := [.actsForUnlawfulObject, .isCulpableHomicide, .therebyCausesDeathOfHumanBeing] } = false := by decide
+theorem lift_CC_229_c_neg_4 : evalRuleCcMurderCond rule_CC_229_c { facts := [.doesAnythingKnownLikelyToCauseDeath, .isCulpableHomicide, .therebyCausesDeathOfHumanBeing] } = false := by decide
+theorem lift_CC_229_c_neg_5 : evalRuleCcMurderCond rule_CC_229_c { facts := [.actsForUnlawfulObject, .doesAnythingKnownLikelyToCauseDeath, .isCulpableHomicide] } = false := by decide
+theorem lift_CC_231_2_pos_1 : evalRuleCcMurderCond rule_CC_231_2 { facts := [.isMurder, .isPlannedAndDeliberate] } = true := by decide
+theorem lift_CC_231_2_neg_2 : evalRuleCcMurderCond rule_CC_231_2 { facts := [.isPlannedAndDeliberate] } = false := by decide
+theorem lift_CC_231_2_neg_3 : evalRuleCcMurderCond rule_CC_231_2 { facts := [.isMurder] } = false := by decide
+theorem lift_CC_231_3_pos_1 : evalRuleCcMurderCond rule_CC_231_3 { facts := [.committedUnderArrangementForMoneyOrValueToPassOrPromised, .considerationForCausingOrAssistingDeath, .isMurder] } = true := by decide
+theorem lift_CC_231_3_neg_2 : evalRuleCcMurderCond rule_CC_231_3 { facts := [.committedUnderArrangementForMoneyOrValueToPassOrPromised, .considerationForCausingOrAssistingDeath] } = false := by decide
+theorem lift_CC_231_3_neg_3 : evalRuleCcMurderCond rule_CC_231_3 { facts := [.committedUnderArrangementForMoneyOrValueToPassOrPromised, .isMurder] } = false := by decide
+theorem lift_CC_231_3_pos_4 : evalRuleCcMurderCond rule_CC_231_3 { facts := [.committedUnderArrangementForMoneyOrValueToPassOrPromised, .considerationForCounsellingActCausingOrAssistingDeath, .isMurder] } = true := by decide
+theorem lift_CC_231_3_neg_5 : evalRuleCcMurderCond rule_CC_231_3 { facts := [.considerationForCausingOrAssistingDeath, .isMurder] } = false := by decide
+theorem lift_CC_231_4_pos_1 : evalRuleCcMurderCond rule_CC_231_4 { facts := [.isMurder, .victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork, .victimIsPeaceOrPublicPeaceOfficer] } = true := by decide
+theorem lift_CC_231_4_neg_2 : evalRuleCcMurderCond rule_CC_231_4 { facts := [.victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork, .victimIsPeaceOrPublicPeaceOfficer] } = false := by decide
+theorem lift_CC_231_4_neg_3 : evalRuleCcMurderCond rule_CC_231_4 { facts := [.isMurder, .victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork] } = false := by decide
+theorem lift_CC_231_4_neg_4 : evalRuleCcMurderCond rule_CC_231_4 { facts := [.isMurder, .victimIsPeaceOrPublicPeaceOfficer, .victimIsPrisonOfficerOrPermanentEmployee, .victimWorkingInPrisonWithAuthorityPermission] } = false := by decide
+theorem lift_CC_231_4_pos_5 : evalRuleCcMurderCond rule_CC_231_4 { facts := [.isMurder, .victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork, .victimIsPrisonOfficerOrPermanentEmployee] } = true := by decide
+theorem lift_CC_231_4_pos_6 : evalRuleCcMurderCond rule_CC_231_4 { facts := [.isMurder, .victimActingInCourseOfDuties, .victimActingInCourseOfPrisonWork, .victimWorkingInPrisonWithAuthorityPermission] } = true := by decide
+theorem lift_CC_231_4_neg_7 : evalRuleCcMurderCond rule_CC_231_4 { facts := [.isMurder, .victimActingInCourseOfDuties, .victimWorkingInPrisonWithAuthorityPermission] } = false := by decide
+theorem lift_CC_231_4_neg_8 : evalRuleCcMurderCond rule_CC_231_4 { facts := [.isMurder, .victimActingInCourseOfPrisonWork, .victimIsPeaceOrPublicPeaceOfficer] } = false := by decide
+theorem lift_CC_231_5_pos_1 : evalRuleCcMurderCond rule_CC_231_5 { facts := [.isMurder, .whileCommittingOrAttemptingS76Hijacking] } = true := by decide
+theorem lift_CC_231_5_neg_2 : evalRuleCcMurderCond rule_CC_231_5 { facts := [.whileCommittingOrAttemptingS76Hijacking] } = false := by decide
+theorem lift_CC_231_5_pos_3 : evalRuleCcMurderCond rule_CC_231_5 { facts := [.isMurder, .whileCommittingOrAttemptingS279KidnappingConfinement] } = true := by decide
+theorem lift_CC_231_5_neg_4 : evalRuleCcMurderCond rule_CC_231_5 { facts := [.isMurder] } = false := by decide
+theorem lift_CC_231_5_pos_5 : evalRuleCcMurderCond rule_CC_231_5 { facts := [.isMurder, .whileCommittingOrAttemptingS271SexualAssault] } = true := by decide
+theorem lift_CC_231_5_pos_6 : evalRuleCcMurderCond rule_CC_231_5 { facts := [.isMurder, .whileCommittingOrAttemptingS272WeaponOrHarmSexualAssault] } = true := by decide
+theorem lift_CC_231_5_pos_7 : evalRuleCcMurderCond rule_CC_231_5 { facts := [.isMurder, .whileCommittingOrAttemptingS273AggravatedSexualAssault] } = true := by decide
+theorem lift_CC_231_5_pos_8 : evalRuleCcMurderCond rule_CC_231_5 { facts := [.isMurder, .whileCommittingOrAttemptingS279_1HostageTaking] } = true := by decide
+theorem lift_CC_231_5_1_pos_1 : evalRuleCcMurderCond rule_CC_231_5_1 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .isMurder, .victimIsIntimatePartner] } = true := by decide
+theorem lift_CC_231_5_1_neg_2 : evalRuleCcMurderCond rule_CC_231_5_1 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .victimIsIntimatePartner] } = false := by decide
+theorem lift_CC_231_5_1_pos_3 : evalRuleCcMurderCond rule_CC_231_5_1 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .isMurder, .whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose] } = true := by decide
+theorem lift_CC_231_5_1_neg_4 : evalRuleCcMurderCond rule_CC_231_5_1 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .isMurder] } = false := by decide
+theorem lift_CC_231_5_1_pos_5 : evalRuleCcMurderCond rule_CC_231_5_1 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04, .isMurder] } = true := by decide
+theorem lift_CC_231_5_1_pos_6 : evalRuleCcMurderCond rule_CC_231_5_1 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .isMurder, .motivatedByHateOnListedGround] } = true := by decide
+theorem lift_CC_231_5_1_neg_7 : evalRuleCcMurderCond rule_CC_231_5_1 { facts := [.isMurder, .victimIsIntimatePartner] } = false := by decide
+theorem lift_CC_231_6_pos_1 : evalRuleCcMurderCond rule_CC_231_6 { facts := [.intentToCauseFearForVictimOrKnownPersonsSafety, .isMurder, .whileCommittingOrAttemptingS264CriminalHarassment] } = true := by decide
+theorem lift_CC_231_6_neg_2 : evalRuleCcMurderCond rule_CC_231_6 { facts := [.intentToCauseFearForVictimOrKnownPersonsSafety, .whileCommittingOrAttemptingS264CriminalHarassment] } = false := by decide
+theorem lift_CC_231_6_neg_3 : evalRuleCcMurderCond rule_CC_231_6 { facts := [.intentToCauseFearForVictimOrKnownPersonsSafety, .isMurder] } = false := by decide
+theorem lift_CC_231_6_neg_4 : evalRuleCcMurderCond rule_CC_231_6 { facts := [.isMurder, .whileCommittingOrAttemptingS264CriminalHarassment] } = false := by decide
+theorem lift_CC_231_6_01_pos_1 : evalRuleCcMurderCond rule_CC_231_6_01 { facts := [.isMurder, .offenceActOrOmissionConstitutesTerroristActivity, .whileCommittingOrAttemptingFederalIndictableOffence] } = true := by decide
+theorem lift_CC_231_6_01_neg_2 : evalRuleCcMurderCond rule_CC_231_6_01 { facts := [.offenceActOrOmissionConstitutesTerroristActivity, .whileCommittingOrAttemptingFederalIndictableOffence] } = false := by decide
+theorem lift_CC_231_6_01_neg_3 : evalRuleCcMurderCond rule_CC_231_6_01 { facts := [.isMurder, .offenceActOrOmissionConstitutesTerroristActivity] } = false := by decide
+theorem lift_CC_231_6_01_neg_4 : evalRuleCcMurderCond rule_CC_231_6_01 { facts := [.isMurder, .whileCommittingOrAttemptingFederalIndictableOffence] } = false := by decide
+theorem lift_CC_231_6_1_pos_1 : evalRuleCcMurderCond rule_CC_231_6_1 { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .deathCausedForBenefitDirectionOrAssociationWithCriminalOrg, .isMurder] } = true := by decide
+theorem lift_CC_231_6_1_neg_2 : evalRuleCcMurderCond rule_CC_231_6_1 { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .deathCausedForBenefitDirectionOrAssociationWithCriminalOrg] } = false := by decide
+theorem lift_CC_231_6_1_neg_3 : evalRuleCcMurderCond rule_CC_231_6_1 { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isMurder] } = false := by decide
+theorem lift_CC_231_6_1_pos_4 : evalRuleCcMurderCond rule_CC_231_6_1 { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isMurder, .whileCommittingOrAttemptingFederalIndictableOffence] } = true := by decide
+theorem lift_CC_231_6_1_neg_5 : evalRuleCcMurderCond rule_CC_231_6_1 { facts := [.isMurder, .whileCommittingOrAttemptingFederalIndictableOffence] } = false := by decide
+theorem lift_CC_231_6_2_pos_1 : evalRuleCcMurderCond rule_CC_231_6_2 { facts := [.isMurder, .whileCommittingOrAttemptingS423_1Intimidation] } = true := by decide
+theorem lift_CC_231_6_2_neg_2 : evalRuleCcMurderCond rule_CC_231_6_2 { facts := [.whileCommittingOrAttemptingS423_1Intimidation] } = false := by decide
+theorem lift_CC_231_6_2_neg_3 : evalRuleCcMurderCond rule_CC_231_6_2 { facts := [.isMurder] } = false := by decide
+theorem lift_CC_231_7_pos_1 : evalRuleCcMurderCond rule_CC_231_7 { facts := [.isMurder] } = true := by decide
+theorem lift_CC_231_7_neg_2 : evalRuleCcMurderCond rule_CC_231_7 { facts := [] } = false := by decide
+theorem lift_CC_231_7_neg_3 : evalRuleCcMurderCond rule_CC_231_7 { facts := [.isFirstDegreeMurder, .isMurder] } = false := by decide
+theorem lift_CC_232_1_pos_1 : evalRuleCcMurderCond rule_CC_232_1 { facts := [.committedInHeatOfPassionCausedBySuddenProvocation, .culpableHomicideWouldOtherwiseBeMurder] } = true := by decide
+theorem lift_CC_232_1_neg_2 : evalRuleCcMurderCond rule_CC_232_1 { facts := [.committedInHeatOfPassionCausedBySuddenProvocation] } = false := by decide
+theorem lift_CC_232_1_neg_3 : evalRuleCcMurderCond rule_CC_232_1 { facts := [.culpableHomicideWouldOtherwiseBeMurder] } = false := by decide
+theorem lift_CC_232_2_pos_1 : evalRuleCcMurderCond rule_CC_232_2 { facts := [.accusedActedOnSuddenBeforePassionCooled, .sufficientToDepriveOrdinaryPersonOfSelfControl, .victimConductConstitutesCriminalCodeIndictableOffence], victimOffenceMaxYears := 5 } = true := by decide
+theorem lift_CC_232_2_neg_2 : evalRuleCcMurderCond rule_CC_232_2 { facts := [.accusedActedOnSuddenBeforePassionCooled, .sufficientToDepriveOrdinaryPersonOfSelfControl], victimOffenceMaxYears := 5 } = false := by decide
+theorem lift_CC_232_2_neg_3 : evalRuleCcMurderCond rule_CC_232_2 { facts := [.sufficientToDepriveOrdinaryPersonOfSelfControl, .victimConductConstitutesCriminalCodeIndictableOffence], victimOffenceMaxYears := 5 } = false := by decide
+theorem lift_CC_232_2_neg_4 : evalRuleCcMurderCond rule_CC_232_2 { facts := [.accusedActedOnSuddenBeforePassionCooled, .sufficientToDepriveOrdinaryPersonOfSelfControl, .victimConductConstitutesCriminalCodeIndictableOffence], victimOffenceMaxYears := 4 } = false := by decide
+theorem lift_CC_232_2_neg_5 : evalRuleCcMurderCond rule_CC_232_2 { facts := [.accusedActedOnSuddenBeforePassionCooled, .victimConductConstitutesCriminalCodeIndictableOffence], victimOffenceMaxYears := 5 } = false := by decide
+theorem lift_CC_232_3_NOPROV_pos_1 : evalRuleCcMurderCond rule_CC_232_3_NOPROV { facts := [.victimHadLegalRightToDoAct] } = true := by decide
+theorem lift_CC_232_3_NOPROV_neg_2 : evalRuleCcMurderCond rule_CC_232_3_NOPROV { facts := [] } = false := by decide
+theorem lift_CC_232_3_NOPROV_pos_3 : evalRuleCcMurderCond rule_CC_232_3_NOPROV { facts := [.accusedIncitedVictimToProvideExcuseForDeathOrBodilyHarm] } = true := by decide
+theorem lift_CC_232_4_pos_1 : evalRuleCcMurderCond rule_CC_232_4 { facts := [.committedByPersonBeingArrestedIllegally, .culpableHomicideWouldOtherwiseBeMurder] } = true := by decide
+theorem lift_CC_232_4_neg_2 : evalRuleCcMurderCond rule_CC_232_4 { facts := [.committedByPersonBeingArrestedIllegally] } = false := by decide
+theorem lift_CC_232_4_neg_3 : evalRuleCcMurderCond rule_CC_232_4 { facts := [.culpableHomicideWouldOtherwiseBeMurder] } = false := by decide
+theorem lift_CC_233_pos_1 : evalRuleCcMurderCond rule_CC_233 { facts := [.femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission, .mindDisturbedByReasonOfBirthEffects, .notFullyRecoveredFromEffectsOfGivingBirth] } = true := by decide
+theorem lift_CC_233_neg_2 : evalRuleCcMurderCond rule_CC_233 { facts := [.mindDisturbedByReasonOfBirthEffects, .notFullyRecoveredFromEffectsOfGivingBirth] } = false := by decide
+theorem lift_CC_233_neg_3 : evalRuleCcMurderCond rule_CC_233 { facts := [.femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission, .notFullyRecoveredFromEffectsOfGivingBirth] } = false := by decide
+theorem lift_CC_233_pos_4 : evalRuleCcMurderCond rule_CC_233 { facts := [.femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission, .mindDisturbedByReasonOfLactationConsequentOnBirth, .notFullyRecoveredFromEffectsOfGivingBirth] } = true := by decide
+theorem lift_CC_233_neg_5 : evalRuleCcMurderCond rule_CC_233 { facts := [.femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission, .mindDisturbedByReasonOfBirthEffects] } = false := by decide
+theorem lift_CC_234_pos_1 : evalRuleCcMurderCond rule_CC_234 { facts := [.isCulpableHomicide] } = true := by decide
+theorem lift_CC_234_neg_2 : evalRuleCcMurderCond rule_CC_234 { facts := [] } = false := by decide
+theorem lift_CC_234_neg_3 : evalRuleCcMurderCond rule_CC_234 { facts := [.isCulpableHomicide, .isMurder] } = false := by decide
+theorem lift_CC_234_neg_4 : evalRuleCcMurderCond rule_CC_234 { facts := [.isCulpableHomicide, .isInfanticide] } = false := by decide
+theorem lift_CC_236_1_a_pos_1 : evalRuleCcMurderCond rule_CC_236_1_a { facts := [.anyFirearmUsed] } = true := by decide
+theorem lift_CC_236_1_a_neg_2 : evalRuleCcMurderCond rule_CC_236_1_a { facts := [] } = false := by decide
+theorem lift_CC_236_1_b_pos_1 : evalRuleCcMurderCond rule_CC_236_1_b { facts := [] } = true := by decide
+theorem lift_CC_236_1_b_neg_2 : evalRuleCcMurderCond rule_CC_236_1_b { facts := [.anyFirearmUsed] } = false := by decide
+theorem lift_CC_236_2_pos_1 : evalRuleCcMurderCond rule_CC_236_2 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter, .victimIsIntimatePartner] } = true := by decide
+theorem lift_CC_236_2_neg_2 : evalRuleCcMurderCond rule_CC_236_2 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .victimIsIntimatePartner] } = false := by decide
+theorem lift_CC_236_2_pos_3 : evalRuleCcMurderCond rule_CC_236_2 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter, .whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose] } = true := by decide
+theorem lift_CC_236_2_neg_4 : evalRuleCcMurderCond rule_CC_236_2 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter] } = false := by decide
+theorem lift_CC_236_2_pos_5 : evalRuleCcMurderCond rule_CC_236_2 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter, .controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04] } = true := by decide
+theorem lift_CC_236_2_pos_6 : evalRuleCcMurderCond rule_CC_236_2 { facts := [.coerciveOrControllingConductPatternWithSafetyThreatIntent, .committedManslaughter, .motivatedByHateOnListedGround] } = true := by decide
+theorem lift_CC_236_2_neg_7 : evalRuleCcMurderCond rule_CC_236_2 { facts := [.committedManslaughter, .victimIsIntimatePartner] } = false := by decide
+theorem lift_CC_238_1_pos_1 : evalRuleCcMurderCond rule_CC_238_1 { facts := [.causesDeathInActOfBirthOfChildNotYetHumanBeing, .mannerWouldBeMurderIfChildWereHumanBeing] } = true := by decide
+theorem lift_CC_238_1_neg_2 : evalRuleCcMurderCond rule_CC_238_1 { facts := [.mannerWouldBeMurderIfChildWereHumanBeing] } = false := by decide
+theorem lift_CC_238_1_neg_3 : evalRuleCcMurderCond rule_CC_238_1 { facts := [.causesDeathInActOfBirthOfChildNotYetHumanBeing] } = false := by decide
+theorem lift_CC_238_2_pos_1 : evalRuleCcMurderCond rule_CC_238_2 { facts := [.causesDeathByMeansInGoodFaithConsideredNecessaryToPreserveMotherLife] } = true := by decide
+theorem lift_CC_238_2_neg_2 : evalRuleCcMurderCond rule_CC_238_2 { facts := [] } = false := by decide
+theorem lift_CC_239_1_a_i_pos_1 : evalRuleCcMurderCond rule_CC_239_1_a_i { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed] } = true := by decide
+theorem lift_CC_239_1_a_i_neg_2 : evalRuleCcMurderCond rule_CC_239_1_a_i { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg] } = false := by decide
+theorem lift_CC_239_1_a_i_pos_3 : evalRuleCcMurderCond rule_CC_239_1_a_i { facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg] } = true := by decide
+theorem lift_CC_239_1_a_i_neg_4 : evalRuleCcMurderCond rule_CC_239_1_a_i { facts := [.anyFirearmUsed] } = false := by decide
+theorem lift_CC_239_1_a_i_neg_5 : evalRuleCcMurderCond rule_CC_239_1_a_i { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isSecondOrSubsequentOffenceUnderS239_2, .restrictedOrProhibitedFirearmUsed] } = false := by decide
+theorem lift_CC_239_1_a_ii_pos_1 : evalRuleCcMurderCond rule_CC_239_1_a_ii { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isSecondOrSubsequentOffenceUnderS239_2, .restrictedOrProhibitedFirearmUsed] } = true := by decide
+theorem lift_CC_239_1_a_ii_neg_2 : evalRuleCcMurderCond rule_CC_239_1_a_ii { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .isSecondOrSubsequentOffenceUnderS239_2] } = false := by decide
+theorem lift_CC_239_1_a_ii_pos_3 : evalRuleCcMurderCond rule_CC_239_1_a_ii { facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg, .isSecondOrSubsequentOffenceUnderS239_2] } = true := by decide
+theorem lift_CC_239_1_a_ii_neg_4 : evalRuleCcMurderCond rule_CC_239_1_a_ii { facts := [.anyFirearmUsed, .isSecondOrSubsequentOffenceUnderS239_2] } = false := by decide
+theorem lift_CC_239_1_a_ii_neg_5 : evalRuleCcMurderCond rule_CC_239_1_a_ii { facts := [.committedForBenefitDirectionOrAssociationWithCriminalOrg, .restrictedOrProhibitedFirearmUsed] } = false := by decide
+theorem lift_CC_239_1_a_1_pos_1 : evalRuleCcMurderCond rule_CC_239_1_a_1 { facts := [.anyFirearmUsed] } = true := by decide
+theorem lift_CC_239_1_a_1_neg_2 : evalRuleCcMurderCond rule_CC_239_1_a_1 { facts := [] } = false := by decide
+theorem lift_CC_239_1_a_1_neg_3 : evalRuleCcMurderCond rule_CC_239_1_a_1 { facts := [.anyFirearmUsed, .restrictedOrProhibitedFirearmUsed] } = false := by decide
+theorem lift_CC_239_1_a_1_neg_4 : evalRuleCcMurderCond rule_CC_239_1_a_1 { facts := [.anyFirearmUsed, .committedForBenefitDirectionOrAssociationWithCriminalOrg] } = false := by decide
+theorem lift_CC_239_1_b_pos_1 : evalRuleCcMurderCond rule_CC_239_1_b { facts := [] } = true := by decide
+theorem lift_CC_239_1_b_neg_2 : evalRuleCcMurderCond rule_CC_239_1_b { facts := [.anyFirearmUsed] } = false := by decide
+theorem lift_CC_239_1_b_neg_3 : evalRuleCcMurderCond rule_CC_239_1_b { facts := [.restrictedOrProhibitedFirearmUsed] } = false := by decide
+theorem lift_CC_239_2_pos_1 : evalRuleCcMurderCond rule_CC_239_2 { facts := [.earlierConvictionUnderS239, .firearmUsedInEarlierPredicateOffence] } = true := by decide
+theorem lift_CC_239_2_neg_2 : evalRuleCcMurderCond rule_CC_239_2 { facts := [.firearmUsedInEarlierPredicateOffence] } = false := by decide
+theorem lift_CC_239_2_pos_3 : evalRuleCcMurderCond rule_CC_239_2 { facts := [.earlierConvictionUnderS220_236_272_273_279_1_Or_279pt1_344_Or_346, .firearmUsedInEarlierPredicateOffence] } = true := by decide
+theorem lift_CC_239_2_pos_4 : evalRuleCcMurderCond rule_CC_239_2 { facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2, .firearmUsedInEarlierPredicateOffence] } = true := by decide
+theorem lift_CC_239_2_neg_5 : evalRuleCcMurderCond rule_CC_239_2 { facts := [.earlierConvictionUnderS220_236_272_273_279_1_Or_279pt1_344_Or_346] } = false := by decide
+theorem lift_CC_239_2_pos_6 : evalRuleCcMurderCond rule_CC_239_2 { facts := [.earlierConvictionUnderS239] } = true := by decide
+theorem lift_CC_239_2_pos_7 : evalRuleCcMurderCond rule_CC_239_2 { facts := [.earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2] } = true := by decide
+theorem lift_CC_239_2_LAPSE_pos_1 : evalRuleCcMurderCond rule_CC_239_2_LAPSE { facts := [], yearsElapsedNonCustody := 10 } = true := by decide
+theorem lift_CC_239_2_LAPSE_neg_2 : evalRuleCcMurderCond rule_CC_239_2_LAPSE { facts := [], yearsElapsedNonCustody := 9 } = false := by decide
+
+theorem all_conditional_rules_lifted : (rules.filter (fun r => !r.conditions.isEmpty && r.ccMurderCond.isNone)).isEmpty = true := by decide
+theorem s231_7_second_degree_disjoint_from_first_degree : ∀ c : CcMurderCase, c.facts.contains .isFirstDegreeMurder = true → evalRuleCcMurderCond rule_CC_231_7 c = false := by intro c h; dsimp only [evalRuleCcMurderCond, rule_CC_231_7, evalCcMurderCond]; rw [h]; simp
+theorem s232_2_provocation_five_year_exact_boundary : evalRuleCcMurderCond rule_CC_232_2 { facts := [.victimConductConstitutesCriminalCodeIndictableOffence, .sufficientToDepriveOrdinaryPersonOfSelfControl, .accusedActedOnSuddenBeforePassionCooled], victimOffenceMaxYears := 4 } = false ∧ evalRuleCcMurderCond rule_CC_232_2 { facts := [.victimConductConstitutesCriminalCodeIndictableOffence, .sufficientToDepriveOrdinaryPersonOfSelfControl, .accusedActedOnSuddenBeforePassionCooled], victimOffenceMaxYears := 5 } = true := by decide
+theorem s234_manslaughter_excludes_murder_and_infanticide : ∀ c : CcMurderCase, (c.facts.contains .isMurder = true ∨ c.facts.contains .isInfanticide = true) → evalRuleCcMurderCond rule_CC_234 c = false := by intro c h; dsimp only [evalRuleCcMurderCond, rule_CC_234, evalCcMurderCond]; rcases h with h | h <;> rw [h] <;> simp
+theorem s236_1_manslaughter_firearm_tiers_partition : ∀ c : CcMurderCase, evalRuleCcMurderCond rule_CC_236_1_a c ≠ evalRuleCcMurderCond rule_CC_236_1_b c := by intro c; dsimp only [evalRuleCcMurderCond, rule_CC_236_1_a, rule_CC_236_1_b, evalCcMurderCond]; cases c.facts.contains .anyFirearmUsed <;> decide
+theorem s239_1_four_attempted_murder_tiers_partition : ∀ c : CcMurderCase, !(evalRuleCcMurderCond rule_CC_239_1_a_i c && evalRuleCcMurderCond rule_CC_239_1_a_ii c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_i c && evalRuleCcMurderCond rule_CC_239_1_a_1 c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_ii c && evalRuleCcMurderCond rule_CC_239_1_a_1 c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_i c && evalRuleCcMurderCond rule_CC_239_1_b c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_ii c && evalRuleCcMurderCond rule_CC_239_1_b c) ∧ !(evalRuleCcMurderCond rule_CC_239_1_a_1 c && evalRuleCcMurderCond rule_CC_239_1_b c) ∧ (evalRuleCcMurderCond rule_CC_239_1_a_i c || evalRuleCcMurderCond rule_CC_239_1_a_ii c || evalRuleCcMurderCond rule_CC_239_1_a_1 c || evalRuleCcMurderCond rule_CC_239_1_b c) = true := by intro c; dsimp only [evalRuleCcMurderCond, rule_CC_239_1_a_i, rule_CC_239_1_a_ii, rule_CC_239_1_a_1, rule_CC_239_1_b, evalCcMurderCond]; cases c.facts.contains .restrictedOrProhibitedFirearmUsed <;> cases c.facts.contains .anyFirearmUsed <;> cases c.facts.contains .committedForBenefitDirectionOrAssociationWithCriminalOrg <;> cases c.facts.contains .isSecondOrSubsequentOffenceUnderS239_2 <;> decide
+theorem s239_2_ten_year_lapse_exact_boundary : evalRuleCcMurderCond rule_CC_239_2_LAPSE { yearsElapsedNonCustody := 9 } = false ∧ evalRuleCcMurderCond rule_CC_239_2_LAPSE { yearsElapsedNonCustody := 10 } = true := by decide
 
 end CaLaw.Rules.MurderManslaughter

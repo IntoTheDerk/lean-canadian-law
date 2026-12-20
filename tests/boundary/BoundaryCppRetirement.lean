@@ -29,4 +29,3 @@ theorem boundary_CPP_48p2_1 : amountEq (evalExpr [("best480SecondAddPE", ⟨1000
 -- CPP-51-1 (51(1)): 2 cases
 theorem boundary_CPP_51_1_0 : amountEq (evalExpr [("deemedEarnings", ⟨0, 1⟩), ("ympeRatio", ⟨0, 1⟩)] (rule_CPP_51_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_CPP_51_1_1 : amountEq (evalExpr [("deemedEarnings", ⟨100000, 1⟩), ("ympeRatio", ⟨100000, 1⟩)] (rule_CPP_51_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000000000, 1⟩ = true := by decide
-

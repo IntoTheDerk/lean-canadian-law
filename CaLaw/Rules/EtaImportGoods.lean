@@ -28,7 +28,8 @@ def rule_IMP_212_1 : Rule :=
     quote := "every person who is liable under the Customs Act to pay duty on imported goods, or who would be so liable if the goods were subject to duty, shall pay to Her Majesty in right of Canada tax on the goods calculated at the rate of 5% on the value of the goods",
     formula := some (Expr.rate ⟨5, 100⟩ (Expr.var "valueOfGoods")),
     amounts := [("rateOfTax", ⟨5, 100⟩)],
-    defLinks := ["IMP-215-1"] }
+    defLinks := ["IMP-215-1"],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.hasFact .goodsAreImportedGoods) (EtaImpCond.hasFact .valueOfGoodsIsSection215Value)) }
 
 def rule_IMP_212_1_CG : Rule :=
   { id := "IMP-212.1-CG",
@@ -58,7 +59,8 @@ def rule_IMP_212_1_2 : Rule :=
     quote := "every person that is liable under the Customs Act to pay duty on imported goods, or would be so liable if the goods were subject to duty, shall pay to Her Majesty in right of Canada, in addition to the tax imposed by section 212, a tax on the goods calculated at the tax rate for a participating province on the value of the goods if",
     formula := some (Expr.mul (Expr.var "participatingProvinceTaxRate") (Expr.var "valueOfGoods")),
     amounts := [],
-    defLinks := ["IMP-215-1"] }
+    defLinks := ["IMP-215-1"],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.or (EtaImpCond.hasFact .prescribedGoodsImportedAtPlaceInParticipatingProvince) (EtaImpCond.and (EtaImpCond.hasFact .goodsNotPrescribedForPara212_1_2_a) (EtaImpCond.hasFact .personResidentInParticipatingProvince))) (EtaImpCond.hasFact .valueOfGoodsIsSection215Value)) }
 
 def rule_IMP_212_1_3 : Rule :=
   { id := "IMP-212.1-3",
@@ -74,7 +76,8 @@ def rule_IMP_212_1_3 : Rule :=
     quote := "Paragraph (2)(b) does not apply to goods that are accounted for as commercial goods under section 32 of the Customs Act , specified motor vehicles or a mobile home or a floating home that has been used or occupied in Canada by any individual",
     formula := none,
     amounts := [],
-    defLinks := ["IMP-212.1-CG"] }
+    defLinks := ["IMP-212.1-CG"],
+    etaImpCond := some (EtaImpCond.hasFact .wouldOtherwiseBeTaxedUnderPara212_1_2_b) }
 
 def rule_IMP_212_1_4 : Rule :=
   { id := "IMP-212.1-4",
@@ -90,7 +93,8 @@ def rule_IMP_212_1_4 : Rule :=
     quote := "Paragraph (2)(b) does not apply to goods imported by or on behalf of a person that is resident in the Nova Scotia offshore area or the Newfoundland offshore area unless the goods are imported for consumption, use or supply in the course of an offshore activity or the person is also resident in a participating province that is not an offshore area",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.and (EtaImpCond.hasFact .personResidentInNsOrNlOffshoreArea) (EtaImpCond.not (EtaImpCond.hasFact .goodsImportedForOffshoreActivity))) (EtaImpCond.not (EtaImpCond.hasFact .personAlsoResidentInParticipatingProvinceNotOffshoreArea))) }
 
 def rule_IMP_213_1 : Rule :=
   { id := "IMP-213-1",
@@ -106,7 +110,8 @@ def rule_IMP_213_1 : Rule :=
     quote := "No tax under this Division is payable in respect of goods included in Schedule VII",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaImpCond := some (EtaImpCond.hasFact .goodsIncludedInScheduleVII) }
 
 def rule_IMP_213_1_1 : Rule :=
   { id := "IMP-213.1-1",
@@ -120,7 +125,8 @@ def rule_IMP_213_1_1 : Rule :=
     quote := "the Minister may require a person mentioned in section 212 or 212.1 who imports goods to provide security, in an amount determined by the Minister and subject to such terms and conditions as the Minister may specify, for the payment of any amount that is or may become payable by the person under this Division",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.hasFact .personMentionedIn212Or212_1WhoImportsGoods) (EtaImpCond.hasFact .customsSecurityProvisionsDoNotApply)) }
 
 def rule_IMP_213_2_IC : Rule :=
   { id := "IMP-213.2-IC",
@@ -148,7 +154,8 @@ def rule_IMP_213_2_1 : Rule :=
     quote := "The Minister may, on the request of a registrant who imports goods, issue to the registrant, subject to such conditions as the Minister may specify, a written authorization (in this section referred to as an “import certificate”) for the purpose of applying, on and after the effective date specified in the authorization, section 8.1 of Schedule VII in respect of goods of a particular class imported by the registrant, in which event the Minister shall assign to the registrant a number to be disclosed when the goods are accounted for under section 32 of the Customs Act",
     formula := none,
     amounts := [],
-    defLinks := ["IMP-213.2-IC"] }
+    defLinks := ["IMP-213.2-IC"],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.and (EtaImpCond.hasFact .registrantImportsGoods) (EtaImpCond.hasFact .registrantRequestsImportCertificate)) (EtaImpCond.hasFact .certificateForApplyingScheduleVIISection8_1)) }
 
 def rule_IMP_213_2_2 : Rule :=
   { id := "IMP-213.2-2",
@@ -176,7 +183,8 @@ def rule_IMP_213_2_3 : Rule :=
     quote := "The Minister may, after giving a person to whom an import certificate has been issued reasonable written notice, cancel the import certificate of the person if",
     formula := none,
     amounts := [],
-    defLinks := ["IMP-213.2-IC"] }
+    defLinks := ["IMP-213.2-IC"],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.or (EtaImpCond.or (EtaImpCond.hasFact .certificateHolderFailsToComplyWithConditionOrDivision) (EtaImpCond.hasFact .certificateNoLongerRequired)) (EtaImpCond.hasFact .certificateHolderExpectedToStopImportingClassGoods)) (EtaImpCond.hasFact .reasonableWrittenNoticeGiven)) }
 
 def rule_IMP_213_2_4 : Rule :=
   { id := "IMP-213.2-4",
@@ -190,7 +198,8 @@ def rule_IMP_213_2_4 : Rule :=
     quote := "Where the Minister has cancelled the import certificate of a person in circumstances described in paragraph (3)(a), the Minister shall not issue a new certificate under subsection (1) before the day that is two years after the day on which the cancellation is effective",
     formula := none,
     amounts := [("newCertificateBarYears", ⟨2, 1⟩)],
-    defLinks := ["IMP-213.2-IC"] }
+    defLinks := ["IMP-213.2-IC"],
+    etaImpCond := some (EtaImpCond.hasFact .cancellationInCircumstancesOfPara213_2_3_a) }
 
 def rule_IMP_213_2_5 : Rule :=
   { id := "IMP-213.2-5",
@@ -235,7 +244,8 @@ def rule_IMP_214_1_1 : Rule :=
     quote := "Where tax under section 212.1 is payable by a person and all or any portion of that tax is an amount that is prescribed for the purposes of subsection 234(3), that amount shall be deducted from that tax in determining the amount required to be paid and collected under section 214",
     formula := some (Expr.sub (Expr.var "tax2121Payable") (Expr.var "prescribed2343Amount")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.hasFact .taxUnder212_1PayableByPerson) (EtaImpCond.hasFact .portionOfTaxPrescribedForSubsection234_3)) }
 
 def rule_IMP_215_1 : Rule :=
   { id := "IMP-215-1",
@@ -267,7 +277,8 @@ def rule_IMP_215_2 : Rule :=
     quote := "Notwithstanding subsection (1), for the purposes of this Division, the value of goods imported in prescribed circumstances shall be determined in prescribed manner",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaImpCond := some (EtaImpCond.hasFact .goodsImportedInPrescribedCircumstances) }
 
 def rule_IMP_215_3 : Rule :=
   { id := "IMP-215-3",
@@ -283,7 +294,8 @@ def rule_IMP_215_3 : Rule :=
     quote := "The value of goods that are being imported for the first time after having been processed (as defined in subsection 2(1) of the Value of Imported Goods (GST/HST) Regulations ) outside Canada shall be determined for the purposes of this Division without regard to section 13 of those Regulations if",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.hasFact .valueWouldBeDeterminedUnderRegulationsSection13) (EtaImpCond.hasFact .sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII)) }
 
 def rule_IMP_215_1_1 : Rule :=
   { id := "IMP-215.1-1",
@@ -299,7 +311,8 @@ def rule_IMP_215_1_1 : Rule :=
     quote := "the Minister shall, subject to section 263, pay a rebate to the person equal to the amount of the tax paid on the goods",
     formula := some (Expr.var "taxPaidOnGoods"),
     amounts := [("exportWindowDays", ⟨60, 1⟩), ("applicationWindowYears", ⟨2, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.and (EtaImpCond.hasFact .paidTaxOnConsignmentApprovalOrSaleOrReturnGoods) (EtaImpCond.and (EtaImpCond.daysSinceReleaseLe 60) (EtaImpCond.hasFact .goodsExportedBackToSupplierBeforeUseAndUndamaged))) (EtaImpCond.and (EtaImpCond.yearsSinceTaxPaidLe 2) (EtaImpCond.hasFact .rebateApplicationFiledInPrescribedForm))) }
 
 def rule_IMP_215_1_2 : Rule :=
   { id := "IMP-215.1-2",
@@ -315,7 +328,8 @@ def rule_IMP_215_1_2 : Rule :=
     quote := "the Minister shall, subject to section 263, pay a rebate to the person equal to the amount determined by the formula (A × B) + [A × (B/C) × D] where A is the total of the rate of tax imposed under section 212 at the time the goods were accounted for under subsection 32(1), (2) or (5) of the Customs Act",
     formula := none,
     amounts := [("applicationWindowYears", ⟨2, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.and (EtaImpCond.and (EtaImpCond.and (EtaImpCond.hasFact .paidAmountAsTaxOnImportedGoods) (EtaImpCond.or (EtaImpCond.hasFact .goodsImportedForNonCommercialUse) (EtaImpCond.and (EtaImpCond.hasFact .goodsImportedForCommercialUse) (EtaImpCond.hasFact .smallSupplierNotRegisteredAtRelease)))) (EtaImpCond.hasFact .abatementOrRefundOfDutiesGranted)) (EtaImpCond.not (EtaImpCond.hasFact .entitledToWarrantyCompensation))) (EtaImpCond.and (EtaImpCond.yearsSinceTaxPaidLe 2) (EtaImpCond.hasFact .rebateApplicationFiledInPrescribedForm))) }
 
 def rule_IMP_215_1_3 : Rule :=
   { id := "IMP-215.1-3",
@@ -332,7 +346,8 @@ def rule_IMP_215_1_3 : Rule :=
     quote := "Subject to section 263, sections 73, 74 and 76 of the Customs Act apply, with any modifications that the circumstances require, to an amount paid by a person as tax under this Division as though the amount were duties paid under that Act, where",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.and (EtaImpCond.and (EtaImpCond.and (EtaImpCond.hasFact .paidAmountAsTaxOnImportedGoods) (EtaImpCond.or (EtaImpCond.hasFact .goodsImportedForNonCommercialUse) (EtaImpCond.and (EtaImpCond.hasFact .goodsImportedForCommercialUse) (EtaImpCond.hasFact .smallSupplierNotRegisteredAtRelease)))) (EtaImpCond.hasFact .abatementOrRefundCouldHaveBeenGranted)) (EtaImpCond.not (EtaImpCond.hasFact .entitledToWarrantyCompensation))) (EtaImpCond.and (EtaImpCond.yearsSinceTaxPaidLe 2) (EtaImpCond.hasFact .rebateApplicationFiledInPrescribedForm))) }
 
 def rule_IMP_216_DTS : Rule :=
   { id := "IMP-216-DTS",
@@ -430,7 +445,8 @@ def rule_IMP_216_6 : Rule :=
     quote := "a rebate of the excess shall, subject to section 263, be paid to the person who paid the excess",
     formula := some (Expr.excess (Expr.var "taxPaidOnGoods") (Expr.var "taxRequiredOnGoods")),
     amounts := [],
-    defLinks := ["IMP-216-DTS"] }
+    defLinks := ["IMP-216-DTS"],
+    etaImpCond := some (EtaImpCond.and (EtaImpCond.hasFact .excessArisesFromAppraisalOrTaxStatusDetermination) (EtaImpCond.hasFact .refundOfExcessWouldBeGivenUnderCustomsAct)) }
 
 def rule_IMP_216_7 : Rule :=
   { id := "IMP-216-7",
@@ -504,6 +520,68 @@ theorem golden_fp7_rebate_none_when_paid_below_required : amountEq (rebateExcess
 theorem combo_import_tax_on_215_value : amountEq (importTax (valueOfGoods215 (d 10000) (d 1500))) (d 575) = true := by decide
 theorem combo_rebate_zero_when_paid_equals_required : amountEq (rebateExcess216 (d 575) (d 575)) (d 0) = true := by decide
 theorem combo_import_tax_monotone_in_value : amountLe (importTax (d 10000)) (importTax (d 20000)) = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.etaImpCond.isSome) = true := by decide
+theorem cond_etaimp_212_1_true : evalRuleEtaImpCond rule_IMP_212_1 { facts := [.goodsAreImportedGoods, .valueOfGoodsIsSection215Value] } = true := by decide
+theorem cond_etaimp_212_1_not_imported_false : evalRuleEtaImpCond rule_IMP_212_1 { facts := [.valueOfGoodsIsSection215Value] } = false := by decide
+theorem cond_etaimp_212_1_not_215_value_false : evalRuleEtaImpCond rule_IMP_212_1 { facts := [.goodsAreImportedGoods] } = false := by decide
+theorem cond_etaimp_212_1_2_route_a_true : evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.prescribedGoodsImportedAtPlaceInParticipatingProvince, .valueOfGoodsIsSection215Value] } = true := by decide
+theorem cond_etaimp_212_1_2_route_b_true : evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.goodsNotPrescribedForPara212_1_2_a, .personResidentInParticipatingProvince, .valueOfGoodsIsSection215Value] } = true := by decide
+theorem cond_etaimp_212_1_2_route_b_not_resident_false : evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.goodsNotPrescribedForPara212_1_2_a, .valueOfGoodsIsSection215Value] } = false := by decide
+theorem cond_etaimp_212_1_2_route_a_not_215_value_false : evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.prescribedGoodsImportedAtPlaceInParticipatingProvince] } = false := by decide
+theorem cond_etaimp_212_1_2_no_route_false : evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.valueOfGoodsIsSection215Value] } = false := by decide
+theorem cond_etaimp_212_1_3_true : evalRuleEtaImpCond rule_IMP_212_1_3 { facts := [.wouldOtherwiseBeTaxedUnderPara212_1_2_b] } = true := by decide
+theorem cond_etaimp_212_1_3_false : evalRuleEtaImpCond rule_IMP_212_1_3 {} = false := by decide
+theorem cond_etaimp_212_1_4_true : evalRuleEtaImpCond rule_IMP_212_1_4 { facts := [.personResidentInNsOrNlOffshoreArea] } = true := by decide
+theorem cond_etaimp_212_1_4_offshore_activity_false : evalRuleEtaImpCond rule_IMP_212_1_4 { facts := [.personResidentInNsOrNlOffshoreArea, .goodsImportedForOffshoreActivity] } = false := by decide
+theorem cond_etaimp_212_1_4_also_resident_false : evalRuleEtaImpCond rule_IMP_212_1_4 { facts := [.personResidentInNsOrNlOffshoreArea, .personAlsoResidentInParticipatingProvinceNotOffshoreArea] } = false := by decide
+theorem cond_etaimp_212_1_4_not_offshore_resident_false : evalRuleEtaImpCond rule_IMP_212_1_4 {} = false := by decide
+theorem cond_etaimp_213_1_true : evalRuleEtaImpCond rule_IMP_213_1 { facts := [.goodsIncludedInScheduleVII] } = true := by decide
+theorem cond_etaimp_213_1_false : evalRuleEtaImpCond rule_IMP_213_1 {} = false := by decide
+theorem cond_etaimp_213_1_1_true : evalRuleEtaImpCond rule_IMP_213_1_1 { facts := [.personMentionedIn212Or212_1WhoImportsGoods, .customsSecurityProvisionsDoNotApply] } = true := by decide
+theorem cond_etaimp_213_1_1_no_person_false : evalRuleEtaImpCond rule_IMP_213_1_1 { facts := [.customsSecurityProvisionsDoNotApply] } = false := by decide
+theorem cond_etaimp_213_1_1_customs_covers_false : evalRuleEtaImpCond rule_IMP_213_1_1 { facts := [.personMentionedIn212Or212_1WhoImportsGoods] } = false := by decide
+theorem cond_etaimp_213_2_1_true : evalRuleEtaImpCond rule_IMP_213_2_1 { facts := [.registrantImportsGoods, .registrantRequestsImportCertificate, .certificateForApplyingScheduleVIISection8_1] } = true := by decide
+theorem cond_etaimp_213_2_1_no_request_false : evalRuleEtaImpCond rule_IMP_213_2_1 { facts := [.registrantImportsGoods, .certificateForApplyingScheduleVIISection8_1] } = false := by decide
+theorem cond_etaimp_213_2_1_no_imports_false : evalRuleEtaImpCond rule_IMP_213_2_1 { facts := [.registrantRequestsImportCertificate, .certificateForApplyingScheduleVIISection8_1] } = false := by decide
+theorem cond_etaimp_213_2_1_wrong_purpose_false : evalRuleEtaImpCond rule_IMP_213_2_1 { facts := [.registrantImportsGoods, .registrantRequestsImportCertificate] } = false := by decide
+theorem cond_etaimp_213_2_3_ground_a_true : evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.certificateHolderFailsToComplyWithConditionOrDivision, .reasonableWrittenNoticeGiven] } = true := by decide
+theorem cond_etaimp_213_2_3_ground_b_true : evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.certificateNoLongerRequired, .reasonableWrittenNoticeGiven] } = true := by decide
+theorem cond_etaimp_213_2_3_ground_c_true : evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.certificateHolderExpectedToStopImportingClassGoods, .reasonableWrittenNoticeGiven] } = true := by decide
+theorem cond_etaimp_213_2_3_no_notice_false : evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.certificateHolderFailsToComplyWithConditionOrDivision] } = false := by decide
+theorem cond_etaimp_213_2_3_no_ground_false : evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.reasonableWrittenNoticeGiven] } = false := by decide
+theorem cond_etaimp_213_2_4_true : evalRuleEtaImpCond rule_IMP_213_2_4 { facts := [.cancellationInCircumstancesOfPara213_2_3_a] } = true := by decide
+theorem cond_etaimp_213_2_4_false : evalRuleEtaImpCond rule_IMP_213_2_4 {} = false := by decide
+theorem cond_etaimp_214_1_1_true : evalRuleEtaImpCond rule_IMP_214_1_1 { facts := [.taxUnder212_1PayableByPerson, .portionOfTaxPrescribedForSubsection234_3] } = true := by decide
+theorem cond_etaimp_214_1_1_no_tax_false : evalRuleEtaImpCond rule_IMP_214_1_1 { facts := [.portionOfTaxPrescribedForSubsection234_3] } = false := by decide
+theorem cond_etaimp_214_1_1_no_prescribed_portion_false : evalRuleEtaImpCond rule_IMP_214_1_1 { facts := [.taxUnder212_1PayableByPerson] } = false := by decide
+theorem cond_etaimp_215_2_true : evalRuleEtaImpCond rule_IMP_215_2 { facts := [.goodsImportedInPrescribedCircumstances] } = true := by decide
+theorem cond_etaimp_215_2_false : evalRuleEtaImpCond rule_IMP_215_2 {} = false := by decide
+theorem cond_etaimp_215_3_true : evalRuleEtaImpCond rule_IMP_215_3 { facts := [.valueWouldBeDeterminedUnderRegulationsSection13, .sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII] } = true := by decide
+theorem cond_etaimp_215_3_no_a_false : evalRuleEtaImpCond rule_IMP_215_3 { facts := [.sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII] } = false := by decide
+theorem cond_etaimp_215_3_no_b_false : evalRuleEtaImpCond rule_IMP_215_3 { facts := [.valueWouldBeDeterminedUnderRegulationsSection13] } = false := by decide
+theorem cond_etaimp_215_1_1_true : evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 30, yearsSinceTaxPaid := 1 } = true := by decide
+theorem cond_etaimp_215_1_1_boundaries_true : evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 60, yearsSinceTaxPaid := 2 } = true := by decide
+theorem cond_etaimp_215_1_1_day_61_false : evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 61, yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_1_year_3_false : evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 30, yearsSinceTaxPaid := 3 } = false := by decide
+theorem cond_etaimp_215_1_1_not_consignment_false : evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 30, yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_1_not_exported_back_false : evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 30, yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_1_no_application_false : evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged], daysSinceRelease := 30, yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_2_noncommercial_true : evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = true := by decide
+theorem cond_etaimp_215_1_2_small_supplier_true : evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForCommercialUse, .smallSupplierNotRegisteredAtRelease, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 2 } = true := by decide
+theorem cond_etaimp_215_1_2_registered_supplier_false : evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForCommercialUse, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_2_no_tax_paid_false : evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.goodsImportedForNonCommercialUse, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_2_no_abatement_false : evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_2_warranty_entitled_false : evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundOfDutiesGranted, .entitledToWarrantyCompensation, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_2_year_3_false : evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 3 } = false := by decide
+theorem cond_etaimp_215_1_3_noncommercial_true : evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundCouldHaveBeenGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = true := by decide
+theorem cond_etaimp_215_1_3_small_supplier_true : evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForCommercialUse, .smallSupplierNotRegisteredAtRelease, .abatementOrRefundCouldHaveBeenGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 2 } = true := by decide
+theorem cond_etaimp_215_1_3_no_hypothetical_refund_false : evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_3_warranty_entitled_false : evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundCouldHaveBeenGranted, .entitledToWarrantyCompensation, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false := by decide
+theorem cond_etaimp_215_1_3_year_3_false : evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundCouldHaveBeenGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 3 } = false := by decide
+theorem cond_etaimp_216_6_true : evalRuleEtaImpCond rule_IMP_216_6 { facts := [.excessArisesFromAppraisalOrTaxStatusDetermination, .refundOfExcessWouldBeGivenUnderCustomsAct] } = true := by decide
+theorem cond_etaimp_216_6_no_appraisal_false : evalRuleEtaImpCond rule_IMP_216_6 { facts := [.refundOfExcessWouldBeGivenUnderCustomsAct] } = false := by decide
+theorem cond_etaimp_216_6_no_customs_refund_false : evalRuleEtaImpCond rule_IMP_216_6 { facts := [.excessArisesFromAppraisalOrTaxStatusDetermination] } = false := by decide
 
 end CaLaw.Rules.EtaImportGoods
 

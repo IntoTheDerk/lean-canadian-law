@@ -5,6 +5,7 @@
 # Lean Canadian Law
 
 [![lean](https://github.com/richardsondx/lean-canadian-law/actions/workflows/lean.yml/badge.svg)](https://github.com/richardsondx/lean-canadian-law/actions/workflows/lean.yml)
+[![semantic-checks](https://github.com/richardsondx/lean-canadian-law/actions/workflows/semantic-checks.yml/badge.svg)](https://github.com/richardsondx/lean-canadian-law/actions/workflows/semantic-checks.yml)
 
 **Contribute or sponsor:** [law.nshipyard.com](https://law.nshipyard.com) is the public site for this project: the claim desk, the leaderboard, and the sponsor tiers.
 
@@ -22,6 +23,13 @@ States. Method credit: their writeup,
 [Formally detecting logical errors in US law](https://lexifina.com/blog/logical-errors-in-us-law),
 and their repo, [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law).
 This repo is independent work from the Canadian official sources.
+
+## Semantic coverage
+
+The [federal coverage report](semantic/coverage.md) counts encoded rules
+with a proof by Act and block. It tracks how many instruments have any
+encoding separately. [Add a verification](semantic/README.md) or see the
+[latest CI reports](https://github.com/richardsondx/lean-canadian-law/actions/workflows/semantic-checks.yml?query=branch%3Amain).
 
 ## What was formalized
 
@@ -187,7 +195,7 @@ Executable checks found:
   (3 instruments, each in both languages; one, the New
   Nuclear Projects Act's section 15.1, is a real duplicate in
   the source itself: two distinct sections carry the number)
-- English/French structural divergence rows: 13
+- English/French structural candidates for review: 7. Another 6 [historical differences](results/historical-differences.csv) concern repealed H-5.8. See the [correction and source history](docs/law-events.json).
   - section present in English only: 8
   - section present in French only: 2
   - schedule numbering differs between the versions: 1
@@ -677,7 +685,7 @@ Full lists, all generated, none hand-written:
 ## Roadmap
 
 <!-- blocks-status:start -->
-Rules blocks: 36 of 53 done, 0 claimed, 17 unclaimed. Block by block: [ROADMAP.md](ROADMAP.md). The upgrade stages: [docs/design-plan.md](docs/design-plan.md). The dated record: [CHANGELOG.md](CHANGELOG.md).
+Rules blocks: 183 of 202 done, 0 claimed, 19 unclaimed. Block by block: [ROADMAP.md](ROADMAP.md). The upgrade stages: [docs/design-plan.md](docs/design-plan.md). The dated record: [CHANGELOG.md](CHANGELOG.md).
 <!-- blocks-status:end -->
 
 The block plan in ROADMAP.md is the working list. The Design Plan in docs/design-plan.md sets the rules for the upgrade stages, and CHANGELOG.md is the dated record of what landed and when.
@@ -696,9 +704,9 @@ permission before a repo can be published.
 | Alberta | [lean-alberta-law](https://github.com/richardsondx/lean-alberta-law) | Done |
 | British Columbia | [lean-british-columbia-law](https://github.com/richardsondx/lean-british-columbia-law) | Done |
 | Quebec | lean-quebec-law | Permission required |
-| Manitoba | [lean-manitoba-law](https://github.com/richardsondx/lean-manitoba-law) | Done (with notes) |
-| Saskatchewan | [lean-saskatchewan-law](https://github.com/richardsondx/lean-saskatchewan-law) | Done (with notes) |
-| Nova Scotia | lean-nova-scotia-law | Not started |
+| Manitoba | [lean-manitoba-law](https://github.com/richardsondx/lean-manitoba-law) | Done |
+| Saskatchewan | [lean-saskatchewan-law](https://github.com/richardsondx/lean-saskatchewan-law) | Done |
+| Nova Scotia | [lean-nova-scotia-law](https://github.com/gmann14/lean-nova-scotia-law) | Pilot (statutes only) |
 | New Brunswick | [lean-new-brunswick-law](https://github.com/richardsondx/lean-new-brunswick-law) | Not started |
 | Newfoundland and Labrador | lean-newfoundland-law | Not started |
 | Prince Edward Island | lean-pei-law | Not started |

@@ -1,0 +1,45 @@
+{
+  "id": "gen-1797729140-PaUUaUXmDZiQEtyWv68y",
+  "object": "chat.completion",
+  "created": 1797729140,
+  "model": "google/gemini-4-neon",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "STOP",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"rules\": [\n    {\n      \"id\": \"CC-715.32-2-g\",\n      \"verdicts\": {\n        \"kind\": \"ok\",\n        \"actor\": \"ok\",\n        \"statement\": \"contestable\",\n        \"conditions\": \"ok\",\n        \"amounts/formula\": \"ok\",\n        \"overrides\": \"ok\",\n        \"defLinks\": \"contestable\",\n        \"quote\": \"ok\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"statement\",\n          \"severity\": \"minor\",\n          \"reason\": \"Unlike sibling rules CC-715.32-2-a through f, h, and i, the statement uses the bare imperative ('For paragraph 715.32(1)(c), consider...') rather than stating the actor and mandatory modality ('the prosecutor must consider...') from the s. 715.32(2) chapeau ('the prosecutor must consider the following factors' / 'le poursuivant prend en compte les facteurs suivants'). The bilingual scope divergence ('whether it entered into' in EN vs. 's’ils ont déjà conclu' in FR) and the named gap for s. 2 'representative' are accurately noted.\",\n          \"correction\": \"Change 'For paragraph 715.32(1)(c), consider whether...' to 'For paragraph 715.32(1)(c), the prosecutor must consider whether...'.\"\n        },\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"contestable\",\n          \"reason\": \"Paragraph 715.32(2)(g) uses 'offence' ('infraction'), which is defined for Part XXII.1 in s. 715.3(1) (CC-715-3-OFFENCE) as any offence listed in the schedule to this Part. Omitting CC-715-3-OFFENCE is defensible because the phrase 'in Canada or elsewhere' implies non-scheduled foreign offences, but unlike s. 715.32(2)(h) ('including those not listed in the schedule to this Part'), paragraph (g) contains no express expansion beyond the Part definition. Additionally, 'representative' ('agent') is defined in s. 2 of the Criminal Code and is appropriately noted as a named gap in the statement (limit: the s. 2 definition of 'representative' is not included in the provided source packet).\",\n          \"correction\": \"Either keep CC-715-3-OFFENCE omitted and note in the statement that 'offence' in s. 715.32(2)(g) extends beyond the Part XXII.1 schedule ('in Canada or elsewhere'), or link CC-715-3-OFFENCE if strictly tracking Part XXII.1 defined terms.\"\n        }\n      ]\n    }\n  ]\n}\n```",
+        "refusal": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 34324,
+    "completion_tokens": 3002,
+    "total_tokens": 37326,
+    "cost": 0.148002,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.148002,
+      "upstream_inference_prompt_cost": 0.102972,
+      "upstream_inference_completions_cost": 0.04503
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2358,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

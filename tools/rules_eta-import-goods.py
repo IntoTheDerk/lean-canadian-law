@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Drafter: Anthropic Claude, Muse Spark
+# Reader: Anthropic Claude, Muse Spark (separate pass, second
+# reading of the lifted fields only; same family as the drafter,
+# so the reading stands as a second reading and earns no
+# cross-family credit)
 """Rules layer: Excise Tax Act (E-15), block eta-import-goods:
 Part IX, Division III — tax on the importation of goods (s. 212),
 the additional tax for a participating province (s. 212.1), the
@@ -43,10 +48,36 @@ Golden expectations, fixed from the statute before the draft:
 Design Plan v2: the rules that compute amounts carry typed Expr
 formulas (6 of them). The s. 215.1(2) rebate formula divides one
 variable by another (B/C), which the Expr type cannot state, so
-that computation stays in prose and its statement says so. All
-conditions are prose, kept as marked debt beside the rules; no
-typed Cond is claimed, so this block lands at stage
-prose-encoded and a lift is a separate Lift claim.
+that computation stays in prose and its statement says so.
+
+Lift (claim #1053, 2026-12-13): all 16 conditional rules carry
+typed EtaImpCond predicates over EtaImpCase (37 atomic
+EtaImpFact constructors plus the typed Nat windows
+daysSinceReleaseLe and yearsSinceTaxPaidLe), restating 35 of
+the 37 prose condition entries, with 60 kernel-checked
+cond_etaimp_* decide theorems plus all_conditional_rules_lifted
+(61 total lift theorems). Remaining prose debt, named: the
+"Subject to Part IX" chapeau entry on IMP-212-1 and
+IMP-212.1-2 (2 entries) stays prose; it is the subordination
+chapeau of the charging provisions, already carried as each
+rule's typed subjectTo override edge to "this Part", and states
+no fact about a case, so no EtaImpFact restates it. The prose
+stays in `conditions` either way.
+
+Lift second reading: an independent same-family reading
+(Anthropic Claude, Muse Spark, separate pass) judged the
+lifted fields only: the 16 etaImpCond values against the 37
+prose condition entries and the provision text. It sustained
+all 16 liftings; 3 findings were raised and not sustained (the
+s. 215 value entry on IMP-212-1 and IMP-212.1-2 is a measure
+limb rather than a condition, answered by the entry's place in
+the encoded conditions list, where the lift restates what is
+listed; the s. 213.2(1) purpose entry is a scope qualifier on
+the power rather than a case fact, answered the same way; the
+s. 215.1(1)(b) window runs from release, day 60 in and day 61
+out, which the daysSinceReleaseLe 60 boundary cases pin). The
+reading stands as a second reading, earns no cross-family
+credit, and the lifted fields stay in the judgement queue.
 
 Run: python3 tools/rules_eta-import-goods.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
@@ -159,6 +190,7 @@ def rule(rid, provision, section, kind, actor, statement, *,
         "formula": formula,
         "amounts": [list(a) for a in amounts],
         "defLinks": list(def_links),
+        "etaImpCond": None,
     }
 
 
@@ -1037,6 +1069,300 @@ INTERACTIONS = [
 ]
 
 
+ETAIMP_FACTS = {
+    "goodsAreImportedGoods",
+    "valueOfGoodsIsSection215Value",
+    "prescribedGoodsImportedAtPlaceInParticipatingProvince",
+    "goodsNotPrescribedForPara212_1_2_a",
+    "personResidentInParticipatingProvince",
+    "wouldOtherwiseBeTaxedUnderPara212_1_2_b",
+    "personResidentInNsOrNlOffshoreArea",
+    "goodsImportedForOffshoreActivity",
+    "personAlsoResidentInParticipatingProvinceNotOffshoreArea",
+    "goodsIncludedInScheduleVII",
+    "personMentionedIn212Or212_1WhoImportsGoods",
+    "customsSecurityProvisionsDoNotApply",
+    "registrantImportsGoods",
+    "registrantRequestsImportCertificate",
+    "certificateForApplyingScheduleVIISection8_1",
+    "certificateHolderFailsToComplyWithConditionOrDivision",
+    "certificateNoLongerRequired",
+    "certificateHolderExpectedToStopImportingClassGoods",
+    "reasonableWrittenNoticeGiven",
+    "cancellationInCircumstancesOfPara213_2_3_a",
+    "taxUnder212_1PayableByPerson",
+    "portionOfTaxPrescribedForSubsection234_3",
+    "goodsImportedInPrescribedCircumstances",
+    "valueWouldBeDeterminedUnderRegulationsSection13",
+    "sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII",
+    "paidTaxOnConsignmentApprovalOrSaleOrReturnGoods",
+    "goodsExportedBackToSupplierBeforeUseAndUndamaged",
+    "rebateApplicationFiledInPrescribedForm",
+    "paidAmountAsTaxOnImportedGoods",
+    "goodsImportedForNonCommercialUse",
+    "goodsImportedForCommercialUse",
+    "smallSupplierNotRegisteredAtRelease",
+    "abatementOrRefundOfDutiesGranted",
+    "abatementOrRefundCouldHaveBeenGranted",
+    "entitledToWarrantyCompensation",
+    "excessArisesFromAppraisalOrTaxStatusDetermination",
+    "refundOfExcessWouldBeGivenUnderCustomsAct",
+}
+
+
+def ef(x):
+    return {"hasFact": x}
+
+
+def eand(a, b):
+    return {"and": [a, b]}
+
+
+def eor(a, b):
+    return {"or": [a, b]}
+
+
+def enot(a):
+    return {"not": a}
+
+
+def eall(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = eand(res, x)
+    return res
+
+
+def eany(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = eor(res, x)
+    return res
+
+
+# Stage 4a typed EtaImpCond predicates for all 16 conditional rules
+# (37 prose condition entries; the "Subject to Part IX" chapeau
+# entries on IMP-212-1 and IMP-212.1-2 stay prose as named debt:
+# they are the subordination chapeau, already carried as the
+# subjectTo override edge, and state no fact about a case).
+# Lift claim #1053.
+ETAIMP_CONDS = {
+    "IMP-212-1": eall(
+        ef("goodsAreImportedGoods"),
+        ef("valueOfGoodsIsSection215Value"),
+    ),
+    "IMP-212.1-2": eall(
+        eor(
+            ef("prescribedGoodsImportedAtPlaceInParticipatingProvince"),
+            eall(
+                ef("goodsNotPrescribedForPara212_1_2_a"),
+                ef("personResidentInParticipatingProvince"),
+            ),
+        ),
+        ef("valueOfGoodsIsSection215Value"),
+    ),
+    "IMP-212.1-3": ef("wouldOtherwiseBeTaxedUnderPara212_1_2_b"),
+    "IMP-212.1-4": eall(
+        ef("personResidentInNsOrNlOffshoreArea"),
+        enot(ef("goodsImportedForOffshoreActivity")),
+        enot(ef("personAlsoResidentInParticipatingProvinceNotOffshoreArea")),
+    ),
+    "IMP-213-1": ef("goodsIncludedInScheduleVII"),
+    "IMP-213.1-1": eall(
+        ef("personMentionedIn212Or212_1WhoImportsGoods"),
+        ef("customsSecurityProvisionsDoNotApply"),
+    ),
+    "IMP-213.2-1": eall(
+        ef("registrantImportsGoods"),
+        ef("registrantRequestsImportCertificate"),
+        ef("certificateForApplyingScheduleVIISection8_1"),
+    ),
+    "IMP-213.2-3": eall(
+        eany(
+            ef("certificateHolderFailsToComplyWithConditionOrDivision"),
+            ef("certificateNoLongerRequired"),
+            ef("certificateHolderExpectedToStopImportingClassGoods"),
+        ),
+        ef("reasonableWrittenNoticeGiven"),
+    ),
+    "IMP-213.2-4": ef("cancellationInCircumstancesOfPara213_2_3_a"),
+    "IMP-214.1-1": eall(
+        ef("taxUnder212_1PayableByPerson"),
+        ef("portionOfTaxPrescribedForSubsection234_3"),
+    ),
+    "IMP-215-2": ef("goodsImportedInPrescribedCircumstances"),
+    "IMP-215-3": eall(
+        ef("valueWouldBeDeterminedUnderRegulationsSection13"),
+        ef("sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII"),
+    ),
+    "IMP-215.1-1": eall(
+        ef("paidTaxOnConsignmentApprovalOrSaleOrReturnGoods"),
+        eall(
+            {"daysSinceReleaseLe": 60},
+            ef("goodsExportedBackToSupplierBeforeUseAndUndamaged"),
+        ),
+        eall(
+            {"yearsSinceTaxPaidLe": 2},
+            ef("rebateApplicationFiledInPrescribedForm"),
+        ),
+    ),
+    "IMP-215.1-2": eall(
+        eall(
+            ef("paidAmountAsTaxOnImportedGoods"),
+            eor(
+                ef("goodsImportedForNonCommercialUse"),
+                eall(
+                    ef("goodsImportedForCommercialUse"),
+                    ef("smallSupplierNotRegisteredAtRelease"),
+                ),
+            ),
+        ),
+        ef("abatementOrRefundOfDutiesGranted"),
+        enot(ef("entitledToWarrantyCompensation")),
+        eall(
+            {"yearsSinceTaxPaidLe": 2},
+            ef("rebateApplicationFiledInPrescribedForm"),
+        ),
+    ),
+    "IMP-215.1-3": eall(
+        eall(
+            ef("paidAmountAsTaxOnImportedGoods"),
+            eor(
+                ef("goodsImportedForNonCommercialUse"),
+                eall(
+                    ef("goodsImportedForCommercialUse"),
+                    ef("smallSupplierNotRegisteredAtRelease"),
+                ),
+            ),
+        ),
+        ef("abatementOrRefundCouldHaveBeenGranted"),
+        enot(ef("entitledToWarrantyCompensation")),
+        eall(
+            {"yearsSinceTaxPaidLe": 2},
+            ef("rebateApplicationFiledInPrescribedForm"),
+        ),
+    ),
+    "IMP-216-6": eall(
+        ef("excessArisesFromAppraisalOrTaxStatusDetermination"),
+        ef("refundOfExcessWouldBeGivenUnderCustomsAct"),
+    ),
+}
+
+COND_CASES = [
+    # s. 212 charge: imported goods measured at the s. 215 value
+    ("cond_etaimp_212_1_true", "evalRuleEtaImpCond rule_IMP_212_1 { facts := [.goodsAreImportedGoods, .valueOfGoodsIsSection215Value] } = true"),
+    ("cond_etaimp_212_1_not_imported_false", "evalRuleEtaImpCond rule_IMP_212_1 { facts := [.valueOfGoodsIsSection215Value] } = false"),
+    ("cond_etaimp_212_1_not_215_value_false", "evalRuleEtaImpCond rule_IMP_212_1 { facts := [.goodsAreImportedGoods] } = false"),
+    # s. 212.1(2): paragraph (a) route, paragraph (b) route, each failure
+    ("cond_etaimp_212_1_2_route_a_true", "evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.prescribedGoodsImportedAtPlaceInParticipatingProvince, .valueOfGoodsIsSection215Value] } = true"),
+    ("cond_etaimp_212_1_2_route_b_true", "evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.goodsNotPrescribedForPara212_1_2_a, .personResidentInParticipatingProvince, .valueOfGoodsIsSection215Value] } = true"),
+    ("cond_etaimp_212_1_2_route_b_not_resident_false", "evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.goodsNotPrescribedForPara212_1_2_a, .valueOfGoodsIsSection215Value] } = false"),
+    ("cond_etaimp_212_1_2_route_a_not_215_value_false", "evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.prescribedGoodsImportedAtPlaceInParticipatingProvince] } = false"),
+    ("cond_etaimp_212_1_2_no_route_false", "evalRuleEtaImpCond rule_IMP_212_1_2 { facts := [.valueOfGoodsIsSection215Value] } = false"),
+    # s. 212.1(3): the paragraph (b) route must otherwise hold
+    ("cond_etaimp_212_1_3_true", "evalRuleEtaImpCond rule_IMP_212_1_3 { facts := [.wouldOtherwiseBeTaxedUnderPara212_1_2_b] } = true"),
+    ("cond_etaimp_212_1_3_false", "evalRuleEtaImpCond rule_IMP_212_1_3 {} = false"),
+    # s. 212.1(4): offshore residence, neither unless-limb
+    ("cond_etaimp_212_1_4_true", "evalRuleEtaImpCond rule_IMP_212_1_4 { facts := [.personResidentInNsOrNlOffshoreArea] } = true"),
+    ("cond_etaimp_212_1_4_offshore_activity_false", "evalRuleEtaImpCond rule_IMP_212_1_4 { facts := [.personResidentInNsOrNlOffshoreArea, .goodsImportedForOffshoreActivity] } = false"),
+    ("cond_etaimp_212_1_4_also_resident_false", "evalRuleEtaImpCond rule_IMP_212_1_4 { facts := [.personResidentInNsOrNlOffshoreArea, .personAlsoResidentInParticipatingProvinceNotOffshoreArea] } = false"),
+    ("cond_etaimp_212_1_4_not_offshore_resident_false", "evalRuleEtaImpCond rule_IMP_212_1_4 {} = false"),
+    # s. 213: Schedule VII inclusion
+    ("cond_etaimp_213_1_true", "evalRuleEtaImpCond rule_IMP_213_1 { facts := [.goodsIncludedInScheduleVII] } = true"),
+    ("cond_etaimp_213_1_false", "evalRuleEtaImpCond rule_IMP_213_1 {} = false"),
+    # s. 213.1: person within ss. 212/212.1, customs security law not covering
+    ("cond_etaimp_213_1_1_true", "evalRuleEtaImpCond rule_IMP_213_1_1 { facts := [.personMentionedIn212Or212_1WhoImportsGoods, .customsSecurityProvisionsDoNotApply] } = true"),
+    ("cond_etaimp_213_1_1_no_person_false", "evalRuleEtaImpCond rule_IMP_213_1_1 { facts := [.customsSecurityProvisionsDoNotApply] } = false"),
+    ("cond_etaimp_213_1_1_customs_covers_false", "evalRuleEtaImpCond rule_IMP_213_1_1 { facts := [.personMentionedIn212Or212_1WhoImportsGoods] } = false"),
+    # s. 213.2(1): importing registrant, request, s. 8.1 purpose
+    ("cond_etaimp_213_2_1_true", "evalRuleEtaImpCond rule_IMP_213_2_1 { facts := [.registrantImportsGoods, .registrantRequestsImportCertificate, .certificateForApplyingScheduleVIISection8_1] } = true"),
+    ("cond_etaimp_213_2_1_no_request_false", "evalRuleEtaImpCond rule_IMP_213_2_1 { facts := [.registrantImportsGoods, .certificateForApplyingScheduleVIISection8_1] } = false"),
+    ("cond_etaimp_213_2_1_no_imports_false", "evalRuleEtaImpCond rule_IMP_213_2_1 { facts := [.registrantRequestsImportCertificate, .certificateForApplyingScheduleVIISection8_1] } = false"),
+    ("cond_etaimp_213_2_1_wrong_purpose_false", "evalRuleEtaImpCond rule_IMP_213_2_1 { facts := [.registrantImportsGoods, .registrantRequestsImportCertificate] } = false"),
+    # s. 213.2(3): each cancellation ground with notice, ground without notice, notice without ground
+    ("cond_etaimp_213_2_3_ground_a_true", "evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.certificateHolderFailsToComplyWithConditionOrDivision, .reasonableWrittenNoticeGiven] } = true"),
+    ("cond_etaimp_213_2_3_ground_b_true", "evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.certificateNoLongerRequired, .reasonableWrittenNoticeGiven] } = true"),
+    ("cond_etaimp_213_2_3_ground_c_true", "evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.certificateHolderExpectedToStopImportingClassGoods, .reasonableWrittenNoticeGiven] } = true"),
+    ("cond_etaimp_213_2_3_no_notice_false", "evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.certificateHolderFailsToComplyWithConditionOrDivision] } = false"),
+    ("cond_etaimp_213_2_3_no_ground_false", "evalRuleEtaImpCond rule_IMP_213_2_3 { facts := [.reasonableWrittenNoticeGiven] } = false"),
+    # s. 213.2(4): the bar runs only from a paragraph (3)(a) cancellation
+    ("cond_etaimp_213_2_4_true", "evalRuleEtaImpCond rule_IMP_213_2_4 { facts := [.cancellationInCircumstancesOfPara213_2_3_a] } = true"),
+    ("cond_etaimp_213_2_4_false", "evalRuleEtaImpCond rule_IMP_213_2_4 {} = false"),
+    # s. 214.1: s. 212.1 tax payable with a prescribed portion
+    ("cond_etaimp_214_1_1_true", "evalRuleEtaImpCond rule_IMP_214_1_1 { facts := [.taxUnder212_1PayableByPerson, .portionOfTaxPrescribedForSubsection234_3] } = true"),
+    ("cond_etaimp_214_1_1_no_tax_false", "evalRuleEtaImpCond rule_IMP_214_1_1 { facts := [.portionOfTaxPrescribedForSubsection234_3] } = false"),
+    ("cond_etaimp_214_1_1_no_prescribed_portion_false", "evalRuleEtaImpCond rule_IMP_214_1_1 { facts := [.taxUnder212_1PayableByPerson] } = false"),
+    # s. 215(2): prescribed circumstances
+    ("cond_etaimp_215_2_true", "evalRuleEtaImpCond rule_IMP_215_2 { facts := [.goodsImportedInPrescribedCircumstances] } = true"),
+    ("cond_etaimp_215_2_false", "evalRuleEtaImpCond rule_IMP_215_2 {} = false"),
+    # s. 215(3): both paragraph (a) and (b) limbs
+    ("cond_etaimp_215_3_true", "evalRuleEtaImpCond rule_IMP_215_3 { facts := [.valueWouldBeDeterminedUnderRegulationsSection13, .sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII] } = true"),
+    ("cond_etaimp_215_3_no_a_false", "evalRuleEtaImpCond rule_IMP_215_3 { facts := [.sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII] } = false"),
+    ("cond_etaimp_215_3_no_b_false", "evalRuleEtaImpCond rule_IMP_215_3 { facts := [.valueWouldBeDeterminedUnderRegulationsSection13] } = false"),
+    # s. 215.1(1): consignment rebate, 60-day and 2-year boundaries included
+    ("cond_etaimp_215_1_1_true", "evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 30, yearsSinceTaxPaid := 1 } = true"),
+    ("cond_etaimp_215_1_1_boundaries_true", "evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 60, yearsSinceTaxPaid := 2 } = true"),
+    ("cond_etaimp_215_1_1_day_61_false", "evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 61, yearsSinceTaxPaid := 1 } = false"),
+    ("cond_etaimp_215_1_1_year_3_false", "evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 30, yearsSinceTaxPaid := 3 } = false"),
+    ("cond_etaimp_215_1_1_not_consignment_false", "evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.goodsExportedBackToSupplierBeforeUseAndUndamaged, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 30, yearsSinceTaxPaid := 1 } = false"),
+    ("cond_etaimp_215_1_1_not_exported_back_false", "evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .rebateApplicationFiledInPrescribedForm], daysSinceRelease := 30, yearsSinceTaxPaid := 1 } = false"),
+    ("cond_etaimp_215_1_1_no_application_false", "evalRuleEtaImpCond rule_IMP_215_1_1 { facts := [.paidTaxOnConsignmentApprovalOrSaleOrReturnGoods, .goodsExportedBackToSupplierBeforeUseAndUndamaged], daysSinceRelease := 30, yearsSinceTaxPaid := 1 } = false"),
+    # s. 215.1(2): abatement rebate, both (a) routes and each other limb
+    ("cond_etaimp_215_1_2_noncommercial_true", "evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = true"),
+    ("cond_etaimp_215_1_2_small_supplier_true", "evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForCommercialUse, .smallSupplierNotRegisteredAtRelease, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 2 } = true"),
+    ("cond_etaimp_215_1_2_registered_supplier_false", "evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForCommercialUse, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false"),
+    ("cond_etaimp_215_1_2_no_tax_paid_false", "evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.goodsImportedForNonCommercialUse, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false"),
+    ("cond_etaimp_215_1_2_no_abatement_false", "evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false"),
+    ("cond_etaimp_215_1_2_warranty_entitled_false", "evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundOfDutiesGranted, .entitledToWarrantyCompensation, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false"),
+    ("cond_etaimp_215_1_2_year_3_false", "evalRuleEtaImpCond rule_IMP_215_1_2 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundOfDutiesGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 3 } = false"),
+    # s. 215.1(3): the as-though application, hypothetical (b) limb
+    ("cond_etaimp_215_1_3_noncommercial_true", "evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundCouldHaveBeenGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = true"),
+    ("cond_etaimp_215_1_3_small_supplier_true", "evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForCommercialUse, .smallSupplierNotRegisteredAtRelease, .abatementOrRefundCouldHaveBeenGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 2 } = true"),
+    ("cond_etaimp_215_1_3_no_hypothetical_refund_false", "evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false"),
+    ("cond_etaimp_215_1_3_warranty_entitled_false", "evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundCouldHaveBeenGranted, .entitledToWarrantyCompensation, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 1 } = false"),
+    ("cond_etaimp_215_1_3_year_3_false", "evalRuleEtaImpCond rule_IMP_215_1_3 { facts := [.paidAmountAsTaxOnImportedGoods, .goodsImportedForNonCommercialUse, .abatementOrRefundCouldHaveBeenGranted, .rebateApplicationFiledInPrescribedForm], yearsSinceTaxPaid := 3 } = false"),
+    # s. 216(6): excess from an appraisal or determination, Customs refund route
+    ("cond_etaimp_216_6_true", "evalRuleEtaImpCond rule_IMP_216_6 { facts := [.excessArisesFromAppraisalOrTaxStatusDetermination, .refundOfExcessWouldBeGivenUnderCustomsAct] } = true"),
+    ("cond_etaimp_216_6_no_appraisal_false", "evalRuleEtaImpCond rule_IMP_216_6 { facts := [.refundOfExcessWouldBeGivenUnderCustomsAct] } = false"),
+    ("cond_etaimp_216_6_no_customs_refund_false", "evalRuleEtaImpCond rule_IMP_216_6 { facts := [.excessArisesFromAppraisalOrTaxStatusDetermination] } = false"),
+]
+
+
+def render_etaimp_cond(c):
+    (k, v), = c.items()
+    if k == "hasFact":
+        return f"EtaImpCond.hasFact .{v}"
+    if k in ("daysSinceReleaseLe", "yearsSinceTaxPaidLe"):
+        return f"EtaImpCond.{k} {v}"
+    if k == "not":
+        return f"EtaImpCond.not ({render_etaimp_cond(v)})"
+    a, b = v
+    return f"EtaImpCond.{k} ({render_etaimp_cond(a)}) ({render_etaimp_cond(b)})"
+
+
+def check_etaimp_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed etaImpCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "hasFact":
+        if v not in ETAIMP_FACTS:
+            failures.append(f"{rid}: unknown EtaImpFact {v!r}")
+    elif k in ("daysSinceReleaseLe", "yearsSinceTaxPaidLe"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad numeric bound for {k}: {v!r}")
+    elif k == "not":
+        check_etaimp_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_etaimp_cond(v[0], rid, failures)
+        check_etaimp_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown etaImpCond node {k!r}")
+
+
 def strip_tags(s):
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s)
@@ -1178,7 +1504,12 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("etaImpCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(
+                f"    etaImpCond := some ({render_etaimp_cond(r['etaImpCond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1200,6 +1531,12 @@ def render(rules, labels, definition_ids, combos, path):
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     for name, stmt in INTERACTIONS:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(
+        "theorem all_conditional_rules_lifted : "
+        "rules.all (fun r => r.conditions.isEmpty || r.etaImpCond.isSome) = true := by decide")
+    for name, stmt in COND_CASES:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
@@ -1252,6 +1589,13 @@ def main():
         for link in r["defLinks"]:
             if link not in definition_ids:
                 failures.append(f"{r['id']}: defLink {link} is not an encoded definition rule")
+        ec = ETAIMP_CONDS.get(r["id"])
+        r["etaImpCond"] = ec
+        if ec is not None:
+            check_etaimp_cond(ec, r["id"], failures)
+        elif r["conditions"]:
+            failures.append(
+                f"{r['id']}: conditional rule missing etaImpCond")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
         for a in r["amounts"]:
@@ -1275,14 +1619,16 @@ def main():
     total_links = sum(len(r["defLinks"]) for r in rules)
     n_formula = sum(1 for r in rules if r["formula"] is not None)
     n_conds = sum(len(r["conditions"]) for r in rules)
+    lifted = sum(1 for r in rules if r.get("etaImpCond") is not None)
     print(
         f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
         f"{len(edges) - resolved} marked unencoded), {total_links} defLinks, "
         f"{n_formula} typed formulas, {n_conds} prose conditions, "
+        f"{lifted} lifted conditions ({len(COND_CASES)} cond cases + coverage theorem), "
         f"{len(COMBOS)} combination theorems"
     )
-    print("all quote, override-words and section checks pass")
+    print("all quote, override-words, section, defLink, and etaImpCond checks pass")
 
 
 if __name__ == "__main__":

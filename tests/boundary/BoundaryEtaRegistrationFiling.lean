@@ -65,4 +65,3 @@ theorem boundary_RF_249_1_1 : amountEq (evalExpr [("personBaseConsideration", �
 -- RF-249-2 (249(2)): 2 cases
 theorem boundary_RF_249_2_0 : amountEq (evalExpr [("personPrecedingQuarters", ⟨0, 1⟩), ("associatePrecedingQuarters", ⟨0, 1⟩)] (rule_RF_249_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_RF_249_2_1 : amountEq (evalExpr [("personPrecedingQuarters", ⟨100000, 1⟩), ("associatePrecedingQuarters", ⟨100000, 1⟩)] (rule_RF_249_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨200000, 1⟩ = true := by decide
-

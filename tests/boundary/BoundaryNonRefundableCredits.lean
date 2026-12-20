@@ -1175,4 +1175,3 @@ theorem boundary_ITA_118_95_A_1 : amountEq (evalExpr [("bkTotal", ⟨100000, 1�
 -- ITA-118.95-B (118.95(b)): 2 cases
 theorem boundary_ITA_118_95_B_0 : amountEq (evalExpr [("bkTotal", ⟨0, 1⟩), ("noBkAmt", ⟨0, 1⟩)] (rule_ITA_118_95_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_118_95_B_1 : amountEq (evalExpr [("bkTotal", ⟨100000, 1⟩), ("noBkAmt", ⟨100000, 1⟩)] (rule_ITA_118_95_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
-

@@ -1,0 +1,2488 @@
+{
+  "block": "cc-authority-peace-officers",
+  "act": "Criminal Code (C-46)",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family blind bilingual judge: independent Google Gemini 4 Neon judging an Anthropic Claude Opus 5.5 block from full Criminal Code Body EN/FR packets and docs/rule-shape.md only (two blind sittings, zero exposure to prior runs or registry summaries).",
+  "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, two blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+  "model": "Google Gemini 4 Neon",
+  "date": "2026-12-13",
+  "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+  "scope": "47 of 47 rules, 376 of 376 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 47 rules (checkout 6d5088d).",
+  "summary": {
+    "rulesJudged": 47,
+    "rulesAllOk": 28,
+    "fieldsJudged": 376,
+    "ok": 352,
+    "wrong": 2,
+    "missing": 18,
+    "contestable": 4,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 28,
+      "divergeSharedMeaning": 17,
+      "divergeEscalate": 2
+    },
+    "gaps": 12,
+    "escalations": 2
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date (lims:pit-date 2026-07-18)"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cc-authority-peace-officers-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 1,
+      "summary": "CC-25.1-7 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...s (7) a designation under subsection (3) or (6) may be made subject to conditions, including conditions limiting (a) the duration of the des...",
+      "unaccounted": [
+        "accounting: 47 rules, 1 unaccounted items"
+      ]
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py",
+      "exit": 0,
+      "summary": "design-rules: 77 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-25-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align in legal effect: both justify the authorized/required executor or an assistant acting in good faith despite a defective process/sentence or want/excess of jurisdiction (FR uses 'délivrés' for both process and sentence where EN separates 'issued or imposed', with no substantive difference).",
+        "frenchAnchor": "cette personne ou toute personne qui l’assiste est, si elle agit de bonne foi, fondée à exécuter l’acte judiciaire ou la sentence, même si ceux-ci sont défectueux ou ont été délivrés sans juridiction ou au-delà de la juridiction."
+      },
+      "provision": "25(2)"
+    },
+    {
+      "rule": "CC-25.1-1-CA",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In para (b), EN specifies 'the Minister responsible for policing in the province' whereas FR says 'le ministre responsable de la sécurité publique dans la province' (broader portfolio label); in para (c), EN says 'has the power to enforce' vs FR 'est chargé de faire appliquer'. Under R. v. Daoust, the shared meaning in context of a provincial police service is the provincial minister with portfolio responsibility for policing/public safety over that service, and in (c) the federal minister responsible for the Act the officer/official enforces.",
+        "frenchAnchor": "le ministre responsable de la sécurité publique dans la province, lui-même"
+      },
+      "provision": "25.1(1)"
+    },
+    {
+      "rule": "CC-25.1-1-PO",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match exactly ('Act of Parliament' = 'loi fédérale').",
+        "frenchAnchor": "Agent de la paix ou fonctionnaire public disposant des pouvoirs d’un agent de la paix au titre d’une loi fédérale."
+      },
+      "provision": "25.1(1)"
+    },
+    {
+      "rule": "CC-25.1-1-SO",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'responsible for law enforcement' and FR 'chargé du contrôle d’application d’une loi' are standard federal statutory equivalents; both require designation under s. 25.1(5).",
+        "frenchAnchor": "Fonctionnaire supérieur chargé du contrôle d’application d’une loi et désigné sous le régime du paragraphe (5)."
+      },
+      "provision": "25.1(1)"
+    },
+    {
+      "rule": "CC-25.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR express the same statement of principle (rule of law / primauté du droit and express statutory recognition of justification).",
+        "frenchAnchor": "Il est d’intérêt public de veiller à ce que les fonctionnaires publics puissent s’acquitter efficacement de leurs fonctions de contrôle d’application des lois conformément au principe de la primauté du droit"
+      },
+      "provision": "25.1(2)"
+    },
+    {
+      "rule": "CC-25.1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match exactly.",
+        "frenchAnchor": "L’autorité compétente peut désigner des fonctionnaires publics pour l’application du présent article et des articles 25.2 à 25.4."
+      },
+      "provision": "25.1(3)"
+    },
+    {
+      "rule": "CC-25.1-3.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may review the public officer’s conduct' and FR 'ayant compétence pour examiner la conduite des fonctionnaires qui seront désignés' convey the same civilian-oversight precondition.",
+        "frenchAnchor": "ne peut procéder à la désignation prévue au paragraphe (3) que s’il existe une autorité publique — ne comptant aucun agent de la paix — ayant compétence pour examiner la conduite des fonctionnaires qui seront désignés."
+      },
+      "provision": "25.1(3.1)"
+    },
+    {
+      "rule": "CC-25.1-3.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN states 'is conclusive evidence' (expressly irrebuttable), whereas FR says 'fait foi du fait' without 'de façon concluante' (or 'sauf preuve contraire'). Under R. v. Daoust, because unqualified 'fait foi' can encompass conclusive proof, the unambiguous EN meaning ('conclusive evidence') supplies the shared meaning.",
+        "frenchAnchor": "et une telle désignation fait foi du fait qu’il s’agit d’une autorité visée à ce paragraphe."
+      },
+      "provision": "25.1(3.2)"
+    },
+    {
+      "rule": "CC-25.1-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN mandatory 'shall make ... and shall consider' matches FR imperative present indicative 'désigne ... sur l’avis ... en tenant compte' under Canadian federal legislative drafting conventions.",
+        "frenchAnchor": "L’autorité compétente désigne les fonctionnaires publics au titre du paragraphe (3), sur l’avis d’un fonctionnaire supérieur, en tenant compte de la nature générale de leurs attributions en matière de contrôle d’application des lois"
+      },
+      "provision": "25.1(4)"
+    },
+    {
+      "rule": "CC-25.1-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match exactly.",
+        "frenchAnchor": "L’autorité compétente peut désigner des fonctionnaires supérieurs pour l’application du présent article et des articles 25.2 à 25.4."
+      },
+      "provision": "25.1(5)"
+    },
+    {
+      "rule": "CC-25.1-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Material structural divergence: in EN, 'if the senior official is of the opinion that' sits in the chapeau and governs both (a) and (b), making exigent-circumstances infeasibility in (a) subjective ('not feasible'); in FR, 'le fonctionnaire supérieur estime' sits only inside (b), making (a) an objective condition ('peut difficilement le désigner', which is also softer than 'not feasible'). Additionally, FR adds 'lui-même' (personally) in the chapeau and shifts 'the public officer would be justified' in (b) to 'un fonctionnaire public est justifié' without 'in the circumstances of the case'.",
+        "frenchAnchor": "Le fonctionnaire supérieur peut lui-même désigner le fonctionnaire public pour l’application du présent article et des articles 25.2 à 25.4 pour une période maximale de quarante-huit heures, si les conditions suivantes sont réunies :a)en raison de l’urgence de la situation, l’autorité compétente peut difficilement le désigner en vertu du paragraphe (3);b)le fonctionnaire supérieur estime qu’un fonctionnaire public est justifié de commettre un acte ou une omission qui constituerait par ailleurs une infraction."
+      },
+      "provision": "25.1(6)"
+    },
+    {
+      "rule": "CC-25.1-6-NOTIFY",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Includes CC-25.1-1-PO ('public officer'), which does not appear in this operative sentence (or in the rule's actor, statement, or conditions); only 'senior official' and 'competent authority' appear in the second sentence of s. 25.1(6), with 'public officer' appearing only in the first sentence encoded as CC-25.1-6.",
+          "anchor": "The senior official shall without delay notify the competent authority of the designation."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall without delay notify' and FR 'avise sans délai' match exactly.",
+        "frenchAnchor": "Il avise sans délai l’autorité compétente de la désignation."
+      },
+      "provision": "25.1(6)"
+    },
+    {
+      "rule": "CC-25.1-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN singular 'A designation under subsection (3) or (6)' and FR plural 'Les désignations effectuées en vertu des paragraphes (3) et (6)' have identical legal effect, as do 'conduct' and 'activités' in (b).",
+        "frenchAnchor": "Les désignations effectuées en vertu des paragraphes (3) et (6) peuvent être assorties de conditions, notamment en vue de limiter :"
+      },
+      "provision": "25.1(7)"
+    },
+    {
+      "rule": "CC-25.1-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The third condition omits the statutory non-exhaustive mandatory considerations in paragraph 25.1(8)(c) — specifically having regard to such matters as the nature of the act or omission, the nature of the investigation, and the reasonable availability of other means for carrying out law enforcement duties.",
+          "anchor": "having regard to such matters as the nature of the act or omission, the nature of the investigation and the reasonable availability of other means for carrying out the public officer’s law enforcement duties."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In para (c), EN uses 'reasonable and proportional' and 'the reasonable availability of other means', whereas FR uses 'juste et proportionnelle' and 'des solutions de rechange acceptables'. Under R. v. Daoust, both harmonize on a reasonableness-and-proportionality assessment taking into account reasonably available and acceptable alternative means.",
+        "frenchAnchor": "juste et proportionnelle dans les circonstances, compte tenu notamment de la nature de l’acte ou de l’omission, de la nature de l’enquête ainsi que des solutions de rechange acceptables pour s’acquitter de ses fonctions de contrôle d’application de la loi."
+      },
+      "provision": "25.1(8)"
+    },
+    {
+      "rule": "CC-25.1-9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Condenses paragraph 25.1(9)(a) to 'believes on reasonable grounds that it is reasonable and proportional', omitting both the statutory comparator ('as compared to the nature of the offence or criminal activity being investigated') and the mandatory considerations ('having regard to such matters as the nature of the act or omission, the nature of the investigation and the reasonable availability of other means...').",
+          "anchor": "as compared to the nature of the offence or criminal activity being investigated, is reasonable and proportional in the circumstances, having regard to such matters as the nature of the act or omission, the nature of the investigation and the reasonable availability of other means for carrying out the public officer’s law enforcement duties"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The second condition omits from paragraph 25.1(9)(a) the statutory comparator ('as compared to the nature of the offence or criminal activity being investigated') and the mandatory non-exhaustive factors ('having regard to such matters as the nature of the act or omission, the nature of the investigation and the reasonable availability of other means for carrying out the public officer’s law enforcement duties').",
+          "anchor": "as compared to the nature of the offence or criminal activity being investigated, is reasonable and proportional in the circumstances, having regard to such matters as the nature of the act or omission, the nature of the investigation and the reasonable availability of other means for carrying out the public officer’s law enforcement duties"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In subpara (b)(ii), EN restricts protection to 'a public officer acting in an undercover capacity', 'a confidential informant', and 'a person acting covertly' under a public officer's direction and control, whereas FR omits 'undercover', 'confidential' (before informant), and 'covertly', broadly protecting 'la confidentialité de l’identité' of any public officer, informant, or directed person. Also, para (a) pairs 'reasonable'/'reasonable availability of other means' with 'juste'/'solutions de rechange acceptables', and para (b) pairs 'not feasible' with 'difficilement réalisable'. Under R. v. Daoust, the narrower EN qualifications in (b)(ii) and (b) define the shared meaning.",
+        "frenchAnchor": "soit d’éviter de compromettre la confidentialité de l’identité d’un fonctionnaire public ou d’un informateur ou celle d’une personne agissant sous la direction et l’autorité d’un fonctionnaire public"
+      },
+      "provision": "25.1(9)"
+    },
+    {
+      "rule": "CC-25.1-10",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'directs him or her' (instruction/direction) is rendered in FR as 'lui en a ordonné la commission' (ordered), while the FR marginal note uses 'sous la direction'; in (b), EN 'is for the purpose of assisting' is rendered as 'l’aider ainsi'. Under R. v. Daoust and reading s. 25.1 as a whole (including s. 25.1(2) 'agissent sous leur direction'), both share the meaning of instructing/directing a person who reasonably believes they are assisting the officer's law enforcement duties.",
+        "frenchAnchor": "un fonctionnaire public dont elle croit, pour des motifs raisonnables, qu’il y était autorisé, lui en a ordonné la commission;"
+      },
+      "provision": "25.1(10)"
+    },
+    {
+      "rule": "CC-25.1-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In para (c), EN 'conduct that would violate the sexual integrity of an individual' is slightly broader than FR 'de commettre un acte qui porte atteinte à l’intégrité sexuelle d’une personne' ('conduct' vs 'un acte'). Under R. v. Daoust, the shared meaning covers acts violating an individual's sexual integrity.",
+        "frenchAnchor": "de commettre un acte qui porte atteinte à l’intégrité sexuelle d’une personne."
+      },
+      "provision": "25.1(11)"
+    },
+    {
+      "rule": "CC-25.1-12",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely in preserving existing protections, defences, and immunities under Canadian law.",
+        "frenchAnchor": "Le présent article n’a pas pour effet de porter atteinte à la protection et aux défenses et immunités dont jouissent les agents de la paix et d’autres personnes sous le régime du droit canadien."
+      },
+      "provision": "25.1(12)"
+    },
+    {
+      "rule": "CC-25.1-13",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN refers to 'criminal liability' and 'collection of evidence', whereas FR says 'une immunité en matière pénale' (potentially encompassing broader penal/regulatory liability) and 'l’obtention d’éléments de preuve'. Under R. v. Daoust, in the Criminal Code context, the shared meaning preserves criminal liability for non-compliance with other legal requirements governing obtaining/collecting evidence.",
+        "frenchAnchor": "Le présent article n’a pas pour effet de conférer aux fonctionnaires publics une immunité en matière pénale pour toute inobservation des autres exigences applicables à l’obtention d’éléments de preuve."
+      },
+      "provision": "25.1(13)"
+    },
+    {
+      "rule": "CC-25.1-14",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on excluding offences under Part I of the CDSA (and its regulations) and Division 1 of Part 1 of the Cannabis Act for both officers and directed persons.",
+        "frenchAnchor": "Le présent article n’a pas pour effet de justifier un fonctionnaire public de commettre un acte ou une omission qui constituerait une infraction à une disposition de la partie I de la Loi réglementant certaines drogues et autres substances, de ses règlements ou de la section 1 de la partie 1 de la Loi sur le cannabis, ou d’en ordonner la commission, ni de justifier une personne agissant sous sa direction de commettre un tel acte ou une telle omission."
+      },
+      "provision": "25.1(14)"
+    },
+    {
+      "rule": "CC-25.2-REPORT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('as soon as is feasible', 'appropriate senior official') and FR ('dans les meilleurs délais', 'fonctionnaire supérieur compétent') align in substance.",
+        "frenchAnchor": "Le fonctionnaire public qui a commis un acte ou une omission — ou en a ordonné la commission — au titre des alinéas 25.1(9)a) ou b) doit, dans les meilleurs délais après la commission, présenter au fonctionnaire supérieur compétent un rapport écrit décrivant l’acte ou l’omission."
+      },
+      "provision": "25.2"
+    },
+    {
+      "rule": "CC-25.3-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Item (e) in the statement says only 'the nature of the acts or omissions committed', omitting the statutory scope limitation that paragraph (e) covers specifically acts or omissions committed under the s. 25.1(6) designations (a), under the s. 25.1(9)(a) authorizations (b), and in the manner described in s. 25.1(9)(b) (c) — not all acts/omissions justified under s. 25.1(8) generally.",
+          "anchor": "the nature of the acts or omissions committed under the designations referred to in paragraph (a), under the authorizations referred to in paragraph (b) and in the manner described in paragraph (c)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree in substance; FR (c) makes explicit 'sans autorisation' (already inherent in s. 25.1(9)(b)) and FR chapeau uses 'sur les désignations ... qu’elle a effectuées' where EN says 'in respect of public officers and senior officials designated by the competent authority'.",
+        "frenchAnchor": "Chaque année, l’autorité compétente publie un rapport — ou le met à la disposition du public de toute autre façon — sur les désignations de fonctionnaires publics et de fonctionnaires supérieurs qu’elle a effectuées, qui contient notamment les renseignements ci-après à l’égard de l’année précédente :"
+      },
+      "provision": "25.3(1)"
+    },
+    {
+      "rule": "CC-25.3-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same divergence in para (b) as in s. 25.1(9)(b)(ii): EN narrows protected identities to a public officer 'acting in an undercover capacity', a 'confidential' informant, and a person 'acting covertly' under a public officer's direction and control, whereas FR omits those three qualifiers and broadly covers 'la confidentialité de l’identité' of a public officer, informant, or directed person. Under R. v. Daoust, the narrower EN qualifications define the shared meaning. (Minor omission of 'otherwise' in FR para (e).)",
+        "frenchAnchor": "compromettrait la confidentialité de l’identité d’un fonctionnaire public ou d’un informateur ou celle d’une personne agissant sous la direction et l’autorité d’un fonctionnaire public;"
+      },
+      "provision": "25.3(2)"
+    },
+    {
+      "rule": "CC-25.4-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Material bilingual discrepancy: EN requires written notice to any person whose property was 'lost or seriously damaged' (matching s. 25.1(9)'s 'loss of or serious damage to property' / 'la perte de biens ou des dommages importants'), whereas FR requires notice only where property 'ont été détruits ou ont subi des dommages importants' ('destroyed or seriously damaged'), omitting non-destructive loss of property. Under R. v. Daoust, the narrower FR shared meaning ('destroyed') directly conflicts with the statutory scheme anchored in s. 25.1(9) ('perte de biens'). FR also omits EN's explicit 'after the report is filed' trigger wording in the timing clause.",
+        "frenchAnchor": "la personne dont les biens, de ce fait, ont été détruits ou ont subi des dommages importants."
+      },
+      "provision": "25.4(1)"
+    },
+    {
+      "rule": "CC-25.4-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Paragraph (b) in the statement omits the statutory qualifier 'under the direction and control of a public officer' after 'a person acting covertly', materially broadening the third protected class beyond the statutory text.",
+          "anchor": "of a person acting covertly under the direction and control of a public officer"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In paragraph (b), EN restricts protection to 'a public officer acting in an undercover capacity', 'a confidential informant', and 'a person acting covertly under the direction and control of a public officer', whereas FR omits 'undercover', 'confidential', and 'covertly' (referring to 'la confidentialité de l’identité' of any public officer, informant, or person acting under direction and control). Under R. v. Daoust, the narrower EN wording is the shared meaning. Also EN 'may authorize the senior official not to notify' vs FR 'peut suspendre l’obligation' reach the same postponement effect.",
+        "frenchAnchor": "ne compromettrait pas la confidentialité de l’identité d’un fonctionnaire public ou d’un informateur ou celle d’une personne agissant sous la direction et l’autorité d’un fonctionnaire public;"
+      },
+      "provision": "25.4(2)"
+    },
+    {
+      "rule": "CC-26",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Section 26 establishes criminal responsibility for excess force according to the nature and quality of the act rather than enacting a standalone prohibition; as the statement itself notes, a liability/scope-limiting reading (penalty or definition) is equally plausible.",
+          "anchor": "is criminally responsible for any excess thereof according to the nature and quality of the act that constitutes the excess."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on scope, criminal responsibility for any excess force, and the measure ('according to the nature and quality of the act' / 'selon la nature et la qualité de l’acte').",
+        "frenchAnchor": "Quiconque est autorisé par la loi à employer la force est criminellement responsable de tout excès de force, selon la nature et la qualité de l’acte qui constitue l’excès."
+      },
+      "provision": "26"
+    },
+    {
+      "rule": "CC-27-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'property' is a defined term in Criminal Code s. 2 relied on by s. 27(a)(ii), but is neither linked in defLinks nor marked as an unencoded gap in the statement.",
+          "anchor": "person or property of anyone"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In subparagraph (a)(ii), EN requires an offence that 'would be likely to cause' immediate and serious injury (probability), whereas FR uses 'serait de nature à causer' (tendency/capability). Under R. v. Daoust, the narrower EN probability threshold is the shared meaning. FR idiomatically splits 'injury' into 'blessures' (person) and 'dégâts' (property) with identical legal scope.",
+        "frenchAnchor": "qui serait de nature à causer des blessures immédiates et graves à la personne ou des dégâts immédiats et graves aux biens de toute personne;"
+      },
+      "provision": "27(a)"
+    },
+    {
+      "rule": "CC-27-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('anything being done that, on reasonable grounds, he believes would, if it were done, be an offence mentioned in paragraph (a)') and FR ('l’accomplissement de tout acte qui, à son avis, basé sur des motifs raisonnables, constituerait une infraction mentionnée à l’alinéa a)') carry the same meaning.",
+        "frenchAnchor": "pour empêcher l’accomplissement de tout acte qui, à son avis, basé sur des motifs raisonnables, constituerait une infraction mentionnée à l’alinéa a)."
+      },
+      "provision": "27(b)"
+    },
+    {
+      "rule": "CC-27.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions refer to 'the offence' without stating the statutory limitation that it must be 'an offence against this Act or another Act of Parliament' (excluding provincial or foreign offences).",
+          "anchor": "an offence against this Act or another Act of Parliament"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'in flight' (defined for aircraft in Criminal Code s. 7(8)) and 'property' (defined in s. 2) are statutory defined terms relied on here, but are neither linked in defLinks nor marked as gaps in the statement.",
+          "anchor": "on an aircraft in flight"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires reasonable grounds to believe the offence 'would be likely to cause' immediate and serious injury, whereas FR uses the broader 'susceptible de causer' (capable of/liable to cause) and omits the explicit 'if it were committed'. Under R. v. Daoust, the narrower EN likelihood standard is the shared meaning.",
+        "frenchAnchor": "qu’elle croit, pour des motifs raisonnables, susceptible de causer des blessures immédiates et graves aux personnes à son bord ou des dommages immédiats et graves à l’aéronef ou aux biens à son bord."
+      },
+      "provision": "27.1(1)"
+    },
+    {
+      "rule": "CC-27.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Per docs/rule-shape.md, an application gate requires a subjectTo override edge on the gate provision pointing to the gated rule (27.1(1)), where the gating words appear; overrides is empty.",
+          "anchor": "This section applies in respect of"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'in flight' is defined for aircraft in Criminal Code s. 7(8) and governs this territorial gate, but is neither linked in defLinks nor named as a gap in the statement.",
+          "anchor": "any aircraft in flight"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN repeats 'in flight' in both limbs ('in flight in Canadian airspace' and 'in flight outside Canadian airspace'), whereas FR omits 'en vol' from s. 27.1(2) entirely and states Canadian-registered aircraft 'où qu’il se trouve' plus any aircraft in Canadian airspace. Under R. v. Daoust, the narrower EN 'in flight' scope is the shared meaning and harmonizes with 'en vol' in s. 27.1(1).",
+        "frenchAnchor": "Le présent article s’applique à tout aéronef immatriculé au Canada en conformité avec les règlements pris au titre de la Loi sur l’aéronautique, où qu’il se trouve, ainsi qu’à tout aéronef se trouvant dans l’espace aérien canadien."
+      },
+      "provision": "27.1(2)"
+    },
+    {
+      "rule": "CC-28-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on every element: warrant execution authority, belief in good faith and on reasonable grounds, and protection from criminal responsibility ('toute responsabilité pénale') to the same extent as if the arrested person were the person named.",
+        "frenchAnchor": "Quiconque, étant autorisé à exécuter un mandat d’arrêt, croit, de bonne foi et pour des motifs raisonnables, que la personne qu’il arrête est celle qui est nommée dans le mandat, possède à cet égard la même protection contre toute responsabilité pénale que si cette personne était celle que nomme le mandat."
+      },
+      "provision": "28(1)"
+    },
+    {
+      "rule": "CC-28-2-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both EN and FR require only subjective belief ('believes' / 'croit') without 'good faith' or 'reasonable grounds', and extend the same deemed-identity protection.",
+        "frenchAnchor": "quiconque, étant appelé à lui prêter main-forte, croit que la personne à l’arrestation de laquelle il est appelé à aider est celle que nomme le mandat;"
+      },
+      "provision": "28(2)(a)"
+    },
+    {
+      "rule": "CC-28-2-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor states 'required to receive and detain a person arrested under the warrant', dropping 'who he believes has been' and thereby stating as fact the very point on which the keeper may be mistaken.",
+          "anchor": "every keeper of a prison who is required to receive and detain a person who he believes has been arrested under the warrant"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions omit the opening chapeau precondition of s. 28(2), 'Where a person is authorized to execute a warrant to arrest', which governs paragraph (b) as well as paragraph (a).",
+          "anchor": "Where a person is authorized to execute a warrant to arrest"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'prison' is a defined term in Criminal Code s. 2 relied on by 'keeper of a prison', but is neither linked in defLinks nor marked as an unencoded gap in the statement.",
+          "anchor": "every keeper of a prison"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree fully on the keeper's duty to receive and detain, subjective belief ('believes' / 'croit') that the person was arrested under the warrant, and scope of protection.",
+        "frenchAnchor": "tout gardien de prison qui est tenu de recevoir et de détenir une personne qu’il croit avoir été arrêtée aux termes du mandat,"
+      },
+      "provision": "28(2)(b)"
+    },
+    {
+      "rule": "CC-29-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN qualifies the duty to have the process or warrant on hand by 'where it is feasible to do so' (practical feasibility), whereas FR uses 'si la chose est possible' (literally, if possible — a stricter duty trigger). Under R. v. Daoust, the shared meaning is the narrower duty / practical feasibility standard ('feasible').",
+        "frenchAnchor": "Quiconque exécute un acte judiciaire ou un mandat est tenu de l’avoir sur soi, si la chose est possible, et de le produire lorsque demande lui en est faite."
+      },
+      "provision": "29(1)"
+    },
+    {
+      "rule": "CC-29-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "As in s. 29(1), EN 'where it is feasible to do so' (practical feasibility) is narrower as an obligation than FR 'si la chose est possible' (literal possibility). Under R. v. Daoust, the shared meaning is practical feasibility. The alternative notice contents in (a) and (b) match exactly.",
+        "frenchAnchor": "Quiconque arrête une personne avec ou sans mandat est tenu de donner à cette personne, si la chose est possible, avis"
+      },
+      "provision": "29(2)"
+    },
+    {
+      "rule": "CC-29-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely: non-compliance with (1) or (2) does not of itself ('d’elle-même') strip protection from criminal responsibility; FR singular 'lui' distributes across both preceding actors, matching EN 'them'.",
+        "frenchAnchor": "L’omission de se conformer aux paragraphes (1) ou (2) ne prive pas, d’elle-même, une personne qui exécute un acte judiciaire ou un mandat, ou une personne qui opère une arrestation, ou celles qui lui prêtent main-forte, de la protection contre la responsabilité pénale."
+      },
+      "provision": "29(3)"
+    },
+    {
+      "rule": "CC-30",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'peace officer' is a defined term in Criminal Code s. 2 relied on here, but is neither linked in defLinks nor marked as an unencoded gap in the statement.",
+          "anchor": "the custody of a peace officer"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'uses no more force than is reasonably necessary ... or than is reasonably proportioned' sets a dual ceiling (force must not exceed either limit), whereas FR 'n’a recours qu’à la force raisonnablement nécessaire ..., ou raisonnablement proportionnée' is syntactically open to a broader disjunctive reading (satisfying either prong). Under R. v. Daoust, the narrower EN dual-ceiling reading is the shared meaning.",
+        "frenchAnchor": "s’il n’a recours qu’à la force raisonnablement nécessaire pour empêcher la continuation ou le renouvellement de la violation de la paix, ou raisonnablement proportionnée au danger à craindre par suite de la continuation ou du renouvellement de cette violation."
+      },
+      "provision": "30"
+    },
+    {
+      "rule": "CC-31-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'peace officer' is a defined term in Criminal Code s. 2 central to this rule, but is neither linked in defLinks nor marked as an unencoded gap in the statement.",
+          "anchor": "Every peace officer who witnesses a breach of the peace"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align completely on the peace officer and lawful assistant, witnessing a breach of the peace, and arresting anyone found committing or reasonably believed about to join in or renew it.",
+        "frenchAnchor": "Un agent de la paix qui est témoin d’une violation de la paix, comme toute personne qui lui prête légalement main-forte, est fondé à arrêter un individu qu’il trouve en train de commettre la violation de la paix ou qu’il croit, pour des motifs raisonnables, être sur le point d’y prendre part ou de la renouveler."
+      },
+      "provision": "31(1)"
+    },
+    {
+      "rule": "CC-31-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'peace officer' is a defined term in Criminal Code s. 2 central to this rule, but is neither linked in defLinks nor marked as an unencoded gap in the statement.",
+          "anchor": "Every peace officer is justified in receiving into custody"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on receiving into custody ('recevoir en sa garde') a person delivered as a party to a breach of the peace by an actual or reasonably believed witness.",
+        "frenchAnchor": "Tout agent de la paix est fondé à recevoir en sa garde un individu qui lui est livré comme ayant participé à une violation de la paix par quelqu’un qui en a été témoin ou que l’agent croit, pour des motifs raisonnables, avoir été témoin de cette violation."
+      },
+      "provision": "31(2)"
+    },
+    {
+      "rule": "CC-32-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'peace officer' is a defined term in Criminal Code s. 2 central to this rule, but is neither linked in defLinks nor marked as an unencoded gap in the statement (unlike 'riot, s. 64').",
+          "anchor": "Every peace officer is justified in using or in ordering the use of"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR correspond exactly on using or ordering force believed in good faith and on reasonable grounds to be necessary to suppress a riot and not excessive relative to the apprehended danger of its continuance.",
+        "frenchAnchor": "Tout agent de la paix est fondé à employer, ou à ordonner d’employer, la force qu’il croit, de bonne foi et pour des motifs raisonnables"
+      },
+      "provision": "32(1)"
+    },
+    {
+      "rule": "CC-32-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'military law' is a defined term in Criminal Code s. 2 governing who is covered by s. 32(2), but is neither linked in defLinks nor marked as an unencoded gap in the statement.",
+          "anchor": "bound by military law"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on persons bound by military law obeying a superior officer's command to suppress a riot unless the order is manifestly unlawful ('manifestement illégal').",
+        "frenchAnchor": "Quiconque est tenu, par la loi militaire, d’obéir au commandement de son officier supérieur est fondé à obéir à tout commandement donné par ce dernier en vue de la répression d’une émeute, à moins que l’ordre ne soit manifestement illégal."
+      },
+      "provision": "32(2)"
+    },
+    {
+      "rule": "CC-32-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'peace officer' is a defined term in Criminal Code s. 2 relied on here, but is neither linked in defLinks nor marked as an unencoded gap in the statement.",
+          "anchor": "an order of a peace officer"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on obeying a peace officer's order to use force to suppress a riot on the cumulative conditions ('if ... and' / 'si, à la fois') of good faith and the order not being manifestly unlawful.",
+        "frenchAnchor": "Toute personne est fondée à obéir à un ordre d’un agent de la paix lui enjoignant de recourir à la force pour réprimer une émeute si, à la fois"
+      },
+      "provision": "32(3)"
+    },
+    {
+      "rule": "CC-32-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'peace officer' is a defined term in Criminal Code s. 2 relied on here, but is neither linked in defLinks nor marked as an unencoded gap in the statement.",
+          "anchor": "the attendance of a peace officer"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'serious mischief' is ambiguous between the narrow Criminal Code property offence of mischief (s. 430, 'méfait') and the older general sense of serious harm/trouble, whereas FR unambiguously says 'des conséquences graves' (serious consequences). Under R. v. Daoust, the unambiguous shared meaning is serious harm/consequences rather than technical s. 430 mischief.",
+        "frenchAnchor": "Quiconque, de bonne foi et pour des motifs raisonnables, croit qu’avant qu’il soit possible d’obtenir la présence d’un agent de la paix une émeute aura des conséquences graves, est fondé à employer la force qu’il croit, de bonne foi et pour des motifs raisonnables"
+      },
+      "provision": "32(4)"
+    },
+    {
+      "rule": "CC-32-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match verbatim in sense: for s. 32, whether an order is manifestly unlawful or not is a question of law ('une question de droit').",
+        "frenchAnchor": "Pour l’application du présent article, la question de savoir si un ordre est manifestement illégal ou non constitue une question de droit."
+      },
+      "provision": "32(5)"
+    },
+    {
+      "rule": "CC-33-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'peace officer' is a defined term in Criminal Code s. 2 central to this duty, but is neither linked in defLinks nor marked as an unencoded gap in the statement (unlike ss. 67 and 68).",
+          "anchor": "it is the duty of a peace officer"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on the trigger (s. 67 proclamation or s. 68(a)/(b) offence), the bound actors, and the duty to disperse or arrest non-complying persons.",
+        "frenchAnchor": "un agent de la paix et une personne, à qui cet agent enjoint légalement de lui prêter main-forte, sont tenus de disperser ou d’arrêter ceux qui ne se conforment pas à la proclamation."
+      },
+      "provision": "33(1)"
+    },
+    {
+      "rule": "CC-33-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'peace officer' is a defined term in Criminal Code s. 2 central to this immunity, but is neither linked in defLinks nor marked as an unencoded gap in the statement.",
+          "anchor": "against a peace officer"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on immunity from civil or criminal proceedings for death or injury caused by reason of resistance in performing the s. 33(1) duty.",
+        "frenchAnchor": "Il ne peut être intenté aucune procédure civile ou pénale contre un agent de la paix, ou une personne à qui un agent de la paix a légalement enjoint de lui prêter main-forte, à l’égard de tout décès ou de toute blessure qui, en raison d’une résistance, est causé par suite de l’accomplissement, par l’agent de la paix ou cette personne, d’une obligation qu’impose le paragraphe (1)."
+      },
+      "provision": "33(2)"
+    },
+    {
+      "rule": "CC-33-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN saves 'any powers, duties or functions' from being limited or 'affects', whereas FR lists 'les pouvoirs ou fonctions' (omitting 'obligations'/'devoirs', though retaining 'impose', which confirms imposed duties are encompassed in 'fonctions') and uses the narrower 'limiter ni de modifier'. Under R. v. Daoust, both converge on preserving statutory powers, duties, and functions for riot suppression from being limited or modified.",
+        "frenchAnchor": "Le présent article n’a pas pour effet de limiter ni de modifier les pouvoirs ou fonctions que la présente loi confère ou impose relativement à la répression des émeutes."
+      },
+      "provision": "33(3)"
+    }
+  ],
+  "gaps": [
+    "External Criminal Code s. 2 and Part definitions relied on by reference but not encoded in this chunk: 'peace officer', 'public officer' (s. 2 base definition), 'bodily harm', 'indictable offence', and criminal negligence / obstructing justice concepts in s. 25.1(11).",
+    "External statutory regimes excluded or preserved by reference: Part I of the Controlled Drugs and Substances Act and its regulations and Division 1 of Part 1 of the Cannabis Act (s. 25.1(14)); common-law and statutory protections/defences/immunities (s. 25.1(12)); and other legal requirements governing collection of evidence (s. 25.1(13)).",
+    "Prose conditions debt under Design Plan v2: conditions across CC-25-2, CC-25.1-3.1, CC-25.1-4, CC-25.1-6, CC-25.1-6-NOTIFY, CC-25.1-8, CC-25.1-9, CC-25.1-10, CC-25.1-11, CC-25.1-14, CC-25.2-REPORT, CC-25.3-2, and CC-25.4-1 remain untyped prose strings.",
+    "Section 25.4(2) (competent authority's power to delay s. 25.4(1) written notification) appears in the packet's section 25.4 text and is referenced by CC-25.4-1, but is not encoded in rules 0..23 (gap if not encoded in a subsequent chunk of the block).",
+    "CC s. 2 definition of 'peace officer' is relied on by ss. 30, 31(1), 31(2), 32(1), 32(3), 32(4), 33(1), and 33(2), but is neither linked in defLinks nor named as an unencoded gap in their statements.",
+    "CC s. 7(8) definition of 'in flight' (for aircraft) is relied on by ss. 27.1(1) and 27.1(2), but is neither linked in defLinks nor named as an unencoded gap.",
+    "CC s. 2 definition of 'prison' is relied on by s. 28(2)(b) ('keeper of a prison'), but is neither linked in defLinks nor named as an unencoded gap.",
+    "CC s. 2 definition of 'military law' is relied on by s. 32(2), but is neither linked in defLinks nor named as an unencoded gap.",
+    "CC s. 2 definition of 'property' is relied on by ss. 27(a) and 27.1(1), but is neither linked in defLinks nor named as an unencoded gap.",
+    "CC ss. 494–495 (arrest without warrant powers) are substantively incorporated by s. 27(a)(i) ('might be arrested without warrant') and are not encoded or named as a gap in CC-27-a.",
+    "External statutory dependencies named in statements remain unencoded: Aeronautics Act regulations (s. 27.1(2)), definition of 'riot' in CC s. 64 (s. 32), and riot proclamation/offences in CC ss. 67 and 68(a)–(b) (s. 33(1)).",
+    "All prose conditions across this chunk remain marked debt pending stage 4a typed Cond predicates (Design Plan v2); open-textured case-law standards ('reasonable grounds', 'good faith', 'reasonably necessary', 'manifestly unlawful') also live outside the statute book."
+  ],
+  "escalations": [
+    {
+      "rule": "CC-25.1-6",
+      "field": "bilingual",
+      "readingA": "English text places 'if the senior official is of the opinion that' in the chapeau governing both (a) and (b), making exigent-circumstances infeasibility in (a) a subjective-opinion test with a stricter 'not feasible' standard, and does not expressly require the senior official to act personally.",
+      "readingB": "French text places 'le fonctionnaire supérieur estime' only in paragraph (b), making paragraph (a) an objective condition with a softer threshold ('l’autorité compétente peut difficilement le désigner'), requires the senior official to act personally ('peut lui-même désigner'), and frames (b) as 'un fonctionnaire public est justifié' without 'in the circumstances of the case'."
+    },
+    {
+      "rule": "CC-25.4-1",
+      "field": "bilingual",
+      "readingA": "English text requires written notification to any person whose property was 'lost or seriously damaged' as a result of the s. 25.1(9) act or omission, covering non-destructive loss of property (consistent with s. 25.1(9)'s 'loss of or serious damage to property' / 'la perte de biens ou des dommages importants').",
+      "readingB": "French text requires written notification only where property was destroyed or seriously damaged ('ont été détruits ou ont subi des dommages importants'), excluding property that was lost (e.g., stolen or diverted) without being physically destroyed — creating a conflict between the narrower shared meaning (step 1 of R. v. Daoust) and the surrounding statutory scheme (step 2)."
+    }
+  ]
+}

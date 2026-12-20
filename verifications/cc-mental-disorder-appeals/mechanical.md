@@ -1,0 +1,9 @@
+# Appeals mechanical record
+
+The working base was `c7c04f480fa96619fa8f9247ea44d97f3ba7f6b0`. The exact main Lean and semantic workflows passed. [Lean build](https://github.com/richardsondx/lean-canadian-law/actions/runs/49972337525) · [Semantic checks](https://github.com/richardsondx/lean-canadian-law/actions/runs/49972337500)
+
+- `python3 tools/rules_cc-mental-disorder-appeals.py` validated all seven live labels and both repeal notices in English and French, exact provision designations, the bilingual 15-day amount, dependency links, English quotes and override words. It generated 28 rules, seven edges of which two resolve in the slice, 95 definition links and 42 prose conditions.
+- Lean 4.23.0 compiled `CaLaw.Rules` and the three exact definition module dependencies from the checked-out source into an isolated module path, and compiled `CaLaw/Rules/CcMentalDisorderAppeals.lean` against them. The slice checks six structural properties, four combinations and eleven Lean golden assertions. Full aggregate build remains a separate PR gate.
+- Layer 1 accounting returned 28 rules and zero unaccounted items. Committed-file goldens and counts passed. The design linter reported 87 existing warnings and zero errors, with no new slice warning.
+- The author sealed seven source-based case groups before drafting. Steward independently sealed eight groups from the source before reading the export. The author traced the seven cases through the final rules and date metadata. The separate Steward receipt records eight passing groups against the corrected export.
+- Final generated Lean SHA-256 is `021c8eadd23b5571d8784728f97ea8403b73886e0446bfe7067e39036cf3e842`. The author case seal is `78b4585aa56ad5ecee906dd8b2a79e4a5e80bea7ec0afef90af6f51747d43bcc`. Steward's independent source-only seal is `e3676c42d6ec643ada3164fbf36ff061b848f20b11ff0b19d2e94800c480ed31`.

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-# Drafter: Muse Spark (Meta)
-# Reader: Muse Spark (separate run, blind second reading;
-# same family as the drafter, so the reading stands as a second
-# reading and earns no cross-family credit)
+# Drafter: Anthropic Claude, Muse Spark
+# Reader: Anthropic Claude, Muse Spark (separate pass, second
+# reading of the lifted fields only; same family as the drafter,
+# so the reading stands as a second reading and earns no
+# cross-family credit)
 """Rules block cc-foundations-general: Criminal Code (C-46),
 Part I general provisions: ss. 2.1 to 6 and 8 to 20 (general
 interpretation, territorial application, presumption of
@@ -117,6 +118,7 @@ def R(id, provision, section, kind, actor, statement, conditions, quote,
         "formula": None,
         "amounts": [list(a) for a in amounts],
         "defLinks": list(defLinks),
+        "ccFgCond": None,
     }
 
 
@@ -1710,6 +1712,229 @@ COMBOS = [
      "to have been committed in Canada under section 7", "deeming"),
 ]
 
+
+CCFG_FACTS = {
+    "provisionInListedVictimSections",
+    "victimDeadOrIncapable",
+    "isAccusedInRelationToOffence",
+    "foundGuiltyOfOffence",
+    "foundNotCriminallyResponsibleMentalDisorder",
+    "foundUnfitToStandTrial",
+    "proceedingArisesFromRelatedConduct",
+    "proceedingArisesFromActThatWouldBeOffenceInCanada",
+    "subjectToDppAct",
+    "otherwiseProvidedOrOrdered",
+    "doneFromBenchAndReducedToWriting",
+    "valueOfValuableSecurityIsMaterial",
+    "offenceRelatesToSubjectDealtWithInAnotherAct",
+    "enactmentCreatesOffenceAndAuthorizesPunishment",
+    "summaryContemptInFaceOfCourt",
+    "summaryContemptNotInFaceOfCourt",
+    "punishmentImposed",
+    "offenceUnderMoreThanOneAct",
+    "contraryIntentionAppears",
+    "actInObedienceToDeFactoSovereignLaws",
+    "sufferingFromMentalDisorder",
+    "incapableOfAppreciatingNatureAndQuality",
+    "incapableOfKnowingActWasWrong",
+    "compulsionByThreatsFromPresentPerson",
+    "believesThreatsWillBeCarriedOut",
+    "partyToConspiracyOrAssociationSubjectToCompulsion",
+    "offenceIsExcludedFromS17",
+}
+
+
+def gf(x):
+    return {"hasFact": x}
+
+
+def gand(a, b):
+    return {"and": [a, b]}
+
+
+def gor(a, b):
+    return {"or": [a, b]}
+
+
+def gnot(a):
+    return {"not": a}
+
+
+def gall(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = gand(res, x)
+    return res
+
+
+def gany(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = gor(res, x)
+    return res
+
+
+# Stage 4a typed CcFgCond predicates for all 17 conditional rules
+# (24 prose condition entries; 0 string atoms). Lift claim #1043.
+CCFG_CONDS = {
+    "CC-2.2-1": gall(
+        gf("provisionInListedVictimSections"),
+        gf("victimDeadOrIncapable"),
+    ),
+    "CC-2.2-2": gany(
+        gf("isAccusedInRelationToOffence"),
+        gf("foundGuiltyOfOffence"),
+        gf("foundNotCriminallyResponsibleMentalDisorder"),
+        gf("foundUnfitToStandTrial"),
+    ),
+    "CC-2.3-2": gor(
+        gf("proceedingArisesFromRelatedConduct"),
+        gf("proceedingArisesFromActThatWouldBeOffenceInCanada"),
+    ),
+    "CC-2.3-3": gf("subjectToDppAct"),
+    "CC-3.1-1": gnot(gf("otherwiseProvidedOrOrdered")),
+    "CC-3.1-2": gall(
+        gnot(gf("otherwiseProvidedOrOrdered")),
+        gf("doneFromBenchAndReducedToWriting"),
+    ),
+    "CC-4-2": gf("valueOfValuableSecurityIsMaterial"),
+    "CC-4-4": gf("offenceRelatesToSubjectDealtWithInAnotherAct"),
+    "CC-6-1": gf("enactmentCreatesOffenceAndAuthorizesPunishment"),
+    "CC-6-1B": gf("enactmentCreatesOffenceAndAuthorizesPunishment"),
+    "CC-10-1": gall(
+        gf("summaryContemptInFaceOfCourt"),
+        gf("punishmentImposed"),
+    ),
+    "CC-10-2": gall(
+        gf("summaryContemptNotInFaceOfCourt"),
+        gf("punishmentImposed"),
+    ),
+    "CC-12": gall(
+        gf("offenceUnderMoreThanOneAct"),
+        gnot(gf("contraryIntentionAppears")),
+    ),
+    "CC-13": {"ageBelow": 12},
+    "CC-15": gf("actInObedienceToDeFactoSovereignLaws"),
+    "CC-16-1": gall(
+        gf("sufferingFromMentalDisorder"),
+        gor(
+            gf("incapableOfAppreciatingNatureAndQuality"),
+            gf("incapableOfKnowingActWasWrong"),
+        ),
+    ),
+    "CC-17": gall(
+        gf("compulsionByThreatsFromPresentPerson"),
+        gf("believesThreatsWillBeCarriedOut"),
+        gnot(gf("partyToConspiracyOrAssociationSubjectToCompulsion")),
+        gnot(gf("offenceIsExcludedFromS17")),
+    ),
+}
+
+COND_CASES = [
+    # s. 2.2(1) victim's-behalf permission: both entries, each missing fails
+    ("cond_ccfg_2_2_1_true", "evalRuleCcFgCond rule_CC_2_2_1 { facts := [.provisionInListedVictimSections, .victimDeadOrIncapable] } = true"),
+    ("cond_ccfg_2_2_1_unlisted_section_false", "evalRuleCcFgCond rule_CC_2_2_1 { facts := [.victimDeadOrIncapable] } = false"),
+    ("cond_ccfg_2_2_1_victim_capable_false", "evalRuleCcFgCond rule_CC_2_2_1 { facts := [.provisionInListedVictimSections] } = false"),
+    # s. 2.2(2) disqualification: each disqualifier, none fails
+    ("cond_ccfg_2_2_2_accused_true", "evalRuleCcFgCond rule_CC_2_2_2 { facts := [.isAccusedInRelationToOffence] } = true"),
+    ("cond_ccfg_2_2_2_guilty_true", "evalRuleCcFgCond rule_CC_2_2_2 { facts := [.foundGuiltyOfOffence] } = true"),
+    ("cond_ccfg_2_2_2_ncr_true", "evalRuleCcFgCond rule_CC_2_2_2 { facts := [.foundNotCriminallyResponsibleMentalDisorder] } = true"),
+    ("cond_ccfg_2_2_2_unfit_true", "evalRuleCcFgCond rule_CC_2_2_2 { facts := [.foundUnfitToStandTrial] } = true"),
+    ("cond_ccfg_2_2_2_none_false", "evalRuleCcFgCond rule_CC_2_2_2 {} = false"),
+    # s. 2.3(2) AG powers: either source of the proceeding, neither fails
+    ("cond_ccfg_2_3_2_related_true", "evalRuleCcFgCond rule_CC_2_3_2 { facts := [.proceedingArisesFromRelatedConduct] } = true"),
+    ("cond_ccfg_2_3_2_would_be_offence_true", "evalRuleCcFgCond rule_CC_2_3_2 { facts := [.proceedingArisesFromActThatWouldBeOffenceInCanada] } = true"),
+    ("cond_ccfg_2_3_2_neither_false", "evalRuleCcFgCond rule_CC_2_3_2 {} = false"),
+    # s. 2.3(3) DPP powers subject to the DPP Act
+    ("cond_ccfg_2_3_3_true", "evalRuleCcFgCond rule_CC_2_3_3 { facts := [.subjectToDppAct] } = true"),
+    ("cond_ccfg_2_3_3_false", "evalRuleCcFgCond rule_CC_2_3_3 {} = false"),
+    # s. 3.1(1) judicial-act effect unless otherwise provided or ordered
+    ("cond_ccfg_3_1_1_true", "evalRuleCcFgCond rule_CC_3_1_1 {} = true"),
+    ("cond_ccfg_3_1_1_otherwise_ordered_false", "evalRuleCcFgCond rule_CC_3_1_1 { facts := [.otherwiseProvidedOrOrdered] } = false"),
+    # s. 3.1(2) clerk signing: same carve-out plus bench-and-writing fact
+    ("cond_ccfg_3_1_2_true", "evalRuleCcFgCond rule_CC_3_1_2 { facts := [.doneFromBenchAndReducedToWriting] } = true"),
+    ("cond_ccfg_3_1_2_not_from_bench_false", "evalRuleCcFgCond rule_CC_3_1_2 {} = false"),
+    ("cond_ccfg_3_1_2_otherwise_ordered_false", "evalRuleCcFgCond rule_CC_3_1_2 { facts := [.doneFromBenchAndReducedToWriting, .otherwiseProvidedOrOrdered] } = false"),
+    # s. 4(2) value material
+    ("cond_ccfg_4_2_true", "evalRuleCcFgCond rule_CC_4_2 { facts := [.valueOfValuableSecurityIsMaterial] } = true"),
+    ("cond_ccfg_4_2_false", "evalRuleCcFgCond rule_CC_4_2 {} = false"),
+    # s. 4(4) borrowed meaning
+    ("cond_ccfg_4_4_true", "evalRuleCcFgCond rule_CC_4_4 { facts := [.offenceRelatesToSubjectDealtWithInAnotherAct] } = true"),
+    ("cond_ccfg_4_4_false", "evalRuleCcFgCond rule_CC_4_4 {} = false"),
+    # s. 6(1)(a) presumption of innocence deeming and s. 6(1)(b) punishment limit
+    ("cond_ccfg_6_1_true", "evalRuleCcFgCond rule_CC_6_1 { facts := [.enactmentCreatesOffenceAndAuthorizesPunishment] } = true"),
+    ("cond_ccfg_6_1_false", "evalRuleCcFgCond rule_CC_6_1 {} = false"),
+    ("cond_ccfg_6_1b_true", "evalRuleCcFgCond rule_CC_6_1B { facts := [.enactmentCreatesOffenceAndAuthorizesPunishment] } = true"),
+    ("cond_ccfg_6_1b_false", "evalRuleCcFgCond rule_CC_6_1B {} = false"),
+    # s. 10(1) contempt in the face of the court, with punishment
+    ("cond_ccfg_10_1_true", "evalRuleCcFgCond rule_CC_10_1 { facts := [.summaryContemptInFaceOfCourt, .punishmentImposed] } = true"),
+    ("cond_ccfg_10_1_no_punishment_false", "evalRuleCcFgCond rule_CC_10_1 { facts := [.summaryContemptInFaceOfCourt] } = false"),
+    ("cond_ccfg_10_1_not_in_face_false", "evalRuleCcFgCond rule_CC_10_1 { facts := [.summaryContemptNotInFaceOfCourt, .punishmentImposed] } = false"),
+    # s. 10(2) contempt not in the face of the court, with punishment
+    ("cond_ccfg_10_2_true", "evalRuleCcFgCond rule_CC_10_2 { facts := [.summaryContemptNotInFaceOfCourt, .punishmentImposed] } = true"),
+    ("cond_ccfg_10_2_no_punishment_false", "evalRuleCcFgCond rule_CC_10_2 { facts := [.summaryContemptNotInFaceOfCourt] } = false"),
+    ("cond_ccfg_10_2_in_face_false", "evalRuleCcFgCond rule_CC_10_2 { facts := [.summaryContemptInFaceOfCourt, .punishmentImposed] } = false"),
+    ("cond_ccfg_10_1_10_2_mutual_exclusion", "(evalRuleCcFgCond rule_CC_10_1 { facts := [.summaryContemptInFaceOfCourt, .punishmentImposed] } && !evalRuleCcFgCond rule_CC_10_2 { facts := [.summaryContemptInFaceOfCourt, .punishmentImposed] }) = true"),
+    # s. 12 double punishment: multi-Act offence, no contrary intention
+    ("cond_ccfg_12_true", "evalRuleCcFgCond rule_CC_12 { facts := [.offenceUnderMoreThanOneAct] } = true"),
+    ("cond_ccfg_12_contrary_intention_false", "evalRuleCcFgCond rule_CC_12 { facts := [.offenceUnderMoreThanOneAct, .contraryIntentionAppears] } = false"),
+    ("cond_ccfg_12_single_act_false", "evalRuleCcFgCond rule_CC_12 {} = false"),
+    # s. 13 child under 12: numeric boundary 11/12
+    ("cond_ccfg_13_age11_true", "evalRuleCcFgCond rule_CC_13 { ageYears := 11 } = true"),
+    ("cond_ccfg_13_age12_false", "evalRuleCcFgCond rule_CC_13 { ageYears := 12 } = false"),
+    ("cond_ccfg_13_age0_true", "evalRuleCcFgCond rule_CC_13 { ageYears := 0 } = true"),
+    # s. 15 de facto sovereign obedience
+    ("cond_ccfg_15_true", "evalRuleCcFgCond rule_CC_15 { facts := [.actInObedienceToDeFactoSovereignLaws] } = true"),
+    ("cond_ccfg_15_false", "evalRuleCcFgCond rule_CC_15 {} = false"),
+    # s. 16(1) mental disorder: disorder plus either incapacity, neither incapacity fails
+    ("cond_ccfg_16_1_appreciating_true", "evalRuleCcFgCond rule_CC_16_1 { facts := [.sufferingFromMentalDisorder, .incapableOfAppreciatingNatureAndQuality] } = true"),
+    ("cond_ccfg_16_1_knowing_wrong_true", "evalRuleCcFgCond rule_CC_16_1 { facts := [.sufferingFromMentalDisorder, .incapableOfKnowingActWasWrong] } = true"),
+    ("cond_ccfg_16_1_no_incapacity_false", "evalRuleCcFgCond rule_CC_16_1 { facts := [.sufferingFromMentalDisorder] } = false"),
+    ("cond_ccfg_16_1_no_disorder_false", "evalRuleCcFgCond rule_CC_16_1 { facts := [.incapableOfAppreciatingNatureAndQuality] } = false"),
+    # s. 17 compulsion: all four entries, each failure mode
+    ("cond_ccfg_17_true", "evalRuleCcFgCond rule_CC_17 { facts := [.compulsionByThreatsFromPresentPerson, .believesThreatsWillBeCarriedOut] } = true"),
+    ("cond_ccfg_17_no_belief_false", "evalRuleCcFgCond rule_CC_17 { facts := [.compulsionByThreatsFromPresentPerson] } = false"),
+    ("cond_ccfg_17_no_compulsion_false", "evalRuleCcFgCond rule_CC_17 { facts := [.believesThreatsWillBeCarriedOut] } = false"),
+    ("cond_ccfg_17_party_to_conspiracy_false", "evalRuleCcFgCond rule_CC_17 { facts := [.compulsionByThreatsFromPresentPerson, .believesThreatsWillBeCarriedOut, .partyToConspiracyOrAssociationSubjectToCompulsion] } = false"),
+    ("cond_ccfg_17_excluded_offence_false", "evalRuleCcFgCond rule_CC_17 { facts := [.compulsionByThreatsFromPresentPerson, .believesThreatsWillBeCarriedOut, .offenceIsExcludedFromS17] } = false"),
+]
+
+
+def render_ccfg_cond(c):
+    (k, v), = c.items()
+    if k == "hasFact":
+        return f"CcFgCond.hasFact .{v}"
+    if k == "ageBelow":
+        return f"CcFgCond.{k} {v}"
+    if k == "not":
+        return f"CcFgCond.not ({render_ccfg_cond(v)})"
+    a, b = v
+    return f"CcFgCond.{k} ({render_ccfg_cond(a)}) ({render_ccfg_cond(b)})"
+
+
+def check_ccfg_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed ccFgCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "hasFact":
+        if v not in CCFG_FACTS:
+            failures.append(f"{rid}: unknown CcFgFact {v!r}")
+    elif k == "ageBelow":
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad numeric bound for {k}: {v!r}")
+    elif k == "not":
+        check_ccfg_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_ccfg_cond(v[0], rid, failures)
+        check_ccfg_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown ccFgCond node {k!r}")
+
+
 # Pre-drafting golden cases fixed from the provision text (no typed
 # formulas and no amounts in ss. 2.1 to 6 and 8 to 20 beyond what
 # pilot-cc encodes; the golden cases pin the block's load-bearing
@@ -1837,7 +2062,13 @@ def render(rules, labels, definition_ids, path):
         lines.append("    formula := none,")
         lines.append("    amounts := [],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("ccFgCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(
+                f"    ccFgCond := some ({render_ccfg_cond(r['ccFgCond'])}) }}"
+            )
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1868,6 +2099,13 @@ def render(rules, labels, definition_ids, path):
         )
     lines.append("")
     for name, stmt in GOLDEN:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(
+        "theorem all_conditional_rules_lifted : "
+        "rules.all (fun r => r.conditions.isEmpty || r.ccFgCond.isSome) = true := by decide"
+    )
+    for name, stmt in COND_CASES:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.FoundationsGeneral")
@@ -1923,6 +2161,14 @@ def main():
             o["targetEncoded"] = (
                 o["kind"] != "deeming" and o["target"] in provisions
             )
+        fg = CCFG_CONDS.get(r["id"])
+        r["ccFgCond"] = fg
+        if fg is not None:
+            check_ccfg_cond(fg, r["id"], failures)
+        elif r["conditions"]:
+            failures.append(
+                f"{r['id']}: conditional rule missing ccFgCond"
+            )
         for link in r["defLinks"]:
             if link not in definition_ids:
                 failures.append(
@@ -1938,11 +2184,13 @@ def main():
         1 for r in rules for o in r["overrides"] if o["targetEncoded"]
     )
     unencoded_edges = total_edges - encoded_edges
+    lifted = sum(1 for r in rules if r.get("ccFgCond") is not None)
     print(
         f"{CHAPTER} cc-foundations-general: {len(rules)} rules, "
         f"{total_edges} override edges ({encoded_edges} encoded, "
         f"{unencoded_edges} unencoded), "
         f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+        f"{lifted} lifted conditions ({len(COND_CASES)} cond cases + coverage theorem), "
         f"rendered FoundationsGeneral.lean"
     )
     if failures:
@@ -1951,7 +2199,7 @@ def main():
             print(" -", x)
         sys.exit(1)
     print(
-        "all quote, override-words, section, and defLink checks pass"
+        "all quote, override-words, section, defLink, and ccFgCond checks pass"
     )
 
 

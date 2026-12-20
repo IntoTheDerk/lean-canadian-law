@@ -49,4 +49,3 @@ theorem boundary_EIA_23_2_8_1 : amountEq (evalExpr [("claimant1Weeks", ⟨100350
 -- EIA-23.3-6 (23.3(6)): 2 cases
 theorem boundary_EIA_23_3_6_0 : amountEq (evalExpr [("claimant1Weeks", ⟨0, 1⟩), ("claimant2Weeks", ⟨0, 1⟩)] (rule_EIA_23_3_6.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_EIA_23_3_6_1 : amountEq (evalExpr [("claimant1Weeks", ⟨100150, 1⟩), ("claimant2Weeks", ⟨100150, 1⟩)] (rule_EIA_23_3_6.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨15, 1⟩ = true := by decide
-

@@ -1,0 +1,2298 @@
+{
+  "block": "cc-foundations-general",
+  "act": "Criminal Code (C-46)",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family blind bilingual judge: independent Anthropic Claude Fable 5.2 judging a Meta Muse Spark block from full Criminal Code Body EN/FR packets and docs/rule-shape.md only (two blind sittings, zero exposure to prior runs or registry summaries).",
+  "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, two blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Meta Muse Spark drafter",
+  "model": "Anthropic Claude Fable 5.2",
+  "date": "2026-12-13",
+  "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+  "scope": "43 of 43 rules, 344 of 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 43 rules (checkout 08e6405).",
+  "summary": {
+    "rulesJudged": 43,
+    "rulesAllOk": 17,
+    "fieldsJudged": 344,
+    "ok": 306,
+    "wrong": 10,
+    "missing": 3,
+    "contestable": 25,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 18,
+      "divergeSharedMeaning": 23,
+      "divergeEscalate": 2
+    },
+    "gaps": 23,
+    "escalations": 2
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date (lims:pit-date 2026-07-18)"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cc-foundations-general-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 1,
+      "summary": "CC-2-VICTIM [defLinks/D1] defined term 'property' is used in the provision text but its definition (CC-2-PROP, CC-4-1) is not linked",
+      "unaccounted": [
+        "CC-2.3-1 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...in subsection 83.01(1) and was committed outside canada and is deemed by virtue of subsection 7(3.74) or (3.75) to have been committed in ca...",
+        "CC-6-1B [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...ment to be imposed in respect of that offence, (a) a person shall be deemed not to be guilty of the offence until he is convicted or dischar...",
+        "CC-12 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...makes the omission is, unless a contrary intention appears, subject to proceedings under any of those acts, but is not liable to be punished...",
+        "accounting: 43 rules, 4 unaccounted items"
+      ]
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py",
+      "exit": 0,
+      "summary": "design-rules: 76 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-2-AG",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Paragraph (a) of the definition depends on the list of proceedings fixed by s. 2.3(1), which is encoded in this slice as a definition-kind rule (CC-2.3-1). CC-2.3-1 links back to CC-2-AG, but CC-2-AG carries no link forward to CC-2.3-1, so the dependency is recorded in one direction only.",
+          "anchor": "if those proceedings are referred to in subsection 2.3(1)"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'proceedings' throughout; FR says 'poursuites ou procédures'. EN uses 'means ... and includes his or her lawful deputy'; FR lists the deputy as an alternative ('ou leur substitut légitime') and names the provincial officers before the Attorney General of Canada in the s. 2.3(1) limb. The set of office holders and the triggering proceedings are the same in both versions, and the encoding matches the shared meaning.",
+        "frenchAnchor": "lorsque ces poursuites ou procédures sont visées au paragraphe 2.3(1)"
+      },
+      "provision": "2"
+    },
+    {
+      "rule": "CC-2-CF",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The two versions are word-for-word equivalents: armed forces of Her Majesty raised by Canada.",
+        "frenchAnchor": "Les forces armées de Sa Majesté levées par le Canada"
+      },
+      "provision": "2"
+    },
+    {
+      "rule": "CC-2-CLP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'cohabiting ... in a conjugal relationship, having so cohabited for a period of at least one year' and FR 'vit avec la personne en cause dans une relation conjugale depuis au moins un an' state the same present cohabitation and the same one-year minimum with the same comparator (at least / au moins).",
+        "frenchAnchor": "dans une relation conjugale depuis au moins un an"
+      },
+      "provision": "2"
+    },
+    {
+      "rule": "CC-2-PROP",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN is expressly open-ended ('property includes'). FR is a bare list under the defined term with no extensive marker (no 'notamment', no 'sont assimilés'), so read alone it could be taken as exhaustive. FR is ambiguous and EN is clear, so the shared meaning is the inclusive one, which the rule encodes. The rule's statement carries no bilingual note on this point.",
+        "frenchAnchor": "biens ou propriétéa)Les biens meubles et immeubles de tous genres"
+      },
+      "provision": "2"
+    },
+    {
+      "rule": "CC-2-VICTIM",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'physical or emotional harm, property damage or economic loss' matches FR 'des dommages — matériels, corporels ou moraux — ou des pertes économiques'. Both versions extend the definition for ss. 672.5, 722 and 745.63 to a person harmed by an offence against another person.",
+        "frenchAnchor": "La présente définition s’entend également, pour l’application des articles 672.5, 722 et 745.63"
+      },
+      "provision": "2"
+    },
+    {
+      "rule": "CC-2-VS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same pattern as 'property': EN is open-ended ('valuable security includes'), FR is a bare list with no extensive marker. FR is ambiguous and EN is clear, so the inclusive reading is the shared meaning, as encoded. The item lists correspond (seven instruments in paragraph (b) in each version; 'chattel personal' / 'bien ou droit mobilier').",
+        "frenchAnchor": "valeur ou effet appréciablea)Ordre, quittance de l’échiquier ou autre valeur"
+      },
+      "provision": "2"
+    },
+    {
+      "rule": "CC-2.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions list 15 firearms terms plus three accessory terms (authorization, licence, registration certificate / autorisation, certificat d’enregistrement, permis) and give them the s. 84(1) meaning. The order differs only because each list is alphabetical in its own language.",
+        "frenchAnchor": "s’entendent au sens du paragraphe 84(1)"
+      },
+      "provision": "2.1"
+    },
+    {
+      "rule": "CC-2.2-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same six sections, same trigger (victim dead or incapable of acting), same five classes. FR 'un parent' in paragraph (c) is the generic 'relative', matching EN. FR paragraphs (d) and (e) list custody, care and support in a different order but with the same content.",
+        "frenchAnchor": "peut agir pour le compte de la victime, si celle-ci est décédée ou incapable d’agir pour son propre compte"
+      },
+      "provision": "2.2(1)"
+    },
+    {
+      "rule": "CC-2.2-2",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The contract defines exemption as a class taken out of a charge or a duty, which relieves the class of a burden. Section 2.2(2) does the opposite: it withdraws an entitlement from a class (the accused, and a person found guilty, NCR or unfit). Section 2.2(1) is a permission, not a charge or duty. The carve-out from s. 2.2(1) is already carried by the exception edge, so the kind should state the norm itself, a disentitlement (prohibition: something may not happen), not an exemption.",
+          "anchor": "An individual is not entitled to act on a victim’s behalf"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR lists 'inapte à subir son procès' before 'non responsable criminellement pour cause de troubles mentaux'; EN lists them in the reverse order. The set of disqualified persons is identical, and both versions attach 'in respect of that offence' / 'à l’égard de l’infraction' to the findings. The rule's own bilingual note is accurate.",
+        "frenchAnchor": "qui est déclaré inapte à subir son procès ou non responsable criminellement pour cause de troubles mentaux"
+      },
+      "provision": "2.2(2)"
+    },
+    {
+      "rule": "CC-2.3-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement shortens the reference to 'a paragraph 83.01(1)(a) terrorist activity offence' and 'a paragraph 83.01(1)(b) terrorist activity'. The text refers to paragraph (a) or (b) of the definition 'terrorist activity' in s. 83.01(1), not to a paragraph 83.01(1)(a) or (b) of the Act, so the citation is inexact. In paragraph (e) the statement resolves 'he or she' to 'the Attorney General' without saying which one; in context it is the Attorney General of Canada. The statement also adopts the reading that the outside-Canada condition in paragraph (c) attaches only to the second limb, without recording that the English is ambiguous and the French settles it.",
+          "anchor": "paragraph (a) of the definition terrorist activity in subsection 83.01(1)"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The conditions list is empty, yet paragraphs (c), (d) and (e) each attach a condition in the provision's own text. The consent condition in paragraph (e) is a true precondition of that limb and is carried only inside the statement.",
+          "anchor": "if he or she has given consent to the information referred to in those sections"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The rule carries a deeming edge for the incorporated s. 7 deeming in paragraph (c) but none for the parallel deeming words in paragraph (d), which it records only in the statement and the edge note. The contract says every deeming in a provision needs its own edge. Either both incorporations get an edge or neither does; one of two is inconsistent.",
+          "anchor": "is deemed by virtue of subsection 7(3.74) or (3.75) to have been committed in Canada"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In paragraph (c) the English 'if the act or omission ... was committed outside Canada and is deemed ...' can be read as qualifying both limbs (the s. 7(3.71) offence and the paragraph (a) terrorist activity offence). The French 'soit ... soit ... dont l’élément matériel' attaches the condition to the second limb only. FR is clear and EN is ambiguous, so the shared meaning is the FR reading, which is the one the statement encodes. FR also says 'les poursuites et les procédures' for EN 'proceedings'.",
+        "frenchAnchor": "dont l’élément matériel — action ou omission — a été commis à l’étranger mais est réputé commis au Canada"
+      },
+      "provision": "2.3(1)"
+    },
+    {
+      "rule": "CC-2.3-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The single condition says that for paragraphs (b), (c), (e) and (f) the proceeding 'arises out of conduct that relates, in whole or in part, to' a prosecutable offence. That nexus appears only in paragraphs (b) and (c). Paragraphs (e) and (f) use the looser nexus 'in relation to any offence', so the condition misstates them. It also omits the paragraph (d) condition ('made in the course of a proceeding commenced or conducted by him or her') and the chapeau's scope and carve-out (an offence referred to in subsection (1) or under any Act of Parliament other than this Act or the Canada Elections Act).",
+          "anchor": "in relation to any offence for which he or she has the power to commence and to conduct a proceeding"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The power is scoped by the offences 'referred to in subsection (1)', which is encoded here as a definition-kind rule (CC-2.3-1), but only CC-2-AG is linked. The statement also names no external gap for 'criminal organization offence' or 'peace officer', both s. 2 defined terms used in paragraphs (b) and (e), although sibling rules name their unencoded s. 2 terms.",
+          "anchor": "in respect of an offence referred to in subsection (1)"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Paragraphs (b) and (c): EN requires conduct that 'relates, in whole or in part, to any offence' the Attorney General of Canada may prosecute; FR requires conduct 'constituant en tout ou en partie une infraction', that is, conduct that itself makes up the offence in whole or in part. FR is narrower. The rule encodes the broader EN wording in its statement and condition and records no note on this point. Its bilingual note covers only paragraph (f) ('any ancillary proceedings' against FR 'les procédures liées à une infraction'), which is a shared-meaning difference. FR also has 'pouvoirs et fonctions' for EN 'powers ... duties and functions', same meaning.",
+        "frenchAnchor": "qui découlent de tout comportement constituant en tout ou en partie une infraction pour laquelle il dispose d’un pouvoir de poursuite"
+      },
+      "provision": "2.3(2)"
+    },
+    {
+      "rule": "CC-2.3-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The only condition repeats the 'subject to the Director of Public Prosecutions Act' limit that the subjectTo edge already carries, so the same words are encoded twice. The provision's real scope condition, that the offence is one under the Canada Elections Act, is not in the conditions list.",
+          "anchor": "in respect of an offence under the Canada Elections Act"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions are declaratory ('For greater certainty' / 'Il est entendu que'), limited to Canada Elections Act offences, subject to the Director of Public Prosecutions Act, and refer to the subsection (2) powers. FR 'pouvoirs et fonctions' covers EN 'powers ... duties and functions'.",
+        "frenchAnchor": "sous réserve de la Loi sur le directeur des poursuites pénales"
+      },
+      "provision": "2.3(3)"
+    },
+    {
+      "rule": "CC-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN covers parenthetical words that 'are or purport to be descriptive' of the provision referred to, so it reaches inaccurate descriptions expressly. FR frames it by purpose ('dans un but purement descriptif'). Both lead to the same result: the parenthetical words are not part of the provision and are deemed inserted for convenience only ('réputés y avoir été insérés pour la seule commodité de la consultation').",
+        "frenchAnchor": "dans un but purement descriptif d’une matière donnée"
+      },
+      "provision": "3"
+    },
+    {
+      "rule": "CC-3.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Section 3.1(1) fixes when a judicial act takes legal effect. It defines no term or computed amount and is not a purpose or scope provision, so it fits the definition convention only by strain. The contract requires a provision carried under a convention to record the strain in the statement or an edge note. CC-3 does that; this rule does not.",
+          "anchor": "is effective from the moment it is done"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The gap note says s. 2 defines only specific courts and officers and that 'justice' in its generic use is undefined. Section 2 defines 'justice' generally, and the French version of s. 3.1 uses the defined term 'juge de paix'. The unencoded term should be named as an s. 2 definition gap, not as an undefined generic word.",
+          "anchor": "justice means a justice of the peace or a provincial court judge"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The opening words make the rule yield to any other provision or order. The rule carries them only as a prose condition. A yielding clause of this kind is arguably a subjectTo or exception edge with an unencoded target (other provisions, or a court order), which would make the subordination visible as a marked gap.",
+          "anchor": "Unless otherwise provided or ordered"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'effective from the moment it is done' and FR 'prend effet immédiatement' mean the same. Both apply whether or not the act is reduced to writing and both yield to a contrary provision or order.",
+        "frenchAnchor": "prend effet immédiatement, qu’elle soit ou non consignée, sauf disposition contraire ou décision contraire"
+      },
+      "provision": "3.1(1)"
+    },
+    {
+      "rule": "CC-3.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Same point as CC-3.1-1: the yielding clause is carried only as a prose condition, where a subjectTo or exception edge with an unencoded target would mark the subordination to other provisions and orders.",
+          "anchor": "Unless otherwise provided or ordered"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN gives the clerk permission to sign the writing; FR says the recorded act 'peut être signée par le greffier du tribunal'. Same permission, same conditions (done from the bench / 'séance tenante', reduced to writing), same yielding clause.",
+        "frenchAnchor": "peut être signée par le greffier du tribunal, sauf disposition ou décision contraires"
+      },
+      "provision": "3.1(2)"
+    },
+    {
+      "rule": "CC-4-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Section 4(1) deems twice: the card or stamp is deemed a chattel, and it is deemed equal in value to its face amount. The rule carries one edge whose target is only 'a chattel'. The contract says a provision can deem more than once and every deeming needs its own edge. The value deeming has no edge of its own.",
+          "anchor": "to be equal in value to the amount of the postage, rate or duty expressed on its face"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'shall be deemed'; FR 'est censé', which read alone can suggest a rebuttable presumption where 'deemed' states a fiction. In context both fix the status (chattel / bien meuble) and the value (face amount) for the purposes of the Act, and the shared meaning is the deeming as encoded.",
+        "frenchAnchor": "est censé un bien meuble et d’une valeur égale au montant du port, de la taxe ou du droit exprimé à sa face"
+      },
+      "provision": "4(1)"
+    },
+    {
+      "rule": "CC-4-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'where value is material'; FR 'lorsque la valeur est essentielle'. 'Essentielle' is a shade stronger in ordinary usage, but both mean that value is legally relevant to the matter. The three valuation rules correspond paragraph by paragraph.",
+        "frenchAnchor": "lorsque la valeur est essentielle"
+      },
+      "provision": "4(2)"
+    },
+    {
+      "rule": "CC-4-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "In the text 'knowingly' stands before subparagraphs (i) and (ii) and governs both. The statement flattens this to 'knowingly has it in the actual possession or custody of another person, or has it in any place', which can be read as limiting 'knowingly' to the first limb. The mental element of the second limb should be explicit.",
+          "anchor": "knowingly(i)has it in the actual possession or custody of another person, or(ii)has it in any place"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR places 'sciemment' before a colon and both 'ou bien' limbs, which confirms that knowledge governs subparagraphs (i) and (ii) alike. In paragraph (b) EN 'shall be deemed' is FR 'est censée', the same pair as in s. 4(1), and the shared meaning is the deeming. 'With the knowledge and consent of the rest' matches 'au su et avec le consentement de l’autre ou des autres'.",
+        "frenchAnchor": "ou que, sciemment :(i)ou bien elle l’a en la possession ou garde réelle d’une autre personne"
+      },
+      "provision": "4(3)"
+    },
+    {
+      "rule": "CC-4-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'subject to this Act'; FR 'sous réserve des autres dispositions de la présente loi'. FR makes explicit that the subordination is to the other provisions of the Act, which is the only sensible reading of EN. EN 'words and expressions' is FR 'termes'. The rule's bilingual note is accurate.",
+        "frenchAnchor": "sous réserve des autres dispositions de la présente loi"
+      },
+      "provision": "4(4)"
+    },
+    {
+      "rule": "CC-4-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The 'notwithstanding' here is a concession about a fact, not an override of any rule: nothing is displaced. The French uses a plain concessive ('bien qu’') with no override word, so on the shared meaning there is no override at all. The contract allows unencoded fact targets, so the edge is permitted, but it marks as an override something that is part of the definition's content.",
+          "anchor": "notwithstanding that seed is not emitted"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'notwithstanding that seed is not emitted'; FR 'et bien qu’il n’y ait pas émission de semence'. Both say non-emission does not prevent completeness, and 'to even the slightest degree' matches 'même au moindre degré'. The shared meaning is a concessive clause, not a provision override.",
+        "frenchAnchor": "bien qu’il n’y ait pas émission de semence"
+      },
+      "provision": "4(5)"
+    },
+    {
+      "rule": "CC-4-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The permission 'may be proved' belongs to whoever has to prove service or notice in a proceeding (the party tendering the proof). The person who served and the peace officer are the sources of the evidence (witness, deponent, certifier), not the bearers of the norm. The sibling rule CC-4-61 uses 'a person proving service of documents', which is the right actor for both.",
+          "anchor": "the service of any document and the giving or sending of any notice may be proved"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN refers to 'the person claiming to have served, given or sent it'; FR to 'la personne qui l’a effectué' (the person who did it). EN is neutral on whether service in fact occurred; FR presupposes it. The shared meaning is the person who attests to having effected service or notice. Both versions deem the peace officer's written statement to be made under oath ('réputée être faite sous serment').",
+        "frenchAnchor": "de la personne qui l’a effectué"
+      },
+      "provision": "4(6)"
+    },
+    {
+      "rule": "CC-4-61",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN: 'the laws of a province relating to offences created by the laws of that province'. FR: 'le droit provincial applicable à la poursuite des infractions provinciales', which points specifically at the law governing the prosecution of provincial offences. FR is the more precise version and falls inside EN, so the shared meaning is the provincial-offences procedure law. Both are limited to service of documents and both open with a 'despite subsection (6)' clause ('Par dérogation au paragraphe (6)'). The statement tracks EN and carries no bilingual note.",
+        "frenchAnchor": "en conformité avec le droit provincial applicable à la poursuite des infractions provinciales"
+      },
+      "provision": "4(6.1)"
+    },
+    {
+      "rule": "CC-4-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions are empty, yet the power is limited to a person who appears to have signed one of the proof documents and to examination on the proof-of-service issue. The contract puts extent limits in conditions; here they sit only in the statement.",
+          "anchor": "in respect of the issue of proof of service or of the giving or sending of any notice"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'in accordance with that subsection' (singular, ambiguous after 'subsection (6) or (6.1)'); FR says 'one of these subsections'. EN 'may require ... to appear before it' is firmer than FR 'peut demander ... d'être présente'. Shared meaning: the court may compel attendance of the signer of a document made under either subsection. The encoding matches it.",
+        "frenchAnchor": "conforme à l’un de ces paragraphes"
+      },
+      "provision": "4(7)"
+    },
+    {
+      "rule": "CC-4-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The provision applies only if the offence has an element of communication whose means is not specified. That 'if' clause is a condition written in the provision's own text and the conditions list is empty.",
+          "anchor": "if the elements of an offence contain an explicit or implicit element of communication without specifying the means of communication"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule turns on 'means of telecommunication', a term whose meaning comes from outside this slice (the Interpretation Act defines telecommunications). No link and no named gap in the statement, unlike the other rules that name their external terms.",
+          "anchor": "the communication may also be made by a means of telecommunication"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN conditions on 'the elements of an offence' containing a communication element; FR speaks of 'the commission of an offence comprising' such an element. EN 'may also be made by a means of telecommunication'; FR 'notamment par tout moyen' (in particular by any means). Both are non-exhaustive clarifications; the shared meaning is the one encoded.",
+        "frenchAnchor": "la communication peut se faire notamment par tout moyen de télécommunication"
+      },
+      "provision": "4(8)"
+    },
+    {
+      "rule": "CC-5",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "'saving' is not one of the seven RuleKind values in docs/rule-shape.md, which lists it under 'Two kinds that do not exist yet'. The contract carries a saving as an exception edge on a rule of an existing kind (here definition, as a scope provision). If a later proposal added the kind, the contract page I was given does not show it.",
+          "anchor": "Nothing in this Act affects any law relating to the government of the Canadian Forces"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'government of the Canadian Forces' against FR 'administration des Forces canadiennes'; EN 'any law' against FR 'l'une des lois'. Both point to the body of military law governing the Forces. The rule's own bilingual note states this correctly.",
+        "frenchAnchor": "l’une des lois relatives à l’administration des Forces canadiennes"
+      },
+      "provision": "5"
+    },
+    {
+      "rule": "CC-6-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'authorizes a punishment to be imposed' against FR 'prévoit une peine'; EN 'enactment' against FR 'disposition'. Same operative rule. The reach of the condition depends on the s. 6(3) definition, where I find the encoding misreads the English (see CC-6-3).",
+        "frenchAnchor": "Lorsqu’une disposition crée une infraction et prévoit une peine à son égard"
+      },
+      "provision": "6(1)"
+    },
+    {
+      "rule": "CC-6-1B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions bar any punishment other than the one this Act or the offence-creating enactment prescribes. As with CC-6-1, the reach depends on the s. 6(3) definition.",
+        "frenchAnchor": "n’encourt à son égard aucune autre peine que celle que prévoit la présente loi ou la disposition qui crée l’infraction"
+      },
+      "provision": "6(1)"
+    },
+    {
+      "rule": "CC-6-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions are empty, yet the bar applies only to an offence committed outside Canada. CC-13 and CC-15, which have the same 'no person shall be convicted' form, list their triggering fact as a condition; this rule does not.",
+          "anchor": "an offence committed outside Canada"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR subordinates to 'the other provisions of this Act'; EN says 'this Act'. Same subordinating effect, as the rule's note says. 'à l'étranger' and 'outside Canada' agree.",
+        "frenchAnchor": "Sous réserve des autres dispositions de la présente loi ou de toute autre loi fédérale"
+      },
+      "provision": "6(2)"
+    },
+    {
+      "rule": "CC-6-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement attaches 'or any regulation made thereunder' to paragraph (b) only and then declares a bilingual divergence. In the English text those words follow paragraph (b) after a break with no space, the mark of flush closing words that apply to both paragraphs. Read that way, a regulation under an Act of Parliament is an enactment in English too, which is what the French says expressly. The claimed divergence does not exist and the encoded English reading is too narrow.",
+          "anchor": "applies,or any regulation made thereunder"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR puts the regulation limb in each paragraph. EN puts it once, in closing words after (b), which is at most ambiguous. An ambiguous version read with a clear one takes the clear meaning (Daoust): federal and qualifying provincial Acts and regulations under either. The rule encodes the opposite and marks an escalation that is not needed.",
+        "frenchAnchor": "une loi fédérale ou un règlement d’application de celle-ci"
+      },
+      "provision": "6(3)"
+    },
+    {
+      "rule": "CC-10-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The statement names 'provincial court judge' as an unencoded s. 2 term but is silent on 'justice', which is also an s. 2 defined term used in the same list. No link and no named gap.",
+          "anchor": "Where a court, judge, justice or provincial court judge summarily convicts a person"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same four deciders, same trigger (summary conviction for contempt in the face of the court with punishment imposed), same two grounds of appeal.",
+        "frenchAnchor": "commis en présence du tribunal, et impose une peine à cet égard, cette personne peut interjeter appel"
+      },
+      "provision": "10(1)"
+    },
+    {
+      "rule": "CC-10-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions limit the deciders to a court or judge, use the passive for the punishment, and give the same two grounds of appeal.",
+        "frenchAnchor": "non commis en présence du tribunal, et qu’une peine est imposée à cet égard"
+      },
+      "provision": "10(2)"
+    },
+    {
+      "rule": "CC-10-3",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "'applicationGate' is not one of the seven RuleKind values; docs/rule-shape.md says a gate is carried as a definition until a proposal adds the kind. The provision is also not a clean gate: its first limb fixes the appeal forum and its second incorporates Part XXI with modifications.",
+          "anchor": "An appeal under this section lies to the court of appeal of the province in which the proceedings take place"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement says the applicationGate kind and the exception edge are 'per docs/rule-shape.md'. That page says the opposite on both points: carry a gate as a definition, with a subjectTo edge. The statement also joins two operative limbs (forum, and application of Part XXI) in one rule.",
+          "anchor": "for the purposes of this section, the provisions of Part XXI apply, with such modifications as the circumstances require"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The edge is typed 'exception', but the words extend Part XXI to s. 10 appeals; nothing is excepted or disapplied. The contract gives a gate a subjectTo edge, and treats a bare cross-reference as statement content with no edge because nothing is overridden.",
+          "anchor": "the provisions of Part XXI apply, with such modifications as the circumstances require"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'lies to the court of appeal' and FR 'peut être interjeté à la cour d'appel' fix the same forum. 'with such modifications as the circumstances require' matches 'compte tenu des adaptations de circonstance'.",
+        "frenchAnchor": "la partie XXI s’applique, compte tenu des adaptations de circonstance"
+      },
+      "provision": "10(3)"
+    },
+    {
+      "rule": "CC-11",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "'saving' is not one of the seven RuleKind values in docs/rule-shape.md. The exception edge with a saving note is the prescribed carrier; the rule itself needs an existing kind.",
+          "anchor": "No civil remedy for an act or omission is suspended or affected by reason that the act or omission is a criminal offence"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "'suspendu ou atteint' tracks 'suspended or affected'; 'infraction criminelle' tracks 'criminal offence'.",
+        "frenchAnchor": "Aucun recours civil pour un acte ou une omission n’est suspendu ou atteint"
+      },
+      "provision": "11"
+    },
+    {
+      "rule": "CC-12",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The section has two operative limbs of different kinds: exposure to proceedings under any of the Acts, and a bar on double punishment. One 'prohibition' rule carries both. The contract asks for one operative statement per rule, and s. 6(1) was split in this same slice for the same reason.",
+          "anchor": "subject to proceedings under any of those Acts, but is not liable to be punished more than once for the same offence"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "'No contrary intention appears' is listed as a condition of the whole rule, which is kinded on the double-punishment bar. In the French the qualifier sits inside the first clause and the bar starts a fresh clause ('mais elle n'est pas'), so the qualifier most naturally limits only the exposure to proceedings.",
+          "anchor": "unless a contrary intention appears"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'unless a contrary intention appears' against FR 'unless the contrary intention is manifest', a slightly higher bar on its face. The French syntax also ties the qualifier to the first limb only. Shared meaning: a clear contrary intention displaces the choice of Act; the double-punishment bar stands unqualified.",
+        "frenchAnchor": "à moins que l’intention contraire ne soit manifeste"
+      },
+      "provision": "12"
+    },
+    {
+      "rule": "CC-13",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The contract's own example of 'prohibition' is a 'no conviction' provision (CC s. 9), and CC-6-2 in this slice, with the same 'no person shall be convicted' wording, is a prohibition. 'Exemption' is defensible because a class is taken out of liability, but the slice is not consistent.",
+          "anchor": "No person shall be convicted of an offence"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "The rule turns on a numeric age threshold with a strict comparator (under twelve). It is carried only as prose in the condition and 'amounts' is empty. The contract allows prose amounts for prose rules, so this is debt, not an error.",
+          "anchor": "under the age of twelve years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Same strict threshold (less than twelve), measured at the time of the act or omission.",
+        "frenchAnchor": "lorsqu’il était âgé de moins de douze ans"
+      },
+      "provision": "13"
+    },
+    {
+      "rule": "CC-14",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The section forbids no conduct. It denies legal effect to a consent and removes it as an answer to criminal responsibility, which reads as a principle (definition by convention) more than a prohibition. The compound actor shows the strain.",
+          "anchor": "such consent does not affect the criminal responsibility of any person who inflicts death on the person who gave consent"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "'Nul n'a le droit de consentir' matches 'No person is entitled to consent'. FR 'responsabilité pénale' against EN 'criminal responsibility' is a difference of term only.",
+        "frenchAnchor": "Nul n’a le droit de consentir à ce que la mort lui soit infligée"
+      },
+      "provision": "14"
+    },
+    {
+      "rule": "CC-15",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Same point as CC-13: a 'no person shall be convicted' provision is the contract's example of a prohibition and CC-6-2 is kinded that way. 'Exemption' is defensible but inconsistent within the slice.",
+          "anchor": "No person shall be convicted of an offence in respect of an act or omission in obedience to the laws"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "'en exécution des lois alors édictées et appliquées' carries 'in obedience to the laws for the time being made and enforced'; both keep 'de facto' and the place of the act.",
+        "frenchAnchor": "en exécution des lois alors édictées et appliquées par les personnes possédant de facto le pouvoir souverain"
+      },
+      "provision": "15"
+    },
+    {
+      "rule": "CC-16-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "The rule's note covers 'mauvais' against 'wrong'. It misses a second pair: EN 'appreciating' against FR 'juger de' the nature and quality of the act. Both describe a capacity beyond bare knowledge, so the meaning is shared and the English encoding holds.",
+        "frenchAnchor": "incapable de juger de la nature et de la qualité de l’acte ou de l’omission, ou de savoir que l’acte ou l’omission était mauvais"
+      },
+      "provision": "16(1)"
+    },
+    {
+      "rule": "CC-16-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN presumes a person 'not to suffer' (present tense); FR presumes the person 'not to have been' affected (past, at the time of the act). EN says 'until the contrary is proved'; FR says the presumption may be reversed, proof being on a preponderance of probabilities. Same rebuttable presumption and same standard.",
+        "frenchAnchor": "Chacun est présumé ne pas avoir été atteint de troubles mentaux"
+      },
+      "provision": "16(2)"
+    },
+    {
+      "rule": "CC-16-3",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision puts a burden on a party, which is a duty-shaped norm. Carrying it as a definition forces the actor departure the statement admits.",
+          "anchor": "The burden of proof that an accused was suffering from a mental disorder"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "docs/rule-shape.md says definition rules carry \"the Act\" as actor. This rule is a definition with the actor 'the party that raises the issue'. Either the kind or the actor must change; a declared departure inside the block is the silent extension the contract rules out.",
+          "anchor": "is on the party that raises the issue"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN puts the burden on 'the party that raises the issue'; FR on the party 'who intends to show' the disorder. The two coincide in practice: the party who puts the disorder in issue is the one seeking to prove it.",
+        "frenchAnchor": "La partie qui entend démontrer que l’accusé était affecté de troubles mentaux"
+      },
+      "provision": "16(3)"
+    },
+    {
+      "rule": "CC-17",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement restates the immediacy and presence requirements with no note that their constitutional force is fixed outside the text (R. v. Ruzic, 2001 SCC 24, held them of no force). The contract requires a named gap where meaning lives in case law; CC-16-1 names its case-law gap and this rule does not.",
+          "anchor": "threats of immediate death or bodily harm from a person who is present when the offence is committed"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The exception edge targets s. 17 itself and is marked encoded. The contract treats a carve-out written inside the provision's own text as a condition, and the rule already lists it there. A self-targeting edge overrides nothing and records the same limit twice.",
+          "anchor": "but this section does not apply where the offence that is committed is"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR splits the section into two sentences ('Toutefois') but states the same three conditions and the same sixteen excluded heads, including ss. 280 to 283.",
+        "frenchAnchor": "Toutefois, le présent article ne s’applique pas si l’infraction commise est"
+      },
+      "provision": "17"
+    },
+    {
+      "rule": "CC-18",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "'du seul fait' matches 'by reason only'; both negate the presumption for any married person in the presence of the spouse.",
+        "frenchAnchor": "du seul fait qu’elle la commet en présence de son conjoint"
+      },
+      "provision": "18"
+    },
+    {
+      "rule": "CC-20",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement encodes 'executed' with no bilingual note. The French verb list has no equivalent of 'executed' and adds 'rendus' (made), so whether execution of a warrant on a holiday is covered differs between the versions.",
+          "anchor": "may be executed, issued, given or entered into, as the case may be, on a holiday"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN has four verbs: executed, issued, given, entered into. FR has five: décernés, délivrés, remis, rendus, contractés. None of the French verbs means 'executed'; 'décernés' and 'délivrés' both mean issued, and 'rendus' covers the making of an order. The narrower common meaning would leave execution out, which changes the encoded rule, so this needs adjudication.",
+        "frenchAnchor": "Peuvent être décernés, délivrés, remis, rendus ou contractés un jour férié"
+      },
+      "provision": "20"
+    }
+  ],
+  "gaps": [
+    "CC-2.3-2: 'criminal organization offence' (paragraph (b)) and 'peace officer' (paragraph (e)) are s. 2 defined terms used by the rule and are not named as external gaps in its statement, unlike the sibling rules.",
+    "CC-2.3-2: the paragraph (d) condition ('made in the course of a proceeding commenced or conducted by him or her') and the chapeau carve-out ('other than this Act or the Canada Elections Act') are not in the conditions list.",
+    "CC-3.1-1 and CC-3.1-2: 'justice' is an s. 2 defined term (FR 'juge de paix') used by both rules. CC-3.1-1 wrongly says it is undefined; CC-3.1-2 does not name it at all. 'Provincial court judge', which the 'justice' definition relies on, is not named either.",
+    "CC-2.2-1: 'relative' and 'dependant' are undefined terms left to interpretation; only 'spouse' is named as an external gap.",
+    "CC-2-PROP and CC-2-VS: the English 'includes' against the French bare list is not recorded in either rule's statement, although other rules in the chunk carry bilingual notes for smaller differences.",
+    "CC-2.3-1: the paragraph (c) attachment ambiguity (whether the outside-Canada condition qualifies the s. 7(3.71) limb) is resolved silently in the statement.",
+    "Deeming edge targets in CC-3, CC-4-1, CC-4-3 and CC-4-6 name only the deemed result ('a chattel', 'a statement made under oath'), not the subject matter deemed. The contract's example names both ('a trust, deemed an individual in respect of the trust property').",
+    "CC-2-CLP: the one-year minimum cohabitation period is carried only in prose (statement and quote); the amounts list is empty. The contract permits this for prose rules, but the threshold and its comparator ('at least' / 'au moins') are not machine-visible.",
+    "CC-2.1 bundles 18 cross-referenced terms in one rule, while the contract says one rule per defined term. Acceptable as a single cross-reference provision, but none of the 18 terms resolves to a definition rule in this chunk.",
+    "Quotes in CC-2-CLP, CC-2.1 and CC-2.3-3 contain a space before a comma (for example 'Act , the') that does not appear in the packet's section text. This is presumably the checker's whitespace normalisation around XML tags; it could not be confirmed as verbatim against the packet text alone.",
+    "Subsections 4(7) and 4(8) appear in the packet's section text but have no rule among rules 0..21. Whether they are encoded later in the block cannot be determined from this packet. The same holds for s. 2 terms other than the six encoded here.",
+    "CC-2.2-2 relies on a statement that 'mental disorder' is encoded elsewhere as CC-2-MD; this could not be checked under the blindness rule.",
+    "CC-5, CC-11, CC-10-3: the kinds 'saving' and 'applicationGate' are not among the seven RuleKind values in docs/rule-shape.md, which says both 'do not exist yet'. Either a proposal added them and the contract page is stale, or the three rules need an existing kind.",
+    "CC-6-3: the English closing words 'or any regulation made thereunder' apply to paragraphs (a) and (b) alike. The encoding limits them to (b), so regulations under an Act of Parliament are left out of 'enactment', and CC-6-1 and CC-6-1B inherit the narrow reach through their shared condition.",
+    "CC-4-8: the 'if' clause is not in conditions, and 'means of telecommunication' (Interpretation Act) is neither linked nor named as an external gap.",
+    "CC-10-1: 'justice' is an s. 2 term used in the provision and is not named as an unencoded term, though 'provincial court judge' is.",
+    "CC-10-3: the forum limb (appeal lies to the court of appeal of the province where the proceedings take place) has no rule of its own; it rides inside a rule kinded and edged as a gate on Part XXI.",
+    "CC-12: the exposure to proceedings under any of the Acts is an operative limb with no rule of its own, and the 'contrary intention' qualifier is attached to the whole rule.",
+    "CC-14: the override that disapplies s. 14 for medical assistance in dying sits in another provision outside this slice and is not named in the statement.",
+    "CC-17: the statement does not name the case-law limit on the 'immediate' and 'present' requirements (R. v. Ruzic, 2001 SCC 24).",
+    "CC-16-1: the French 'juger de' against the English 'appreciating' is not recorded in the rule's bilingual note.",
+    "CC-20: the rule records no bilingual note although the French verb list lacks 'executed'.",
+    "CC-13: the age threshold and its strict comparator are carried in prose only."
+  ],
+  "escalations": [
+    {
+      "rule": "CC-2.3-2",
+      "field": "bilingual",
+      "readingA": "English, as encoded: under paragraphs (b) and (c) the Attorney General of Canada may prosecute a criminal organization offence, or an offence under s. 354, 355.2, 355.4 or 462.31, that arises out of conduct that merely 'relates, in whole or in part, to' an offence the Attorney General of Canada has power to prosecute. A loose connection between the conduct and the federal offence is enough.",
+      "readingB": "French: the conduct must itself constitute, in whole or in part, such an offence ('tout comportement constituant en tout ou en partie une infraction pour laquelle il dispose d’un pouvoir de poursuite'). This is narrower, and under the shared-meaning rule the narrower common meaning would normally prevail, which would shrink the encoded condition. Subsection (2) is 'for greater certainty' and its list is illustrative ('include' / 'notamment'), which may limit the practical effect, but the rule's condition and statement currently fix the broader English nexus with no note."
+    },
+    {
+      "rule": "CC-20",
+      "field": "bilingual",
+      "readingA": "English: a warrant authorized by this Act may be executed on a holiday, as well as issued ('may be executed, issued, given or entered into'). This is the reading encoded.",
+      "readingB": "French: the listed instruments may be 'décernés, délivrés, remis, rendus ou contractés' on a holiday, that is issued, delivered, given, made or entered into. No verb covers execution, so on the narrower common meaning s. 20 does not validate executing a warrant on a holiday."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+# Every PR checks all bindings in an isolated workspace built from the
+# consumer's semantic import closure. Committed evidence never supplies a verdict.
+# Replay must agree with the regenerated envelopes before publishing coverage.
+name: semantic-checks
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    paths:
+      - "vendor/**"
+      - "tests/test_semantic_labour.py"
+      - "CaLaw/Rules/**"
+      - "CaLaw/Rules.lean"
+      - "CaLawSemantics.lean"
+      - "tools/semantic_ci_verdict.py"
+      - "tools/semantic_coverage.py"
+      - "tools/semantics/**"
+      - "tests/test_semantic_coverage.py"
+      - "tests/test_semantic_v2.py"
+      - "lake-manifest.json"
+      - "docs/source-commit.txt"
+      - "docs/rules-blocks.json"
+      - "results/*-rules.json"
+      - "results/counts.json"
+      - "Rules/**"
+      - "tests/test_semantic_ci_verdict.py"
+      - "semantica.toml"
+      - "lean-toolchain"
+      - "lakefile.toml"
+      - "CaLaw/Semantics/**"
+      - "semantic/**"
+      - ".github/workflows/semantic-checks.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  semantic-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test verdict policy
+        run: python3 -m unittest discover -s tests -p 'test_semantic_*.py'
+      - name: Replay bilingual source pins
+        run: |
+          python3 -m pip install lxml
+          python3 tools/semantics/check_sources.py "$RUNNER_TEMP/xml" --fetch
+      - name: Build the library and the semantics library
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "CaLaw CaLawSemantics"
+      - name: Check positive and negative Criminal Code examples
+        run: lake env lean tests/CriminalMeaningCases.lean
+      - name: Resolve bilingual bundles and prepare the proof workspace
+        run: python3 tools/semantics/v2.py prepare
+      - name: Semantica binding checks
+        id: semantica
+        uses: richardsondx/semantica/.github/actions/semantica-check@88cd5754ad40a5fe5449420aaf77685029b64f15
+        with:
+          semantica-ref: "88cd5754ad40a5fe5449420aaf77685029b64f15"
+          project-dir: ".lake/semantic-v2"
+          bindings-path: "semantic/bindings.json"
+      - name: Verdict
+        if: always()
+        run: python3 tools/semantic_ci_verdict.py
+      - name: Save fresh certificates for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: issued-certificates
+          path: .lake/semantic-v2/semantic/certificates/*.json
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Replay each v2 proof and compare committed certificates
+        run: python3 tools/semantics/v2.py replay --jobs 2
+      - name: Publish scoped federal coverage
+        run: |
+          python3 tools/semantic_coverage.py semantica-check.json current-coverage
+          cat current-coverage/coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the check output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semantic-checks-output
+          if-no-files-found: ignore
+          path: |
+            semantica-doctor.json
+            semantica-check.json
+            semantica-report.json
+            current-coverage/

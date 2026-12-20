@@ -53,4 +53,3 @@ theorem boundary_BIA_81_6_3_1 : amountEq (evalExpr [("claimAmount", ⟨100000, 1
 -- BIA-96-1 (96(1)): 2 cases
 theorem boundary_BIA_96_1_0 : amountEq (evalExpr [("considerationGiven", ⟨0, 1⟩), ("considerationReceived", ⟨0, 1⟩)] (rule_BIA_96_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_BIA_96_1_1 : amountEq (evalExpr [("considerationGiven", ⟨100000, 1⟩), ("considerationReceived", ⟨100000, 1⟩)] (rule_BIA_96_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

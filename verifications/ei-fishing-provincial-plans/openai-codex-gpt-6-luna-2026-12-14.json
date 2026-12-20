@@ -1,0 +1,227 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent, second-reading verification",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-14",
+    "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+    "packetPath": "results/ei-fishing-provincial-plans-rules.json; src-data/laws-lois-xml/{eng/acts,fra/lois}/E-5.6.xml",
+    "layer": "second-reading",
+    "statementHash": "stmt-34f24673",
+    "mechanical": {
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 12 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items; no typed formulas, out of scope",
+      "boundary": "not applicable: no typed formulas",
+      "lake": "lake build CaLaw succeeded: Build completed successfully (130 jobs)",
+      "blockChecker": "E-5.6 ei-fishing-provincial-plans: 12 rules (5 definitions), 2 override edges (0 resolved inside the block, 2 marked unencoded), 8 defLinks, 0 typed formulas, 6 prose conditions, 2 combination theorems; all quote, override-words and section checks pass"
+    }
+  },
+  "rules": [
+    {
+      "rule": "EIA-153-1",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The Commission is granted authority to make regulations, so power fits the rule-shape definition."},
+        "actor": {"verdict":"ok","reason":"The operative text names the Commission as the maker of the regulations."},
+        "statement": {"verdict":"ok","reason":"It captures the scheme power, approval, scope, and both inclusive regulation categories in subsection (1)."},
+        "conditions": {"verdict":"ok","reason":"The rule records Governor in Council approval; the statutory chapeau says the Commission acts “with the approval of the Governor in Council.”"},
+        "amounts": {"verdict":"ok","reason":"Subsection (1) contains no numeric amount or threshold."},
+        "formula": {"verdict":"ok","reason":"This regulation-making power states no arithmetic formula."},
+        "overrides": {"verdict":"ok","reason":"The edge tracks “Notwithstanding anything in this Act” and correctly marks the Act-wide target unencoded."},
+        "defLinks": {"verdict":"ok","reason":"No in-scope defined term is expressly incorporated in this provision; the fishing class is specified in the provision itself."},
+        "quote": {"verdict":"wrong","reason":"The quote ends at the general power and omits the two limbs that the statement also encodes: “including regulations (a) including as a self-employed person engaged in fishing any person engaged in an activity or occupation related to or incidental to fishing; and (b) including as an employer of a self-employed person engaged in fishing any person with whom the self-employed person enters into a contractual or other commercial relationship”."}
+      },
+      "gapCalls": [{"what":"The regulations and scheme made under s. 153 are not in the packet.","where":"Employment Insurance Regulations and the regulations made under EIA s. 153","limitsFields":["statement","conditions"]}], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153-2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The subsection states the scope effect of the scheme; definition is consistent with the rule-shape convention for scope provisions."},
+        "actor": {"verdict":"ok","reason":"The Act is the source of the rule and the statement identifies the scheme established by regulations as its subject."},
+        "statement": {"verdict":"ok","reason":"It preserves that the scheme may differ on any matter from provisions relating to that matter."},
+        "conditions": {"verdict":"ok","reason":"The subsection adds no condition to the stated scope rule."},
+        "amounts": {"verdict":"ok","reason":"No numeric amount or threshold appears."},
+        "formula": {"verdict":"ok","reason":"No arithmetic formula appears."},
+        "overrides": {"verdict":"ok","reason":"The statement that the scheme may differ is its own scope rule; the subsection contains no notwithstanding or other encoded override phrase."},
+        "defLinks": {"verdict":"ok","reason":"No definition is incorporated by reference in this subsection."},
+        "quote": {"verdict":"ok","reason":"The quote covers the complete operative sentence: “The scheme established by the regulations may, with respect to any matter, be different from the provisions of this Act relating to that matter”."}
+      },
+      "gapCalls": [{"what":"The scheme established by regulations is not in the packet.","where":"Employment Insurance Regulations and regulations made under EIA s. 153","limitsFields":["statement"]}], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153-3",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The Minister is directed to table regulations, which is a duty."},
+        "actor": {"verdict":"ok","reason":"The English operative subject is “The Minister”."},
+        "statement": {"verdict":"ok","reason":"It states the tabling act, destination, and three-sitting-day deadline after the making day."},
+        "conditions": {"verdict":"ok","reason":"The deadline follows making of the regulations; no further prerequisite is imposed."},
+        "amounts": {"verdict":"ok","reason":"The encoded value 3 matches “within three sitting days”; the linked sitting-day rule supplies the unit."},
+        "formula": {"verdict":"ok","reason":"The provision sets a time limit, not an arithmetic benefit formula."},
+        "overrides": {"verdict":"ok","reason":"No override language appears in subsection (3)."},
+        "defLinks": {"verdict":"ok","reason":"EIA-153-9 supplies the locally defined “sitting day” term used by the deadline."},
+        "quote": {"verdict":"ok","reason":"The quote includes the tabling duty and the complete deadline phrase, “within three sitting days after the day on which they are made”."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153-4",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The subsection defines the regulations’ commencement and repeal-motion outcome; definition is consistent with the scope/computation convention."},
+        "actor": {"verdict":"ok","reason":"The statutory subject is the regulations and the rule correctly attributes the norm to the Act."},
+        "statement": {"verdict":"ok","reason":"It preserves the 10th sitting day default, later specified date, and exception for a timely motion signed by at least 30 members."},
+        "conditions": {"verdict":"missing","reason":"The exception trigger is stated only in prose: “unless a motion to repeal them, signed by not fewer than 30 members of the House of Commons, is filed with the Speaker of the House of Commons before the 10th sitting day”. This prerequisite belongs in conditions as well as the statement."},
+        "amounts": {"verdict":"ok","reason":"Both the 10th sitting day and the minimum 30 members are recorded with their correct meanings."},
+        "formula": {"verdict":"ok","reason":"These are statutory deadlines and a signature threshold, not a typed arithmetic formula."},
+        "overrides": {"verdict":"ok","reason":"No override phrase appears in subsection (4)."},
+        "defLinks": {"verdict":"ok","reason":"The rule links the locally defined sitting-day term in EIA-153-9."},
+        "quote": {"verdict":"ok","reason":"The quote carries both the default commencement date and every element of the motion exception, including “not fewer than 30 members”."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153-5",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The House must consider a qualifying motion, which is a duty."},
+        "actor": {"verdict":"ok","reason":"The text assigns consideration to “the House of Commons”."},
+        "statement": {"verdict":"ok","reason":"It carries the filed-motion prerequisite and the five-sitting-day period after filing."},
+        "conditions": {"verdict":"missing","reason":"The statement carries the prerequisite, but conditions is empty despite “If a motion to repeal the regulations is filed with the Speaker of the House of Commons in accordance with subsection (4)”. The filed-motion trigger should be explicit in conditions."},
+        "amounts": {"verdict":"ok","reason":"The amount 5 matches “within five sitting days”; the linked definition supplies the unit."},
+        "formula": {"verdict":"ok","reason":"The rule encodes a deadline, not an arithmetic formula."},
+        "overrides": {"verdict":"ok","reason":"No override phrase appears in subsection (5)."},
+        "defLinks": {"verdict":"ok","reason":"The rule links both the locally defined sitting day and the subsection (4) motion prerequisite."},
+        "quote": {"verdict":"ok","reason":"It quotes the operative consideration command and “within five sitting days after the day on which it is filed”."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153-6",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The House is required to take up the motion for a limited debate period, a duty."},
+        "actor": {"verdict":"ok","reason":"The motion is taken up by the House of Commons, as the statement says."},
+        "statement": {"verdict":"ok","reason":"It preserves the timing after ordinary daily adjournment and the four-hour maximum; the separate Speaker action has its own rule."},
+        "conditions": {"verdict":"ok","reason":"No separate condition precedes this duty in the quoted first clause of subsection (6)."},
+        "amounts": {"verdict":"ok","reason":"The amount 4 is correctly identified as the maximum debate length."},
+        "formula": {"verdict":"ok","reason":"The duration cap is prose and does not require an arithmetic formula."},
+        "overrides": {"verdict":"ok","reason":"No override phrase appears in subsection (6)."},
+        "defLinks": {"verdict":"ok","reason":"The rule links EIA-153-4, which supplies the repeal motion being considered."},
+        "quote": {"verdict":"ok","reason":"The quote covers the House's debate clause through “a period of not more than four hours”; the Speaker's subsequent clause is separately quoted."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153-6-SPEAKER",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The Speaker must put the necessary questions, which is a duty."},
+        "actor": {"verdict":"ok","reason":"The statutory actor is expressly “the Speaker of the House of Commons”."},
+        "statement": {"verdict":"ok","reason":"It retains the end-of-debate trigger and no-delay, no-further-debate, no-amendment requirements."},
+        "conditions": {"verdict":"ok","reason":"The condition “at the end of the debate” is explicitly carried."},
+        "amounts": {"verdict":"ok","reason":"No number is stated in this clause."},
+        "formula": {"verdict":"ok","reason":"No arithmetic formula appears."},
+        "overrides": {"verdict":"ok","reason":"No override phrase appears in the Speaker clause."},
+        "defLinks": {"verdict":"ok","reason":"EIA-153-4 identifies the motion whose disposition the Speaker must put to questions."},
+        "quote": {"verdict":"ok","reason":"The quote includes the trigger and all procedural limits: “without delay or further debate or amendment”."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153-7",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"This provision fixes the consequences of adoption or defeat, consistent with definition/scope treatment of the regulation's legal status."},
+        "actor": {"verdict":"ok","reason":"The Act specifies the consequences for the regulations when the motion is adopted or defeated."},
+        "statement": {"verdict":"ok","reason":"It preserves repeal on adoption and commencement on the day after defeat or a later specified day."},
+        "conditions": {"verdict":"missing","reason":"The two conditional outcomes appear only in the statement: “If the motion is adopted” and “if the motion is defeated”. These branch triggers should also be explicit in conditions."},
+        "amounts": {"verdict":"ok","reason":"No numeric amount is omitted; the only temporal reference is the day after defeat."},
+        "formula": {"verdict":"ok","reason":"No arithmetic formula appears."},
+        "overrides": {"verdict":"ok","reason":"No override phrase appears in subsection (7)."},
+        "defLinks": {"verdict":"ok","reason":"EIA-153-4 supplies the motion whose result triggers these consequences."},
+        "quote": {"verdict":"ok","reason":"The quote contains both outcomes and the later-date alternative."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153-8",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The subsection determines when the regulations are repealed on prorogation or dissolution, fitting definition/scope treatment."},
+        "actor": {"verdict":"ok","reason":"The Act states the regulations' status; no other actor bears a duty here."},
+        "statement": {"verdict":"ok","reason":"It carries the pending-motion deadline and the no-motion deadline, and expressly records the EN/FR wording difference."},
+        "conditions": {"verdict":"missing","reason":"The statement preserves the triggers, but conditions is empty despite “if Parliament is prorogued or dissolved before the motion is disposed of or, if no motion has been filed, before the end of the period mentioned in subsection (4)”. Both the pending-motion and no-motion branches should be explicit in conditions."},
+        "amounts": {"verdict":"ok","reason":"The relevant period is the one incorporated from subsection (4); no separate number is omitted."},
+        "formula": {"verdict":"ok","reason":"No arithmetic formula appears."},
+        "overrides": {"verdict":"ok","reason":"No override phrase appears in subsection (8)."},
+        "defLinks": {"verdict":"ok","reason":"EIA-153-4 supplies the period incorporated into the no-motion branch."},
+        "quote": {"verdict":"ok","reason":"The entire English sentence is quoted, including “or, if no motion has been filed”. The French text does not expressly repeat that qualifier; the statement notes the divergence rather than erasing it."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153-9",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The subsection expressly defines “sitting day”."},
+        "actor": {"verdict":"ok","reason":"The Act fixes the term's meaning for this section."},
+        "statement": {"verdict":"ok","reason":"The definition is accurately stated as a day on which the House of Commons is sitting and limited to this section."},
+        "conditions": {"verdict":"ok","reason":"The definition itself supplies the section-specific scope."},
+        "amounts": {"verdict":"ok","reason":"No amount or threshold appears."},
+        "formula": {"verdict":"ok","reason":"No arithmetic formula appears."},
+        "overrides": {"verdict":"ok","reason":"No override language appears."},
+        "defLinks": {"verdict":"ok","reason":"This is the defining provision for the local sitting-day term."},
+        "quote": {"verdict":"ok","reason":"The quote includes the defined term and its operative meaning; the statement also preserves “For the purpose of this section”."}
+      },
+      "gapCalls": [], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153.2-1",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The Commission is authorized to make regulations, so power is the correct rule kind."},
+        "actor": {"verdict":"ok","reason":"The provision names the Commission as the maker of the regulations."},
+        "statement": {"verdict":"ok","reason":"It preserves the agreement and provincial-law trigger, approval, implementation purpose, and both listed regulation powers."},
+        "conditions": {"verdict":"ok","reason":"The agreement, qualifying provincial-law effect, and Governor in Council approval are all stated as prerequisites."},
+        "amounts": {"verdict":"ok","reason":"No amount or numeric threshold appears."},
+        "formula": {"verdict":"ok","reason":"No arithmetic formula appears."},
+        "overrides": {"verdict":"ok","reason":"The edge follows “Despite any other provisions of this Act” and marks the Act-wide target unencoded."},
+        "defLinks": {"verdict":"missing","reason":"The operative trigger uses the defined terms “provincial law” and “special benefits”, and also refers to “benefits under Part VII.1”; the block already has the linked definitions EI-2-PROVLAW, EI-2-SPECIAL, and EI-2-BENEFITS available in the connected Employment Insurance rules. These terms are not linked here."},
+        "quote": {"verdict":"ok","reason":"The quote covers the Commission's regulation-making power, its agreement purpose, and both paragraphs (a) and (b); the trigger and approval are captured in conditions."}
+      },
+      "gapCalls": [{"what":"The provincial agreement, provincial law and s. 69(2) material are not supplied beyond this subsection's cross-reference text.","where":"Canada-province agreement, provincial law, and EIA s. 69(2) in Part III","limitsFields":["conditions","statement"]}], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-153.2-2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"This is a regulation-making power describing permitted contents of regulations."},
+        "actor": {"verdict":"ok","reason":"Subsection (1) identifies the Commission as the regulation-making authority; subsection (2) specifies what its regulations may provide."},
+        "statement": {"verdict":"ok","reason":"It covers the adjustment/account, information-exchange, beneficiary administration, and amount/week modification powers, preserving the distinct beneficiary groupings in both languages."},
+        "conditions": {"verdict":"ok","reason":"The statement limits these contents to regulations made under subsection (1), as subsection (2) begins “The regulations may provide for”."},
+        "amounts": {"verdict":"ok","reason":"Subsection (2) states no numeric amount or threshold."},
+        "formula": {"verdict":"ok","reason":"The power to increase or decrease benefit amounts and weeks is not itself an arithmetic formula."},
+        "overrides": {"verdict":"ok","reason":"Subsection (2) contains no separate override language."},
+        "defLinks": {"verdict":"missing","reason":"The statement itself says the incorporated definition is EIA-152.01-SEP, but the link list is empty; the enacted text explicitly says “self-employed persons, within the meaning of subsection 152.01(1)”. The definition is encoded in the dependent block and should be linked."},
+        "quote": {"verdict":"wrong","reason":"The quote stops after the opening limb of paragraph (a), while the rule encodes the rest of (a), (b), and (c). The provision continues with “(b) the exchange of any information obtained under the provincial law or this Act; and (c) the administration of benefits payable under this Act” and the authority to increase or decrease benefit amounts and weeks; none of this support appears in the recorded quote."}
+      },
+      "gapCalls": [{"what":"The implementing regulations, administrative agreement and provincial law are not supplied.","where":"Regulations under EIA s. 153.2(1), Canada-province administrative agreement, and provincial law","limitsFields":["statement"]}], "escalations": [], "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ],
+  "aggregate": {
+    "scope": "12 rules; 108 fields (the eight statutory fields plus quote evidence coverage for every rule)",
+    "tallies": {"ok": 100, "wrong": 2, "missing": 6, "contestable": 0},
+    "defectsByField": {"quote": {"wrong": 2}, "conditions": {"missing": 4}, "defLinks": {"missing": 2}},
+    "disagreements": [
+      "EIA-153-1 quote: prior same-family second reading reported no wrong fields across the earlier 11-rule draft; this run finds the quote omits the operative (a) and (b) text described by the statement.",
+      "EIA-153-4.conditions, EIA-153-5.conditions, EIA-153-7.conditions, and EIA-153-8.conditions: the prior same-family second reading reported a clean 11-rule draft, while this run finds statutory triggers left only in statements.",
+      "EIA-153.2-1 defLinks and EIA-153.2-2 quote/defLinks: the prior 11-rule reading predates the current 12-rule results file and does not directly adjudicate this current record."
+    ],
+    "notCheckedMenu": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"],
+    "calibrationNote": "No seeded defects were identified in the packet."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "run": {
+    "agentRole": "Layer 5 adversarial bilingual verifier",
+    "modelFamilyAndVersion": "OpenAI Codex, GPT-6 Luna runner",
+    "date": "2026-12-16",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code (C-46), eng/acts/C-46.xml and fra/lois/C-46.xml; lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+    "packetPath": "results/cc-sentencing-dispositions-surcharges-rules.json",
+    "scope": "33 rules, ss. 735 to 737.1; adversarial pattern review with English and French statutory reading"
+  },
+  "mechanical": {
+    "golden": "passed",
+    "counts": "passed",
+    "accounting": {
+      "status": "one item adjudicated as covered",
+      "item": "T1 reports 'deemed' in s. 737(7); CC-737-7-b carries the s. 737(7)(b) deeming words and target."
+    },
+    "comparators": "one formula rule; zero unaccounted items in English and French",
+    "boundary": "registry status suite-passing; two generated theorems",
+    "properties": "registry status proved",
+    "lake": "lake build CaLaw passed, 167 jobs"
+  },
+  "findings": [],
+  "escalations": [
+    {
+      "question": "Does French s. 737(5) 'victimes d’actes criminels' carry a narrower technical meaning than English 'victims of offences', or is it the ordinary shared sense of crime victims?",
+      "readingA": "Technical Code usage can make 'acte criminel' refer to an indictable offence; the quoted French term therefore may narrow the beneficiaries.",
+      "readingB": "The phrase can be read as the ordinary French expression for victims of crime, matching the English term 'victims of offences'.",
+      "disposition": "Not resolvable from the quoted subsection alone; retain as an escalation and do not claim this point is adjudicated."
+    }
+  ],
+  "bilingualNotes": [
+    {
+      "provision": "735(1)",
+      "difference": "English places 'except where otherwise provided by law' in the amount clause; French opens with 'Sauf disposition contraire de la loi'.",
+      "sharedMeaning": "Other law may provide otherwise; the encoded subject-to treatment preserves the common effect."
+    },
+    {
+      "provision": "737(3)",
+      "difference": "English says 'able to pay the higher amount'; French says 'a la capacité de payer'.",
+      "sharedMeaning": "The narrower English condition is encoded."
+    },
+    {
+      "provision": "737(8)",
+      "difference": "English says 'committed after the day on which'; French says 'commise après l’entrée en vigueur'.",
+      "sharedMeaning": "The encoded English temporal boundary is narrower."
+    },
+    {
+      "provision": "737(2.1)(b)",
+      "difference": "French reverses the order of gravity and responsibility and uses a negated disjunction.",
+      "sharedMeaning": "Read with 'dans le cas contraire' and the English disjunction, the encoded two-factor proportionality condition is supported."
+    },
+    {
+      "provision": "737.1(4)",
+      "difference": "English 'exercising its jurisdiction'; French 'a compétence'.",
+      "sharedMeaning": "Both identify the province whose approved form may be used."
+    }
+  ],
+  "coverageGaps": [
+    "External provisions and definitions identified in the block notes (including ss. 730, 734 to 734.8, 738 and 739, Form 34.1, and the named terms/statutes) remain outside this slice."
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "priorRuns": {
+    "disagreements": "No prior wrong finding remains unapplied. The s. 737(5) bilingual issue remains unresolved in prior readings and this run.",
+    "earlierNotCheckedCovered": ["French version"]
+  }
+}

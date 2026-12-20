@@ -1,0 +1,134 @@
+import base64
+import copy
+import json
+import unittest
+from unittest.mock import patch
+from tools import regional_merges as m
+
+ON="on-esa-20-2"
+TOR="tor-813-12f"
+OWNER=dict(login="owner",id=1,type="User")
+REVIEWER=dict(login="reader",id=2,type="User")
+
+def fixture(key,repo,layer,n,sha):
+    full="richardsondx/"+repo
+    path=f"{full}/pulls/{n}"
+    prefix={"rules":"Claim","logic":"Lift","meaning":"Meaning","text":"Text"}[layer]
+    pr=dict(number=n,merged=True,state="closed",draft=False,merged_at=f"2026-12-18T12:{n:02}:00Z",
+            merge_commit_sha=sha,head={"sha":"f"*40},user=OWNER,changed_files=1,
+            base=dict(ref="main",repo=dict(full_name=full,default_branch="main")),
+            body=f"Regional claim: https://github.com/{m.CENTRAL}/issues/{n}")
+    claim=dict(number=n,created_at="2026-12-17T00:00:00Z",state="open",user=OWNER,title=f"{prefix}: {key}")
+    review=dict(id=n,submitted_at="2026-12-18T11:59:00Z",commit_id="f"*40,
+                state="APPROVED",author_association="COLLABORATOR",user=REVIEWER)
+    filename=m.PILOTS[key]+layer.title()+".lean" if key in m.PILOTS else f"contributions/{key}/{layer}.md"
+    return {path:pr,path+"/files?per_page=100":[dict(filename=filename,status="added",additions=1)],
+            path+"/reviews?per_page=100":[review],f"{m.CENTRAL}/issues/{n}":claim}
+
+class Regional(unittest.TestCase):
+    def setUp(self):
+        self.r=m.Registry()
+        self.r.reviews={key:{"text":"a"*64} for key in [ON,TOR]}
+        self.repo=self.r.catalog[ON]["repo"]
+        self.data=fixture(ON,self.repo,"rules",1,"b"*40)
+        self.path="richardsondx/"+self.repo+"/pulls/1"
+
+    def get(self,path,many=False):
+        if "/pulls?" in path:
+            return [self.data[self.path]] if path.startswith("richardsondx/"+self.repo+"/") else []
+        return self.data[path]
+
+    def test_invalid(self):
+        for field,value in [("merged",False),("state","open"),("draft",True),("changed_files",2),("body","")]:
+            with patch.dict(self.data[self.path],{field:value}):
+                self.assertTrue(m.reconcile(self.r,self.repo,1,self.get)!="accepted")
+        for field,value in [("user",OWNER),("commit_id","d"*40),("state","DISMISSED"),
+                            ("author_association","NONE"),("submitted_at","2027-01-01")]:
+            with patch.dict(self.data[self.path+"/reviews?per_page=100"][0],{field:value}):
+                self.assertIn("independent",m.reconcile(self.r,self.repo,1,self.get))
+        for field,value in [("title","Claim: "+TOR),("user",REVIEWER),("state","closed")]:
+            with patch.dict(self.data[m.CENTRAL+"/issues/1"],{field:value}):
+                self.assertEqual(m.reconcile(self.r,self.repo,1,self.get),"claim mismatch")
+        with patch.dict(self.data[self.path]["base"],ref="fork"):
+            self.assertNotEqual(m.reconcile(self.r,self.repo,1,self.get),"accepted")
+        with patch.dict(self.data[self.path+"/files?per_page=100"][0],filename="README.md"):
+            self.assertNotEqual(m.reconcile(self.r,self.repo,1,self.get),"accepted")
+        self.assertEqual(list(self.r.reviews[ON]),["text"])
+
+    def test_toronto(self):
+        repo=self.r.catalog[TOR]["repo"]
+        self.data=fixture(TOR,repo,"rules",2,"c"*40)
+        self.assertIn("Prerequisite",m.reconcile(self.r,repo,2,self.get))
+        for key in self.r.catalog[TOR]["requires"]:
+            self.r.reviews[key]={layer:"d"*40 for layer in m.LAYERS}
+        self.assertEqual(m.reconcile(self.r,repo,2,self.get),"accepted")
+        self.assertIsNone(self.r.regional(TOR,"logic","another"))
+        self.assertEqual(m.reconcile(self.r,repo,2,self.get),"already recorded")
+
+    def test_write_and_conflict(self):
+        before=copy.deepcopy(self.r.reviews)
+        self.r.live_snapshot=("f"*40, "e"*40, before)
+        writes=[]
+        with (patch.object(m,"Registry",return_value=self.r),
+              patch.object(m,"read_live_reviews",return_value=self.r.live_snapshot) as read):
+            m.run(True,self.get,lambda path,payload:writes.append(payload))
+            self.assertEqual(len(writes),1)
+            self.assertEqual(writes[0]["branch"],"regional-approvals")
+            saved=json.loads(base64.b64decode(writes[0]["content"]))
+            self.assertEqual(saved[ON]["rules"],"b"*40)
+            self.assertEqual(saved[TOR],before[TOR])
+            read.return_value=("1"*40, "2"*40, saved)
+            initial_snapshot=self.r.live_snapshot
+            self.r.live_snapshot=read.return_value
+            m.run(True,self.get,lambda path,payload:writes.append(payload))
+            self.assertEqual(len(writes),1)
+            self.r.live_snapshot=initial_snapshot
+            self.r.reviews=copy.deepcopy(before)
+            with self.assertRaises(RuntimeError):
+                m.run(True,self.get,lambda *_:self.fail("overwrote another merge"))
+
+    def test_sync_main_only_receipt_without_new_pr(self):
+        raw=copy.deepcopy(self.r.reviews)
+        raw[TOR]["rules"]="b"*40  # A previously recorded live-only receipt.
+        self.r.live_snapshot=("f"*40, "e"*40, raw)
+        key="nbc-part9-spatial-separation"
+        self.r.reviews={**raw,key:{"text":"c"*40}}
+        writes=[]
+        with (patch.object(m,"Registry",return_value=self.r),
+              patch.object(m,"read_live_reviews",return_value=self.r.live_snapshot),
+              patch.object(m,"collect",return_value=None)):
+            m.run(True,self.get,lambda path,payload:writes.append(payload))
+            self.assertEqual(len(writes),1)
+            self.assertEqual(writes[0]["sha"],"e"*40)
+            saved=json.loads(base64.b64decode(writes[0]["content"]))
+            self.assertEqual(saved[key],{"text":"c"*40})
+            self.assertEqual(saved[TOR],raw[TOR])
+            self.r.live_snapshot=("1"*40,"2"*40,saved)
+            m.run(True,self.get,lambda path,payload:writes.append(payload))
+            self.assertEqual(len(writes),1)
+
+
+class LiveLedger(unittest.TestCase):
+    def test_only_verified_additions(self):
+        from tools import claim_gate as gate
+        head = {"sha":"a"*40, "author":{"id":41898282},
+                "commit":{"message":gate.LEDGER_MESSAGE,"verification":{"verified":True}}}
+        original = {ON:{"text":"d"*64}, TOR:{"text":"f"*40}}
+        ledger = {ON:{"text":"d"*64,"rules":"a"*40}}
+        def read(command):
+            if "/commits/" in command[-1]:
+                return json.dumps(head)
+            self.assertTrue(command[-1].endswith("?ref="+head["sha"]))
+            return json.dumps({"sha":"e"*40,"content":base64.b64encode(json.dumps(ledger).encode()).decode()})
+        with patch.object(gate.subprocess,"check_output",side_effect=read):
+            snapshot = gate.read_live_reviews()
+            self.assertEqual(snapshot,(head["sha"],"e"*40,ledger))
+            self.assertEqual(gate.combine_reviews(original,snapshot[2]),{**ledger,TOR:original[TOR]})
+            self.assertNotIn(TOR,snapshot[2])
+            with patch.dict(head["author"],id=1), self.assertRaises(ValueError):
+                gate.read_live_reviews()
+            with patch.dict(head["commit"]["verification"],verified=False), self.assertRaises(ValueError):
+                gate.read_live_reviews()
+            ledger[ON]["text"]="1"*40
+            with self.assertRaisesRegex(ValueError,"overwrite"):
+                gate.combine_reviews(original,gate.read_live_reviews()[2])

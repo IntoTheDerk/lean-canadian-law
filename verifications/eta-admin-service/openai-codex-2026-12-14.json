@@ -1,0 +1,1183 @@
+{
+  "run": {
+    "block": "eta-admin-service",
+    "role": "independent lawyer agent",
+    "modelFamilyVersion": "OpenAI Codex",
+    "date": "2026-12-14",
+    "layer": "second-reading",
+    "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, lims:pit-date 2026-10-29, English and French",
+    "sourceFiles": [
+      "src-data/laws-lois-xml/eng/acts/E-15.xml",
+      "src-data/laws-lois-xml/fra/lois/E-15.xml"
+    ],
+    "packet": "Provision-specific review of results/eta-admin-service-rules.json and official EN/FR ss. 333-335 texts, with docs/rule-shape.md",
+    "statementHash": "stmt-4f0fd5bf",
+    "mainRegistryDrafterFamily": "not recorded; registry names holder evengrey but no model family, therefore second-reading",
+    "mechanical": {
+      "golden": "PASS: python3 tools/check_golden.py --committed-only; every committed-file golden expectation reproduced, 0 faults moved to table class",
+      "counts": "PASS: python3 tools/check_counts.py; counts.json agrees with every recountable CSV",
+      "accounting": "1 reported item: ETA-335-12.1 “in the absence of” trigger; documented in main registry as a non-operative evidentiary qualifier, not a statutory override trigger (known false positive)",
+      "comparators": "not applicable: no typed formulas",
+      "boundary": "not applicable: no typed formulas",
+      "lake": "PASS: full lake build CaLaw; 127 jobs"
+    },
+    "scope": "All 23 rules and all eight fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), against full EN/FR text of ss. 333-335; operative phrases, edge direction, definition gaps and available goldens. Independent bilingual re-reading and Layer 6 adjudication for ss. 335(8), (8.1)."
+  },
+  "rules": [
+    {
+      "rule": "ETA-333-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "permission fits “may be addressed”; Minister bears the choice"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "tracks the four addressee classes in (a)-(d)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "covers partnerships, unions, bodies and alternate business names"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain authority/obligation and relevant addressee type"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 333(1)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 333(1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no displacement/deeming language in 333(1)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition links; s. 123(1) terms are named as external"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-333-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention carries statutory deeming"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act states deemed valid service"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "retains business-operation trigger and valid service methods"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "partnership-specific personal service/employee alternatives and general employee service are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 333(2)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 333(2)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge quotes “deemed to have been validly served, issued or sent”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition links; adult person is identified as a gap"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning/age threshold of “adult person” is not supplied in this federal provision.",
+          "where": "Provincial age-of-majority law.",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-334-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits deemed receipt rule"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act fixes receipt time"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "states Part IX, first-class mail/equivalent, and mailing-day receipt"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "mailing and Part IX scope retained; English subject-to subsection (2) is noted, while French omits it"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 334(1)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 334(1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge captures English “subject to subsection (2)”; deeming edge captures receipt on mailing"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition links; mail equivalence remains a named gap"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "What mail counts as “first class mail or its equivalent” is not supplied in this provision.",
+          "where": "Postal/service rules and applicable interpretation outside ss. 333-335.",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-334-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits deemed payment timing"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act fixes when payment/remittance counts"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "tracks liability to pay/remit and actual receipt by Receiver General"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Part IX payment/remittance prerequisite is retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 334(2)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 334(2)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge captures “until it is received by the Receiver General”"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition links; Receiver General is external s. 123(1)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes what affidavit is evidence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "includes mail provision, sworn officer affidavit, registration/certified mail, named day/address and attached exhibits"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "the three conditions correspond to the mail predicate, oath and affidavit contents"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(1)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override or deeming edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes affidavit evidence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "tracks personal-service provision, sworn affidavit, service date/person and copy exhibit"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "service prerequisite and affidavit predicates are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(2)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(2)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override or deeming edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-2.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes affidavit evidence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "retains electronic-notice predicate, named date, confirmation message and notice exhibit"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "all three statutory affidavit requirements appear in conditions"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(2.1)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(2.1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override or deeming edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes evidence of non-filing"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "retains required document categories, officer records, careful search and inability to find filing"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "the document duty and affidavit predicates are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(3)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(3)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override or deeming edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes evidence of filing date"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "retains required documents, records examination and date with “not before” limit"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "required document and affidavit conditions are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(4)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(4)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override or deeming edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes evidence of a document’s nature and contents"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "covers CRA officer, records, annexed document/copy/electronic printout and the three creator classes"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "affidavit and document provenance predicates are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(5)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(5)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override or deeming edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-5.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes evidence of a document’s nature and contents"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "covers CBSA officer and Public Safety Minister’s powers, plus document/copy/printout made by or for a person"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "affidavit and document provenance predicates are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(5.1)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(5.1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override or deeming edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes evidence from specified affidavit statements"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "retains both agencies, agency practice, assessment mailing/sending and unsuccessful search for timely objection/appeal"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "the affidavit and timely-receipt search predicates are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(6)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(6)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override or deeming edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "ss. 123(1), 301 and 306 are identified as external closure references"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits “it is not necessary to prove”"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "a party offering affidavit evidence receives the evidentiary exemption"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "states officer appearance and dispenses with proof of affiant/officer and attestor signature or status"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "the affidavit must make the person appear to be a CRA or CBSA officer"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(7)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(7)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention carries statutory deeming"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act states the document’s deemed execution"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English statement matches “over the name in writing,” but bilingual scope is contestable because the French says “au nom ou sous l’autorité.”"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "contestable: EN “over the name in writing” differs from FR “au nom ou sous l’autorité”; the condition may omit documents under an official’s authority"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(8)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(8)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge is on the provision containing the deeming words"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the French phrase “au nom ou sous l’autorité” broaden the statutory class beyond the English “over the name in writing” formulation in ss. 335(8) and (8.1)?",
+          "readingA": {
+            "text": "The English confines the deeming to documents over the named official’s written name.",
+            "basis": "“over the name in writing” (ss. 335(8), (8.1))."
+          },
+          "readingB": {
+            "text": "The French may include documents made under the official’s authority even without the official’s written name.",
+            "basis": "“au nom ou sous l’autorité” (ss. 335(8), (8.1))."
+          },
+          "whatTurnsOnIt": "Whether the statements and conditions understate the scope of documents deemed signed, made and issued."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-8.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention carries statutory deeming"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act states the document’s deemed execution"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English statement matches “over the name in writing,” but bilingual scope is contestable because the French says “au nom ou sous l’autorité.”"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "contestable: EN “over the name in writing” differs from FR “au nom ou sous l’autorité”; the condition may omit documents under an official’s authority"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(8.1)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(8.1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge is on the provision containing the deeming words"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the French phrase “au nom ou sous l’autorité” broaden the statutory class beyond the English “over the name in writing” formulation in ss. 335(8) and (8.1)?",
+          "readingA": {
+            "text": "The English confines the deeming to documents over the named official’s written name.",
+            "basis": "“over the name in writing” (ss. 335(8), (8.1))."
+          },
+          "readingB": {
+            "text": "The French may include documents made under the official’s authority even without the official’s written name.",
+            "basis": "“au nom ou sous l’autorité” (ss. 335(8), (8.1))."
+          },
+          "whatTurnsOnIt": "Whether the statements and conditions understate the scope of documents deemed signed, made and issued."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-10",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory date presumption"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act fixes notice/demand date"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "retains Part IX, Minister authority, both mail/electronic methods and presumption date"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "both the Minister’s authority and sending method are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(10)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(10)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge records the date presumption"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-10.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory presumption and deemed availability"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act states receipt/sending presumption"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "includes non-business-number limitation, alert date/address, immediate-attention message and posted/unrevoked authorization test"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions capture non-BN scope, readable electronic availability, alert and authorization"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(10.1)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(10.1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "exception and two deeming edges align with the business-number carveout and text’s deemed effects"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "person/Minister terminology is external or ordinary here; no in-block definition link"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of “secure electronic account” and the Minister-specified method for revoking authorization are not defined here.",
+          "where": "Other provisions or Minister-specified procedures outside this closure.",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-10.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory presumption"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act states receipt/sending presumption"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "includes business-number notice, readable availability, posting date and 30-day mail request exception"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions retain availability, BN and timely opt-out"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "the 30-day advance period appears in amounts"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(10.2)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge captures the posting-date presumption and mail-request exception is in conditions"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "business number and Minister terms are outside this block"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of “secure electronic account” and the Minister-specified manner for requesting mail delivery are not defined here.",
+          "where": "Other provisions or Minister-specified procedures outside this closure.",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Section 278.1 electronic filing mechanism referenced by the evidence rule is outside this block.",
+          "where": "ETA s. 278.1 / eta-import-goods dependency area.",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits deemed assessment date"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act fixes assessment date"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "tracks notice sent as required under Part IX and assessment date on sending"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "required notice-sending predicate is retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(11)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(11)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge captures assessment made on the day notice is sent"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-12",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes evidence in prosecution"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "covers Part IX offence prosecution, required document classes and purported filing/delivery/making/signing by accused or on their behalf"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "both prosecution and document-provenance conditions are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(12)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(12)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-12.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes admissibility and prima facie proof"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "preserves printout from s. 278.1, admissibility and proof absent contrary evidence"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "presentation/source condition and contrary-evidence qualifier are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(12.1)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(12.1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override edge; evidentiary qualifier is not an override relation"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 278.1 is expressly outside this block"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-13",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes evidence in proceedings"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "covers proceedings under Part IX and document classes/provenance"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "proceeding and purported document conditions are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(13)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(13)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "no in-block definition link required for this record"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-335-14",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention fits statutory evidentiary effect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act establishes evidence of affidavit statements"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "includes prosecution, officer affidavit, record examination and non-receipt of remittance for tax/net tax/penalty/interest"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "proceeding, oath and nonreceipt predicates are retained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "no amount in 335(14)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "no calculation in 335(14)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "no override edge is stated"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "tax, net tax and Receiver General are external s. 123(1) definitions"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "aggregate": {
+    "fieldVerdicts": {
+      "ok": 180,
+      "contestable": 4,
+      "wrong": 0,
+      "missing": 0
+    },
+    "defectsByField": {
+      "statement": {
+        "contestable": 2
+      },
+      "conditions": {
+        "contestable": 2
+      }
+    },
+    "defectsByClass": {
+      "bilingual scope divergence": 2
+    },
+    "priorRunDisagreements": "none identified in registry summary; prior raw verdicts were not available in the packet. This run agrees with registry-recorded fixed result for ETA-335-12.1; this is not counted as a disagreement.",
+    "layer6Adjudication": "Both statements and corresponding conditions for ETA-335-8 and ETA-335-8.1 remain contestable: EN says “over the name in writing”; FR says “au nom ou sous l’autorité”. The French may extend scope to documents made under an official’s authority.",
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ]
+  }
+}

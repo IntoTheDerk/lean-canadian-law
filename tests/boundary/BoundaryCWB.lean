@@ -333,4 +333,3 @@ theorem boundary_CWB_122_7_3c_51 : amountEq (evalExpr [("wi", ⟨521970, 1⟩), 
 -- CWB-122.72-1 (122.72(1)): 2 cases
 theorem boundary_CWB_122_72_1_0 : amountEq (evalExpr [("prev", ⟨0, 1⟩)] (rule_CWB_122_72_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_CWB_122_72_1_1 : amountEq (evalExpr [("prev", ⟨100000, 1⟩)] (rule_CWB_122_72_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 3⟩ = true := by decide
-

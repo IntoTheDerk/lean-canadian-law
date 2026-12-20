@@ -252,6 +252,20 @@ def _ctxtxt(e):
     rec(e)
     return " ".join(" ".join(parts).split())
 
+def repeal_only(text):
+    # A live section can start with a repealed subsection.
+    return bool(re.fullmatch(r"\[(?:Repealed|Abrogé(?:e|s|es)?)\b[^\]]*\]", text.strip(), re.I))
+
+
+def historical_difference(en, fr, side, label):
+    if en["repealed"] != fr["repealed"]:
+        return False  # conflicting source status requires review
+    if en["repealed"]:
+        return True
+    matches = [s for s in side["sections"] if canon_label(s["label"]) == label]
+    return bool(matches) and all(s["repealOnly"] for s in matches)
+
+
 def parse_file(path, lang=None):
     root = ET.parse(path).getroot()
     chapter = ""
@@ -461,7 +475,8 @@ def parse_file(path, lang=None):
                 eff_ctx = sched_state["base"] + (
                     f"p{sched_state['part']}" if sched_state["mode"]
                     else "")
-            rec = {"ctx": eff_ctx, "label": lab, "subs": subs, "t": tomb}
+            rec = {"ctx": eff_ctx, "label": lab, "subs": subs, "t": tomb,
+                   "repealOnly": repeal_only(body_txt)}
             if in_block:
                 block_sections.append(rec)
             elif in_quoted:
@@ -563,8 +578,9 @@ def parse_file(path, lang=None):
             for i, c in enumerate(cons):
                 expanded.append({"ctx": s["ctx"], "label": c,
                                  "subs": s["subs"] if i == 0 else [],
-                                 "t": s.get("t", 0)})
+                                 "t": s.get("t", 0), "repealOnly": s["repealOnly"]})
     return {"chapter": chapter, "title": title, "sections": expanded,
+            "repealed": root.find("Repealed") is not None,
             "defs": defs, "internalRefs": internal, "externalRefs": external,
             "defRefs": defrefs, "blockSections": block_sections,
             "blockRefs": block_refs, "tableRefs": table_refs,
@@ -1271,6 +1287,7 @@ def emit(cache, outdir, only=None):
                   .replace(", ch. ", ", c. ").replace(" art. ", " s. ")
                   .replace("C.P. ", "P.C. ").replace("–", "-"))
     div_rows = []
+    history_rows = []
     for kind in ("acts", "regs"):
         en = {pairkey(r["chapter"]): r for r in groups[f"en-{kind}"]}
         fr = {pairkey(r["chapter"]): r for r in groups[f"fr-{kind}"]}
@@ -1297,7 +1314,8 @@ def emit(cache, outdir, only=None):
                   for s in b["sections"]}
             if ca == cb:
                 if sa != sb:
-                    div_rows.append([kind, k, "schedule numbering "
+                    target = history_rows if a["repealed"] and b["repealed"] else div_rows
+                    target.append([kind, k, "schedule numbering "
                                      "differs between versions", "", ""])
             else:
                 ctx_of_a, ctx_of_b = {}, {}
@@ -1306,10 +1324,12 @@ def emit(cache, outdir, only=None):
                 for s in b["sections"]:
                     ctx_of_b.setdefault(canon_label(s["label"]), s["ctx"])
                 for lab in sorted((ca - cb).elements()):
-                    div_rows.append([kind, k, "section only in English",
+                    target = history_rows if historical_difference(a, b, a, lab) else div_rows
+                    target.append([kind, k, "section only in English",
                                      f"{ctx_of_a[lab]}:{lab}", ""])
                 for lab in sorted((cb - ca).elements()):
-                    div_rows.append([kind, k, "section only in French",
+                    target = history_rows if historical_difference(a, b, b, lab) else div_rows
+                    target.append([kind, k, "section only in French",
                                      "", f"{ctx_of_b[lab]}:{lab}"])
             ra = {r[1] for r in a["internalRefs"]}
             rb = {r[1] for r in b["internalRefs"]}
@@ -1325,6 +1345,7 @@ def emit(cache, outdir, only=None):
                 if r[2].startswith("internal ref target")]
     div_rows = [r for r in div_rows
                 if not r[2].startswith("internal ref target")]
+    results["historicalDifferences"] = len(history_rows)
     results["divergences"] = len(div_rows)
     results["taggingGaps"] = len(gap_rows)
     results["shards"] = len(shard_files)
@@ -1343,6 +1364,10 @@ def emit(cache, outdir, only=None):
     with open(os.path.join(outdir, "results", "duplicates.csv"), "w") as f:
         f.write("group,chapter,designation\n")
         for r in dup_rows:
+            f.write(",".join('"%s"' % x.replace('"', '""') for x in r) + "\n")
+    with open(os.path.join(outdir, "results", "historical-differences.csv"), "w") as f:
+        f.write("kind,chapter,divergence,english,french\n")
+        for r in history_rows:
             f.write(",".join('"%s"' % x.replace('"', '""') for x in r) + "\n")
     with open(os.path.join(outdir, "results", "divergences.csv"), "w") as f:
         f.write("kind,chapter,divergence,english,french\n")
@@ -1491,6 +1516,10 @@ def main():
         if cache is None:
             with open(a.cache) as f:
                 cache = json.load(f)
+            # Old caches omit instrument repeal metadata. Re-read the XML
+            # instead of silently counting historical entries as current.
+            if any("repealed" not in record for group in cache.values() for record in group):
+                cache = collect(a.src)
         emit(cache, a.out, only=a.only)
 
 if __name__ == "__main__":

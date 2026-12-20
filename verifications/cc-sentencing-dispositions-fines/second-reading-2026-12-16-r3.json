@@ -1,0 +1,38 @@
+{
+  "scope": "Round 3 second reading, judged fresh: CC-734.3-READ, CC-734.4-3-a, CC-734.4-3-b, CC-734.8-1, CC-734.8-3-a, CC-734.8-3-b (Criminal Code ss. 734.3, 734.4(3), 734.8(1) and 734.8(3)), all 9 fields each, against the English and French texts and the rule-shape contract.",
+  "rules_judged": 6,
+  "fields_judged": 54,
+  "findings": [
+    {
+      "id": "CC-734.3-READ",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "In English two more in-block provisions refer to an order: s. 734(6) ('if the court making the order ... so directs', rule CC-734-6) and s. 734.6(2) ('An order that is entered as a judgment under this section', rule CC-734.6-2). Neither carries a deeming edge, though s. 734.3 reaches references in ss. 734 and 734.6 (pattern 55). The French enacted text has no reference to an order in either place: s. 734(6) reads 'Le tribunal peut ordonner que ...' and s. 734.6(2) reads 'L'inscription vaut jugement exécutoire ...' (the word 'ordonnance' appears only in the (2) marginal note, which is not enacted). So leaving them out matches the shared, narrower meaning. Related point: in French, s. 734.6(1) refers only to 'l'ordonnance de confiscation' (the fine is filed as 'le jugement infligeant l'amende'), so the edges to 734.6(1)(c) and (d) rest in French on the forfeiture order alone. The nine edges that are present are correct: each words string is verbatim and each target refers to an order in both languages.",
+      "suggested_fix": "Keep the edges as they are, and record in the block's verification record that ss. 734(6) and 734.6(2) are left out because the French has no reference to an order there, and that the French s. 734.6(1) names only the forfeiture order. If the maintainers prefer to follow the English reference, add deeming edges to 734(6) and 734.6(2) with the same words."
+    },
+    {
+      "id": "CC-734.8-1",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "conditions is []. The provision attaches a scope limit, 'In this section' / 'Au présent article', and the rule's typed formula (fine + committalCosts) holds only within s. 734.8. The statement records the scope ('In s. 734.8, penalty means ...'), and the block treats definitions the same way (CC-734-3 also has empty conditions with its scope in the statement). Error pattern 42, though, lists 'for the purposes of this section' / 'Pour l'application du présent article' scope limits as content that conditions should record explicitly.",
+      "suggested_fix": "Add the condition \"the term 'penalty' is used in s. 734.8\" (and do the same on CC-734-3 for its 'this section and sections 734.1 to 737' scope, if the block adopts the pattern 42 reading)."
+    },
+    {
+      "id": "CC-734.8-3-a",
+      "field": "amounts",
+      "verdict": "defensible",
+      "reason": "The value 1 is right ('one day' / 'un nombre entier de jours'). By the packet's convention the unit is the label text after the last comma, and here that text is 'number', while the provision prints the unit as day. The label's 'in days' wording makes the meaning clear, so this is not wrong, but the unit field does not match the unit as printed.",
+      "suggested_fix": "Relabel as \"minimum reduction of sentence a part payment after committal must secure, days\" (value 1/1), unless the house checker needs 'number' for amounts written in words."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 734.8(3): the English second limb ('and no part payment shall be accepted until any fee that is payable in respect of the warrant or its execution has been paid') is not limited in time. The French is one sentence that puts the fee condition inside the post-execution prohibition ('ne peut être acceptée après l'exécution du mandat d'incarcération, à moins qu'elle ne soit suffisante ... et que les frais afférents au mandat ou à son exécution n'aient été acquittés'). CC-734.8-3-b correctly encodes the shared, narrower meaning (after execution only) without commenting on it in the statement. Record the divergence in the verification record.",
+    "s. 734.8(3): the English 'one day, or a whole number multiple of one day' and the French 'un nombre entier de jours' have the same meaning. CC-734.8-3-a reads the same in both languages.",
+    "s. 734.8(1)(a): the English says 'the fine' (singular) and the French says 'les amendes' (plural). The formula variable 'fine' takes the shared meaning (the fine in default). A minor divergence that is worth recording.",
+    "s. 734.8(1)(b): where the English says 'the defaulter', the French says 'la personne en défaut de paiement d'une amende', which is the s. 734(3) defined term. This supports CC-734.8-1's link to CC-734-3, which is within that definition's scope (ss. 734.1 to 737).",
+    "s. 734.4(3) chapeau: the English says 'the law under which a fine or forfeiture is imposed or under which proceedings are taken in which an amount ... is forfeited'. The French says 'la loi qui prévoit une amende, une confiscation ou la confiscation de sommes ... dans le cadre d'une poursuite'. The substance is the same, and the conditions of CC-734.4-3-a and -3-b read correctly in both languages. Paragraph (a) in French says 'de la province' and the English says 'of a province'. Both point to the province whose proceeds are directed.",
+    "s. 734.3: the French 'la mention d'une ordonnance ... vaut mention de l'ordonnance modifiée' matches the English read-in. Its effect in French reaches fewer provisions (see the CC-734.3-READ overrides finding)."
+  ],
+  "summary": "6 rules and 54 fields judged. 0 wrong, 3 defensible, 51 right. All quotes and edge words are verbatim, and none crosses a marginal note. The kinds are right: definition with actor 'the Act' for the read-in rule and the penalty definition, power for both s. 734.4(3) directions, and prohibition for both s. 734.8(3) limbs. The s. 734.8(1) formula add(fine, committalCosts) is right, and no floor is needed. The penalty and default-of-payment links are used, and each sits inside its definition's scope. Defensible: CC-734.3-READ leaves out deeming edges to 734(6) and 734.6(2), which refer to an order only in English (record this in the verification record). CC-734.8-1 keeps its 'In this section' scope only in the statement (pattern 42). The CC-734.8-3-a amount's unit reads 'number' rather than days. No coverage gaps in scope."
+}
