@@ -1,5 +1,7 @@
 # Corrections to the first published numbers
 
+[Subsequent dated audit corrections and legislative events](docs/law-events.json)
+
 Dec 8, 2026.
 
 The first version of this repository published headline numbers

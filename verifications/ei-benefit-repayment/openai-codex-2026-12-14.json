@@ -1,0 +1,959 @@
+{
+  "run": {
+    "agentRole": "independent cross-family lawyer agent; Layer 4 cross-family judge",
+    "modelFamilyVersion": "OpenAI Codex, GPT-6",
+    "date": "2026-12-14",
+    "jurisdiction": "Federal (Canada)",
+    "block": "ei-benefit-repayment",
+    "statementHash": "stmt-55cbac08 (registry notes; block brief currently says stmt-5d123c67)",
+    "sourceVersion": "Employment Insurance Act (E-5.6), EN and FR Justice Canada laws-lois-xml snapshot 855cdfc6; lims:pit-date 2026-06-18, lims:current-date 2026-06-21",
+    "packet": "verifications/ei-benefit-repayment/openai-codex-2026-12-14-packets.json"
+  },
+  "mechanical": {
+    "blockChecker": "22 rules, 9 override edges (2 encoded, 7 unencoded), 26 definition links, 1 formula; all quote, override-words, section, defLink, amount, formula and golden-value checks pass",
+    "goldens": "python3 tools/check_golden.py --committed-only passed",
+    "counts": "python3 tools/check_counts.py passed",
+    "accounting": "14 items reported; all 14 exact substring matches are expressly adjudicated in the ei-benefit-repayment main registry note (Income Tax Act / return of income, regular benefits, benefit repayment, and person in the s.149 read-as text). No unexplained item.",
+    "comparators": "1 formula rule, 0 unaccounted items (EN and FR)",
+    "boundary": "2 generated theorems over 1 formula rule; lake env lean on generated suite exited 0",
+    "sliceLean": "lake env lean CaLaw/Rules/EiBenefitRepayment.lean exited 0"
+  },
+  "summary": {
+    "scope": "22 of 22 rules; 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), reviewed against the full English and French statutory provisions and block packet",
+    "fieldCounts": {
+      "ok": 165,
+      "wrong": 6,
+      "missing": 1,
+      "contestable": 4
+    },
+    "findings": [
+      {
+        "rule": "EIA-145-1",
+        "field": "conditions",
+        "verdict": "contestable",
+        "basis": "“other than special benefits and benefits under Part VII.1” is recorded through the statement/formula input, while conditions only records the income threshold."
+      },
+      {
+        "rule": "EIA-145-2",
+        "field": "actor",
+        "verdict": "contestable",
+        "basis": "The exemption applies “in respect of a claimant who was paid regular benefits”; actor convention for the beneficiary of an exemption is unresolved."
+      },
+      {
+        "rule": "EIA-145-2",
+        "field": "defLinks",
+        "verdict": "wrong",
+        "basis": "EIA-145-3 says benefits “shall not be taken into account when applying subsection (2)”; it is an operational exception, not a defined term."
+      },
+      {
+        "rule": "EIA-145-3",
+        "field": "overrides",
+        "verdict": "missing",
+        "basis": "“shall not be taken into account when applying subsection (2)” calls for an exception edge to EIA-145-2."
+      },
+      {
+        "rule": "EIA-145-4-A",
+        "field": "kind",
+        "verdict": "wrong",
+        "basis": "“A repayment must be made … within six months after the day of death” imposes a duty, not a definition."
+      },
+      {
+        "rule": "EIA-145-4-A",
+        "field": "actor",
+        "verdict": "wrong",
+        "basis": "“A repayment must be made” places the obligation on the person responsible for paying, not the Act."
+      },
+      {
+        "rule": "EIA-145-4-B",
+        "field": "kind",
+        "verdict": "wrong",
+        "basis": "“A repayment must be made … on or before April 30 in the next year” imposes a duty, not a definition."
+      },
+      {
+        "rule": "EIA-145-4-B",
+        "field": "actor",
+        "verdict": "wrong",
+        "basis": "“A repayment must be made” places the obligation on the person responsible for paying, not the Act."
+      },
+      {
+        "rule": "EIA-146-B",
+        "field": "actor",
+        "verdict": "wrong",
+        "basis": "The text assigns filing “by that claimant or, if for any reason the claimant is unable … by their guardian, curator, tutor, committee or other legal representative”."
+      },
+      {
+        "rule": "EIA-149",
+        "field": "overrides",
+        "verdict": "contestable",
+        "basis": "The incorporation applies “except” named ITA provisions; the five substitutions are edged, but excluded external provisions are not."
+      },
+      {
+        "rule": "EIA-150",
+        "field": "kind",
+        "verdict": "contestable",
+        "basis": "Amounts “are debts due” and “recoverable in the Federal Court or any other court of competent jurisdiction” combines legal status and enforcement."
+      }
+    ],
+    "bilingual": "All 22 provisions read in English and French. Core repayment thresholds, exclusions, deadlines, return duties, read-as substitutions, confidentiality exception and regulations materially agree. French s.148 uses ‘est chargé de l’application’ where English says ‘administer and enforce’; application is the common core and no material rule defect is assigned from this difference.",
+    "gapCalls": [
+      {
+        "what": "Income Tax Act s.248(1) definition of person and taxation year, filing-due date; ITA income computation and provisions imported by ss.144, 149–151.",
+        "where": "Employment Insurance Act ss.144, 146, 149–151 refer externally to the ITA.",
+        "limits": "definition statements, return deadline, imported administration, penalties, recovery, confidentiality rules"
+      },
+      {
+        "what": "Claimant and regular benefits definitions; maximum yearly insurable earnings; Part VII.1 benefit scope; s.43 overpayment rules.",
+        "where": "EIA s.2(1), s.4, Part VII.1, s.43, plus dependent block ei-premiums-earnings / ei-self-employed-fishing.",
+        "limits": "eligibility and formula inputs, exception counting, excluded benefit classes"
+      },
+      {
+        "what": "Meaning of ‘with such modifications as the circumstances require’ across each incorporated ITA provision.",
+        "where": "EIA s.149 and imported ITA provisions.",
+        "limits": "scope and operation of EIA-149 and downstream ITA provisions"
+      },
+      {
+        "what": "Ministerial authority to approve return form/information and require a third party to file by notice, which may be distinct powers from the encoded filing duties.",
+        "where": "EIA s.146 chapeau and paragraph (c).",
+        "limits": "possible separate power rules and authority to prescribe return contents / direct a filer"
+      },
+      {
+        "what": "Crown recovery enforcement may constitute a separate power norm in addition to debt status.",
+        "where": "EIA s.150: “recoverable in the Federal Court or any other court of competent jurisdiction or in any other manner provided by the Income Tax Act”.",
+        "limits": "classification and distinct recovery power for EIA-150"
+      },
+      {
+        "what": "Regulations made under s.152 and prose-only conditions are outside typed machinery; conditions are marked prose debt under Design Plan v2.",
+        "where": "EIA s.152; conditional rules throughout Part VII.",
+        "limits": "subordinate law details and machine-checkable condition semantics"
+      }
+    ],
+    "escalations": [],
+    "guidanceNotes": [],
+    "notChecked": [
+      "French version: read in parallel for all provisions; no independent French legal interpretation beyond shared-meaning comparison.",
+      "case law: not checked; no case extracts were in the packet.",
+      "guidance divergence: no administrative guidance consulted.",
+      "provisions outside the closure: ITA provisions and EIA provisions listed in gapCalls were not independently packeted or interpreted.",
+      "versions after the pinned date: not checked (pinned point-in-time date 2026-06-18)."
+    ],
+    "disagreementsWithPriorRun": "No substantive disagreement with the recorded Gemini cross-family run. The field-level findings independently align: EIA-145-1 conditions, EIA-145-2 actor/defLinks, EIA-145-3 override, EIA-145-4-A/B kinds and actors, EIA-146-B actor, EIA-149 overrides, and EIA-150 kind.",
+    "gapsCount": 6,
+    "statutoryIntersections": "No CBCA or provincial Securities Acts intersection identified."
+  },
+  "rules": [
+    {
+      "rule": "EIA-144-BR",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 144 defines benefit repayment as an amount determined under s.145; ‘means an amount determined under section 145’ is definitional."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision fixes a term; the rule-shape convention assigns definitions to ‘the Act’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "‘an amount determined under section 145’ is captured without enlarging it."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition has no conditional limb."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision refers to a separately encoded determination and states no typed arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words occur in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term requiring a link is used."
+        }
+      }
+    },
+    {
+      "rule": "EIA-144-BENEFITS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘benefits means’ is a definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule defines a statutory term; ‘the Act’ follows the rule-shape convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "‘under this Act, read without reference to this Part’ is accurately stated; French ‘compte non tenu de la présente partie’ agrees."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition is not conditional."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is prescribed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘read without reference’ defines the benefits base; no separate target rule in this block is displaced."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No linked term is necessary to state this scoped definition."
+        }
+      }
+    },
+    {
+      "rule": "EIA-144-INCOME",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection fixes the income measure; computation provisions are definitions under the rule-shape convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule defines a measure and correctly uses ‘the Act’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries the ‘would be their income’ counterfactual and all three exclusions: ITA 60(v.1),(w),(y),(z), s.79 gain and 56(1)(q.1)/56(6); French text agrees."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The exclusions are computation assumptions introduced by ‘if no amount were’, not triggers for applying the definition; conditions is properly empty."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The cited paragraph and subsection numbers are carried in the statement; there are no dollar amounts or rates."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The rule expressly identifies the ITA computation as a gap and does not invent an arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The ‘if no amount were’ exclusions shape the income computation and do not state an override edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "EIA-144-PERSON is linked for ‘a person’; the remaining ITA concepts are expressly named gaps."
+        }
+      }
+    },
+    {
+      "rule": "EIA-144-MINISTER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Minister means’ is definitional."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition actor is correctly ‘the Act’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "‘Minister of National Revenue’ matches the text; Part VII scope is stated and avoids the Act-wide Minister default. French agrees."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is attached."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No linked definition is needed."
+        }
+      }
+    },
+    {
+      "rule": "EIA-144-PERSON",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection assigns the ITA s.248(1) meaning to ‘person’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This is a definition and uses ‘the Act’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The cross-reference to ITA s.248(1) is explicit; the external definition is named as a gap. French ‘au sens du paragraphe 248(1)’ agrees."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No displacement or deeming edge occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The defined meaning is external to this block, so no in-block defLink applies."
+        }
+      }
+    },
+    {
+      "rule": "EIA-144-TY",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines taxation year by reference to the ITA."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition actor is correctly ‘the Act’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the ITA cross-reference and identifies it as a gap; French ‘au sens de la Loi de l’impôt sur le revenu’ agrees."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition occurs."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The definition points outside this block; no in-block link is required."
+        }
+      }
+    },
+    {
+      "rule": "EIA-145-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘the claimant shall repay’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statutory subject is ‘the claimant’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The threshold, 30% lesser-of structure, both bases and benefit exclusions are all carried; the formula names each input and the gap in s.4 earnings. EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The provision excludes from the counted benefits “special benefits and benefits under Part VII.1”. The statement and totalBenefitsCounted input encode that limitation, but conditions contains only the income threshold despite rule-shape directing carve-outs into conditions; whether the opaque formula input adequately carries this inline carve-out is contestable."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 1.25 multiplier and 30% rate are recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Thirty percent of the lesser of counted benefits and income excess over 1.25 times maximum earnings matches both statutory branches."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception is carried by EIA-145-2; no separate override language appears in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Income, taxation year and benefits definitions in s.144 are linked; maximum yearly insurable earnings is named as the s.4 gap."
+        }
+      }
+    },
+    {
+      "rule": "EIA-145-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Subsection (1) does not apply’ states an exemption."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The exemption applies to “a claimant who was paid regular benefits”. The Act is the rule bearer under the convention used here, but the claimant class is the beneficiary of the exemption and rule-shape does not settle actor treatment for exemptions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the claimant, under-one-week count and ten-year lookback; exclusion of pre-June 30, 1996 weeks and repayment-neutral count are separately represented by ss.145(3),(5)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The claimant must have been paid regular benefits for less than one week in the ten years before the relevant taxation year; this states the full gate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The one-week comparator and ten-year period are recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The exemption is not arithmetic."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge points from subsection (2) to subsection (1), matching ‘does not apply’."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "EIA-145-3 is not the definition of a term: its text says regular benefits “shall not be taken into account when applying subsection (2)”. This operational exclusion belongs as an exception edge on EIA-145-3 pointing to EIA-145-2, not as a definition link from EIA-145-2."
+        }
+      }
+    },
+    {
+      "rule": "EIA-145-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This paragraph supplies a counting rule for regular benefits when applying s.145(2), appropriately treated as a definitional/computational rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "It defines how a count is made; ‘the Act’ follows the convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Benefits for weeks beginning before June 30, 1996 are excluded from the s.145(2) count; French has the same temporal cutoff."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The pre-June 30, 1996 week criterion is preserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The date appears in the statement and the provision has no dollar/rate amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A count exclusion is not a typed arithmetic formula here."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The rule’s own text states regular benefits “shall not be taken into account when applying subsection (2)”. That express exclusion should be represented by an exception edge on this rule targeting s.145(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition of regular benefits exists; it is named as an s.2(1) gap."
+        }
+      }
+    },
+    {
+      "rule": "EIA-145-4-A",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The statutory text says ‘A repayment must be made … within six months after the day of death’; this is a repayment duty, not a definition."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The same words, ‘A repayment must be made’, impose the obligation on the person owing the repayment, not ‘the Act’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The death window and six-month deadline match subsection 145(4)(a); the French uses the same window and six months after death."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The text's trigger is death ‘after October in the year and before May in the next year’; that exact month-level window is retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The six-month deadline is recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A time-to-pay deadline is not a typed arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term requires linkage for this timing rule."
+        }
+      }
+    },
+    {
+      "rule": "EIA-145-4-B",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The statutory text says ‘A repayment must be made … on or before April 30 in the next year’; this is a repayment duty, not a definition."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The words ‘A repayment must be made’ place the duty on the person liable for repayment, not ‘the Act’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the April 30 deadline in the year after the taxation year; French says no later than April 30 of the following year."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "‘In any other case’ is represented as the complement of the death window in paragraph (a)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The April 30 date is stated; no numeric amount/rate field is needed for this calendar deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link is required."
+        }
+      }
+    },
+    {
+      "rule": "EIA-145-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision is an interpretive ‘for greater certainty’ rule preserving the s.145(2) count."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "It states a statutory counting effect, not an obligation borne by a person; ‘the Act’ is consistent with the convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Repayments do not affect the count of regular benefits; parenthetical explanation is faithful to that result."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule has no further triggering condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The forGreaterCertainty edge to s.145(2) matches ‘For greater certainty’ and the named target."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked benefit-repayment term is defined in EIA-144-BR."
+        }
+      }
+    },
+    {
+      "rule": "EIA-146-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The return ‘shall … be filed’ is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Paragraph (a) says the return is filed ‘by the claimant’s legal representative’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Return form/information, inclusion in the Part I return, no notice or demand, death window and six-month filing deadline are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both required repayment and death after October 31/before May 1 appear as conditions, tracking the chapeau and paragraph (a)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Six months after death is recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The return duty is not a formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The repayment, taxation year and Minister terms are linked to s.144 definitions."
+        }
+      }
+    },
+    {
+      "rule": "EIA-146-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The return ‘shall … be filed’ is a duty."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Paragraph 146(b) assigns filing “by that claimant or, if for any reason the claimant is unable to file the return, by their guardian, curator, tutor, committee or other legal representative”. Actor “the claimant” omits the alternate statutory duty-bearers."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures the ordinary claimant and alternate filer, filing-due date, return form/content, and Part I return relationship; the opening chapeau is cited through the sibling rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Required repayment, paragraph (a) not applying, and inability for an alternate filer preserve the statutory branches."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The filing-due date is a cross-referenced ITA deadline, not an omitted dollar/rate amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No displacement or deeming occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked s.144 definitions are used; ‘return of income’ and ‘Income Tax Act’ are not uses of the s.144 income definition."
+        }
+      }
+    },
+    {
+      "rule": "EIA-146-C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A person required by notice ‘to file the return’ bears a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule identifies the person named in the Minister’s written notice."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the failure to file, written notice, reasonable time specified and required return; the shared chapeau is referenced."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The claimant/legal representative non-filing and written Minister notice prerequisites are explicit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The notice specifies a reasonable period; no numeric amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The repayment, year, Minister and person terms link to their s.144 definitions."
+        }
+      }
+    },
+    {
+      "rule": "EIA-147",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘shall … estimate’ imposes a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statutory subjects are every claimant or other person required by s.146 to file."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The estimate is of the amount of benefit repayment payable by them and is made in the return."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The s.146 filing duty is the express trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is specified; the estimated amount is an output, not a fixed statutory constant."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is prescribed for the estimate in s.147."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Benefit repayment and person are linked to the s.144 definitions."
+        }
+      }
+    },
+    {
+      "rule": "EIA-148",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister is assigned administration/enforcement responsibility."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the statutory subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "English says administer and enforce; French says ‘est chargé de l’application’. Administration is explicit and enforcement is consistent with the shared function; this difference does not alter the encoded scope."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is attached."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s.144 Minister definition is linked."
+        }
+      }
+    },
+    {
+      "rule": "EIA-149",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Rule-shape expressly treats application/scope provisions as definition-kind; the provision makes listed ITA provisions apply with adaptations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This is an application rule of the Act, rather than a duty borne by a person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The listed provisions, exclusions, four substitutions and s.163(2)(a) replacement are represented; French confirms the same list and substitutions, with ‘est remplacé par’ for paragraph (e)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditional trigger is stated; ‘with such modifications as circumstances require’ is preserved in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The incorporated ITA provisions and exclusions are enumerated; no monetary amount is prescribed here."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The s.163(2)(a) base is carried as the read-as replacement text, not a typed formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Section 149 applies provisions “except” ITA s.152(1.1)–(1.3),(6) and paragraph 160(1)(d). Five read-as substitutions are represented, but it is contestable whether these express incorporation carve-outs also need exception edges to the excluded external provisions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Benefit repayment is linked; apparent ‘income’, ‘benefits’ and ‘person’ matches are in Income Tax Act / return wording and the ITA read-as quotation, not uses of the Part VII definitions."
+        }
+      }
+    },
+    {
+      "rule": "EIA-150",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Section 150 says amounts “are debts due to Her Majesty” and are “recoverable in the Federal Court or any other court of competent jurisdiction or in any other manner provided by the Income Tax Act”. Definition captures debt status, while recoverability also has an enforcement-power character; the single definition kind leaves that mixed norm unresolved."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "It describes amounts payable and their legal status rather than imposing a new duty on the Act; ‘the Act’ follows the convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All benefit repayments, interest, penalties and other amounts, the Crown creditor, Federal Court/competent court and other ITA recovery manner are included; French agrees."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision has no additional triggering condition beyond amounts payable by a claimant under Part VII and applied ITA provisions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘as they apply for the purposes of this Part’ identifies scope and does not state a displacement edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Benefit repayment is linked; ‘Income Tax Act’ and ‘return of income’ substrings do not invoke the Part VII income definition."
+        }
+      }
+    },
+    {
+      "rule": "EIA-151-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘may communicate, or allow to be communicated’ confers permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the authorized actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The notwithstanding clause, recipient, information obtained under the ITA, and necessity for Part VII/s.43 administration and enforcement are all stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All express prerequisites—source of information, necessity and recipient class—are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 241(1) and s.43 references are preserved; no monetary amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding edge points to ITA s.241(1), matching the opening words; target is correctly outside the block."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Minister and person terms are linked to s.144; Commission comes from the dependent block/closure."
+        }
+      }
+    },
+    {
+      "rule": "EIA-151-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection specifies legal status of an authorized person for specified information, represented as a definitional rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "It declares status by operation of law; ‘the Act’ is consistent with the definition convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures the official/authorized-person status and subjection to ITA ss.239(2.2), 241(1),(2); French expressly says ‘est réputée être’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both information obtained under subsection (1) and Commission authorization are present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The relevant subsection and statutory references are identified; no dollar amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge matches the French express deeming and English ‘is an official’; ‘is subject to’ applies external statutory duties, not a displacement edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person is linked to its s.144 meaning; the official-person and confidentiality rules are external ITA gaps."
+        }
+      }
+    },
+    {
+      "rule": "EIA-152",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘may … make regulations’ is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly empowered; the s.144 Minister definition is linked."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both prescribing matters prescribed by Part VII and general purpose/provision regulations are included; French agrees."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval by the Governor in Council is the express condition to exercising the power."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount occurs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override occurs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Minister term is linked to EIA-144-MINISTER."
+        }
+      }
+    }
+  ]
+}

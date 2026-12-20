@@ -1,0 +1,1262 @@
+{
+ "run": {
+  "role": "lawyer agent, independent verification run (judge only; no fixes, no drafting)",
+  "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is recorded in the block's registry entry (OpenAI Codex GPT-6 family), but because this runner's family is undeclared, whether it differs from the drafter's cannot be established, so the run is filed as second-reading, not cross-family-judge.",
+  "modelFamily": "unknown (Grok Bot)",
+  "model": "unknown",
+  "date": "2026-12-19",
+  "block": "cc-attendance-process-a",
+  "statementHash": "stmt-bb984339 (as recorded in the registry entry and claim issue #1221; not recomputed)",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "repoCommitJudged": "upstream main beec0fc61915d3dcb0bf842826267a4b549facd6; results/cc-attendance-process-a-rules.json last changed in 8e92c339b (Add Criminal Code attendance process rules child)",
+  "packets": "Assembled from results/cc-attendance-process-a-rules.json and tools/rules_cc-attendance-process-a.py, against the full English and French text of ss. 697 to 703.2 extracted from the pinned XML (eng/acts/C-46.xml, fra/lois/C-46.xml), plus docs/error-patterns.md.",
+  "relationToEarlierRuns": "The registry records two earlier same-family readings bundled with PR #1523 (blind-second-reading.json and openai-codex-2026-12-17.json). Neither raw verdict JSON was opened until after every verdict in perRule was written and frozen (blind verdicts sha256 63fc8adff3590afb0b344b6793f1683a4223321ec0e1430355b166828abba3fd).",
+  "applicability": "ss. 697 to 703.2 are in force in the pinned consolidation; s. 701(3) is repealed (2008, c. 18, s. 32) and omitted."
+ },
+ "mechanical": {
+  "tools/rules_cc-attendance-process-a.py": "cc-attendance-process-a: 22 rules, 9 override edges; all quote, override-words and section checks pass",
+  "tools/accounting.py": "accounting: 22 rules, 0 unaccounted items",
+  "tools/comparators.py": "comparator accounting: 0 formula rules, 0 unaccounted items",
+  "tools/check_golden.py --committed-only": "GOLDEN CHECK PASSED (committed-only)",
+  "tools/check_counts.py": "COUNTS CHECK PASSED",
+  "tools/check_design_rules.py": "0 errors",
+  "tools/test_law_history.py": "Ran 4 tests: OK",
+  "tests/test_semantic_*.py": "all 6 suites exited 0",
+  "tools/regenerate-check.sh": "PASS (exit 0)",
+  "lake build CaLaw": "Full-tree build not run (RAM limits on the shared box); left to GitHub Actions CI. This verification PR modifies no .lean file."
+ },
+ "accounting": {
+  "command": "python3 tools/accounting.py --rules results/cc-attendance-process-a-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+  "result": "accounting: 22 rules, 0 unaccounted items"
+ },
+ "totals": {
+  "rulesJudged": 22,
+  "rulesTotal": 22,
+  "fieldsJudged": 176,
+  "ok": 159,
+  "wrong": 3,
+  "contestable": 11,
+  "missing": 3,
+  "byField": {
+   "actor": {
+    "ok": 17,
+    "contestable": 2,
+    "wrong": 3
+   },
+   "amounts": {
+    "ok": 22
+   },
+   "conditions": {
+    "ok": 17,
+    "missing": 3,
+    "contestable": 2
+   },
+   "defLinks": {
+    "ok": 22
+   },
+   "formula": {
+    "ok": 22
+   },
+   "kind": {
+    "ok": 22
+   },
+   "overrides": {
+    "ok": 20,
+    "contestable": 2
+   },
+   "statement": {
+    "ok": 17,
+    "contestable": 5
+   }
+  },
+  "rulesRightOnEveryField": 9,
+  "rulesRightOnEveryFieldIds": [
+   "CC-697",
+   "CC-698-2",
+   "CC-699-4",
+   "CC-699-6",
+   "CC-699-7",
+   "CC-700-1",
+   "CC-701-1",
+   "CC-701-2",
+   "CC-703-2-ORG"
+  ]
+ },
+ "defects": [
+  {
+   "id": "D-1",
+   "rule": "CC-703-1",
+   "field": "actor",
+   "verdict": "wrong",
+   "summary": "Names 'a qualifying court-issued warrant' as actor on a permission rule ('may be executed anywhere in Canada'). A warrant cannot execute itself; the permission belongs to the peace officer or authorized person executing the warrant."
+  },
+  {
+   "id": "D-2",
+   "rule": "CC-703-2",
+   "field": "actor",
+   "verdict": "wrong",
+   "summary": "Names 'a justice- or provincial-court-judge-issued warrant' as actor on a permission rule ('may be executed anywhere in the province'). Same defect as D-1."
+  },
+  {
+   "id": "D-3",
+   "rule": "CC-703-1-SUMMONS",
+   "field": "actor",
+   "verdict": "wrong",
+   "summary": "Names 'the issuing authority' as actor on a permission rule ('A summons may be served anywhere in Canada'). The service permission belongs to the person serving the summons (cf. CC-703-2-ORG), not the authority that issued it."
+  },
+  {
+   "id": "D-4",
+   "rule": "CC-698-3",
+   "field": "conditions",
+   "verdict": "missing",
+   "summary": "Omits the prohibition trigger 'no subpoena has first been issued' ('unless a subpoena has first been issued' / 'que si une assignation a d’abord été lancée'), stating only 'Paragraph 698(2)(a) does not apply'."
+  },
+  {
+   "id": "D-5",
+   "rule": "CC-699-3",
+   "field": "conditions",
+   "verdict": "missing",
+   "summary": "Omits the carve-out 'except pursuant to an order of a judge of the court made on application by a party to the proceedings' ('sauf en conformité avec une ordonnance d’un juge du tribunal...'), stating only 'The subpoena is issued under paragraph 699(2)(b)'."
+  },
+  {
+   "id": "D-6",
+   "rule": "CC-700-2",
+   "field": "conditions",
+   "verdict": "missing",
+   "summary": "Omits the excuse carve-out 'unless he is excused by the presiding judge, justice or provincial court judge' ('à moins qu’elle n’en soit excusée...'), stating only 'The person is served with a subpoena issued under this Part'."
+  }
+ ],
+ "contestable": [
+  {
+   "rule": "CC-702-1, CC-702-2",
+   "field": "actor",
+   "summary": "Name inanimate instruments ('a qualifying court-issued subpoena', 'a justice-issued subpoena') as actors on definition/territorial-effect rules; CC-702-1's actor label also omits provincial court judges."
+  },
+  {
+   "rule": "CC-698-1, CC-699-5",
+   "field": "statement",
+   "summary": "Omit the statutory scope qualifiers 'in accordance with this Part' (s. 698(1)) and 'under this Part' (s. 699(5))."
+  },
+  {
+   "rule": "CC-699-1",
+   "field": "statement",
+   "summary": "Records the unresolved EN/FR divergence ('an appeal court' in EN vs omitted in FR), embeds Pattern 95 reviewer commentary in statement, and uses opaque 'For the listed courts and proceedings' omitting the Part XIX carve-out."
+  },
+  {
+   "rule": "CC-702-1, CC-703-2",
+   "field": "statement",
+   "summary": "Use opaque placeholders ('one of the listed courts', 'the specified provisions') instead of naming the statutory courts/subsections; CC-703-2 also omits 'Despite any other provision of this Act' from statement."
+  },
+  {
+   "rule": "CC-699-1, CC-699-2",
+   "field": "conditions",
+   "summary": "Use opaque self-references ('one of the courts listed in subsection 699(1)', 'a proceeding described in subsection 699(2)') omitting the enumerated lists, Part XIX exclusion, and in-province/out-of-province split."
+  },
+  {
+   "rule": "CC-698-3, CC-699-5.1",
+   "field": "overrides",
+   "summary": "Mark targets encoded in this very block ('paragraph 698(2)(a)' -> CC-698-2; 'subsections 699(1) to (5)' -> CC-699-1..5) with targetEncoded: false."
+  }
+ ],
+ "gapCalls": [
+  "s. 2 'person' / 'every one' (encoded elsewhere as CC-2-PERSON, outside block dependsOn)",
+  "s. 2 'court', 'provincial court judge', 'justice', 'superior court of criminal jurisdiction', 'court of appeal', 'court of criminal jurisdiction', 'appeal court' (named closure gaps; several encoded in other blocks outside dependsOn)",
+  "s. 2 'clerk of the court' (used in ss. 699(4), 699(5), 699(5.1); encoded in cc-jury-qualifications-empanelling as CC-2-CLERK, outside dependsOn)",
+  "s. 527 (prisoner attendance exception in s. 697, external to this child block)",
+  "s. 509(2) (service mechanics incorporated by reference in s. 701(1), external)",
+  "ss. 278.1 to 278.19 (therapeutic/third-party records production referenced in ss. 699(5.1) and 699(7), external)",
+  "s. 812 (definition of appeal court referenced in s. 703(1), external)",
+  "ss. 487.0551(2), 490.03121(3) and 705(3) (subjectTo limits in s. 703(2), external)"
+ ],
+ "escalations": [
+  "Unresolved EN/FR divergence in s. 699(1): English lists 'an appeal court' as a distinct category, whereas French lists only superior court of criminal jurisdiction, court of appeal, or court of criminal jurisdiction other than a provincial court judge acting under Part XIX."
+ ],
+ "guidanceNotes": [],
+ "bilingualNotes": [
+  "s. 699(1): EN includes 'an appeal court'; FR omits that separate category (unresolved divergence).",
+  "s. 699(3): EN specifies 'paragraph (2)(b)' while FR says 'du paragraphe (2)'; same operative effect.",
+  "s. 700(1): EN says 'at a time and place' while FR says 'aux date, heure et lieu'; same operative effect.",
+  "s. 702(1) and s. 703(1): both EN and FR include appeal court ('un tribunal siégeant en appel' / 'une cour d’appel au sens de l’article 812')."
+ ],
+ "bilingualPass": "All 22 rules checked against full English and French text of Criminal Code ss. 697 to 703.2 from the pinned Justice Canada XML.",
+ "bilingualSummary": "21 of 22 rules align across EN and FR; s. 699(1) (CC-699-1) has an unresolved EN/FR category divergence on 'an appeal court'.",
+ "perRule": {
+  "CC-697": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'Except where section 527 applies, this Part applies...' aligns with FR 'Sauf dans les cas où l’article 527 s’applique, la présente partie s’applique...'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-698-1": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Omits the statutory procedural qualifier 'in accordance with this Part' (FR 'conformément à la présente partie'), which bridges s. 698(1) to the issuance rules in s. 699."
+   },
+   "bilingual": "agree. EN 'material evidence' corresponds to FR 'preuve substantielle'; same scope and power.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-698-2": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN paragraphs (a)-(b) and Form 17 warrant authority align with FR alinéas a)-b) and formule 17.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-698-3": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "Omits the core prohibition trigger 'a subpoena has not first been issued' (EN 'unless a subpoena has first been issued'; FR 'que si une assignation a d’abord été lancée'). Condition 1 states only 'Paragraph 698(2)(a) does not apply', which would bar a Form 17 warrant under paragraph 698(2)(b) even after a subpoena was issued. Statement and quote carry the requirement."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "Exception edge targets 'paragraph 698(2)(a)' with targetEncoded: false, even though s. 698(2) is encoded directly above as CC-698-2 in this same block."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'Except where paragraph (2)(a) applies... unless a subpoena has first been issued' aligns with FR 'Sauf lorsque l’alinéa (2)a) s’applique... que si une assignation a d’abord été lancée'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-699-1": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "contestable",
+    "reason": "Opaque self-reference ('Attendance is required before one of the courts listed in subsection 699(1)') omits both the enumerated court categories and the express exclusion 'other than a provincial court judge acting under Part XIX' (FR 'autre qu’un juge de la cour provinciale agissant sous le régime de la partie XIX')."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Records the genuine unresolved EN/FR divergence ('an appeal court' listed in EN s. 699(1) but absent from FR art. 699(1)), embeds Pattern 95 reviewer commentary ('this bilingual divergence is unresolved') in the operative statement, and compresses the listed courts and the Part XIX provincial-court-judge exclusion to 'For the listed courts and proceedings'."
+   },
+   "bilingual": "diverge (unresolved). EN lists four court categories ('a superior court of criminal jurisdiction, a court of appeal, an appeal court or a court of criminal jurisdiction other than a provincial court judge acting under Part XIX'); FR lists three ('une cour supérieure de juridiction criminelle, une cour d’appel ou une cour de juridiction criminelle autre qu’un juge de la cour provinciale agissant sous le régime de la partie XIX'), omitting a separate 'appeal court' category.",
+   "gapCalls": [],
+   "escalations": [
+    "Unresolved EN/FR divergence on 'an appeal court' in s. 699(1)."
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-699-2": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "contestable",
+    "reason": "Opaque self-reference ('Attendance is required in a proceeding described in subsection 699(2)') omits the three qualifying proceedings (provincial court judge under Part XIX, summary conviction court under Part XXVII, proceedings over which a justice has jurisdiction) and the in-province vs out-of-province split in paragraphs (a) and (b)."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN paragraphs (a)-(b) align with FR alinéas a)-b).",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-699-3": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "Omits the statutory carve-out 'except pursuant to an order of a judge of the court made on application by a party to the proceedings' (FR 'sauf en conformité avec une ordonnance d’un juge du tribunal, rendue à la demande d’une partie à la procédure'). Condition 1 states only 'The subpoena is issued under paragraph 699(2)(b)'. Statement and quote carry the carve-out."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree (minor wording). EN specifies 'pursuant to paragraph (2)(b)' while FR says 'aux termes du paragraphe (2)'; identical effect because only (2)(b) involves a superior court of criminal jurisdiction.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-699-4": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'under the seal of the court and shall be signed by a judge of the court or by the clerk of the court' aligns with FR 'porte le sceau du tribunal et la signature d’un juge du tribunal ou du greffier du tribunal'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-699-5": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Omits the statutory scope limit 'under this Part' (FR 'en vertu de la présente partie'), which CC-699-4 retains."
+   },
+   "bilingual": "agree. EN and FR align identically on signature by justice, provincial court judge, or clerk of the court.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-699-5.1": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "Notwithstanding edge targets 'subsections 699(1) to (5)' with targetEncoded: false, even though all five subsections 699(1) through 699(5) are encoded in this same block (CC-699-1 to CC-699-5)."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'record or a therapeutic record' aligns with FR 'dossier ou un dossier thérapeutique'; both require issuance by a judge and signature by the judge ('sa signature') or clerk.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-699-6": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'Subject to subsection (7)... Form 16' aligns with FR 'Sous réserve du paragraphe (7)... formule 16'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-699-7": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'Form 16.1' aligns with FR 'formule 16.1' for s. 278.11 offences.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-700-1": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'at a time and place' corresponds to FR 'aux date, heure et lieu'; same operative obligation.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-700-2": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "Omits the statutory excuse carve-out 'unless he is excused by the presiding judge, justice or provincial court judge' (FR 'à moins qu’elle n’en soit excusée par le juge, le juge de paix ou le juge de la cour provinciale qui préside'). Condition 1 states only that the person is served with a subpoena under this Part. Statement and quote carry the excuse carve-out."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'unless he is excused by the presiding judge, justice or provincial court judge' aligns with FR 'à moins qu’elle n’en soit excusée par le juge, le juge de paix ou le juge de la cour provinciale qui préside'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-701-1": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'qualified in that province to serve civil process, in accordance with subsection 509(2)' aligns with FR 'habilitée par cette province à ce faire en matière civile, en conformité avec le paragraphe 509(2)'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-701-2": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'served personally' aligns with FR 'signifiée personnellement'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-702-1": {
+   "actor": {
+    "verdict": "contestable",
+    "reason": "Names an inanimate instrument ('a qualifying court-issued subpoena') as actor on a definition/legal-effect rule (where 'the Act' is standard), and 'court-issued' omits subpoenas issued by a provincial court judge."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Uses the opaque phrase 'one of the listed courts' instead of naming the four statutory court categories (superior court of criminal jurisdiction, court of appeal, appeal court, court of criminal jurisdiction)."
+   },
+   "bilingual": "agree. Both EN and FR list all five issuers (including EN 'an appeal court' / FR 'un tribunal siégeant en appel') and Canada-wide effect.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-702-2": {
+   "actor": {
+    "verdict": "contestable",
+    "reason": "Names an inanimate instrument ('a justice-issued subpoena') as actor on a definition/territorial-effect rule rather than 'the Act'."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'anywhere in the province in which it is issued' aligns with FR 'partout dans la province où elle est émise'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-703-1": {
+   "actor": {
+    "verdict": "wrong",
+    "reason": "Names an inanimate instrument ('a qualifying court-issued warrant') as actor on a permission rule ('may be executed anywhere in Canada'). A warrant cannot execute itself; the permission belongs to the peace officer or authorized person executing the warrant."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. Both EN and FR list 'an appeal court within the meaning of section 812' / 'une cour d’appel au sens de l’article 812' and exclude a provincial court judge acting under Part XIX.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-703-1-SUMMONS": {
+   "actor": {
+    "verdict": "wrong",
+    "reason": "Names 'the issuing authority' as actor on a permission rule ('A summons may be served anywhere in Canada'). The permission to serve belongs to the person serving the summons (cf. CC-703-2-ORG), not the authority that issued it."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'served anywhere in Canada... notwithstanding the territorial jurisdiction' aligns with FR 'signifiée n’importe où au Canada... la juridiction territoriale... n’importe pas'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-703-2": {
+   "actor": {
+    "verdict": "wrong",
+    "reason": "Names an inanimate instrument ('a justice- or provincial-court-judge-issued warrant') as actor on a permission rule ('may be executed anywhere in the province'). A warrant cannot execute itself; the permission belongs to the peace officer or authorized person executing the warrant."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Uses the opaque phrase 'the specified provisions' instead of naming subsections 487.0551(2), 490.03121(3) and 705(3), and omits 'Despite any other provision of this Act' (carried only in overrides)."
+   },
+   "bilingual": "agree. Both EN and FR preserve the notwithstanding clause and the three subjectTo exceptions (ss. 487.0551(2), 490.03121(3), 705(3)).",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-703-2-ORG": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN (a)-(b) align with FR a)-b) ('mayor, warden, reeve or other chief officer' / 'au maire, au préfet ou autre fonctionnaire en chef').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  }
+ },
+ "disagreements": {
+  "comparedAgainst": "verifications/cc-attendance-process-a/openai-codex-2026-12-17.json",
+  "agreementFields": 160,
+  "totalFields": 176,
+  "differenceCount": 16,
+  "summary": "Agrees on 160 of 176 fields, including the unresolved EN/FR divergence on CC-699-1 statement. This independent reading identifies 6 defects (3 wrong actors on CC-703-1, CC-703-2, CC-703-1-SUMMONS; 3 missing conditions on CC-698-3, CC-699-3, CC-700-2) and 10 additional contestable items that the earlier same-family reading marked ok.",
+  "items": [
+   {
+    "rule": "CC-698-1",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Omits the statutory procedural qualifier 'in accordance with this Part' (FR 'conformément à la présente partie'), which bridges s. 698(1) to the issuance rules ). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-698-3",
+    "field": "conditions",
+    "thisRun": "missing",
+    "earlierSecondReading": "ok",
+    "summary": "This run: missing (Omits the core prohibition trigger 'a subpoena has not first been issued' (EN 'unless a subpoena has first been issued'; FR 'que si une assignation a d’abord ét). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-698-3",
+    "field": "overrides",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Exception edge targets 'paragraph 698(2)(a)' with targetEncoded: false, even though s. 698(2) is encoded directly above as CC-698-2 in this same block.). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-699-1",
+    "field": "conditions",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Opaque self-reference ('Attendance is required before one of the courts listed in subsection 699(1)') omits both the enumerated court categories and the express). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-699-2",
+    "field": "conditions",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Opaque self-reference ('Attendance is required in a proceeding described in subsection 699(2)') omits the three qualifying proceedings (provincial court judge u). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-699-3",
+    "field": "conditions",
+    "thisRun": "missing",
+    "earlierSecondReading": "ok",
+    "summary": "This run: missing (Omits the statutory carve-out 'except pursuant to an order of a judge of the court made on application by a party to the proceedings' (FR 'sauf en conformité av). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-699-5",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Omits the statutory scope limit 'under this Part' (FR 'en vertu de la présente partie'), which CC-699-4 retains.). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-699-5.1",
+    "field": "overrides",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Notwithstanding edge targets 'subsections 699(1) to (5)' with targetEncoded: false, even though all five subsections 699(1) through 699(5) are encoded in this s). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-700-2",
+    "field": "conditions",
+    "thisRun": "missing",
+    "earlierSecondReading": "ok",
+    "summary": "This run: missing (Omits the statutory excuse carve-out 'unless he is excused by the presiding judge, justice or provincial court judge' (FR 'à moins qu’elle n’en soit excusée par). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-702-1",
+    "field": "actor",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Names an inanimate instrument ('a qualifying court-issued subpoena') as actor on a definition/legal-effect rule (where 'the Act' is standard), and 'court-issued). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-702-1",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Uses the opaque phrase 'one of the listed courts' instead of naming the four statutory court categories (superior court of criminal jurisdiction, court of appea). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-702-2",
+    "field": "actor",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Names an inanimate instrument ('a justice-issued subpoena') as actor on a definition/territorial-effect rule rather than 'the Act'.). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-703-1",
+    "field": "actor",
+    "thisRun": "wrong",
+    "earlierSecondReading": "ok",
+    "summary": "This run: wrong (Names an inanimate instrument ('a qualifying court-issued warrant') as actor on a permission rule ('may be executed anywhere in Canada'). A warrant cannot execu). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-703-1-SUMMONS",
+    "field": "actor",
+    "thisRun": "wrong",
+    "earlierSecondReading": "ok",
+    "summary": "This run: wrong (Names 'the issuing authority' as actor on a permission rule ('A summons may be served anywhere in Canada'). The permission to serve belongs to the person servin). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-703-2",
+    "field": "actor",
+    "thisRun": "wrong",
+    "earlierSecondReading": "ok",
+    "summary": "This run: wrong (Names an inanimate instrument ('a justice- or provincial-court-judge-issued warrant') as actor on a permission rule ('may be executed anywhere in the province')). Earlier 2026-12-17 reading: ok."
+   },
+   {
+    "rule": "CC-703-2",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierSecondReading": "ok",
+    "summary": "This run: contestable (Uses the opaque phrase 'the specified provisions' instead of naming subsections 487.0551(2), 490.03121(3) and 705(3), and omits 'Despite any other provision of ). Earlier 2026-12-17 reading: ok."
+   }
+  ]
+ },
+ "notChecked": [
+  "French version: covered; every scoped provision (ss. 697 to 703.2) was read in full in English and French.",
+  "case law: outside the packet by design.",
+  "guidance divergence: no guidance counterpart consulted.",
+  "provisions outside the closure: ss. 2, 278.1-278.19, 487.0551(2), 490.03121(3), 509(2), 527, 705(3), 812 read only for gap calls.",
+  "versions after the pinned date: not checked.",
+  "Statement hash stmt-bb984339: not recomputed."
+ ]
+}

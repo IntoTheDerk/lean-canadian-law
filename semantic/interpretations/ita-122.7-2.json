@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-ita-122.7-2-single-v1",
+  "provision": "Income Tax Act s. 122.7(2), single branch (para. A(a) and B(a))",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+      "language": "en",
+      "text": "Deemed payment on account of tax(2)Subject to subsection (5), an eligible individual for a taxation year who files a return of income for the taxation year is deemed to have paid, at the end of the taxation year, on account of tax payable under this Part for the taxation year, an amount equal to the amount, if any, determined by the formulaA - BwhereAis(a)if the individual had neither an eligible spouse nor an eligible dependant, for the taxation year, the lesser of $1,395 and 27% of the amount, if any, by which the individual’s working income for the taxation year exceeds $3,000, and(b)if the individual had an eligible spouse or an eligible dependant, for the taxation year, the lesser of $2,403 and 27% of the amount, if any, by which the total of the working incomes of the individual and, if applicable, of the eligible spouse, for the taxation year, exceeds $3,000; andBis(a)if the individual had neither an eligible spouse nor an eligible dependant, for the taxation year, 15% of the amount, if any, by which the adjusted net income of the individual for the taxation year exceeds $22,944, and(b)if the individual had an eligible spouse or an eligible dependant, for the taxation year, 15% of the amount, if any, by which the total of the adjusted net incomes of the individual and, if applicable, of the eligible spouse, for the taxation year, exceeds $26,177.",
+      "sha256": "741b619c5732106ca92262d5064ccb7caf8797a4e0b5e357e872001c00e7940b"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+      "language": "fr",
+      "text": "Paiement réputé au titre de l’impôt(2)Sous réserve du paragraphe (5), le particulier admissible pour une année d’imposition qui produit une déclaration de revenu pour l’année est réputé avoir payé, à la fin de l’année, au titre de son impôt à payer en vertu de la présente partie pour l’année, une somme égale à la somme positive obtenue par la formule suivante :A - Boù :Areprésente :a)si le particulier n’avait pas de conjoint admissible ni de personne à charge admissible pour l’année, 27 % de l’excédent, sur 3 000 $, de son revenu de travail pour l’année, jusqu’à concurrence de 1 395 $,b)si le particulier avait un conjoint admissible ou une personne à charge admissible pour l’année, 27 % de l’excédent, sur 3 000 $, du total des revenus de travail pour l’année du particulier et, le cas échéant, de son conjoint admissible, jusqu’à concurrence de 2 403 $;B :a)si le particulier n’avait pas de conjoint admissible ni de personne à charge admissible pour l’année, 15 % de l’excédent, sur 22 944 $, de son revenu net rajusté pour l’année,b)si le particulier avait un conjoint admissible ou une personne à charge admissible pour l’année, 15 % de l’excédent, sur 26 177 $, du total des revenus nets rajustés pour l’année du particulier et, le cas échéant, de son conjoint admissible.",
+      "sha256": "f4555d705685ba13f31938d964a1323fce5dfd60c8daaf9ad683db6e279437d7"
+    }
+  ],
+  "reference_formula_independent": {
+    "origin": "Written from the EN and FR subsection (2) text above, before inspecting the Lean formula. A(a): the lesser of $1,395 and 27% of the amount, if any, by which working income exceeds $3,000. B(a): 15% of the amount, if any, by which adjusted net income exceeds $22,944. Deemed paid amount: A - B, floored at zero ('an amount equal to the amount, if any, determined by the formula A - B').",
+    "term": "max(0, min(1395, 27/100 * max(0, wi - 3000)) - 15/100 * max(0, ani - 22944))",
+    "variables": {
+      "wi": "working income for the taxation year (dollars)",
+      "ani": "adjusted net income for the taxation year, after s. 122.7(1.3) where it applies (dollars)"
+    }
+  },
+  "assumptions": [
+    "Input completeness is declared: wi and ani are both supplied. The Lean evaluator's missing-variable-is-zero convention is NOT part of this interpretation; see the adapter audit in semantic/reports/ita-cwb.md.",
+    "Scope is the arithmetic of the single branch only. Eligibility (s. 122.7(1) definitions), the s. 122.7(5) single-claimant restriction, filing, and the disability supplement are outside this bundle."
+  ],
+  "unresolved": [
+    "s. 122.7(5) effect (override edge exists in the Lean rule, targetEncoded = false)"
+  ]
+}

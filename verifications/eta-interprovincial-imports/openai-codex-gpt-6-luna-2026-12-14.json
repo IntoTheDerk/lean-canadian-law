@@ -1,0 +1,1290 @@
+{
+  "run": {
+    "agentRole": "independent cross-family lawyer agent; Layer 4 cross-family judge",
+    "modelFamilyVersion": "OpenAI Codex, GPT-6 Luna runner",
+    "date": "2026-12-14",
+    "jurisdiction": "Federal (Canada)",
+    "block": "eta-interprovincial-imports",
+    "statementHash": "stmt-055733fc (verify in docs/rules-blocks.json)",
+    "sourceVersion": "Excise Tax Act (E-15) as consolidated 2026-10-29 (lims:pit-date 2026-10-29), English and French XML in src-data/laws-lois-xml",
+    "packet": "verifications/eta-interprovincial-imports/openai-codex-gpt-6-luna-2026-12-14-packets.json",
+    "drafterFamily": "Anthropic Claude (block notes on upstream/main identify the previous second reading as “same family as the drafter”)"
+  },
+  "mechanical": {
+    "sourcePresent": "src-data/laws-lois-xml and src-data/cache.json exist; EN/FR E-15 lims:pit-date 2026-10-29",
+    "goldens": "python3 tools/check_golden.py --committed-only passed",
+    "counts": "python3 tools/check_counts.py passed",
+    "accounting": "tools/accounting.py: 31 rules, 6 T1 deemed-trigger flags on 220.05(3.1) and 220.08(3.1); all documented in upstream/main block notes as false positives because the deemings occur in s.172.1 and are criteria here",
+    "comparators": "3 formula rules, 2 C3 flags on 220.09(3), EN and FR; documented in upstream/main as false positives because deduction is all or any portion of tax payable",
+    "boundary": "6 theorems over 3 typed formula rules; generated suite compiled successfully; no literal thresholds/comparator nodes, so zero/rich cases only",
+    "sliceLean": "lake env lean CaLaw/Rules/EtaInterprovincialImports.lean exited 0",
+    "fullBuild": "lake build CaLaw completed successfully (127 jobs)"
+  },
+  "summary": {
+    "scope": "31 of 31 rules; all 8 fields judged (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); English/French pass over every provision",
+    "fieldOrder": [
+      "kind",
+      "actor",
+      "statement",
+      "conditions",
+      "amounts",
+      "formula",
+      "overrides",
+      "defLinks"
+    ],
+    "fieldCounts": {
+      "ok": 231,
+      "wrong": 8,
+      "missing": 5,
+      "contestable": 4
+    },
+    "findings": [
+      {
+        "rule": "IPI-220.02-1",
+        "field": "kind",
+        "verdict": "wrong",
+        "class": "deeming misclassified as an application gate",
+        "basis": "The provision’s operative effect is “the other person and not the particular person is deemed to have brought the property into the province” (FR: “est réputé avoir été transféré dans la province par l’autre personne”). Rule-shape says deeming rules are ordinary rules, usually definitions; it does not fix when another rule applies."
+      },
+      {
+        "rule": "IPI-220.03-1",
+        "field": "kind",
+        "verdict": "wrong",
+        "class": "deeming misclassified as an application gate",
+        "basis": "The operative clause says “the person is deemed ... not to have brought the property into the province at that time” (FR: “est réputé ... ne pas avoir été transféré dans la province”). This is a deeming rule under the shape guide, not a gate fixing when another provision applies."
+      },
+      {
+        "rule": "IPI-220.03-1",
+        "field": "statement",
+        "verdict": "contestable",
+        "class": "bilingual temporal-scope divergence",
+        "basis": "EN limits the deeming to “at any time” and “at that time”; FR says “Le bien ... est réputé ... ne pas avoir été transféré dans la province” without those time anchors. The statement preserves the English temporal scope; the shared meaning needs adjudication."
+      },
+      {
+        "rule": "IPI-220.05-4",
+        "field": "kind",
+        "verdict": "wrong",
+        "class": "application gate misclassified as exemption",
+        "basis": "“Subsection (1) does not apply ... unless the property is brought ... for consumption, use or supply in the course of an offshore activity” (FR: “ne s’applique ... que si ... dans le cadre d’une activité extracôtière”) fixes when subsection (1) applies, matching applicationGate."
+      },
+      {
+        "rule": "IPI-220.06-1",
+        "field": "statement",
+        "verdict": "contestable",
+        "class": "bilingual referent divergence",
+        "basis": "EN B(b) says “the value of the property determined in the prescribed manner”; FR says “la valeur ... déterminée selon les modalités déterminées par le ministre.” The statement adopts the English wording without recording the French attribution to the Minister; shared meaning is escalated."
+      },
+      {
+        "rule": "IPI-220.06-1",
+        "field": "conditions",
+        "verdict": "missing",
+        "class": "formula branch applicability omitted from conditions",
+        "basis": "The typed lesser-of formula represents para. (a), which applies “where the supply ... was made ... by way of sale by a non-resident person with whom the person dealt at arm’s length” (FR: “fourni par vente ... par une personne non-résidente sans lien de dépendance”). The conditions field omits this branch prerequisite although the statement mentions it."
+      },
+      {
+        "rule": "IPI-220.06-1",
+        "field": "overrides",
+        "verdict": "contestable",
+        "class": "override target too broad for the overridden branch",
+        "basis": "The edge words are “notwithstanding paragraph (a)” but its target is the whole encoded provision “220.06(1)”, making a self-level edge. The paragraph (b) prescribed-property branch displaces only paragraph (a); whether provision-granularity can carry that internal branch relation is escalated."
+      },
+      {
+        "rule": "IPI-220.06-4",
+        "field": "kind",
+        "verdict": "wrong",
+        "class": "application gate misclassified as exemption",
+        "basis": "“Subsection (1) does not apply ... unless the property is acquired ... in the course of an offshore activity” (FR: “ne s’applique ... que si le bien ... dans le cadre d’une activité extracôtière”) fixes when subsection (1) applies."
+      },
+      {
+        "rule": "IPI-220.07-1",
+        "field": "defLinks",
+        "verdict": "missing",
+        "class": "local definition dependency not linked",
+        "basis": "The formula uses “the value of the vehicle or goods”; subsection 220.07(3) says “the value of goods brought into a province is equal to” the listed value branches. The rule has no defLink to the encoded IPI-220.07-3 value definition."
+      },
+      {
+        "rule": "IPI-220.07-5",
+        "field": "kind",
+        "verdict": "wrong",
+        "class": "application gate misclassified as exemption",
+        "basis": "“Subsection (1) does not apply to goods ... unless the goods are brought into the area for consumption, use or supply in the course of an offshore activity” (FR: “ne s’applique ... que si ... dans le cadre d’une activité extracôtière”) gates subsection (1)."
+      },
+      {
+        "rule": "IPI-220.08-4",
+        "field": "kind",
+        "verdict": "wrong",
+        "class": "application gate misclassified as exemption",
+        "basis": "“Subsection (1) does not apply ... unless ... in the course of an offshore activity or the person is also resident in a participating province that is not an offshore area” (FR: “ne s’applique ... que si ... activité extracôtière ou si la personne réside également dans une province participante qui n’est pas une zone extracôtière”) defines when subsection (1) applies."
+      },
+      {
+        "rule": "IPI-220.09-2",
+        "field": "kind",
+        "verdict": "contestable",
+        "class": "mixed duty and filing exception in one rule",
+        "basis": "The subsection contains the positive duty “the person shall pay the tax to the provincial authority” and the separate relief “the person is not required to report ... [or] file a return.” applicationGate is plausible because it begins “Despite subsection (1)”; duty is also plausible for the operative payment obligation."
+      },
+      {
+        "rule": "IPI-220.09-2",
+        "field": "actor",
+        "verdict": "wrong",
+        "class": "statutory duty bearer not named as actor",
+        "basis": "The text says “the person shall pay the tax to the provincial authority” and “the person is not required to report ... [or] file a return”; the actor is the person meeting the registration/tax criteria, not the Act."
+      },
+      {
+        "rule": "IPI-220.09-2",
+        "field": "conditions",
+        "verdict": "missing",
+        "class": "application prerequisites omitted from conditions",
+        "basis": "The gate applies “if the tax under section 220.05, 220.06 or 220.07 is payable ... by a person in respect of a specified motor vehicle that the person is required to register under the laws of a participating province.” The conditions field is empty."
+      },
+      {
+        "rule": "IPI-220.09-4",
+        "field": "actor",
+        "verdict": "wrong",
+        "class": "exempted person omitted as actor",
+        "basis": "The consequence is that “the person is not required to file a return”; FR likewise says “Aucune déclaration n’est à produire ... si le montant à payer ... est nul.” The actor should identify that person, not the Act."
+      },
+      {
+        "rule": "IPI-220.09-4",
+        "field": "conditions",
+        "verdict": "missing",
+        "class": "nil-payment trigger omitted from conditions",
+        "basis": "The rule applies “Where the amount that a person is required to pay ... under subsection (1) is nil”; conditions is empty."
+      },
+      {
+        "rule": "IPI-220.09-4",
+        "field": "overrides",
+        "verdict": "missing",
+        "class": "exception edge to filing duty omitted",
+        "basis": "Subsection (4) makes a person with a nil amount “not required to file a return under this Division” (FR: “Aucune déclaration n’est à produire”). This removes the subsection 220.09(1) filing duty for that class, but no exception edge points to 220.09(1)."
+      }
+    ],
+    "bilingual": "All 31 rules compared EN/FR. 220.02 diverges in grammar but has shared meaning that the other person is the deemed bringer; 220.07 FR adds “à ce moment” to the customs-duty liability limb, with the same import-time meaning. 220.03 temporal scope (“at any time” / “at that time”) absent from FR and unresolved; 220.06(1) B(b) EN says prescribed manner, FR attributes the manner to the Minister, unresolved. 220.09(2) reorders the return exception and payment proviso in French but retains their outcomes.",
+    "gapCalls": [
+      {
+        "what": "External statutory definitions and instruments that determine participating province, person/registrant, specified motor vehicle, tax rates and supply terms; items in Schedules VII and X Parts I and II; Customs Act s.32 and referenced ETA ss.172.1, 212, 212.1, 215, 225.1, 234(3), 238; provincial statutes and regulations supplying prescribed taxes, values, amounts, manners and circumstances.",
+        "where": "ETA s.123(1), Schedule VII/X, Customs Act s.32, cited ETA provisions, referenced provincial statutes and Regulations",
+        "fields": "statement, conditions, formula, amounts, defLinks"
+      }
+    ],
+    "escalations": [
+      {
+        "question": "Shared meaning of ETA s.220.03 temporal scope",
+        "readingA": "EN expressly confines the deeming to “at any time” and “at that time.”",
+        "readingB": "FR states “Le bien ... est réputé ... ne pas avoir été transféré dans la province” without either time phrase.",
+        "whatTurns": "Whether the deeming is limited to the time of entry; the rule statement follows EN.",
+        "advisor": "Fresh isolated reading agreed the divergence is genuine; adjudication needed."
+      },
+      {
+        "question": "Shared meaning of ETA s.220.06(1), description of B(b)",
+        "readingA": "EN: “the value of the property determined in the prescribed manner.”",
+        "readingB": "FR: “la valeur ... déterminée selon les modalités déterminées par le ministre.”",
+        "whatTurns": "Whether the Minister attribution is part of the common meaning; statement follows EN but should record divergence.",
+        "advisor": "Fresh isolated reading identified an express divergence; adjudication needed."
+      },
+      {
+        "question": "Kind and granularity of ETA s.220.09(2)",
+        "readingA": "applicationGate: “Despite subsection (1)” creates a special application regime and exception to the return rules.",
+        "readingB": "duty: “the person shall pay the tax to the provincial authority” imposes an independent payment duty, alongside reporting exemptions.",
+        "whatTurns": "Whether one kind adequately represents mixed operative effects under the shape contract."
+      },
+      {
+        "question": "Target granularity of ETA s.220.06(1) paragraph (b) edge",
+        "readingA": "Current edge to 220.06(1) is a coarse self-level pointer to the formula rule containing both limbs.",
+        "readingB": "The operative text says “notwithstanding paragraph (a),” so the target is specifically 220.06(1)(a), not the whole subsection."
+      }
+    ],
+    "bilingualDisposition": [
+      {
+        "rule": "IPI-220.01-PA",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.01-SPT",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.01-SV",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.01-TPP",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.02-1",
+        "result": "diverge-shared-meaning",
+        "basis": "EN “the other person and not the particular person”; FR passive “le bien ... est réputé avoir été transféré ... par l’autre personne”; common result attributes the bringing to the principal."
+      },
+      {
+        "rule": "IPI-220.03-1",
+        "result": "diverge-unresolved",
+        "basis": "EN “at any time” / “at that time”; FR omits the temporal anchors."
+      },
+      {
+        "rule": "IPI-220.04-1",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.05-1",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.05-2",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.05-3",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.05-3.1",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.05-4",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.06-2",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.06-3",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.06-4",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.07-2",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.07-3",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.07-4",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.07-5",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.08-1",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.08-2",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.08-3",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.08-3.1",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.08-4",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.08-5",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.09-1",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.09-3",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.09-4",
+        "result": "versions agree"
+      },
+      {
+        "rule": "IPI-220.06-1",
+        "result": "diverge-unresolved",
+        "basis": "EN “the value ... determined in the prescribed manner”; FR “selon les modalités déterminées par le ministre”."
+      },
+      {
+        "rule": "IPI-220.07-1",
+        "result": "diverge-shared-meaning",
+        "basis": "FR “à ce moment” makes explicit the time of customs duty liability; EN attaches the liability to the vehicle/goods being brought into the province."
+      },
+      {
+        "rule": "IPI-220.09-2",
+        "result": "diverge-shared-meaning",
+        "basis": "French places the reporting/filing relief before “Toutefois” payment; English states payment first then the same branches."
+      }
+    ],
+    "disagreementsWithPriorRuns": [
+      {
+        "run": "Anthropic Claude, Muse Spark, 2026-12-13",
+        "points": [
+          "Adds kind errors for the 220.02 and 220.03 deemings and the four offshore application gates (220.05(4), 220.06(4), 220.07(5), 220.08(4)); this run classifies the deemings as definition and the offshore rules as applicationGate.",
+          "Adds 220.06(1) arm’s-length branch prerequisite missing from conditions, 220.07(1) link to 220.07(3), and wrong actor/missing conditions/edge findings at 220.09(4), (2).",
+          "Records 220.03 temporal bilingual divergence as unresolved; 220.06(1) B(b) divergence escalated instead of shared meaning."
+        ],
+        "shared": [
+          "220.09(4) missing exception edge",
+          "220.09(2) kind and actor are problematic",
+          "220.09(3) floor behavior faithful for valid inputs"
+        ]
+      },
+      {
+        "run": "Google Gemini 4 Neon, 2026-12-14",
+        "points": [
+          "Disagrees on the six kind calls: that run marks 220.02, 220.03 and the four offshore rules ok; this run treats deemings as definitions and “does not apply ... unless/only if” provisions as gates.",
+          "That run marks 220.09(2) kind and actor unclear; this run calls actor wrong and kind contestable, and separately finds the empty conditions field.",
+          "That run finds only the 220.09(4) missing override among this run’s field defects; this run also finds its actor and conditions wrong/missing.",
+          "This run finds a coarse self-level paragraph (a) edge on 220.06(1), a missing 220.07(1) definition link, and a 220.06(1) branch-condition omission.",
+          "Bilingual disagreement: that run resolves 220.03 as agreeing and resolves 220.06(1) B(b) to a common delegated valuation method; this run escalates both. Both runs record 220.02 and 220.07(1) as diverge-shared-meaning."
+        ],
+        "shared": [
+          "220.09(4) missing override",
+          "220.09(2) kind/actor concern",
+          "220.06(1) B(b) EN/FR wording diverges",
+          "220.09(3) formula floor is faithful"
+        ]
+      }
+    ]
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "rules": [
+    {
+      "rule": "IPI-220.01-PA",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.01-SPT",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.01-SV",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.01-TPP",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.02-1",
+      "fields": {
+        "kind": {
+          "verdict": "wrong"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.03-1",
+      "fields": {
+        "kind": {
+          "verdict": "wrong"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.04-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.05-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.05-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.05-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.05-3.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.05-4",
+      "fields": {
+        "kind": {
+          "verdict": "wrong"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.06-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable"
+        },
+        "conditions": {
+          "verdict": "missing"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.06-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.06-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.06-4",
+      "fields": {
+        "kind": {
+          "verdict": "wrong"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.07-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.07-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.07-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.07-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.07-5",
+      "fields": {
+        "kind": {
+          "verdict": "wrong"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.08-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.08-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.08-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.08-3.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.08-4",
+      "fields": {
+        "kind": {
+          "verdict": "wrong"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.08-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.09-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.09-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable"
+        },
+        "actor": {
+          "verdict": "wrong"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "missing"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.09-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "rule": "IPI-220.09-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "wrong"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "missing"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    }
+  ],
+  "notCheckedMenu": [
+    {
+      "item": "French version",
+      "checked": true,
+      "note": "Operative text in French read for all 31 rules."
+    },
+    {
+      "item": "case law",
+      "checked": false
+    },
+    {
+      "item": "guidance divergence",
+      "checked": false
+    },
+    {
+      "item": "provisions outside the closure",
+      "checked": false
+    },
+    {
+      "item": "versions after the pinned date",
+      "checked": false
+    }
+  ]
+}

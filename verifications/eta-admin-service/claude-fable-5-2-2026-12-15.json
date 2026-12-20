@@ -1,0 +1,843 @@
+{
+  "block": "eta-admin-service",
+  "act": "Excise Tax Act (E-15)",
+  "layer": "cross-family-judge",
+  "layerNote": "Anthropic Claude Fable 5.2 judging Google Gemini 4 Neon draft",
+  "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+  "model": "Anthropic Claude Fable 5.2",
+  "date": "2026-12-15",
+  "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+  "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 23 rules (checkout c85757a)",
+  "summary": {
+    "rulesJudged": 23,
+    "rulesAllOk": 23,
+    "fieldsJudged": 184,
+    "ok": 184,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 0,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 17,
+      "divergeSharedMeaning": 6,
+      "divergeEscalate": 0
+    },
+    "gaps": 5,
+    "escalations": 0
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "case law",
+    "guidance divergence",
+    "provisions outside this block's XML scope"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py --base upstream/main",
+      "exit": 0,
+      "output": "design-rules: 77 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "ETA-333-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions permit addressing the notice or document to the name of the partnership, union, body, or business name or style; the four limbs match.",
+        "frenchAnchor": "peut être adressé à la dénomination de la société"
+      }
+    },
+    {
+      "rule": "ETA-333-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires the document to be 'served personally on one of the partners'; FR paragraph a) says only 'signifié à l'un des associés', without 'à personne' (it appears only in the marginal note). Under Daoust the shared meaning is the narrower EN reading (personal service on a partner), which the rule encodes.",
+        "frenchAnchor": "s’il est signifié à l’un des associés ou laissé à une personne adulte employée à l’établissement de la société"
+      }
+    },
+    {
+      "rule": "ETA-334-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'subject to subsection (2)'; FR has no such words. The FR result is the same because s. 334(2) is the specific rule for payments and remittances. The shared meaning is the EN subordination, and the statement records the FR omission.",
+        "frenchAnchor": "tout envoi en première classe ou l’équivalent est réputé reçu par le destinataire à la date de sa mise à la poste"
+      }
+    },
+    {
+      "rule": "ETA-334-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall not be considered as having paid or remitted ... until it is received' and FR 'n'est réputé effectué que le jour de sa réception' fix the same effective time, receipt by the Receiver General. FR uses deeming language, which supports the deeming edge.",
+        "frenchAnchor": "n’est réputé effectué que le jour de sa réception par le receveur général"
+      }
+    },
+    {
+      "rule": "ETA-335-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions make the CRA officer's affidavit evidence of the sending and of the request, notice or demand, with the same required contents (knowledge of the facts, registered or certified mail on a named day, address, exhibits).",
+        "frenchAnchor": "constitue la preuve de l’envoi ainsi que de la demande, de l’avis ou de la mise en demeure"
+      }
+    },
+    {
+      "rule": "ETA-335-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires the affidavit to state the item 'was served personally'; FR says only 'a été signifié à l'intéressé', though the subsection opens with 'signification à personne' and the affidavit proves 'la signification à personne'. The shared meaning is personal service, as encoded.",
+        "frenchAnchor": "a été signifié à l’intéressé à une date indiquée"
+      }
+    },
+    {
+      "rule": "ETA-335-2.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions require the three cumulative affidavit contents and treat the affidavit as evidence of the sending and of the notice.",
+        "frenchAnchor": "constitue la preuve de l’envoi et de l’avis si l’affidavit indique à la fois"
+      }
+    },
+    {
+      "rule": "ETA-335-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: an affidavit of charge of the records and an unsuccessful careful examination and search is evidence that the person did not make the document.",
+        "frenchAnchor": "constitue la preuve qu’en tel cas cette personne n’a pas fait de déclaration, de demande, d’état, de réponse ou de certificat"
+      }
+    },
+    {
+      "rule": "ETA-335-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: evidence that the document was filed or made on that day and not before ('ce jour-là et non antérieurement').",
+        "frenchAnchor": "constitue la preuve que ces documents ont été produits ou faits ce jour-là et non antérieurement"
+      }
+    },
+    {
+      "rule": "ETA-335-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions cover a document, true copy or print-out of an electronic document made by or for the Minister, a person exercising the Minister's powers, or a person, as evidence of its nature and contents.",
+        "frenchAnchor": "fait par ou pour le ministre ou une autre personne exerçant les pouvoirs de celui-ci, ou par ou pour une personne, fait preuve de la nature et du contenu du document"
+      }
+    },
+    {
+      "rule": "ETA-335-5.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions mirror s. 335(5) for a CBSA officer and the Minister of Public Safety and Emergency Preparedness.",
+        "frenchAnchor": "fait par ou pour le ministre de la Sécurité publique et de la Protection civile ou une autre personne exerçant les pouvoirs de celui-ci"
+      }
+    },
+    {
+      "rule": "ETA-335-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: CRA or CBSA officer, charge of the records, knowledge of the agency's practice, notice of assessment mailed or otherwise sent on a particular day, no notice of objection or appeal found within the time allowed; evidence of the statements in the affidavit.",
+        "frenchAnchor": "il lui a été impossible de constater qu’un avis d’opposition ou d’appel concernant la cotisation a été reçu dans le délai imparti à cette fin"
+      }
+    },
+    {
+      "rule": "ETA-335-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions dispense with proof of the affiant's signature and office and of the signature or official character ('la qualité') of the person before whom the affidavit was sworn.",
+        "frenchAnchor": "il n’est pas nécessaire d’attester la signature de la personne ou de prouver qu’elle est un tel fonctionnaire"
+      }
+    },
+    {
+      "rule": "ETA-335-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires execution 'over the name in writing of' the official; FR says 'au nom ou sous l'autorité du' (in the name or under the authority of), which is broader and has no written-name requirement. Under Daoust the shared meaning is the narrower EN reading, which the rule encodes. The statement does not record the FR wording.",
+        "frenchAnchor": "au nom ou sous l’autorité du ministre, du sous-ministre du Revenu national"
+      }
+    },
+    {
+      "rule": "ETA-335-8.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same divergence as s. 335(8): EN 'over the name in writing of' against FR 'au nom ou sous l'autorité du'. The shared meaning is the narrower EN written-name reading, as encoded. The statement does not record the FR wording.",
+        "frenchAnchor": "au nom ou sous l’autorité du ministre de la Sécurité publique et de la Protection civile"
+      }
+    },
+    {
+      "rule": "ETA-335-10",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions presume ('est présumée') the day of mailing or electronic sending to be the date of the notice or demand. It is a presumption, not a deeming, in both languages; the deeming edge is the nearest available edge kind and its note says 'Presumes'.",
+        "frenchAnchor": "est présumée être la date de l’avis ou de la mise en demeure"
+      }
+    },
+    {
+      "rule": "ETA-335-10.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: the business-number carve-out, presumed sending and receipt on the date the alert message is sent to the most recently provided electronic address, and 'made available' meaning posting in the secure electronic account with unrevoked authorization.",
+        "frenchAnchor": "est présumé être envoyé à la personne, et être reçu par elle, à la date où un message électronique est envoyé"
+      }
+    },
+    {
+      "rule": "ETA-335-10.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: presumed sent and received on the posting date in the business-number secure electronic account, unless mail delivery was requested 'at least 30 days' / 'au moins trente jours' before that date. Amount and comparator direction match.",
+        "frenchAnchor": "sauf si celle-ci a demandé, au moins trente jours avant cette date, selon les modalités fixées par le ministre, que ces avis ou autres communications soient envoyés par la poste"
+      }
+    },
+    {
+      "rule": "ETA-335-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions deem the assessment made on the day the notice is sent. EN 'as required under this Part' and FR 'de la manière prévue à la présente partie' are a minor wording nuance with the same operative meaning.",
+        "frenchAnchor": "la cotisation est réputée établie à la date d’envoi de l’avis"
+      }
+    },
+    {
+      "rule": "ETA-335-12",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: in a prosecution, production of the document purporting to be filed, delivered, made or signed by or for the person charged ('l'accusé') is evidence of that fact.",
+        "frenchAnchor": "donné comme ayant été produit, livré, fait ou signé par l’accusé ou pour son compte"
+      }
+    },
+    {
+      "rule": "ETA-335-12.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'shall be received as evidence' is mandatory; FR 'est admissible en preuve' speaks of admissibility. Both make the print-out admissible and, absent contrary evidence, proof of the return filed under s. 278.1. The statement records the FR wording.",
+        "frenchAnchor": "est admissible en preuve et fait foi, sauf preuve contraire, de la déclaration produite par la personne en vertu de cet article"
+      }
+    },
+    {
+      "rule": "ETA-335-13",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions extend the s. 335(12) production rule to any proceedings under Part IX and to any person.",
+        "frenchAnchor": "donné comme ayant été produit, livré, fait ou signé par une personne ou pour son compte"
+      }
+    },
+    {
+      "rule": "ETA-335-14",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: in a prosecution, a CRA officer's affidavit that the records show an amount required to be remitted on account of tax, net tax, penalty or interest was not received by the Receiver General is evidence of the statements in it.",
+        "frenchAnchor": "le receveur général n’a pas reçu le montant au titre de la taxe, de la taxe nette, d’une pénalité ou des intérêts dont la présente partie exige le versement"
+      }
+    }
+  ],
+  "gaps": [
+    "{\"rule\": \"ETA-335-8\", \"note\": \"The statement encodes the EN 'over the name in writing of' without recording the broader FR 'au nom ou sous l'autorité du'. The encoded reading is the Daoust shared meaning, so this is not a field error, but the FR wording could be recorded as ETA-334-1 and ETA-335-12.1 do.\"}",
+    "{\"rule\": \"ETA-335-8.1\", \"note\": \"Same unrecorded FR wording ('au nom ou sous l'autorité du') as ETA-335-8.\"}",
+    "{\"rule\": \"ETA-333-2\", \"note\": \"FR paragraph a) omits 'personally' ('signifié à l'un des associés'). The statement follows EN, which is the shared narrower meaning, but does not record the FR wording.\"}",
+    "{\"rule\": \"ETA-335-10 / ETA-335-10.1 / ETA-335-10.2\", \"note\": \"These are rebuttable presumptions ('presumed' / 'présumé'), carried as deeming edges because there is no presumption edge kind. The edge notes say 'Presumes'; this is a convention strain, not an error.\"}",
+    "{\"rule\": \"block\", \"note\": \"s. 335(9) is repealed in both languages and correctly has no rule. The evidentiary provisions of s. 335 are carried as kind 'definition' by convention, since none of the seven kinds is an evidentiary rule. The out-of-block citations in statements (ss. 123(1), 278.1, 301, 306) could not be checked against the chunk.\"}"
+  ],
+  "escalations": []
+}

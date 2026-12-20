@@ -1,0 +1,53 @@
+{
+  "block": "ita-administration",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-0da2d4c1",
+  "layer": "adversarial",
+  "who": "lawyer agent, adversarial verifier",
+  "model": "OpenAI Codex (gpt-6-luna)",
+  "date": "2026-12-15",
+  "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; I-3.3 EN/FR; lims:pit-date 2026-06-18; current-date metadata 2026-11-12",
+  "scope": "23/23 rules, English and French, all eight rule fields, plus encoded adminCond semantics; adversarial checks against docs/error-patterns.md",
+  "summary": {
+    "wrong": 8,
+    "contestable": 2,
+    "otherFields": "Reviewed against both language texts; see report for summary and pattern coverage.",
+    "bilingual": "No disjoint divergence found. Shared-meaning differences: s. 164(1)(a)(i) definition paragraph lettering; s. 231.2(1) English has 'for greater certainty', French does not, while both include treaties."
+  },
+  "mechanicalLayers": {
+    "golden": "pass, 0 faults",
+    "counts": "pass",
+    "accounting": "2 ITA-164-1 deeming-trigger flags (previously documented); not clean",
+    "comparators": "7 documented duration-cap/French currency false positives",
+    "boundary": "23 theorems generated; targeted lake env lean tests/boundary/BoundaryAdministration.lean passed; full lake build not run because another worktree was using the shared slot"
+  },
+  "verdicts": [
+    {"rule":"ITA-150-1-1","field":"conditions","verdict":"wrong","reason":"adminCond extends the individual exception to estate/trust entity kinds; EN 'the taxpayer is an individual unless'; FR 'le contribuable est un particulier, sauf si'."},
+    {"rule":"ITA-164-1","field":"kind","verdict":"wrong","reason":"One rule merges (1)(a) discretionary 'may'/'peut' and (1)(b) mandatory 'shall'/'doit' norms."},
+    {"rule":"ITA-164-1","field":"conditions","verdict":"wrong","reason":"adminCond requires assessment notice and written application for all paths, but (1)(a)(i) permits a pre-assessment refund; FR (1)(b) specifically attaches notice and written application to that branch."},
+    {"rule":"ITA-164-1","field":"overrides","verdict":"wrong","reason":"'if that subsection were read without reference to paragraph 152(4)(a)' is a hypothetical measure of the s. 164 period, not a priority override of s. 152(4)."},
+    {"rule":"ITA-163-1-1","field":"formula","verdict":"wrong","reason":"Bare subtraction can be negative, but ITA s. 257 deems a negative amount nil: 'if the amount or number ... would ... be a negative amount or number, it shall be deemed to be nil'."},
+    {"rule":"ITA-166.1-7","field":"kind","verdict":"ok","reason":"Application gate under pattern 13; EN 'No application shall be granted under this section unless' and FR 'Il n’est fait droit à la demande que si'."},
+    {"rule":"ITA-166.1-7","field":"overrides","verdict":"wrong","reason":"The gate controls granting under unencoded s. 166.1(5), not applying under encoded s. 166.1(1); EN 'No application shall be granted under this section unless'."},
+    {"rule":"ITA-169-1","field":"conditions","verdict":"wrong","reason":"The condition converts the outer 90-day bar into a positive notice prerequisite, contradicting branch (b)'s appeal after 90 days of inaction; EN 'but no appeal ... may be instituted after the expiration of 90 days'."},
+    {"rule":"ITA-220-3-1","field":"overrides","verdict":"wrong","reason":"The encoded range omits s. 152(4.4) from 'notwithstanding subsections 152(4) to (5)' / 'malgré les paragraphes 152(4) à (5)'."},
+    {"rule":"ITA-150-1-1","field":"actor","verdict":"contestable","reason":"The actor is 'the Act' though the exempted class bears the norm; rule-shape does not state an exemption-actor convention. Anchor: 'subsection (1) does not apply to a taxation year of a taxpayer if'."},
+    {"rule":"ITA-161-1","field":"statement","verdict":"contestable","reason":"Omits 'determined in accordance with subsection 191.5(9)' / 'déterminé conformément au paragraphe 191.5(9)', a cross-reference outside this block's closure."}
+  ],
+  "priorDisagreements": [
+    "ITA-164-1 kind: Claude contestable, Gemini wrong; resolved wrong from may/shall split.",
+    "ITA-164-1 override: Claude contestable, Gemini wrong; resolved wrong because no priority relation is stated.",
+    "ITA-166.1-7 override: Claude contestable, Gemini wrong; resolved wrong because the grant is gated, not the application right.",
+    "ITA-166.1-7 kind: Claude contestable, Gemini ok; resolved applicationGate under pattern 13.",
+    "ITA-163-1-1 formula: Claude ok, Gemini contestable; resolved wrong under s. 257 nil floor.",
+    "ITA-169-1 conditions and ITA-220-3-1 overrides: Gemini wrong, Claude ok; both resolved wrong from the quoted branch text and range.",
+    "Fresh independent reading found ITA-150-1-1 and ITA-164-1 adminCond defects not raised by prior reports."
+  ],
+  "notChecked": [
+    "Case law",
+    "Guidance divergence, including CRA IC07-1R1",
+    "Provisions outside the closure",
+    "Versions after the pinned point-in-time date; newer XML current-date metadata recorded, later changes not reviewed"
+  ],
+  "artifact": "verifications/ita-administration/openai-codex-2026-12-15.md"
+}

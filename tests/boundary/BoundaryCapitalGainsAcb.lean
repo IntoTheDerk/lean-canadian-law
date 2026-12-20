@@ -73,4 +73,3 @@ theorem boundary_ITA_53_4_1 : amountEq (evalExpr [("vendorG1Total", ⟨100000, 1
 -- ITA-53-5 (53(5)): 2 cases
 theorem boundary_ITA_53_5_0 : amountEq (evalExpr [("vendorG1Total", ⟨0, 1⟩), ("vendorGainWithoutReserve", ⟨0, 1⟩)] (rule_ITA_53_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_53_5_1 : amountEq (evalExpr [("vendorG1Total", ⟨100000, 1⟩), ("vendorGainWithoutReserve", ⟨100000, 1⟩)] (rule_ITA_53_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

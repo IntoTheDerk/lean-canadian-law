@@ -1,0 +1,38 @@
+{
+  "scope": "Round 6: every field of CC-688-2-LEAVE (s. 688(2), leave to be present; quote now all of s. 688(2)) and CC-688-4 (s. 688(4), sentence in absence of appellant; statement now says 'including' and notes that s. 688(4) speaks of the appellant). 9 fields per rule, judged against the English and French texts, rule-shape.md and the error-patterns checklist (13, 14, 17, 18, 19, 23, 24, 30, 39, 76, 93, 94, 95).",
+  "rules_judged": 2,
+  "fields_judged": 18,
+  "findings": [
+    {
+      "id": "CC-688-4",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "The norm-bearer in the English text is the court of appeal ('A court of appeal may exercise its power to impose sentence'); the French is passive ('Le pouvoir d’une cour d’appel d’imposer une sentence peut être exercé'). The contract reserves 'the Act' for definition rules and the brief extends it to computation, commencement and timing rules; a saving is not listed. 'the Act' is a workable reading for a saving that operates on another rule, but 'the court of appeal' is equally available and closer to the English subject.",
+      "suggested_fix": "Optional: actor 'the court of appeal'. Keep 'the Act' only if that is the house convention for savings (e.g. BIA-68-16-S)."
+    },
+    {
+      "id": "CC-688-4",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The operative part is right: 'including' no longer narrows the power to the four listed provisions (pattern 23 cleared), and it matches both texts. The trailing sentence ('The subsection speaks of the appellant; on a s. 686(4) appeal from an acquittal the accused is usually the respondent.') is interpretive explanation rather than an operative proposition (pattern 95 borderline). It is also incomplete on its own terms: the same appellant/respondent point arises under s. 687(1)(a) when the prosecutor appeals against sentence, and s. 686(4) itself contemplates that the person found unfit or NCR may be 'the appellant or respondent'. The same remark already sits in the s. 686(4)(b)(ii) edge note, where it belongs.",
+      "suggested_fix": "Either drop the trailing sentence from the statement (the edge note carries it), or make it general: 'The subsection speaks of the appellant; where the accused is the respondent (for example on an appeal from an acquittal under s. 686(4) or a prosecutor's appeal against sentence under s. 687(1)), the text does not say whether the accused's absence is covered.'"
+    },
+    {
+      "id": "CC-688-4",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "Four exception edges to the preserved sentencing powers (686(1)(c), 686(3), 686(4)(b)(ii), 687(1)(a)) follow the contract's saving convention, the targets are encoded, and 686(3) is the right target because no separate 686(3)(b) rule exists (the note says so). Two points short of wrong: (1) the edges' words quote the preserved power ('may exercise its power to impose sentence') rather than the words that do the overriding ('notwithstanding that the appellant is not present'), so trigger accounting will see a 'notwithstanding' in s. 688(4) with no edge carrying it; (2) the contract says one quoted phrase carrying several edges gets the full note on the first edge and empty notes on the rest, and here each edge repeats the same note.",
+      "suggested_fix": "Use words 'may exercise its power to impose sentence notwithstanding that the appellant is not present' (verbatim, one substring) on the edges, and keep the full note on the first edge only, with the s. 686(3)(b) and s. 686(4)(b)(ii) specifics kept as short notes where they add something."
+    }
+  ],
+  "coverage_gaps": [
+    "CC-688-2-LEAVE relies on 'counsel' ('represented by counsel' / 'représenté par un avocat'), defined in s. 2 but not encoded in any landed block, so it cannot be linked: name it as a gap.",
+    "CC-688-2-LEAVE relies on 'rules of court' (the other 'unless' limb), which the block does not encode; the leave rule correctly leaves that limb to the exemption rules CC-688-2-a/b/c.",
+    "CC-688-4 lists the in-block sentencing powers it preserves with 'including'; s. 686(8) ('any order, in addition, that justice requires') is not listed and is not itself a power to impose sentence, so its omission is acceptable."
+  ],
+  "french_notes": [
+    "s. 688(2): the French 'à moins que les règles de cour ne déclarent qu’il a droit d’être présent ou que la cour d’appel ou un de ses juges ne l’autorise à être présent' matches the English 'unless rules of court provide that he is entitled to be present or the court of appeal or a judge thereof gives him leave to be present'; 'un de ses juges' = 'a judge thereof'. The three listed proceedings read the same ('à l’audition de l’appel, lorsque l’appel porte sur un motif comportant une question de droit seulement'; 'lors d’une demande d’autorisation d’appel'; 'à l’occasion de procédures préliminaires ou accessoires à un appel'). No divergence for CC-688-2-LEAVE.",
+    "s. 688(4): the French 'Le pouvoir d’une cour d’appel d’imposer une sentence peut être exercé même si l’appelant n’est pas présent' is passive but means the same as the English; it also speaks only of 'l’appelant', so the appellant/respondent point in the statement holds in both languages. No divergence."
+  ],
+  "summary": "Round 6, 2 rules, 18 fields: 0 wrong, 3 defensible (all on CC-688-4: actor 'the Act' versus 'the court of appeal'; the trailing appellant/respondent remark in the statement is commentary and covers s. 686(4) but not prosecutor sentence appeals under s. 687(1)(a); edge words quote the preserved power rather than the 'notwithstanding' words, and the note repeats on every edge). CC-688-2-LEAVE is right in all 9 fields: kind power, actor, statement and conditions match both texts, quote is verbatim and covers all of s. 688(2) without crossing a marginal note, no edge is called for (the 'unless' limb already sits as a condition in CC-688-2-a/b/c), and the only linkable term is court of appeal (CC-673-1A); counsel (s. 2) is an unlinkable gap."
+}

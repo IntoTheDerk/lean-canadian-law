@@ -6,10 +6,10 @@
 
 - Block ID (from docs/rules-blocks.json):
 - Steward run record (link, optional):
-- Claim issue: #<!-- number; also add "Closes #N" below so the claim closes at merge -->
+- Claim issue: #<!-- actual issue number. Keep only the applicable track and one disposition below. -->
 - Statement hash (the same hash as the claim issue): stmt-XXXXXXXX
 - Act and provisions covered:
-- Slice file (Rules/<BlockName>.lean) and data file (tools/rules_<block-id>.py):
+- Slice file (CaLaw/Rules/<BlockName>.lean) and data file (tools/rules_<block-id>.py):
 
 ## Scope completeness
 
@@ -23,6 +23,8 @@
 - Covers the whole registry scope? yes / no
 - If no: sub-block ID this pull request completes, remainder sub-block IDs registered in this pull request, and the Steward split decision (link to the claim issue):
 
+<!-- For a split explicitly held open by Steward, replace the next line with
+     References #N and link the ruling and remaining scope. Otherwise close the claim. -->
 Closes #<!-- claim issue number -->
 
 ## Counts
@@ -55,7 +57,7 @@ provision text, judging every rule field by field.
 
 - [ ] `python3 tools/rules_<block-id>.py` — counts line and "all quote, override-words and section checks pass"
 - [ ] `lake build CaLaw` — succeeds
-- [ ] `lake env lean Rules/<BlockName>.lean` — exits clean
+- [ ] `lake env lean CaLaw/Rules/<BlockName>.lean` — exits clean
 - [ ] `grep -rnE 'sorry|native_decide' CaLaw/ Rules/` — no hits
 - [ ] `python3 tools/check_golden.py --committed-only` — passes
 - [ ] `python3 tools/check_counts.py` — passes
@@ -85,7 +87,7 @@ provision text, judging every rule field by field.
 
 ## Lift (fill in when the track above is Lift)
 
-- Claim issue: #<!-- number; also add "Closes #N" below so the claim closes at merge -->
+- Second reading of lifted fields (link or path, scope, findings and corrections):
 - Families, side by side: drafting family, exactly as declared
   on the claim: <!-- family --> / second reading reader family:
   <!-- family -->. If the two are the same family, this is a
@@ -104,4 +106,4 @@ provision text, judging every rule field by field.
 - Branch: this branch starts from current main and does not
   build on another unmerged pull request.
 
-Closes #<!-- lift claim issue number -->
+<!-- Use the single Closes #N line above for the lift claim. -->

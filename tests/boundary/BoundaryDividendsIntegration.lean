@@ -160,4 +160,3 @@ theorem boundary_DIV_186_1_1 : amountEq (evalExpr [("nonConnAssessableDivs", ⟨
 -- DIV-186-1.1 (186(1.1)): 2 cases
 theorem boundary_DIV_186_1_1_0 : amountEq (evalExpr [("partIv1ParaADiv", ⟨0, 1⟩), ("partIv1ParaBAmount", ⟨0, 1⟩)] (rule_DIV_186_1_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_DIV_186_1_1_1 : amountEq (evalExpr [("partIv1ParaADiv", ⟨100000, 1⟩), ("partIv1ParaBAmount", ⟨100000, 1⟩)] (rule_DIV_186_1_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨40000, 1⟩ = true := by decide
-

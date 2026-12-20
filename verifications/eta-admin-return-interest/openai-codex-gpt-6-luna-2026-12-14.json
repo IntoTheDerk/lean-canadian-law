@@ -1,0 +1,1146 @@
+{
+  "run": {
+    "role": "independent lawyer agent, second reading",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-14",
+    "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French; consolidation 2026-10-30 (lims:pit-date 2026-10-29)",
+    "packet": "verifications/eta-admin-return-interest/packets-openai-codex-gpt-6-luna-2026-12-14.json (22 rule packets; official EN+FR provision text, closure, override neighbourhood, goldens and error-pattern library)",
+    "statementHash": "stmt-4f0fd5bf",
+    "layer": "second-reading",
+    "notCheckedMenu": {
+      "French version": "checked for all 22 rules",
+      "case law": "not checked",
+      "guidance divergence": "not checked",
+      "provisions outside the closure": "not checked except where named gap calls identify dependencies",
+      "versions after the pinned date": "not checked"
+    }
+  },
+  "mechanical": {
+    "golden": "python3 tools/check_golden.py --committed-only: passed; all committed-file expectations reproduced.",
+    "counts": "python3 tools/check_counts.py: passed.",
+    "accounting": "22 rules; five flags, all matches already adjudicated in the registry: ETA-278-3 Bank Act 'subject to' is external, and three triggers in other operative sentences belong to sibling rules ETA-279-B, ETA-280p3-1, ETA-280p3-2.",
+    "comparators": "Two formula rules; the two ETA-280p1 flags are the documented 12 complete-month cap in English and French, not dollar comparator evidence.",
+    "boundary": "Registry-recorded BoundaryEtaAdminReturnInterest.lean has 10 passing theorems over both formula rules; this run reviewed threshold behaviour in the two formulas."
+  },
+  "rules": [
+    {
+      "rule": "ETA-278-01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: s. 278(0.1) says ‘electronic payment means’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule defines a statutory term; ‘the Act’ is the rule-shape actor convention for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks payment or remittance to the Receiver General through listed electronic services or electronic means specified by the Minister."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate condition; both alternative methods are captured in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The definition contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision defines a means of payment, not a computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language occurs in s. 278(0.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice definition is used by this definition."
+        }
+      },
+      "gapCalls": [
+        "The specified electronic means depend on Ministerial specification; outside the provision packet."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-278-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty: ‘shall file the return’ is mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘Every person who is required under this Part to file a return’ matches the statutory subject."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative text only requires filing “in the prescribed manner”; the statement appends interpretive discussion and “Prose conditions marked debt,” which are not part of the operative proposition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The return-filing obligation applies only to a person required under this Part to file a return."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 278(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition encoded in this slice is required for this duty."
+        }
+      },
+      "gapCalls": [
+        "The prescribed filing manner is not supplied in the provision packet."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-278-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty: the person ‘shall ... pay or remit’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches every person required under Part IX to pay or remit."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States payment/remittance to the Receiver General and the s. 221 collection exception."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the Part IX obligation and the s. 221 exception are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula occurs."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The exception edge quotes “except where the amount is required under section 221” but drops the limiting words “to be collected by another person”; the edge does not quote the full operative exception."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice definition is needed for the encoded payment duty."
+        }
+      },
+      "gapCalls": [
+        "Section 221's collection duty is outside this block."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-278-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty: ‘shall ... make the payment or remittance’ electronically when applicable."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches persons required to pay or remit to the Receiver General."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text states “Every person that is required under this Part to pay or remit an amount to the Receiver General shall, if the amount is $10,000 or more, make the payment or remittance by way of electronic payment” and the listed account institutions; the statement appends “Prose conditions marked debt,” which is editorial, not statutory."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition says the person “can reasonably pay” electronically, while the statute states the exception as “unless the person cannot reasonably pay or remit the amount in that manner”; the condition reverses the stated carve-out framing."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The $10,000 amount is present in both statutory versions and recorded."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation is enacted."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The operative phrase “unless the person cannot reasonably pay or remit the amount in that manner” (FR: “sauf si ... ne peut raisonnablement l’effectuer”) is an exception and has no exception edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the electronic-payment definition at ETA-278-01, which supplies the defined method."
+        }
+      },
+      "gapCalls": [
+        "Bank Act s. 524(2) restrictions and requirements govern the foreign-bank qualification."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-278p1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: ‘electronic filing means’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition actor convention is correctly ‘the Act’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures use of electronic media in a manner specified by the Minister in writing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears in the definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrase appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice definition is needed."
+        }
+      },
+      "gapCalls": [
+        "The Minister's specified electronic-filing manner is external to this definition."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-278p1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission: a qualifying person ‘may file’ electronically."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person required to file is the person granted the permission."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The provision says a qualifying person “may file the return by way of electronic filing”; the statement appends “The criteria are a named gap” and “Prose conditions marked debt,” which are not statutory propositions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The filing obligation and satisfaction of the written criteria both condition the permission."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-278p1-1, the defined electronic-filing method used by the rule."
+        }
+      },
+      "gapCalls": [
+        "The criteria specified in writing by the Minister are not included."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-278p1-21",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty: ‘shall file’ is mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prescribed person or member of a prescribed class matches the statutory subject."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text states “the person shall file its return for the reporting period by way of electronic filing”; the statement appends “Who is prescribed is a named gap” and “Prose conditions marked debt,” which are reviewer notes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prescribed status/class and the reporting period are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation appears."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the electronic-filing definition in ETA-278p1-1."
+        }
+      },
+      "gapCalls": [
+        "The prescribed persons/classes and Minister-specified manner are not in this packet."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-278p1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition under the house convention: the provision deems filing status and date."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule establishes the legal status of an electronically filed return; ‘the Act’ is appropriate."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text states a return “is deemed to be a return in prescribed form filed with the Minister on the day the Minister acknowledges acceptance of it”; the statement appends “Prose conditions marked debt,” which is editorial."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule applies where a person files by electronic filing."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is stated."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The deeming edge omits the operative endpoint “on the day the Minister acknowledges acceptance of it”; that timing is part of the deemed filing status."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-278p1-1, the method required to invoke the deeming."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-279-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty: a qualifying document ‘shall be signed’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The maker is a person other than an individual; signature is by an authorized individual."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text provides that the document “shall be signed on behalf of the person by an individual duly authorized to do so”; the statement appends “Prose conditions marked debt,” which is not part of the operative rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Document type, source under the Part/regulations, non-individual maker, and electronic-return exclusion are accounted for."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is stated."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The text excludes “a return filed by way of electronic filing under section 278.1”; this express exception has no edge to the excluded electronically filed return rules."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the electronic-filing definition used in the exclusion."
+        }
+      },
+      "gapCalls": [
+        "The scope of 'document' and 'individual' follows ETA s. 123(1), outside this slice."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-279-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rule: listed persons are ‘deemed to be so duly authorized’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act assigns deemed authorization status; ‘the Act’ is appropriate."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text says “the following persons are deemed to be so duly authorized”; the statement embeds “Officer and personal representative are s. 123(1)” and “Prose conditions marked debt,” which are reviewer commentary."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The corporate/officer and estate/personal-representative branches are preserved separately."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge quotes ‘the following persons are deemed to be so duly authorized’ and covers both paragraphs."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "The rule links ETA-278p1-1 for electronic filing, but this rule’s text concerns only deemed signatories (“the following persons are deemed to be so duly authorized”); electronic filing appears in the sibling ETA-279-A exclusion, not this provision text."
+        }
+      },
+      "gapCalls": [
+        "'Personal representative' and the s. 123(1) terms 'officer' and 'individual' are outside the block's encoded closure."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty: the person ‘shall pay interest’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches a person who fails to pay or remit when required under Part IX."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The provision says the person “shall pay interest at the prescribed rate on the amount”; the statement adds “The prescribed rate and the day count stay in prose” and “Prose conditions marked debt,” which are editorial notes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Failure to pay/remit an amount to the Receiver General when required is the statutory trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The rate is prescribed rather than a fixed numeric rate; no fixed number is omitted."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Interest is not represented as a typed formula because the rate and time computation are prescribed/prose inputs, consistent with the recorded limitation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both qualifications are captured: ‘Subject to this section’ points to the rest of s. 280, and ‘section 281’ to the external relief/penalties rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded in-slice definition is required for this duty."
+        }
+      },
+      "gapCalls": [
+        "Prescribed rate and detailed day-count computation are outside the typed expression; s. 281 is a named sibling-block dependency."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty: the institution ‘shall pay’ interest."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A selected listed financial institution is the statutory subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the s. 228(2.1) net-tax shortfall, prescribed interest, accrual start, and the earlier of payment or final-return deadline."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions omit the statutory end boundary: interest ends at “the earlier of (a) the day the total of the amount and interest is paid, and (b) the day on or before which” the final return is due."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed number is stated; prescribed rate is identified as such."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision fixes an interest period but relies on a prescribed rate and an external payment amount; no typed formula is claimed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Despite subsection (1)’ is attached here and points to the general interest duty, the correct encoded target."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule identifies net tax, and the block notes its s. 225 definition dependency; no omitted in-slice link is established by this text."
+        }
+      },
+      "gapCalls": [
+        "Sections 228(2.1), 238(2.1), and prescribed interest rate are outside this block; net tax is supplied by the sibling rule RF-225-1."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty: the person ‘shall pay’ interest."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable for a s. 237(1) instalment is the subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures unpaid instalment interest, prescribed rate, accrual start and earlier ending point."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions omit the interest period’s statutory end boundary: “the earlier of (a) the day the total of the amount and interest is paid, and (b) the day on or before which” the tax is due for remittance."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The rate is prescribed, not a fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prescribed rate and day-count remain prose; no typed formula is claimed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Despite subsection (1)’ correctly marks this special interest rule as displacing the general s. 280(1) rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice definition link is required; s. 237(1) is named as an external dependency."
+        }
+      },
+      "gapCalls": [
+        "Section 237(1) instalment requirements and prescribed rate are external to this packet."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/computation rule under the project convention; it sets the statutory ceiling for s. 280(2) interest."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This is a generally applicable computation rule, so ‘the Act’ is apt."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The excess of hypothetical no-payment interest over interest on instalments actually paid matches paragraphs (a) and (b)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions are empty although the cap is expressly limited to “a reporting period for which an instalment on account of tax is payable” and ends when that tax is required to be remitted."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed dollar amount or rate is stated; prescribed interest rates are inputs."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The typed excess matches ‘amount, if any, by which (a) ... exceeds (b)’ and is zero-floored."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Despite subsection (2)’ correctly points from the cap rule to the interest rule it limits."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The input quantities are the two statutory interest amounts described in the statement; no separate encoded definition is omitted."
+        }
+      },
+      "gapCalls": [
+        "The prescribed-rate interest computations and their day counts are inputs not represented by Expr."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rule: unpaid interest ‘is deemed ... to be’ a remittable amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision assigns deemed status generally; ‘the Act’ is apt."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Unpaid s. 280(2) interest becomes an amount required to be remitted and not remitted on the tax-remittance day."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the obligation to pay s. 280(2) interest and its continued non-payment by the tax due date are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge quotes the operative ‘interest is deemed ... to be an amount required to be remitted’ phrase and identifies the deemed subject."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule references the s. 280(2) interest provision; that provision is encoded in-slice."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280-401",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rule: unpaid interest is deemed a remittable amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The deeming is for a selected listed financial institution; the Act assigns the resulting status."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures unpaid s. 280(1.1) interest becoming remittable on the final-return deadline."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions omit both the time trigger (“within the time specified in that paragraph”) and the unpaid-interest endpoint, “on or before the day on or before which” the financial institution must file its final return."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge covers the rule's operative deemed-remittance clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The referenced interest obligation in s. 280(1.1) is encoded; the deadline sections remain named external dependencies."
+        }
+      },
+      "gapCalls": [
+        "Sections 228(2.1) and 238(2.1) supply the payment and final-return dates."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280-41",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rule: compounded interest is deemed payable at day's end."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statutory deeming applies generally to the person owing the amount."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes deemed payment at end of compounding day and addition if unpaid by end of the next day."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions are empty despite the trigger “If interest is compounded on a particular day on an amount that a person has failed to pay or remit when required” and the next-day rule “if the person has not paid the interest ... by the end of the next following day”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount is fixed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text sets timing and capitalization, not a typed expression."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge quotes the operative phrase and points to the status conferred on compounded interest."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice defined term is omitted."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power: the Minister ‘may waive’ interest."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the statutory holder of the discretion."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement says the Minister “has demanded” payment, but the statute requires the Minister “has served a demand”; service is the express prerequisite for the waiver power."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both a demand covering liabilities payable on its date and timely payment of the total are required."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in s. 280(7)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice definitions are needed; s. 264 is identified as external."
+        }
+      },
+      "gapCalls": [
+        "Section 264 amounts and the underlying tax/net-tax/instalment liabilities arise under other provisions."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280p1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty: the person ‘is liable to pay a penalty’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person required under Part IX to file is covered."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both 1% of unpaid amounts and the additional one-quarter amount multiplied by complete months, capped at 12, are included."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The condition does not state the reporting-period scope and the deadline-linked unpaid amount; the statute measures amounts “not [paid or remitted] by the day on or before which the return was required to be filed”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 1%, one-quarter multiplier and 12-month cap are reflected in the amounts and typed expression."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The formula encodes 1% plus one quarter of that amount times the lesser of complete months and 12, as paragraphs (a) and (b) provide."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming rule occurs in s. 280.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice definition link is necessary for this formula; filing period is a statutory input."
+        }
+      },
+      "gapCalls": [
+        "The unpaid/remittable amounts and filing deadline depend on other Part IX provisions."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power: the Minister ‘may cancel’ interest and penalties."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the cancellation discretion."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States payment of all listed liabilities and the immediately-prior $25 ceiling for the total of interest and penalties."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Payment at a time and the immediately-before-time threshold are both preserved."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "The recorded amount label says “$25 minimum interest and penalty,” but the statute authorizes cancellation only where the total “is not more than $25” (FR: “n’excède pas 25 $”); this is a ceiling, not a minimum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is claimed; this is a Ministerial discretion conditioned on a total threshold."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The referenced interest and penalty provisions are outside or elsewhere in the slice and are expressly identified."
+        }
+      },
+      "gapCalls": [
+        "Section 264 amounts and underlying liability rules are external to this provision."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280p3-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rule: a charge becomes an amount payable under Part IX by deeming."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision deems the charge payable by the person who tendered the instrument."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures a Financial Administration Act charge for an instrument tendered in payment/settlement as payable under Part IX at that time."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions are empty although the deeming applies to a charge “in respect of an instrument tendered in payment or settlement of an amount that is payable or remittable under this Part”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount is specified."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is specified."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge quotes ‘is deemed to be an amount that becomes payable ... under this Part’ and points to the deemed Part IX status."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice defined term is needed; FAA s. 155.1 is a named external dependency."
+        }
+      },
+      "gapCalls": [
+        "Financial Administration Act s. 155.1 supplies the charge and its trigger."
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-280p3-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The same provision says “Part II of the Interest and Administrative Charges Regulations does not apply to the charge” and that a debt “is deemed to be extinguished”; the first clause is exception-like and the second is a deeming rule, leaving a single kind contestable."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act alters the application of regulations and deems the FAA debt extinguished; ‘the Act’ is the actor convention."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "English says the debt “is deemed to be extinguished at the time the total of the amount and any applicable interest under this Part is paid”; French says “est réputée avoir été éteinte au moment où le total du montant et des intérêts applicables en vertu de la présente partie est versé.” The same provision earlier distinguishes “payable or remittable” / “à payer ou à verser”. Whether English “paid” includes remittance is unresolved on the packet."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions omit the extinguishment trigger “at the time the total of the amount and any applicable interest under this Part is paid” (French: “est versé”)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is enacted."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both operative phrases have edges: ‘does not apply’ to Part II, and ‘is deemed to be extinguished’ for FAA s. 155.1(3) debt."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice defined term is required; both the Regulations and FAA provision are named as external dependencies."
+        }
+      },
+      "gapCalls": [
+        "Part II of the Interest and Administrative Charges Regulations and FAA s. 155.1(3) are outside the packet; the bilingual payment/remittance trigger remains open."
+      ],
+      "escalations": [
+        {
+          "question": "Does English ‘paid’ in the s. 280.3 extinguishment trigger include remittance, as French ‘versé’ may expressly do?",
+          "readingA": {
+            "basis": "English: ‘the total of the amount and any applicable interest under this Part is paid’ uses ‘paid’ alone."
+          },
+          "readingB": {
+            "basis": "French: ‘le total du montant et des intérêts applicables ... est versé’; the same section earlier distinguishes ‘à payer ou à verser’, while French s. 280 uses both ‘verse’ and ‘paie’."
+          },
+          "turnsOn": "Whether extinguishment timing is triggered by remittance in addition to payment; the text packet does not resolve shared meaning."
+        },
+        {
+          "question": "Which single kind should represent s. 280.3's compound rule?",
+          "readingA": {
+            "basis": "“Any debt ... is deemed to be extinguished” operates as a deeming/definition rule."
+          },
+          "readingB": {
+            "basis": "“Part II ... does not apply to the charge” operates as an exception or non-application rule."
+          },
+          "turnsOn": "Whether the compound provision kind is adequately represented as definition or whether one rule kind fails to capture its second operative clause; no single existing kind cleanly describes both clauses."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "aggregate": {
+    "scope": "22 of 22 rules, eight fields per rule (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual EN/FR text read for all provisions",
+    "nonOk": {
+      "statement": {
+        "wrong": 9,
+        "contestable": 1
+      },
+      "overrides": {
+        "wrong": 2,
+        "missing": 2
+      },
+      "conditions": {
+        "wrong": 1,
+        "missing": 9
+      },
+      "defLinks": {
+        "wrong": 1
+      },
+      "amounts": {
+        "wrong": 1
+      },
+      "kind": {
+        "contestable": 1
+      }
+    },
+    "classes": [
+      "editorial text in operative statements",
+      "incomplete exception/deeming override wording",
+      "missing temporal or scope conditions",
+      "unrelated definition link",
+      "incorrect amount label",
+      "compound kind classification in s. 280.3",
+      "bilingual trigger timing in s. 280.3"
+    ],
+    "disagreements": "Compared after recording this independent reading with the 2026-12-13 OpenAI Codex run. Disagreements by item: ETA-278-1 statement (both wrong); ETA-278-2 overrides (both wrong); ETA-278-3 statement, conditions and overrides (both wrong); ETA-278p1-2 statement (both wrong); ETA-278p1-21 statement (both wrong); ETA-278p1-3 statement and overrides (both wrong); ETA-279-A statement (both wrong; this run additionally finds a missing exception edge); ETA-279-B statement and defLinks (both wrong); ETA-280-1 statement (both wrong); ETA-280-11 conditions (both missing); ETA-280-2 conditions (both missing); ETA-280-3 conditions (both missing); ETA-280-401 conditions (both missing); ETA-280-41 conditions (both missing); ETA-280-7 statement (both wrong); ETA-280p1 conditions (both missing); ETA-280p2 amounts (both wrong); ETA-280p3-1 conditions (both missing); ETA-280p3-2 conditions (both missing). No contrary item-level verdict was found on these calls. This run additionally finds ETA-280p3-2 kind and statement contestable and ETA-279-A overrides missing; the prior aggregate record disputed bilingual timing but its item-level raw verdict did not record the call. The conditions finding for ETA-280p3-2 also agrees with the earlier missing-condition verdict.",
+    "gapCalls": "External statutory and regulatory dependencies are listed per rule.",
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "checked": [
+      "French version"
+    ],
+    "newPattern": "docs/error-patterns.md pattern 46: reviewer commentary embedded in the operative statement; established by ETA-278-1, with the repeated “Prose conditions marked debt” marker in other block statements."
+  }
+}

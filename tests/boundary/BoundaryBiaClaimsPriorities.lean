@@ -49,4 +49,3 @@ theorem boundary_BIA_136_1_i_1 : amountEq (evalExpr [("injuryClaims", ⟨100000,
 -- BIA-147-2 (147(2)): 2 cases
 theorem boundary_BIA_147_2_0 : amountEq (evalExpr [("levyRate", ⟨0, 1⟩), ("payment", ⟨0, 1⟩)] (rule_BIA_147_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_BIA_147_2_1 : amountEq (evalExpr [("levyRate", ⟨100000, 1⟩), ("payment", ⟨100000, 1⟩)] (rule_BIA_147_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000000000, 1⟩ = true := by decide
-

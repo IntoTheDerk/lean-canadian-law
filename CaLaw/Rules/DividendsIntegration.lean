@@ -1855,17 +1855,17 @@ def rule_DIV_184_3 : Rule :=
   { id := "DIV-184-3",
     provision := "184(3)",
     sectionLabel := "184",
-    kind := .permission,
+    kind := .applicationGate,
     actor := "corporation",
-    statement := "If a corporation would otherwise owe Part III tax under subsection 184(2) on an excessive election and elects in prescribed manner within 90 days after sending of the notice of assessment, (a) the valid capital dividend portion is deemed a separate dividend at the particular time, (b) any identified part of the excess is deemed a separate dividend immediately after for re-election, (c) the remaining excess is deemed a separate taxable dividend, and (d) shareholders are deemed not to have received the original dividend and instead to have received pro-rata portions of the separate dividends (with Part XIII deemed paid on the election day).",
-    conditions := ["corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection 184(2) on an original dividend payable at a particular time", "corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for the Part III tax", "paragraph (b) requires the corporation to identify the part of the excess in its election (and separately elect for all-Act purposes)"],
+    statement := "For an original dividend payable at a particular time, where a corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection (2), and the corporation elects in the prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for that tax, the following rules apply: (a) the portion of the original dividend deemed under subsection 83(2), 130.1(4) or 131(1) to be a capital dividend or capital gains dividend, as the case may be, is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at that time; (b) if the corporation identifies in its election any part of the excess, that part is, for the purposes of any election under subsection 83(2), 130.1(4) or 131(1) in respect of that part, and, where the corporation has so elected, for all purposes of the Act, deemed to be the amount of a separate dividend that became payable immediately after that time; (c) the amount by which the excess exceeds any portion deemed under paragraph (b) to be a separate dividend for all purposes of the Act is deemed to be a separate taxable dividend that became payable at that time; and (d) each person who held any of the issued shares of the class in respect of which the original dividend was paid is deemed (i) not to have received any portion of the original dividend, and (ii) to have received, at the time that any separate dividend determined under any of paragraphs (a) to (c) became payable, the proportion of that dividend that the number of shares of that class held by the person at the particular time is of the number of shares of that class outstanding at the particular time; for Part XIII, the separate dividend is deemed to be paid on the day that the election in respect of subsection 184(3) is made.",
+    conditions := ["corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection 184(2) on an original dividend payable at a particular time", "corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for the Part III tax", "paragraph (b) applies to a part the corporation identifies in its election; that part is separate for all purposes of the Act only where the corporation has so elected in respect of it, otherwise it remains in the paragraph (c) taxable excess"],
     overrides := [
-      { kind := .exception, target := "184(2)", targetEncoded := true, words := "would, but for this subsection, be required to pay a tax under this Part", note := "eliminates Part III tax by recharacterizing excessive CDA election as separate taxable dividend" },
-      { kind := .deeming, target := "83(2)(a)", targetEncoded := false, words := "is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at the particular time;", note := "splits valid capital dividend portion into separate dividend" },
-      { kind := .deeming, target := "83(2)(a)", targetEncoded := false, words := "deemed to be the amount of a separate dividend that became payable immediately after the particular time;", note := "paragraph (b) separate dividend deeming for re-election of identified excess" },
-      { kind := .deeming, target := "89(1)", targetEncoded := false, words := "is deemed to be a separate taxable dividend that became payable at the particular time;", note := "recharacterizes remaining excess as separate taxable dividend" },
-      { kind := .deeming, target := "82(1)(a)", targetEncoded := false, words := "is deemed (i) not to have received any portion of the original dividend, and (ii) to have received,", note := "paragraph (d) shareholder pro-rata receipt deeming" },
-      { kind := .deeming, target := "212(2)", targetEncoded := false, words := "the separate dividend is deemed to be paid on the day that the election in respect of this subsection is made.", note := "paragraph (d) Part XIII deemed payment day" },
+      { kind := .deeming, target := "amount of a separate dividend", targetEncoded := false, words := "is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at the particular time;", note := "paragraph (a) treats the valid capital dividend or capital gains dividend portion as a separate dividend" },
+      { kind := .deeming, target := "amount of a separate dividend", targetEncoded := false, words := "deemed to be the amount of a separate dividend that became payable immediately after the particular time;", note := "paragraph (b) treats an identified excess portion as a separate dividend for election purposes and, conditionally, all purposes" },
+      { kind := .deeming, target := "separate taxable dividend", targetEncoded := false, words := "is deemed to be a separate taxable dividend that became payable at the particular time;", note := "paragraph (c) treats the excess not deemed under paragraph (b) as a taxable dividend" },
+      { kind := .deeming, target := "person who held issued shares of the class", targetEncoded := false, words := "is deemed (i) not to have received any portion of the original dividend,", note := "paragraph (d)(i) deems the relevant share holder not to receive the original dividend" },
+      { kind := .deeming, target := "proportion of each separate dividend", targetEncoded := false, words := "and (ii) to have received,", note := "paragraph (d)(ii) allocates each separate dividend to the relevant share holder based on the class shares held at the particular time" },
+      { kind := .deeming, target := "Part XIII payment date of each separate dividend", targetEncoded := false, words := "the separate dividend is deemed to be paid on the day that the election in respect of this subsection is made.", note := "paragraph (d), for Part XIII, deems each separate dividend paid on the election day" },
     ],
     quote := "If, in respect of an original dividend payable at a particular time, a corporation would, but for this subsection, be required to pay a tax under this Part in respect of an excess referred to in subsection (2), and the corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment in respect of the tax that would otherwise be payable under this Part, the following rules apply:",
     formula := none,
@@ -1951,6 +1951,7 @@ def rule_DIV_185_1_2 : Rule :=
     overrides := [
       { kind := .exception, target := "185.1(1)", targetEncoded := true, words := "if this Act were read without reference to this subsection, be required to pay a tax under subsection (1),", note := "eliminates Part III.1 20% tax (not available for para (1)(b) 30% anti-avoidance designations)" },
       { kind := .notwithstanding, target := "89(1)", targetEncoded := true, words := "notwithstanding the definition eligible dividend in subsection 89(1),", note := "overrides eligible dividend amount to split off excess" },
+      { kind := .deeming, target := "amount of the original dividend", targetEncoded := false, words := "the amount of the original dividend paid by the corporation is deemed to be the amount, if any, by which", note := "paragraph (a) deems the original dividend amount to the excess after subtracting the election amount, capped at the excessive eligible dividend designation" },
       { kind := .deeming, target := "89(1)", targetEncoded := false, words := "is deemed to be a separate taxable dividend (other than an eligible dividend) that was paid by the corporation immediately before the particular time;", note := "recharacterizes claimed excess as ordinary non-eligible taxable dividend" },
       { kind := .deeming, target := "82(1)(a.1)", targetEncoded := false, words := "is deemed (i) not to have received the original dividend, and (ii) to have received at the particular time", note := "paragraph (c) shareholder pro-rata receipt deeming" },
     ],
@@ -2158,6 +2159,7 @@ def rule_DIV_112_2_22 : Rule :=
     conditions := [],
     overrides := [
       { kind := .deeming, target := "112(2.2)", targetEncoded := false, words := "the share is deemed to have been issued at the particular time", note := "brings post-June 18, 1987 guarantees on existing shares within s. 112(2.2)" },
+      { kind := .deeming, target := "112(2.21)", targetEncoded := false, words := "the share is deemed to have been issued at the particular time", note := "applies deemed issuance time under s. 112(2.21) (pre-Dec 16, 1987 vs post-Dec 15, 1987 issuance tests)" },
     ],
     quote := "the share is deemed to have been issued at the particular time and the guarantee agreement is deemed to have been given as part of a series of transactions that included the issuance of the share;",
     formula := none,
@@ -2187,13 +2189,13 @@ def rule_DIV_112_2_4 : Rule :=
     provision := "112(2.4)",
     sectionLabel := "112",
     kind := .prohibition,
-    actor := "corporation receiving dividend on collateralized preferred share",
-    statement := "No deduction may be made under subsection 112(1), (2) or 138(6) on a dividend on a non-exempt subject share where (a) any person or partnership was obligated (absolutely or contingently) under an undertaking enabling an investor to reduce the impact of any loss on the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for the subject share, or any other property received directly or indirectly by an issuer from an investor (or substituted property), is or includes (i) an investor obligation yielding income to the issuer (other than an obligation of a corporation that immediately before the subject share was issued would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a revertible right to income payments, where that obligation or right was acquired by the issuer as part of a transaction or series including the issuance or acquisition of the subject share (or a share substituted therefor).",
+    actor := "particular corporation computing taxable income in respect of dividend on non-exempt share",
+    statement := "No deduction may be made under subsection 112(1), (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend on a non-exempt subject share where (a) any person or partnership was obligated (absolutely or contingently) under an undertaking under which an investor is entitled (immediately or in the future) to receive or obtain any amount or benefit for the purpose of reducing the impact (in whole or in part) of any loss that an investor may sustain by virtue of the ownership, holding or disposition of the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for the subject share, or any other property received directly or indirectly by an issuer from an investor (or substituted property), is or includes (i) an investor obligation to make payments required to be included, in whole or in part, in computing the income of the issuer (other than an obligation of a corporation that, immediately before the subject share was issued, would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a right to receive payments required to be included, in whole or in part, in computing the income of the issuer, held on condition that the right or property substituted therefor may revert or pass to an investor or a person or partnership to be determined by an investor, where that obligation or right was acquired by the issuer as part of a transaction or series including the issuance or acquisition of the subject share (or a share substituted therefor).",
     conditions := ["para (a) covers only loss-impact reduction (not earnings assurance) and applies where ANY person or partnership is obligated", "Bilingual discrepancy (EN vs FR): EN para (b)(i) reads 'paragraph 251(5)(b)', whereas FR reads 'l'alinéa 251(1)b)'; encoding follows EN (consistent with s. 112(2.21))"],
     overrides := [
-      { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(1) deduction on collateralized preferred shares" },
-      { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(2) deduction on collateralized preferred shares" },
-      { kind := .exception, target := "251(5)(b)", targetEncoded := false, words := "if this Act were read without reference to paragraph 251(5)(b)", note := "counterfactual in para (b)(i) excluding option-based relatedness" },
+      { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(1) deduction on collateralized shares" },
+      { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(2) deduction on collateralized shares" },
+      { kind := .exception, target := "138(6)", targetEncoded := false, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 138(6) insurer deduction on collateralized shares" },
     ],
     quote := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share (in this subsection referred to as the “subject share”), other than an exempt share, of the capital stock of another corporation where",
     formula := none,
@@ -2224,7 +2226,7 @@ def rule_DIV_112_2_6_EXEMPT : Rule :=
     sectionLabel := "112",
     kind := .definition,
     actor := "the Act",
-    statement := "For subsections 112(2.6) and 112(2.4), 'exempt share' means (a) a prescribed share, (b) a share issued before 5:00 p.m. EST November 27, 1986 (other than issuer-held or pre-committed subscription shares), or (c) a financial-difficulty share in paragraph (e) of 'term preferred share' during its applicable period.",
+    statement := "For subsections 112(2.6) and 112(2.4), 'exempt share' means (a) a prescribed share, (b) a share of the capital stock of a corporation issued before 5:00 p.m. EST November 27, 1986, other than a share held at that time (i) by the issuer or (ii) by any person or partnership where the issuer may become entitled to receive any amount after that time by way of subscription proceeds or contribution of capital with respect to that share pursuant to an agreement made before that time, or (c) a financial-difficulty share in paragraph (e) of 'term preferred share' during its applicable period.",
     conditions := [],
     overrides := [],
     quote := "exempt share means (a) a prescribed share,",
@@ -2477,7 +2479,7 @@ def rule_DIV_112_3_32 : Rule :=
     sectionLabel := "112",
     kind := .exemption,
     actor := "trust",
-    statement := "A qualified taxable dividend designated under s. 104(19) by a trust to a corporate, partnership or trust beneficiary is excluded from paragraph 112(3.2)(b) or (3.3)(b) if the trust establishes it was received by an individual (other than a trust) OR met the <=5% ownership and 365-day holding conditions.",
+    statement := "A qualified dividend that is a taxable dividend received on the share and designated under subsection 104(19) by the trust in respect of a beneficiary that was a corporation, partnership or trust is excluded from paragraph 112(3.2)(b) or (3.3)(b) if the trust establishes that the dividend was received by an individual (other than a trust) OR that (a) it was received when the trust, the beneficiary, and persons with whom the beneficiary was not dealing at arm's length did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) it was received on a share that the trust owned throughout the 365-day period ending immediately before the disposition.",
     conditions := ["dividend is a qualified taxable dividend received on the share and designated under subsection 104(19) by the trust in respect of a corporate, partnership, or trust beneficiary", "trust establishes either that the dividend was received by an individual (other than a trust), OR both: (a) when received, the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary did not own in total more than 5% of the issued shares of any class of the payer's capital stock, and (b) the trust owned the share throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(3.2)", targetEncoded := true, words := "shall not be included under paragraph (3.2)(b) or (3.3)(b)", note := "individual look-through and 5%/365-day safe harbour for s. 112(3.2)(b)" },
@@ -2514,7 +2516,7 @@ def rule_DIV_112_4_01 : Rule :=
     sectionLabel := "112",
     kind := .exemption,
     actor := "taxpayer disposing of non-capital-property share",
-    statement := "A qualified dividend is excluded from paragraph 112(4)(a), (b) or (c) if the taxpayer establishes <=5% aggregate ownership when received and continuous 365-day ownership ending immediately before disposition.",
+    statement := "A qualified dividend is not included in the total determined under paragraph 112(4)(a), (b) or (c) if the taxpayer establishes that (a) it was received when the taxpayer and persons with whom the taxpayer was not dealing at arm's length did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) it was received on a share that the taxpayer owned throughout the 365-day period ending immediately before the disposition.",
     conditions := ["dividend is a qualified dividend (within subsection 112(6))", "(a) taxpayer establishes that the dividend was received when the taxpayer and non-arm's-length persons did not own in total more than 5% of the issued shares of any class of the payer corporation's capital stock", "(b) taxpayer establishes that the dividend was received on a share owned by the taxpayer throughout the 365-day period ending immediately before the disposition"],
     overrides := [
       { kind := .exception, target := "112(4)", targetEncoded := true, words := "shall not be included in the total determined under paragraph (4)(a), (b) or (c)", note := "5%/365-day safe harbour for s. 112(4) non-capital share stop-loss" },
@@ -2547,7 +2549,7 @@ def rule_DIV_112_4_11 : Rule :=
     sectionLabel := "112",
     kind := .exemption,
     actor := "shareholder holding shares as inventory",
-    statement := "A qualified dividend is excluded from paragraph 112(4.1)(a), (b) or (c) if the shareholder establishes <=5% aggregate ownership when received and continuous 365-day holding ending at the valuation time.",
+    statement := "A qualified dividend is not included in the total determined under paragraph 112(4.1)(a), (b) or (c) if the shareholder establishes that (a) it was received while the shareholder and persons with whom the shareholder was not dealing at arm's length did not hold in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) it was received on a share that the shareholder held throughout the 365-day period ending at the time referred to in subsection 112(4.1).",
     conditions := ["dividend is a qualified dividend (within subsection 112(6))", "(a) shareholder establishes that the dividend was received while the shareholder and non-arm's-length persons did not hold in total more than 5% of the issued shares of any class of the payer corporation's capital stock", "(b) shareholder establishes that the dividend was received on a share held by the shareholder throughout the 365-day period ending at the subsection 112(4.1) valuation time"],
     overrides := [
       { kind := .exception, target := "112(4.1)", targetEncoded := true, words := "shall not be included in the total determined under paragraph (4.1)(a), (b) or (c)", note := "5%/365-day safe harbour for inventory FMV dividend add-back" },
@@ -2618,7 +2620,9 @@ def rule_DIV_112_5 : Rule :=
     actor := "financial institution",
     statement := "Subsection 112(5.2) applies to a share disposition in a taxation year where (a) the taxpayer is a financial institution, (b) the share is mark-to-market property, and (c) the taxpayer received either a dividend while holding >5% (with non-arm's-length persons) of any class or a s. 84(3) deemed redemption dividend.",
     conditions := ["(a) taxpayer is a financial institution in the taxation year", "(b) share is a mark-to-market property for the taxation year", "(c) taxpayer received (i) a dividend on the share when the taxpayer and non-arm's-length persons held in total more than 5% of the issued shares of any class of the payer's capital stock, or (ii) a dividend on the share under subsection 84(3)"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "112(5.2)", targetEncoded := true, words := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year", note := "triggers s. 112(5.2) MTM proceeds adjustment on dividend-triggered dispositions" },
+    ],
     quote := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year where",
     formula := none,
     amounts := [("ownershipTriggerPct", ⟨5, 100⟩)],
@@ -2633,7 +2637,9 @@ def rule_DIV_112_5_1 : Rule :=
     actor := "financial institution",
     statement := "Subsection 112(5.2) applies to an actual share disposition where the taxpayer did not hold the share throughout the preceding 365-day period and the share was mark-to-market property of the taxpayer in a post-October 1994 taxation year in which it was a financial institution.",
     conditions := ["(a) disposition of the share is an actual disposition", "(b) taxpayer did not hold the share throughout the 365-day period ending immediately before the disposition", "(c) share was a mark-to-market property of the taxpayer for a taxation year beginning after October 1994 in which the taxpayer was a financial institution"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "112(5.2)", targetEncoded := true, words := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year", note := "triggers s. 112(5.2) MTM proceeds adjustment on <365-day actual dispositions" },
+    ],
     quote := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year where (a) the disposition is an actual disposition;",
     formula := none,
     amounts := [("holdingPeriodDays", ⟨365, 1⟩)],
@@ -2720,9 +2726,14 @@ def rule_DIV_112_5_5 : Rule :=
     overrides := [
       { kind := .exception, target := "112(3)(a)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields general stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(3)(b)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields corporate stop-loss rules to MTM regime" },
+      { kind := .exception, target := "112(3.01)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.01) safe harbour inside range (3)-(4) to MTM regime" },
       { kind := .exception, target := "112(3.1)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields partnership stop-loss rules to MTM regime" },
+      { kind := .exception, target := "112(3.11)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.11) safe harbour inside range (3)-(4) to MTM regime" },
+      { kind := .exception, target := "112(3.12)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.12) safe harbour inside range (3)-(4) to MTM regime" },
       { kind := .exception, target := "112(3.2)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields trust stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(3.3)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields post-s. 104(4) trust stop-loss rules to MTM regime" },
+      { kind := .exception, target := "112(3.31)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.31) safe harbour inside range (3)-(4) to MTM regime" },
+      { kind := .exception, target := "112(3.32)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.32) safe harbour inside range (3)-(4) to MTM regime" },
       { kind := .exception, target := "112(4)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields non-capital stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(4.2)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields trust non-capital stop-loss rules to MTM regime" },
     ],
@@ -3264,15 +3275,16 @@ def rule_DIV_129_5A_II : Rule :=
     sectionLabel := "129",
     kind := .definition,
     actor := "the Act",
-    statement := "2019 transitional RDTOH split for CCPCs: the corporation's preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
-    conditions := [],
+    statement := "2019 transitional RDTOH split for a corporation that was a CCPC throughout its first taxation year to which ERDTOH applies and its preceding taxation year, with no s. 89(11) election applying in either year: its preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
+    conditions := ["applies to the corporation's first taxation year in respect of which the s. 129(4) ERDTOH definition applies", "corporation is a CCPC throughout both that taxation year and its preceding taxation year", "not a corporation in respect of which an election under subsection 89(11) applies to the taxation year or the preceding taxation year (otherwise s. 129(5)(b) governs)"],
     overrides := [
       { kind := .deeming, target := "129(4)", targetEncoded := false, words := "is deemed to be the amount determined by the formula", note := "sets opening 2019 transitional NERDTOH balance for CCPCs" },
     ],
     quote := "the corporation’s non-eligible refundable dividend tax on hand at the end of its preceding taxation year is deemed to be the amount determined by the formula",
     formula := some (Expr.excess (Expr.excess (Expr.var "prevRdtoh2018") (Expr.var "prevDivRefund2018")) (Expr.rate ⟨115, 300⟩ (Expr.excess (Expr.var "prevGrip2018") (Expr.excess (Expr.var "prevEligDivs2018") (Expr.var "prevEedd2018"))))),
     amounts := [("transitionalNerdtohGripRate", ⟨115, 300⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-NERDTOH"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-NERDTOH"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .corporationInFirstTaxYearToWhichS129_4ErdtohApplies) (ItaDivCond.fact .ccpcThroughoutS129_5FirstAndPrecedingTaxYears)) (ItaDivCond.not (ItaDivCond.fact .s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear))) }
 
 def rule_DIV_129_5B : Rule :=
   { id := "DIV-129-5B",
@@ -3613,44 +3625,55 @@ theorem combo_edge_15 : edgeExists rules "DIV-83-2.2" "83(2.1)" .exception = tru
 theorem combo_edge_16 : edgeExists rules "DIV-83-2.3" "83(2.1)" .exception = true := by decide
 theorem combo_edge_17 : edgeExists rules "DIV-83-2.4" "83(2.1)" .exception = true := by decide
 theorem combo_edge_18 : edgeExists rules "DIV-83-3.1B" "83(3)" .exception = true := by decide
-theorem combo_edge_19 : edgeExists rules "DIV-184-3" "184(2)" .exception = true := by decide
-theorem combo_edge_20 : edgeExists rules "DIV-184-4" "184(3)" .exception = true := by decide
-theorem combo_edge_21 : edgeExists rules "DIV-184-5" "184(4)" .exception = true := by decide
-theorem combo_edge_22 : edgeExists rules "DIV-184-5" "184(3)" .exception = true := by decide
-theorem combo_edge_23 : edgeExists rules "DIV-185.1-2" "185.1(1)" .exception = true := by decide
-theorem combo_edge_24 : edgeExists rules "DIV-185.1-2" "89(1)" .notwithstanding = true := by decide
-theorem combo_edge_25 : edgeExists rules "DIV-185.1-3" "185.1(2)" .exception = true := by decide
-theorem combo_edge_26 : edgeExists rules "DIV-185.1-4" "185.1(3)" .exception = true := by decide
-theorem combo_edge_27 : edgeExists rules "DIV-185.1-4" "185.1(2)" .exception = true := by decide
-theorem combo_edge_28 : edgeExists rules "DIV-112-2.01" "112(1)" .exception = true := by decide
-theorem combo_edge_29 : edgeExists rules "DIV-112-2.01" "112(2)" .exception = true := by decide
-theorem combo_edge_30 : edgeExists rules "DIV-112-2.03" "112(2.01)" .exception = true := by decide
-theorem combo_edge_31 : edgeExists rules "DIV-112-2.1" "112(1)" .exception = true := by decide
-theorem combo_edge_32 : edgeExists rules "DIV-112-2.2" "112(1)" .exception = true := by decide
-theorem combo_edge_33 : edgeExists rules "DIV-112-2.21" "112(2.2)" .exception = true := by decide
-theorem combo_edge_34 : edgeExists rules "DIV-112-2.3" "112(1)" .exception = true := by decide
-theorem combo_edge_35 : edgeExists rules "DIV-112-2.4" "112(1)" .exception = true := by decide
-theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .subjectTo = true := by decide
-theorem combo_edge_37 : edgeExists rules "DIV-112-3A" "112(5.5)" .subjectTo = true := by decide
-theorem combo_edge_38 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = true := by decide
-theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide
-theorem combo_edge_40 : edgeExists rules "DIV-112-3.01" "112(3)(b)" .exception = true := by decide
-theorem combo_edge_41 : edgeExists rules "DIV-112-3.3" "112(3.2)" .notwithstanding = true := by decide
-theorem combo_edge_42 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
-theorem combo_edge_43 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
-theorem combo_edge_44 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
-theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
-theorem combo_edge_46 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
-theorem combo_edge_47 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
-theorem combo_edge_48 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_49 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_50 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
-theorem combo_edge_51 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
-theorem combo_edge_52 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
-theorem combo_edge_53 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
-theorem combo_edge_54 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
-theorem combo_edge_55 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
-theorem combo_edge_56 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
+theorem combo_edge_19 : edgeExists rules "DIV-184-4" "184(3)" .exception = true := by decide
+theorem combo_edge_20 : edgeExists rules "DIV-184-5" "184(4)" .exception = true := by decide
+theorem combo_edge_21 : edgeExists rules "DIV-184-5" "184(3)" .exception = true := by decide
+theorem combo_edge_22 : edgeExists rules "DIV-185.1-2" "185.1(1)" .exception = true := by decide
+theorem combo_edge_23 : edgeExists rules "DIV-185.1-2" "89(1)" .notwithstanding = true := by decide
+theorem combo_edge_24 : edgeExists rules "DIV-185.1-3" "185.1(2)" .exception = true := by decide
+theorem combo_edge_25 : edgeExists rules "DIV-185.1-4" "185.1(3)" .exception = true := by decide
+theorem combo_edge_26 : edgeExists rules "DIV-185.1-4" "185.1(2)" .exception = true := by decide
+theorem combo_edge_27 : edgeExists rules "DIV-112-2.01" "112(1)" .exception = true := by decide
+theorem combo_edge_28 : edgeExists rules "DIV-112-2.01" "112(2)" .exception = true := by decide
+theorem combo_edge_29 : edgeExists rules "DIV-112-2.03" "112(2.01)" .exception = true := by decide
+theorem combo_edge_30 : edgeExists rules "DIV-112-2.1" "112(1)" .exception = true := by decide
+theorem combo_edge_31 : edgeExists rules "DIV-112-2.2" "112(1)" .exception = true := by decide
+theorem combo_edge_32 : edgeExists rules "DIV-112-2.21" "112(2.2)" .exception = true := by decide
+theorem combo_edge_33 : edgeExists rules "DIV-112-2.3" "112(1)" .exception = true := by decide
+theorem combo_edge_34 : edgeExists rules "DIV-112-2.4" "112(1)" .exception = true := by decide
+theorem combo_edge_35 : edgeExists rules "DIV-112-2.5" "112(2.4)" .subjectTo = true := by decide
+theorem combo_edge_36 : edgeExists rules "DIV-112-3A" "112(5.5)" .subjectTo = true := by decide
+theorem combo_edge_37 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = true := by decide
+theorem combo_edge_38 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide
+theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(b)" .exception = true := by decide
+theorem combo_edge_40 : edgeExists rules "DIV-112-3.3" "112(3.2)" .notwithstanding = true := by decide
+theorem combo_edge_41 : edgeExists rules "DIV-112-5" "112(5.2)" .subjectTo = true := by decide
+theorem combo_edge_42 : edgeExists rules "DIV-112-5.1" "112(5.2)" .subjectTo = true := by decide
+theorem combo_edge_43 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
+theorem combo_edge_44 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
+theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
+theorem combo_edge_46 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
+theorem combo_edge_47 : edgeExists rules "DIV-112-5.5" "112(3.01)" .exception = true := by decide
+theorem combo_edge_48 : edgeExists rules "DIV-112-5.5" "112(3.1)" .exception = true := by decide
+theorem combo_edge_49 : edgeExists rules "DIV-112-5.5" "112(3.11)" .exception = true := by decide
+theorem combo_edge_50 : edgeExists rules "DIV-112-5.5" "112(3.12)" .exception = true := by decide
+theorem combo_edge_51 : edgeExists rules "DIV-112-5.5" "112(3.2)" .exception = true := by decide
+theorem combo_edge_52 : edgeExists rules "DIV-112-5.5" "112(3.3)" .exception = true := by decide
+theorem combo_edge_53 : edgeExists rules "DIV-112-5.5" "112(3.31)" .exception = true := by decide
+theorem combo_edge_54 : edgeExists rules "DIV-112-5.5" "112(3.32)" .exception = true := by decide
+theorem combo_edge_55 : edgeExists rules "DIV-112-5.5" "112(4)" .exception = true := by decide
+theorem combo_edge_56 : edgeExists rules "DIV-112-5.5" "112(4.2)" .exception = true := by decide
+theorem combo_edge_57 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
+theorem combo_edge_58 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
+theorem combo_edge_59 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_60 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_61 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
+theorem combo_edge_62 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
+theorem combo_edge_63 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
+theorem combo_edge_64 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
+theorem combo_edge_65 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
+theorem combo_edge_66 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
+theorem combo_edge_67 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
 
 /-- Whole dollars as an amount, for golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
@@ -4084,6 +4107,10 @@ theorem cond_div_129_4_1_pos_1 : evalRuleItaDivCond rule_DIV_129_4_1 { facts := 
 theorem cond_div_129_4_1_neg_1 : evalRuleItaDivCond rule_DIV_129_4_1 { facts := [.hasPartIVTaxPayableForYear, .claimedLossesUnderS186_1cOrD] } = false := by decide
 theorem cond_div_129_5_1_pos_1 : evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear, .newCorpFirstYearSubjectToS129_4Erdtoh] } = true := by decide
 theorem cond_div_129_5_1_neg_1 : evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear] } = false := by decide
+theorem cond_div_129_5a_ii_pos_1 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies, .ccpcThroughoutS129_5FirstAndPrecedingTaxYears] } = true := by decide
+theorem cond_div_129_5a_ii_neg_1 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.ccpcThroughoutS129_5FirstAndPrecedingTaxYears] } = false := by decide
+theorem cond_div_129_5a_ii_neg_2 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies] } = false := by decide
+theorem cond_div_129_5a_ii_neg_3 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies, .ccpcThroughoutS129_5FirstAndPrecedingTaxYears, .s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear] } = false := by decide
 theorem cond_div_129_6a_pos_1 : evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972, .amountWouldOtherwiseBeCanadianPropertyIncome] } = true := by decide
 theorem cond_div_129_6a_neg_1 : evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972] } = false := by decide
 theorem cond_div_186_1_exempt_pos_1 : evalRuleItaDivCond rule_DIV_186_1_EXEMPT { facts := [.corpWasBankruptAtAnyTimeInYear] } = true := by decide

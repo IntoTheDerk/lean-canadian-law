@@ -1,0 +1,25 @@
+name: Meaning model attribution
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize, ready_for_review, labeled, unlabeled]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+concurrency:
+  group: meaning-model-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    steps:
+      # Only trusted base code runs. PR text is data, never shell input.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - run: python3 tools/meaning_model.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}

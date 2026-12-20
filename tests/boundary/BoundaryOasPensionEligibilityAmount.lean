@@ -44,4 +44,3 @@ theorem boundary_OASP_7_1_5_1 : amountEq (evalExpr [("deferredFull", ⟨100000, 
 -- OASP-7.1-6 (7.1(6)): 2 cases
 theorem boundary_OASP_7_1_6_0 : amountEq (evalExpr [("deferredPartial", ⟨0, 1⟩)] (rule_OASP_7_1_6.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_OASP_7_1_6_1 : amountEq (evalExpr [("deferredPartial", ⟨100000, 1⟩)] (rule_OASP_7_1_6.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨110000, 1⟩ = true := by decide
-

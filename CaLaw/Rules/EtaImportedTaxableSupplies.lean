@@ -320,7 +320,8 @@ def rule_ITS_217_1_1 : Rule :=
     quote := "a person is a qualifying taxpayer throughout a specified year of the person if (a) the person is a financial institution at any time in the specified year",
     formula := none,
     amounts := [],
-    defLinks := ["ITS-217-QE", "ITS-217-SY"] }
+    defLinks := ["ITS-217-QE", "ITS-217-SY"],
+    importedSupplyCond := some [[.financialInstitutionInSpecifiedYear, .residentInCanadaInSpecifiedYear], [.financialInstitutionInSpecifiedYear, .qualifyingEstablishmentInCanadaInSpecifiedYear], [.financialInstitutionInSpecifiedYear, .activityInCanadaWithMajorityResidentBeneficialOwnersInSpecifiedYear], [.financialInstitutionInSpecifiedYear, .prescribedPersonInSpecifiedYear]] }
 
 def rule_ITS_217_1_2 : Rule :=
   { id := "ITS-217.1-2",
@@ -400,7 +401,8 @@ def rule_ITS_217_1_6 : Rule :=
     quote := "the whole or part of property (in this subsection and subsection (8) referred to as “attributable property”) or of a qualifying service",
     formula := none,
     amounts := [("qualifyingExpenditureFloor", ⟨0, 1⟩)],
-    defLinks := ["ITS-217-QC", "ITS-217-EC", "ITS-217-QS"] }
+    defLinks := ["ITS-217-QC", "ITS-217-EC", "ITS-217-QS"],
+    importedSupplyCond := some [[.qualifyingTaxpayer, .positiveQualifyingExpenditureFromForeignOutlay, .registrantInReportingPeriod, .expenditureTaxBecamePayableInReportingPeriod], [.qualifyingTaxpayer, .positiveQualifyingExpenditureFromForeignOutlay, .registrantInReportingPeriod, .expenditureTaxPaidBeforePayableInReportingPeriod]] }
 
 def rule_ITS_217_1_7 : Rule :=
   { id := "ITS-217.1-7",
@@ -446,7 +448,8 @@ def rule_ITS_217_2_1 : Rule :=
     quote := "A qualifying taxpayer that is resident in Canada may elect to determine tax under section 218.01 in accordance with paragraph 218.01(a)",
     formula := none,
     amounts := [],
-    defLinks := ["ITS-217-SY"] }
+    defLinks := ["ITS-217-SY"],
+    importedSupplyCond := some [[.qualifyingTaxpayer, .residentInCanada]] }
 
 def rule_ITS_217_2_2 : Rule :=
   { id := "ITS-217.2-2",
@@ -532,7 +535,8 @@ def rule_ITS_218_1 : Rule :=
     quote := "every recipient of an imported taxable supply shall pay to Her Majesty in right of Canada tax calculated at the rate of 5% on the value of the consideration for the imported taxable supply",
     formula := some (Expr.rate ⟨5, 100⟩ (Expr.var "considerationValue")),
     amounts := [("rateOfTax", ⟨5, 100⟩)],
-    defLinks := ["ITS-217-ITS"] }
+    defLinks := ["ITS-217-ITS"],
+    importedSupplyCond := some [[.recipientOfImportedTaxableSupply]] }
 
 def rule_ITS_218_01_1 : Rule :=
   { id := "ITS-218.01-1",
@@ -548,7 +552,8 @@ def rule_ITS_218_01_1 : Rule :=
     quote := "every qualifying taxpayer shall, for each specified year of the qualifying taxpayer, pay to Her Majesty in right of Canada tax calculated at the rate of 5% on (a) if an election under subsection 217.2(1) is in effect for the specified year, the amount determined by the formula A + B where",
     formula := some (Expr.add (Expr.var "internalChargesTotal") (Expr.var "externalChargesTotal")),
     amounts := [("rateOfTax", ⟨5, 100⟩)],
-    defLinks := ["ITS-217-EC", "ITS-217-QC", "ITS-217-SY"] }
+    defLinks := ["ITS-217-EC", "ITS-217-QC", "ITS-217-SY"],
+    importedSupplyCond := some [[.qualifyingTaxpayer]] }
 
 def rule_ITS_218_1_1A : Rule :=
   { id := "ITS-218.1-1A",
@@ -564,7 +569,8 @@ def rule_ITS_218_1_1A : Rule :=
     quote := "every person that is resident in a participating province and is the recipient of an imported taxable supply that is a supply of intangible personal property or a service",
     formula := some (Expr.mul (Expr.mul (Expr.var "provTaxRate") (Expr.var "considerationValue")) (Expr.var "extentPercent")),
     amounts := [],
-    defLinks := ["ITS-217-ITS"] }
+    defLinks := ["ITS-217-ITS"],
+    importedSupplyCond := some [[.residentInParticipatingProvince, .recipientOfImportedTaxableIntangiblePropertyOrService, .prescribedExtentOfAcquisitionForConsumptionUseOrSupplyInParticipatingProvinces]] }
 
 def rule_ITS_218_1_1B : Rule :=
   { id := "ITS-218.1-1B",
@@ -580,7 +586,8 @@ def rule_ITS_218_1_1B : Rule :=
     quote := "every person that (i) is a registrant and is the recipient of a supply, included in paragraph (b) of the definition imported taxable supply in section 217, of property the physical possession of which is transferred to the registrant in a particular participating province",
     formula := some (Expr.mul (Expr.mul (Expr.var "provTaxRate") (Expr.var "considerationValue")) (Expr.var "extentPercent")),
     amounts := [("tangiblePropertyExtent", ⟨100, 100⟩)],
-    defLinks := ["ITS-217-ITS"] }
+    defLinks := ["ITS-217-ITS"],
+    importedSupplyCond := some [[.registrantWithParagraphBPropertyPossessionTransferredInProvince], [.paragraphB01ThroughB3PropertyDeliveredOrAvailableInProvince, .residentInThatProvince], [.paragraphB01ThroughB3PropertyDeliveredOrAvailableInProvince, .registrant], [.recipientOfParagraphC1DOrESupplyMadeInProvince]] }
 
 def rule_ITS_218_1_1_1 : Rule :=
   { id := "ITS-218.1-1.1",
@@ -610,7 +617,8 @@ def rule_ITS_218_1_1_2 : Rule :=
     quote := "every qualifying taxpayer that is resident in a participating province shall, for each specified year of the qualifying taxpayer and for each particular participating province, pay to Her Majesty in right of Canada, in addition to the tax payable under section 218.01, tax calculated at the tax rate for the particular participating province on",
     formula := none,
     amounts := [],
-    defLinks := ["ITS-217-EC", "ITS-217-QC", "ITS-217-SY", "ITS-217-QS"] }
+    defLinks := ["ITS-217-EC", "ITS-217-QC", "ITS-217-SY", "ITS-217-QS"],
+    importedSupplyCond := some [[.qualifyingTaxpayer, .residentInParticipatingProvince]] }
 
 def rule_ITS_218_1_1_3 : Rule :=
   { id := "ITS-218.1-1.3",
@@ -719,7 +727,8 @@ def rule_ITS_219_1 : Rule :=
     quote := "if the person is a registrant, the person shall, on or before the day on or before which the person’s return under section 238 for the reporting period in which the tax became payable is required to be filed, pay the tax to the Receiver General and",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    importedSupplyCond := some [[.divisionTaxPayable]] }
 
 def rule_ITS_220_IC : Rule :=
   { id := "ITS-220-IC",
@@ -905,6 +914,70 @@ theorem golden_fp6_tax2181_full_extent : amountEq (tax2181 ⟨8, 100⟩ (d 10000
 theorem combo_tax218_on_charge_base : amountEq (tax218 (base21801 (d 700) (d 300))) (d 50) = true := by decide
 theorem combo_tax2181_zero_extent : amountEq (tax2181 ⟨8, 100⟩ (d 10000) (d 0)) (d 0) = true := by decide
 theorem combo_charge_zero_when_equal : amountEq (chargeAB (d 500) (d 500)) (d 0) = true := by decide
+
+theorem all_explicit_condition_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty == r.importedSupplyCond.isNone) = true := by decide
+
+/-- Paragraph (a) of either qualifying-taxpayer computation requires the election.
+    The rule's applicability gate still holds for paragraph (b) without an election. -/
+def electionBranchApplies (r : Rule) (facts : List ImportedSupplyFact) : Bool :=
+  (r.id == rule_ITS_218_01_1.id || r.id == rule_ITS_218_1_1_2.id) &&
+    evalRuleImportedSupplyCond r facts && facts.contains .electionInEffectForSpecifiedYear
+
+theorem rule_ITS_217_1_1_gate_1 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.financialInstitutionInSpecifiedYear, .residentInCanadaInSpecifiedYear] = true := by decide
+theorem rule_ITS_217_1_1_gate_1_without_1 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.residentInCanadaInSpecifiedYear] = false := by decide
+theorem rule_ITS_217_1_1_gate_1_without_2 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.financialInstitutionInSpecifiedYear] = false := by decide
+theorem rule_ITS_217_1_1_gate_2 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.financialInstitutionInSpecifiedYear, .qualifyingEstablishmentInCanadaInSpecifiedYear] = true := by decide
+theorem rule_ITS_217_1_1_gate_2_without_1 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.qualifyingEstablishmentInCanadaInSpecifiedYear] = false := by decide
+theorem rule_ITS_217_1_1_gate_2_without_2 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.financialInstitutionInSpecifiedYear] = false := by decide
+theorem rule_ITS_217_1_1_gate_3 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.financialInstitutionInSpecifiedYear, .activityInCanadaWithMajorityResidentBeneficialOwnersInSpecifiedYear] = true := by decide
+theorem rule_ITS_217_1_1_gate_3_without_1 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.activityInCanadaWithMajorityResidentBeneficialOwnersInSpecifiedYear] = false := by decide
+theorem rule_ITS_217_1_1_gate_3_without_2 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.financialInstitutionInSpecifiedYear] = false := by decide
+theorem rule_ITS_217_1_1_gate_4 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.financialInstitutionInSpecifiedYear, .prescribedPersonInSpecifiedYear] = true := by decide
+theorem rule_ITS_217_1_1_gate_4_without_1 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.prescribedPersonInSpecifiedYear] = false := by decide
+theorem rule_ITS_217_1_1_gate_4_without_2 : evalRuleImportedSupplyCond rule_ITS_217_1_1 [.financialInstitutionInSpecifiedYear] = false := by decide
+theorem rule_ITS_217_1_6_gate_1 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.qualifyingTaxpayer, .positiveQualifyingExpenditureFromForeignOutlay, .registrantInReportingPeriod, .expenditureTaxBecamePayableInReportingPeriod] = true := by decide
+theorem rule_ITS_217_1_6_gate_1_without_1 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.positiveQualifyingExpenditureFromForeignOutlay, .registrantInReportingPeriod, .expenditureTaxBecamePayableInReportingPeriod] = false := by decide
+theorem rule_ITS_217_1_6_gate_1_without_2 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.qualifyingTaxpayer, .registrantInReportingPeriod, .expenditureTaxBecamePayableInReportingPeriod] = false := by decide
+theorem rule_ITS_217_1_6_gate_1_without_3 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.qualifyingTaxpayer, .positiveQualifyingExpenditureFromForeignOutlay, .expenditureTaxBecamePayableInReportingPeriod] = false := by decide
+theorem rule_ITS_217_1_6_gate_1_without_4 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.qualifyingTaxpayer, .positiveQualifyingExpenditureFromForeignOutlay, .registrantInReportingPeriod] = false := by decide
+theorem rule_ITS_217_1_6_gate_2 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.qualifyingTaxpayer, .positiveQualifyingExpenditureFromForeignOutlay, .registrantInReportingPeriod, .expenditureTaxPaidBeforePayableInReportingPeriod] = true := by decide
+theorem rule_ITS_217_1_6_gate_2_without_1 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.positiveQualifyingExpenditureFromForeignOutlay, .registrantInReportingPeriod, .expenditureTaxPaidBeforePayableInReportingPeriod] = false := by decide
+theorem rule_ITS_217_1_6_gate_2_without_2 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.qualifyingTaxpayer, .registrantInReportingPeriod, .expenditureTaxPaidBeforePayableInReportingPeriod] = false := by decide
+theorem rule_ITS_217_1_6_gate_2_without_3 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.qualifyingTaxpayer, .positiveQualifyingExpenditureFromForeignOutlay, .expenditureTaxPaidBeforePayableInReportingPeriod] = false := by decide
+theorem rule_ITS_217_1_6_gate_2_without_4 : evalRuleImportedSupplyCond rule_ITS_217_1_6 [.qualifyingTaxpayer, .positiveQualifyingExpenditureFromForeignOutlay, .registrantInReportingPeriod] = false := by decide
+theorem rule_ITS_217_2_1_gate_1 : evalRuleImportedSupplyCond rule_ITS_217_2_1 [.qualifyingTaxpayer, .residentInCanada] = true := by decide
+theorem rule_ITS_217_2_1_gate_1_without_1 : evalRuleImportedSupplyCond rule_ITS_217_2_1 [.residentInCanada] = false := by decide
+theorem rule_ITS_217_2_1_gate_1_without_2 : evalRuleImportedSupplyCond rule_ITS_217_2_1 [.qualifyingTaxpayer] = false := by decide
+theorem rule_ITS_218_1_gate_1 : evalRuleImportedSupplyCond rule_ITS_218_1 [.recipientOfImportedTaxableSupply] = true := by decide
+theorem rule_ITS_218_1_gate_1_without_1 : evalRuleImportedSupplyCond rule_ITS_218_1 [] = false := by decide
+theorem rule_ITS_218_01_1_gate_1 : evalRuleImportedSupplyCond rule_ITS_218_01_1 [.qualifyingTaxpayer] = true := by decide
+theorem rule_ITS_218_01_1_gate_1_without_1 : evalRuleImportedSupplyCond rule_ITS_218_01_1 [] = false := by decide
+theorem rule_ITS_218_1_1A_gate_1 : evalRuleImportedSupplyCond rule_ITS_218_1_1A [.residentInParticipatingProvince, .recipientOfImportedTaxableIntangiblePropertyOrService, .prescribedExtentOfAcquisitionForConsumptionUseOrSupplyInParticipatingProvinces] = true := by decide
+theorem rule_ITS_218_1_1A_gate_1_without_1 : evalRuleImportedSupplyCond rule_ITS_218_1_1A [.recipientOfImportedTaxableIntangiblePropertyOrService, .prescribedExtentOfAcquisitionForConsumptionUseOrSupplyInParticipatingProvinces] = false := by decide
+theorem rule_ITS_218_1_1A_gate_1_without_2 : evalRuleImportedSupplyCond rule_ITS_218_1_1A [.residentInParticipatingProvince, .prescribedExtentOfAcquisitionForConsumptionUseOrSupplyInParticipatingProvinces] = false := by decide
+theorem rule_ITS_218_1_1A_gate_1_without_3 : evalRuleImportedSupplyCond rule_ITS_218_1_1A [.residentInParticipatingProvince, .recipientOfImportedTaxableIntangiblePropertyOrService] = false := by decide
+theorem rule_ITS_218_1_1B_gate_1 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [.registrantWithParagraphBPropertyPossessionTransferredInProvince] = true := by decide
+theorem rule_ITS_218_1_1B_gate_1_without_1 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [] = false := by decide
+theorem rule_ITS_218_1_1B_gate_2 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [.paragraphB01ThroughB3PropertyDeliveredOrAvailableInProvince, .residentInThatProvince] = true := by decide
+theorem rule_ITS_218_1_1B_gate_2_without_1 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [.residentInThatProvince] = false := by decide
+theorem rule_ITS_218_1_1B_gate_2_without_2 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [.paragraphB01ThroughB3PropertyDeliveredOrAvailableInProvince] = false := by decide
+theorem rule_ITS_218_1_1B_gate_3 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [.paragraphB01ThroughB3PropertyDeliveredOrAvailableInProvince, .registrant] = true := by decide
+theorem rule_ITS_218_1_1B_gate_3_without_1 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [.registrant] = false := by decide
+theorem rule_ITS_218_1_1B_gate_3_without_2 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [.paragraphB01ThroughB3PropertyDeliveredOrAvailableInProvince] = false := by decide
+theorem rule_ITS_218_1_1B_gate_4 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [.recipientOfParagraphC1DOrESupplyMadeInProvince] = true := by decide
+theorem rule_ITS_218_1_1B_gate_4_without_1 : evalRuleImportedSupplyCond rule_ITS_218_1_1B [] = false := by decide
+theorem rule_ITS_218_1_1_2_gate_1 : evalRuleImportedSupplyCond rule_ITS_218_1_1_2 [.qualifyingTaxpayer, .residentInParticipatingProvince] = true := by decide
+theorem rule_ITS_218_1_1_2_gate_1_without_1 : evalRuleImportedSupplyCond rule_ITS_218_1_1_2 [.residentInParticipatingProvince] = false := by decide
+theorem rule_ITS_218_1_1_2_gate_1_without_2 : evalRuleImportedSupplyCond rule_ITS_218_1_1_2 [.qualifyingTaxpayer] = false := by decide
+theorem rule_ITS_219_1_gate_1 : evalRuleImportedSupplyCond rule_ITS_219_1 [.divisionTaxPayable] = true := by decide
+theorem rule_ITS_219_1_gate_1_without_1 : evalRuleImportedSupplyCond rule_ITS_219_1 [] = false := by decide
+theorem rule_ITS_218_01_1_with_election : electionBranchApplies rule_ITS_218_01_1 [.qualifyingTaxpayer, .electionInEffectForSpecifiedYear] = true := by decide
+theorem rule_ITS_218_01_1_without_election : electionBranchApplies rule_ITS_218_01_1 [.qualifyingTaxpayer] = false := by decide
+theorem rule_ITS_218_01_1_with_election_only : electionBranchApplies rule_ITS_218_01_1 [.electionInEffectForSpecifiedYear] = false := by decide
+theorem rule_ITS_218_1_1_2_with_election : electionBranchApplies rule_ITS_218_1_1_2 [.qualifyingTaxpayer, .residentInParticipatingProvince, .electionInEffectForSpecifiedYear] = true := by decide
+theorem rule_ITS_218_1_1_2_without_election : electionBranchApplies rule_ITS_218_1_1_2 [.qualifyingTaxpayer, .residentInParticipatingProvince] = false := by decide
+theorem rule_ITS_218_1_1_2_with_election_only : electionBranchApplies rule_ITS_218_1_1_2 [.electionInEffectForSpecifiedYear] = false := by decide
 
 end CaLaw.Rules.EtaImportedTaxableSupplies
 

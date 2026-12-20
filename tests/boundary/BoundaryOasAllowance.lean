@@ -173,4 +173,3 @@ theorem boundary_OAS_22_1_4_1 : amountEq (evalExpr [("aPrevQ", ⟨100000, 1⟩),
 -- OAS-22.1-5 (22.1(5)): 2 cases
 theorem boundary_OAS_22_1_5_0 : amountEq (evalExpr [("aPrevQ", ⟨0, 1⟩), ("cpiRatio", ⟨0, 1⟩)] (rule_OAS_22_1_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_OAS_22_1_5_1 : amountEq (evalExpr [("aPrevQ", ⟨100000, 1⟩), ("cpiRatio", ⟨100000, 1⟩)] (rule_OAS_22_1_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000000000, 1⟩ = true := by decide
-

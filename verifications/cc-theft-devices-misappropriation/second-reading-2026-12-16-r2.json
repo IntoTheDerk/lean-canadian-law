@@ -1,0 +1,90 @@
+{
+  "scope": "Round 2 second reading, cc-theft-devices-misappropriation (CC ss. 333.11, 333.2, 335-342.2). All 9 fields of the 10 revised rules (CC-333.11-2, CC-333.2-2, CC-335-1-TAKE, CC-335-1.1, CC-338-2, CC-338-3, CC-339-1-a, CC-339-2, CC-342-1-PEN, CC-342-3); statement field only for the other 50 rules (trimming check under error pattern 95). Judged against source-en.txt, source-fr.txt, rule-shape.md and error-patterns.md only.",
+  "rules_judged": 60,
+  "fields_judged": 140,
+  "findings": [
+    {
+      "id": "CC-335-2",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement is an empty string. The trimming removed all operative content: s. 335(2) provides that, for the purposes of s. 335(1), vessel has the same meaning as in s. 320.11. A definition by cross-reference must record the reference in its statement (rule-shape.md, Definitions).",
+      "suggested_fix": "For the purposes of s. 335(1), vessel has the same meaning as in s. 320.11."
+    },
+    {
+      "id": "CC-339-1-b",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The trimming left a broken trailing fragment: '... as the s. 339(1) chapeau says). (a), no 'fraudulently' qualifies this paragraph.' The fragment is not a sentence and is drafting commentary (it appears to be the remains of 'Unlike para. (a), ...'). The point itself is correct in both languages (para. (b) / al. b) carries no 'fraudulently' / 'frauduleusement'), but as written the statement is broken.",
+      "suggested_fix": "Every person who, without the consent of the owner, removes, alters, obliterates or defaces a mark or number on such lumber or lumbering equipment (that of para. (a)) commits a hybrid offence (indictment: not more than five years). Either drop the trailing fragment or, if the absence of 'fraudulently' is to be stated, write it as a full operative clause, e.g. 'No fraudulent intent is required under this paragraph, unlike para. (a).'"
+    },
+    {
+      "id": "CC-342-2",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "Editorial commentary left in: the parenthetical internal rule id '(CC-342-2-CONSENT)' is a drafting cross-reference, not part of the operative proposition (the class pattern 95 names). The operative content is otherwise intact.",
+      "suggested_fix": "... or in the place where the accused is found, is arrested or is in custody; subject to the Attorney General's consent where that place is outside the province in which the offence is alleged to have been committed."
+    },
+    {
+      "id": "CC-342-1-c",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "Trailing sentence 'Traffic as defined in s. 342(4).' is a definition-link note (the defLinks field already carries CC-342-4-TRAFFIC). It loses nothing operative and is accurate, but it is a cross-reference note of the kind the trimming was meant to remove; CC-342-3, which also uses 'traffics in', carries no such note.",
+      "suggested_fix": "Drop 'Traffic as defined in s. 342(4).'"
+    },
+    {
+      "id": "CC-342.1-2-TRAFFIC",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "Trailing parenthetical '(The former definition of data was repealed by 2014, c. 31, s. 16, and has no rule.)' is a coverage/convention note, not part of the definition of traffic. Accurate (the source shows 'data [Repealed, 2014, c. 31, s. 16]'), and rule-shape.md lets statements record coverage, but a repealed placeholder is not a gap and the note sits on an unrelated term.",
+      "suggested_fix": "Drop the parenthetical, or move the note to the block notes / PR body."
+    },
+    {
+      "id": "CC-333.11-1",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The glosses '(motor vehicle theft with violence)' and '(motor vehicle theft for a criminal organization)' describe ss. 333.1(3) and (4), which sit in another block (cc-theft-robbery) and are not in the packet, so they cannot be verified against the text; they are cross-references to another block's content of the kind the trimming targeted. The operative content is intact and the s. 348 gloss is uncontroversial.",
+      "suggested_fix": "Either drop the two s. 333.1 glosses or confirm them against s. 333.1(3) and (4) in cc-theft-robbery."
+    },
+    {
+      "id": "CC-335-1.1",
+      "field": "defLinks",
+      "verdict": "defensible",
+      "reason": "The rule's text uses 'vessel' ('an occupant of a motor vehicle or vessel ... attempted to leave the motor vehicle or vessel'), and the in-block definition CC-335-2 is not linked. Leaving it unlinked is arguable because s. 335(2) is scoped 'For the purposes of subsection (1)'; but (1.1) operates only on the occupant of subsection (1), so the vessel is necessarily the s. 335(1) vessel, and the brief's rule is to link every in-block definition the rule's text uses (pattern 17).",
+      "suggested_fix": "Add CC-335-2 to defLinks (optionally noting that the definition reaches (1.1) through the s. 335(1) occupant it carves out)."
+    },
+    {
+      "id": "CC-335-1.1",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Conditions follow the English text ('attempted to leave ..., to the extent that it was feasible to do so, or actually left'). The French reads 'quitte le véhicule ou le bateau ou tente de le faire dès que les circonstances le permettent': a timing test ('as soon as circumstances permit') that on its natural reading governs both leaving and attempting, whereas the English feasibility qualifier is an extent limit on the attempt only and actual leaving is unqualified. An occupant who left late but could have left earlier is exempt in English and arguably not in French. Not a disjoint divergence (pattern 24), so the English encoding is a reasonable choice, but the difference is not recorded anywhere in the record (see french_notes).",
+      "suggested_fix": "Keep the English conditions and record the French timing wording in the block's bilingual notes (or in an edge note), not in the statement."
+    },
+    {
+      "id": "CC-335-1-TAKE",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote is verbatim but stops at the end of the taking limb, so it does not print the operative 'is guilty of an offence punishable on summary conviction' (that appears only in CC-335-1-OCC's quote) nor the 'Subject to subsection (1.1)' opening (carried by the edge). The run is contiguous with no marginal note, so the quote could cover the whole of s. 335(1).",
+      "suggested_fix": "Quote all of s. 335(1) from 'Subject to subsection (1.1), every one who' to 'punishable on summary conviction.', or accept the split-limb quote as is."
+    },
+    {
+      "id": "CC-342-1-PEN",
+      "field": "kind",
+      "verdict": "defensible",
+      "reason": "Paragraphs (e) and (f) close the same sentence as the offences in (a)-(d); the house convention gives a separate penalty rule to 'a punishment subsection that stands apart from the offence', and treats a hybrid offence whose punishment sits in the same sentence as one prohibition carrying the term in amounts. Here the paragraphs are split into four prohibition rules whose quotes do not print the term, so a separate penalty record for (e)/(f), recording the amount once on the rule whose quote prints it, is a reasonable reading; the alternative (carry the amount on CC-342-1-a with a quote running to (f)) is not possible without crossing (b)-(d). Actor correctly names the person liable (pattern 46)."
+      ,"suggested_fix": "None required; optionally say in the block notes why s. 342(1)(e)-(f) is a separate penalty record while ss. 338(1), 339(1), 342.01(1) and 342.1(1) carry the term on the first paragraph rule."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 333.11(2): EN 'a second or subsequent offence under subsection 333.1(3) or (4)' vs FR 'une personne qui se trouve en état de récidive pour une infraction prévue aux paragraphes 333.1(3) ou (4)' (the French attaches the test to the person being a repeat offender, the English to the offence being second or subsequent). EN 'any other sentence ... for an offence' vs FR 'toute autre peine sanctionnant une autre infraction' (another offence). EN 'arising out of the same event or series of events' vs FR 'basée sur les mêmes faits' (also in s. 333.11(1)). Overlapping, not disjoint; CC-333.11-1 and -2 follow the English.",
+    "s. 335(1): EN intent 'to drive, use, navigate or operate it or cause it to be driven, used, navigated or operated' vs FR 'avec l'intention de le conduire ou de l'utiliser ou de le faire conduire ou utiliser' (no separate navigate/operate; 'utiliser' plausibly covers them). No effect on CC-335-1-TAKE expected.",
+    "s. 335(1.1): EN 'on becoming aware ... attempted to leave ..., to the extent that it was feasible to do so, or actually left' vs FR 'se rendant compte ... quitte le véhicule ou le bateau ou tente de le faire dès que les circonstances le permettent'. The French adds a promptness test ('as soon as circumstances permit') that appears to govern actual leaving as well; the English feasibility words are an extent limit on the attempt only. Material for a late leaver. CC-335-1.1 follows the English; the difference is not recorded in the draft.",
+    "s. 339(6) lumber: EN 'lumber means timber, mast, spar, shingle bolt, sawlog or lumber of any description' (exhaustive form) vs FR 'Bois de toute sorte, y compris du bois d'oeuvre, des mâts, des espars, du bois à bardeaux et du bois en grume' (inclusive form). Both reach lumber of any kind, so likely no difference in effect; CC-339-6-LUM follows the English.",
+    "s. 339(3)-(4): FR (3) refers first to 'du propriétaire' where EN says 'that person'; FR (4) refers to 'le bois ou l'outillage' where (1) and EN use 'matériel' / 'lumbering equipment'. Wording only.",
+    "s. 342(1)(d): EN 'knowing that it has been revoked or cancelled' vs FR 'qu'il sait annulée' (no separate 'revoked'). Likely no difference in effect.",
+    "s. 342(3): EN 'that would enable a person to use a credit card or to obtain the services that are provided by the issuer of a credit card to credit card holders' vs FR 'qui permettraient l'utilisation de celle-ci ou l'obtention de services liés à son utilisation' (services connected with its use, rather than services the issuer provides to cardholders; and use of that card rather than a credit card). Overlapping, not disjoint; CC-342-3 follows the English.",
+    "ss. 333.2(5), 342.01(3), 342.2(3): FR 'qui n'a pas participé à l'infraction' omits EN 'under subsection (1) or (2)' / 'under subsection (1)'; context makes the offence the same. No effect.",
+    "ss. 342.01(2) and 342.2(2): EN 'in relation to which the offence was committed' vs FR 'au moyen duquel l'infraction a été commise' (by means of which); s. 342.01(2) FR list 'tout instrument, appareil, matière ou chose' omits 'dispositif' (EN 'instrument, device, apparatus, material or thing'). Statements CC-342.01-2 and CC-342.2-2 follow the English (statement-only scope for those rules)."
+  ],
+  "summary": "60 rules, 140 fields judged (90 on the 10 revised rules, 50 statement-only). 3 wrong, 7 defensible, all others right. Wrong: CC-335-2 statement is empty (the trimming deleted the whole vessel cross-reference definition); CC-339-1-b statement ends in a broken fragment '(a), no 'fraudulently' qualifies this paragraph.'; CC-342-2 statement still carries the internal rule id '(CC-342-2-CONSENT)'. The 10 revised rules are sound: no wrong fields; defensible only on CC-335-1.1 (vessel link not added; English-only conditions against the French timing test), CC-335-1-TAKE (quote stops before 'is guilty...') and CC-342-1-PEN (separate penalty record for closing paras. (e)-(f)). No formula is called for anywhere; no coverage gaps in scope."
+}

@@ -1,0 +1,173 @@
+{
+  "run": {
+    "layer": "adversarial",
+    "agentRole": "Layer 5 adversarial and bilingual EN/FR parity reviewer",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna",
+    "date": "2026-12-16",
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; eng/acts/C-46.xml and fra/lois/C-46.xml; lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+    "targetJurisdiction": "Federal (Canada)",
+    "scope": "All 60 rules in cc-theft-devices-misappropriation; EN/FR comparison of Criminal Code ss. 333.11, 333.2 and 335-342.2; adversarial scan against error-patterns.md patterns 1-98.",
+    "packet": "results/cc-theft-devices-misappropriation-rules.json; source XML paths named above; docs/rule-shape.md; docs/error-patterns.md",
+    "fieldsJudged": 480,
+    "patternSweep": {
+      "patternsReviewed": "1-98",
+      "patterns1to12": "structural reference-index patterns; not applicable to this rules-layer block",
+      "patterns13to98": "reviewed against the 60 rules; no seeded defects were identified in the packet",
+      "matches": [
+        {
+          "pattern": 24,
+          "finding": "The English-only encoding does not record several material EN/FR scope differences listed below."
+        },
+        {
+          "pattern": 48,
+          "finding": "Checked the shared s. 335(1) qualifier and its two split branch rules; both branches carry the subjectTo edge and the exception rule carries the reciprocal exception edge."
+        },
+        {
+          "pattern": 95,
+          "finding": "The editorial statement debris identified in earlier readings has been removed from the current draft."
+        }
+      ]
+    },
+    "mechanicalChecks": {
+      "golden": "GOLDEN CHECK PASSED",
+      "counts": "COUNTS CHECK PASSED",
+      "accounting": {
+        "rules": 60,
+        "flags": 11,
+        "adjudication": "All 11 match the recorded false-positive classes: provision-limited meanings of device/traffic and ‘in the absence of’ in evidentiary presumptions. No new unaccounted trigger or definition was established."
+      },
+      "comparators": "0 formula rules; not applicable",
+      "boundary": "0 theorems over 0 formula rules; not applicable",
+      "lake": "lake build CaLaw completed successfully (159 jobs)"
+    },
+    "applicability": "Criminal Code s. 333.11 in force from 2026-07-15; s. 333.2 in force from 2024-07-20; other live provisions predate those dates. Repealed s. 337 excluded. Checked current-date 2026-07-21; versions after pinned date not checked.",
+    "priorityIntersections": "No intersection identified with ITA, ETA, BIA, CBCA or provincial Securities Acts in this Criminal Code scope."
+  },
+  "fieldVerdicts": [
+    {
+      "rule": "CC-333.11-1",
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "The condition records English ‘arising out of the same event or series of events’; French s. 333.11(1) says ‘basée sur les mêmes faits’ (based on the same facts). The versions do not state the same connecting test. Under the shared-meaning approach, the narrower common scope needs resolution; text alone does not establish that ‘same facts’ is coextensive with ‘same event or series’."
+    },
+    {
+      "rule": "CC-333.11-2",
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "English s. 333.11(2) applies to a ‘second or subsequent offence’ and a sentence for an offence ‘arising out of the same event or series of events’; French uses ‘en état de récidive’ and ‘basée sur les mêmes faits’. The draft carries the English formulation only. These differences may affect which repeat offences and connected sentences qualify, and the common meaning cannot safely be presumed identical from the paired wording."
+    },
+    {
+      "rule": "CC-335-1.1",
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "English s. 335(1.1) separates an attempt ‘to the extent that it was feasible to do so’ from actually leaving. French says ‘quitte ... ou tente de le faire dès que les circonstances le permettent’ (leaves or attempts as soon as circumstances permit). The French timing qualification is expressed differently and can attach to both alternatives; the statement and conditions preserve only the English allocation."
+    },
+    {
+      "rule": "CC-342-3",
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "English s. 342(3) covers data enabling use of a card or obtaining ‘the services that are provided by the issuer ... to credit card holders’; French covers services ‘liés à son utilisation’ (related to its use). The French wording does not state the issuer/cardholder limitation, while the rule records only the English test. A common meaning limited to issuer-provided services related to card use is plausible but is not established by the French words alone."
+    },
+    {
+      "rule": "CC-342.1-1-d",
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "English s. 342.1(1)(d) prohibits permitting another person ‘to have access to a computer password’; French says ‘permet à une autre personne de l’utiliser’ (permits another person to use it). Access may extend beyond use, so the encoded English condition is broader than the French wording."
+    },
+    {
+      "rule": "CC-342.1-2-CPASS",
+      "field": "statement",
+      "verdict": "contestable",
+      "reason": "The statement follows English s. 342.1(2): computer data by which ‘a computer service or computer system is capable of being obtained or used’. French defines ‘mot de passe’ as ‘Données informatiques permettant d’utiliser un ordinateur ou d’obtenir des services d’ordinateur’ (data permitting use of a computer or obtaining computer services); it does not reproduce the system-obtainment alternative. The encoded definition therefore states the English breadth without recording the bilingual divergence."
+    },
+    {
+      "rule": "CC-342.01-2",
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "English s. 342.01(2) covers a thing ‘in relation to which the offence was committed’; French says ‘au moyen duquel l’infraction a été commise’ (by means of which the offence was committed). The latter is narrower than the relationship test carried in the rule. The French list also omits the separate word ‘device’, though its general ‘chose’ may encompass it; that list difference is noted but not independently resolved as a defect."
+    },
+    {
+      "rule": "CC-342.2-2",
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "English s. 342.2(2) covers a device ‘in relation to which the offence was committed’; French says ‘au moyen duquel l’infraction a été commise’ (by means of which the offence was committed). The encoded conditions carry the broader English relationship test and omit the narrower French formulation."
+    }
+  ],
+  "adjudicationsAgainstPriorRuns": [
+    {
+      "issue": "CC-335-1-TAKE.overrides",
+      "earlierPosition": "The first reading questioned omission of a subjectTo edge on the taking limb.",
+      "decision": "Not sustained against the current draft.",
+      "quotedEvidence": "The current draft records an edge with words ‘Subject to subsection (1.1)’ on both CC-335-1-TAKE and CC-335-1-OCC; s. 335(1) begins ‘Subject to subsection (1.1)’ / ‘Sous réserve du paragraphe (1.1)’. CC-335-1.1 also has an exception edge quoting ‘Subsection (1) does not apply to an occupant’."
+    },
+    {
+      "issue": "CC-342-1-c.statement",
+      "earlierPosition": "An independent reading suggested the rule omitted authentic credit cards because it says ‘a credit card or a forged or falsified credit card’. ",
+      "decision": "Not sustained.",
+      "quotedEvidence": "English s. 342(1)(c) says ‘a credit card or a forged or falsified credit card’; French expressly says ‘une carte de crédit — authentique, fausse ou falsifiée’. The unqualified ‘credit card’ limb covers an authentic card, and the draft retains that limb."
+    },
+    {
+      "issue": "CC-342.1-2-CPASS.statement",
+      "earlierPosition": "An independent reading identified a possible French narrowing.",
+      "decision": "Sustained as a bilingual contestable point.",
+      "quotedEvidence": "English: ‘computer service or computer system is capable of being obtained or used’; French: ‘permettant d’utiliser un ordinateur ou d’obtenir des services d’ordinateur’."
+    },
+    {
+      "issue": "CC-335-1-TAKE.overrides (error pattern 18)",
+      "earlierPosition": "Independent pattern scan alleged a missing subjectTo edge on both s. 335(1) limbs and a missing exception edge from s. 335(1.1).",
+      "decision": "Not sustained against the current draft.",
+      "quotedEvidence": "The rules data has subjectTo edges on CC-335-1-TAKE and CC-335-1-OCC, both with words ‘Subject to subsection (1.1)’, and an exception edge on CC-335-1.1 targeting 335(1), with words ‘Subsection (1) does not apply to an occupant’. These match EN ‘Subject to subsection (1.1)’ / FR ‘Sous réserve du paragraphe (1.1)’ and the statutory exception."
+    },
+    {
+      "issue": "CC-333.2-5, CC-342.01-3 and CC-342.2-3 forfeiture limitation edges (error pattern 18)",
+      "earlierPosition": "Independent pattern scan alleged missing edges from forfeiture limitations to their powers.",
+      "decision": "Not sustained against the current draft.",
+      "quotedEvidence": "Each limitation rule carries an exception edge to its corresponding forfeiture power: CC-333.2-5 to 333.2(4), CC-342.01-3 to 342.01(2), and CC-342.2-3 to 342.2(2). The operative limits begin ‘No order of forfeiture may be made’; French: ‘Aucune ordonnance de confiscation ne peut être rendue’."
+    },
+    {
+      "issue": "CC-342-1-c.statement (error pattern 40)",
+      "earlierPosition": "Independent pattern scan suggested that the English statement omits ‘authentic’ credit cards, explicit in French.",
+      "decision": "Not sustained.",
+      "quotedEvidence": "English s. 342(1)(c) applies to ‘a credit card or a forged or falsified credit card’; French specifies ‘une carte de crédit — authentique, fausse ou falsifiée, —’. The English unqualified ‘a credit card’ includes an authentic card; the rule preserves that phrase as well as the forged/falsified alternatives."
+    }
+  ],
+  "gapCalls": [
+    {
+      "what": "The bilingual shared meanings of ‘same event or series of events’ / ‘mêmes faits’ and ‘second or subsequent offence’ / ‘en état de récidive’ need authoritative resolution if the scope is to be stated without contestability.",
+      "where": "Criminal Code s. 333.11(1)-(2), both official versions; relevant case law is outside this packet.",
+      "fields": [
+        "CC-333.11-1.conditions",
+        "CC-333.11-2.conditions"
+      ]
+    },
+    {
+      "what": "Meaning and scope of the differing English and French statutory formulations listed in fieldVerdicts.",
+      "where": "The cited subsections in C-46.xml; case law is outside this packet.",
+      "fields": [
+        "CC-335-1.1.conditions",
+        "CC-342-3.conditions",
+        "CC-342.1-1-d.conditions",
+        "CC-342.1-2-CPASS.statement",
+        "CC-342.01-2.conditions",
+        "CC-342.2-2.conditions"
+      ]
+    }
+  ],
+  "escalations": [],
+  "guidanceNotes": [],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "summary": {
+    "contestable": 8,
+    "wrong": 0,
+    "missing": 0,
+    "ok": "All other reviewed fields; no new defect established in kind, actor, amounts, formulas, override edges, or definition links.",
+    "priorDisagreements": 3,
+    "bilingual": "Versions diverge; the narrower shared meanings cannot be confidently determined on the packet for the eight fields above."
+  }
+}

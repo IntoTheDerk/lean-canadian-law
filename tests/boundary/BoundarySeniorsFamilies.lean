@@ -90,4 +90,3 @@ theorem boundary_SF_118_81_1 : amountEq (evalExpr [("tuitionCredit", ⟨150000, 
 -- SF-118.9 (118.9): 2 cases
 theorem boundary_SF_118_9_0 : amountEq (evalExpr [("tuitionTransferred", ⟨0, 1⟩)] (rule_SF_118_9.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_SF_118_9_1 : amountEq (evalExpr [("tuitionTransferred", ⟨100000, 1⟩)] (rule_SF_118_9.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
-

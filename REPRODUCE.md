@@ -24,7 +24,7 @@ This repo is not an official version.
 ```sh
 # 1. Get the sources (about 1.1 GB with history; the XML alone is about 670 MB)
 mkdir -p src-data
-git clone --depth 1 https://github.com/justicecanada/laws-lois-xml.git src-data/laws-lois-xml
+sh tools/fetch-source.sh  # uses docs/source-commit.txt
 
 # The Justice Laws site refuses plain curl; a browser user agent works.
 python3 - << 'EOF'

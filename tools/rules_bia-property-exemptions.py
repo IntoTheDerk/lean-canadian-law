@@ -171,25 +171,41 @@ DATA += [
       "bankruptcy or that may be acquired by or devolve on the bankrupt "
       "before their discharge",
       [E("exception", "67(1)(c)(i)", "except the portion that",
-         "The portions in (c)(i) and (c)(ii) are taken out of the property "
-         "the paragraph brings in."),
+         "Only the qualifying portions of the Income Tax Act refund in (c) "
+         "that meet (c)(i) or (c)(ii) are excluded from the refund included "
+         "by the paragraph."),
        E("exception", "67(1)(c)(ii)", "except the portion that")]),
     R("BIA-67-1-c-i", "67(1)(c)(i)", "67", "exemption", "the Act",
-      "The portion of the property in paragraph (c) that is not subject to "
-      "the operation of the Act is not part of the divisible property.",
-      ["The portion is not subject to the operation of this Act"],
+      "Excludes from the bankrupt's Income Tax Act refund included under "
+      "paragraph (c) (for the calendar year, or fiscal year if different, "
+      "in which the bankrupt became a bankrupt) the portion of that refund "
+      "that is not subject to the operation of the Act (following the "
+      "unambiguous French 'la partie de ces remboursements'). The Income "
+      "Tax Act is not encoded.",
+      ["Property is a refund owing to the bankrupt under the Income Tax "
+       "Act in respect of the calendar year (or fiscal year if different) "
+       "in which the bankrupt became a bankrupt",
+       "That portion of the refund is not subject to the operation of "
+       "this Act"],
       "is not subject to the operation of this Act, or"),
     R("BIA-67-1-c-ii", "67(1)(c)(ii)", "67", "exemption", "the Act",
-      "Where the bankrupt is the judgment debtor named in a garnishee "
-      "summons served on Her Majesty under the Family Orders and Agreements "
-      "Enforcement Assistance Act, the garnishable money payable to the "
-      "bankrupt and to be paid under the summons is not part of the "
-      "divisible property. That Act is not encoded.",
-      ["The bankrupt is the judgment debtor named in a garnishee summons "
+      "Excludes from the bankrupt's Income Tax Act refund included under "
+      "paragraph (c) (for the calendar year, or fiscal year if different, "
+      "in which the bankrupt became a bankrupt) the portion of that refund "
+      "that, where the bankrupt is the judgment debtor named in a "
+      "garnishee summons served on Her Majesty under the Family Orders "
+      "and Agreements Enforcement Assistance Act, is garnishable money "
+      "payable to the bankrupt and to be paid under the summons "
+      "(following the unambiguous French 'la partie de ces "
+      "remboursements'). Both external Acts are not encoded.",
+      ["Property is a refund owing to the bankrupt under the Income Tax "
+       "Act in respect of the calendar year (or fiscal year if different) "
+       "in which the bankrupt became a bankrupt",
+       "The bankrupt is the judgment debtor named in a garnishee summons "
        "served on Her Majesty under the Family Orders and Agreements "
        "Enforcement Assistance Act",
-       "The money is garnishable, payable to the bankrupt, and to be paid "
-       "under the garnishee summons"],
+       "That portion of the refund is garnishable money payable to the "
+       "bankrupt and to be paid under the garnishee summons"],
       "is garnishable money that is payable to the bankrupt and is to be "
       "paid under the garnishee summons"),
     R("BIA-67-1-d", "67(1)(d)", "67", "definition", "the Act",
@@ -505,12 +521,29 @@ DATA += [
       "has any force or effect until the trustee has been discharged or the "
       "insolvent person becomes bankrupt;"),
     R("BIA-69.1-1-c", "69.1(1)(c)", "69.1", "prohibition", "Her Majesty in right of Canada",
-      "Her Majesty in right of Canada may not exercise her rights under ITA "
-      "224(1.2) or a referring CPP or EI Act provision against an insolvent "
-      "person who is a tax debtor under it, until the trustee is "
-      "discharged, six months have elapsed after court approval of the "
-      "proposal, or the insolvent person becomes bankrupt." + CROWN,
-      ["The insolvent person is a tax debtor under the provision",
+      "Subject to BIA 69.1(2) to (6) and sections 69.4, 69.5 and 69.6, "
+      "on the filing of a proposal under BIA 62(1) in respect of an "
+      "insolvent person, Her Majesty in right of Canada may not exercise "
+      "her rights under ITA "
+      "224(1.2) or any CPP or EI Act provision that refers to ITA 224(1.2) "
+      "and provides for the collection of a contribution (as defined in the "
+      "CPP), an employee's premium or employer's premium (as defined in the "
+      "EI Act), or a premium under Part VII.1 of the EI Act, and of any "
+      "related interest, penalties or other amounts, in respect of an "
+      "insolvent person who is a tax debtor under that subsection or "
+      "provision, until the trustee is discharged, six months have elapsed "
+      "after court approval of the proposal, or the insolvent person becomes "
+      "bankrupt." + CROWN,
+      ["A proposal under BIA 62(1) has been filed in respect of an "
+       "insolvent person; the stay is subject to BIA 69.1(2) to (6) and "
+       "sections 69.4, 69.5 and 69.6",
+       "The rights exercised are under ITA 224(1.2), or under a CPP or EI "
+       "Act provision referring to ITA 224(1.2) that provides for "
+       "collecting a CPP contribution, an EI employee's or employer's "
+       "premium, or an EI Part VII.1 premium, and any related interest, "
+       "penalties or other amounts",
+       "The insolvent person is a tax debtor under that subsection or "
+       "provision (rights exercised in respect of the insolvent person)",
        "Ends at the earliest of: trustee discharged; six months after court "
        "approval of the proposal; bankruptcy"],
       "six months have elapsed following court approval of the proposal, "
@@ -2619,13 +2652,19 @@ DATA += [
       "action in the names of the trustee and of the bankrupt’s partner"),
     R("BIA-85-3", "85(3)", "85", "duty", "trustee",
       "Notice of the application under 85(2) must be given to the "
-      "bankrupt's partner, who may show cause; the court may direct that the "
-      "partner receive a proper share of the proceeds, and a partner who "
-      "claims no benefit is to be indemnified against costs as the court "
-      "directs.",
-      ["An application under 85(2) is made"],
-      "shall be given to the bankrupt’s partner, who may show cause against "
-      "it"),
+      "bankrupt's partner, who may show cause; on the partner's "
+      "application the court may, if it thinks fit, direct that the "
+      "partner receive a proper share of the proceeds of the action, and a "
+      "partner who claims no benefit is to be indemnified against costs in "
+      "respect of the action as the court directs.",
+      ["An application under 85(2) is made",
+       "For a proceeds order: the bankrupt's partner applies"],
+      "Notice of the application for authority to commence an action under "
+      "subsection (2) shall be given to the bankrupt’s partner, who may show "
+      "cause against it, and on his application the court may, if it thinks "
+      "fit, direct that he shall receive his proper share of the proceeds of "
+      "the action, and, if he does not claim any benefit therefrom, he shall "
+      "be indemnified against costs in respect thereof as the court directs."),
 ]
 
 
@@ -2679,13 +2718,52 @@ DATA += [
        E("subjectTo", "87(2)(b)", "to the extent provided in subsection "
          "87(2)")]),
     R("BIA-86-3", "86(3)", "86", "saving", "the Act",
-      "86(1) does not affect (a) ITA 224(1.2) and (1.3), (b) CPP and EI Act "
-      "provisions referring to ITA 224(1.2), or (c) similar provincial "
-      "provisions for withheld income-tax-like sums or CPP-like "
-      "contributions, which are deemed to have the same effect against any "
-      "creditor, however secured, as ITA 224(1.2) or CPP 23(2). A saving." +
-      CROWN,
-      ["The provision is one listed in paragraphs (a) to (c)"],
+      "Subsection 86(1) does not affect the operation of (a) ITA 224(1.2) "
+      "and (1.3), (b) any CPP or EI Act provision that refers to ITA "
+      "224(1.2) and provides for the collection of a contribution (as "
+      "defined in the CPP), an employee's premium or employer's premium "
+      "(as defined in the EI Act), or a premium under Part VII.1 of the EI "
+      "Act, and of any related interest, penalties or other amounts, or "
+      "(c) any provision of provincial legislation that has a similar "
+      "purpose to ITA 224(1.2) or refers to it, to the extent that it "
+      "provides for the collection of a sum, and of any related interest, "
+      "penalties or other amounts, where the sum either (i) has been "
+      "withheld "
+      "or deducted by a person from a payment to another person in respect "
+      "of a tax similar in nature to the income tax imposed on individuals "
+      "under the Income Tax Act, or (ii) is of the same nature as a CPP "
+      "contribution where the province provides a comprehensive pension "
+      "plan as defined in CPP 3(1) and the provincial legislation "
+      "establishes a provincial pension plan as defined in CPP 3(1); and "
+      "for the purpose of paragraph (c), despite any Act of Canada or of a "
+      "province or any other law, the provincial provision is deemed to "
+      "have the same effect and scope against any creditor, however "
+      "secured, as ITA 224(1.2) in respect of a subparagraph (c)(i) sum, "
+      "or as CPP 23(2) in respect of a subparagraph (c)(ii) sum, and in "
+      "respect of any related interest, penalties or other amounts. ITA "
+      "224(1.2) and (1.3), the CPP (including ss. 3(1) and 23(2)) and EI "
+      "Act provisions, the referenced provincial legislation, and external "
+      "laws overridden by the deeming are outside the Act and not encoded.",
+      ["The provision falls within: (a) ITA 224(1.2) or (1.3); (b) a CPP "
+       "or EI Act provision referring to ITA 224(1.2) that provides for "
+       "collecting a CPP contribution, an EI employee's or employer's "
+       "premium, or an EI Part VII.1 premium, and any related interest, "
+       "penalties or other amounts; or (c) a qualifying provincial "
+       "provision",
+       "Under paragraph (c), the provincial provision has a similar "
+       "purpose to ITA 224(1.2) or refers to it",
+       "Under paragraph (c), applies only to the extent that the "
+       "provincial provision provides for the collection of a sum, and of "
+       "any related interest, penalties or other amounts",
+       "Under paragraph (c), the sum either (i) has been withheld or deducted "
+       "by a person from a payment to another person and is in respect of "
+       "a tax similar in nature to the income tax imposed on individuals "
+       "under the Income Tax Act, or (ii) is of the same nature as a "
+       "contribution under the Canada Pension Plan if the province is a "
+       "province providing a comprehensive pension plan as defined in "
+       "subsection 3(1) of the Canada Pension Plan and the provincial "
+       "legislation establishes a provincial pension plan as defined in "
+       "that subsection"],
       "does not affect the operation of",
       [E("exception", "ITA 224(1.2) and (1.3), and the CPP, EI Act and "
          "provincial provisions in 86(3)(b) and (c)",
@@ -2693,12 +2771,19 @@ DATA += [
          "A saving: preserves the source-deduction garnishment provisions "
          "from the effect of 86(1)."),
        E("deeming", "the provincial provision for (c)(i) sums, as ITA "
-         "224(1.2)", "deemed to have the same effect and scope against any "
-         "creditor, however secured, as subsection 224(1.2) of the Income "
-         "Tax Act", ""),
+         "224(1.2)", "deemed to have the same effect and scope against any creditor, "
+         "however secured, as subsection 224(1.2) of the Income Tax Act "
+         "in respect of a sum referred to in subparagraph (c)(i), or as "
+         "subsection 23(2) of the Canada Pension Plan in respect of a sum "
+         "referred to in subparagraph (c)(ii), and in respect of any "
+         "related interest, penalties or other amounts", ""),
        E("deeming", "the provincial provision for (c)(ii) sums, as CPP "
-         "23(2)", "or as subsection 23(2) of the Canada Pension Plan in "
-         "respect of a sum referred to in subparagraph (c)(ii)", ""),
+         "23(2)", "deemed to have the same effect and scope against any creditor, "
+         "however secured, as subsection 224(1.2) of the Income Tax Act "
+         "in respect of a sum referred to in subparagraph (c)(i), or as "
+         "subsection 23(2) of the Canada Pension Plan in respect of a sum "
+         "referred to in subparagraph (c)(ii), and in respect of any "
+         "related interest, penalties or other amounts", ""),
        E("notwithstanding", "any Act of Canada or of a province or any "
          "other law", "despite any Act of Canada or of a province or any "
          "other law")]),
@@ -3126,33 +3211,96 @@ DATA += [
       "transaction",
       amounts=[("years before the initial bankruptcy event", 1, 1)]),
     R("BIA-101-2", "101(2)", "101", "power", "court",
-      "The court may give judgment to the trustee against the directors, "
-      "jointly and severally (solidarily), for the unrepaid dividend or "
-      "redemption or purchase price with interest, if it finds (a) the "
-      "transaction occurred when the corporation was insolvent or rendered "
-      "it insolvent, and (b) the directors had no reasonable grounds to "
-      "believe otherwise. The judgment amount is an input (the unrepaid "
-      "amount), not a computation.",
-      ["(a) Insolvent at the time, or rendered insolvent",
-       "(b) No reasonable grounds for the directors to believe the "
-       "corporation was not, or would not be rendered, insolvent"],
+      "If a transaction referred to in subsection 101(1) has occurred "
+      "(bankrupt corporation paying a non-stock dividend or redeeming or "
+      "purchasing shares for cancellation during the period beginning on the "
+      "day that is one year before the date of the initial bankruptcy event and ending "
+      "on the date of the bankruptcy, both dates included), the court may "
+      "give judgment to "
+      "the trustee against the directors, jointly and severally "
+      "(solidarily), for the unrepaid dividend or redemption or purchase "
+      "price with interest, if it finds (a) the transaction occurred when "
+      "the corporation was insolvent or rendered it insolvent, and (b) the "
+      "directors did not have reasonable grounds to believe that the "
+      "transaction was occurring at a time when the corporation was not "
+      "insolvent or the transaction would not render it insolvent. "
+      "The judgment amount is an input (the unrepaid amount), not a computation. "
+      "The English and French versions of subsection 101(1) describe different "
+      "start dates for this period: one year before the date of the initial "
+      "bankruptcy event in English, and the first day of the year preceding "
+      "the opening of bankruptcy in French. The English subsection 101(2) "
+      "expressly requires a transaction referred to in subsection (1); the "
+      "French subsection does not state that opening condition.",
+      ["A corporation that is bankrupt paid a non-stock dividend, or "
+       "redeemed or purchased shares for cancellation, during the period "
+       "beginning on the day that is one year before the date of the initial "
+       "bankruptcy event and ending on the date of the bankruptcy, both "
+       "dates included",
+       "Bilingual timing divergence in subsection 101(1): English begins "
+       "one year before the date of the initial bankruptcy event; French "
+       "begins on the first day of the year preceding the opening of "
+       "bankruptcy. The English subsection 101(2) requires a transaction "
+       "referred to in subsection (1); the French subsection does not state "
+       "that opening condition",
+       "(a) Insolvent at the time, or rendered insolvent",
+       "(b) The directors did not have reasonable grounds to believe that the "
+       "transaction was occurring at a time when the corporation was not "
+       "insolvent or the transaction would not render it insolvent"],
       "the court may give judgment to the trustee against the directors of "
       "the corporation, jointly and severally, or solidarily, in the amount "
       "of the dividend or redemption or purchase price",
       []),
     R("BIA-101-2.01", "101(2.01)", "101", "power", "court",
-      "For compensation payments, the court may give judgment against the "
-      "directors, jointly and severally, for the unrepaid termination, "
-      "severance, incentive or other benefits with interest, if it finds "
-      "(a) the payment occurred when insolvent or rendered the corporation "
-      "insolvent, was conspicuously over the fair market value of what the "
-      "corporation received, and was outside the ordinary course of "
-      "business, and (b) the directors had no reasonable grounds to believe "
-      "otherwise on each point.",
-      ["(a) Insolvent or rendered insolvent, conspicuously over fair market "
-       "value, and outside the ordinary course of business (all)",
-       "(b) No reasonable grounds for the directors to believe the "
-       "contrary"],
+      "If a transaction referred to in subsection 101(1) has occurred "
+      "(bankrupt corporation paying termination, severance, incentive or "
+      "other benefits to a director, an officer, or any person who manages or "
+      "supervises the management of the business and affairs of the "
+      "corporation, during the period beginning on the day that is one year "
+      "before the date of the initial bankruptcy event and ending on the date of the "
+      "bankruptcy, both dates included), the court "
+      "may give judgment to the trustee against the directors, jointly and "
+      "severally (solidarily), for the unrepaid termination, severance, "
+      "incentive or other benefits with interest, if it finds (a) the "
+      "payment occurred when insolvent or rendered the corporation "
+      "insolvent, was conspicuously over the fair market value of the consideration "
+      "received by the corporation, and was made outside the ordinary course of "
+      "business, and (b) the directors did not have reasonable grounds to "
+      "believe that the payment (i) occurred at a time when the corporation "
+      "was not insolvent or would not render the corporation insolvent, "
+      "(ii) was not conspicuously over the fair market value of the "
+      "consideration received by the corporation, and (iii) was made in the "
+      "ordinary course of business. The English and French "
+      "versions of subsection 101(1) describe different start dates for this "
+      "period: one year before the date of the initial bankruptcy event in "
+      "English, and the first day of the year preceding the opening of "
+      "bankruptcy in French. The English subsection 101(2.01) expressly "
+      "requires a transaction referred to in subsection (1); the French "
+      "subsection does not state that opening condition. The French uses "
+      "“manifestement supérieur à la juste valeur marchande” for English "
+      "“conspicuously over the fair market value” in the overvaluation test.",
+      ["A corporation that is bankrupt paid termination pay, severance pay, "
+       "incentive benefits or other benefits to a director, an officer, or "
+       "any person who manages or supervises the management of the business "
+       "and affairs of the corporation, during the period beginning on the "
+       "day that is one year before the date of the initial bankruptcy event "
+       "and ending on the date of the bankruptcy, both dates included",
+       "Bilingual timing divergence in subsection 101(1): English begins "
+       "one year before the date of the initial bankruptcy event; French "
+       "begins on the first day of the year preceding the opening of "
+       "bankruptcy. English subsection 101(2.01) requires a transaction "
+       "referred to in subsection (1); the French subsection does not state "
+       "that opening condition. French uses “manifestement supérieur à la "
+       "juste valeur marchande” for English “conspicuously over the fair "
+       "market value” in the overvaluation test",
+       "(a) Insolvent or rendered insolvent, conspicuously over the fair market "
+       "value of the consideration received by the corporation, and made "
+       "outside the ordinary course of business (all)",
+       "(b) The directors did not have reasonable grounds to believe that the "
+       "payment (i) occurred at a time when the corporation was not insolvent "
+       "or would not render the corporation insolvent, (ii) was not "
+       "conspicuously over the fair market value of the consideration received "
+       "by the corporation, and (iii) was made in the ordinary course of "
+       "business"],
       "in the amount of the termination pay, severance pay or incentive "
       "benefits or other benefits, with interest on the amount, that has "
       "not been paid to the corporation"),
@@ -3213,8 +3361,11 @@ DATA += [
          "A saving.")]),
     R("BIA-101-5", "101(5)", "101", "definition", "the Act",
       "For 101(2), the directors bear the onus of proving (a) the "
-      "corporation was not insolvent and not rendered insolvent, or (b) "
-      "they had reasonable grounds to believe so.",
+      "corporation was not insolvent at the time the transaction "
+      "occurred and the transaction did not render it insolvent, or (b) "
+      "they had reasonable grounds to believe that the transaction was "
+      "occurring when the corporation was not insolvent or that it would "
+      "not render the corporation insolvent.",
       ["The proceeding is under 101(2)"],
       "lies on the directors."),
     R("BIA-101-5.1", "101(5.1)", "101", "definition", "the Act",
@@ -4207,9 +4358,9 @@ def check_lift(rules, failures):
         failures.append(f"lifted ids not in the block: {unknown}")
     prose_entries = sum(len(by_id[rid]["conditions"]) for rid in LIFTED
                         if rid in by_id)
-    if prose_entries != 57:
+    if prose_entries != 59:
         failures.append(
-            f"lifted rules carry {prose_entries} prose entries, not 57")
+            f"lifted rules carry {prose_entries} prose entries, not 59")
     for rid in LIFTED:
         if not by_id[rid]["conditions"]:
             failures.append(f"{rid}: lifted rule has no prose conditions")

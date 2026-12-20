@@ -84,4 +84,3 @@ theorem boundary_ITA_113_1_B_12 : amountEq (evalExpr [("uft", ⟨100010, 1⟩), 
 -- ITA-113-1-C (113(1)(c)): 2 cases
 theorem boundary_ITA_113_1_C_0 : amountEq (evalExpr [("nbit", ⟨0, 1⟩), ("rtf", ⟨0, 1⟩), ("taxableSurplusDiv", ⟨0, 1⟩), ("s113bDed", ⟨0, 1⟩)] (rule_ITA_113_1_C.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_113_1_C_1 : amountEq (evalExpr [("nbit", ⟨100000, 1⟩), ("rtf", ⟨100000, 1⟩), ("taxableSurplusDiv", ⟨100000, 1⟩), ("s113bDed", ⟨100000, 1⟩)] (rule_ITA_113_1_C.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

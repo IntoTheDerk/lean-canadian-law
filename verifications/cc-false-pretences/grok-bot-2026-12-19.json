@@ -1,0 +1,1373 @@
+{
+ "run": {
+  "role": "lawyer agent, independent verification run (judge only; no fixes, no drafting)",
+  "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is recorded in the block's registry entry (first verification: OpenAI Codex GPT-6 family), but because this runner's family is undeclared, whether it differs from the drafter's cannot be established, so the run is filed as second-reading, not cross-family-judge.",
+  "modelFamily": "unknown (Grok Bot)",
+  "model": "unknown",
+  "date": "2026-12-19",
+  "block": "cc-false-pretences",
+  "statementHash": "stmt-7c0cda15 (as recorded in the registry entry and claim issue #1322; not recomputed)",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "repoCommitJudged": "upstream main a98b04956c327970b7df6b975323309cda00e6d9; results/cc-false-pretences-rules.json last changed in c36b51c15 (Encode Criminal Code false pretences rules)",
+  "packets": "Assembled from results/cc-false-pretences-rules.json and tools/rules_cc-false-pretences.py, against the full English and French text of ss. 361 to 365 extracted from the pinned XML (eng/acts/C-46.xml, fra/lois/C-46.xml), plus docs/error-patterns.md and verifications/cc-false-pretences/sources.md.",
+  "relationToEarlierRuns": "The registry records two earlier runs bundled with the drafting PR #1541: the drafter's same-family second reading (second-reading.json, recheck second-reading-recheck.json) and the cross-family judge google-gemini-4-hydrogen-2026-12-17. Neither raw verdict JSON was opened until after every verdict in perRule was written and frozen (blind verdicts sha256 a13b5e2e6e50a8a19b44a59afcb9d68e35b41e5186f45994a0025f0add3e5b9a).",
+  "applicability": "ss. 361, 362, 363 and 364 are in force in the pinned consolidation; s. 365 is repealed (S.C. 2018, c. 29, s. 41, effective 2018-12-13) and represented by a bilingual repeal placeholder."
+ },
+ "mechanical": {
+  "tools/rules_cc-false-pretences.py": "C-46 cc-false-pretences: 23 rules {'applicationGate': 1, 'definition': 6, 'penalty': 9, 'prohibition': 7}; 5 edges (3 resolved, 2 marked unencoded); 20 definition links; 49 prose conditions; 5 combinations; 6 golden kind theorems; all quote, override-words and section checks pass",
+  "tools/accounting.py": "accounting: 23 rules, 0 unaccounted items",
+  "tools/comparators.py": "0 formula rules, 0 unaccounted items",
+  "tools/check_golden.py --committed-only": "GOLDEN CHECK PASSED (committed-only)",
+  "tools/check_golden.py": "GOLDEN CHECK PASSED: every golden expectation reproduced",
+  "tools/check_counts.py": "COUNTS CHECK PASSED",
+  "tools/check_design_rules.py": "design-rules: 102 warning(s), 0 error(s); 0 warnings concern cc-false-pretences",
+  "tools/test_law_history.py": "Ran 4 tests: OK",
+  "tests/test_semantic_*.py": "test_semantic_ci_verdict, test_semantic_coverage, test_semantic_criminal_meaning, test_semantic_gate_inventory, test_semantic_labour, test_semantic_v2: exited 0",
+  "tools/regenerate-check.sh": "regeneration check: PASS (exit 0)",
+  "grep sorry|native_decide in CaLaw/": "no matches",
+  "lake build CaLaw": "Full-tree build not run (RAM limits on the shared box); left to GitHub Actions CI. This verification PR modifies no .lean file."
+ },
+ "accounting": {
+  "command": "python3 tools/accounting.py --rules results/cc-false-pretences-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+  "result": "accounting: 23 rules, 0 unaccounted items"
+ },
+ "totals": {
+  "rulesJudged": 23,
+  "rulesTotal": 23,
+  "fieldsJudged": 184,
+  "ok": 167,
+  "wrong": 0,
+  "contestable": 14,
+  "missing": 3,
+  "byField": {
+   "actor": {
+    "ok": 22,
+    "contestable": 1
+   },
+   "amounts": {
+    "ok": 23
+   },
+   "conditions": {
+    "ok": 19,
+    "contestable": 1,
+    "missing": 3
+   },
+   "defLinks": {
+    "ok": 23
+   },
+   "formula": {
+    "ok": 23
+   },
+   "kind": {
+    "ok": 23
+   },
+   "overrides": {
+    "ok": 21,
+    "contestable": 2
+   },
+   "statement": {
+    "ok": 13,
+    "contestable": 10
+   }
+  },
+  "rulesRightOnEveryField": 9,
+  "rulesRightOnEveryFieldIds": [
+   "CC-361-1",
+   "CC-361-3",
+   "CC-362-1B",
+   "CC-362-1C",
+   "CC-362-1D",
+   "CC-362-2A-I",
+   "CC-362-3A",
+   "CC-363-B",
+   "CC-363-I"
+  ]
+ },
+ "defects": [
+  {
+   "id": "D-1",
+   "rule": "CC-362-1A",
+   "field": "conditions",
+   "verdict": "missing",
+   "summary": "Conditions omit the core actus reus of s. 362(1)(a): that the actor 'obtains anything ... or causes it to be delivered to another person' (FR 'obtient une chose ... ou la fait livrer à une autre personne'). Condition 1 states only that the thing is capable of being stolen (with an editorial cross-reference to s. 322), and condition 2 states only how the false pretence operates. Statement and quote carry the actus reus."
+  },
+  {
+   "id": "D-2",
+   "rule": "CC-363-A",
+   "field": "conditions",
+   "verdict": "missing",
+   "summary": "Conditions omit the five operative verbs of s. 363(a): 'to execute, make, accept, endorse or destroy' (FR 'signer, faire, accepter, endosser ou détruire'). Condition 2 states only 'The act concerns the whole or part of a valuable security' without specifying which acts are prohibited. Statement and quote carry the verbs."
+  },
+  {
+   "id": "D-3",
+   "rule": "CC-364-1-OFF",
+   "field": "conditions",
+   "verdict": "missing",
+   "summary": "Conditions omit the statutory fault/manner element 'fraudulently' (FR 'frauduleusement') from s. 364(1). Condition 1 states only 'The food, beverage or accommodation was obtained at a place in the business of providing the relevant item', which without 'fraudulently' describes ordinary lawful dining or lodging. Statement and quote carry 'fraudulently'."
+  }
+ ],
+ "contestable": [
+  {
+   "rule": "CC-361-2",
+   "field": "actor",
+   "summary": "Names 'the court deciding whether there was a false pretence', whereas s. 361(2) ('is not a false pretence unless') states an impersonal statutory exclusion with no named actor."
+  },
+  {
+   "rule": "CC-361-2",
+   "field": "conditions",
+   "summary": "Polarity mismatch between statement ('qualifies as a false pretence only if it amounts to fraudulent misrepresentation of fact') and condition 2 ('The exaggeration does not amount to fraudulent misrepresentation of fact'); also omits 'of anything' and 'carried to such an extent that' (FR 'poussée au point de')."
+  },
+  {
+   "rule": "CC-362-2A-II, CC-362-2B-II, CC-362-3B, CC-363-S, CC-364-1-S",
+   "field": "statement",
+   "summary": "Pattern 95: five summary-conviction penalty statements embed non-operative scoping commentary ('The general summary penalty under subsection 787(1) is outside the slice.')."
+  },
+  {
+   "rule": "CC-362-2B-I",
+   "field": "statement",
+   "summary": "Pattern 95: embeds analytical/reviewer commentary ('The text supplies no express priority for a testamentary instrument that also meets the low-value language.') in the operative statement."
+  },
+  {
+   "rule": "CC-362-5, CC-364-3",
+   "field": "statement",
+   "summary": "Pattern 95: embed bilingual review commentary ('English also mentions a practice confined to particular kinds of bills, while French uses \"de tout genre\". The particular-kind-only case is reserved.') in the operative statement."
+  },
+  {
+   "rule": "CC-364-1-OFF, CC-364-2",
+   "field": "statement",
+   "summary": "Pattern 95: embed bilingual review commentary ('Food, beverages and accommodation are covered. French uses \"d’autres commodités\" for the third category. Any application to amenities beyond accommodation is reserved.') in the operative statement."
+  },
+  {
+   "rule": "CC-362-4, CC-364-2",
+   "field": "overrides",
+   "summary": "Self-targeting exception edges ('362(4)' and '364(2)') duplicate internal rebuttal conditions already carried in conditions, and deeming edges target unencoded prose labels ('obtaining by false pretence', 'proof of fraud') with targetEncoded: false despite the corresponding offence rules (CC-362-1A, CC-364-1-OFF) being encoded in this block."
+  }
+ ],
+ "gapCalls": [
+  "s. 2 'writing' ('écrit'): defined in Criminal Code s. 2 and used in s. 362(1)(c)-(d) ('false statement in writing' / 'fausse déclaration par écrit'), but unencoded anywhere in results/ and not listed as a gap in sources.md.",
+  "s. 2 'every one' / 'person' ('quiconque' / 'personne'): used across ss. 361-364; encoded in other blocks (CC-2-PERSON) but not in cc-false-pretences's dependsOn.",
+  "s. 2 'testamentary instrument' ('acte testamentaire'): used in s. 362(2)(a) (CC-362-2A-I, CC-362-2A-II); unencoded in results/.",
+  "Bills of Exchange Act (R.S.C., 1985, c. B-4) ss. 16(1), 165(1), 176(1): external statute definitions for bill of exchange, cheque (ordinary meaning), and promissory note.",
+  "s. 787(1) general summary conviction penalty: encoded in cc-summary-conviction-commencement (CC-787-1), outside cc-false-pretences's dependsOn."
+ ],
+ "escalations": [
+  "Facial overlap in s. 362(2) between paragraph (a) ('the property obtained is a testamentary instrument') and paragraph (b) ('the value of what is obtained is not more than $5,000') when a testamentary instrument has value <= $5,000: statutory text supplies no express priority rule; preserved without adjudicating priority."
+ ],
+ "guidanceNotes": [],
+ "bilingualNotes": [
+  "s. 361(1): EN 'false pretence' vs FR 'faux semblant ou faux prétexte' (subsequent FR subsections use 'faux semblant' alone); operative elements agree.",
+  "s. 362(5) and s. 364(3): EN 'bills of exchange or any particular kind thereof' vs FR 'les lettres de change de tout genre'; shared core encoded, particular-kind-only case reserved.",
+  "s. 363(a): EN 'execute' vs FR 'signer' (minor divergence; FR narrower than EN).",
+  "s. 364(1)-(2): EN 'accommodation' vs FR 'd’autres commodités' (FR broader than EN; cf. FR marginal note 'd’aliments et de logement'); shared core encoded, broader amenities reserved."
+ ],
+ "bilingualPass": "All 23 rules checked against full English and French text of Criminal Code ss. 361-365 from the pinned Justice Canada XML.",
+ "bilingualSummary": "18 of 23 rules align identically across EN and FR; 4 rules (CC-362-5, CC-364-1-OFF, CC-364-2, CC-364-3) exhibit genuine EN/FR scope divergences that the block intentionally reserves to the shared core; 1 rule (CC-363-A) has the minor EN 'execute' / FR 'signer' divergence.",
+ "perRule": {
+  "CC-361-1": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree (shared meaning). EN defines 'false pretence' while FR defines 'faux semblant ou faux prétexte'; operative elements align identically across both languages.",
+   "gapCalls": [
+    "s. 2 'every one' / 'person' (external gap; not in block dependsOn)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-361-2": {
+   "actor": {
+    "verdict": "contestable",
+    "reason": "s. 361(2) ('Exaggerated commendation or depreciation ... is not a false pretence unless ...' / 'n'est pas un faux semblant, à moins qu'elle ne soit poussée ...') states a statutory exclusion with no named actor; naming 'the court deciding whether there was a false pretence' supplies an unexpressed actor."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "contestable",
+    "reason": "Polarity mismatch with statement: statement frames the positive qualification ('qualifies as a false pretence only if it amounts to fraudulent misrepresentation of fact') while condition 2 frames the negative exclusion ('The exaggeration does not amount to fraudulent misrepresentation of fact'). Also omits 'of anything' and 'carried to such an extent that' (FR 'poussée au point de')."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'Exaggerated commendation or depreciation' corresponds to FR 'Une louange ou dépréciation exagérée'; EN 'fraudulent misrepresentation of fact' corresponds to FR 'dénaturation frauduleuse des faits'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-361-3": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'question of fact' corresponds to FR 'question de fait'; same operative rule.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-1A": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "Omits the core actus reus from s. 362(1)(a): that the actor 'obtains anything ... or causes it to be delivered to another person' (FR 'obtient une chose ... ou la fait livrer à une autre personne'). Condition 1 states only that the thing is capable of being stolen (plus an editorial reference to s. 322), and condition 2 states only how the false pretence operates; neither states obtaining or causing delivery. Statement and quote carry the actus reus."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'obtains anything in respect of which the offence of theft may be committed or causes it to be delivered to another person' aligns with FR 'obtient une chose à l’égard de laquelle l’infraction de vol peut être commise ou la fait livrer à une autre personne'.",
+   "gapCalls": [
+    "s. 2 'every one' / 'person' (external gap)",
+    "s. 322 theft provision (context reference only)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-1B": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'obtains credit by a false pretence or by fraud' aligns with FR 'obtient du crédit par un faux semblant ou par fraude'.",
+   "gapCalls": [
+    "s. 2 'every one' / 'person' (external gap)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-1C": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. All six procurement objects (i)-(vi) align across EN and FR ('personal property' / 'biens meubles', 'account receivable' / 'valeur à recevoir', 'bill of exchange, cheque, draft or promissory note' / 'lettre de change, chèque, traite ou billet à ordre').",
+   "gapCalls": [
+    "s. 2 'writing' ('écrit') (unencoded gap; not listed in sources.md)",
+    "s. 2 'every one' / 'person' (external gap)",
+    "Bills of Exchange Act ss. 16(1), 165(1), 176(1) for bill of exchange, cheque (ordinary meaning), promissory note"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-1D": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'procures on the faith of that statement' aligns with FR 'obtient sur la foi de cette déclaration'; same cross-reference to subparagraphs (c)(i) to (vi).",
+   "gapCalls": [
+    "s. 2 'writing' ('écrit') (unencoded gap; not listed in sources.md)",
+    "s. 2 'every one' / 'person' (external gap)",
+    "Bills of Exchange Act ss. 16(1), 165(1), 176(1)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-2A-I": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'testamentary instrument' / 'more than $5,000' / 'not more than 10 years' align with FR 'acte testamentaire' / 'dépasse cinq mille dollars' / 'emprisonnement maximal de dix ans'.",
+   "gapCalls": [
+    "s. 2 'testamentary instrument' ('acte testamentaire') (unencoded gap)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-2A-II": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds non-operative scoping commentary ('The general summary penalty under subsection 787(1) is outside the slice.') in the operative statement. s. 362(2)(a)(ii) does not mention s. 787(1) or any slice."
+   },
+   "bilingual": "agree. EN 'offence punishable on summary conviction' aligns with FR 'infraction punissable sur déclaration de culpabilité par procédure sommaire'.",
+   "gapCalls": [
+    "s. 2 'testamentary instrument' ('acte testamentaire') (unencoded gap)",
+    "s. 787(1) general summary conviction penalty (encoded in cc-summary-conviction-commencement, outside block dependsOn)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-2B-I": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds analytical/reviewer commentary ('The text supplies no express priority for a testamentary instrument that also meets the low-value language.') in the operative statement rather than in review notes."
+   },
+   "bilingual": "agree. EN 'not more than $5,000' / 'not exceeding two years' align with FR 'ne dépasse pas cinq mille dollars' / 'emprisonnement maximal de deux ans'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-2B-II": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds non-operative scoping commentary ('The general summary penalty under subsection 787(1) is outside the slice.') in the operative statement."
+   },
+   "bilingual": "agree. EN and FR align identically on the summary-conviction branch for values not exceeding $5,000.",
+   "gapCalls": [
+    "s. 787(1) general summary conviction penalty (outside block dependsOn)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-3A": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'not more than 10 years' aligns with FR 'emprisonnement maximal de dix ans' for paragraphs (1)(b), (c) or (d).",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-3B": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds non-operative scoping commentary ('The general summary penalty under subsection 787(1) is outside the slice.') in the operative statement."
+   },
+   "bilingual": "agree. EN and FR align identically on the summary-conviction branch for paragraphs (1)(b), (c) or (d).",
+   "gapCalls": [
+    "s. 787(1) general summary conviction penalty (outside block dependsOn)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-4": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "Self-targeting exception edge: the exception edge ('unless the court is satisfied by evidence') targets '362(4)', the rule's own provision, duplicating condition 4; and the deeming edge targets the unencoded prose label 'obtaining by false pretence' (targetEncoded: false) even though s. 362(1)(a) (CC-362-1A) is encoded in this block."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'it shall be presumed to have been obtained by a false pretence, unless the court is satisfied by evidence...' aligns with FR 'il est présumé que la chose a été obtenue par un faux semblant, sauf si la preuve établit, à la satisfaction du tribunal...'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-362-5": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds bilingual review commentary ('English also mentions a practice confined to particular kinds of bills, while French uses \"de tout genre\". The particular-kind-only case is reserved.') in the operative statement rather than in review notes. The underlying EN/FR divergence is real and intentionally reserved."
+   },
+   "bilingual": "diverge (reserved). EN includes 'bills of exchange or any particular kind thereof drawn on it by depositors' whereas FR says 'les lettres de change de tout genre, tirées sur elle par ses déposants'. The encoding adopts the shared core and explicitly reserves the particular-kind-only case.",
+   "gapCalls": [
+    "Bills of Exchange Act ss. 16(1), 165(1) for bill of exchange and ordinary meaning of cheque"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-363-A": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "Omits the five statutory operative verbs of s. 363(a): 'to execute, make, accept, endorse or destroy' (FR 'signer, faire, accepter, endosser ou détruire'). Condition 2 states only 'The act concerns the whole or part of a valuable security' without naming which acts are prohibited. Statement and quote carry the verbs."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "diverge (minor). EN lists 'execute, make, accept, endorse or destroy' whereas FR lists 'signer, faire, accepter, endosser ou détruire' ('signer' is narrower than 'execute'); both languages are otherwise aligned.",
+   "gapCalls": [
+    "s. 2 'every one' / 'person' (external gap)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-363-B": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'write, impress or affix a name or seal on any paper or parchment' aligns with FR 'écrire, imprimer ou apposer un nom ou sceau sur tout papier ou parchemin'.",
+   "gapCalls": [
+    "s. 2 'every one' / 'person' (external gap)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-363-I": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; statement is accurate."
+   },
+   "bilingual": "agree. EN 'not more than five years' aligns with FR 'emprisonnement maximal de cinq ans'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-363-S": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds non-operative scoping commentary ('The general summary penalty under subsection 787(1) is outside the slice.') in the operative statement."
+   },
+   "bilingual": "agree. EN and FR align identically on summary conviction under s. 363.",
+   "gapCalls": [
+    "s. 787(1) general summary conviction penalty (outside block dependsOn)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-364-1-OFF": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "Omits the statutory fault/manner element 'fraudulently' (FR 'frauduleusement') from s. 364(1). Condition 1 states only 'The food, beverage or accommodation was obtained at a place in the business of providing the relevant item', which without 'fraudulently' describes ordinary lawful dining or lodging. Statement and quote carry 'fraudulently'."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds bilingual review commentary ('Food, beverages and accommodation are covered. French uses \"d’autres commodités\" for the third category. Any application to amenities beyond accommodation is reserved.') in the operative statement rather than in review notes."
+   },
+   "bilingual": "diverge (reserved). EN lists 'food, a beverage or accommodation' whereas FR lists 'des aliments, des boissons ou d’autres commodités' (broader than accommodation; cf. FR marginal note 'd’aliments et de logement'). The encoding adopts the shared meaning (accommodation) and reserves broader amenities.",
+   "gapCalls": [
+    "s. 2 'every one' / 'person' (external gap)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-364-1-S": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds non-operative scoping commentary ('The general summary penalty under subsection 787(1) is outside the slice.') in the operative statement."
+   },
+   "bilingual": "agree. EN and FR align identically on summary-conviction liability under s. 364(1).",
+   "gapCalls": [
+    "s. 787(1) general summary conviction penalty (outside block dependsOn)"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-364-2": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "Self-targeting exception edge: the exception edge ('in the absence of any evidence to the contrary') targets '364(2)', the rule's own provision, duplicating condition 3; and the deeming edge targets the unencoded prose label 'proof of fraud' (targetEncoded: false) even though s. 364(1) (CC-364-1-OFF) is encoded in this block."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds bilingual review commentary ('Food, beverages and accommodation are covered. French uses \"d’autres commodités\" for the third category. Any application to amenities beyond accommodation is reserved.') in the operative statement rather than in review notes."
+   },
+   "bilingual": "diverge (reserved). Same EN 'accommodation' vs FR 'd’autres commodités' divergence as s. 364(1); all six evidentiary paragraphs (a)-(f) and the rebuttal clause ('in the absence of any evidence to the contrary' / 'en l’absence de toute preuve contraire') align across EN and FR.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-364-3": {
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; actor is accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; amounts is accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; conditions is accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; defLinks is accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; formula is accurate."
+   },
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; kind is accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against full EN and FR statutory text; overrides is accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Pattern 95: embeds bilingual review commentary ('English also mentions a practice confined to particular kinds of bills, while French uses \"de tout genre\". The particular-kind-only case is reserved.') in the operative statement rather than in review notes. The underlying EN/FR divergence is real and intentionally reserved."
+   },
+   "bilingual": "diverge (reserved). Same EN 'or any particular kind thereof' vs FR 'de tout genre' divergence as s. 362(5); shared core encoded and particular-kind-only case reserved.",
+   "gapCalls": [
+    "Bills of Exchange Act ss. 16(1), 165(1) for bill of exchange and ordinary meaning of cheque"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  }
+ },
+ "disagreements": {
+  "comparedAgainst": "verifications/cc-false-pretences/google-gemini-4-hydrogen-2026-12-17.json",
+  "agreementFields": 161,
+  "totalFields": 184,
+  "differenceCount": 23,
+  "summary": "Agrees on 161 of 184 fields, including all three missing-condition defects (CC-362-1A, CC-363-A, CC-364-1-OFF) and both self-targeting override edges (CC-362-4, CC-364-2). The 23 differences stem mainly from this run systematically flagging Pattern 95 non-operative commentary in 10 statements as contestable, while treating minor prose compressions on conditions/statements that the earlier judge flagged as contestable or wrong as ok or contestable.",
+  "items": [
+   {
+    "rule": "CC-361-2",
+    "field": "actor",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "wrong",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: wrong (Encoded actor 'the court deciding whether there was a false pretence' is not in s. 361(2)'s EN or FR text, which states a general substantive exclusion rather t)."
+   },
+   {
+    "rule": "CC-361-2",
+    "field": "statement",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "wrong",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: wrong (Statement inverts the statutory negative exclusion ('is not a false pretence unless') into a positive rule ('qualifies as a false pretence only if'), directly c)."
+   },
+   {
+    "rule": "CC-361-3",
+    "field": "conditions",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (conditions records 'Subsection (2) is engaged.' as a precondition, whereas 'For the purposes of subsection (2)' ('Pour l’application du paragraphe (2)') is a sc)."
+   },
+   {
+    "rule": "CC-362-1C",
+    "field": "conditions",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (conditions[2] narrows 'whether for his or her benefit or the benefit of that person or organization' ('à son avantage ou pour le bénéfice de cette personne ou o)."
+   },
+   {
+    "rule": "CC-362-1D",
+    "field": "conditions",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (conditions[1] narrows 'whether for his or her benefit or for the benefit of that person or organization' ('à son avantage ou pour le bénéfice de cette personne )."
+   },
+   {
+    "rule": "CC-362-2A-II",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "ok",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: ok (Statement accurately states summary conviction availability and properly marks the general summary penalty in s. 787(1) as outside the slice.)."
+   },
+   {
+    "rule": "CC-362-2B-I",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "ok",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: ok (Statement accurately states the 2-year maximum imprisonment on indictment and explicitly flags the facial statutory overlap with s. 362(2)(a) when a testamentar)."
+   },
+   {
+    "rule": "CC-362-2B-II",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "ok",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: ok (Statement accurately states summary conviction availability and properly marks s. 787(1) as outside the slice.)."
+   },
+   {
+    "rule": "CC-362-3B",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "ok",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: ok (Statement accurately states summary conviction availability and properly marks s. 787(1) as outside the slice.)."
+   },
+   {
+    "rule": "CC-362-4",
+    "field": "conditions",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (conditions[3] compresses 'believed on reasonable grounds' ('avait des motifs raisonnables de croire') to 'reasonably believed' and omits 'for payment' ('au paie)."
+   },
+   {
+    "rule": "CC-362-4",
+    "field": "statement",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (Statement uses imperative phrasing ('Presume the accused obtained...') instead of stating the statutory rule, omits 'In proceedings under paragraph (1)(a)' and )."
+   },
+   {
+    "rule": "CC-362-5",
+    "field": "conditions",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (conditions[1] states only the narrower shared reading ('honouring bills of exchange drawn on it by its depositors') without mirroring statement's reservation of)."
+   },
+   {
+    "rule": "CC-362-5",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "ok",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: ok (Statement accurately states the ordinary meaning and institution-practice extension and explicitly records and reserves the EN 'particular kinds of bills' vs FR)."
+   },
+   {
+    "rule": "CC-363-A",
+    "field": "statement",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (Error Pattern 24: statement silently encodes EN 'execute' without noting the R. v. Daoust divergence with FR 'signer' ('à signer, faire, accepter, endosser ou d)."
+   },
+   {
+    "rule": "CC-363-B",
+    "field": "conditions",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "wrong",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: wrong (conditions drops the three statutory verbs ('write, impress or affix' / 'écrire, imprimer ou apposer'), replacing them with passive 'is put on'; severs the caus)."
+   },
+   {
+    "rule": "CC-363-I",
+    "field": "defLinks",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (Links 'CC-361-1' ('false pretence' from the chapeau) while omitting 'CC-2-VS' ('valuable security' from paragraphs (a)-(b)), even though conditions[0] incorpora)."
+   },
+   {
+    "rule": "CC-363-S",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "ok",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: ok (Statement accurately states summary conviction availability and properly marks s. 787(1) as outside the slice.)."
+   },
+   {
+    "rule": "CC-364-1-OFF",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "ok",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: ok (Statement accurately states fraudulently obtaining food, a beverage, or accommodation at a place in the business of providing them, and explicitly records and r)."
+   },
+   {
+    "rule": "CC-364-1-S",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "ok",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: ok (Statement accurately states summary conviction liability and properly marks s. 787(1) as outside the slice.)."
+   },
+   {
+    "rule": "CC-364-2",
+    "field": "conditions",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (conditions[0] leaves 'this section' unresolved and compresses 'at a place that is in the business of providing those things' to 'at a business providing it'; co)."
+   },
+   {
+    "rule": "CC-364-2",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "wrong",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: wrong (The operative first sentence ('Proof of nonpayment and at least one listed circumstance is proof of fraud in the absence of any contrary evidence.') omits both )."
+   },
+   {
+    "rule": "CC-364-3",
+    "field": "conditions",
+    "thisRun": "ok",
+    "earlierCrossFamilyJudge": "contestable",
+    "summary": "This run: ok. Earlier 2026-12-17 judge: contestable (conditions[1] states only the narrower shared reading ('honouring bills of exchange drawn on it by its depositors') without mirroring statement's reservation of)."
+   },
+   {
+    "rule": "CC-364-3",
+    "field": "statement",
+    "thisRun": "contestable",
+    "earlierCrossFamilyJudge": "ok",
+    "summary": "This run: contestable. Earlier 2026-12-17 judge: ok (Statement accurately states the ordinary meaning and extension and explicitly records and reserves the EN 'particular kinds of bills' vs FR 'de tout genre' dive)."
+   }
+  ]
+ },
+ "sameFamilyRecheckDifferences": "The drafter's same-family recheck (second-reading-recheck.json) marked all 37 initial findings resolved; this independent run confirms 3 remaining missing-condition defects (CC-362-1A, CC-363-A, CC-364-1-OFF) and 14 contestable items (primarily Pattern 95 statement commentary).",
+ "notChecked": [
+  "French version: covered; every scoped provision (ss. 361-365) was read in full in English and French.",
+  "case law: outside the packet by design (including Charter / constitutional challenges to s. 362(4) and s. 364(2) presumptions).",
+  "guidance divergence: no guidance counterpart consulted.",
+  "provisions outside the closure: ss. 2, 322, 334, 785, 787 and Bills of Exchange Act ss. 16(1), 165(1), 176(1) read only for gap calls.",
+  "versions after the pinned date: not checked.",
+  "Statement hash stmt-7c0cda15: not recomputed."
+ ]
+}

@@ -1,0 +1,251 @@
+{
+  "run": {
+    "block": "cc-appeals-indictable-powers",
+    "role": "Layer 5 adversarial bilingual EN/FR verifier; third-family adjudicator of prior quoted disagreements",
+    "modelFamily": "OpenAI Codex (GPT-6 Luna)",
+    "date": "2026-12-16",
+    "sourceVersion": {
+      "instrument": "Criminal Code (C-46)",
+      "repository": "justicecanada/laws-lois-xml",
+      "commit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+      "consolidation": "point-in-time 2026-07-18; current to 2026-07-21",
+      "english": {
+        "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+        "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518"
+      },
+      "french": {
+        "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+        "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+      },
+      "reviewDate": "2026-12-16",
+      "applicableInterval": "Textual snapshot reviewed as consolidated to 2026-07-21. No conclusion is made about later versions or saved proceedings.",
+      "sourceStatus": "Both source files match the recorded commit and SHA-256 digests."
+    },
+    "packet": {
+      "rules": "results/cc-appeals-indictable-powers-rules.json",
+      "englishXml": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "frenchXml": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "ruleShape": "docs/rule-shape.md",
+      "errorPatterns": "docs/error-patterns.md",
+      "scope": "All 48 current rules in Criminal Code ss. 686-689, all nine fields per rule (including quote; 432 field positions), with focused bilingual adjudication of divergent s. 686 language. Current rule draft and rounds 1-7 prior records reviewed after rebasing on upstream main.",
+      "sourcePair": "Pinned Justice Canada commit and both file digests verified. The current upstream main rule revision was reviewed."
+    }
+  },
+  "mechanical": {
+    "golden": "PASS: python3 tools/check_golden.py; every committed golden expectation reproduced.",
+    "counts": "PASS: python3 tools/check_counts.py; every recountable CSV agrees.",
+    "accounting": "48 rules, 1 trigger flag. This is the known s. 686(5.2) “deemed” trigger; the provision’s deeming sentence is encoded as CC-686-5.2-DEEM and the registry already records this item as adjudicated, not a defect. No new accounting defect.",
+    "comparators": "Not applicable: zero typed-formula rules; tool found zero flags.",
+    "boundary": "Not applicable: zero typed-formula rules; generator produced zero theorems.",
+    "lake": "PASS: lake build CaLaw completed successfully through the LeanLawBar shim (187 jobs) on the current rebased upstream main revision.",
+    "sourcePair": "Pinned Justice Canada commit and both file digests verified."
+  },
+  "errorPatternPass": {
+    "coverage": "Reviewed every numbered and unnumbered entry in docs/error-patterns.md against the 48-rule draft. Patterns concerning source structure, provisions outside this block, definitions, overrides, conditions, paraphrase scope, and bilingual interpretation were checked. Formula, amount, tax, and threshold patterns have no application to this prose-only Criminal Code block.",
+    "applicableChecks": "Particular attention: 13-15 (rule kind/deeming), 17-19 and 41 (links/edges), 23-28 (scope and parallel branches), 30-32 and 42-45 (conditions), 48-55 and 63-76 (chapeaux, overrides and bilingual scope), 79-81 and 93-95 (subject, norm, commentary), 98-100 (closing provisos and scope).",
+    "result": "The known prior corrections appear in the current draft. New defect: three statements duplicate explanatory bilingual commentary in the operative field (pattern 95); their English-specific narrower readings are accepted as the common meaning. The French-only s. 686(5.01) chapeau scope remains contestable. No new missing edge, definition, amount or formula defect identified. The nine-field structure, including quote, was reviewed for 48 rules."
+  },
+  "fieldVerdicts": [
+    {
+      "rule": "CC-686-4-b-ii",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power: s. 686(4)(b)(ii) says the court 'may ... enter a verdict of guilty'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The source assigns that discretion to 'the court of appeal' / 'la cour d'appel'."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement contains the operative English s. 686(4)(b)(ii) rule and then adds a reviewer note comparing it with French (“but for the error in law” / “l’infraction dont, à son avis, l’accusé aurait dû être déclaré coupable”). The English limit is a defensible narrower common meaning; the defect is the duplicated explanatory note in the operative statement (pattern 95), since the condition already records the language difference."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition records the English 'but for the error in law' limit and expressly says the French lacks it; it does not silently attribute the phrase to both enactments."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount occurs in the provision or rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation occurs in the provision or rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge quotes 'except where the verdict is that of a court composed of a judge and jury' and targets that exception."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No locally encoded defined term is used; statutory terms are named gaps in the block record."
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The English quote is a verbatim operative passage from the provision and does not cross a marginal note; the French divergence is recorded in the statement/condition fields, not misrepresented as quoted English text."
+        }
+      }
+    },
+    {
+      "rule": "CC-686-5.01-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the block convention for the Act's mandatory new-trial mode provision; the Act fixes the mode when conditions hold."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This rule states the Act's mandatory consequence, consistent with 'the new trial shall ... be held' / 'le nouveau procès s’instruit'."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement contains the operative English s. 686(5.01)(b) rule and then adds a reviewer note comparing the original-judge direction with French “sauf ordonnance contraire de la cour d’appel”. The specific English direction is a defensible narrower common meaning within the broader French wording; the defect is duplicated explanatory commentary in the operative statement (pattern 95), since the condition already records the language difference."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule states the English default and direction, and explicitly records that French says 'sauf ordonnance contraire de la cour d'appel'; the difference is not silent in this field."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount occurs in the provision or rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation occurs in the provision or rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The French and English text contain no override edge in paragraph (b); the s. 686(5) cross-subsection edges are recorded on the parallel rules where stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No locally encoded defined term is used; Part XIX, preliminary inquiry and trial judge dependencies are outside this block's definition closure."
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is a verbatim passage of s. 686(5.01)(b), including the English original-judge direction; it does not purport to quote the French exception and does not cross a marginal note."
+        }
+      }
+    },
+    {
+      "rule": "CC-686-5.01-d",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the block convention for the Act's mandatory new-trial mode provision."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act prescribes the trial mode; the rule correctly assigns no judicial actor as the norm bearer."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement contains the operative English s. 686(5.01)(d) rule and then adds a reviewer note comparing the original-judge direction with French “sauf ordonnance contraire de la Cour d’appel”. The specific English direction is a defensible narrower common meaning within the broader French wording; the defect is duplicated explanatory commentary in the operative statement (pattern 95), since the condition already records the language difference."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule carries the English original-judge direction and states that French instead says 'sauf ordonnance contraire de la Cour d'appel'; it also preserves the English paragraph's 'indictable offence' condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount occurs in the provision or rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation occurs in the provision or rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'despite paragraph (a)' override is correctly attached here and targets 686(5.01)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No locally encoded defined term is used; s. 553 and Part XIX dependencies are outside the definition closure."
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is a verbatim passage of s. 686(5.01)(d), including the English original-judge direction; it does not purport to quote the French exception and does not cross a marginal note."
+        }
+      }
+    }
+  ],
+  "contestablePoints": [
+    {
+      "rules": [
+        "CC-686-5.01-a",
+        "CC-686-5.01-b",
+        "CC-686-5.01-c",
+        "CC-686-5.01-d"
+      ],
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "The French chapeau adds 'S’agissant de procédures criminelles au Nunavut' (for criminal proceedings in Nunavut), with no counterpart in the English chapeau. The prior round 3 says this coincides in practice with the Court of Appeal of Nunavut trigger; the quoted text alone does not establish that jurisdictional premise. The conditions do not record this French limb on any (5.01) rule. This remains a bilingual scope question rather than a resolved defect in this record.",
+      "escalation": {
+        "readingA": "The extra French trigger has no effect on the shared rule because the English already requires an order of the Court of Appeal of Nunavut (prior r3).",
+        "readingB": "The French expressly limits the subsection to criminal proceedings in Nunavut while English does not; absent quoted jurisdiction evidence, that scope difference should be recorded (French chapeau).",
+        "turnsOn": "Whether (5.01) rules need a French-only proceeding-scope condition or note."
+      }
+    }
+  ],
+  "adjudicationOfPriorEvidence": {
+    "basis": "R2 and r3 agree on the substantive narrower common reading. The fresh isolated reading disputed that reading; this pass adjudicates that dispute from their quoted bilingual phrases, accepts the narrower English reading as defensible under Daoust, and separately finds the statement annotations violate pattern 95.",
+    "CC-686-4-b-ii": "R2 and r3 both quote French without “but for the error in law” and retain the English limit as the narrower common meaning. Read together, the quoted French formulation is broader and does not exclude the English subset; I accept the narrower English reading as a defensible common meaning under the bilingual shared-meaning method. The error is the duplicated reviewer explanation in statement; the condition already labels English-only scope.",
+    "CC-686-5.01-b-and-d": "R2 and r3 quote French “sauf ordonnance contraire de la cour d’appel” and English’s specific direction to return the trial to the original judge, and treat the English reading as narrower. The French wording permits a broader class of contrary orders, which includes the specific English direction; I accept the English narrower common reading. The conditions explicitly retain the French wording, so the statement annotation repeats reviewer explanation and triggers pattern 95."
+  },
+  "bilingualResultsByRule": [
+    {
+      "rules": "CC-686-1-a-i through CC-686-1-d",
+      "result": "versions agree",
+      "basis": "The four English allow/dismiss/remedy limbs correspond to French 'admettre/rejeter' and the corresponding special-verdict and s. 672.45 remedies."
+    },
+    {
+      "rules": "CC-686-1-b-iii and -iv; CC-686-7",
+      "result": "versions agree",
+      "basis": "Both texts carry the curative proviso, procedural irregularity/no-prejudice rule, and post-prosecution unfitness-verdict remedy."
+    },
+    {
+      "rules": "CC-686-4-b-ii",
+      "result": "diverge; shared extent contestable; English limit is explicitly English-only",
+      "basis": "EN 'but for the error in law'; FR 'l’infraction dont, à son avis, l’accusé aurait dû être déclaré coupable' (no equivalent words)."
+    },
+    {
+      "rules": "CC-686-5-a through -d",
+      "result": "versions agree",
+      "basis": "The requested mode, no-further-election default, indictment mode, s. 553/provincial-court-judge exception, and return-to-original-judge direction correspond in both versions."
+    },
+    {
+      "rules": "CC-686-5.01-a through -d",
+      "result": "diverge in chapeau scope and (b)/(d) exception wording",
+      "basis": "FR adds 'S’agissant de procédures criminelles au Nunavut'; FR (b)/(d) says 'sauf ordonnance contraire', while EN specifies the Court of Appeal of Nunavut directing a new trial before the original judge."
+    },
+    {
+      "rules": "CC-687-1-a through CC-689-2",
+      "result": "versions agree on the operative conditions reviewed",
+      "basis": "Sentence appeal limit, custody/presence rules, mode of appearance, written argument, sentencing in absence, and compensation/restitution/forfeiture stay and variation provisions carry matching operative scope."
+    }
+  ],
+  "findingsSummary": {
+    "wrong": 3,
+    "wrongByField": {
+      "statement": 3
+    },
+    "defectClass": "Reviewer bilingual commentary duplicated in operative statements (error pattern 95); English-specific narrower common reading itself is accepted as defensible.",
+    "contestable": 1,
+    "coverageGaps": [],
+    "guidanceNotes": [],
+    "escalations": 1,
+    "priorRuns": "Disagreement adjudicated above using quoted evidence only; other prior r3 defensible points were not treated as automatic defects.",
+    "fieldsJudged": 432,
+    "rulesJudged": 48
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "jurisdictionAndPriorityNote": "Federal Canada. No intersection with CBCA or provincial Securities Acts was identified in this Criminal Code block; corporate tax, securities and insolvency priorities do not arise in ss. 686-689.",
+  "reviewerRecord": "Agent role: Layer 5 adversarial bilingual verifier and third-family adjudicator. Model family/version: OpenAI Codex (GPT-6 Luna). Review date: 2026-12-16. Source version: Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR files and SHA-256 digests above. No credential or human sign-off recorded.",
+  "adjudicationOfIndependentRead": "A fresh isolated reader suggested ss. 686(5)(a)-(d) say new trial under Part XIX. I reject that specific point: the English text distinguishes proceedings “under Part XIX” from a new trial “under this Part”; s. 686 is in Part XXI, matching the encoded “under Part XXI.” The same reader identifies the French-only 5.01 chapeau and broader French contrary-order wording; those are recorded above, with the English narrower common reading accepted while the chapeau scope remains contestable."
+}

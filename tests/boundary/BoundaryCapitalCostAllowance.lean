@@ -69,4 +69,3 @@ theorem boundary_ITR_1100_11_1 : amountEq (evalExpr [("rentalIncome", ⟨100000,
 -- ITR-1100-15 (1100(15)): 2 cases
 theorem boundary_ITR_1100_15_0 : amountEq (evalExpr [("leasingIncome", ⟨0, 1⟩), ("leasingLoss", ⟨0, 1⟩)] (rule_ITR_1100_15.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITR_1100_15_1 : amountEq (evalExpr [("leasingIncome", ⟨100000, 1⟩), ("leasingLoss", ⟨100000, 1⟩)] (rule_ITR_1100_15.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

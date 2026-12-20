@@ -97,4 +97,3 @@ theorem boundary_EIA_152_25_3B_1 : amountEq (evalExpr [("precedingYearPremium", 
 -- EIA-152.27-1 (152.27(1)): 2 cases
 theorem boundary_EIA_152_27_1_0 : amountEq (evalExpr [("unpaidPremium", ⟨0, 1⟩)] (rule_EIA_152_27_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_EIA_152_27_1_1 : amountEq (evalExpr [("unpaidPremium", ⟨100000, 1⟩)] (rule_EIA_152_27_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨5000, 1⟩ = true := by decide
-

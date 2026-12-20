@@ -129,4 +129,3 @@ theorem boundary_CPP_58_8_1_1 : amountEq (evalExpr [("flatRateBenefit", ⟨10000
 -- CPP-70.1-9 (70.1(9)): 2 cases
 theorem boundary_CPP_70_1_9_0 : amountEq (evalExpr [("amountOtherwiseComputed", ⟨0, 1⟩), ("priorAmountIndexed", ⟨0, 1⟩)] (rule_CPP_70_1_9.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_CPP_70_1_9_1 : amountEq (evalExpr [("amountOtherwiseComputed", ⟨100000, 1⟩), ("priorAmountIndexed", ⟨100000, 1⟩)] (rule_CPP_70_1_9.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
-

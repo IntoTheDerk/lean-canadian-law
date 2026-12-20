@@ -1,0 +1,796 @@
+{
+  "run": {
+    "role": "cross-family judge (Layer 4)",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor)",
+    "date": "2026-12-19",
+    "block": "cc-mental-disorder-report-privilege",
+    "claimIssue": 1410,
+    "parentClaimIssue": 1404,
+    "statementHash": "stmt-a3196a3b",
+    "parentStatementHash": "stmt-1ef89170",
+    "drafterFamily": "OpenAI Codex GPT-6 family, as recorded in docs/rules-blocks.json on main (verifications[0].who)",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN eng/acts/C-46.xml SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR fra/lois/C-46.xml SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; EN/FR lims:pit-date 2026-07-18, lims:current-date 2026-07-21; Body s. 672.2 inforce-start-date 2005-06-30 (1991, c. 43, s. 4; 2005, c. 22, ss. 11, 65, royal assent 2005-05-19); Body s. 672.21 inforce-start-date 2014-07-11 (1991, c. 43, s. 4; 2005, c. 22, s. 12; 2014, c. 6, ss. 5, 33(1), royal assent 2014-04-11)",
+    "applicableInterval": "[2005-06-30, 2026-07-19) for s. 672.2 and [2014-07-11, 2026-07-19) for s. 672.21 at pinned pit-date 2026-07-18 (no NifProvs or RelatedProvs parallel sections for ss. 672.2 or 672.21 in C-46.xml)",
+    "packetPath": "results/cc-mental-disorder-report-privilege-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml + src-data/laws-lois-xml/annual-statutes-lois-annuelles/{en/2005/2005-c22_e.xml,fr/2005/2005-c22_f.xml,en/2014/2014-c6_E.xml,fr/2014/2014-c6_F.xml}",
+    "scope": "All 14 rules (112 rule-fields: 14 x 8) in results/cc-mental-disorder-report-privilege-rules.json across Criminal Code Part XX.1 ss. 672.2 and 672.21, judged field-by-field in EN and FR, with hard statutory and rule-shape calls reviewed by an isolated Gemini Pro Orchestrator Neon advisor subagent (blind to verifications/cc-mental-disorder-report-privilege/steward-*)."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+    "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here))",
+    "blockChecker": "PASSED (C-46 cc-mental-disorder-report-privilege: 14 rules {'definition': 1, 'duty': 3, 'permission': 8, 'power': 1, 'prohibition': 1}; 2 edges with 1 internal; 40 definition links; 30 prose conditions; 2 combination theorems, 7 Lean golden checks; all quote, override-words and section checks pass)",
+    "accounting": "PASSED (accounting: 14 rules, 0 unaccounted items)",
+    "leanSlice": "PASSED (lake env lean CaLaw/Rules/CcMentalDisorderReportPrivilege.lean exited 0; grep sorry/native_decide in CaLaw/ and Rules/ returned 0 matches)",
+    "comparators": "not-applicable (prose slice; 0 typed formulas)",
+    "boundarySuite": "not-applicable (prose slice; 0 typed formulas)",
+    "properties": "not-applicable (prose slice; 0 typed formulas)"
+  },
+  "totals": {
+    "rulesJudged": 14,
+    "rulesTotal": 14,
+    "fieldsJudged": 112,
+    "ok": 87,
+    "wrong": 12,
+    "missing": 4,
+    "contestable": 9,
+    "nonOkTotal": 25,
+    "rulesAllOk": 2,
+    "rulesWithFindings": 12,
+    "byField": {
+      "kind": { "ok": 6, "wrong": 0, "missing": 0, "contestable": 8 },
+      "actor": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 0 },
+      "statement": { "ok": 10, "wrong": 3, "missing": 0, "contestable": 1 },
+      "conditions": { "ok": 6, "wrong": 8, "missing": 0, "contestable": 0 },
+      "amounts": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 0 },
+      "defLinks": { "ok": 9, "wrong": 1, "missing": 4, "contestable": 0 }
+    },
+    "bilingualPass": {
+      "rulesChecked": 14,
+      "agree": 8,
+      "divergeSharedMeaning": 4,
+      "divergeEscalate": 2
+    },
+    "gapCallsCount": 6,
+    "escalationsCount": 3
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "rules": {
+    "CC-672.2-1": {
+      "rule": "CC-672.2-1",
+      "provision": "672.2(1)",
+      "bilingualPass": "versions agree (EN 'written report on the mental condition of the accused' / FR 'un rapport écrit des résultats de celle-ci'; both require a written report from the assessment)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN \"An assessment order may require\" and FR \"L’ordonnance d’évaluation peut exiger\", conferring power on the ordering authority to require a written assessment report."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Naming \"the authority making the assessment order\" accurately identifies the court or Review Board empowered to include the requirement in its assessment order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures both EN \"submit in writing an assessment report on the mental condition of the accused\" and FR \"présente un rapport écrit des résultats de celle-ci\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the prerequisite that the authority makes an assessment order in respect of the accused."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct; s. 672.2(1) contains no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate for a prose power rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; s. 672.2(1) contains no override or deeming phrases."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links CC-672.1-ASSESSMENT and CC-672.1-ACCUSED, but omits encoded CC-2-PERSON (imported via CcAppealsSupremeCourt) for EN \"the person who makes the assessment\" / FR \"la personne responsable de l’évaluation\" (Pattern 17; sibling CC-672.1-ASSESSMENT and CC-672.1-MEDICAL-PRACTITIONER both link CC-2-PERSON)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of 'writing' / 'écrit' ('includes a document of any kind and any mode in which, and any material on which, words or figures, whether at length or abridged, are written, printed or otherwise expressed, or a map or plan is inscribed')",
+          "whereItLives": "Criminal Code s. 2 (not encoded in cc-mental-disorder-definitions, cc-appeals-supreme-court, or pilot-cc)",
+          "whichRuleFieldsItLimits": ["statement", "defLinks"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.2-2": {
+      "rule": "CC-672.2-2",
+      "provision": "672.2(2)",
+      "bilingualPass": "versions diverge, shared meaning is that the report must be filed with the same court or Review Board that ordered it within the period that ordering authority fixed (EN expressly states 'that ordered it'; FR 'dans le délai fixé par l’autorité qui a rendu l’ordonnance' confirms the same ordering body)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches mandatory EN \"shall be filed\" and FR \"est déposé\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both EN and FR use passive voice without naming the filer; \"the person responsible for filing the assessment report\" is a neutral functional placeholder."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures filing with the ordering court or Review Board within the period fixed by that ordering authority, reflecting the shared bilingual meaning."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the prerequisite that the report is an ordered assessment report."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links CC-672.1-COURT and CC-672.1-REVIEW-BOARD, but omits encoded CC-672.1-ASSESSMENT used by EN \"An assessment report\" and FR \"Le rapport\" (referring to s. 672.2(1) \"l’évaluation\") (Pattern 17)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.2-3": {
+      "rule": "CC-672.2-3",
+      "provision": "672.2(3)",
+      "bilingualPass": "versions diverge, shared meaning under R. v. Daoust is that the court sends a copy of the report without delay to assist in determining the disposition (EN 'a copy of any report' vs FR 'le rapport' resolves to a copy in context of s. 672.2(2) filing and s. 672.2(4) copies; EN 'appropriate disposition' vs FR 'la décision à prendre' is stylistic in an explanatory purpose clause)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches mandatory EN \"shall send\" and FR \"transmet\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN \"The court ... filed with it\" and FR \"Le tribunal\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately expresses the duty to send a copy without delay to the Review Board to assist in determining the disposition for the accused, matching the shared bilingual meaning."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN \"filed with it pursuant to subsection (2)\" and FR \"déposé en conformité avec le paragraphe (2)\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; \"pursuant to subsection (2)\" is a cross-reference, not an override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all four encoded defined terms in the enacted subsection text (CC-672.1-COURT, CC-672.1-REVIEW-BOARD, CC-672.1-DISPOSITION, CC-672.1-ACCUSED); \"assessment report\" sits only in the marginal note (Interpretation Act s. 14)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.2-4": {
+      "rule": "CC-672.2-4",
+      "provision": "672.2(4)",
+      "bilingualPass": "versions agree (EN 'provided without delay to the prosecutor, the accused and any counsel representing the accused' / FR 'envoyées sans délai au poursuivant, à l’accusé et à l’avocat qui le représente')",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches mandatory EN \"shall be provided\" and FR \"sont envoyées\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Grounded in filing with \"a court or Review Board\" and s. 672.51(3) priority; statement explicitly records that the provision does not designate a particular sender."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states without-delay copy distribution to the prosecutor, accused, and counsel, notes the external s. 672.51(3) withholding limitation applies only to the accused, and marks the unencoded s. 2 counsel definition gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN \"filed with a court or Review Board under subsection (2)\" and FR \"déposé auprès du tribunal ou de la commission d’examen\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Uses subjectTo targeting \"672.51(3)\" with verbatim \"Subject to subsection 672.51(3)\" and targetEncoded = false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all encoded defined terms in s. 672.2(4) (CC-672.1-COURT, CC-672.1-REVIEW-BOARD, CC-672.1-ACCUSED, CC-2-PROSECUTOR) and explicitly marks the unencoded s. 2 counsel gap in statement."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of 'counsel' / 'avocat' and external ss. 672.51(3)–(4) withholding and interests-of-justice release rules",
+          "whereItLives": "Criminal Code ss. 2 and 672.51(3)–(4) (outside block scope and imported dependencies)",
+          "whichRuleFieldsItLimits": ["statement", "overrides", "defLinks"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-1": {
+      "rule": "CC-672.21-1",
+      "provision": "672.21(1)",
+      "bilingualPass": "versions diverge and shared meaning is contestable, escalate: (1) EN 'during the course and for the purposes of' has an explicit two-prong temporal and purposive test whereas FR 'dans le cadre de' lacks a separate 'for the purposes of' prong; (2) EN 'anyone acting under that person’s direction' vs FR 'un préposé de cette personne' (employee/subordinate vs non-employee delegate acting under direction)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN \"protected statement means\" and FR \"déclaration protégée s’entend de\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Uses \"the Act\" per docs/rule-shape.md convention for definitions."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Drops \"the course\" from EN \"during the course and for the purposes of\" (writing \"during and for the purposes of\"), paraphrases FR \"dans le cadre de\" vaguely as \"uses the assessment or treatment setting\" without identifying that FR lacks a separate \"for the purposes of\" prong, and embeds editorial reservation phrasing (\"The rule reserves a disputed case that turns on the distinct context wording or the scope of the recipient descriptions.\") rather than stating the bilingual divergence cleanly as a marked gap."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Three defects: (1) conditions[2] (\"A disputed case turning on the French dans le cadre or préposé wording is reserved.\") places editorial reservation metadata inside conditions instead of statutory prerequisites (Pattern 95 / docs/rule-shape.md); (2) conditions[0] omits \"the course\" from EN \"during the course and for the purposes of\" and omits FR \"dans le cadre de\"; (3) conditions[1] encodes only EN \"someone acting under that person's direction\" without FR \"à un préposé de cette personne\" (Patterns 24, 74, 76)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; s. 672.21(1) contains no override or deeming phrases."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-ASSESSMENT, and CC-672.1-DISPOSITION, but omits encoded CC-2-PERSON for EN \"to the person specified in the assessment order or the disposition\" / FR \"à la personne désignée dans l’ordonnance d’évaluation ou la décision\" (Pattern 17; load-bearing because s. 2 person includes an organization)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "What is the shared bilingual scope of 'protected statement' under s. 672.21(1) where EN and FR use different contextual and recipient formulations?",
+          "readingA": "Two-prong purposive and direction test (EN): a statement must be made both 'during the course and for the purposes of an assessment or treatment directed by a disposition', and may be made 'to anyone acting under that person’s direction' even if not an employee/préposé.",
+          "readingB": "Setting and subordinate test (FR): 'dans le cadre de l’évaluation ou du traitement prévu par une décision' covers statements within the assessment/treatment framework without an independent purposive prong, while 'un préposé de cette personne' narrows recipients to agents/employees/subordinates rather than any non-subordinate acting under direction.",
+          "whatTurnsOnIt": "Determines whether statements made incidentally during an assessment without a strict assessment purpose, or made to a third party acting under direction who is not a préposé, qualify as protected statements under s. 672.21(2)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-2": {
+      "rule": "CC-672.21-2",
+      "provision": "672.21(2)",
+      "bilingualPass": "versions agree (EN 'No protected statement or reference to a protected statement made by an accused is admissible in evidence, without the consent of the accused, in any proceeding before a court, tribunal, body or person with jurisdiction to compel the production of evidence' / FR 'Les déclarations protégées ou la mention d’une déclaration protégée faite par l’accusé ne sont pas admissibles en preuve sans le consentement de l’accusé dans toute procédure devant un tribunal, une cour, un organisme ou une personne qui a compétence pour ordonner la production d’éléments de preuve')",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches prohibitory EN \"No protected statement or reference to a protected statement made by an accused is admissible in evidence\" and FR \"ne sont pas admissibles en preuve\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the authority deciding whether the evidence is admissible\" accurately spans \"a court, tribunal, body or person with jurisdiction to compel the production of evidence\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states inadmissibility of a protected statement or reference to it without the accused's consent in compulsory-evidence proceedings, and clarifies that consent removes only this bar while other admissibility rules remain."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[0] (\"The accused made the protected statement, or the offered evidence refers to that statement.\") introduces a broken disjunction against EN \"No protected statement or reference to a protected statement made by an accused is admissible in evidence\" / FR \"Les déclarations protégées ou la mention d’une déclaration protégée faite par l’accusé\": disjunct 1 omits that the protected statement is offered in evidence, while disjunct 2 omits \"made by an accused\" / \"faite par l’accusé\" and relies on an anaphoric cross-disjunct reference."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; the \"Notwithstanding subsection (2)\" override words sit in s. 672.21(3) (CC-672.21-3)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links CC-672.21-1, CC-672.1-ACCUSED, and CC-672.1-COURT, but omits encoded CC-2-PERSON for EN \"court, tribunal, body or person with jurisdiction to compel the production of evidence\" / FR \"un tribunal, une cour, un organisme ou une personne qui a compétence\" (Pattern 17)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-3": {
+      "rule": "CC-672.21-3",
+      "provision": "672.21(3)",
+      "bilingualPass": "versions agree (EN 'Notwithstanding subsection (2), evidence of a protected statement is admissible for the purpose of' / FR 'Par dérogation au paragraphe (2), une preuve d’une déclaration protégée est admissible pour :')",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'permission' based on affirmative EN \"evidence of a protected statement is admissible\" / FR \"est admissible\" (paralleling docs/rule-shape.md's ITA s. 20(1) deduction chapeau), but 'exemption' is a strong competing classification because the marginal note reads \"Exceptions\" and the provision carves enumerated cases out of the s. 672.21(2) confidentiality/inadmissibility prohibition (paralleling docs/rule-shape.md's ITA s. 241(3) confidentiality exemption)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the decision-maker governing admissibility in s. 672.21(2)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the chapeau rule and notes that the applicable paragraph supplies its own purpose and predicates."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[1] (\"The evidence is used for one of the specified purposes in paragraphs (a) to (g).\") omits the non-purpose statutory predicates attached by paragraphs (c)–(g), such as EN \"under section 672.84\", \"where the accused is a female person charged with an offence arising out of the death of her newly-born child\", \"if the accused puts his or her mental capacity for criminal intent into issue\", \"where the testimony of the accused is inconsistent in a material particular with a protected statement\", and \"who is charged with perjury in respect of a statement made in any proceeding\" (Patterns 32, 50)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries notwithstanding edge targeting \"672.21(2)\" with verbatim \"Notwithstanding subsection (2)\" and targetEncoded = true."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.21-1 for \"protected statement\" in the chapeau text."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should s. 672.21(3) and its seven paragraph rules (CC-672.21-3 and CC-672.21-3-a through CC-672.21-3-g) carry kind = 'permission' or kind = 'exemption' under docs/rule-shape.md?",
+          "readingA": "kind = 'permission': EN \"Notwithstanding subsection (2), evidence of a protected statement is admissible for the purpose of\" / FR \"Par dérogation au paragraphe (2), une preuve d’une déclaration protégée est admissible pour :\" uses affirmative allowance phrasing analogous to ITA ss. 8(1) and 20(1) ('Notwithstanding ... there may be deducted'), which docs/rule-shape.md classifies as 'permission'.",
+          "readingB": "kind = 'exemption': marginal note \"Exceptions\" and function show s. 672.21(3) lifts the s. 672.21(2) privilege/inadmissibility prohibition for seven enumerated purposes/contexts without independently overriding other evidentiary rules, analogous to ITA s. 241(3) ('taking proceedings out of the confidentiality prohibitions'), which docs/rule-shape.md classifies as 'exemption'.",
+          "whatTurnsOnIt": "Deontic classification across all 8 subsection 672.21(3) rules (and consistency with Lean golden checks in CaLaw/Rules/CcMentalDisorderReportPrivilege.lean)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-3-a": {
+      "rule": "CC-672.21-3-a",
+      "provision": "672.21(3)(a)",
+      "bilingualPass": "versions agree (EN 'determining whether the accused is unfit to stand trial' / FR 'déterminer l’aptitude de l’accusé à subir son procès' state the same fitness determination under s. 2)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Inherits the chapeau Layer 6 escalation between 'permission' (affirmative EN \"evidence of a protected statement is admissible\" / FR \"est admissible\") and 'exemption' (marginal note \"Exceptions\" lifting the s. 672.21(2) privilege prohibition)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the admissibility decision-maker under s. 672.21(3)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures EN \"determining whether the accused is unfit to stand trial\" and FR \"déterminer l’aptitude de l’accusé à subir son procès\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the protected-statement prerequisite and the fitness-to-stand-trial purpose (matching FR \"aptitude\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; the chapeau rule CC-672.21-3 holds the \"Notwithstanding subsection (2)\" edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.21-1, CC-672.1-ACCUSED, and CC-2-UNFIT-TO-STAND-TRIAL."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-3-b": {
+      "rule": "CC-672.21-3-b",
+      "provision": "672.21(3)(b)",
+      "bilingualPass": "versions agree (EN 'making a disposition or placement decision respecting the accused' / FR 'rendre une décision ou une ordonnance de placement à l’égard de l’accusé')",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Inherits the chapeau Layer 6 escalation between 'permission' (EN \"evidence of a protected statement is admissible\" / FR \"est admissible\") and 'exemption' (marginal note \"Exceptions\" lifting the s. 672.21(2) privilege bar)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the admissibility decision-maker under s. 672.21(3)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures EN \"making a disposition or placement decision respecting the accused\" and FR \"rendre une décision ou une ordonnance de placement à l’égard de l’accusé\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the protected-statement prerequisite and disposition/placement purpose."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; chapeau CC-672.21-3 carries the \"Notwithstanding subsection (2)\" edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.21-1, CC-672.1-ACCUSED, CC-672.1-DISPOSITION, and CC-672.1-PLACEMENT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-3-c": {
+      "rule": "CC-672.21-3-c",
+      "provision": "672.21(3)(c)",
+      "bilingualPass": "versions agree (EN 'determining, under section 672.84, whether to refer to the court for review a finding that an accused is a high-risk accused or whether to revoke such a finding' / FR 'déterminer en application de l’article 672.84 si l’affaire doit être renvoyée à la cour pour révision d’une déclaration portant que l’accusé est un accusé à haut risque ou si celle-ci doit être révoquée'; FR 'à la cour' confirms s. 672.84's superior court of criminal jurisdiction rather than s. 672.1(1) 'tribunal')",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Inherits the chapeau Layer 6 escalation between 'permission' (EN \"evidence of a protected statement is admissible\" / FR \"est admissible\") and 'exemption' (marginal note \"Exceptions\" lifting the s. 672.21(2) privilege bar)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the admissibility decision-maker under s. 672.21(3)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately dereferences s. 672.84(1),(3) to the Review Board's referral for review and the superior court of criminal jurisdiction's revocation decision (noting minor compression of 'finding that an accused is a high-risk accused' to 'high-risk finding')."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[1] (\"The purpose under section 672.84 is the Review Board's referral decision or the superior court of criminal jurisdiction's revocation decision.\") omits two express statutory elements from EN \"whether to refer to the court for review a finding that an accused is a high-risk accused or whether to revoke such a finding\" / FR \"si l’affaire doit être renvoyée à la cour pour révision d’une déclaration portant que l’accusé est un accusé à haut risque ou si celle-ci doit être révoquée\": both 'for review' and 'a finding that an accused is a high-risk accused' (Patterns 32, 89)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; chapeau CC-672.21-3 carries the \"Notwithstanding subsection (2)\" edge."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Two defects anchored to EN \"to the court\", FR \"à la cour\", and \"under section 672.84\": (1) links CC-672.1-COURT (672.1(1) 'court'/'tribunal', covering summary conviction courts and justices) despite contrary intention where FR uses \"à la cour\" and s. 672.84(1),(3) specifies the \"superior court of criminal jurisdiction\" (Pattern 19); (2) omits encoded CC-672.1-REVIEW-BOARD even though statement and conditions[1] invoke the Review Board via s. 672.84(1) (Pattern 17)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of 'superior court of criminal jurisdiction' / 'cour supérieure de juridiction criminelle' and external s. 672.84 review/revocation framework",
+          "whereItLives": "Criminal Code ss. 2 and 672.84 (not encoded in cc-mental-disorder-definitions or cc-appeals-supreme-court)",
+          "whichRuleFieldsItLimits": ["statement", "conditions", "defLinks"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-3-d": {
+      "rule": "CC-672.21-3-d",
+      "provision": "672.21(3)(d)",
+      "bilingualPass": "versions diverge, shared meaning is that the accused is a female person charged with an offence arising out of the death of her newly-born child (s. 2: under 1 year) and the issue is whether her mind was disturbed at the time of commission of the offence (EN 'alleged offence' vs FR 'l’infraction'; EN 'female person' vs FR 'l’accusée' both denote a female accused)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Inherits the chapeau Layer 6 escalation between 'permission' (EN \"evidence of a protected statement is admissible\" / FR \"est admissible\") and 'exemption' (marginal note \"Exceptions\" lifting the s. 672.21(2) privilege bar)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the admissibility decision-maker under s. 672.21(3)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Replaces the statutorily defined term EN \"newly-born child\" / FR \"enfant nouveau-né\" (s. 2: \"a person under the age of one year\") with colloquial \"newborn child\" without recording the s. 2 definition or external gap, silently narrowing the class (Patterns 23, 38); also drops \"commission of\" from EN \"at the time of commission of the alleged offence\" / FR \"au moment de la perpétration de l’infraction\"."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Two defects: (1) conditions[1] repeats colloquial \"newborn child\" instead of s. 2 defined EN \"newly-born child\" / FR \"enfant nouveau-né\" (< 1 year); (2) conditions[2] (\"The purpose is determining her mental balance at the time of the alleged offence.\") drops the operative statutory test EN \"was disturbed\" / FR \"était mentalement déséquilibrée\" and omits \"commission of\" / \"la perpétration de\" (Patterns 32, 89)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; chapeau CC-672.21-3 carries the \"Notwithstanding subsection (2)\" edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.21-1 and CC-672.1-ACCUSED; CC-2-PERSON is properly omitted due to contrary intention on EN \"female person\" / FR \"l’accusée\" (natural female person, excluding Her Majesty and organizations)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of 'newly-born child' / 'enfant nouveau-né ou nouveau-né' ('a person under the age of one year' / 'Personne âgée de moins d’un an')",
+          "whereItLives": "Criminal Code s. 2 (not encoded in cc-mental-disorder-definitions, cc-appeals-supreme-court, or pilot-cc)",
+          "whichRuleFieldsItLimits": ["statement", "conditions", "defLinks"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-3-e": {
+      "rule": "CC-672.21-3-e",
+      "provision": "672.21(3)(e)",
+      "bilingualPass": "versions diverge and shared meaning is contestable, escalate: EN lists 'automatism or a mental disorder so as to be exempt from criminal responsibility by virtue of subsection 16(1)', whereas FR reverses the nouns to 'troubles mentaux ou d’automatisme de nature à ne pas engager sa responsabilité criminelle sous le régime du paragraphe 16(1)' (putting 'automatisme' directly beside the s. 16(1) qualifier); additionally FR includes 'lui-même' and 'l’intention criminelle nécessaire' (necessary mens rea) and 'l’infraction reprochée'",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Inherits the chapeau Layer 6 escalation between 'permission' (EN \"evidence of a protected statement is admissible\" / FR \"est admissible\") and 'exemption' (marginal note \"Exceptions\" lifting the s. 672.21(2) privilege bar)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the admissibility decision-maker under s. 672.21(3)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately reflects the EN statutory prerequisites and explicitly marks that the general-law meaning of automatism lies outside this rule (bilingual s. 16(1)/automatism scope and s. 16(1) external text are logged via escalation and gap call)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[1] (\"The purpose is deciding the accused's automatism or mental disorder at the alleged offence time for the stated subsection 16(1) issue.\") omits the operative statutory standard EN \"suffering from automatism or a mental disorder so as to be exempt from criminal responsibility by virtue of subsection 16(1)\" / FR \"atteint de troubles mentaux ou d’automatisme de nature à ne pas engager sa responsabilité criminelle sous le régime du paragraphe 16(1)\" behind shorthand \"for the stated subsection 16(1) issue\", and compresses \"at the time of the commission of an alleged offence\" to \"at the alleged offence time\" (Patterns 32, 89)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; chapeau CC-672.21-3 carries the \"Notwithstanding subsection (2)\" edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.21-1, CC-672.1-ACCUSED, CC-2-PROSECUTOR, and CC-2-MENTAL-DISORDER."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 16(1) mental disorder exemption rule and common-law definition of automatism",
+          "whereItLives": "Criminal Code s. 16(1) (outside block scope) and general criminal law",
+          "whichRuleFieldsItLimits": ["statement", "conditions"]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 672.21(3)(e) reach non-mental-disorder automatism or only automatism/mental disorder leading to s. 16(1) exemption?",
+          "readingA": "Mental-disorder/s. 16(1) restriction: FR \"atteint de troubles mentaux ou d’automatisme de nature à ne pas engager sa responsabilité criminelle sous le régime du paragraphe 16(1)\" places \"automatisme\" directly adjacent to the s. 16(1) exemption qualifier, and s. 16(1) itself applies only to mental disorder (EN \"so as to be exempt from criminal responsibility by virtue of subsection 16(1)\").",
+          "readingB": "Disjunctive reach including non-mental-disorder automatism: EN \"automatism or a mental disorder so as to be exempt from criminal responsibility by virtue of subsection 16(1)\" attaches the s. 16(1) clause only to \"a mental disorder\" so that \"automatism\" is not rendered redundant, allowing admissibility when the accused puts mental capacity for criminal intent in issue on a non-mental-disorder automatism claim.",
+          "whatTurnsOnIt": "Whether protected statements are admissible without consent under s. 672.21(3)(e) when an accused raises non-mental-disorder automatism rather than a s. 16(1) NCRMD defence."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-3-f": {
+      "rule": "CC-672.21-3-f",
+      "provision": "672.21(3)(f)",
+      "bilingualPass": "versions agree (EN 'in any proceeding' / FR 'dans des procédures'; EN 'an accused' / FR 'de l’accusé'; both permit impeachment in any proceeding where testimony is materially inconsistent with a prior protected statement)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Inherits the chapeau Layer 6 escalation between 'permission' (EN \"evidence of a protected statement is admissible\" / FR \"est admissible\") and 'exemption' (marginal note \"Exceptions\" lifting the s. 672.21(2) privilege bar)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the admissibility decision-maker under s. 672.21(3)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Replaces EN \"in any proceeding\" / FR \"dans des procédures\" with \"in a proceeding\", which leaves ambiguous whether cross-proceeding impeachment (civil, regulatory, or separate criminal proceedings) is covered as broadly as the statutory text."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[1] (\"The accused testifies in the proceeding and that testimony conflicts in a material particular with the accused's earlier protected statement.\") narrows EN \"in any proceeding\" / FR \"dans des procédures\" to definite \"in the proceeding\" without an antecedent, improperly restricting cross-proceeding impeachment (Patterns 23, 102)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; chapeau CC-672.21-3 carries the \"Notwithstanding subsection (2)\" edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.21-1 and CC-672.1-ACCUSED."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-672.21-3-g": {
+      "rule": "CC-672.21-3-g",
+      "provision": "672.21(3)(g)",
+      "bilingualPass": "versions diverge, shared meaning is that the person charged with perjury is an accused who made the protected statement, and the underlying statement may have been made in any proceeding (EN 'an accused' vs FR 'une personne accusée de parjure' avoids repeating 'accusé', converging with s. 672.21(1)–(2); both EN 'in any proceeding' and FR 'au cours de quelques procédures que ce soit' are universal)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Inherits the chapeau Layer 6 escalation between 'permission' (EN \"evidence of a protected statement is admissible\" / FR \"est admissible\") and 'exemption' (marginal note \"Exceptions\" lifting the s. 672.21(2) privilege bar)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the admissibility decision-maker under s. 672.21(3)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Replaces EN \"in any proceeding\" / FR \"au cours de quelques procédures que ce soit\" with \"in a proceeding\", dropping the emphatic universal scope covering statements made in any prior or collateral proceeding (Pattern 23)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[1] (\"The accused is charged with perjury in respect of a statement made in a proceeding.\") narrows EN \"an accused\" / FR \"une personne accusée de parjure\" to definite \"The accused\" (Pattern 102) and drops \"any\" / \"quelques procédures que ce soit\" from EN \"in any proceeding\" / FR \"au cours de quelques procédures que ce soit\" (Pattern 23)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Empty amounts is correct."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is appropriate; chapeau CC-672.21-3 carries the \"Notwithstanding subsection (2)\" edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.21-1 and CC-672.1-ACCUSED; CC-2-PERSON is properly omitted despite FR \"une personne accusée de parjure\" because EN uses \"an accused\" and FR avoids repeating \"un accusé accusé\"."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 131 offence of perjury referenced by 'perjury' / 'parjure'",
+          "whereItLives": "Criminal Code s. 131 (outside block scope)",
+          "whichRuleFieldsItLimits": ["statement", "conditions"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  }
+}

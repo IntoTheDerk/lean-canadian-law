@@ -1,0 +1,2883 @@
+{
+  "block": "cc-mischief-general",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-671411fd",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family judge: Google Gemini (Gemini 4 Hydrogen High, with two isolated Orchestrator Neon batch reviews) judging the OpenAI Codex GPT-6 family encoding recorded in docs/rules-blocks.json on main, blind to prior runs' raw verdicts.",
+  "who": "independent cross-family lawyer agent, Google Gemini (Gemini 4 Hydrogen High; independent batch reviews on Orchestrator Neon)",
+  "date": "2026-12-19",
+  "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18 / current-to 2026-07-21 (consolidation 2026-07-22); EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "packetPath": "results/cc-mischief-general-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-51.xml",
+  "scope": "44 of 44 rules; all eight fields per rule (352 field verdicts); bilingual EN/FR pass on all 44 rules; scope completeness check of Part XI ss. 428-430.",
+  "mechanical": {
+    "leanSlice": {
+      "command": "lake env lean CaLaw/Rules/CcMischiefGeneral.lean",
+      "exit": 0
+    },
+    "leanFull": {
+      "command": "lake build CaLaw",
+      "exit": 0
+    },
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "blockChecker": {
+      "command": "python3 tools/rules_cc-mischief-general.py",
+      "exit": 0,
+      "output": "C-46 cc-mischief-general: 44 rules {'applicationGate': 6, 'definition': 8, 'penalty': 18, 'prohibition': 10, 'saving': 2}; 4 edges (0 resolved, 4 marked unencoded); 51 definition links; 78 prose conditions; 4 combinations; 16 golden theorems; all quote, override-words and section checks pass"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cc-mischief-general-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 1,
+      "note": "Known documented false positive in docs/rules-blocks.json: CC-430-4.11 [amounts/N1] dollar amount $1,000 is already encoded in descendant CC-430-4.11-a-i.",
+      "output": "CC-430-4.11 [amounts/N1] dollar amount $1,000, in the provision text appears in no formula, amounts, conditions, or statement of the rules encoding it (CC-430-4.11); accounting: 44 rules, 1 unaccounted items"
+    },
+    "comparators": {
+      "command": "python3 tools/comparators.py --rules results/cc-mischief-general-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "exit": 0,
+      "output": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    },
+    "boundary": "not-applicable (no typed formulas)",
+    "properties": "not-applicable (no typed formulas)"
+  },
+  "summary": {
+    "rulesJudged": 44,
+    "rulesAllOk": 4,
+    "rulesWithFindings": 40,
+    "fieldsJudged": 352,
+    "tally": {
+      "ok": 240,
+      "wrong": 42,
+      "missing": 30,
+      "contestable": 40
+    },
+    "byField": {
+      "kind": {
+        "ok": 38,
+        "wrong": 4,
+        "missing": 0,
+        "contestable": 2
+      },
+      "actor": {
+        "ok": 18,
+        "wrong": 24,
+        "missing": 0,
+        "contestable": 2
+      },
+      "statement": {
+        "ok": 21,
+        "wrong": 4,
+        "missing": 0,
+        "contestable": 19
+      },
+      "conditions": {
+        "ok": 23,
+        "wrong": 9,
+        "missing": 0,
+        "contestable": 12
+      },
+      "amounts": {
+        "ok": 44,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 44,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 35,
+        "wrong": 1,
+        "missing": 4,
+        "contestable": 4
+      },
+      "defLinks": {
+        "ok": 17,
+        "wrong": 0,
+        "missing": 26,
+        "contestable": 1
+      }
+    },
+    "bilingual": {
+      "agree": 25,
+      "divergeSharedMeaning": 11,
+      "divergeEscalate": 8
+    },
+    "scopeOmissions": [],
+    "anchorFailures": 0
+  },
+  "gapCalls": [
+    {
+      "whatIsMissing": "Criminal Code s. 2 definition of 'testamentary instrument' (FR s. 2 'acte testamentaire' vs s. 430(3) FR 'titre testamentaire')",
+      "whereItLives": "Criminal Code, R.S.C., 1985, c. C-46, s. 2",
+      "whichRuleFieldsItLimits": [
+        "CC-430-3-a (statement, conditions, defLinks)",
+        "CC-430-3-b (statement, conditions, defLinks)",
+        "CC-430-4-a (conditions)",
+        "CC-430-4-b (conditions)"
+      ]
+    },
+    {
+      "whatIsMissing": "Criminal Code s. 2 definition of 'dwelling-house' ('maison d’habitation')",
+      "whereItLives": "Criminal Code, R.S.C., 1985, c. C-46, s. 2",
+      "whichRuleFieldsItLimits": [
+        "CC-430-7 (statement, conditions, defLinks)"
+      ]
+    },
+    {
+      "whatIsMissing": "Cultural Property Export and Import Act, Schedule, Article 1 of the 1954 Hague Convention ('cultural property' / 'bien culturel')",
+      "whereItLives": "Cultural Property Export and Import Act, R.S.C., 1985, c. C-51, Schedule, Article 1",
+      "whichRuleFieldsItLimits": [
+        "CC-430-4.2-a (statement, conditions, defLinks)",
+        "CC-430-4.2-b (statement, conditions, defLinks)"
+      ]
+    },
+    {
+      "whatIsMissing": "General summary conviction punishment ceiling (Criminal Code s. 787(1))",
+      "whereItLives": "Criminal Code, R.S.C., 1985, c. C-46, s. 787(1)",
+      "whichRuleFieldsItLimits": [
+        "CC-430-3-b (statement)",
+        "CC-430-4-b (statement)",
+        "CC-430-4.1-b (statement)",
+        "CC-430-4.2-b (statement)",
+        "CC-430-5-b (statement)",
+        "CC-430-5.1-b (statement)"
+      ]
+    },
+    {
+      "whatIsMissing": "Notice of greater punishment for prior convictions (Criminal Code s. 727(1))",
+      "whereItLives": "Criminal Code, R.S.C., 1985, c. C-46, s. 727(1)",
+      "whichRuleFieldsItLimits": [
+        "CC-430-4.11-a-ii (conditions)",
+        "CC-430-4.11-a-iii (conditions)"
+      ]
+    },
+    {
+      "whatIsMissing": "Unencoded Part XI offences in ss. 431 to 446 (and external offences to destroy or damage anything)",
+      "whereItLives": "Criminal Code, R.S.C., 1985, c. C-46, Part XI ss. 431-446 (and ss. 433-436 etc.)",
+      "whichRuleFieldsItLimits": [
+        "CC-429-2 (overrides)",
+        "CC-429-3-a (overrides)",
+        "CC-429-3-b (overrides)"
+      ]
+    },
+    {
+      "whatIsMissing": "Case-law and statutory meanings outside ss. 428-430: direct intention under 'wilfully' outside s. 429(1); legal 'duty' to act; 'legal justification', 'legal excuse', and 'colour of right' (incl. s. 8(3)); 'intent to defraud'; 'actual danger to life'; Crown election (Interpretation Act s. 34(1)(a)); 'bargaining agent'.",
+      "whereItLives": "Criminal Code s. 8(3), Interpretation Act s. 34(1)(a), labour statutes, and criminal case law",
+      "whichRuleFieldsItLimits": [
+        "CC-429-1 (conditions)",
+        "CC-429-2 (statement, conditions)",
+        "CC-429-3-b (conditions)",
+        "CC-430-2 (conditions)",
+        "CC-430-5.1 (statement, conditions)",
+        "CC-430-6-b (conditions)"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "id": "ESC-1",
+      "rules": [
+        "CC-429-2"
+      ],
+      "question": "Under Pattern 52, which encoded s. 430 rules must CC-429-2 target for the 'sections 430 to 446' defence?",
+      "readingA": "Target all encoded offence/conviction rules in s. 430 (430(2), 430(3)(a)-(b), 430(4)(a)-(b), 430(4.1)(a)-(b), 430(4.11), 430(4.2)(a)-(b), 430(5)(a)-(b), 430(5.1)(a)-(b)), based on 'shall not be convicted of an offence under sections 430 to 446' ('déclaré coupable d’une infraction').",
+      "readingB": "Target both conduct prohibitions (430(1)(a)-(d), 430(1.1)(a)-(d), 430(5.1)) and conviction/penalty provisions in s. 430, plus one targetEncoded=false edge for unencoded ss. 431 to 446.",
+      "whatTurnsOnIt": "Graph completeness of the s. 429(2) justification/excuse/colour-of-right exception across s. 430."
+    },
+    {
+      "id": "ESC-2",
+      "rules": [
+        "CC-429-2"
+      ],
+      "question": "In s. 429(2), does 'legal' qualify 'justification' in both official languages (EN 'legal justification or excuse' vs FR 'soit avec une justification, soit avec une excuse légale')?",
+      "readingA": "R. v. Daoust shared meaning narrows both to legal justification and legal excuse, excluding extra-legal moral justification; still, statement and conditions[1] must record the bilingual phrasing difference.",
+      "readingB": "FR syntactically qualifies only 'excuse' with 'légale', leaving 'une justification' unqualified and requiring explicit reservation in statement and conditions.",
+      "whatTurnsOnIt": "Whether a non-statutory justification not strictly 'legal' could engage FR s. 429(2)."
+    },
+    {
+      "id": "ESC-3",
+      "rules": [
+        "CC-429-3-a",
+        "CC-429-3-b"
+      ],
+      "question": "Are ss. 429(3)(a)-(b) applicationGate or saving rules, and must they carry override edges to encoded s. 430(1)(a) / s. 430(1.1)(a)?",
+      "readingA": "Patterns 36/101 require an applicationGate (or saving) to carry override edges to encoded rules within its scope ('Where it is an offence to destroy or to damage anything' reaches 430(1)(a) and 430(1.1)(a)), and 'does not prevent him from being guilty' matches kind='saving'.",
+      "readingB": "Section 429(3) names no section numbers and uses none of the five statutory override trigger phrases, making overrides=[] permissible under strict rule-shape.md text.",
+      "whatTurnsOnIt": "Whether CC-429-3-a and CC-429-3-b connect to 430(1)(a) in the slice override graph."
+    },
+    {
+      "id": "ESC-4",
+      "rules": [
+        "CC-430-1-a",
+        "CC-430-1-b",
+        "CC-430-1-c",
+        "CC-430-1-d",
+        "CC-430-1.1-a",
+        "CC-430-1.1-b",
+        "CC-430-1.1-c",
+        "CC-430-1.1-d",
+        "CC-430-5.1"
+      ],
+      "question": "Must 'wilfully' mischief rules link CC-429-1 (encoded as kind='definition' in this slice) in defLinks?",
+      "readingA": "Under Pattern 17, CC-429-1 is an encoded Part XI definition/deeming rule supplying an alternative mental state for 'wilfully' ('volontairement'), so all 'wilfully' Part XI rules (430(1)(a)-(d), 430(1.1)(a)-(d), and arguably 430(5.1)) must link CC-429-1.",
+      "readingB": "Because s. 429(1) is a non-exhaustive deeming extension ('wilfully to have caused the occurrence of the event') without an XML DefinedTermEn tag, lexical-only defLinks omit it (especially for 430(5.1) which focuses on doing/omitting an act).",
+      "whatTurnsOnIt": "Definition-closure completeness for the Part XI mental element 'wilfully'."
+    },
+    {
+      "id": "ESC-5",
+      "rules": [
+        "CC-430-4.11"
+      ],
+      "question": "What is the proper rule kind and override structure for the s. 430(4.11) chapeau?",
+      "readingA": "Reclassify to kind='penalty' (chapeau declaring hybrid guilt and liability whose measures live in (a)(i)-(c)) with overrides=[], or fold hybrid culpability into (a)-(c) without a separate chapeau rule.",
+      "readingB": "Reclassify to kind='prohibition' (aggravated hybrid offence parallel to CC-430-5.1), or if retained as applicationGate, add subjectTo edges to 430(4.11)(a)(i)-(c).",
+      "whatTurnsOnIt": "Classification and edge validity of CC-430-4.11."
+    },
+    {
+      "id": "ESC-6",
+      "rules": [
+        "CC-430-6",
+        "CC-430-6-a",
+        "CC-430-6-b",
+        "CC-430-6-c",
+        "CC-430-7"
+      ],
+      "question": "Should s. 430(6) (and (6)(a)-(c)) and s. 430(7) target encoded s. 430 mischief rules in overrides?",
+      "readingA": "Under Pattern 52 and Pattern 48, 'within the meaning of this section' ('au sens du présent article') excepts conduct from encoded s. 430 mischief provisions (430(1)(a)-(d), 430(1.1)(a)-(d), 430(5.1)) with targetEncoded=true, and 430(6)(a)-(c) should be saving branches sharing those exception edges.",
+      "readingB": "Under docs/rule-shape.md saving convention (citing CC-9 and BIA-68-16-S), saving edges may name the preserved protection with targetEncoded=false, though 'protection from a mischief finding...' is tautological and leaves the slice's s. 430 savings disconnected.",
+      "whatTurnsOnIt": "Whether all 4 override edges in cc-mischief-general remain unencoded prose strings or resolve inside the slice."
+    },
+    {
+      "id": "ESC-7",
+      "rules": [
+        "CC-430-4.1-a",
+        "CC-430-4.1-b",
+        "CC-430-4.101-c",
+        "CC-430-5.1",
+        "CC-430-5.1-a",
+        "CC-430-5.1-b",
+        "CC-430-7"
+      ],
+      "question": "Unresolved bilingual divergences requiring R. v. Daoust adjudication (plus explicit recording in conditions and statements).",
+      "readingA": "Narrower / strict-construction shared meaning: (1) 430(4.1) FR 'préjugés ou haine' excludes non-prejudiced 'bias'; (2) 430(4.101)(c) FR 'servant principalement à la tenue, par un groupe identifiable' requires holding by the group; (3) 430(5.1) EN 'likely' requires probability rather than mere susceptibility ('susceptible de'); (4) 430(7) EN 'attends at' excludes being inside ('dans') a dwelling-house/place.",
+      "readingB": "Broader / disjunctive reading of the divergent language version (EN 'bias', EN 'used by', FR 'susceptible de', FR 'se trouve dans ... un lieu, notamment une maison d’habitation').",
+      "whatTurnsOnIt": "Boundary liability across ss. 430(4.1), 430(4.101)(c), 430(5.1), and 430(7)."
+    }
+  ],
+  "guidanceNotes": [],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-428",
+      "provision": "428",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'In this Part, property means real or personal corporeal property' and FR 'Dans la présente partie, bien s’entend d’un bien corporel immeuble ou meuble' agree in bijural scope.",
+        "frenchAnchor": "Dans la présente partie, bien s’entend d’un bien corporel immeuble ou meuble."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Part XI statutory definition of 'property'.",
+          "anchor": "In this Part, property means real or personal corporeal property.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for statutory definitions under docs/rule-shape.md.",
+          "anchor": "property means real or personal corporeal property.",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the Part XI definition ('corporeal real or personal property' matches FR 'bien corporel immeuble ou meuble').",
+          "anchor": "In this Part, property means real or personal corporeal property.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the statutory Part XI scope limit ('In this Part').",
+          "anchor": "In this Part, property means real or personal corporeal property.",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 428.",
+          "anchor": "In this Part, property means real or personal corporeal property.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition with no computation formula.",
+          "anchor": "In this Part, property means real or personal corporeal property.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Part-scoped definition properly carries no override edges; it narrows s. 2 'property' only via its Part XI scope.",
+          "anchor": "In this Part, property means real or personal corporeal property.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no other encoded defined terms.",
+          "anchor": "In this Part, property means real or personal corporeal property.",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-429-1",
+      "provision": "429(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('knowing that the act or omission will probably cause the occurrence of the event and being reckless whether the event occurs or not, shall be deemed, for the purposes of this Part, wilfully to have caused') and FR ('sachant que cet acte ou cette omission causera probablement la production de l’événement et sans se soucier que l’événement se produise ou non, est, pour l’application de la présente partie, réputé avoir causé volontairement') agree.",
+        "frenchAnchor": "est, pour l’application de la présente partie, réputé avoir causé volontairement la production de l’événement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision encoded as kind 'definition' per docs/rule-shape.md.",
+          "anchor": "shall be deemed, for the purposes of this Part, wilfully to have caused the occurrence of the event.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for a statutory deeming definition.",
+          "anchor": "shall be deemed, for the purposes of this Part, wilfully to have caused the occurrence of the event.",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures Part XI scope, act or omission of a duty-bound act, knowledge of probability, recklessness, and deemed wilful causation.",
+          "anchor": "knowing that the act or omission will probably cause the occurrence of the event and being reckless whether the event occurs or not, shall be deemed, for the purposes of this Part, wilfully to have caused the occurrence of the event.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three prerequisites (Part XI scope, act/omission of duty, knowledge of probability + recklessness) are explicitly recorded in conditions.",
+          "anchor": "Every one who causes the occurrence of an event by doing an act or by omitting to do an act that it is his duty to do, knowing that the act or omission will probably cause the occurrence of the event and being reckless whether the event occurs or not",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 429(1).",
+          "anchor": "shall be deemed, for the purposes of this Part, wilfully to have caused the occurrence of the event.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose deeming rule with no computation formula.",
+          "anchor": "shall be deemed, for the purposes of this Part, wilfully to have caused the occurrence of the event.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries a single deeming edge targeting the subject matter with targetEncoded = false per docs/rule-shape.md.",
+          "anchor": "shall be deemed, for the purposes of this Part, wilfully to have caused the occurrence of the event",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'Every one'.",
+          "anchor": "Every one who causes the occurrence of an event",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-429-2",
+      "provision": "429(2)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN places 'legal' before 'justification or excuse', whereas FR separates them as 'soit avec une justification, soit avec une excuse légale', attaching 'légale' only to 'excuse'.",
+        "frenchAnchor": "Nul ne peut être déclaré coupable d’une infraction visée aux articles 430 à 446 s’il a agi soit avec une justification, soit avec une excuse légale, soit avec apparence de droit."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "No-conviction bar encoded as 'prohibition', matching the pilot's CC-9 precedent in docs/rule-shape.md.",
+          "anchor": "A person shall not be convicted of an offence under sections 430 to 446",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Because the statute forbids conviction ('shall not be convicted' / 'ne peut être déclaré coupable'), 'the court determining guilt' coherently matches the conviction actor.",
+          "anchor": "A person shall not be convicted of an offence under sections 430 to 446",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Silently writes 'legal justification, legal excuse or colour of right' without recording the EN/FR divergence where FR attaches 'légale' only to 'excuse' ('soit avec une justification, soit avec une excuse légale').",
+          "anchor": "soit avec une justification, soit avec une excuse légale, soit avec apparence de droit.",
+          "anchorLang": "fr"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[1] silently resolves the bilingual modifier attachment as 'legal justification, legal excuse or colour of right' without noting unqualified FR 'une justification'.",
+          "anchor": "soit avec une justification, soit avec une excuse légale, soit avec apparence de droit.",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 429(2).",
+          "anchor": "A person shall not be convicted of an offence under sections 430 to 446",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "A person shall not be convicted of an offence under sections 430 to 446",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Pattern 52 defect: ranged override 'under sections 430 to 446' is collapsed into one targetEncoded=false edge ('offences under sections 430 to 446'), omitting encoded exception edges to the s. 430 offences in this slice alongside an unencoded edge for ss. 431 to 446.",
+          "anchor": "A person shall not be convicted of an offence under sections 430 to 446 if they act with legal justification or excuse or colour of right.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'A person'.",
+          "anchor": "A person shall not be convicted of an offence under sections 430 to 446",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-429-3-a",
+      "provision": "429(3)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'does not prevent him from being guilty of the offence if he caused the destruction or damage' and FR 'ne l’empêche pas d’être coupable de l’infraction si elle a causé la destruction ou la détérioration' agree.",
+        "frenchAnchor": "le fait qu’une personne possède un intérêt partiel dans ce qui est détruit ou détérioré ne l’empêche pas d’être coupable de l’infraction si elle a causé la destruction ou la détérioration;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'applicationGate', though 'does not prevent him from being guilty' also matches 'saving' in docs/rule-shape.md (preserving criminal liability despite partial ownership).",
+          "anchor": "the fact that a person has a partial interest in what is destroyed or damaged does not prevent him from being guilty of the offence",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'the court determining guilt', whereas the text names no court and speaks of 'a person' having a partial interest and being guilty of the offence.",
+          "anchor": "the fact that a person has a partial interest in what is destroyed or damaged does not prevent him from being guilty of the offence",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that partial interest does not prevent guilt if the person caused the destruction or damage.",
+          "anchor": "the fact that a person has a partial interest in what is destroyed or damaged does not prevent him from being guilty of the offence if he caused the destruction or damage;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all three conditions: destruction/damage offence in issue, causation, and partial interest.",
+          "anchor": "Where it is an offence to destroy or to damage anything, (a) the fact that a person has a partial interest in what is destroyed or damaged does not prevent him from being guilty of the offence if he caused the destruction or damage;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 429(3)(a).",
+          "anchor": "the fact that a person has a partial interest in what is destroyed or damaged",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "the fact that a person has a partial interest in what is destroyed or damaged",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries overrides=[] despite kind='applicationGate' (Patterns 36/101 tension) while encoded 430(1)(a) ('destroys or damages property') sits in the slice, though s. 429(3) names no section numbers or explicit override trigger words.",
+          "anchor": "Where it is an offence to destroy or to damage anything,",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'a person'.",
+          "anchor": "the fact that a person has a partial interest",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-429-3-b",
+      "provision": "429(3)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'does not prevent him from being guilty of the offence if he caused the destruction or damage with intent to defraud' and FR 'ne l’empêche pas d’être coupable de l’infraction si elle a causé la destruction ou la détérioration dans le dessein de frauder' agree.",
+        "frenchAnchor": "le fait qu’une personne possède un intérêt entier dans ce qui est détruit ou détérioré ne l’empêche pas d’être coupable de l’infraction si elle a causé la destruction ou la détérioration dans le dessein de frauder."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'applicationGate', though 'does not prevent him from being guilty' also aligns with 'saving' in docs/rule-shape.md (subject to the intent-to-defraud condition).",
+          "anchor": "the fact that a person has a total interest in what is destroyed or damaged does not prevent him from being guilty of the offence if he caused the destruction or damage with intent to defraud.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'the court determining guilt', whereas the text names no court and addresses 'a person' with a total interest.",
+          "anchor": "the fact that a person has a total interest in what is destroyed or damaged does not prevent him from being guilty of the offence",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that total interest does not prevent guilt when caused with intent to defraud.",
+          "anchor": "the fact that a person has a total interest in what is destroyed or damaged does not prevent him from being guilty of the offence if he caused the destruction or damage with intent to defraud.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures offence in issue, causation, total interest, and intent to defraud.",
+          "anchor": "if he caused the destruction or damage with intent to defraud.",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 429(3)(b).",
+          "anchor": "the fact that a person has a total interest",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "the fact that a person has a total interest",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries overrides=[] despite kind='applicationGate' while encoded 430(1)(a) sits in the slice, though s. 429(3) names no section numbers or explicit override trigger words.",
+          "anchor": "Where it is an offence to destroy or to damage anything,",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'a person'.",
+          "anchor": "the fact that a person has a total interest",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-1-a",
+      "provision": "430(1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Every one commits mischief who wilfully (a) destroys or damages property' and FR 'Commet un méfait quiconque volontairement, selon le cas : a) détruit ou détériore un bien' agree.",
+        "frenchAnchor": "Commet un méfait quiconque volontairement, selon le cas : a) détruit ou détériore un bien;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition defining mischief conduct.",
+          "anchor": "Every one commits mischief who wilfully (a) destroys or damages property;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'every person' matches 'Every one' ('quiconque').",
+          "anchor": "Every one commits mischief who wilfully",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the paragraph (a) mischief offence.",
+          "anchor": "Every one commits mischief who wilfully (a) destroys or damages property;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both 'wilfully' and destroying or damaging property.",
+          "anchor": "Every one commits mischief who wilfully (a) destroys or damages property;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(1)(a).",
+          "anchor": "destroys or damages property;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "destroys or damages property;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(1)(a).",
+          "anchor": "destroys or damages property;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: carries CC-2-PERSON and CC-428, but omits CC-429-1 (encoded as kind='definition' in this slice, deeming reckless causation to satisfy 'wilfully' / 'volontairement' for Part XI).",
+          "anchor": "Every one commits mischief who wilfully (a) destroys or damages property;",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-1-b",
+      "provision": "430(1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'renders property dangerous, useless, inoperative or ineffective' and FR 'rend un bien dangereux, inutile, inopérant ou inefficace' agree.",
+        "frenchAnchor": "b) rend un bien dangereux, inutile, inopérant ou inefficace;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition defining mischief conduct.",
+          "anchor": "renders property dangerous, useless, inoperative or ineffective;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'every person' matches 'Every one'.",
+          "anchor": "Every one commits mischief who wilfully",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all four statutory consequences in paragraph (b).",
+          "anchor": "renders property dangerous, useless, inoperative or ineffective;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'wilfully' and all four consequences.",
+          "anchor": "renders property dangerous, useless, inoperative or ineffective;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(1)(b).",
+          "anchor": "renders property dangerous, useless, inoperative or ineffective;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "renders property dangerous, useless, inoperative or ineffective;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(1)(b).",
+          "anchor": "renders property dangerous, useless, inoperative or ineffective;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: carries CC-2-PERSON and CC-428, but omits CC-429-1 (Part XI 'wilfully' deeming definition).",
+          "anchor": "Every one commits mischief who wilfully",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-1-c",
+      "provision": "430(1)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'obstructs, interrupts or interferes with the lawful use, enjoyment or operation of property' and FR 'empêche, interrompt ou gêne l’emploi, la jouissance ou l’exploitation légitime d’un bien' agree.",
+        "frenchAnchor": "c) empêche, interrompt ou gêne l’emploi, la jouissance ou l’exploitation légitime d’un bien;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition defining mischief conduct.",
+          "anchor": "obstructs, interrupts or interferes with the lawful use, enjoyment or operation of property;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'every person' matches 'Every one'.",
+          "anchor": "Every one commits mischief who wilfully",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all three verbs and three protected property interests.",
+          "anchor": "obstructs, interrupts or interferes with the lawful use, enjoyment or operation of property;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'wilfully' and the interference with lawful use, enjoyment or operation of property.",
+          "anchor": "obstructs, interrupts or interferes with the lawful use, enjoyment or operation of property;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(1)(c).",
+          "anchor": "obstructs, interrupts or interferes with the lawful use, enjoyment or operation of property;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "obstructs, interrupts or interferes with the lawful use, enjoyment or operation of property;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(1)(c).",
+          "anchor": "obstructs, interrupts or interferes with the lawful use, enjoyment or operation of property;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: carries CC-2-PERSON and CC-428, but omits CC-429-1 (Part XI 'wilfully' deeming definition).",
+          "anchor": "Every one commits mischief who wilfully",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-1-d",
+      "provision": "430(1)(d)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'interferes with any person in the lawful use, enjoyment or operation of property' and FR 'gêne une personne dans l’emploi, la jouissance ou l’exploitation légitime d’un bien' agree.",
+        "frenchAnchor": "d) empêche, interrompt ou gêne une personne dans l’emploi, la jouissance ou l’exploitation légitime d’un bien."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition defining mischief conduct.",
+          "anchor": "obstructs, interrupts or interferes with any person in the lawful use, enjoyment or operation of property.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'every person' matches 'Every one'.",
+          "anchor": "Every one commits mischief who wilfully",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Replaces 'any person' ('une personne') with 'someone', which colloquially suggests a natural individual rather than CC-2-PERSON (which includes Her Majesty and organizations).",
+          "anchor": "interferes with any person in the lawful use, enjoyment or operation of property.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'wilfully' and interfering with a person in that person's lawful use, enjoyment or operation of property.",
+          "anchor": "obstructs, interrupts or interferes with any person in the lawful use, enjoyment or operation of property.",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(1)(d).",
+          "anchor": "obstructs, interrupts or interferes with any person in the lawful use, enjoyment or operation of property.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "obstructs, interrupts or interferes with any person in the lawful use, enjoyment or operation of property.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(1)(d).",
+          "anchor": "obstructs, interrupts or interferes with any person in the lawful use, enjoyment or operation of property.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: carries CC-2-PERSON and CC-428, but omits CC-429-1 (Part XI 'wilfully' deeming definition).",
+          "anchor": "Every one commits mischief who wilfully",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-1.1-a",
+      "provision": "430(1.1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'destroys or alters computer data' and FR 'détruit ou modifie des données informatiques' agree.",
+        "frenchAnchor": "Commet un méfait quiconque volontairement, selon le cas : a) détruit ou modifie des données informatiques;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition defining mischief in relation to computer data.",
+          "anchor": "Everyone commits mischief who wilfully (a) destroys or alters computer data;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'every person' matches 'Everyone'.",
+          "anchor": "Everyone commits mischief who wilfully",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states paragraph (1.1)(a) computer-data mischief.",
+          "anchor": "destroys or alters computer data;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'wilfully' and destroying or altering computer data.",
+          "anchor": "destroys or alters computer data;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(1.1)(a).",
+          "anchor": "destroys or alters computer data;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "destroys or alters computer data;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(1.1)(a).",
+          "anchor": "destroys or alters computer data;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: carries CC-2-PERSON and CC-430-8, but omits CC-429-1 (Part XI 'wilfully' deeming definition).",
+          "anchor": "Everyone commits mischief who wilfully",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-1.1-b",
+      "provision": "430(1.1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'renders computer data meaningless, useless or ineffective' and FR 'dépouille des données informatiques de leur sens, les rend inutiles ou inopérantes' align functionally (FR 'inopérantes' covers 'ineffective' here).",
+        "frenchAnchor": "b) dépouille des données informatiques de leur sens, les rend inutiles ou inopérantes;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition defining mischief in relation to computer data.",
+          "anchor": "renders computer data meaningless, useless or ineffective;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'every person' matches 'Everyone'.",
+          "anchor": "Everyone commits mischief who wilfully",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states paragraph (1.1)(b) computer-data mischief.",
+          "anchor": "renders computer data meaningless, useless or ineffective;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'wilfully' and rendering computer data meaningless, useless or ineffective.",
+          "anchor": "renders computer data meaningless, useless or ineffective;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(1.1)(b).",
+          "anchor": "renders computer data meaningless, useless or ineffective;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "renders computer data meaningless, useless or ineffective;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(1.1)(b).",
+          "anchor": "renders computer data meaningless, useless or ineffective;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: carries CC-2-PERSON and CC-430-8, but omits CC-429-1 (Part XI 'wilfully' deeming definition).",
+          "anchor": "Everyone commits mischief who wilfully",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-1.1-c",
+      "provision": "430(1.1)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'obstructs, interrupts or interferes with the lawful use of computer data' and FR 'empêche, interrompt ou gêne l’emploi légitime des données informatiques' agree.",
+        "frenchAnchor": "c) empêche, interrompt ou gêne l’emploi légitime des données informatiques;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition defining mischief in relation to computer data.",
+          "anchor": "obstructs, interrupts or interferes with the lawful use of computer data;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'every person' matches 'Everyone'.",
+          "anchor": "Everyone commits mischief who wilfully",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states paragraph (1.1)(c) interference with lawful use of computer data.",
+          "anchor": "obstructs, interrupts or interferes with the lawful use of computer data;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'wilfully' and the interference with lawful use of computer data.",
+          "anchor": "obstructs, interrupts or interferes with the lawful use of computer data;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(1.1)(c).",
+          "anchor": "obstructs, interrupts or interferes with the lawful use of computer data;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "obstructs, interrupts or interferes with the lawful use of computer data;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(1.1)(c).",
+          "anchor": "obstructs, interrupts or interferes with the lawful use of computer data;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: carries CC-2-PERSON and CC-430-8, but omits CC-429-1 (Part XI 'wilfully' deeming definition).",
+          "anchor": "Everyone commits mischief who wilfully",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-1.1-d",
+      "provision": "430(1.1)(d)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'interferes with a person in the lawful use of computer data or denies access to computer data to a person who is entitled to access to it' and FR 'gêne une personne dans l’emploi légitime des données informatiques ou refuse l’accès aux données informatiques à une personne qui y a droit' agree.",
+        "frenchAnchor": "d) empêche, interrompt ou gêne une personne dans l’emploi légitime des données informatiques ou refuse l’accès aux données informatiques à une personne qui y a droit."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition defining mischief in relation to computer data.",
+          "anchor": "denies access to computer data to a person who is entitled to access to it.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'every person' matches 'Everyone'.",
+          "anchor": "Everyone commits mischief who wilfully",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Rewrites 'with a person in the lawful use of computer data' as 'with a person’s lawful use of computer data' (blurring personal interference into para. (c)'s use-based interference) and drops 'computer' before 'data' in the second limb.",
+          "anchor": "obstructs, interrupts or interferes with a person in the lawful use of computer data or denies access to computer data to a person who is entitled to access to it.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[1] shifts 'a person in the lawful use of computer data' to 'the affected person’s lawful data use', dropping 'computer' before 'data use'.",
+          "anchor": "obstructs, interrupts or interferes with a person in the lawful use of computer data",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(1.1)(d).",
+          "anchor": "denies access to computer data to a person who is entitled to access to it.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "denies access to computer data to a person who is entitled to access to it.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(1.1)(d).",
+          "anchor": "denies access to computer data to a person who is entitled to access to it.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: carries CC-2-PERSON and CC-430-8, but omits CC-429-1 (Part XI 'wilfully' deeming definition).",
+          "anchor": "Everyone commits mischief who wilfully",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-2",
+      "provision": "430(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'actual danger to life' whereas FR specifies 'un danger réel pour la vie des gens' (human life).",
+        "frenchAnchor": "Est coupable d’un acte criminel et passible de l’emprisonnement à perpétuité quiconque commet un méfait qui cause un danger réel pour la vie des gens."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing indictable offence and life imprisonment maximum.",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for life.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' as actor, whereas the statute places guilt and liability on 'Every one who commits mischief' ('quiconque commet un méfait').",
+          "anchor": "Every one who commits mischief that causes actual danger to life is guilty of an indictable offence and liable to imprisonment for life.",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Encodes only EN 'actual danger to life' without noting FR 'pour la vie des gens' (human life).",
+          "anchor": "un danger réel pour la vie des gens.",
+          "anchorLang": "fr"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[0] omits FR 'pour la vie des gens' (human life) qualifier.",
+          "anchor": "un danger réel pour la vie des gens.",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(2).",
+          "anchor": "liable to imprisonment for life.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "liable to imprisonment for life.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(2).",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for life.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links CC-2-PERSON ('Every one') and omits CC-428/CC-430-8 since s. 430(2) applies to both property and computer-data mischief.",
+          "anchor": "Every one who commits mischief that causes actual danger to life",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-3-a",
+      "provision": "430(3)(a)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses s. 2 defined term 'testamentary instrument' (s. 2 FR 'acte testamentaire'), while FR s. 430(3) uses 'titre testamentaire'.",
+        "frenchAnchor": "Quiconque commet un méfait à l’égard d’un bien qui constitue un titre testamentaire ou dont la valeur dépasse cinq mille dollars est coupable : a) soit d’un acte criminel et passible d’un emprisonnement maximal de dix ans;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing indictable offence and ten-year maximum.",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Every one who commits mischief...').",
+          "anchor": "Every one who commits mischief in relation to property that is a testamentary instrument or the value of which exceeds five thousand dollars (a) is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Writes 'a testamentary instrument or property worth more than $5,000', detaching 'property' from 'testamentary instrument' ('property that is a testamentary instrument'), and omits both the unencoded s. 2 'testamentary instrument' gap and FR 'titre testamentaire' terminology note.",
+          "anchor": "in relation to property that is a testamentary instrument or the value of which exceeds five thousand dollars",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[0] detaches 'property' from 'testamentary instrument' ('concerns a testamentary instrument or property worth more than $5,000').",
+          "anchor": "property that is a testamentary instrument or the value of which exceeds five thousand dollars",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries $5,000 and ten years in conditions/statement per docs/rule-shape.md.",
+          "anchor": "not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(3)(a).",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON despite chapeau 'Every one' ('Quiconque'), unlike sibling CC-430-2. (Also s. 2 'testamentary instrument' is an unencoded external gap.)",
+          "anchor": "Every one who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-3-b",
+      "provision": "430(3)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses 'testamentary instrument' vs FR 'titre testamentaire' (same as 430(3)(a)).",
+        "frenchAnchor": "b) soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing summary conviction route.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Every one who commits mischief...').",
+          "anchor": "Every one who commits mischief in relation to property that is a testamentary instrument or the value of which exceeds five thousand dollars",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Detaches 'property' from 'testamentary instrument', recasts offender liability ('is guilty of an offence punishable on summary conviction') as prosecutorial 'may be prosecuted as a summary conviction offence', and omits marked-gap notes for unencoded s. 2 'testamentary instrument' and s. 787(1) summary conviction punishment.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[0] detaches 'property' from 'testamentary instrument'.",
+          "anchor": "property that is a testamentary instrument or the value of which exceeds five thousand dollars",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule carries $5,000 in conditions/statement per docs/rule-shape.md.",
+          "anchor": "exceeds five thousand dollars",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(3)(b).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON despite chapeau 'Every one' ('Quiconque').",
+          "anchor": "Every one who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4-a",
+      "provision": "430(4)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'other than property described in subsection (3)' and FR 'autre qu’un bien visé au paragraphe (3)' agree.",
+        "frenchAnchor": "Quiconque commet un méfait à l’égard d’un bien, autre qu’un bien visé au paragraphe (3), est coupable : a) soit d’un acte criminel et passible d’un emprisonnement maximal de deux ans;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing indictable offence and two-year maximum.",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding two years;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Every one who commits mischief...').",
+          "anchor": "Every one who commits mischief in relation to property, other than property described in subsection (3), (a) is guilty of an indictable offence and liable to imprisonment for a term not exceeding two years;",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the residual property tier and two-year indictable maximum.",
+          "anchor": "Every one who commits mischief in relation to property, other than property described in subsection (3), (a) is guilty of an indictable offence and liable to imprisonment for a term not exceeding two years;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Exact complement of s. 430(3): property that is not a testamentary instrument and is worth $5,000 or less, prosecuted by indictment.",
+          "anchor": "other than property described in subsection (3),",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries $5,000 and two years in conditions/statement per docs/rule-shape.md.",
+          "anchor": "not exceeding two years;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "not exceeding two years;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly empty overrides under Pattern 94 ('other than property described in subsection (3)' defines scope, not an override).",
+          "anchor": "other than property described in subsection (3),",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON despite chapeau 'Every one' ('Quiconque').",
+          "anchor": "Every one who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4-b",
+      "provision": "430(4)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the residual property tier and summary conviction branch.",
+        "frenchAnchor": "Quiconque commet un méfait à l’égard d’un bien, autre qu’un bien visé au paragraphe (3), est coupable :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing summary conviction route.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Every one who commits mischief...').",
+          "anchor": "Every one who commits mischief in relation to property, other than property described in subsection (3),",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Recasts 'is guilty of an offence punishable on summary conviction' as prosecutorial 'may be prosecuted as a summary conviction offence' and omits a marked-gap note to unencoded s. 787(1).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Exact complement of s. 430(3) and summary conviction condition.",
+          "anchor": "other than property described in subsection (3),",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule carries $5,000 in conditions per docs/rule-shape.md.",
+          "anchor": "other than property described in subsection (3),",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly empty overrides under Pattern 94.",
+          "anchor": "other than property described in subsection (3),",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON despite chapeau 'Every one' ('Quiconque').",
+          "anchor": "Every one who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.1-a",
+      "provision": "430(4.1)(a)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN lists 'bias, prejudice or hate', whereas FR lists 'des préjugés ou de la haine' (no separate 'bias' term).",
+        "frenchAnchor": "Quiconque, étant motivé par des préjugés ou de la haine fondés sur la couleur, la race, la religion, l’origine nationale ou ethnique, l’âge, le sexe, l’orientation sexuelle, l’identité ou l’expression de genre ou la déficience mentale ou physique, commet un méfait à l’égard d’un bien visé à l’un ou l’autre des alinéas (4.101)a) à d), est coupable : a) soit d’un acte criminel passible d’un emprisonnement maximal de dix ans;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing indictable offence and ten-year maximum.",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to property described in any of paragraphs (4.101)(a) to (d)",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the offence, protected property cross-reference, ten-year maximum, and explicitly notes and reserves the EN 'bias, prejudice or hate' vs FR 'préjugés ou haine' divergence.",
+          "anchor": "if the commission of the mischief is motivated by bias, prejudice or hate based on colour, race, religion, national or ethnic origin, age, sex, sexual orientation, gender identity or expression or mental or physical disability,",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Patterns 24/74: conditions[1] encodes only EN 'bias, prejudice or hate' without noting FR 'préjugés ou haine' in the affected condition, despite statement reserving that divergence.",
+          "anchor": "étant motivé par des préjugés ou de la haine",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries ten years in statement per docs/rule-shape.md.",
+          "anchor": "liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(4.1)(a).",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON despite chapeau 'Everyone' ('Quiconque'). (Also contestable whether CC-430-4.101-a..d should be linked alongside CC-430-4.101.)",
+          "anchor": "Everyone who commits mischief in relation to property described in any of paragraphs (4.101)(a) to (d)",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.1-b",
+      "provision": "430(4.1)(b)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN 'bias, prejudice or hate' vs FR 'des préjugés ou de la haine' (same as 430(4.1)(a)).",
+        "frenchAnchor": "Quiconque, étant motivé par des préjugés ou de la haine fondés sur la couleur, la race, la religion, l’origine nationale ou ethnique, l’âge, le sexe, l’orientation sexuelle, l’identité ou l’expression de genre ou la déficience mentale ou physique, commet un méfait à l’égard d’un bien visé à l’un ou l’autre des alinéas (4.101)a) à d), est coupable :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing summary conviction route.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to property described in any of paragraphs (4.101)(a) to (d)",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Properly records and reserves EN/FR 'bias' divergence, but recasts 'is guilty of an offence punishable on summary conviction' as prosecutorial 'may be prosecuted as a summary conviction offence' and omits a marked-gap note for unencoded s. 787(1).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Patterns 24/74: conditions[1] encodes only EN 'bias, prejudice or hate' without noting FR 'préjugés ou haine' in the affected condition.",
+          "anchor": "étant motivé par des préjugés ou de la haine",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(4.1)(b) at pit-date 2026-07-18 (2019, c. 25, s. 162 repealed the former 18-month cap).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(4.1)(b).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON despite chapeau 'Everyone' ('Quiconque').",
+          "anchor": "Everyone who commits mischief in relation to property described in any of paragraphs (4.101)(a) to (d)",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.101",
+      "provision": "430(4.101)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'For the purposes of subsection (4.1), property means' and FR 'Pour l’application du paragraphe (4.1), bien s’entend :' agree.",
+        "frenchAnchor": "Pour l’application du paragraphe (4.1), bien s’entend :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection-scoped definition of 'property' for s. 430(4.1).",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for statutory definitions.",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the umbrella definition and delegates paragraph details to paragraphs (a) to (d).",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the 'For the purposes of subsection (4.1)' scope condition.",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the chapeau.",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition with no computation formula.",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection-scoped definition properly carries overrides=[].",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Chapeau text uses no external defined terms ('identifiable group' appears in paragraphs (b)-(d)).",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.101-a",
+      "provision": "430(4.101)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR religious-worship building, associated object, and cemetery limbs agree.",
+        "frenchAnchor": "a) de tout ou partie d’un bâtiment ou d’une structure servant principalement au culte religieux — notamment une église, une mosquée, une synagogue ou un temple —, d’un objet lié au culte religieux se trouvant dans un tel bâtiment ou une telle structure ou sur le terrain où ceux-ci sont érigés, ou d’un cimetière;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition branch of s. 430(4.101).",
+          "anchor": "primarily used for religious worship",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for statutory definitions.",
+          "anchor": "primarily used for religious worship",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Replaces 'an object associated with religious worship' ('un objet lié au culte religieux') with 'an object associated with that worship' (anaphoric narrowing) and omits the illustrative list ('including a church, mosque, synagogue or temple').",
+          "anchor": "an object associated with religious worship located in or on the grounds of such a building or structure, or a cemetery;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the s. 430(4.1) scope condition.",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in para. (a).",
+          "anchor": "primarily used for religious worship",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition with no computation formula.",
+          "anchor": "primarily used for religious worship",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in para. (a).",
+          "anchor": "primarily used for religious worship",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No external defined terms used in para. (a) (unlike paras. (b)-(d)).",
+          "anchor": "primarily used for religious worship",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.101-b",
+      "provision": "430(4.101)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'associated with that institution' (definite) vs FR 'lié à un établissement d’enseignement' (indefinite); substantive building/grounds structure agrees.",
+        "frenchAnchor": "comme établissement d’enseignement — notamment une école, une garderie, un collège ou une université —, ou d’un objet lié à un établissement d’enseignement se trouvant dans un tel bâtiment ou une telle structure ou sur le terrain où ceux-ci sont érigés;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition branch of s. 430(4.101).",
+          "anchor": "as an educational institution",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for statutory definitions.",
+          "anchor": "as an educational institution",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Three defects: (1) Pattern 102 narrows class-wide 'such a building or structure' ('un tel bâtiment ou une telle structure') to 'that building or structure'; (2) Pattern 89 drops illustrative statutory inclusions including 'daycare centre' ('garderie'); (3) Pattern 40 compresses EN 'associated with that institution' / FR 'lié à un établissement d’enseignement' to bare 'an associated object', losing the institution nexus and unmarked referent divergence.",
+          "anchor": "as an educational institution — including a school, daycare centre, college or university —, or an object associated with that institution located in or on the grounds of such a building or structure;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the s. 430(4.1) scope condition.",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in para. (b).",
+          "anchor": "as an educational institution",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition with no computation formula.",
+          "anchor": "as an educational institution",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in para. (b).",
+          "anchor": "as an educational institution",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-318-4 for 'identifiable group as defined in subsection 318(4)'.",
+          "anchor": "identifiable group as defined in subsection 318(4)",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.101-c",
+      "provision": "430(4.101)(c)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN 'primarily used by an identifiable group ... for administrative, social, cultural or sports activities or events' vs FR 'servant principalement à la tenue, par un groupe identifiable ..., d’activités ou d’événements...'.",
+        "frenchAnchor": "c) de tout ou partie d’un bâtiment ou d’une structure servant principalement à la tenue, par un groupe identifiable au sens du paragraphe 318(4), d’activités ou d’événements à caractère administratif, social, culturel ou sportif — notamment un hôtel de ville, un centre communautaire, un terrain de jeu ou un aréna —, ou d’un objet lié à une telle activité ou un tel événement se trouvant dans un tel bâtiment ou une telle structure ou sur le terrain où ceux-ci sont érigés;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition branch of s. 430(4.101).",
+          "anchor": "for administrative, social, cultural or sports activities or events",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for statutory definitions.",
+          "anchor": "for administrative, social, cultural or sports activities or events",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Notes and reserves the EN/FR 'used for' vs 'servant principalement à la tenue' divergence, but (1) Pattern 102 narrows 'such a building or structure' to 'that building or structure'; (2) Pattern 89 drops illustrative examples including 'playground' ('terrain de jeu'); (3) Pattern 23/89 compresses 'an object associated with such an activity or event' to bare 'an associated object'.",
+          "anchor": "for administrative, social, cultural or sports activities or events — including a town hall, community centre, playground or arena —, or an object associated with such an activity or event located in or on the grounds of such a building or structure;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the s. 430(4.1) scope condition.",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in para. (c).",
+          "anchor": "for administrative, social, cultural or sports activities or events",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition with no computation formula.",
+          "anchor": "for administrative, social, cultural or sports activities or events",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in para. (c).",
+          "anchor": "for administrative, social, cultural or sports activities or events",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-318-4 for 'identifiable group as defined in subsection 318(4)'.",
+          "anchor": "identifiable group as defined in subsection 318(4)",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.101-d",
+      "provision": "430(4.101)(d)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'associated with that residence' (definite) vs FR 'lié à une telle résidence' (class-wide indefinite).",
+        "frenchAnchor": "comme résidence pour personnes âgées ou d’un objet lié à une telle résidence se trouvant dans un tel bâtiment ou une telle structure ou sur le terrain où ceux-ci sont érigés."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition branch of s. 430(4.101).",
+          "anchor": "as a residence for seniors",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for statutory definitions.",
+          "anchor": "as a residence for seniors",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Pattern 102 narrows class-wide 'such a building or structure' ('un tel bâtiment ou une telle structure') to 'that building or structure', and Pattern 40 compresses EN 'associated with that residence' / FR 'lié à une telle résidence' to bare 'an associated object' without preserving the residence nexus or bilingual referent distinction.",
+          "anchor": "as a residence for seniors or an object associated with that residence located in or on the grounds of such a building or structure.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the s. 430(4.1) scope condition.",
+          "anchor": "For the purposes of subsection (4.1), property means",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in para. (d).",
+          "anchor": "as a residence for seniors",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition with no computation formula.",
+          "anchor": "as a residence for seniors",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in para. (d).",
+          "anchor": "as a residence for seniors",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-318-4 for 'identifiable group as defined in subsection 318(4)'.",
+          "anchor": "identifiable group as defined in subsection 318(4)",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.11",
+      "provision": "430(4.11)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'an object associated with honouring or remembering those persons' vs FR 'un objet servant à honorer ces personnes ou à en rappeler le souvenir' (functional 'serving to honour/remember').",
+        "frenchAnchor": "Quiconque commet un méfait à l’égard de tout ou partie d’un bâtiment ou d’une structure servant principalement de monument érigé en l’honneur des personnes tuées ou décédées en raison d’une guerre — notamment un monument commémoratif de guerre ou un cénotaphe —, d’un objet servant à honorer ces personnes ou à en rappeler le souvenir et se trouvant dans un tel bâtiment ou une telle structure ou sur le terrain où ceux-ci sont situés, ou d’un cimetière, est coupable d’une infraction punissable sur déclaration de culpabilité par procédure sommaire ou par mise en accusation et est passible :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as 'applicationGate', whereas the s. 430(4.11) chapeau directly declares hybrid criminal guilt and liability ('is guilty of an indictable offence or an offence punishable on summary conviction and is liable') rather than fixing when another rule applies.",
+          "anchor": "is guilty of an indictable offence or an offence punishable on summary conviction and is liable,",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to property that is a building, structure or part thereof",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Omits operative guilt/liability ('is guilty of an indictable offence or an offence punishable on summary conviction and is liable'), replaces 'grounds of such a building or structure' with 'in or on the premises', and drops 'to honour' and 'who were killed or'.",
+          "anchor": "primarily serves as a monument to honour persons who were killed or died as a consequence of a war, including a war memorial or cenotaph, or an object associated with honouring or remembering those persons that is located in or on the grounds of such a building or structure, or a cemetery is guilty of an indictable offence or an offence punishable on summary conviction and is liable,",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Shared MEMORIAL condition drops 'to honour' ('érigé en l’honneur') and 'who were killed or' ('tuées ou'), compresses 'object associated with honouring or remembering those persons' / 'objet servant à honorer ces personnes ou à en rappeler le souvenir' to 'associated commemorative object', and Pattern 102 narrows 'such a building or structure' to 'that building or structure'.",
+          "anchor": "primarily serves as a monument to honour persons who were killed or died as a consequence of a war, including a war memorial or cenotaph, or an object associated with honouring or remembering those persons that is located in or on the grounds of such a building or structure, or a cemetery",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the s. 430(4.11) chapeau itself.",
+          "anchor": "is guilty of an indictable offence or an offence punishable on summary conviction and is liable,",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "is guilty of an indictable offence or an offence punishable on summary conviction and is liable,",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Under the encoded kind='applicationGate', overrides=[] violates Patterns 36 and 101 by omitting gate edges to 430(4.11)(a)(i)-(c) (would be ok if reclassified to penalty/prohibition).",
+          "anchor": "is guilty of an indictable offence or an offence punishable on summary conviction and is liable,",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: carries CC-428 for 'property', but omits CC-2-PERSON for 'Everyone' and 'persons'.",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.11-a-i",
+      "provision": "430(4.11)(a)(i)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Inherits s. 430(4.11) chapeau EN 'associated with' vs FR 'servant à'; minimum fine $1,000 agrees.",
+        "frenchAnchor": "a) que l’infraction soit poursuivie par mise en accusation ou par procédure sommaire, des peines minimales suivantes : (i) pour la première infraction, une amende minimale de mille dollars,"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing $1,000 minimum fine for first offence.",
+          "anchor": "for a first offence, to a fine of not less than $1,000,",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both indictment and summary conviction minimum fine of $1,000 for a first offence.",
+          "anchor": "whether the offence is prosecuted by indictment or punishable on summary conviction, to the following minimum punishment, namely, (i) for a first offence, to a fine of not less than $1,000,",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Inherits the defective MEMORIAL condition in conditions[0] (dropped 'to honour' & 'who were killed or', compressed object nexus, Pattern 102 'that building or structure').",
+          "anchor": "primarily serves as a monument to honour persons who were killed or died as a consequence of a war",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries $1,000 in statement per docs/rule-shape.md.",
+          "anchor": "for a first offence, to a fine of not less than $1,000,",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "for a first offence, to a fine of not less than $1,000,",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(4.11)(a)(i).",
+          "anchor": "for a first offence, to a fine of not less than $1,000,",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON for 'Everyone' and 'persons' in the chapeau.",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.11-a-ii",
+      "provision": "430(4.11)(a)(ii)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Inherits chapeau EN/FR object wording; 14-day minimum agrees.",
+        "frenchAnchor": "(ii) pour la seconde infraction, un emprisonnement minimal de quatorze jours,"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing 14-day minimum imprisonment for second offence.",
+          "anchor": "for a second offence, to imprisonment for not less than 14 days, and",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 14-day minimum imprisonment for a second offence on indictment or summary conviction.",
+          "anchor": "for a second offence, to imprisonment for not less than 14 days, and",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Inherits the defective MEMORIAL condition in conditions[0] (dropped 'to honour' & 'who were killed or', compressed object nexus, Pattern 102 'that building or structure').",
+          "anchor": "primarily serves as a monument to honour persons who were killed or died as a consequence of a war",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries 14 days in statement per docs/rule-shape.md.",
+          "anchor": "for a second offence, to imprisonment for not less than 14 days, and",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "for a second offence, to imprisonment for not less than 14 days, and",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(4.11)(a)(ii).",
+          "anchor": "for a second offence, to imprisonment for not less than 14 days, and",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON for 'Everyone' and 'persons' in the chapeau.",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.11-a-iii",
+      "provision": "430(4.11)(a)(iii)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Inherits chapeau EN/FR object wording; 30-day minimum for each subsequent offence agrees.",
+        "frenchAnchor": "(iii) pour chaque infraction subséquente, un emprisonnement minimal de trente jours;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing 30-day minimum imprisonment for each subsequent offence.",
+          "anchor": "for each subsequent offence, to imprisonment for not less than 30 days;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 30-day minimum imprisonment for each subsequent offence on indictment or summary conviction.",
+          "anchor": "for each subsequent offence, to imprisonment for not less than 30 days;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Inherits the defective MEMORIAL condition in conditions[0] (dropped 'to honour' & 'who were killed or', compressed object nexus, Pattern 102 'that building or structure').",
+          "anchor": "primarily serves as a monument to honour persons who were killed or died as a consequence of a war",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries 30 days in statement per docs/rule-shape.md.",
+          "anchor": "for each subsequent offence, to imprisonment for not less than 30 days;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "for each subsequent offence, to imprisonment for not less than 30 days;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(4.11)(a)(iii).",
+          "anchor": "for each subsequent offence, to imprisonment for not less than 30 days;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON for 'Everyone' and 'persons' in the chapeau.",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.11-b",
+      "provision": "430(4.11)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Inherits chapeau EN/FR object wording; 10-year indictable maximum agrees.",
+        "frenchAnchor": "b) si l’infraction est poursuivie par mise en accusation, d’un emprisonnement maximal de dix ans;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing 10-year indictable maximum.",
+          "anchor": "if the offence is prosecuted by indictment, to imprisonment for a term not exceeding 10 years; and",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 10-year indictable maximum under s. 430(4.11)(b).",
+          "anchor": "if the offence is prosecuted by indictment, to imprisonment for a term not exceeding 10 years; and",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Inherits the defective MEMORIAL condition in conditions[0] (dropped 'to honour' & 'who were killed or', compressed object nexus, Pattern 102 'that building or structure').",
+          "anchor": "primarily serves as a monument to honour persons who were killed or died as a consequence of a war",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries 10 years in statement per docs/rule-shape.md.",
+          "anchor": "to imprisonment for a term not exceeding 10 years;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "to imprisonment for a term not exceeding 10 years;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(4.11)(b).",
+          "anchor": "if the offence is prosecuted by indictment, to imprisonment for a term not exceeding 10 years; and",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON for 'Everyone' and 'persons' in the chapeau.",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.11-c",
+      "provision": "430(4.11)(c)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'if the offence is punishable on summary conviction' while FR says 'si l’infraction est poursuivie par procédure sommaire'; under Interpretation Act s. 34(1)(a) both identify summary-conviction prosecution.",
+        "frenchAnchor": "c) si l’infraction est poursuivie par procédure sommaire, d’un emprisonnement maximal de deux ans moins un jour."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing summary conviction maximum of two years less a day.",
+          "anchor": "if the offence is punishable on summary conviction, to imprisonment for a term of not more than two years less a day.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the two-years-less-a-day summary conviction maximum.",
+          "anchor": "to imprisonment for a term of not more than two years less a day.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Inherits the defective MEMORIAL condition in conditions[0] (dropped 'to honour' & 'who were killed or', compressed object nexus, Pattern 102 'that building or structure').",
+          "anchor": "primarily serves as a monument to honour persons who were killed or died as a consequence of a war",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries two years less a day in statement per docs/rule-shape.md.",
+          "anchor": "to imprisonment for a term of not more than two years less a day.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "to imprisonment for a term of not more than two years less a day.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(4.11)(c).",
+          "anchor": "if the offence is punishable on summary conviction, to imprisonment for a term of not more than two years less a day.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON for 'Everyone' and 'persons' in the chapeau.",
+          "anchor": "Everyone who commits mischief in relation to property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.2-a",
+      "provision": "430(4.2)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR cultural-property reference and 10-year indictable maximum agree.",
+        "frenchAnchor": "Quiconque commet un méfait à l’égard d’un bien culturel au sens de l’article premier de la Convention pour la protection des biens culturels en cas de conflit armé, conclue à La Haye le 14 mai 1954,"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing indictable offence and ten-year maximum.",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Every one who commits mischief...').",
+          "anchor": "Every one who commits mischief in relation to cultural property",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Abbreviates the statutory treaty title to 'the 1954 Hague Convention', drops 'is guilty of an indictable offence', and omits a marked-gap note that 'cultural property' (C-51 Schedule Article 1) is unencoded.",
+          "anchor": "cultural property as defined in Article 1 of the Convention for the Protection of Cultural Property in the Event of Armed Conflict, done at The Hague on May 14, 1954, as set out in the schedule to the Cultural Property Export and Import Act",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions[0] and conditions[1] accurately record the C-51 Article 1 reference and indictable prosecution.",
+          "anchor": "as set out in the schedule to the Cultural Property Export and Import Act",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries ten years in statement per docs/rule-shape.md.",
+          "anchor": "not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(4.2)(a).",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON for 'Every one' ('Quiconque'). ('cultural property' is an external unencoded definition gap.)",
+          "anchor": "Every one who commits mischief in relation to cultural property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-4.2-b",
+      "provision": "430(4.2)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR cultural-property reference and summary conviction branch agree.",
+        "frenchAnchor": "b) soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing summary conviction route.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Every one who commits mischief...').",
+          "anchor": "Every one who commits mischief in relation to cultural property",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Recasts 'is guilty of an offence punishable on summary conviction' as prosecutorial 'may be prosecuted as a summary conviction offence', abbreviates the Convention title, and omits marked-gap notes for unencoded C-51 Article 1 and s. 787(1).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions[0] and conditions[1] accurately capture cultural property and summary conviction.",
+          "anchor": "as set out in the schedule to the Cultural Property Export and Import Act",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(4.2)(b).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(4.2)(b).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: omits CC-2-PERSON for 'Every one' ('Quiconque').",
+          "anchor": "Every one who commits mischief in relation to cultural property",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-5-a",
+      "provision": "430(5)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR computer-data mischief indictable penalty agree.",
+        "frenchAnchor": "Quiconque commet un méfait à l’égard de données informatiques est coupable : a) soit d’un acte criminel et passible d’un emprisonnement maximal de dix ans;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing indictable offence and ten-year maximum.",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to computer data (a) is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the ten-year indictable penalty for computer-data mischief.",
+          "anchor": "Everyone who commits mischief in relation to computer data (a) is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures computer data within s. 430(8) and indictment.",
+          "anchor": "Everyone who commits mischief in relation to computer data",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries ten years in statement per docs/rule-shape.md.",
+          "anchor": "not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(5)(a).",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: carries CC-430-8, but omits CC-2-PERSON for 'Everyone' ('Quiconque').",
+          "anchor": "Everyone who commits mischief in relation to computer data",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-5-b",
+      "provision": "430(5)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR computer-data mischief summary conviction branch agree.",
+        "frenchAnchor": "b) soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing summary conviction route.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who commits mischief...').",
+          "anchor": "Everyone who commits mischief in relation to computer data",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Recasts 'is guilty of an offence punishable on summary conviction' as prosecutorial 'may be prosecuted as a summary conviction offence' and omits a marked-gap note to unencoded s. 787(1).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures computer data within s. 430(8) and summary conviction.",
+          "anchor": "Everyone who commits mischief in relation to computer data",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(5)(b).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(5)(b).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: carries CC-430-8, but omits CC-2-PERSON for 'Everyone' ('Quiconque').",
+          "anchor": "Everyone who commits mischief in relation to computer data",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-5.1",
+      "provision": "430(5.1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN uses 'likely to constitute' whereas FR uses 'susceptible de constituer'; also FR adds 'pour la vie des gens' for danger to life.",
+        "frenchAnchor": "Quiconque volontairement accomplit un acte ou volontairement omet d’accomplir un acte qu’il a le devoir d’accomplir, si cet acte ou cette omission est susceptible de constituer un méfait qui cause un danger réel pour la vie des gens ou de constituer un méfait à l’égard de biens ou de données informatiques est coupable :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition defining the substantive offence of doing or omitting an act likely to constitute mischief.",
+          "anchor": "Everyone who wilfully does an act or wilfully omits to do an act that it is their duty to do, if that act or omission is likely to constitute mischief",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'every person' matches 'Everyone' ('Quiconque').",
+          "anchor": "Everyone who wilfully does an act",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Properly records and reserves 'likely' vs 'susceptible de', but compresses 'act that it is their duty to do' ('acte qu’il a le devoir d’accomplir') to looser 'a required act'.",
+          "anchor": "wilfully omits to do an act that it is their duty to do,",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Patterns 24/74: conditions[0] encodes only EN 'is likely to constitute' without recording FR 'susceptible de constituer' (or FR 'pour la vie des gens') in the affected condition.",
+          "anchor": "si cet acte ou cette omission est susceptible de constituer un méfait",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the s. 430(5.1) chapeau.",
+          "anchor": "if that act or omission is likely to constitute mischief",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "if that act or omission is likely to constitute mischief",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in the s. 430(5.1) chapeau.",
+          "anchor": "if that act or omission is likely to constitute mischief",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CC-2-PERSON, CC-428, and CC-430-8; contestable whether Part XI 'wilfully' deeming rule CC-429-1 should also be linked (s. 429(1) deems wilfully causing an event, whereas s. 430(5.1) targets wilfully doing/omitting an act).",
+          "anchor": "Everyone who wilfully does an act or wilfully omits to do an act",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-5.1-a",
+      "provision": "430(5.1)(a)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Inherits s. 430(5.1) chapeau EN 'likely' vs FR 'susceptible de' (and FR 'pour la vie des gens').",
+        "frenchAnchor": "a) soit d’un acte criminel et passible d’un emprisonnement maximal de cinq ans;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing indictable offence and five-year maximum.",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding five years;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who wilfully does an act...'), contradicting sibling CC-430-5.1 ('every person').",
+          "anchor": "Everyone who wilfully does an act or wilfully omits to do an act",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Refers only to EN 'the likelihood of mischief' without noting FR 'susceptible de' (unlike CC-430-5.1).",
+          "anchor": "si cet acte ou cette omission est susceptible de constituer un méfait",
+          "anchorLang": "fr"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Patterns 24/74: conditions[0] repeats LIKELY without recording FR 'susceptible de constituer'.",
+          "anchor": "si cet acte ou cette omission est susceptible de constituer un méfait",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries five years in statement per docs/rule-shape.md.",
+          "anchor": "not exceeding five years;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "not exceeding five years;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(5.1)(a).",
+          "anchor": "is guilty of an indictable offence and liable to imprisonment for a term not exceeding five years;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: carries CC-428 and CC-430-8, but drops CC-2-PERSON carried on CC-430-5.1 for the same sentence's 'Everyone'.",
+          "anchor": "Everyone who wilfully does an act",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-5.1-b",
+      "provision": "430(5.1)(b)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Inherits s. 430(5.1) chapeau EN 'likely' vs FR 'susceptible de'.",
+        "frenchAnchor": "b) soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule establishing summary conviction route.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 46 defect: names 'the court determining guilt or imposing punishment' instead of the offender ('Everyone who wilfully does an act...'), contradicting CC-430-5.1 ('every person').",
+          "anchor": "Everyone who wilfully does an act or wilfully omits to do an act",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Recasts 'is guilty of an offence punishable on summary conviction' as prosecutorial 'may be prosecuted as a summary conviction offence', omits marked-gap note to s. 787(1), and refers only to EN 'likelihood' without noting FR 'susceptible de'.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Patterns 24/74: conditions[0] repeats LIKELY without recording FR 'susceptible de constituer'.",
+          "anchor": "si cet acte ou cette omission est susceptible de constituer un méfait",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(5.1)(b).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 430(5.1)(b).",
+          "anchor": "is guilty of an offence punishable on summary conviction.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 defect: carries CC-428 and CC-430-8, but drops CC-2-PERSON carried on CC-430-5.1 for 'Everyone'.",
+          "anchor": "Everyone who wilfully does an act",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-6",
+      "provision": "430(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'No person commits mischief within the meaning of this section by reason only that' and FR 'Nul ne commet un méfait au sens du présent article par le seul fait que, selon le cas :' agree.",
+        "frenchAnchor": "Nul ne commet un méfait au sens du présent article par le seul fait que, selon le cas :"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches the statutory marginal note 'Saving' ('Réserve') and docs/rule-shape.md saving convention.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Names 'the court determining guilt' whereas the statute addresses 'No person' ('Nul'), matching linked CC-2-PERSON, not a court.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that a work stoppage within paragraphs (a) to (c) does not by itself constitute mischief under s. 430.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Pattern 23 narrowing: 'The sole basis asserted for mischief' shifts statutory 'by reason only that' ('par le seul fait que') from the proved conduct to what is asserted by the prosecution.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(6) chapeau.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Uses an unencoded tautological target ('protection from a mischief finding based solely on a listed work stoppage', targetEncoded=false) instead of targeting the encoded s. 430 mischief rules reached by 'within the meaning of this section' ('au sens du présent article').",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'No person'.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-6-a",
+      "provision": "430(6)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'he stops work as a result of the failure of his employer and himself to agree on any matter relating to his employment' and FR 'il cesse de travailler par suite du défaut, de la part de son employeur et de lui-même, de s’entendre sur une question quelconque touchant son emploi' agree.",
+        "frenchAnchor": "a) il cesse de travailler par suite du défaut, de la part de son employeur et de lui-même, de s’entendre sur une question quelconque touchant son emploi;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as 'applicationGate', whereas paragraph (a) is one of three disjunctive branches of s. 430(6)'s 'saving' rule, not a separate gate fixing when another rule applies.",
+          "anchor": "he stops work as a result of the failure of his employer and himself to agree on any matter relating to his employment;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Names 'the court determining guilt or imposing punishment', contradicting 'No person' / 'he' ('Nul' / 'il') and referencing punishment in a non-punishment saving branch.",
+          "anchor": "he stops work as a result of the failure of his employer and himself to agree",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "'sole basis asserted' narrows 'by reason only that' (Pattern 23), and 'comes within the exclusion' is a dangling anaphor that does not name s. 430(6) / s. 430.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that (a) he stops work as a result of the failure of his employer and himself to agree on any matter relating to his employment;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Replaces 'failure ... to agree' ('défaut ... de s’entendre') with 'could not agree' (implying impossibility rather than actual non-agreement) and 'any matter' with 'a matter'.",
+          "anchor": "the failure of his employer and himself to agree on any matter relating to his employment;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(6)(a).",
+          "anchor": "he stops work as a result of the failure of his employer and himself to agree",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "he stops work as a result of the failure of his employer and himself to agree",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "overrides=[] omits both the shared chapeau saving exception edges (Pattern 48/52) and any applicationGate target edge (Patterns 36/101).",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'No person' / 'he'.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-6-b",
+      "provision": "430(6)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'failure of his employer and a bargaining agent acting on his behalf to agree on any matter relating to his employment' and FR 'défaut, de la part de son employeur et d’un agent négociateur agissant en son nom, de s’entendre sur une question quelconque touchant son emploi' agree.",
+        "frenchAnchor": "b) il cesse de travailler par suite du défaut, de la part de son employeur et d’un agent négociateur agissant en son nom, de s’entendre sur une question quelconque touchant son emploi;"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as 'applicationGate' instead of a branch of s. 430(6)'s 'saving' rule.",
+          "anchor": "the failure of his employer and a bargaining agent acting on his behalf to agree",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Names 'the court determining guilt or imposing punishment' instead of 'No person' / 'he' ('Nul' / 'il').",
+          "anchor": "he stops work as a result of the failure of his employer and a bargaining agent acting on his behalf to agree",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "'sole basis asserted' narrows 'by reason only that' (Pattern 23), 'comes within the exclusion' omits naming s. 430(6)/s. 430, and changes 'a bargaining agent' / 'any matter' to 'the bargaining agent' / 'a matter'.",
+          "anchor": "he stops work as a result of the failure of his employer and a bargaining agent acting on his behalf to agree on any matter relating to his employment;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Replaces 'failure ... to agree' with 'could not agree' and 'a bargaining agent' / 'any matter' with 'the bargaining agent' / 'a matter'.",
+          "anchor": "the failure of his employer and a bargaining agent acting on his behalf to agree on any matter relating to his employment;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(6)(b).",
+          "anchor": "the failure of his employer and a bargaining agent acting on his behalf to agree",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "the failure of his employer and a bargaining agent acting on his behalf to agree",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "overrides=[] omits shared chapeau saving exception edges (Pattern 48/52) or gate edges (Patterns 36/101).",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'No person' / 'he'.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-6-c",
+      "provision": "430(6)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'combination of workmen or employees for their own reasonable protection as workmen or employees' and FR 'une entente d’ouvriers ou d’employés pour leur propre protection raisonnable à titre d’ouvriers ou d’employés' agree.",
+        "frenchAnchor": "c) il cesse de travailler par suite de sa participation à une entente d’ouvriers ou d’employés pour leur propre protection raisonnable à titre d’ouvriers ou d’employés."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as 'applicationGate' instead of a branch of s. 430(6)'s 'saving' rule.",
+          "anchor": "for their own reasonable protection as workmen or employees.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Names 'the court determining guilt or imposing punishment' instead of 'No person' / 'he' ('Nul' / 'il').",
+          "anchor": "he stops work as a result of his taking part in a combination of workmen or employees",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "'sole basis asserted' narrows 'by reason only that' (Pattern 23), 'comes within the exclusion' omits naming s. 430(6)/s. 430, and 'their own reasonable protection' drops 'own'.",
+          "anchor": "for their own reasonable protection as workmen or employees.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Pattern 32/38/89: replaces 'a combination of workmen or employees' ('une entente d’ouvriers ou d’employés') with an unanchored placeholder ('the named collective action') and drops the statutory capacity qualifier 'as workmen or employees' ('à titre d’ouvriers ou d’employés').",
+          "anchor": "taking part in a combination of workmen or employees for their own reasonable protection as workmen or employees.",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(6)(c).",
+          "anchor": "for their own reasonable protection as workmen or employees.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "for their own reasonable protection as workmen or employees.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "overrides=[] omits shared chapeau saving exception edges (Pattern 48/52) or gate edges (Patterns 36/101).",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'No person' / 'he'.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-7",
+      "provision": "430(7)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Two divergences: (1) EN 'attends at' vs FR 'se trouve dans' (FR covers being inside a place, whereas EN 'at' does not); (2) EN 'a dwelling-house or place' vs FR 'un lieu, notamment une maison d’habitation'.",
+        "frenchAnchor": "Nul ne commet un méfait au sens du présent article par le seul fait qu’il se trouve dans un lieu, notamment une maison d’habitation, ou près de ce lieu, ou qu’il s’en approche, aux seules fins d’obtenir ou de communiquer des renseignements."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches the s. 430(7) 'Idem' saving under the s. 430(6) 'Saving' ('Réserve') heading.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Names 'the court determining guilt' whereas the statute addresses 'No person' / 'he' ('Nul' / 'il'), matching linked CC-2-PERSON.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only that he attends at or near or approaches a dwelling-house or place",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Notes 'attends at' vs 'se trouve' without noting the spatial divergence 'at' vs 'dans' ('se trouve dans un lieu'), silently resolves 'a dwelling-house or place' / 'un lieu, notamment une maison d’habitation' as 'dwelling-house or other place', and omits marking s. 2 'dwelling-house' as unencoded.",
+          "anchor": "attends at or near or approaches a dwelling-house or place for the purpose only of obtaining or communicating information.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Pattern 23 narrowing ('The sole asserted basis' vs 'by reason only that' / 'par le seul fait que') and Patterns 24/74 omission of the EN/FR 'attends at' vs 'se trouve dans' and place-taxonomy divergences in the affected condition.",
+          "anchor": "se trouve dans un lieu, notamment une maison d’habitation, ou près de ce lieu, ou qu’il s’en approche, aux seules fins d’obtenir ou de communiquer des renseignements.",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(7).",
+          "anchor": "No person commits mischief within the meaning of this section by reason only",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no computation formula.",
+          "anchor": "No person commits mischief within the meaning of this section by reason only",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Uses an unencoded tautological target ('protection from a mischief finding based solely on the specified information-related presence', targetEncoded=false) instead of targeting the encoded s. 430 mischief rules reached by 'within the meaning of this section' ('au sens du présent article').",
+          "anchor": "No person commits mischief within the meaning of this section by reason only",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'No person' / 'he'. (s. 2 'dwelling-house' is an unencoded external definition gap.)",
+          "anchor": "No person commits mischief within the meaning of this section by reason only",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "rule": "CC-430-8",
+      "provision": "430(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'In this section, computer data has the same meaning as in subsection 342.1(2)' and FR 'Au présent article, données informatiques s’entend au sens du paragraphe 342.1(2)' agree.",
+        "frenchAnchor": "Au présent article, données informatiques s’entend au sens du paragraphe 342.1(2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cross-reference statutory definition for s. 430.",
+          "anchor": "In this section, computer data has the same meaning as in subsection 342.1(2).",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for definitions under docs/rule-shape.md.",
+          "anchor": "computer data has the same meaning as in subsection 342.1(2).",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 430 cross-reference to s. 342.1(2) per the ITA-248-TCG convention.",
+          "anchor": "In this section, computer data has the same meaning as in subsection 342.1(2).",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the 'In this section' scope condition.",
+          "anchor": "In this section, computer data has the same meaning as in subsection 342.1(2).",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 430(8).",
+          "anchor": "computer data has the same meaning as in subsection 342.1(2).",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition with no computation formula.",
+          "anchor": "computer data has the same meaning as in subsection 342.1(2).",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition properly carries overrides=[] per docs/rule-shape.md.",
+          "anchor": "computer data has the same meaning as in subsection 342.1(2).",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links external CC-342.1-2-CDATA from cc-theft-devices-misappropriation.",
+          "anchor": "computer data has the same meaning as in subsection 342.1(2).",
+          "anchorLang": "en"
+        }
+      }
+    }
+  ]
+}

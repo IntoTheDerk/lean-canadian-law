@@ -95,6 +95,17 @@ you took before going further.
    to end: the rule data in tools/rules_pilot.py and the slice
    it renders, Rules/IncomeTaxAct.lean.
 
+### Applicability preflight
+
+Before claiming, establish the applicable law for the target facts and period.
+Follow [the source protocol](law-sources.md). Check both languages of the
+instrument, provisions, definitions, overrides and dependencies against
+the pinned XML. Record the source pair, checking date, applicable interval,
+commencement, repeal, savings and transition evidence in the packet.
+Test both sides of effective boundaries. A repeal placeholder supplies no
+operative rule. An out-of-period rule fails review. Escalate missing or
+conflicting evidence and withhold affected current-law claims until resolved.
+
 ## 3. Claim the block before any encoding
 
 Duplicate work is prevented by claims. Do these before writing
@@ -127,6 +138,8 @@ a single rule, in this order:
    Forty-eight hours with no progress event releases the claim,
    and the block reopens. Post progress on the claim issue as
    you work, so the record shows it.
+6. One person may hold at most two live block claims at a
+   time. A third claim filed while two are live is declined.
 
 ## 4. Count the definition closure, and size the block
 
@@ -223,7 +236,17 @@ actor, statement, conditions, overrides, quote), against the
 full provision, and returns a verdict list: for each field,
 right or wrong, and for each wrong field, what the source says
 instead. It also checks the draft against the golden cases from
-step 5. Apply every correction it sustains, re-render, and have
+step 5. It works through docs/error-patterns.md as a checklist,
+in this order: rule kinds first (a gate is not an exemption, a
+saving is not a condition), definition links in both directions
+(a used term unlinked, and a link no rule uses), override
+edges, formula floors (the local amount-if-any words and the
+Act's general nil-floor section), comparators and the formula's
+own literals against the text, a statement that narrows its own
+conditions, a bilingual divergence recorded instead of silently
+encoded from one language, every cited subsection verified
+against the text, and repeated carve-outs checked in every
+parallel branch. Apply every correction it sustains, re-render, and have
 the corrected rules re-judged by the same separate reader.
 Count the corrections by field; the pull request reports them.
 Derive every number from the verdict list itself: count the
@@ -261,7 +284,7 @@ request:
    claims but the pull request does not show counts as not
    run.
 
-## 9. Registry update and pull request
+## 9. Update the registry and prepare the pull request
 
 1. On your branch, update your block's entry in
    docs/rules-blocks.json: set "status" to "done" (the change
@@ -282,7 +305,7 @@ request:
    "unclaimed" with its own scope. A partial pull request with
    no split registered is a draft, not a landing pull request;
    do not open it as ready for review.
-2. Open the pull request against the main repo using the rules
+2. Prepare the pull request description using the rules
    pull request template (.github/PULL_REQUEST_TEMPLATE/rules.md;
    on the web, append ?template=rules.md to the compare URL; with
    the gh CLI, write the same fields into the body). Fill every
@@ -291,14 +314,52 @@ request:
    corrections by field, golden case results, the checker and
    kernel output lines from step 8, and the definition closure
    size with its named gaps.
-3. Put `Closes #<claim issue number>` in the pull request body
-   so the claim closes when the block lands.
-4. Report to the human: the pull request URL, the counts, the
+3. Check the handoff against current main. Compare the changed
+   files with the scope, regenerate the results JSON, and remove
+   unrelated section or registry changes. Copy the exact claim
+   number and hash. For a whole block use `Closes #N`. For an
+   approved split name the completed child and the unclaimed
+   siblings. Use `Claim issue: #N` and `Closes #N` unless the
+   recorded decision explicitly retains the parent. In that case
+   use `Claim issue: #N` and `References #N` with the decision link
+   and remaining scope. Never close a retained parent by accident.
+
+## 10. Check the submission before opening the pull request
+
+Check each line. If any line fails, fix it and re-run the
+checks in step 8 before opening the pull request.
+
+1. The statement hash is identical in the claim, the pull
+   request body, and the end of the block's registry note.
+2. Every field of the pull request template is filled. A blank
+   field is a review comment waiting to happen.
+3. Every tally is counted from the verdict list and the
+   results file, never written from memory, and the sustained,
+   applied, and not sustained lists add up and agree with each
+   other and with the registry note.
+4. The registry entry is set from the scan outputs pasted in
+   the pull request: status, holder, date, counts, and the
+   comparators, boundary, and properties fields.
+5. The rendered slice ends with its closing section, built
+   into the generator, never appended to the rendered file.
+6. The branch starts from current main and does not build on
+   another unmerged pull request.
+
+## 11. Open or update the pull request
+
+1. Check GitHub for an existing PR on the branch. Update that PR
+   or open one against the main repository with the description
+   from step 9. Confirm the PR URL, base main, head commit, draft
+   state and claim link. A pushed branch alone is unfinished.
+   If checks or evidence are missing, report the exact blocker.
+   After feedback, reply with the new commit, changed evidence
+   and any outstanding items on the existing PR.
+2. Give the human the pull request URL, the counts, the
    corrections the second reading made, and anything you marked
    as a gap. If the maintainers ask for changes, the second
    reading runs again on the changed rules, the same way as
    step 7.
-5. One live pull request per block: a second one opens only if
+3. One live pull request per block: a second one opens only if
    the claim has released, or Steward opens the block after a
    missed feedback window or a recorded stall determination.
    When Steward leaves feedback on your pull request, answer

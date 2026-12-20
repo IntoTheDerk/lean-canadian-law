@@ -1,0 +1,92 @@
+{
+  "reviewer": {
+    "role": "Independent blind second reader",
+    "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+    "date": "2026-12-19",
+    "sourceVersion": "Justice Canada paired Criminal Code XML, laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN/FR point-in-time 2026-07-18; scoped extracts in this directory"
+  },
+  "reviewedExportSha256": "16b59786829dc6053dad4c35eb302b947b26081fe5fbe16eb39578ae631570e4",
+  "sourceHashes": {
+    "EN": "11db492551cfbd22c564c6b3ac7ba9e1958b78045dd426112ebcdb34dcc9f80a",
+    "FR": "4c33f2d8f5976c6af8803b194f6af52b5171bd1f71e67b48903a857b72dd5e49"
+  },
+  "scope": "All 40 rules; every kind, actor, statement, conditions, overrides, quote, and defLinks field checked against both scoped extracts and docs/rule-shape.md.",
+  "findings": [],
+  "notSustained": [
+    "CC-2-VALUABLE-MINERAL is linked from CC-656 and preserves the bilingual source difference.",
+    "CC-321-FALSE-DOCUMENT supplies the s. 657.1(2)(c.1) dependency.",
+    "Sections 657.1 and 657.4 preserve their English/French proceeding-scope difference.",
+    "Sections 657.3(3)(b)-(c) preserve additional cumulative duties without making actual fulfillment of paragraph (a) a condition.",
+    "Evidentiary permission classifications and the bilingual distinctions in s. 658(3)(a)-(b) are supported by the source and rule-shape guide."
+  ],
+  "unresolved": [
+    {
+      "id": "CC-656-kind",
+      "field": "kind",
+      "issue": "Section 656 creates a rebuttable evidentiary presumption; the nine-kind guide does not expressly specify this effect. The current definition classification remains a documented taxonomy limitation, with no legal-effect conclusion or new kind introduced."
+    }
+  ],
+  "correctionHistory": [
+    {
+      "reviewedExportSha256": "0f18373446bff4b6e5e19abd57d057da34704df95f9bda603fd1bc099f38ea3f",
+      "reviewerRole": "Independent blind second reader",
+      "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+      "date": "2026-12-19",
+      "sustainedFindings": 1,
+      "appliedFindings": 1,
+      "notSustainedFindings": 0,
+      "unresolvedFindings": 0,
+      "correctionsByField": {
+        "defLinks": 1
+      },
+      "finding": "Added and linked CC-2-VALUABLE-MINERAL; the section 2 dependency is now represented by its scoped definition record."
+    },
+    {
+      "reviewedExportSha256": "07e457bc478d370459705953c93b3b6195dbeb6a36b1b53af2e07a0ec8e90eb5",
+      "reviewerRole": "Independent blind second reader",
+      "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+      "date": "2026-12-19",
+      "sustainedFindings": 7,
+      "appliedFindings": 7,
+      "notSustainedFindings": 3,
+      "unresolvedFindings": 0,
+      "correctionsByField": {
+        "statement": 4,
+        "conditions": 1,
+        "kind": 8
+      },
+      "recheck": "The final blind reread found no remaining sustained fields; see this receipt's reviewedExportSha256."
+    }
+  ],
+  "tallies": {
+    "finalSustainedFindings": 0,
+    "finalNotSustainedChecks": 5,
+    "finalUnresolvedFindings": 1,
+    "reviewHistorySustainedFindings": 8,
+    "reviewHistoryAppliedFindings": 8,
+    "reviewHistoryNotSustainedFindings": 3,
+    "reviewHistoryUnresolvedFindings": 0,
+    "correctionsByFieldAcrossRounds": {
+      "defLinks": 1,
+      "statement": 4,
+      "conditions": 1,
+      "kind": 8,
+      "actor": 0,
+      "overrides": 0,
+      "quote": 0
+    }
+  },
+  "taxonomyReread": {
+    "reviewer": {
+      "role": "Independent taxonomy reviewer",
+      "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+      "date": "2026-12-19",
+      "sourceVersion": "Justice Canada paired Criminal Code XML, laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; s. 656 EN/FR scoped extracts"
+    },
+    "question": "Best existing RuleKind for s. 656's rebuttable presumption",
+    "finding": "Unresolved taxonomy fit: none of the nine kinds directly describes the presumption; definition and applicationGate are not established by the guide. Retain existing kind with limitation disclosed; no new kind or legal-effect conclusion.",
+    "notChecked": [
+      "Whether the repository should add a presumption/evidentiary-effect rule kind; this requires maintainer machinery decision."
+    ]
+  }
+}

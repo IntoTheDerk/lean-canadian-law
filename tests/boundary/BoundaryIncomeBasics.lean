@@ -13,4 +13,3 @@ theorem boundary_ITA_62_1_1 : amountEq (evalExpr [("paid", ⟨100000, 1⟩), ("n
 -- ITA-63-1 (63(1)): 2 cases
 theorem boundary_ITA_63_1_0 : amountEq (evalExpr [("paid", ⟨0, 1⟩), ("earned", ⟨0, 1⟩), ("annual", ⟨0, 1⟩), ("other", ⟨0, 1⟩)] (rule_ITA_63_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_63_1_1 : amountEq (evalExpr [("paid", ⟨100000, 1⟩), ("earned", ⟨100000, 1⟩), ("annual", ⟨100000, 1⟩), ("other", ⟨100000, 1⟩)] (rule_ITA_63_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-
