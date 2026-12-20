@@ -146,6 +146,7 @@ import CaLaw.Rules.CcIdentityPersonation
 import CaLaw.Rules.CcTrademarksWreck
 import CaLaw.Rules.CcContractIntimidation
 import CaLaw.Rules.CcSecretCommissionsRelatedOffences
+import CaLaw.Rules.CcDangerousOffenders
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CcMischiefGeneral
 import CaLaw.Rules.CcPartXiProtectedPremisesRecording
@@ -269,3 +270,6 @@ import CaLaw.Rules.CcRemediationAgreementsA
 import CaLaw.Rules.CcMineralsBooksProspectus
 
 import CaLaw.Rules.CcTitleReceiptCreditorFareFrauds
+import CaLaw.Rules.CcMailProperty
+import CaLaw.Rules.PropertySentencingGates
+import CaLaw.Rules.CcCriminalInterest

@@ -6,9 +6,10 @@ open CaLaw.Rules CaLaw.Rules.EtaAdminReliefDirectPenalties
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
 
--- ETA-RP-284.1-1 (284.1(1)): 2 cases
+-- ETA-RP-284.1-1 (284.1(1)): 3 cases
 theorem boundary_ETA_RP_284_1_1_0 : amountEq (evalExpr [("actualAmount", ⟨0, 1⟩), ("reportedAmountOrZero", ⟨0, 1⟩)] (rule_ETA_RP_284_1_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_RP_284_1_1_1 : amountEq (evalExpr [("actualAmount", ⟨110000, 1⟩), ("reportedAmountOrZero", ⟨110000, 1⟩)] (rule_ETA_RP_284_1_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ETA_RP_284_1_1_2 : amountEq (evalExpr [("actualAmount", ⟨0, 1⟩), ("reportedAmountOrZero", ⟨110000, 1⟩)] (rule_ETA_RP_284_1_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1000, 1⟩ = true := by decide
 
 -- ETA-RP-284.1-2 (284.1(2)): 2 cases
 theorem boundary_ETA_RP_284_1_2_0 : amountEq (evalExpr [("divisionIITax", ⟨0, 1⟩), ("inputTaxCreditsClaimed", ⟨0, 1⟩)] (rule_ETA_RP_284_1_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

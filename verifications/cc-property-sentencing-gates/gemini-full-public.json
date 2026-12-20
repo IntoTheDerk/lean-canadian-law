@@ -1,0 +1,28 @@
+{
+  "model": "google/gemini-4-neon",
+  "usage": {
+    "prompt_tokens": 24156,
+    "completion_tokens": 5558,
+    "total_tokens": 29714,
+    "cost": 0.155838,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.155838,
+      "upstream_inference_prompt_cost": 0.072468,
+      "upstream_inference_completions_cost": 0.08337
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4257,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "content": "```json\n{\n  \"rules\": [\n    {\n      \"id\": \"CC-334.1-1\",\n      \"verdicts\": {\n        \"kind\": \"correct\",\n        \"actor\": \"correct\",\n        \"statement\": \"correct\",\n        \"conditions\": \"correct\",\n        \"amounts/formula\": \"correct\",\n        \"overrides\": \"correct\",\n        \"defLinks\": \"contestable\",\n        \"quote\": \"correct\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"contestable\",\n          \"reason\": \"The provision refers to 'stolen property' ('tout bien volé'). While 'property' is linked via CC-2-PROP, section 2 also defines 'steal' ('steal means to commit theft' / 'voler: Le fait de commettre un vol'), which is the root verb of 'stolen'.\",\n          \"correction\": \"Add the section 2 definition link for 'steal' (e.g., CC-2-STEAL) if encoded in the slice, or note it as an unencoded definition dependency.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"CC-334.1-2\",\n      \"verdicts\": {\n        \"kind\": \"correct\",\n        \"actor\": \"correct\",\n        \"statement\": \"correct\",\n        \"conditions\": \"correct\",\n        \"amounts/formula\": \"correct\",\n        \"overrides\": \"correct\",\n        \"defLinks\": \"contestable\",\n        \"quote\": \"correct\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"contestable\",\n          \"reason\": \"Subsection 334.1(2) explicitly incorporates the statutory definition of 'essential infrastructure, as defined in subsection 52.1(2)' ('infrastructure essentielle, au sens du paragraphe 52.1(2)'), but defLinks is empty and the unencoded definition dependency is not marked as a gap in the statement.\",\n          \"correction\": \"Link the definition rule for subsection 52.1(2) (e.g., CC-52.1-2) if encoded in the slice, or explicitly note in the statement that the subsection 52.1(2) definition of 'essential infrastructure' is not encoded in this slice.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"CC-346.1\",\n      \"verdicts\": {\n        \"kind\": \"correct\",\n        \"actor\": \"contestable\",\n        \"statement\": \"correct\",\n        \"conditions\": \"correct\",\n        \"amounts/formula\": \"correct\",\n        \"overrides\": \"correct\",\n        \"defLinks\": \"correct\",\n        \"quote\": \"correct\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"actor\",\n          \"severity\": \"contestable\",\n          \"reason\": \"Section 346.1 is drafted in the passive voice ('A sentence imposed on a person ... shall be served consecutively' / 'La peine infligée à une personne ... est purgée consécutivement'). Naming only 'the person serving the sentence for the section 346 offence' omits the sentencing court and correctional authorities who impose and administer the consecutive sentence.\",\n          \"correction\": \"Clarify actor as 'the sentencing court and correctional authorities (and the person serving the sentence for the section 346 offence)' or 'the sentencing court' if the slice convention attributes sentencing mandates to the court.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"CC-348.1\",\n      \"verdicts\": {\n        \"kind\": \"correct\",\n        \"actor\": \"correct\",\n        \"statement\": \"correct\",\n        \"conditions\": \"correct\",\n        \"amounts/formula\": \"correct\",\n        \"overrides\": \"correct\",\n        \"defLinks\": \"wrong\",\n        \"quote\": \"correct\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"wrong\",\n          \"reason\": \"Section 348.1 uses the defined term 'dwelling-house' ('maison d’habitation') three times, which is explicitly defined in section 2 of the Criminal Code, but defLinks only includes CC-2-PERSON and CC-2-PROP and omits the section 2 definition of 'dwelling-house'.\",\n          \"correction\": \"Add the section 2 definition link for 'dwelling-house' (e.g., CC-2-DWELLING or the slice's canonical ID for s. 2 'dwelling-house') to defLinks.\"\n        }\n      ]\n    }\n  ],\n  \"scopeLimitations\": [\n    \"Referenced offence and sentencing provisions outside the supplied official provisions (ss. 52.1(2), 98, 98.1, 279(2), 322, 343, 346, 348, 351, 354, 430, 433–436, and 718.2) were not provided in the packet and could not be independently verified for text or definition closure.\",\n    \"The full text of S.C. 2026, c. 11, ss. 58 and 84 was not included in the OFFICIAL PROVISIONS payload; temporal applicability verification relies on the legislative context summary supplied in the prompt.\",\n    \"The canonical definition rule IDs in the wider slice (e.g., for s. 2 'dwelling-house', s. 2 'steal', and s. 52.1(2) 'essential infrastructure') are not supplied in the packet.\"\n  ]\n}\n```",
+  "finish_reason": "stop"
+}

@@ -1,0 +1,105 @@
+Targeted independent bilingual review for PR #1815, claim #1793. Review only CC-753.3-2 and CC-753-1-B against the pinned English and French source and rule shape. Check all fields, including whether the general venue power retains both places without the out-of-province consent limitation, separately encoded by CC-753.3-2-CONSENT. Check the French prior-conduct annotation is accurate and in the statement only. Return structured verdicts for kind, actor, statement, conditions, amounts/formula, overrides, defLinks and quote, and findings. No case-law claims.
+
+Justice Canada C-46 855cdfc65207a6906c414e09a77d7f93267c5356, PIT 2026-07-18. Corrected export 13a35914213fb9f6bafb1e43165871d28b099b4b0192a6e5718392213aca2bfe.
+
+EN
+
+753(1)(b) (b)that the offence for which the offender has been convicted is a serious personal injury offence described in paragraph (b) of the definition of that expression in section 752 and the offender, by his or her conduct in any sexual matter including that involved in the commission of the offence for which he or she has been convicted, has shown a failure to control his or her sexual impulses and a likelihood of causing injury, pain or other evil to other persons through failure in the future to control his or her sexual impulses.
+
+753.1(2)(b)(ii) (ii)by conduct in any sexual matter including that involved in the commission of the offence for which the offender has been convicted, has shown a likelihood of causing injury, pain or other evil to other persons in the future through similar offences.
+
+753.3 Breach of long-term supervision753.3(1)An offender who, without reasonable excuse, fails or refuses to comply with long-term supervision is guilty of(a)an indictable offence and liable to imprisonment for a term of not more than 10 years; or(b)an offence punishable on summary conviction.Where accused may be tried and punished(2)An accused who is charged with an offence under subsection (1) may be tried and punished by any court having jurisdiction to try that offence in the place where the offence is alleged to have been committed or in the place where the accused is found, is arrested or is in custody, but if the place where the accused is found, is arrested or is in custody is outside the province in which the offence is alleged to have been committed, no proceedings in respect of that offence shall be instituted in that place without the consent of the Attorney General of that province.1997, c. 17, s. 4; 2008, c. 6, s. 462019, c. 25, s. 307
+
+FR
+
+753(1)(b) b)l’infraction commise constitue des sévices graves à la personne, aux termes de l’alinéa b) de la définition de cette expression à l’article 752, et que la conduite antérieure du délinquant dans le domaine sexuel, y compris lors de la perpétration de l’infraction dont il a été déclaré coupable, démontre son incapacité à contrôler ses impulsions sexuelles et laisse prévoir que vraisemblablement il causera à l’avenir de ce fait des sévices ou autres maux à d’autres personnes.
+
+753.1(2)(b)(ii) (ii)soit sa conduite antérieure dans le domaine sexuel, y compris lors de la perpétration de l’infraction dont il a été déclaré coupable, laisse prévoir que vraisemblablement il causera à l’avenir de ce fait des sévices ou autres maux à d’autres personnes.
+
+753.3 Défaut de se conformer à une surveillance de longue durée753.3(1)Le délinquant qui, sans excuse raisonnable, omet ou refuse de se conformer à la surveillance de longue durée à laquelle il est soumis est coupable :a)soit d’un acte criminel passible d’un emprisonnement maximal de dix ans;b)soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.En quel lieu l’accusé peut être jugé et puni(2)Un accusé qui est inculpé d’une infraction aux termes du paragraphe (1) peut être jugé et condamné par tout tribunal ayant juridiction pour juger cette infraction au lieu où l’infraction est présumée avoir été commise, ou au lieu où l’accusé est trouvé, est arrêté ou est sous garde, mais si le lieu où l’accusé est trouvé, est arrêté ou est sous garde est à l’extérieur de la province où l’infraction est présumée avoir été commise, aucune poursuite concernant cette infraction ne devra être engagée en ce lieu sans le consentement du procureur général de cette province.1997, ch. 17, art. 4; 2008, ch. 6, art. 462019, ch. 25, art. 307
+
+Target rules and separately encoded consent context
+
+[
+  {
+    "id": "CC-753-1-B",
+    "provision": "753(1)(b)",
+    "section": "753",
+    "kind": "duty",
+    "actor": "the court",
+    "statement": "The court must find the offender dangerous. The French text refers to prior conduct in sexual matters, including the conduct involved in the offence.",
+    "conditions": [
+      "A Part XXIV application follows filing of the assessment report under 752.1(2).",
+      "The court is satisfied the conviction is for a paragraph (b) serious personal injury offence and conduct in any sexual matter, including the offence, shows both failure to control sexual impulses and likely injury, pain or other evil to others through future failure of control."
+    ],
+    "overrides": [],
+    "quote": "that the offence for which the offender has been convicted is a serious personal injury offence described in paragraph (b) of the definition of that expression in section 752 and the offender, by his or her conduct in any sexual matter including that involved in the commission of the offence for which he or she has been convicted, has shown a failure to control his or her sexual impulses and a likelihood of causing injury, pain or other evil to other persons through failure in the future to control his or her sexual impulses.",
+    "defLinks": [
+      "CC-752-COURT",
+      "CC-2-OFFENDER",
+      "CC-752-SERIOUS",
+      "CC-2-PERSON"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-753.1-2-B-II",
+    "provision": "753.1(2)(b)(ii)",
+    "section": "753.1",
+    "kind": "duty",
+    "actor": "the court",
+    "statement": "The court must be satisfied there is a substantial risk of reoffending.",
+    "conditions": [
+      "Conviction of a listed offence or serious sexual conduct in another offence of conviction. The exact alternatives are the offender has been convicted of an offence under section 151 (sexual interference),152 (invitation to sexual touching or exposure), 153 (sexual exploitation), 153.1 (sexual exploitation of person with disability), 163.1 (child sexual abuse and exploitation material), 170 (parent or guardian procuring sexual activity), 171 (householder permitting sexual activity), 171.1 (making sexually explicit material available to child), 172.1 (luring a child) or 172.2 (agreement or arrangement — sexual offence against child), subsection 173(2) (exposure) or section 271 (sexual assault), 272 (sexual assault with a weapon), 273 (aggravated sexual assault) or 279.011 (trafficking — person under 18 years) or subsection 279.02(2) (material benefit — trafficking of person under 18 years), 279.03(2) (withholding or destroying documents — trafficking of person under 18 years), 286.1(2) (obtaining sexual services for consideration from person under 18 years), 286.2(2) (material benefit from sexual services provided by person under 18 years) or 286.3(2) (procuring — person under 18 years), or has engaged in serious conduct of a sexual nature in the commission of another offence of which the offender has been convicted; and",
+      "Conduct in any sexual matter, including the offence, shows likely future injury, pain or other evil to others through similar offences. The French text says de ce fait without expressly specifying similar offences."
+    ],
+    "overrides": [],
+    "quote": "by conduct in any sexual matter including that involved in the commission of the offence for which the offender has been convicted, has shown a likelihood of causing injury, pain or other evil to other persons in the future through similar offences.",
+    "defLinks": [
+      "CC-752-COURT",
+      "CC-2-OFFENDER",
+      "CC-2-PERSON"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-753.3-2",
+    "provision": "753.3(2)",
+    "section": "753.3",
+    "kind": "power",
+    "actor": "a court with jurisdiction to try the breach",
+    "statement": "Try and punish in the place of alleged commission or where the accused is found, arrested or in custody.",
+    "conditions": [
+      "The accused is charged under 753.3(1)."
+    ],
+    "overrides": [],
+    "quote": "An accused who is charged with an offence under subsection (1) may be tried and punished by any court having jurisdiction to try that offence in the place where the offence is alleged to have been committed or in the place where the accused is found, is arrested or is in custody, but if the place where the accused is found, is arrested or is in custody is outside the province in which the offence is alleged to have been committed, no proceedings in respect of that offence shall be instituted in that place without the consent of the Attorney General of that province.",
+    "defLinks": [
+      "CC-752-SUPERVISION"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-753.3-2-CONSENT",
+    "provision": "753.3(2)",
+    "section": "753.3",
+    "kind": "prohibition",
+    "actor": "the person instituting proceedings",
+    "statement": "Proceedings in that other place cannot begin without the consent of the Attorney General of that province.",
+    "conditions": [
+      "The accused is charged under 753.3(1).",
+      "The place of discovery, arrest or custody lies outside the province of alleged commission."
+    ],
+    "overrides": [],
+    "quote": "no proceedings in respect of that offence shall be instituted in that place without the consent of the Attorney General of that province.",
+    "defLinks": [
+      "CC-2-AG",
+      "CC-752-SUPERVISION"
+    ],
+    "amounts": [],
+    "formula": null
+  }
+]
