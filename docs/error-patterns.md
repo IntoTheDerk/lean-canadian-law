@@ -596,6 +596,34 @@ time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
 
+### 107. Conjunctive statutory nexus omitted on a typed formula variable
+
+A rule compresses a multi-limb offset or formula component in
+`statement` and `conditions` to one limb—for example, retaining only
+the second subparagraph `(ii)` while dropping a threshold status
+condition and subparagraph `(i)`'s nexus requirement—leaving the
+rule's typed formula variable wider than the enacted statutory amount.
+Because the formula expression (`excess`, `add`, `sub`) and variable
+names remain syntactically valid and the rule's verbatim `quote` and
+`defLinks` sit on the parent subsection, Layer 0 quote checks and
+Layer 1 accounting/comparator checks pass with zero flags. Instance:
+Income Tax Act s. 74.4(2)(g)(i) (`ITA-74.4-2` in
+`ita-anti-avoidance`, Finding #566, fixed in PR #573), where
+`statement` compressed paragraph `(g)` (FR `s. 74.4(2)b)(iii)`) to
+`"taxable dividends included in the designated person's split income"`,
+omitting both `"where the designated person is a specified individual
+in relation to the year"` (`"lorsque la personne désignée est un
+particulier déterminé pour l’année"`) and subparagraph `(g)(i)`'s
+requirement that the dividends `"can reasonably be considered to be part
+of the benefit sought to be conferred"` (`"(A) il est raisonnable de
+considérer qu’ils font partie de l’avantage que l’on cherche à conférer"`),
+while subtracting `splitIncomeDividends` in `excess(...)`. Check: no
+complete mechanical form; the second reading checks every typed formula
+input variable's prose description and `conditions` against each
+conjunctive subparagraph and status condition in both English and
+French statutory texts.
+
+
 ### 36. Conditional definition or deeming rules leaving `conditions` empty
 
 A rule classified as `kind = definition` (including statutory deeming
@@ -628,6 +656,7 @@ verify that every statutory prerequisite, temporal bound, actor
 disjunction, purpose test, and scope limit is explicitly recorded in
 `conditions`.
 
+
 ### 37. A time-indexed proportional deeming flattened into an aggregate statement
 
 A rule paraphrases a statutory look-through or attribution deeming as a
@@ -654,7 +683,6 @@ that includes that time” retain the same temporal anchor throughout the
 calculation.
 
 ### 38. A numeric eligibility threshold omitted from a typed rule's amounts
-
 A typed rule preserves the calculation operator but omits a numeric
 threshold that limits when the calculation applies, so the recorded rule
 can be applied without the statutory eligibility floor. Instance: Income
@@ -742,6 +770,18 @@ lettered or numbered statutory branches, compare the branch connector in
 the rule against both official language texts; preserve disjunction,
 conjunction, and additive operators explicitly rather than inferring an
 operator from labels or prose such as “total of”.
+
+
+### 30. A statutory party omitted from a rule's operative summary
+
+A rule's `statement` or condition omitted a person expressly included
+in the provision's operative clause, even though the rule's `quote`
+preserved that person. Instance: BIA s. 81.1(1), `BIA-81.1-1`,
+omitted the purchaser's agent or mandatary as a permitted delivery
+recipient and as a person required to release the goods. Check: no
+complete mechanical form; compare each operative participant and
+recipient in the statement and conditions against the cited statutory
+text, including the rule's quote as an internal cross-check.
 
 ## Rules layer patterns (from confirmed findings)
 
@@ -972,7 +1012,23 @@ subparagraph or clause of a summarized provision against both English and
 French XML for branch-specific "but only where" / "mais seulement dans le
 cas où" provisos and preserve their exact subparagraph scope.
 
-### 51. Anaphoric shorthand flips a statutory connective across parallel limbs
+### 51. A formula amount conflated with the tax deduction that uses it
+
+A rule describes a statutory formula input as the amount of tax deducted,
+instead of preserving the statute's condition that a deduction was made and
+the distinct amount determined by the formula in respect of that deduction.
+This can substitute a rate-adjusted tax amount for the underlying income or
+other base. Instance: Income Tax Act s. 123.4(1)(a)(ii) (`ITA-123.4-1A`,
+Finding #492, fixed in PR #496): the pre-fix statement said "any amount
+deducted under subsection 125.1(2) as determined by the formula", conflating
+the deduction (general rate reduction percentage × (A − B)) with the amount
+determined by the formula (A − B). Check: no complete mechanical form. For
+each statutory rule that refers to an amount determined by a formula in
+respect of a deduction, compare the condition and formula result separately
+against both official English and French texts; verify that a tax deduction
+is not substituted for its underlying formula amount.
+
+### 52. Anaphoric shorthand flips a statutory connective across parallel limbs
 
 A rule's `statement` replaces a later paragraph's spelled-out limbs
 with an anaphoric shorthand (`"believe so"`, `"otherwise"`, `"the
@@ -1833,6 +1889,20 @@ definition-level granularity; the second reading must verify every
 `"without ..."` / `"compte non tenu de ..."` counterfactual in prose
 `statement` and `conditions` against both official English and French
 texts.
+
+### 41. A statutory application list replaced by an incomplete shorthand
+
+A rule's statement summarized a closed list of statutory applications
+without carrying every application named in the text. Instance:
+Income Tax Act s. 125(7), definition of Canadian-controlled private
+corporation, paragraph (d), omitted the application to subsection
+125(1) and paragraphs 87(2)(vv) and (ww), including their application
+under paragraph 88(1)(e.2), using "in the stated applications" instead.
+Check: for a provision that enumerates the applications of a definition,
+compare every listed application and qualification in both official
+language texts with the rule statement; a summary must not silently
+narrow the set. There is no complete mechanical check; second reading
+against the enacted text catches it.
 
 ### 101. Application gate omitting its subjectTo edge to the gated rule
 
