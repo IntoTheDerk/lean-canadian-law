@@ -1,0 +1,380 @@
+{
+  "run": {
+    "role": "Layer 5 adversarial lawyer-agent; third-family review of quoted prior-run disagreements",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna",
+    "date": "2026-12-16",
+    "block": "ita-non-refundable-credits",
+    "targetJurisdiction": "Federal (Canada)",
+    "drafterFamily": "Anthropic Claude Sonnet 5.5 (claude-sonnet-5-5), per docs/rules-blocks.json",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Income Tax Act (I-3.3), src-data/laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; registry consolidation date 2026-10-30; XML pit-date 2026-06-18, current-date 2026-10-29; English SHA-256 3d5e4fc578c3784e0fc3793c8ad483258d68db528f3954c89fd68365de11bfec; French SHA-256 ee681d8b267f8a4d0c42d2fb6d5d5991b847a50844096e5b8fc21c8d9b328b9d",
+    "packetPath": "tools/rules_ita-non-refundable-credits.py; results/ita-non-refundable-credits-rules.json; src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml; docs/error-patterns.md; docs/rule-shape.md"
+  },
+  "scope": {
+    "reviewType": "pattern-directed adversarial sample, not a full 194-rule/eight-field recertification",
+    "rulesInspected": [
+      "ITA-118.02-3",
+      "ITA-118.04-5",
+      "ITA-118.05-4",
+      "ITA-118.06-1",
+      "ITA-118.07-1-SERV",
+      "ITA-118.1-13.2-A",
+      "ITA-118.1-13.2-B2",
+      "ITA-118.1-16",
+      "ITA-118.1-17",
+      "ITA-118.1-1-TECO",
+      "ITA-118.2-2-L8",
+      "ITA-118.2-2-Q",
+      "ITA-118.2-2-B1-DEATH",
+      "ITA-118.91-B1",
+      "ITA-118.94",
+      "ITA-118.95-A"
+    ],
+    "fieldsInspected": "Pattern-directed fields listed under verdicts; this artifact does not claim every field of every rule was independently verified.",
+    "patternCoverage": "Patterns 17, 22, 24, 41, 52, 66 and 93 were applied to targeted rules. Structural patterns 1-12 are outside this rule-encoding sample. The full 1-98 pattern-by-pattern block-wide audit remains incomplete."
+  },
+  "mechanicalPrepass": {
+    "checkGolden": "PASS: python3 tools/check_golden.py --committed-only; committed expectations reproduced.",
+    "checkCounts": "PASS: python3 tools/check_counts.py; counts agree with recountable CSVs.",
+    "blockChecker": "PASS: 194 rules, 135 definitions, 134 override edges (62 resolved, 72 unencoded), 39 combination theorems; quote, override-word, section, defLink, formula and condition checks pass.",
+    "accounting": "FINDINGS: 194 rules, 102 unaccounted items (99 D1, 3 T1). Existing Dec 10 artifact recorded 101; current scan differs and the changed flags need reconciliation.",
+    "comparators": "FINDINGS: 53 formula rules, 28 unaccounted items (18 FR C1, 9 EN C1, 1 EN C2). Existing Dec 10 artifact recorded 29; current flags differ and need reconciliation.",
+    "boundary": "GENERATED TO /tmp: 1,082 theorem cases over 53 formula rules; five comparator-discrimination notes (two suite gaps and three excess flips value-inert). The committed BoundaryNonRefundableCredits.lean is the current suite after commit 6842f5a8; it was not yet compiled in this run.",
+    "lean": "Targeted lake env lean checks were queued behind LeanLawBar's single shared build slot and had not returned at report time. No full lake build was started."
+  },
+  "verdicts": [
+    {
+      "rule": "ITA-118.1-13.2-A",
+      "fields": {
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement says no nil floor applies, but ITA s. 257 applies to negative amounts calculated by algebraic formula unless specifically otherwise provided. The provision reduces fair market value by a calculated amount, with no local positive-or-negative carve-out.",
+          "anchor": {
+            "EN": "the fair market value of the particular property is deemed to be reduced by an amount equal to the fair market value of the non-qualifying security acquired by the qualified donee",
+            "FR": "la juste valeur marchande du bien donné est réputée être réduite d’une somme égale à la juste valeur marchande du titre non admissible acquis par le donataire reconnu",
+            "ITA-257-EN": "if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil",
+            "ITA-257-FR": "qui, une fois calculé, est négatif doit être considéré comme égal à zéro"
+          }
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "Expr.sub can return a negative result; the general s. 257 nil floor is not represented. The same subtraction must be checked in the formula semantics, not only described in prose.",
+          "anchor": {
+            "EN": "where an amount or a number is required under this Act to be determined or calculated by or in accordance with an algebraic formula",
+            "FR": "tout montant ou nombre dont la présente loi prévoit le calcul selon une formule algébrique"
+          }
+        }
+      },
+      "pattern": 22
+    },
+    {
+      "rule": "ITA-118.1-16",
+      "fields": {
+        "formula": {
+          "verdict": "wrong",
+          "reason": "The rule encodes the fair-market-value reduction as bare Expr.sub. ITA s. 257 deems a negative amount calculated by algebraic formula to be nil; no local positive-or-negative exception appears in s. 118.1(16).",
+          "anchor": {
+            "EN": "the fair market value of the gift is deemed to be that value otherwise determined minus the total of all amounts",
+            "FR": "la juste valeur marchande du don est réputée égale à cette valeur déterminée par ailleurs diminuée du total des montants",
+            "ITA-257-EN": "if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil",
+            "ITA-257-FR": "qui, une fois calculé, est négatif doit être considéré comme égal à zéro"
+          }
+        }
+      },
+      "pattern": 22
+    },
+    {
+      "rule": "ITA-118.1-17",
+      "fields": {
+        "formula": {
+          "verdict": "wrong",
+          "reason": "The rule encodes the ordered fair-market-value reduction as bare Expr.sub. ITA s. 257 supplies the nil floor for a negative amount calculated by algebraic formula; s. 118.1(17) has no local positive-or-negative exception.",
+          "anchor": {
+            "EN": "is deemed to be that value otherwise determined minus any portion of it that has been applied under that subsection",
+            "FR": "est réputée égale à cette valeur déterminée par ailleurs diminuée de la partie de cette valeur qui a été appliquée",
+            "ITA-257-EN": "if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil",
+            "ITA-257-FR": "qui, une fois calculé, est négatif doit être considéré comme égal à zéro"
+          }
+        }
+      },
+      "pattern": 22
+    },
+    {
+      "rule": "ITA-118.2-2-L8",
+      "fields": {
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule uses the defined relationship class but has no encoded link and does not name the external s. 251(2) definition as a gap. This is an external-definition gap; it cannot be resolved to an absent in-slice rule.",
+          "anchor": {
+            "EN-118.2": "a person related to the individual",
+            "FR-118.2": "une personne qui lui est liée",
+            "EN-251": "related persons",
+            "FR-251": "sont des personnes liées ou des personnes liées entre elles"
+          }
+        }
+      },
+      "gapCalls": ["ITA s. 251(2), definition of related persons, is outside this slice and should be named as a gap."] ,
+      "pattern": 17
+    },
+    {
+      "rule": "ITA-118.2-2-Q",
+      "fields": {
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule uses the defined term private health services plan but has no in-slice definition link and does not name the external s. 248(1) definition as a gap.",
+          "anchor": {
+            "EN-118.2": "under a private health services plan",
+            "FR-118.2": "à un régime privé d’assurance-maladie",
+            "EN-248": "private health services plan means (a) a contract of insurance in respect of hospital expenses, medical expenses or any combination of such expenses",
+            "FR-248": "régime privé d’assurance-maladie Contrat d’assurance pour frais d’hospitalisation, frais médicaux, ou les deux, régime d’assurance-maladie"
+          }
+        }
+      },
+      "gapCalls": ["ITA s. 248(1), definition of private health services plan, is outside this slice and should be named as a gap."],
+      "pattern": 17
+    },
+    {
+      "rule": "ITA-118.02-3",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The subsection contains both an aggregate prohibition and a separate discretionary Minister power. The single prohibition rule collapses two norms.",
+          "anchor": {
+            "EN": "the total of all amounts so deductible shall not exceed the maximum amount",
+            "FR": "le total des sommes ainsi déductibles ne peut dépasser le maximum",
+            "EN-power": "the Minister may fix the portions",
+            "FR-power": "le ministre peut faire cette répartition"
+          }
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor field names only the individuals subject to the cap and omits the Minister who holds the separate statutory power.",
+          "anchor": {
+            "EN": "the Minister may fix the portions",
+            "FR": "le ministre peut faire cette répartition"
+          }
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The Minister's discretionary power is listed as a condition of the aggregate cap, although the statute states it as a separate norm triggered by disagreement.",
+          "anchor": {
+            "EN": "if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions",
+            "FR": "Si ces particuliers ne s’entendent pas sur la répartition de ce maximum entre eux, le ministre peut faire cette répartition"
+          }
+        }
+      },
+      "pattern": 93
+    },
+    {
+      "rule": "ITA-118.04-5",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The subsection combines the aggregate prohibition with the Minister's separate discretionary power in one prohibition rule.",
+          "anchor": {
+            "EN": "the total of all amounts so deductible shall not exceed the maximum amount",
+            "FR": "le total des sommes ainsi déductibles ne peut dépasser le maximum",
+            "EN-power": "the Minister may fix the portions",
+            "FR-power": "le ministre peut faire cette répartition"
+          }
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor list omits the Minister as the holder of the discretionary portion-setting power.",
+          "anchor": {"EN": "the Minister may fix the portions", "FR": "le ministre peut faire cette répartition"}
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition list makes the Minister's distinct power part of the prohibition's conditions.",
+          "anchor": {"EN": "if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions", "FR": "Si ces particuliers ne s’entendent pas sur la répartition de ce maximum entre eux, le ministre peut faire cette répartition"}
+        }
+      },
+      "pattern": 93
+    },
+    {
+      "rule": "ITA-118.05-4",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The subsection combines the aggregate prohibition with the Minister's separate discretionary power in one prohibition rule.",
+          "anchor": {
+            "EN": "the total of all amounts so deductible shall not exceed the maximum amount",
+            "FR": "le total des sommes ainsi déductibles ne peut dépasser le maximum",
+            "EN-power": "the Minister may fix the portions",
+            "FR-power": "le ministre peut faire cette répartition"
+          }
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor list omits the Minister as the holder of the discretionary portion-setting power.",
+          "anchor": {"EN": "the Minister may fix the portions", "FR": "le ministre peut faire cette répartition"}
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition list makes the Minister's distinct power part of the prohibition's conditions.",
+          "anchor": {"EN": "if the individuals cannot agree as to what portion of the amount each can so deduct, the Minister may fix the portions", "FR": "Si ces particuliers ne s’entendent pas sur la répartition de ce maximum entre eux, le ministre peut faire cette répartition"}
+        }
+      },
+      "pattern": 93
+    },
+    {
+      "rule": "ITA-118.06-1",
+      "fields": {
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list omits the chapeau's requirement that services be provided by the individual in the individual's capacity as a volunteer firefighter to a fire department. That actor/service relationship appears in the quote and statement but not in conditions.",
+          "anchor": {
+            "EN": "services provided by an individual in the individual’s capacity as a volunteer firefighter to a fire department",
+            "FR": "s’entend des services fournis par un particulier en sa qualité de pompier volontaire auprès d’un service d’incendie"
+          }
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "The department-level condition in English and the service-level French exclusion are expressly recorded in the statement. English is the narrower exclusion; the divergence is not silent."
+      },
+      "pattern": 32
+    },
+    {
+      "rule": "ITA-118.07-1-SERV",
+      "fields": {
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions omit the chapeau's scope that the service is other than eligible volunteer firefighting service and is provided by an individual as a volunteer to an eligible search and rescue organization.",
+          "anchor": {
+            "EN": "services, other than eligible volunteer firefighting services, provided by an individual in the individual’s capacity as a volunteer to an eligible search and rescue organization",
+            "FR": "services admissibles de volontaire en recherche et sauvetage Services, sauf les services admissibles de pompier volontaire, fournis par un particulier en sa qualité de volontaire auprès d’un organisme admissible de recherche et sauvetage"
+          }
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "The rule statement records the EN/FR exclusion difference; the English formulation is narrower. This is not an unrecorded Pattern 24 divergence."
+      },
+      "pattern": 32
+    },
+    {
+      "rule": "ITA-118.1-1-TECO",
+      "fields": {
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition delegates the trust and death branches to the total-charitable-gifts definition, but the ecological-gifts provision has distinct trust/death tests, including the 10-year period and the property held by the trust at death. The delegated branch therefore does not preserve this definition's statutory scope.",
+          "anchor": {
+            "EN-death-year": "the particular year is the taxation year in which the individual dies or the preceding taxation year",
+            "FR-death-year": "l’année donnée est l’année d’imposition du décès du particulier ou l’année d’imposition précédente",
+            "EN-held-property": "the subject of the gift is property that is held by the trust at the time of the individual’s death",
+            "FR-held-property": "l’objet du don est un bien donné détenu par la succession au moment du décès du particulier"
+          }
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN says held by the trust; FR says held by the estate. The common scope cannot be resolved without the trust/estate context and is escalated."
+      },
+      "pattern": 66
+    },
+    {
+      "rule": "ITA-118.2-2-B1-DEATH",
+      "fields": {
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The death branch imports all conditions of sibling rule ITA-118.2-2-B1, including the condition that the individual does not die in the year, then separately requires death in the year. These are contradictory branch conditions.",
+          "anchor": {
+            "EN": "to the extent that the total of amounts so paid does not exceed $10,000 (or $20,000 if the individual dies in the year)",
+            "FR": "dans la mesure où le total des sommes payées ne dépasse pas 10 000 $ (ou 20 000 $ en cas de décès du particulier dans l’année)"
+          }
+        }
+      },
+      "pattern": 66
+    },
+    {
+      "rule": "ITA-118.91-B1",
+      "fields": {
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The text deems the relevant residence period to be the whole taxation year, but no deeming edge is recorded. The sole range edge is marked unencoded even though it covers encoded rules in the slice, including ss. 118.02, 118.04, 118.05, 118.06, 118.07, 118.1, 118.2 and 118.3.",
+          "anchor": {
+            "EN": "computed as though that period or those periods were the whole taxation year",
+            "FR": "calculées comme si cette période ou ces périodes constituaient l’année d’imposition entière",
+            "EN-range": "sections 118.01 to 118.2",
+            "FR-range": "articles 118.01 à 118.2"
+          }
+        }
+      },
+      "pattern": [15, 52]
+    },
+    {
+      "rule": "ITA-118.94",
+      "fields": {
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The range edge for sections 118 to 118.07 and 118.2 is unencoded, although numerous provisions in those ranges are encoded in this block; it leaves the gate without resolved edges to those encoded targets.",
+          "anchor": {"EN": "Sections 118 to 118.07 and 118.2, subsections 118.3(2) and (3) and sections 118.8 and 118.9 do not apply", "FR": "Les articles 118 à 118.07 et 118.2, les paragraphes 118.3(2) et (3) et les articles 118.8 et 118.9 ne s’appliquent pas"}
+        }
+      },
+      "pattern": 52
+    },
+    {
+      "rule": "ITA-118.95-A",
+      "fields": {
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The range edge for sections 118.01 to 118.2 is unencoded, although many provisions within that range are encoded in this block; individual targets are omitted from the override neighbourhood.",
+          "anchor": {"EN": "any of subsections 118(3) and (10) and sections 118.01 to 118.2, 118.5, 118.62 and 118.7", "FR": "articles 118.01 à 118.2, 118.5, 118.62 et 118.7"}
+        }
+      },
+      "pattern": 52
+    }
+  ],
+  "priorRunAdjudication": {
+    "runsCompared": [
+      "google-gemini-2026-12-10",
+      "google-gemini-4-hydrogen-2026-12-10"
+    ],
+    "disagreeingFieldVerdicts": 183,
+    "bothSidesHaveQuotedAnchors": 16,
+    "adjudication": "The quoted records often raise different, non-exclusive defects on the same field, so the competing anchors were not treated as mutually exclusive. Where one record says ok with no statutory anchor, the evidence-only rule prevents a merits choice. The most consequential old s. 257 formula disputes concern a draft that was changed in commit 6842f5a8 on 2026-12-11; this run re-read current rules and reports only current defects. The remaining unilateral-anchor disagreements are retained as unresolved rather than rubber-stamped.",
+    "bothSidesAnchored": [
+      "ITA-118-11.statement",
+      "ITA-118-11-2025.statement",
+      "ITA-118.02-4.actor",
+      "ITA-118.06-1.conditions",
+      "ITA-118.07-1-SERV.conditions",
+      "ITA-118.2-2.1.actor",
+      "ITA-118.2-2.2.actor",
+      "ITA-118.2-2.21.actor",
+      "ITA-118.2-3A.actor",
+      "ITA-118.2-4.actor",
+      "ITA-118.3-1.1.actor",
+      "ITA-118.3-1.2.actor",
+      "ITA-118.1-1-TECO.conditions",
+      "ITA-118.1-2.1.actor",
+      "ITA-118.1-5.2.conditions",
+      "ITA-118.91-B1.overrides"
+    ],
+    "unresolvedDisagreements": "167 fields had only one side supplying an anchor; their competing conclusions are not adjudicated in this pass because the required opposing quoted evidence is absent. On the 16 doubly anchored fields, underlying distinct issues are retained where both quotations support them; actor-convention disputes remain unresolved where the quoted provision does not name an actor."
+  },
+  "gapCalls": [
+    {"what": "The definition of related persons used by ITA-118.2-2-L8", "where": "ITA s. 251(2), outside this block", "fieldsLimited": ["defLinks", "conditions"]},
+    {"what": "The definition of private health services plan used by ITA-118.2-2-Q", "where": "ITA s. 248(1), outside this block", "fieldsLimited": ["defLinks", "conditions"]},
+    {"what": "EN/FR referent difference in the ecological-gift trust property test", "where": "ITA s. 118.1(1), with the trust/estate rules and application context", "fieldsLimited": ["conditions", "bilingual"]}
+  ],
+  "escalations": [
+    {
+      "question": "Does s. 118.1(1)(c)(ii)(C) mean property held by the trust (EN) or by the estate (FR), and how does that affect the eligible ecological-gift branch?",
+      "readingA": {"basis": "EN: ‘property that is held by the trust at the time of the individual’s death’"},
+      "readingB": {"basis": "FR: ‘un bien détenu par la succession au moment du décès du particulier’"},
+      "whatTurnsOnIt": "Which post-death ecological gifts enter total ecological gifts under ITA-118.1-1-TECO."
+    }
+  ],
+  "guidanceNotes": [],
+  "notChecked": [
+    "French version (full per-rule Daoust reconciliation remains incomplete)",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date",
+    "full per-field audit of every rule and every error pattern"
+  ]
+}

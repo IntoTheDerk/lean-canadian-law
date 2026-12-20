@@ -57,4 +57,3 @@ theorem boundary_BIA_66_31_1_a_1 : amountEq (evalExpr [("paymentAmount", ⟨1000
 -- BIA-66.32-2 (66.32(2)): 2 cases
 theorem boundary_BIA_66_32_2_0 : amountEq (evalExpr [("creditorClaim", ⟨0, 1⟩), ("dividendsReceived", ⟨0, 1⟩)] (rule_BIA_66_32_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_BIA_66_32_2_1 : amountEq (evalExpr [("creditorClaim", ⟨100000, 1⟩), ("dividendsReceived", ⟨100000, 1⟩)] (rule_BIA_66_32_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

@@ -1,0 +1,90 @@
+{
+  "block": "ita-registered-plans",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-c7efa553",
+  "layer": "adversarial",
+  "status": "blocked-preflight",
+  "who": "lawyer agent, OpenAI Codex (GPT-6), adversarial Layer 5 run",
+  "modelFamily": "OpenAI Codex",
+  "modelVersion": "GPT-6",
+  "date": "2026-12-15",
+  "sourceVersion": "Income Tax Act (I-3.3), consolidation 2026-10-30; lims:pit-date 2026-06-18; lims:current-date 2026-10-29; src-data/laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French",
+  "packet": {
+    "english": "src-data/laws-lois-xml/eng/acts/I-3.3.xml",
+    "french": "src-data/laws-lois-xml/fra/lois/I-3.3.xml",
+    "rules": "results/ita-registered-plans-rules.json",
+    "ruleShape": "docs/rule-shape.md",
+    "errorPatterns": "docs/error-patterns.md"
+  },
+  "jurisdictionalIntersections": "Potential securities-law intersection through qualified-investment and designated-stock-exchange terms. No CBCA or provincial Securities Act text was reviewed because the run stopped at preflight.",
+  "scope": {
+    "plannedRules": 400,
+    "rulesJudged": 0,
+    "fieldsJudged": 0,
+    "patternLibraryEntries": 94,
+    "patternChecksCompleted": 0,
+    "reason": "The mandatory mechanical pre-pass found unaccounted accounting items. docs/lawyer-agent.md requires judgment to stop and the items to be returned before escalation."
+  },
+  "mechanicalLayers": {
+    "golden": {
+      "command": "python3 tools/check_golden.py ita-registered-plans",
+      "result": "passed",
+      "output": "GOLDEN CHECK PASSED: every golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py ita-registered-plans",
+      "result": "passed",
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/ita-registered-plans-rules.json --xml src-data/laws-lois-xml/eng/acts/I-3.3.xml",
+      "result": "blocked",
+      "rawUnaccountedCount": 648,
+      "countsByCheckAndField": {
+        "defLinks/D1": 624,
+        "overrides/T1": 14,
+        "amounts/N1": 9,
+        "formula/T4": 1
+      },
+      "priorRecordedCount": 647,
+      "priorArtifact": "verifications/ita-registered-plans/google-gemini-2026-12-10.json",
+      "unreconciledDelta": 1,
+      "note": "The earlier record says 647 raw flags were adjudicated, but does not reconcile the additional raw item in this run. No accounting flags were newly adjudicated here."
+    },
+    "comparators": {
+      "command": "python3 tools/comparators.py --rules results/ita-registered-plans-rules.json --xml-en src-data/laws-lois-xml/eng/acts/I-3.3.xml --xml-fr src-data/laws-lois-xml/fra/lois/I-3.3.xml",
+      "result": "not-adjudicated-after-preflight-stop",
+      "formulaRules": 60,
+      "rawFlagCount": 4,
+      "flags": [
+        {"rule": "ITA-146-1-RDL", "language": "en", "check": "C3", "evidence": "unexcepted algebraic formula governed by a general statutory nil floor; formula top operation is bare subtraction"},
+        {"rule": "ITA-146-1-RDL", "language": "fr", "check": "C3", "evidence": "unexcepted algebraic formula governed by a general statutory nil floor; formula top operation is bare subtraction"},
+        {"rule": "ITA-207.01-1-EFA-A", "language": "en", "check": "C2", "evidence": "amount 8000 attached to a cap phrase but not used as a cap by the encoded formula"},
+        {"rule": "ITA-207.01-1-EFA-A", "language": "fr", "check": "C2", "evidence": "amount 8000 attached to a cap phrase but not used as a cap by the encoded formula"}
+      ]
+    },
+    "boundary": {
+      "command": "python3 tools/boundary.py --rules results/ita-registered-plans-rules.json --module CaLaw.Rules.RegisteredPlans --out tests/boundary/BoundaryRegisteredPlans.lean --open CaLaw.Rules.RegisteredPlans",
+      "result": "generated-not-evaluated-in-this-run",
+      "theorems": 120,
+      "formulaRules": 60,
+      "note": "Existing registry says the suite passes; no Lean command was run after generation because the mechanical pre-pass stopped the review."
+    },
+    "lakeBuild": "not-run-after-preflight-stop"
+  },
+  "verdicts": [],
+  "escalations": [],
+  "gapCalls": [],
+  "guidanceNotes": [],
+  "disagreementsWithPriorRuns": "Not adjudicated: field judgment was blocked at the mechanical pre-pass.",
+  "notChecked": [
+    "French version: XML source pair identified, but no field-by-field bilingual pass completed",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date",
+    "all 94 error-pattern checks: not completed",
+    "all rule fields: not judged",
+    "full lake build and boundary Lean evaluation: not run"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "gen-1797757364-EvRJNcAnNazp9HKGSfdz",
+  "object": "chat.completion",
+  "created": 1797757364,
+  "model": "google/gemini-4-neon",
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "STOP",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"rules\": [\n    {\n      \"id\": \"CC-561-3-a-FR\",\n      \"verdicts\": {\n        \"kind\": \"ok\",\n        \"actor\": \"ok\",\n        \"statement\": \"ok\",\n        \"conditions\": \"ok\",\n        \"amounts/formula\": \"ok\",\n        \"overrides\": \"ok\",\n        \"defLinks\": \"ok\",\n        \"quote\": \"ok\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"kind\",\n          \"severity\": \"note\",\n          \"reason\": \"The French chapeau of s. 561(3) uses 'peut' ('qui, sur réception de cet avis, peut : a) ... appeler le prévenu à faire son nouveau choix'), which supports 'permission' for this French-scoped record in contrast to the English 'shall' ('duty'). Because a justice is exercising judicial authority over proceedings, 'power' under docs/rule-shape.md would also be a plausible alternative, though 'permission' is defensible to mark the bilingual modality divergence.\"\n        },\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"limit\",\n          \"reason\": \"CC-2-JUSTICE ('juge de paix') and CC-2-PROSECUTOR ('poursuivant') match the defined terms used in s. 561(3). Existence of these target definition rules in the slice and full definition closure cannot be verified from this packet alone.\"\n        },\n        {\n          \"field\": \"dependencies\",\n          \"severity\": \"limit\",\n          \"reason\": \"Section 561(3)(a) depends on subparagraph 561(1)(a)(ii) (where re-election before completion of the preliminary inquiry is 'de droit' / 'as of right', meaning prosecutor consent is not actually triggered under (1)(a)(ii) despite the chapeau's 'lorsqu'un tel consentement est requis') and on subsection 561(7) for the manner of putting the accused to their re-election. Companion rules (including the English-scoped duty rule for s. 561(3)(a)) are outside the packet and cannot be cross-checked.\"\n        }\n      ]\n    }\n  ]\n}\n```",
+        "refusal": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7570,
+    "completion_tokens": 2547,
+    "total_tokens": 10117,
+    "cost": 0.060915,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.060915,
+      "upstream_inference_prompt_cost": 0.02271,
+      "upstream_inference_completions_cost": 0.038205
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2030,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

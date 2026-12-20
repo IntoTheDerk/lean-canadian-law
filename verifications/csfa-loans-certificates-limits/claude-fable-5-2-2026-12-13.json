@@ -1,0 +1,1902 @@
+{
+  "block": "csfa-loans-certificates-limits",
+  "act": "Canada Student Financial Assistance Act (S-22.7)",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family blind bilingual judge: independent Anthropic Claude Fable 5.2 judging a Meta Muse Spark block from full CSFA Body EN/FR packets and docs/rule-shape.md only (two blind sittings, zero exposure to prior runs or registry summaries).",
+  "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, two blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Meta Muse Spark drafter",
+  "model": "Anthropic Claude Fable 5.2",
+  "date": "2026-12-13",
+  "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), S-22.7.xml, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31, src-data/laws-lois-xml",
+  "scope": "35 of 35 rules, 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 35 rules (checkout 08e6405).",
+  "summary": {
+    "rulesJudged": 35,
+    "rulesAllOk": 19,
+    "fieldsJudged": 280,
+    "ok": 258,
+    "wrong": 1,
+    "missing": 4,
+    "contestable": 17,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 18,
+      "divergeSharedMeaning": 15,
+      "divergeEscalate": 2
+    },
+    "gaps": 23,
+    "escalations": 2
+  },
+  "notChecked": [
+    "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date (lims:pit-date 2026-03-26)"
+  ],
+  "mechanical": {
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/csfa-loans-certificates-limits-rules.json --xml src-data/laws-lois-xml/eng/acts/S-22.7.xml",
+      "exit": 0,
+      "summary": "accounting: 35 rules, 0 unaccounted items",
+      "unaccounted": []
+    },
+    "designRules": {
+      "command": "python3 tools/check_design_rules.py",
+      "exit": 0,
+      "summary": "design-rules: 76 warning(s), 0 error(s)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CSFA-D-APPROPRIATE-AUTHORITY",
+      "index": 0,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN ties the authority to a province ('in respect of a province ... designated for the province'); FR says only 'any authority designated under subsection 3(1)' with no provincial qualifier. Both rest on the same subsection 3(1) designation, so the shared meaning is the EN reading as encoded.",
+        "frenchAnchor": "Toute autorité désignée en vertu du paragraphe 3(1)"
+      },
+      "provision": "2(1)"
+    },
+    {
+      "rule": "CSFA-D-DESIGNATED-INSTITUTION",
+      "index": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The second string is an inclusion, not a condition. Read conjunctively with the first, the list would require an institution to be both designated under subsection 3(1) and a specified educational institution under the Canada Student Loans Act. The text makes these two alternative routes into the class (EN 'means ... and includes'; FR 'ou').",
+          "anchor": "and includes a specified educational institution within the meaning of the Canada Student Loans Act"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN is 'means X, and includes Y'; FR is one definition with two alternative sources ('agréé conformément au paragraphe 3(1) ou au sens de la Loi fédérale'). Both produce the same class: institutions designated under subsection 3(1) plus institutions that are specified/agréé within the meaning of the Canada Student Loans Act. The drafting differs but the extension does not, so the point the statement left open resolves without escalation.",
+        "frenchAnchor": "agréé conformément au paragraphe 3(1) ou au sens de la Loi fédérale sur les prêts aux étudiants"
+      },
+      "provision": "2(1)"
+    },
+    {
+      "rule": "CSFA-D-LENDER",
+      "index": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions have the same structure: a financial institution within the meaning of the Bank Act, or another corporation, that is party to a section 5 agreement with the Minister. In both, the party-to-agreement clause reads as applying to both limbs, as encoded.",
+        "frenchAnchor": "ou autre personne morale qui est partie à un accord conclu avec le ministre en vertu de l’article 5"
+      },
+      "provision": "2(1)"
+    },
+    {
+      "rule": "CSFA-D-MINISTER",
+      "index": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'designated by the Governor in Council as the Minister for the purposes of this Act' and FR 'chargé par le gouverneur en conseil de l'application de la présente loi' are the standard paired formulas and identify the same Privy Council member.",
+        "frenchAnchor": "chargé par le gouverneur en conseil de l’application de la présente loi"
+      },
+      "provision": "2(1)"
+    },
+    {
+      "rule": "CSFA-D-PRESCRIBED",
+      "index": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "The definition exists in EN only, as the statement records. FR reaches the same result provision by provision: forms are 'déterminée par le ministre' (s. 12(1)) and other matters are 'réglementaire' or 'par règlement' (s. 12(4) to (8)). No conflict of meaning. The anchor comes from FR s. 12(1) because FR s. 2(1) has no counterpart term.",
+        "frenchAnchor": "en la forme déterminée par le ministre"
+      },
+      "provision": "2(1)"
+    },
+    {
+      "rule": "CSFA-D-QUALIFYING-STUDENT",
+      "index": 5,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Paragraph (c) differs in wording. EN: 'a designated educational institution ... for a period of studies described in paragraph (b)'. FR: 'un tel établissement, pour cette période d'études', which points back to the same institution and period. The narrower common reading is the same period, and the third condition string ('for that period of studies') already follows it. FR 'à la fois' makes the conjunction of (a), (b) and (c) explicit, matching EN 'and'. 'S'il a les moyens financiers' matches 'if it is financially possible'.",
+        "frenchAnchor": "a l’intention de suivre, à temps plein ou partiel, les cours d’un tel établissement, pour cette période d’études"
+      },
+      "provision": "2(1)"
+    },
+    {
+      "rule": "CSFA-D-BORROWER",
+      "index": 6,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR subsection 2(2) lists 'emprunteur' among 28 terms that 's'entendent au sens des règlements'. Both lists have 28 terms and correspond one to one. The claimed use in subsection 14(6) cannot be checked because s. 14 is not in the packet.",
+        "frenchAnchor": "emprunteur"
+      },
+      "provision": "2(2)"
+    },
+    {
+      "rule": "CSFA-D-FINANCIAL-ASSISTANCE",
+      "index": 7,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR lists 'aide financière' with the same assignment to the regulations. The usage claims for 12(1), 12(3), 12(7) and 12(8) are confirmed in both versions (FR 12(7) reads 'toute autre aide financière').",
+        "frenchAnchor": "aide financière"
+      },
+      "provision": "2(2)"
+    },
+    {
+      "rule": "CSFA-D-FT-STUDENT",
+      "index": 8,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR lists 'étudiant à temps plein' with the same assignment. The use in 12(4) is confirmed in both versions. The term is also used in the definition of qualifying student in 2(1), which the usage note does not mention.",
+        "frenchAnchor": "étudiant à temps plein"
+      },
+      "provision": "2(2)"
+    },
+    {
+      "rule": "CSFA-D-LOAN-YEAR",
+      "index": 9,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR lists 'année de prêt' with the same assignment. The claimed use 'by section 14 throughout' cannot be checked because s. 14 is not in the packet. Subsection 2(3) also uses the term in both versions.",
+        "frenchAnchor": "année de prêt"
+      },
+      "provision": "2(2)"
+    },
+    {
+      "rule": "CSFA-D-PT-STUDENT",
+      "index": 10,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR lists 'étudiant à temps partiel' with the same assignment. The use in 12(6) is confirmed in both versions.",
+        "frenchAnchor": "étudiant à temps partiel"
+      },
+      "provision": "2(2)"
+    },
+    {
+      "rule": "CSFA-D-PERIOD-OF-STUDIES",
+      "index": 11,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR lists 'période d'études' with the same assignment. The use in 12(1) is confirmed in both versions (FR 'une période d'études donnée').",
+        "frenchAnchor": "période d’études"
+      },
+      "provision": "2(2)"
+    },
+    {
+      "rule": "CSFA-D-POST-SECONDARY-LEVEL",
+      "index": 12,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR subsection 2(2) lists the counterpart term (niveau postsecondaire) with the same assignment to the regulations. The use in the definition of qualifying student is confirmed in FR 2(1)(b) ('au niveau postsecondaire'). The anchor is the assigning words because the listed FR term carries a discretionary hyphen in the text layer.",
+        "frenchAnchor": "s’entendent au sens des règlements"
+      },
+      "provision": "2(2)"
+    },
+    {
+      "rule": "CSFA-D-PROGRAM-OF-STUDIES",
+      "index": 13,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR lists 'programme d'études' with the same assignment. The use in 12(2)(a) is confirmed in both versions.",
+        "frenchAnchor": "programme d’études"
+      },
+      "provision": "2(2)"
+    },
+    {
+      "rule": "CSFA-D-STUDENT-LOAN",
+      "index": 14,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR lists 'prêt d'études' with the same assignment. The uses in 12(4) and 12(6) are confirmed in both versions. The claimed uses in s. 13 and subsection 14(6) cannot be checked because those sections are not in the packet.",
+        "frenchAnchor": "prêt d’études"
+      },
+      "provision": "2(2)"
+    },
+    {
+      "rule": "CSFA-D-SERVICE-PROVIDER",
+      "index": 15,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement limits the term to 'the purposes of section 6.2'. The text has no such limit: the parenthetical simply names the term, and FR uses 'ci-après' (hereinafter), which carries the label forward through the Act. The section-only scope is the encoder's addition.",
+          "anchor": "(a “service provider”)"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The first condition follows EN ('incorporated under the laws of Canada or a province'). FR reads 'constituée par une loi fédérale ou provinciale', which is literally narrower: constituted by an Act, not under general incorporation laws. The encoded class depends on which version governs. See the escalation.",
+          "anchor": "constituée par une loi fédérale ou provinciale"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The link to CSFA-D-MINISTER is not supported by the definitional words the rule quotes or by its statement; neither mentions the Minister. The Minister appears only in the surrounding power to enter into an agreement, which this rule does not encode.",
+          "anchor": "The Minister may enter into an agreement with any corporation"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN 'incorporated under the laws of Canada or a province' covers any corporation formed under general federal or provincial corporate statutes. FR 'constituée par une loi fédérale ou provinciale' literally covers only corporations constituted by an Act. Step one of Daoust points to the narrower FR class. Step two (legislative intent) points to the broader EN class, since the provision plainly contemplates ordinary commercial service providers. The two steps pull apart, so this is escalated. My reading is that EN states the intent and FR is loose drafting for 'sous le régime d'une loi'. Both versions agree on carrying on business in Canada.",
+        "frenchAnchor": "une personne morale constituée par une loi fédérale ou provinciale faisant affaire au Canada"
+      },
+      "provision": "6.2(1)"
+    },
+    {
+      "rule": "CSFA-12-1",
+      "index": 16,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Three wording differences, none changing the rule. (1) EN 'a satisfactory scholastic standard' is one criterion; FR 'un niveau et des résultats satisfaisants' names level and results, which together express the same standard. (2) EN 'the appropriate authority for a province designated under paragraph 3(1)(a)'; FR 'l'autorité compétente visée à l'alinéa 3(1)a)' drops the province, with the same referent. (3) EN 'in the prescribed form'; FR 'en la forme déterminée par le ministre', which matches the EN definition of prescribed for forms. 'Sous réserve des règlements' matches the subjectTo edge.",
+        "frenchAnchor": "il a atteint un niveau et des résultats satisfaisants"
+      },
+      "provision": "12(1)"
+    },
+    {
+      "rule": "CSFA-12-2",
+      "index": 17,
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement gives the three considerations as a bare list, which a formaliser would read as closed. FR says the amount takes them into account 'notamment' (in particular), so the list is not exhaustive. EN 'taking into consideration' is silent on exhaustiveness, so the shared meaning is three mandatory but non-exhaustive considerations. The statement should say so.",
+          "anchor": "ce montant prend notamment en compte"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Paragraph (b) uses 'course-related supplies', and 'course' is a term subsection 2(2) assigns to the regulations. No CSFA-D-COURSE rule or link exists, and the 2(2) rules say sections 12 to 14 do not use 'course'. FR weighs against treating this as the defined term: it says 'fournitures scolaires' and does not use 'cours'. Separately, the first condition string imports 'financial assistance' from 12(1)(b) but CSFA-D-FINANCIAL-ASSISTANCE is not linked.",
+          "anchor": "the cost of books and other course-related supplies"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "(1) Exhaustiveness: FR 'notamment' makes the considerations illustrative; EN is silent; shared meaning is mandatory and non-exhaustive. (2) Paragraph (b): EN 'books and other course-related supplies'; FR 'frais de fournitures scolaires' (school supplies, books not named separately); same subject matter. (3) Paragraph (c): EN 'enrolled in an institution outside the province of residence'; FR 'fréquente un établissement agréé situé à l'extérieur de sa province de résidence' (attends a designated institution). A qualifying student is by definition tied to a designated institution, so the versions converge. (4) FR 'Si tel est le cas' refers back to the 12(1)(a) and (b) findings, matching the EN trigger.",
+        "frenchAnchor": "ce montant prend notamment en compte"
+      },
+      "provision": "12(2)"
+    },
+    {
+      "rule": "CSFA-12-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions require the certificate to state the social insurance number and the maximum ('plafond') of the financial assistance. FR 'doit préciser' matches EN 'must set out'.",
+        "frenchAnchor": "Le certificat d’admissibilité doit préciser le numéro d’assurance sociale de l’étudiant admissible et le plafond de l’aide financière qui peut lui être octroyée"
+      },
+      "provision": "12(3)"
+    },
+    {
+      "rule": "CSFA-12-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The rule reaches only a student loan prescribed by regulations made under paragraph 15(1)(j) (the marginal note says 'certain' full-time students). That extent limit appears in the statement but not in the conditions list, which carries the other two limits (full-time student, certificate issued). The conditions list alone overstates the rule's reach to every full-time student loan.",
+          "anchor": "of a student loan prescribed by regulations made under paragraph 15(1)(j)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN limits the rule to a loan 'in respect of which a certificate of eligibility is issued'; FR has no such words. The shared (narrower) meaning is the EN one, and it fits section 12, which deals with certificates. The encoding's certificate condition follows that meaning. The lesser-of structure, the prescribed cap and the product of the subsection (2) amount and the prescribed percentage match in both versions.",
+        "frenchAnchor": "le plafond pour la province du prêt d’études visé par les règlements pris en vertu de l’alinéa 15(1)j) est le moindre des éléments suivants"
+      },
+      "provision": "12(4)"
+    },
+    {
+      "rule": "CSFA-12-5",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The text is permissive ('may be adjusted'), not a fixing of what an amount means. It reads as a power or permission to adjust the prescribed cap, held by an unnamed regulation-maker. Carrying it as a definition under the computation convention is defensible, but the statement does not record the strain as the rule-shape requires for provisions carried under a convention.",
+          "anchor": "may be adjusted annually by an escalator determined in accordance with the prescribed formula"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions are permissive ('may be adjusted' / 'peut être rajusté') and annual, and both use an escalator set by the prescribed formula. FR calls the paragraph (4)(a) amount 'le plafond', which is the same thing.",
+        "frenchAnchor": "peut être rajusté annuellement par application du facteur de progression déterminé selon la formule réglementaire"
+      },
+      "provision": "12(5)"
+    },
+    {
+      "rule": "CSFA-12-6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN limits the rule to a loan 'in respect of which a certificate of eligibility is issued'; FR omits the certificate qualifier. The shared (narrower) meaning is the EN one, and the encoding's certificate condition follows it.",
+        "frenchAnchor": "le plafond du prêt d’études pour la province est celui déterminé par règlement"
+      },
+      "provision": "12(6)"
+    },
+    {
+      "rule": "CSFA-12-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The provision has an in-text carve-out (loans under subsections (4) and (6)) and an extent limit (assistance in respect of which a certificate is issued). The rule-shape puts carve-outs written inside the provision's own text in the conditions. The conditions list is empty, while sibling rules CSFA-12-4 and CSFA-12-6 do list their certificate condition.",
+          "anchor": "other than a loan to which subsection (4) or (6) applies"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR compresses the EN to 'toute autre aide financière' (any other financial assistance). It drops the express certificate qualifier and the cross-reference to subsections (4) and (6). Read in sequence after (4) and (6) and before (8), 'autre' carries the same residual class, so the shared meaning is the EN text. The alternative of a prescribed amount or prescribed formulas matches.",
+        "frenchAnchor": "Le montant maximal de toute autre aide financière est fixé par règlement ou calculé conformément aux formules réglementaires"
+      },
+      "provision": "12(7)"
+    },
+    {
+      "rule": "CSFA-12-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The rule reaches only financial assistance for which no certificate of eligibility is required. That limit is in the statement, but the conditions list is empty, which is inconsistent with CSFA-12-4 and CSFA-12-6, where the certificate limit is a condition.",
+          "anchor": "in respect of which a certificate of eligibility is not required"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions cover assistance where a certificate is not required, and both fix the maximum by regulation or by prescribed formulas.",
+        "frenchAnchor": "quand un certificat d’admissibilité n’est pas requis"
+      },
+      "provision": "12(8)"
+    },
+    {
+      "rule": "CSFA-13",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor field must name who bears the norm. 'The aggregate of student loans made under this Act' is the thing capped, not a bearer. The provision is drafted in the passive and names no bearer. The actor should be whoever makes loans under the Act (the Minister or lenders), or the rule should say that the text names none.",
+          "anchor": "The aggregate amount of student loans made under this Act that are outstanding may not exceed the prescribed amount"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions cap the total of outstanding ('impayés') student loans made under the Act at the prescribed amount. 'ne peut dépasser' matches 'may not exceed', and both allow equality.",
+        "frenchAnchor": "ne peut dépasser le montant prévu par règlement"
+      },
+      "provision": "13"
+    },
+    {
+      "rule": "CSFA-14-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "The provision has two numeric periods: twelve months of notice ('at least', inclusive) and a six-month payment deadline ('not later than', inclusive). The amounts list is empty, while CSFA-14-4 records its numeric bounds (18, 25) in amounts. The periods are in the conditions prose, so this is an inconsistency of recording, not a lost fact.",
+          "anchor": "at least twelve months before the beginning of a loan year"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR adds a causal link ('et qu’en conséquence'): the province does not wish to participate because its own plan will be in operation. EN joins the two notified facts with a plain 'and'. FR 'dans les six mois qui suivent la fin de l’année en question puis pour chaque année de prêt' is less clear than EN that the six-month deadline recurs for each following year. Shared meaning: a written notice stating both facts, twelve months ahead, and a payment within six months after the end of each non-participating loan year. The encoding matches.",
+        "frenchAnchor": "et qu’en conséquence il ne veut pas — ou ne veut plus — participer au régime prévu par la présente loi et ses règlements"
+      },
+      "provision": "14(1)"
+    },
+    {
+      "rule": "CSFA-14-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The rule-shape says a deeming edge's target is a subject matter, not a provision (here: the province, deemed to have given the subsection (1) notice for the loan year of coming into force). The edge names the provision '14(1)' as target. That provision is encoded in this slice (CSFA-14-1), yet the edge is marked targetEncoded false. The flag follows the never-encoded convention for deeming edges, but the target should then be the subject matter.",
+          "anchor": "is deemed to have notified the Minister as described in subsection (1)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions deem the notice given ('sont réputées avoir donné ... l’avis') for the loan year in which the section comes into force, for provinces not in the Canada Student Loans Act plan at that time. EN says 'the government of a province' and FR says 'Les provinces'; nothing turns on it.",
+        "frenchAnchor": "sont réputées avoir donné au ministre l’avis prévu au paragraphe (1)"
+      },
+      "provision": "14(2)"
+    },
+    {
+      "rule": "CSFA-14-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "The six-month notice period ('at least', inclusive, shortenable by the Minister) is a numeric threshold that is not recorded in amounts, while CSFA-14-4 records its numeric bounds there. It is in the conditions prose.",
+          "anchor": "at least six months, or such shorter period as the Minister may fix"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR splits the class in two: provinces that have not participated from the start, and provinces that wish to rejoin. EN states one class: a province not participating that later wishes to participate. The EN marginal note ('Opting in, or opting back in') confirms the same two cases. Shared meaning: any non-participating province may join by written notice at least six months, or a shorter period fixed by the Minister, before the loan year. The encoding matches.",
+        "frenchAnchor": "soit ne participent pas depuis le début au régime fédéral d’aide financière aux étudiants, soit veulent le réintégrer"
+      },
+      "provision": "14(3)"
+    },
+    {
+      "rule": "CSFA-14-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The rule-shape says definition rules carry \"the Act\" as actor. This definition-kind rule carries \"the Minister\". The Minister's role as determiner is already in the conditions, so the actor departs from the contract without adding information. If the Minister is meant to bear a duty to determine, the kind is the field to revisit.",
+          "anchor": "as determined by the Minister after consultation with the Chief Statistician of Canada"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The single variable 'escalatorProduct' reads 'for each loan year in the period' as a cumulative product of the yearly escalators from 1991-92 to the current loan year. That is the sensible reading (it telescopes the 1990 base cost to the current year), but it is an interpretive choice. Neither language states the compounding outright, and the statement does not say what the variable stands for. The bare subtraction with no floor is correct: subsection (8) floors only the subsection (6) formula.",
+          "anchor": "for each loan year in the period beginning on August 1, 1991 and ending on July 31 of the current loan year"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'l’année de prêt 1990-1991' equals EN 'the loan year beginning on August 1, 1990'. The age band matches (at least eighteen, under twenty-five). FR 'calcul de la différence entre le produit ... et le coût net' matches EN 'subtracting from the product ... the net costs' and adds no floor. The same per-year escalator ambiguity sits in both versions ('pour chaque année de prêt comprise dans la période').",
+        "frenchAnchor": "puis calcul de la différence entre le produit obtenu conformément à l’alinéa a) et le coût net pour cette province durant l’année courante"
+      },
+      "provision": "14(4)"
+    },
+    {
+      "rule": "CSFA-14-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In paragraph (b), EN speaks of a 'provincial student financial assistance plan' that 'will be in operation ... as stated in the notice'. FR speaks of a 'régime provincial de prêts d’études' that 'est en vigueur', a narrower plan type and the present tense. FR subsection (1) itself uses 'régime provincial d’aide financière aux étudiants', so the paragraph (b) wording is a drafting slip. Both point to the plan described in the subsection (1) notice, and that is the shared meaning. Numerators and denominators match in both paragraphs.",
+        "frenchAnchor": "un régime provincial de prêts d’études est en vigueur, conformément à l’avis requis au titre du paragraphe (1)"
+      },
+      "provision": "14(5)"
+    },
+    {
+      "rule": "CSFA-D-NET-COSTS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Element B(d) uses 'financial assistance', a term this block encodes as CSFA-D-FINANCIAL-ASSISTANCE (linked from CSFA-12-3, 12-7 and 12-8). The rule's defLinks omit it.",
+          "anchor": "resulted in the removal of restrictions to financial assistance"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In element A, FR's 'soit ... soit' structure lets payments to lenders, service providers or financial institutions fall under either this Act or the Canada Student Loans Act. EN confines payments under the Canada Student Loans Act to 'lenders'. FR also omits 'or caused to be issued'. Shared meaning is the narrower EN structure, which the statement follows. The formula (A + B) - (C + D) and elements B, C and D match.",
+        "frenchAnchor": "conformément soit à la présente loi, aux règlements ou à l’accord conclu entre eux en vertu des articles 5, 6.2 ou 6.3, soit à la Loi fédérale sur les prêts aux étudiants et à ses règlements"
+      },
+      "provision": "14(6)"
+    },
+    {
+      "rule": "CSFA-D-NET-PER-CAPITA-COSTS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "The EN numerator is 'the amount by which the total program net costs ... exceed the aggregate of the net costs', an excess that is nil when the total does not exceed the aggregate. The FR numerator is 'la différence', a plain difference that can be negative, not the usual 'l’excédent'. The versions agree whenever the total is at least the aggregate and differ otherwise. The statement follows EN ('exceed') in prose and no typed formula fixes a floor, so the question is open. The denominator and the age band match.",
+        "frenchAnchor": "le numérateur est la différence entre le coût net total du programme pour l’année en question et le total des coûts nets pendant celle-ci pour les provinces non participantes"
+      },
+      "provision": "14(6)"
+    },
+    {
+      "rule": "CSFA-D-TOTAL-PROG-NET-COSTS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Element B(d) uses 'financial assistance', which the block encodes as CSFA-D-FINANCIAL-ASSISTANCE. The rule's defLinks omit it.",
+          "anchor": "resulted in the removal of restrictions to financial assistance"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same element A divergence as net costs: the FR 'soit ... soit' structure is broader than EN's 'to lenders under the Canada Student Loans Act', and FR omits 'or caused to be issued'. Shared meaning is the narrower EN text. Both versions drop 'estimated' from the aggregates and keep it only for the interest amount in B(a) ('le montant estimatif des intérêts calculés'), which the statement reproduces. Both use the appropriate authorities of the participating provinces.",
+        "frenchAnchor": "délivrés au cours d’une année de prêt par les autorités compétentes des provinces participantes"
+      },
+      "provision": "14(6)"
+    },
+    {
+      "rule": "CSFA-14-7",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The rule-shape lists seven kinds and says the application-gate kind does not exist yet; until a proposal adds it, a gate is carried as a definition with the strain recorded in the statement. This rule uses kind 'applicationGate'. If a later proposal added the kind (not visible to this blind review), the kind is right; against the contract as supplied it is not a valid kind.",
+          "anchor": "shall be included in the calculations described in the definitions net costs and total program net costs in subsection (6) only if"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The rule-shape says a gate's edge to the gated rule is a 'subjectTo' edge sitting on the gate provision. The edge here is kind 'exception'. The marginal note 'Exception' supports the encoder's choice, and the operative words are 'only if', which are neither 'subject to' nor 'except'. The edge kind departs from the contract's worked convention and the note does not say why.",
+          "anchor": "shall be included in the calculations described in the definitions net costs and total program net costs in subsection (6) only if"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Paragraph (c) uses 'student loans', which the block encodes as CSFA-D-STUDENT-LOAN (linked from CSFA-D-NET-COSTS and others). The rule's defLinks omit it while linking borrower from the same paragraph.",
+          "anchor": "other than regulations that provide for the repayment of student loans by borrowers on an income-contingent basis"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires 'written notice received by the Minister'. FR requires only 'un avis' that must reach the Minister and does not say it must be in writing. Shared (narrower) meaning: a written notice, which satisfies both, and the encoding's condition says so. FR 'dans chacun des domaines visés' matches EN 'in relation to the matter in question'. The three listed classes of amounts and the April 1, 2023 cut-off for section 7 match.",
+        "frenchAnchor": "dans un avis qui doit lui parvenir avant le début de l’année de prêt"
+      },
+      "provision": "14(7)"
+    },
+    {
+      "rule": "CSFA-14-8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Same point as CSFA-14-2: the rule-shape says a deeming edge targets a subject matter (here: a negative result of the formula, deemed to be zero), not a provision. The edge names the provision '14(6)', which is encoded in this slice, and marks it targetEncoded false. CSFA-14-7's edge to the same '14(6)' target is marked true, so the slice treats one target two ways.",
+          "anchor": "it is deemed to be zero"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "",
+          "anchor": ""
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions set a negative result of the subsection (6) formula to zero. FR 'est considéré comme égal à zéro' matches EN 'is deemed to be zero'. FR omits 'but for this subsection', with no change of meaning. The floor applies to both definitions that use the formula, as encoded.",
+        "frenchAnchor": "est négatif, il est considéré comme égal à zéro"
+      },
+      "provision": "14(8)"
+    }
+  ],
+  "gaps": [
+    "Subsection 2(3) is not encoded in rules 0..17. For loan years before the section came into force, words and expressions take the meanings assigned by the Canada Student Loans Act. This qualifies every section 2 definition rule here, and none of them records it.",
+    "Subsection 2(4) (electronic documents and communications) is not encoded in rules 0..17.",
+    "Section 6.2 is encoded only as the term 'service provider'. Not encoded in this chunk: the Minister's power in 6.2(1) to enter into agreements and its listed matters (a) to (g), the two-business-day deposit duty in 6.2(2) with its 'Despite section 3 of the Receipt and Deposit of Public Money Regulations, 1997' override, and the definition of 'business day' in 6.2(3). The service provider rule's statement does not name these omissions.",
+    "The designation provision, subsection 3(1) including paragraph 3(1)(a), is relied on by rules 0, 1, 16 and 17 but is not in the packet and has no rule in this chunk.",
+    "Usage cross-references to s. 13 and s. 14 in the statements of CSFA-D-BORROWER, CSFA-D-LOAN-YEAR and CSFA-D-STUDENT-LOAN, and the claim in all ten 2(2) rules that 19 further terms are not used by 'sections 12 to 14', could be verified only for s. 12. Sections 13 and 14 are not in the packet.",
+    "The claim that 'course' is unused in sections 12 to 14 is open to question on the EN text: paragraph 12(2)(b) says 'course-related supplies'. FR ('fournitures scolaires') does not use the defined term 'cours', which supports the encoder's position. The point should be recorded, not left silent.",
+    "All ten subsection 2(2) rules carry the string 'The regulatory text itself is a named gap' in conditions. That is a gap note, not a condition the provision attaches. Under the rule shape, gaps belong in the statement, where these rules already record it.",
+    "The usage notes for full-time student, part-time student and period of studies cite only s. 12. All three are also used in the definition of qualifying student in subsection 2(1), paragraphs (b) and (c).",
+    "CSFA-D-QUALIFYING-STUDENT: the third condition string says 'for that period of studies', while the statement and the EN text say 'a period of studies described in paragraph (b)'. The condition follows the FR ('cette période d'études'). The internal inconsistency should be reconciled in the rule.",
+    "CSFA-12-2: the FR 'notamment' (non-exhaustive considerations) is not reflected anywhere in the rule.",
+    "Subsections 12(3) to 12(8) are outside rules 0..17 and were not judged here.",
+    "External definitions that the rules themselves name as unencoded: 'specified educational institution' (Canada Student Loans Act), 'financial institution' (Bank Act), 'permanent resident' and 'protected person' (Immigration and Refugee Protection Act), registration under the Indian Act, and the regulations that give the nine encoded 2(2) terms and the 19 unencoded 2(2) terms their meanings.",
+    "CSFA-12-3, 12-4, 12-6, 12-7, 12-8, CSFA-D-NET-COSTS and CSFA-D-TOTAL-PROG-NET-COSTS all rely on 'certificate of eligibility', but no rule in this chunk links a definition for it. If the Act defines the term (not checkable from the packet), it belongs in the definition closure or should be named as a gap.",
+    "CSFA-14-4, CSFA-14-5, CSFA-D-NET-PER-CAPITA-COSTS and CSFA-D-TOTAL-PROG-NET-COSTS rely on 'participating province(s)' and 'provinces that are not participating provinces'. No defLink or stated gap covers the term, and the packet does not show whether the Act defines it.",
+    "CSFA-D-NET-COSTS and CSFA-D-TOTAL-PROG-NET-COSTS omit a defLink to CSFA-D-FINANCIAL-ASSISTANCE for 'restrictions to financial assistance' in element B(d). CSFA-14-7 omits a defLink to CSFA-D-STUDENT-LOAN for paragraph (c).",
+    "CSFA-12-7 carries the carve-out 'other than a loan to which subsection (4) or (6) applies' and the certificate limit only in the statement; the conditions list is empty. CSFA-12-8 likewise leaves its certificate-not-required limit out of conditions.",
+    "CSFA-14-4: the variable 'escalatorProduct' stands for a cumulative product of yearly subsection (5) escalators from the 1991-92 loan year to the current loan year. That reading is not stated in the rule, and neither language states the compounding expressly.",
+    "CSFA-14-1 and CSFA-14-3: the month thresholds (twelve months of notice, six-month payment deadline, six-month opt-in notice) are not in amounts, though CSFA-14-4 records its numeric bounds there. The fixed dates in subsection 14(4) (August 1, 1990, August 1, 1991, July 31) are also outside amounts.",
+    "CSFA-14-7 uses kind 'applicationGate' and an 'exception' edge. The rule-shape supplied says that kind does not exist yet and that a gate is carried as a definition with a 'subjectTo' edge. Either the contract document is stale or the rule departs from it.",
+    "CSFA-14-2 and CSFA-14-8: the deeming edges target provisions ('14(1)', '14(6)') instead of subject matters. '14(6)' is marked targetEncoded false on the CSFA-14-8 edge and true on the CSFA-14-7 edge.",
+    "CSFA-13 names no real bearer of the cap. The provision is passive, and the rule should say that the text names no actor instead of naming the aggregate amount.",
+    "The repealed paragraph 14(7)(d) ('[Repealed, 2022, c. 19, s. 159]') is correctly not encoded, but the rule does not mention it.",
+    "CSFA-D-NET-PER-CAPITA-COSTS: the numerator is an excess in EN and a difference in FR. The prose encoding follows EN without recording the floor question, which a later typed formula will have to settle."
+  ],
+  "escalations": [
+    {
+      "rule": "CSFA-D-SERVICE-PROVIDER",
+      "field": "bilingual",
+      "readingA": "English: 'any corporation incorporated under the laws of Canada or a province and carrying on business in Canada'. Any corporation formed under general federal or provincial corporate law qualifies. This is the reading encoded.",
+      "readingB": "French: 'une personne morale constituée par une loi fédérale ou provinciale faisant affaire au Canada'. Read literally, only a corporation constituted by a federal or provincial Act qualifies, a narrower class. Daoust step one favours this narrower common meaning; step two (legislative intent) appears to favour reading A. The conflict between the two steps is unresolved."
+    },
+    {
+      "rule": "CSFA-D-NET-PER-CAPITA-COSTS",
+      "field": "bilingual",
+      "readingA": "EN: the numerator is 'the amount by which the total program net costs for that loan year exceed the aggregate of the net costs for that loan year for all provinces that are not participating provinces in that loan year'. This is an excess, nil when the total does not exceed the aggregate, so net per capita costs can never be negative.",
+      "readingB": "FR: 'le numérateur est la différence entre le coût net total du programme pour l’année en question et le total des coûts nets pendant celle-ci pour les provinces non participantes'. This is a plain difference with no floor, so the numerator, net per capita costs and the escalators built on them can be negative when the non-participating provinces' net costs exceed the total program net costs."
+    }
+  ]
+}

@@ -1,0 +1,2093 @@
+{
+  "run": {
+    "block": "cc-theft-robbery",
+    "statementHash": "stmt-6f9f8b01",
+    "agentRole": "independent cross-family lawyer agent",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-15",
+    "layer": "cross-family-judge",
+    "drafterFamilyAsRecordedOnMain": "Anthropic Claude / Muse Spark; main registry records Muse Spark same-family second reading and Gemini cross-family judge",
+    "sourceVersion": "Criminal Code (C-46), Justice Canada XML, consolidation 2026-07-22; lims:pit-date 2026-07-18; lims:current-date 2026-07-21; English and French src-data snapshot",
+    "scope": "43/43 rules, all eight fields per rule, bilingual pass on all provisions",
+    "packetPath": "verifications/cc-theft-robbery/openai-codex-gpt-6-luna-2026-12-15-packets.json",
+    "mechanicalLayers": {
+      "blockChecker": "43 rules, 15 edges (10 encoded, 5 unencoded), 17 defLinks; quote/override-word/section/defLink checks pass.",
+      "golden": "committed-only pass; all expectations reproduced.",
+      "counts": "pass.",
+      "accounting": "43 rules; 4 flags on rebuttable-presumption phrases (‘in the absence of’), documented in registry as false positives, not overrides.",
+      "comparators": "not-applicable: no typed formulas.",
+      "boundary": "not-applicable: no typed formulas.",
+      "targetedLean": "lake env lean CaLaw/Rules/TheftRobbery.lean passed before rebasing to latest main; the post-rebase attempt stayed queued behind another worktree build and was stopped before execution.",
+      "fullLean": "lake build CaLaw passed before rebasing to latest main, 137 jobs."
+    },
+    "priorRunComparison": {
+      "Muse Spark second-reading": {
+        "priorCounts": "342 ok, 0 wrong, 0 missing, 2 contestable.",
+        "disagreements": [
+          "CC-349-1.kind: Muse marked contestable because offence and penalty share one subsection; this run finds prohibition plausible under the rule-shape offence convention.",
+          "CC-346-1.statement: both mark contestable; this run escalates the EN/FR means-list divergence rather than leaving it as a note."
+        ]
+      },
+      "Google Gemini cross-family judge": {
+        "priorCounts": "322 ok, 3 wrong, 19 missing, 0 contestable.",
+        "disagreements": [
+          "CC-322-1.kind: contestable here; Gemini ok.",
+          "CC-322-3.overrides: contestable here; Gemini ok.",
+          "CC-334-A.amounts and CC-334-B.amounts: ok here because each $5,000 threshold is carried in statement/conditions under the prose-rule convention; Gemini missing.",
+          "CC-344-2.overrides: contestable here; Gemini ok.",
+          "CC-346-1.statement and conditions, CC-346-1_2.kind and overrides, CC-346-2.kind: contestable here; Gemini ok.",
+          "CC-346-1_2.statement: contestable here for the EN/FR 10-year boundary; Gemini wrong.",
+          "CC-348-1D/1E.defLinks: contestable here because the links may be inherited through the s. 348(1) offence; Gemini wrong.",
+          "CC-348-2.kind, CC-349-2.kind, CC-354-2.kind: contestable here for evidentiary-presumption classification; Gemini ok.",
+          "CC-349-1/2.defLinks: contestable here on CC-350-B link scope; Gemini ok.",
+          "CC-354-4.overrides: contestable here because edge.words omit the purpose/duty limit; Gemini ok.",
+          "Gemini’s remaining missing-field calls are sustained here except the amounts fields for CC-334-A, CC-334-B, CC-355-A and CC-355-B: each threshold is preserved in the statement/conditions, so a separate amounts entry is not required for these prose rules."
+        ]
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "CC-321-BREAK",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule states the meaning of break."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definitions are attributed to the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks both limbs of s. 321 break."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separately stated conditions beyond the definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in s. 321 break."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 321 break."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other defined term is needed to state this definition."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "EN 'In this Part' and FR 'à la présente partie' give the same scope and definition."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "321",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-321-CREDIT-CARD",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule states the meaning of credit card."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definitions are attributed to the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes issuance/distribution and both stated purposes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two purposes are included in the statement; no separate conditions are needed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in this definition."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other defined term is needed to state this definition."
+        }
+      },
+      "bilingualPass": {
+        "status": "diverge-shared-meaning",
+        "reason": "EN says “any card, plate, coupon book or other device issued or otherwise distributed”; FR says “notamment les cartes, plaquettes ou coupons délivrés.” Both cover the listed devices and an open device class for the stated purposes."
+      },
+      "gapCalls": [
+        "Review EN/FR equivalence only if strict literal equivalence is required; French examples and purposes otherwise align."
+      ],
+      "notChecked": [],
+      "provision": "321",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-321-DOCUMENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule states the meaning of document."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definitions are attributed to the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes record/readability, credit cards, and both exclusions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The complete definition is represented in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in this definition."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exclusions are part of the definition, not separate override edges."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Document includes a credit card; link resolves to CC-321-CREDIT-CARD."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR includes a credit card and excludes the same marks and inscriptions as EN."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "321",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-321-EXCHEQUER-BILL",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule states the meaning of exchequer bill."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definitions are attributed to the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists the instruments and issuance/guarantee under legislative authority."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Issuance or guarantee condition is included in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in this definition."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No rule-level link is needed for the enumerated instruments."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR lists the same instruments and Crown issuance/guarantee under Parliament or provincial legislature authority."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "321",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-321-EXCHEQUER-BILL-PAPER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule states the meaning of exchequer bill paper."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definitions are attributed to the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Paper used to manufacture exchequer bills is stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The manufacturing use is included in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in this definition."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Exchequer bills link resolves to CC-321-EXCHEQUER-BILL."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR 'Papier servant à manufacturer des bons du Trésor' conveys the same use."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "321",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-321-FALSE-DOCUMENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule states the meaning of false document."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definitions are attributed to the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves all three alternatives, including material falsity and fraudulent passing intent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The alternatives and their attached person/intent conditions are expressed in the definition statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in this definition."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "A false document is a document; link resolves to CC-321-DOCUMENT."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR carries the three alternatives and fraudulent intention required by EN."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "321",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-321-REVENUE-PAPER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule states the meaning of revenue paper."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definitions are attributed to the Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists stamps, licences, permits, and public-revenue purposes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The listed uses are represented in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in this definition."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other encoded definition is needed."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR lists the same items and purpose connected with public revenue."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "321",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-322-1",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "This provision defines theft elements; it does not state a freestanding prohibition. Exact quote: 'Every one commits theft who fraudulently and without colour of right takes'. The rule-shape has no offence kind, so classification needs a convention decision.",
+          "anchor": "Every one commits theft who fraudulently and without colour of right takes"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'Every one' is the statutory class committing theft."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures taking/conversion, fraud and colour-of-right requirements, and all four intents."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Condition list omits that conversion must be to the accused’s or another person’s use.",
+          "anchor": "converts to his use or to the use of another person"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in s. 322(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 322(1)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "S. 322(5) deems the special property/interest used in the theft rule; add its link.",
+          "anchor": "shall be deemed to have a special property or interest in it"
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR 'prend frauduleusement et sans apparence de droit' and its four intent limbs correspond to EN."
+      },
+      "gapCalls": [
+        "Case-law meanings of fraudulently and colour of right are external gaps, as the statement records.",
+        "Escalate whether theft-element provision should use definition kind or another convention."
+      ],
+      "notChecked": [],
+      "provision": "322(1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-322-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition-like completion rule states when a person commits theft."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act fixes the completion point."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks intent plus moving, causing movement, or beginning to make movable; marginal note is 'Time when theft completed'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Intent to steal and the statutory movement alternatives are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in s. 322(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 322(2)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link is required."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR describes intent, movement, causing movement, and beginning to make movable; its marginal note likewise identifies completion."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "322(2)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-322-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition-like clarification states when a taking/conversion may be fraudulent."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act states the clarification."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks that openness or no concealment attempt does not preclude fraudulence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in s. 322(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 322(3)."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge target is a fact rather than a provision. Exact quote: 'notwithstanding that it is effected without secrecy or attempt at concealment'. The rule-shape describes provision/out-of-slice targets, not this fact-based edge.",
+          "anchor": "notwithstanding that it is effected without secrecy or attempt at concealment"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link is required."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR says the taking/conversion may be fraudulent even if open or without concealment attempt."
+      },
+      "gapCalls": [
+        "Review whether the fact-based notwithstanding edge belongs in the override field or should remain solely in the statement."
+      ],
+      "notChecked": [],
+      "provision": "322(3)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-322-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition-like rule specifies questions that are immaterial for purposes of the Act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act states the immateriality rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves both immaterial questions: purpose of taking and lawful possession at conversion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions; both questions are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in s. 322(4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 322(4)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link is required."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR 'pour l’application de la présente loi' and both immaterial questions correspond to EN 'for purposes of this Act'."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "322(4)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-322-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rule fixes a special property or interest."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act directs the deeming."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Includes captivity and the period after escape."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires the person to have a wild living creature in captivity."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in s. 322(5)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 322(5)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge points to the deemed special property/interest and quotes the operative deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link is required."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR deems the same special property right/interest during captivity and after escape."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "322(5)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-333_1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Provision imposes criminal liability and punishment for motor-vehicle theft."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor wording includes the statutory motor-vehicle condition on the person who commits theft."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures indictment and summary routes, 10-year cap, six-month recidivist minimum, and two-years-less-a-day summary cap."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The six-month minimum also requires indictment proceedings and a third or subsequent offence.",
+          "anchor": "to a minimum punishment of imprisonment for a term of six months in the case of a third or subsequent offence under this subsection"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The compound term “two years less a day” is fully preserved in statement and quote; it is not lost from the encoding.",
+          "anchor": "not more than two years less a day"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; sentence lengths are prose amounts."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The third-or-subsequent tier depends on the earlier-offence rule in CC-333_1-2.",
+          "anchor": "is considered to be an earlier offence"
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR confirms 10 years, six months for third/subsequent offence, and 'deux ans moins un jour' on summary conviction."
+      },
+      "gapCalls": [
+        "Add the summary maximum to amounts.",
+        "Motor vehicle definition is external to this packet/scope."
+      ],
+      "notChecked": [],
+      "provision": "333.1(1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-333_1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines how prior convictions count toward third/subsequent status."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act specifies the counting rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures earlier-conviction treatment irrespective of indictment or summary prosecution."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prior conviction and prosecution-mode neutrality are stated in the rule statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold in s. 333.1(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 333.1(2)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link is required."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR counts prior convictions irrespective of whether the offence was prosecuted by indictment or summary procedure."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "333.1(2)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-333_1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Provision imposes an indictable penalty for the specified motor-vehicle theft."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor captures theft with violence used, threatened, or attempted and stolen property being a motor vehicle."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all violence modes, motor-vehicle condition, indictable offence, and 14-year cap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions retain theft of motor vehicle and violence against a person in commission."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "14-year maximum is listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; maximum is prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link is included; motor vehicle is an external definition gap elsewhere in this packet."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR captures use, attempt, or threat of violence against a person and the fourteen-year cap."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "333.1(3)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-333_1-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Provision imposes an indictable penalty for the specified motor-vehicle theft."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor includes theft connected to a criminal organization and the motor-vehicle condition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures benefit, direction, association, vehicle condition, and 14-year cap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both vehicle-theft and criminal-organization connection conditions are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "14-year maximum is listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; maximum is prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External criminal-organization definition is named as a gap; no absent rule link is asserted."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR includes benefit, direction, or association with a criminal organization and fourteen years."
+      },
+      "gapCalls": [
+        "Criminal organization definition is external s. 467.1 gap."
+      ],
+      "notChecked": [],
+      "provision": "333.1(4)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-334-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Provision assigns criminal punishment for theft in the specified value/instrument branch."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'Every one who commits theft' is the statutory actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures residual-law lead-in, testamentary instrument or value over $5,000, and both conviction routes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Theft plus alternative instrument/value conditions are represented."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "10-year indictment maximum is listed; $5,000 comparator is in conditions."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; thresholds and cap are prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edges originate at s. 334 and point to outside law and encoded s. 333.1 alternatives; targetEncoded flags align with packet rules."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Testamentary instrument is identified as an external s. 2 gap."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR 'dépasse cinq mille dollars' confirms more than $5,000; cap and summary option agree."
+      },
+      "gapCalls": [
+        "Testamentary instrument definition is external s. 2 gap."
+      ],
+      "notChecked": [],
+      "provision": "334",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-334-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Provision assigns criminal punishment for the theft value-at-or-below-$5,000 branch."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'Every one who commits theft' is the statutory actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures residual-law lead-in, inclusive $5,000 boundary, and both conviction routes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Theft and value not more than $5,000 are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Two-year indictment maximum is listed; value comparator is in conditions."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; threshold and cap are prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edges originate at s. 334 and point to outside law and encoded s. 333.1 alternatives."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No specific external definition is required for this value branch."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR 'ne dépasse pas cinq mille dollars' confirms inclusive boundary; two-year cap and routes agree."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "334",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-343",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Robbery definition is represented as prohibition kind; this is a reasonable available kind for an offence provision."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'Every one' matches the statutory actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all four robbery alternatives and their violence, timing, intent, and weapon elements."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Four alternatives are explicitly enumerated as alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in s. 343."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 343."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link is required."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR presents the same four alternatives, including timing, intent, and weapon condition."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "343",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-344-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Provision assigns criminal liability and sentence for robbery."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person who commits robbery is the statutory class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures life sentence, firearm/criminal-organization conditions, and 5/7-year minimums."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Robbery and the paragraph (a) firearm disjunction and organization link are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year first-offence and seven-year subsequent-offence minimums are listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; penalties are prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Second/subsequent tier depends on the prior-conviction rule CC-344-2.",
+          "anchor": "in the case of a second or subsequent offence"
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR matches the firearm disjunction, criminal-organization links, life sentence, and five/seven-year minimums."
+      },
+      "gapCalls": [
+        "Definitions of firearm classes and criminal organization are outside this packet/scope."
+      ],
+      "notChecked": [],
+      "provision": "344(1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-344-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection defines prior-offence counting for s. 344(1)(a)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act provides the sentencing-count rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists prior offence categories, firearm qualifier, ten-year lapse, and custody-time exclusion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The offence categories and firearm condition are included in the statement; no separate condition list is necessary."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Ten-year lapse is listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; lapse is prose."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Edge targets 344(1), but carve-out limits the prior-offence counting in 344(2). Exact quote: 'However, an earlier offence shall not be taken into account if 10 years have elapsed'. Review edge target/direction.",
+          "anchor": "However, an earlier offence shall not be taken into account if 10 years have elapsed"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Prior-conviction counting is limited by CC-344-3’s sequence-only rule.",
+          "anchor": "the only question to be considered is the sequence of convictions"
+        }
+      },
+      "bilingualPass": {
+        "status": "diverge-escalate",
+        "reason": "EN “10 years have elapsed” and FR “précédant de plus de dix ans” differ at exactly ten years."
+      },
+      "gapCalls": [
+        "Review exception edge target: subsection (2) contains the rule whose counting is qualified.",
+        "Escalate possible EN/FR inequality at exactly ten years; EN and FR wording differ."
+      ],
+      "notChecked": [],
+      "provision": "344(2)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-344-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection states a rule for determining prior-offence sequence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act directs the sentencing inquiry."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Limits inquiry to conviction sequence and excludes commission sequence and before/after timing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions; the subsection's scope is stated in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in s. 344(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 344(3)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link is required."
+        }
+      },
+      "bilingualPass": {
+        "status": "ok",
+        "reason": "FR likewise considers order of convictions, not offence commission or whether commission preceded/followed conviction."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "344(3)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-346-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition is a plausible encoding for the statutory extortion offence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘Every one’ is the statutory actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement follows four English means; French lists three. The texts do not settle whether “threats” and “menaces” are distinct.",
+          "anchor": "threats, accusations, menaces or violence"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The conditions omit the target-person qualifier, although the statement includes it.",
+          "anchor": "whether or not he is the person threatened, accused or menaced or to whom violence is shown"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No block-defined term relied on."
+        }
+      },
+      "bilingualPass": {
+        "status": "diverge-escalate",
+        "reason": "EN lists “threats, accusations, menaces or violence”; FR lists “menaces, accusations ou violence.” The texts do not settle whether threats and menaces are distinct."
+      },
+      "gapCalls": [
+        "‘reasonable justification or excuse’ is an external legal-standard gap."
+      ],
+      "notChecked": [],
+      "provision": "346(1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-346-1_1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty is the rule's function."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies to every person who commits extortion."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correctly records life imprisonment in both cases and 5/7-year minimum terms only for paragraph (a)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records commission of extortion and the firearm/organization conditions for the paragraph (a) minima."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "5-year first-offence and 7-year subsequent-offence minima are listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The second-or-subsequent minimum depends on the prior-offence rule CC-346-1_2.",
+          "anchor": "in the case of a second or subsequent offence"
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text aligns on firearm/organization triggers, minimum terms, and life imprisonment."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "346(1.1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-346-1_2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "‘Definition’ is a broad fit for this recidivist-counting rule, though it does not define a term.",
+          "anchor": "In determining, for the purpose of paragraph (1.1)(a), whether a convicted person has committed a second or subsequent offence"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "This is a rule of the Act, so ‘the Act’ is appropriate."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "English excludes when 10 years have elapsed; French says “précédant de plus de dix ans,” which differs at exactly ten years.",
+          "anchor": "if 10 years have elapsed between the day on which the person was convicted of the earlier offence and the day on which the person was convicted of the offence for which sentence is being imposed"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions omit the predicate-offence, firearm-use, and ten-year non-custody limitations governing prior-offence counting.",
+          "anchor": "if a firearm was used in the commission of the offence"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 10-year lapse period is listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Exception edge quotes the carve-out but points to the downstream penalty instead of the counting rule being limited.",
+          "anchor": "However, an earlier offence shall not be taken into account if 10 years have elapsed between the day on which the person was convicted of the earlier offence and the day on which the person was convicted of the offence for which sentence is being imposed, not taking into account any time in custody",
+          "suggestedTarget": "346(1.2)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-346-1_3 controls how the prior-offence rule in (1.2) is applied.",
+          "anchor": "For the purposes of subsection (1.2), the only question to be considered is the sequence of convictions"
+        }
+      },
+      "bilingualPass": {
+        "status": "diverge-escalate",
+        "reason": "EN excludes at 10 elapsed years; FR excludes convictions preceding by more than ten years, so exactly ten years differs."
+      },
+      "gapCalls": [
+        "Override target: 346(1.2), not 346(1.1)."
+      ],
+      "notChecked": [],
+      "provision": "346(1.2)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-346-1_3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition/construction convention reasonably covers the rule governing how the prior-offence calculation is made."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘The Act’ is appropriate for a statutory construction rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately makes sequence of convictions controlling and excludes offence sequence/timing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions; the entire rule is the construction itself."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link required."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text conveys the same sequence-of-convictions rule."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "346(1.3)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-346-1_4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "‘Must consider’ creates a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The sentencing court bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the sexual-nature/sexual-purpose aggravating factor."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "States prior determination of guilt and sexual nature or purpose."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link required."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text likewise requires the sentencing court to consider this as aggravating."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "346(1.4)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-346-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "‘Saving’ is defined in rule-shape as preserving a right, power, status, or liability; this clause excludes civil proceedings threats from ‘threat’ and is closer to a definition/interpretive exclusion.",
+          "anchor": "A threat to institute civil proceedings is not a threat for the purposes of this section."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘The Act’ is appropriate for this statutory interpretive rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the civil-proceedings exclusion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The entire exclusion is stated; no separate conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to 346(1) correctly expresses the exclusion and points toward the affected extortion rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link required."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text likewise excludes a threat to institute civil proceedings."
+      },
+      "gapCalls": [
+        "Kind convention: saving does not match this definitional exclusion."
+      ],
+      "notChecked": [],
+      "provision": "346(2)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-348-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition is plausible for an offence rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision applies to every one."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the three offense alternatives and points to the separately encoded penalty records."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures alternatives (a), (b), and (c)(i)/(ii)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount in the offence elements."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The s. 350 entry and deeming definitions expressly apply to s. 348 and are needed for its offence elements.",
+          "anchor": "For the purposes of sections 348 and 349"
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text matches the three alternatives and separately stated penalty clauses."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "348(1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-348-1D",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This clause states the penalty for the dwelling-house case."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies to a person committing the s. 348(1) offence in relation to a dwelling-house."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states indictable liability and life imprisonment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Dwelling-house circumstance is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Life imprisonment is not a numeric term amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Break/place links are indirect through the s. 348(1) offence rather than terms used in this penalty clause.",
+          "anchor": "if the offence is committed in relation to a dwelling-house"
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text states life imprisonment for the dwelling-house circumstance."
+      },
+      "gapCalls": [
+        "‘Dwelling-house’ is an external definition gap, named in the rule."
+      ],
+      "notChecked": [],
+      "provision": "348(1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-348-1E",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This clause states the penalty for the other-place case."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies to a person committing the s. 348(1) offence in relation to a non-dwelling-house place."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states indictable liability/max 10 years or summary conviction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Other than a dwelling-house is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "10-year maximum is listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Break/place links are indirect through the s. 348(1) offence rather than terms used in this penalty clause.",
+          "anchor": "if the offence is committed in relation to a place other than a dwelling-house"
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text gives the same 10-year maximum or summary route."
+      },
+      "gapCalls": [
+        "‘Dwelling-house’ is an external definition gap, named in the rule."
+      ],
+      "notChecked": [],
+      "provision": "348(1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-348-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "An evidentiary presumption is not a term definition; rule-shape has no dedicated presumption kind.",
+          "anchor": "in the absence of any evidence to the contrary, proof that"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘The Act’ is appropriate for an evidentiary rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States both presumptions and the absence-of-contrary-evidence qualification."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions omit the statutory rebuttal qualification.",
+          "anchor": "in the absence of evidence to the contrary"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The presumption uses place and entry/breaking concepts defined by CC-348-3 and s. 350 rules.",
+          "anchor": "broke and entered a place or attempted to break and enter a place"
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text carries both presumptions and the contrary-evidence qualification."
+      },
+      "gapCalls": [
+        "Kind convention for evidentiary presumptions should be documented."
+      ],
+      "notChecked": [],
+      "provision": "348(2)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-348-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines ‘place’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘The Act’ is appropriate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all four place categories and ss. 348/351 scope."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "A definition has no separate condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other encoded definition relied on."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text gives the same scope and categories."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "348(3)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-349-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition is plausible for the offense rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision applies to every person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States unlawful entry/presence in a dwelling-house with intent and the available penalty routes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures no lawful excuse, entry/presence, and intent to commit an indictable offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "10-year maximum is listed."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "CC-350-A defines ‘enters’ and is relevant; CC-350-B deems breaking and entering, which s. 349(1) does not invoke, so that link appears overinclusive.",
+          "anchor": "enters or is in a dwelling-house"
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text aligns on unlawful presence, dwelling-house, intent, and penalty."
+      },
+      "gapCalls": [
+        "Dwelling-house and lawful excuse are external gaps, named in the rule."
+      ],
+      "notChecked": [],
+      "provision": "349(1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-349-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "An evidentiary presumption is not a term definition; rule-shape has no dedicated presumption kind.",
+          "anchor": "in the absence of any evidence to the contrary, proof that"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘The Act’ is appropriate for an evidentiary rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures entry/presence without lawful excuse, presumption of intent, and contrary-evidence limitation."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions omit the statutory rebuttal qualification.",
+          "anchor": "in the absence of any evidence to the contrary"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "CC-350-A defines entering and is relevant; CC-350-B concerns deemed breaking and entering, which this presumption does not invoke.",
+          "anchor": "entered or was in a dwelling-house"
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text aligns on trigger, rebuttable presumption, and intent."
+      },
+      "gapCalls": [
+        "Document convention for presumption kind; remove or justify CC-350-B link."
+      ],
+      "notChecked": [],
+      "provision": "349(2)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-350-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines when a person enters."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘The Act’ is appropriate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states body or instrument entering any thing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate condition; definition states its full scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other encoded definition needed."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text defines entry on the same body/instrument basis and scope."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "350",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-350-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A definition rule carrying a statutory deeming convention fits rule-shape."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘The Act’ is appropriate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both ways a person is deemed to have broken and entered."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes threat/artifice/collusion and unlawful entry through an opening."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge has subject-matter target, false encoded flag, and describes deemed result."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The second deeming branch uses “entered,” defined by CC-350-A.",
+          "anchor": "he entered without lawful justification or excuse by a permanent or temporary opening"
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text carries both deeming cases and the same ss. 348/349 scope."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "350",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-354-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition/offence is a plausible encoding."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘Every one’ matches the statutory actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures possession, knowledge, both source alternatives, and cross-reference to penalty rules 355-A/B."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "States possession plus knowledge that the property/proceeds came from either statutory source."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term from the encoded closure is needed in this offence rule."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French text aligns on possession, knowledge, and the two source alternatives."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "354(1)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-354-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "An evidentiary presumption is not a term definition; rule-shape has no dedicated presumption kind.",
+          "anchor": "in the absence of any evidence to the contrary, proof that"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘The Act’ is appropriate for a statutory evidentiary rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states VIN-removal trigger, rebuttable presumption, and both possible sources."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the express condition ‘in the absence of any evidence to the contrary,’ which limits when the presumption operates.",
+          "anchor": "is, in the absence of any evidence to the contrary, proof that the motor vehicle or part, as the case may be, was obtained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-354-3 defines vehicle identification number used here."
+        }
+      },
+      "bilingualPass": {
+        "status": "diverge-shared-meaning",
+        "reason": "EN expressly requires a part bearing the obliterated VIN; FR may read more broadly. The narrower shared meaning is a part bearing that VIN."
+      },
+      "gapCalls": [
+        "Conditions omission: rebuttal qualifier.",
+        "Document convention for evidentiary-presumption kind."
+      ],
+      "notChecked": [],
+      "provision": "354(2)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-354-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines vehicle identification number."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "‘The Act’ is appropriate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states any number/mark placed to distinguish the vehicle."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions for the definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other encoded definition required."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French definition of numéro d’identification matches the statutory purpose and scope."
+      },
+      "gapCalls": [],
+      "notChecked": [],
+      "provision": "354(3)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-354-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exemption correctly captures a class taken out of the offence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Peace officer and person acting under the peace officer’s direction match the text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the possession-only carve-out and purpose/duty limitation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes investigation or execution of peace officer duties."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Exception edge correctly targets encoded 354(1), but its words omit the purpose/duty limitation.",
+          "anchor": "is not guilty of an offence under this section by reason only that the peace officer or person possesses property or a thing or the proceeds of property or a thing mentioned in subsection (1)",
+          "missingTail": "for the purposes of an investigation or otherwise in the execution of the peace officer’s duties"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link required; external peace-officer definition is named as a gap."
+        }
+      },
+      "bilingualPass": {
+        "status": "diverge-shared-meaning",
+        "reason": "EN ties execution to the peace officer’s duties; FR “ses autres fonctions” has an ambiguous antecedent. Statement follows the narrower officer-duty reading."
+      },
+      "gapCalls": [
+        "Edge words should include the limiting purpose/duty tail.",
+        "‘Peace officer’ is an external definition gap, named in the rule."
+      ],
+      "notChecked": [],
+      "provision": "354(4)",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-355-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies to every person committing an offence under s. 354."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states testamentary instrument OR value above $5,000, and indictable/summary routes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Correctly states both the s. 354 offence and disjunctive paragraph (a) trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "10-year maximum is recorded; $5,000 threshold is preserved in prose conditions."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link required."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French ‘dépasse cinq mille dollars’ means more than $5,000 and matches paragraph (a)."
+      },
+      "gapCalls": [
+        "Statutory interaction: testamentary instrument at value <=$5,000 also satisfies paragraph (b); retain this overlap for combination review."
+      ],
+      "notChecked": [],
+      "provision": "355",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    },
+    {
+      "id": "CC-355-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applies to every person committing an offence under s. 354."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states value not more than $5,000 and indictable/summary routes with two-year cap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Correctly states the s. 354 offence and <=$5,000 trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Two-year maximum recorded; $5,000 threshold preserved in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override stated."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No definition link required."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "reason": "French ‘ne dépasse pas cinq mille dollars’ means not more than $5,000 and matches paragraph (b)."
+      },
+      "gapCalls": [
+        "Statutory overlap: paragraph (b) has no testamentary-instrument exclusion, so it overlaps paragraph (a) for such instruments valued <=$5,000; preserve for combination review."
+      ],
+      "notChecked": [],
+      "provision": "355",
+      "quoteStatus": "All provided rule quotes passed the source checker as exact substrings."
+    }
+  ],
+  "notChecked": [
+    {
+      "item": "French version",
+      "status": "checked: bilingual pass on all 43; divergences recorded per rule."
+    },
+    {
+      "item": "case law",
+      "status": "not checked; colour of right, fraudulent intent, reasonable justification or excuse, and lawful excuse remain named gaps."
+    },
+    {
+      "item": "guidance divergence",
+      "status": "not checked; no administrative guidance consulted."
+    },
+    {
+      "item": "provisions outside the closure",
+      "status": "not checked beyond named gaps/cross-references in the registry scope manifest."
+    },
+    {
+      "item": "versions after the pinned date",
+      "status": "not checked."
+    }
+  ],
+  "priorRunComparison": {
+    "Muse Spark second-reading": "342 ok, 0 wrong, 0 missing, 2 contestable; disagreement: CC-349-1 kind (this run treats prohibition as plausible, not contestable); CC-346-1 statement remains contestable, with escalation based on EN/FR difference.",
+    "Google Gemini cross-family": "322 ok, 3 wrong, 19 missing, 0 contestable; field-by-field disagreements summarized in the companion MD."
+  }
+}

@@ -170,15 +170,15 @@ def rule_ITA_245_5_1 : Rule :=
     provision := "245(5.1)",
     sectionLabel := "245",
     kind := .penalty,
-    actor := "a person to whom subsection 245(2) applies in respect of an undisclosed transaction",
-    statement := "If subsection 245(2) applies to determine the tax consequences to a person for a taxation year in respect of a transaction not disclosed to the Minister in accordance with section 237.3 or 237.4 (named gaps), the person is liable to a penalty equal to (A + B) x 25% - C, where A is the increase in tax payable under the Act for the year resulting from subsection 245(2), B is the decrease in amounts deemed paid on account of Part I tax payable for the year resulting from subsection 245(2), and C is any subsection 163(2) penalty (encoded in pilot-ita) in respect of the transaction or series not already used to reduce a prior year's subsection 245(5.1) penalty. The typed formula computes (A + B) x 25% - C directly as written; section 257 (negative formula amounts deemed nil) is a named gap.",
-    conditions := ["Subsection 245(2) applies to determine the person's tax consequences for the taxation year", "The transaction was not disclosed by the person to the Minister in accordance with section 237.3 or 237.4", "Subsection 245(5.2) reasonable-reliance exception does not apply"],
+    actor := "a person whose tax consequences for a taxation year are determined under subsection 245(2) in respect of an undisclosed transaction",
+    statement := "If subsection 245(2) applies to determine the tax consequences to a person for a taxation year in respect of a transaction not disclosed by the person to the Minister in accordance with section 237.3 or 237.4, the person is liable to a penalty equal to (A + B) x 25% - C, where A is the increase in the amount of tax payable by the person under the Act for the year resulting from the application of subsection 245(2) in respect of the transaction, B is the amount by which the total of amounts that would have been deemed paid on account of the person's Part I tax payable for the year if subsection 245(2) had not applied in respect of the transaction exceeds the total of amounts deemed paid on account of that tax for the year, and C is a subsection 163(2) penalty payable by the person to the extent it is in respect of the transaction or a series that includes it and did not reduce a subsection 245(5.1) penalty payable by the person in a preceding taxation year. Under section 257, a negative algebraic formula result is deemed nil, so the penalty cannot be less than zero.",
+    conditions := ["Subsection 245(2) applies to determine the person's tax consequences for the taxation year in respect of a transaction", "The transaction was not disclosed by the person to the Minister in accordance with section 237.3 or 237.4", "C is limited to a subsection 163(2) penalty payable by the person to the extent that it is in respect of the transaction or a series that includes the transaction", "The subsection 163(2) penalty did not reduce the person's penalty under subsection 245(5.1) in a preceding taxation year"],
     overrides := [],
     quote := "the person is liable to a penalty for the taxation year equal to the amount determined by the formula (A + B) × 25% − C",
-    formula := some (Expr.sub (Expr.rate ⟨25, 100⟩ (Expr.add (Expr.var "a") (Expr.var "b"))) (Expr.var "c")),
+    formula := some (Expr.excess (Expr.rate ⟨25, 100⟩ (Expr.add (Expr.var "a") (Expr.var "b"))) (Expr.var "c")),
     amounts := [("25% GAAR penalty rate on (A + B)", ⟨25, 100⟩)],
     defLinks := ["ITA-245-1-TC", "ITA-245-1-TR", "ITA-248-10"],
-    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .s245_2AppliesToAvoidanceTransaction) (ItaAaCond.not (ItaAaCond.fact .disclosedUnderS237_3Or237_4))) (ItaAaCond.not (ItaAaCond.fact .s245_5_2RelianceExceptionApplies))) }
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .s245_2AppliesToAvoidanceTransaction) (ItaAaCond.not (ItaAaCond.fact .personDisclosedUnderS237_3Or237_4))) }
 
 def rule_ITA_245_5_2 : Rule :=
   { id := "ITA-245-5-2",
@@ -506,7 +506,7 @@ def rule_ITA_69_11 : Rule :=
     sectionLabel := "69",
     kind := .definition,
     actor := "a taxpayer disposing of property below FMV in a series to use an unaffiliated person's tax attributes or exemption",
-    statement := "Where as part of a series of transactions or events a taxpayer disposes of property for proceeds less than FMV and one of the main purposes of the series can reasonably be considered to be (a) obtaining the benefit of a deduction (other than ss. 110.6, 110.61 or 110.62 on shares acquired under s. 85(3) or 98(3)) or undeducted balance available to a person not affiliated with the taxpayer immediately before the series began (reading s. 251.1 without s. 251.1(3)), or (b) obtaining the benefit of a tax exemption available to any person on a subsequent disposition of the property or substituted property, then notwithstanding any other provision of the Act, if the subsequent disposition occurs or arrangements for it are made before 3 years after the disposition, the taxpayer is deemed to have disposed of the property at FMV. 'One of the main purposes' is a judgment call (named gap); 'affiliated' (s. 251.1) is a named gap.",
+    statement := "Where as part of a series of transactions or events a taxpayer disposes of property for proceeds less than FMV and one of the main purposes of the series can reasonably be considered to be (a) obtaining the benefit of a deduction (other than ss. 110.6, 110.61 or 110.62 on shares acquired under s. 85(3) or 98(3)) or undeducted balance available to a person not affiliated with the taxpayer immediately before the series began (reading s. 251.1 without reference to the definition 'controlled' in s. 251.1(3)), or (b) obtaining the benefit of a tax exemption available to any person on a subsequent disposition of the property or substituted property, then notwithstanding any other provision of the Act, if the subsequent disposition occurs or arrangements for it are made before 3 years after the disposition, the taxpayer is deemed to have disposed of the property at FMV. 'One of the main purposes' is a judgment call (named gap); 'affiliated' (s. 251.1) is a named gap.",
     conditions := ["Disposition of property for proceeds less than FMV as part of a series of transactions or events", "One of the main purposes of the series is to obtain the benefit of an unaffiliated person's deduction/balance or any person's tax exemption on a subsequent disposition", "The subsequent disposition occurs, or arrangements for it are made, before the day that is 3 years after the particular time"],
     overrides := [
       { kind := .notwithstanding, target := "any other provision of this Act", targetEncoded := false, words := "notwithstanding any other provision of this Act", note := "Overrides rollover provisions (such as ss. 85, 87, 97) where the 3-year loss-trading or tax-exempt-shifting anti-avoidance rule is triggered." },
@@ -610,17 +610,17 @@ def rule_ITA_74_1_3 : Rule :=
     sectionLabel := "74.1",
     kind := .definition,
     actor := "the Act",
-    statement := "For subsections 74.1(1) and (2), where lent or transferred property (or substituted property) is used to (a) repay borrowed money used to acquire other property or (b) reduce an amount payable for other property, the proportion of income or loss from the other property (or substituted property) equal to the FMV of the property so used divided by the cost of the other property at acquisition is included in income from the lent or transferred property; for greater certainty, this does not affect subsections 74.1(1) and (2) on the other property. The ratio divides by a variable (cost), so it is carried in prose.",
-    conditions := ["Lent or transferred property (or substituted property) is used to repay acquisition debt or reduce an amount payable for other property"],
+    statement := "For subsections 74.1(1) and (2), where an individual has lent or transferred property, directly or indirectly, by means of a trust or any other means, to or for the benefit of a person, and the lent or transferred property or property substituted therefor is used (a) to repay, in whole or in part, borrowed money with which other property was acquired, or (b) to reduce an amount payable for other property, there is included in computing income from the lent or transferred property, or from property substituted therefor, that is so used, the proportion of income or loss derived after that time from the other property or from property substituted therefor that the fair market value at that time of the lent or transferred property, or property substituted therefor, that is so used is of the cost to that person of the other property at the time of its acquisition. For greater certainty, this does not affect subsections 74.1(1) and (2) on the other property. The variable-denominator ratio is carried in prose.",
+    conditions := ["An individual lent or transferred property, directly or indirectly, by means of a trust or any other means, to or for the benefit of a person", "The lent or transferred property or property substituted therefor is used either to repay, in whole or in part, borrowed money with which other property was acquired, or to reduce an amount payable for other property", "Income or loss from the other property or property substituted therefor is derived strictly after the time the property is so used"],
     overrides := [
       { kind := .forGreaterCertainty, target := "74.1(1)", targetEncoded := true, words := "for greater certainty nothing in this subsection shall affect the application of subsections 74.1(1) and (2) to any income or loss derived from the other property or from property substituted therefor", note := "Clarifies that debt-repayment tracing does not limit subsections 74.1(1) or (2)." },
       { kind := .forGreaterCertainty, target := "74.1(2)", targetEncoded := true, words := "for greater certainty nothing in this subsection shall affect the application of subsections 74.1(1) and (2) to any income or loss derived from the other property or from property substituted therefor", note := "" },
     ],
-    quote := "For the purposes of subsections 74.1(1) and (2), where, at any time, an individual has lent or transferred property",
+    quote := "derived after that time from the other property or from property substituted therefor that the fair market value at that time of the lent or transferred property, or property substituted therefor, that is so used is of the cost to that person of the other property at the time of its acquisition",
     formula := none,
     amounts := [],
     defLinks := [],
-    itaAaCond := some (ItaAaCond.fact .lentOrTransferredPropUsedToRepayOtherPropDebt) }
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .individualLentTransferredPropertyToPerson) (ItaAaCond.or (ItaAaCond.fact .lentOrTransferredPropUsedToRepayOtherPropDebt) (ItaAaCond.fact .lentOrTransferredPropUsedToReduceOtherPropPayable))) (ItaAaCond.incomeDerivedAfterUseTime)) }
 
 def rule_ITA_74_2_1 : Rule :=
   { id := "ITA-74.2-1",
@@ -1097,7 +1097,8 @@ def d (n : Int) : Amount := Amount.ofInt n
 /-- A rule's formula, or zero where the rule does not compute. -/
 def ruleFormula (r : Rule) : Expr := r.formula.getD (Expr.lit (d 0))
 
-/-- The s. 245(5.1) GAAR penalty: (A + B) x 25% - C. -/
+/-- The s. 245(5.1) GAAR penalty: max(0, (A + B) x 25% - C),
+    applying the general nil floor in section 257. -/
 def gaarPenalty (a b c : Amount) : Amount :=
   evalExpr [("a", a), ("b", b), ("c", c)] (ruleFormula rule_ITA_245_5_1)
 
@@ -1135,6 +1136,9 @@ theorem fp2_corp_attrib_net : amountEq (corpAttribInterest (d 25000) (d 5000) (d
 theorem fp2_corp_attrib_eliminated_by_tosi_dividends : amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 15000)) (d 0) = true := by decide
 
 theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaAaCond.isSome) = true := by decide
+theorem cond_aa_74_1_3_after : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToRepayOtherPropDebt], propertyUsedAt := 5, incomeDerivedAt := 6 } = true := by decide
+theorem cond_aa_74_1_3_at : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToReduceOtherPropPayable], propertyUsedAt := 5, incomeDerivedAt := 5 } = false := by decide
+theorem cond_aa_74_1_3_before : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToRepayOtherPropDebt], propertyUsedAt := 5, incomeDerivedAt := 4 } = false := by decide
 theorem cond_aa_245_2_pos_1 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.isAvoidanceTransactionS245_3, .misuseOrAbuseGateSatisfiedS245_4] } = true := by decide
 theorem cond_aa_245_2_neg_1 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.isAvoidanceTransactionS245_3] } = false := by decide
 theorem cond_aa_245_2_neg_2 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.misuseOrAbuseGateSatisfiedS245_4] } = false := by decide
@@ -1157,8 +1161,7 @@ theorem cond_aa_245_5_pos_1 : evalRuleItaAaCond rule_ITA_245_5 { facts := [.s245
 theorem cond_aa_245_5_neg_1 : evalRuleItaAaCond rule_ITA_245_5 {} = false := by decide
 theorem cond_aa_245_5_1_pos_1 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction] } = true := by decide
 theorem cond_aa_245_5_1_neg_1 : evalRuleItaAaCond rule_ITA_245_5_1 {} = false := by decide
-theorem cond_aa_245_5_1_neg_2 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.disclosedUnderS237_3Or237_4, .s245_2AppliesToAvoidanceTransaction] } = false := by decide
-theorem cond_aa_245_5_1_neg_3 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction, .s245_5_2RelianceExceptionApplies] } = false := by decide
+theorem cond_aa_245_5_1_neg_2 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.personDisclosedUnderS237_3Or237_4, .s245_2AppliesToAvoidanceTransaction] } = false := by decide
 theorem cond_aa_245_5_2_pos_1 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnCourtDecisions] } = true := by decide
 theorem cond_aa_245_5_2_pos_2 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnPublishedAdminGuidance] } = true := by decide
 theorem cond_aa_245_5_2_neg_1 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply] } = false := by decide
@@ -1234,7 +1237,8 @@ theorem cond_aa_74_1_2_neg_2 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.in
 theorem cond_aa_74_1_2_neg_3 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = false := by decide
 theorem cond_aa_74_1_2_neg_4 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 18 } = false := by decide
 theorem cond_aa_74_1_2_neg_5 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .isCcbOrUccbAmount, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = false := by decide
-theorem cond_aa_74_1_3_pos_1 : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.lentOrTransferredPropUsedToRepayOtherPropDebt] } = true := by decide
+theorem cond_aa_74_1_3_pos_1 : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToRepayOtherPropDebt], propertyUsedAt := 5, incomeDerivedAt := 6 } = true := by decide
+theorem cond_aa_74_1_3_pos_2 : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToReduceOtherPropPayable], propertyUsedAt := 5, incomeDerivedAt := 6 } = true := by decide
 theorem cond_aa_74_1_3_neg_1 : evalRuleItaAaCond rule_ITA_74_1_3 {} = false := by decide
 theorem cond_aa_74_2_1_pos_1 : evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.dispositionsDuringSpousalAttributionPeriod, .transferredOrLentPropertyToSpouseOrClp] } = true := by decide
 theorem cond_aa_74_2_1_neg_1 : evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.dispositionsDuringSpousalAttributionPeriod] } = false := by decide

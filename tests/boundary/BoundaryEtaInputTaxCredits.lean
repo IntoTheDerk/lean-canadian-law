@@ -118,4 +118,3 @@ theorem boundary_ITC_225_1_2_1 : amountEq (evalExpr [("charitySpecSupplyTax", �
 -- ITC-225.2-2 (225.2(2)): 2 cases
 theorem boundary_ITC_225_2_2_0 : amountEq (evalExpr [("slfiFedTaxA", ⟨0, 1⟩), ("slfiFedItcsB", ⟨0, 1⟩), ("slfiProvPctC", ⟨0, 1⟩), ("slfiProvRateD", ⟨0, 1⟩), ("slfiProvTaxF", ⟨0, 1⟩), ("slfiPrescribedG", ⟨0, 1⟩)] (rule_ITC_225_2_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITC_225_2_2_1 : amountEq (evalExpr [("slfiFedTaxA", ⟨100000, 1⟩), ("slfiFedItcsB", ⟨100000, 1⟩), ("slfiProvPctC", ⟨100000, 1⟩), ("slfiProvRateD", ⟨100000, 1⟩), ("slfiProvTaxF", ⟨100000, 1⟩), ("slfiPrescribedG", ⟨100000, 1⟩)] (rule_ITC_225_2_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

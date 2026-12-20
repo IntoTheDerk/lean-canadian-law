@@ -1,0 +1,99 @@
+{
+  "run": {
+    "status": "blocked",
+    "agentRole": "Layer 5 adversarial and bilingual EN/FR parity pass",
+    "modelFamilyVersion": "OpenAI Codex (GPT-6 Luna)",
+    "date": "2026-12-15",
+    "jurisdiction": "Federal (Canada)",
+    "block": "eta-rebates",
+    "sourceVersion": {
+      "registryPin": "Excise Tax Act (E-15), Justice Canada source 855cdfc65207a6906c414e09a77d7f93267c5356; consolidation 2026-10-29; rules JSON SHA-256 e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2",
+      "worktreeXmlCommit": "37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+      "englishPath": "src-data/laws-lois-xml/eng/acts/E-15.xml",
+      "frenchPath": "src-data/laws-lois-xml/fra/lois/E-15.xml",
+      "englishAndFrenchConsolidation": "2026-10-29",
+      "pinMatch": false
+    },
+    "packetPath": "Not assembled: registry source pin and checked-out XML commit differ.",
+    "scopeIntended": "All 494 rules, all eight fields, official English and French statutory text, and every error pattern in docs/error-patterns.md.",
+    "rulesJudged": [],
+    "fieldVerdicts": [],
+    "gapCalls": [],
+    "escalations": [],
+    "guidanceNotes": [],
+    "notChecked": [
+      "French version: statutory bilingual judgment not performed; the comparator scanner read both XML languages",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date",
+      "all 91 error patterns (IDs 1-91): no rule-by-rule adversarial judgment was performed",
+      "all eight rule fields for all 494 rules: field judgment stopped at the required mechanical pre-pass",
+      "boundary suite: existing suite invocation waited on the global Lake slot occupied by another worktree and was stopped",
+      "full lake build: not run"
+    ],
+    "mechanicalChecks": {
+      "golden": {
+        "command": "python3 tools/check_golden.py",
+        "result": "pass",
+        "output": "GOLDEN CHECK PASSED: every golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+      },
+      "counts": {
+        "command": "python3 tools/check_counts.py",
+        "result": "pass",
+        "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+      },
+      "accounting": {
+        "command": "python3 tools/accounting.py --rules results/eta-rebates-rules.json --xml src-data/laws-lois-xml/eng/acts/E-15.xml",
+        "result": "blocked-with-findings",
+        "unaccountedItems": 763,
+        "observedClasses": ["trigger accounting (T1)", "definition links (D1)", "numbers (N1)"],
+        "detail": "Full output was inspected in the run. The findings are not adjudicated as true or false positives."
+      },
+      "comparators": {
+        "command": "python3 tools/comparators.py --rules results/eta-rebates-rules.json --xml-en src-data/laws-lois-xml/eng/acts/E-15.xml --xml-fr src-data/laws-lois-xml/fra/lois/E-15.xml",
+        "result": "blocked-with-findings",
+        "formulaRules": 102,
+        "unaccountedItems": 72,
+        "observedClasses": ["C1", "C2", "C3"],
+        "detail": "The findings are not adjudicated as true or false positives."
+      },
+      "boundary": {
+        "result": "not-completed",
+        "suite": "tests/boundary/BoundaryEtaRebates.lean",
+        "detail": "The LeanLawBar Lake shim waited for the single global build slot, which was occupied by a Lake process in another worktree. The queued check was stopped; no concurrent Lake command was launched."
+      },
+      "lakeBuild": "not-run"
+    },
+    "blockers": [
+      {
+        "kind": "source-version-mismatch",
+        "detail": "The registry pins source snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; the checked-out laws-lois-xml submodule is 37bd482b1bbcff2da542853f6b14c7cf5b6f836f. Although both XML files report consolidation 2026-10-29, the lawyer-agent procedure requires refusing a run when the packet version does not match the block record."
+      },
+      {
+        "kind": "mechanical-prepass-failure",
+        "detail": "Layer 1 accounting reports 763 unaccounted items. docs/lawyer-agent.md requires stopping and returning these before field-by-field judgment."
+      },
+      {
+        "kind": "mechanical-prepass-failure",
+        "detail": "Bilingual comparator accounting reports 72 unaccounted items across 102 formula rules. These are not treated as legal findings without adjudication."
+      },
+      {
+        "kind": "boundary-check-not-run",
+        "detail": "The shared Lake slot was occupied by another worktree; the targeted boundary command remained queued and was stopped."
+      }
+    ],
+    "priorRunComparison": {
+      "priorRegistryRuns": 1,
+      "priorRawArtifactsInVerificationDirectory": 0,
+      "disagreements": [],
+      "detail": "The sole prior record describes a targeted 36-field reading and PR-attached ledgers, but no raw artifact exists under verifications/eta-rebates. This run makes no comparison of legal verdicts."
+    },
+    "patternChecklist": {
+      "library": "docs/error-patterns.md",
+      "total": 91,
+      "ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91],
+      "status": "not-tested-against-rules"
+    }
+  }
+}

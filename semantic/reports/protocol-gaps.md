@@ -1,3 +1,5 @@
+> Historical pilot observations. See [current CI policy](semantic-ci.md) for the landed bindings.
+
 # Semantica protocol gaps found in Part II
 
 Semantica was not modified. These gaps are recorded for the

@@ -95,6 +95,17 @@ you took before going further.
    to end: the rule data in tools/rules_pilot.py and the slice
    it renders, Rules/IncomeTaxAct.lean.
 
+### Applicability preflight
+
+Before claiming, establish the applicable law for the target facts and period.
+Follow [the source protocol](law-sources.md). Check both languages of the
+instrument, provisions, definitions, overrides and dependencies against
+the pinned XML. Record the source pair, checking date, applicable interval,
+commencement, repeal, savings and transition evidence in the packet.
+Test both sides of effective boundaries. A repeal placeholder supplies no
+operative rule. An out-of-period rule fails review. Escalate missing or
+conflicting evidence and withhold affected current-law claims until resolved.
+
 ## 3. Claim the block before any encoding
 
 Duplicate work is prevented by claims. Do these before writing

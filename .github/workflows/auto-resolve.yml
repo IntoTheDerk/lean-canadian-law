@@ -1,118 +1,70 @@
-# Auto-resolve the conflicts a machine can settle safely.
-#
-# When a pull request conflicts with main, this workflow tries the
-# merge itself. If every conflicted file is on the safe list in
-# tools/resolve_conflicts.py (today: CaLaw.lean, a list of imports,
-# and docs/rules-blocks.json, the block registry), it resolves them
-# with that script, which is checked out from main, never from the
-# pull request. The script settles a conflict only when the answer
-# follows from the two sides and their common ancestor; anything
-# else stops it, and this workflow posts a comment naming the file
-# a person has to settle.
-#
-# A resolved merge is pushed back only when the pull request branch
-# lives in this repo. GitHub does not let this workflow push to a
-# fork. For a fork, the workflow posts a comment saying the fix is
-# safe to apply, and Steward applies the same script by hand.
-#
-# Resolving a conflict never merges the pull request. The normal
-# checks in lean.yml run on the updated branch, and the pull
-# request merges only when they pass, as before.
-
-name: auto-resolve-conflicts
+name: Steward verified queue
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       pr:
-        description: "Pull request number"
-        required: true
+        description: Optional open PR number
+        type: string
+      apply:
+        description: Apply verified transitions
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+  contents: read
+  pull-requests: read
+  issues: read
+  checks: read
+  statuses: read
+  actions: read
+
+concurrency:
+  group: steward-cycle
+  cancel-in-progress: false
 
 jobs:
-  resolve:
+  reconcile:
+    if: github.repository == 'richardsondx/lean-canadian-law' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - name: Read the pull request
-        id: pr
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
-        run: |
-          gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" > pr.json
-          {
-            echo "number=$PR_NUMBER"
-            echo "head_repo=$(jq -r .head.repo.full_name pr.json)"
-            echo "head_ref=$(jq -r .head.ref pr.json)"
-            echo "base_ref=$(jq -r .base.ref pr.json)"
-          } >> "$GITHUB_OUTPUT"
-
-      - name: Check out main, for the trusted resolver script
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: ${{ steps.pr.outputs.base_ref }}
-          path: trusted
-
-      - name: Check out the pull request branch
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ steps.pr.outputs.head_repo }}
-          ref: ${{ steps.pr.outputs.head_ref }}
-          path: work
+          ref: main
           fetch-depth: 0
-
-      - name: Try the merge and resolve what is safe
-        id: merge
+          persist-credentials: false
+      - name: Test trusted policy
+        run: python3 -m unittest discover -s tests -p test_steward_cycle.py
+      - name: Inspect open PRs and reconcile eligible fixes
         env:
-          GH_TOKEN: ${{ github.token }}
-          HEAD_REPO: ${{ steps.pr.outputs.head_repo }}
-          HEAD_REF: ${{ steps.pr.outputs.head_ref }}
-          BASE_REF: ${{ steps.pr.outputs.base_ref }}
-          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          GH_TOKEN: ${{ secrets.STEWARD_TOKEN || github.token }}
+          HAS_WRITER: ${{ secrets.STEWARD_TOKEN != '' }}
+          APPLY: ${{ inputs.apply || (github.event_name == 'schedule' && vars.STEWARD_APPLY == 'true') }}
+          PR: ${{ inputs.pr }}
         run: |
-          cd work
-          git config user.name "github-actions[bot]"
+          git config user.name "Steward"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote add base "https://github.com/${{ github.repository }}.git"
-          git fetch base "$BASE_REF"
-          if git merge --no-commit "base/$BASE_REF"; then
-            git merge --abort
-            echo "No conflicts. Nothing to do."
-            exit 0
+          gh auth setup-git
+          args=()
+          if [[ -n "$PR" ]]; then
+            [[ "$PR" =~ ^[1-9][0-9]*$ ]] || exit 2
+            args+=(--pr "$PR")
           fi
-          cp ../trusted/tools/resolve_conflicts.py /tmp/resolve_conflicts.py
-          if ! python3 /tmp/resolve_conflicts.py > /tmp/resolver-out.txt 2>&1; then
-            cat /tmp/resolver-out.txt
-            git merge --abort
-            {
-              echo "I'm Steward's conflict checker. I tried to fix the conflicts in this pull request by machine, and I stopped."
-              echo ""
-              cat /tmp/resolver-out.txt
-              echo ""
-              echo "A person has to settle those. Nothing was changed."
-            } > /tmp/comment.txt
-            gh pr comment "$PR_NUMBER" --repo "${{ github.repository }}" --body-file /tmp/comment.txt
-            exit 0
+          if [[ "$APPLY" == true ]]; then
+            [[ "$HAS_WRITER" == true ]] || { echo "::error::Missing STEWARD_TOKEN"; exit 2; }
+            args+=(--apply)
           fi
-          cat /tmp/resolver-out.txt
-          git commit --no-edit
-          if [ "$HEAD_REPO" = "${{ github.repository }}" ]; then
-            git push origin "HEAD:$HEAD_REF"
-            gh pr comment "$PR_NUMBER" --repo "${{ github.repository }}" \
-              --body "I'm Steward's conflict checker. The conflicts in this pull request were only in files a machine can settle safely, so I fixed them and pushed the fix. The normal checks now run on the updated branch."
-          else
-            {
-              echo "I'm Steward's conflict checker. The conflicts in this pull request are only in files a machine can settle safely:"
-              echo ""
-              cat /tmp/resolver-out.txt
-              echo ""
-              echo "GitHub does not let me push the fix to a fork. Steward will apply the same fix by hand, and then the normal checks will run."
-            } > /tmp/comment.txt
-            gh pr comment "$PR_NUMBER" --repo "${{ github.repository }}" --body-file /tmp/comment.txt
-          fi
+          python3 -I tools/steward_cycle.py "${args[@]}"
+      - name: Summarize queue
+        if: always()
+        run: |
+          if test -f steward-output/queue.md; then cat steward-output/queue.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: steward-queue
+          path: steward-output/
+          retention-days: 7

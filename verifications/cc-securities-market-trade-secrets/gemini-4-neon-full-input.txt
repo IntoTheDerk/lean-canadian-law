@@ -1,0 +1,1105 @@
+Independently review all 35 rules for Criminal Code sections 382, 382.1, 383, 384, 391. Check each field against the bilingual source, definition providers, temporal boundaries and rule shape. Return JSON verdicts by rule ID and field with source-anchored issues.
+
+Export SHA-256 292a50e49f57b2203620253d7fd225b5810bcbf6f90b4caa6983317914dedf5d
+
+## Rule export
+[
+ {
+  "id": "CC-382-PENALTY",
+  "provision": "382",
+  "section": "382",
+  "kind": "penalty",
+  "actor": "the person",
+  "statement": "The offence is indictable with imprisonment up to 10 years or punishable on summary conviction.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years",
+  "conditions": [
+   "The person commits one of the acts in paragraphs 382(a) to (c) with the required intent."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    10,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-382-A",
+  "provision": "382(a)",
+  "section": "382",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "A transaction in the security involving no change in beneficial ownership is an offence with the market and intent predicates.",
+  "quote": "effects a transaction in the security that involves no change in the beneficial ownership thereof",
+  "conditions": [
+   "Through the facility of a stock exchange, curb market or other market, with intent to create a false or misleading appearance of active public trading in a security or with intent to create a false or misleading appearance with respect to its market price."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382-B",
+  "provision": "382(b)",
+  "section": "382",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Entering a purchase order with knowledge of a matching sale order is an offence with the market and intent predicates.",
+  "quote": "enters an order for the purchase of the security, knowing that an order of substantially the same size at substantially the same time and at substantially the same price for the sale of the security has been or will be entered by or for the same or different persons",
+  "conditions": [
+   "Through the facility of a stock exchange, curb market or other market, with intent to create a false or misleading appearance of active public trading in a security or with intent to create a false or misleading appearance with respect to its market price.",
+   "The person knows a sale order of substantially the same size, time and price has been or will be entered by or for the same or different persons."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382-C",
+  "provision": "382(c)",
+  "section": "382",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Entering a sale order with knowledge of a matching purchase order is an offence with the market and intent predicates.",
+  "quote": "enters an order for the sale of the security, knowing that an order of substantially the same size at substantially the same time and at substantially the same price for the purchase of the security has been or will be entered by or for the same or different persons",
+  "conditions": [
+   "Through the facility of a stock exchange, curb market or other market, with intent to create a false or misleading appearance of active public trading in a security or with intent to create a false or misleading appearance with respect to its market price.",
+   "The person knows a purchase order of substantially the same size, time and price has been or will be entered by or for the same or different persons."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-1-A",
+  "provision": "382.1(1)(a)",
+  "section": "382.1",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "The person directly or indirectly buys or sells a security, knowingly using inside information.",
+  "quote": "possess by virtue of being a shareholder of the issuer of that security",
+  "conditions": [
+   "The person possesses it as a shareholder of the issuer of the security."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-382.1-4"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-1-B",
+  "provision": "382.1(1)(b)",
+  "section": "382.1",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "The person directly or indirectly buys or sells a security, knowingly using inside information.",
+  "quote": "possess by virtue of, or obtained in the course of, their business or professional relationship with that issuer",
+  "conditions": [
+   "The person possesses it by virtue of, or obtained it in the course of, their business or professional relationship with the issuer."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-382.1-4"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-1-C",
+  "provision": "382.1(1)(c)",
+  "section": "382.1",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "The person directly or indirectly buys or sells a security, knowingly using inside information.",
+  "quote": "possess by virtue of, or obtained in the course of, a proposed takeover or reorganization of, or amalgamation, merger or similar business combination with, that issuer",
+  "conditions": [
+   "The person possesses it by virtue of, or obtained it in the course of, a proposed takeover or reorganization of, or amalgamation, merger or similar business combination with, the issuer."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-382.1-4"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-1-D",
+  "provision": "382.1(1)(d)",
+  "section": "382.1",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "The person directly or indirectly buys or sells a security, knowingly using inside information.",
+  "quote": "possess by virtue of, or obtained in the course of, their employment, office, duties or occupation with that issuer or with a person referred to in paragraphs (a) to (c)",
+  "conditions": [
+   "The person possesses it by virtue of, or obtained it in the course of, employment, office, duties or occupation with the issuer or a person in paragraphs (a) to (c)."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-382.1-4"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-1-E",
+  "provision": "382.1(1)(e)",
+  "section": "382.1",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "The person directly or indirectly buys or sells a security, knowingly using inside information.",
+  "quote": "obtained from a person who possesses or obtained the information in a manner referred to in paragraphs (a) to (d)",
+  "conditions": [
+   "The person obtained it from someone who possesses or obtained it in a manner in paragraphs (a) to (d)."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-382.1-4"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-1-PENALTY",
+  "provision": "382.1(1)",
+  "section": "382.1",
+  "kind": "penalty",
+  "actor": "the person convicted",
+  "statement": "Indictable offence with imprisonment up to 10 years or summary conviction.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under subsection 382.1(1) is established."
+  ],
+  "defLinks": [
+   "CC-382.1-4"
+  ],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    10,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-2",
+  "provision": "382.1(2)",
+  "section": "382.1",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Knowingly conveying inside information to another person is an offence where the required risk is known. English describes knowledge of a risk; French uses vraisemblablement for the recipient's use or onward communication. Reserve outcomes turning on that difference.",
+  "quote": "a person who knowingly conveys inside information that they possess or obtained in a manner referred to in subsection (1) to another person",
+  "conditions": [
+   "The person possesses the information or obtained it in a manner in subsection (1).",
+   "The person knows there is a risk the recipient will use it to buy or sell directly or indirectly a related security, or may convey it to another person who may buy or sell such a security."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-382.1-4"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-2-EX",
+  "provision": "382.1(2)",
+  "section": "382.1",
+  "kind": "exemption",
+  "actor": "the person",
+  "statement": "The tipping offence excepts communication necessary in the course of business. English refers to the course of business and French to the person's professional activities. Reserve outcomes turning on the difference.",
+  "quote": "Except when necessary in the course of business",
+  "conditions": [
+   "The communication is necessary in the course of business."
+  ],
+  "defLinks": [
+   "CC-382.1-4",
+   "CC-2-PERSON"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "382.1(2)",
+    "targetEncoded": true,
+    "words": "Except when necessary in the course of business",
+    "note": ""
+   }
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-2-A",
+  "provision": "382.1(2)(a)",
+  "section": "382.1",
+  "kind": "penalty",
+  "actor": "the person convicted",
+  "statement": "Indictable offence with imprisonment up to 5 years.",
+  "quote": "an indictable offence and liable to imprisonment for a term not exceeding five years",
+  "conditions": [
+   "An offence under subsection 382.1(2) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    5,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-2-B",
+  "provision": "382.1(2)(b)",
+  "section": "382.1",
+  "kind": "penalty",
+  "actor": "the person convicted",
+  "statement": "The offence may be prosecuted on summary conviction.",
+  "quote": "an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under subsection 382.1(2) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-3",
+  "provision": "382.1(3)",
+  "section": "382.1",
+  "kind": "saving",
+  "actor": "the Act",
+  "statement": "An act authorized, required or not prohibited by an applicable federal or provincial Act or regulation is not an offence under this section.",
+  "quote": "an act is not an offence under this section if it is authorized or required, or is not prohibited",
+  "conditions": [
+   "The Act or regulation is federal or provincial and applicable to the act."
+  ],
+  "defLinks": [],
+  "overrides": [
+   {
+    "kind": "forGreaterCertainty",
+    "target": "382.1",
+    "targetEncoded": false,
+    "words": "For greater certainty",
+    "note": ""
+   }
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-4",
+  "provision": "382.1(4)",
+  "section": "382.1",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Inside information relates to or affects the issuer of a security or a security issued or about to be issued by that issuer. English says not generally disclosed; French says not previously disclosed. Reserve outcomes turning on the difference.",
+  "quote": "inside information means information relating to or affecting the issuer of a security or a security that they have issued, or are about to issue",
+  "conditions": [
+   "It has not been generally disclosed.",
+   "It could reasonably be expected to significantly affect the market price or value of a security of the issuer."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-383-1-A",
+  "provision": "383(1)(a)",
+  "section": "383",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Making, signing or authorizing an oral or written contract purporting to buy or sell the stock or merchandise without a bona fide intention to acquire or sell it is an offence.",
+  "quote": "makes or signs, or authorizes to be made or signed, any contract or agreement, oral or written",
+  "conditions": [
+   "The person intends to gain or profit from a rise or fall in the price of stock of an incorporated or unincorporated company or undertaking, in or outside Canada, or of goods, wares or merchandise.",
+   "There is no bona fide intention to acquire or sell the shares or merchandise, as applicable."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-379"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-383-1-B",
+  "provision": "383(1)(b)",
+  "section": "383",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Making, signing or authorizing an oral or written contract purporting to buy or sell stock or merchandise without delivery and without a bona fide intention to make or receive delivery is an offence.",
+  "quote": "in respect of which no delivery of the thing sold or purchased is made or received",
+  "conditions": [
+   "The person intends to gain or profit from a rise or fall in the price of stock of an incorporated or unincorporated company or undertaking, in or outside Canada, or of goods, wares or merchandise.",
+   "No delivery is made or received and there is no bona fide intention to make or receive delivery, as applicable."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-379"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-383-1-PENALTY",
+  "provision": "383(1)",
+  "section": "383",
+  "kind": "penalty",
+  "actor": "the person convicted",
+  "statement": "Indictable offence with imprisonment up to 5 years or summary conviction.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under subsection 383(1) is established."
+  ],
+  "defLinks": [],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "383",
+    "targetEncoded": false,
+    "words": "This section does not apply if a broker",
+    "note": "Section-wide broker delivery exception repeated for the full subsection accounting packet; the separate exemption rule states its effect."
+   }
+  ],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    5,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-383-EX",
+  "provision": "383(1)",
+  "section": "383",
+  "kind": "exemption",
+  "actor": "the broker",
+  "statement": "Section 383 does not apply when a broker receives delivery for the purchaser, even if the broker retains or pledges it as security for an advance of all or part of the purchase money.",
+  "quote": "This section does not apply if a broker, on behalf of a purchaser, receives delivery",
+  "conditions": [
+   "The broker receives delivery on behalf of a purchaser."
+  ],
+  "defLinks": [],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "383",
+    "targetEncoded": false,
+    "words": "This section does not apply if a broker",
+    "note": ""
+   }
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-383-2",
+  "provision": "383(2)",
+  "section": "383",
+  "kind": "applicationGate",
+  "actor": "the accused",
+  "statement": "In proceedings under section 383 the accused bears the burden of proving bona fide intent to acquire or sell, or to deliver or receive delivery, as applicable.",
+  "quote": "the burden of proof of a bona fide intention to acquire or to sell",
+  "conditions": [
+   "It is established that the accused made or signed the contract or agreement for sale or purchase of stock or merchandise, or acted, aided or abetted in making or signing it."
+  ],
+  "defLinks": [
+   "CC-379"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-384-1",
+  "provision": "384(1)",
+  "section": "384",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "A person in a listed brokerage role commits an offence by subsequently selling or causing sale of the shares for an account in which the person, firm, partner, corporation or director has a direct or indirect interest, where the sale otherwise than unintentionally reduces holdings below the shares the broker should carry for all customers.",
+  "quote": "if the effect of the sale is, otherwise than unintentionally, to reduce the amount of those shares",
+  "conditions": [
+   "The person is an individual, member or employee of a partnership, or director, officer or employee of a corporation.",
+   "The person, partnership or corporation is employed by a customer as broker to buy and carry on margin shares of a company or undertaking, incorporated or unincorporated, in or outside Canada.",
+   "The later sale is for an account with the specified direct or indirect interest."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-384-2-A",
+  "provision": "384(2)(a)",
+  "section": "384",
+  "kind": "penalty",
+  "actor": "the person convicted",
+  "statement": "Indictable offence with imprisonment up to 5 years.",
+  "quote": "an indictable offence and liable to imprisonment for a term of not more than five years",
+  "conditions": [
+   "The person commits an offence under subsection 384(1)."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    5,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-384-2-B",
+  "provision": "384(2)(b)",
+  "section": "384",
+  "kind": "penalty",
+  "actor": "the person convicted",
+  "statement": "The offence may be prosecuted on summary conviction.",
+  "quote": "an offence punishable on summary conviction",
+  "conditions": [
+   "The person commits an offence under subsection 384(1)."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-391-1",
+  "provision": "391(1)",
+  "section": "391",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Knowingly obtaining, communicating or making available a trade secret by deceit, falsehood or other fraudulent means is an offence.",
+  "quote": "by deceit, falsehood or other fraudulent means, knowingly obtains a trade secret or communicates or makes available a trade secret",
+  "conditions": [],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-391-5"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-391-2",
+  "provision": "391(2)",
+  "section": "391",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Knowingly obtaining, communicating or making available a trade secret knowing it was obtained by an offence under subsection (1) is an offence.",
+  "quote": "knowingly obtains a trade secret or communicates or makes available a trade secret knowing that it was obtained by the commission of an offence under subsection (1)",
+  "conditions": [],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-391-5"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-391-3-A",
+  "provision": "391(3)(a)",
+  "section": "391",
+  "kind": "penalty",
+  "actor": "the person convicted",
+  "statement": "Indictable offence with imprisonment up to 14 years.",
+  "quote": "an indictable offence and is liable to imprisonment for a term not exceeding 14 years",
+  "conditions": [
+   "An offence under subsection 391(1) or (2) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    14,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-391-3-B",
+  "provision": "391(3)(b)",
+  "section": "391",
+  "kind": "penalty",
+  "actor": "the person convicted",
+  "statement": "The offence may be prosecuted on summary conviction.",
+  "quote": "an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under subsection 391(1) or (2) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-391-4",
+  "provision": "391(4)",
+  "section": "391",
+  "kind": "exemption",
+  "actor": "the person",
+  "statement": "No offence under subsection (1) or (2) occurs if the trade secret was obtained by independent development or by reason only of reverse engineering.",
+  "quote": "no person commits an offence under subsection (1) or (2) if the trade secret was obtained by independent development or by reason only of reverse engineering",
+  "conditions": [
+   "The trade secret was obtained by independent development or solely by reverse engineering."
+  ],
+  "defLinks": [
+   "CC-391-5"
+  ],
+  "overrides": [
+   {
+    "kind": "forGreaterCertainty",
+    "target": "391(1) or (2)",
+    "targetEncoded": false,
+    "words": "For greater certainty",
+    "note": ""
+   }
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-391-5",
+  "provision": "391(5)",
+  "section": "391",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "For section 391, a trade secret is information meeting all three conditions in paragraphs (a) to (c).",
+  "quote": "For the purpose of this section, trade secret means any information that",
+  "conditions": [],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-391-5-A",
+  "provision": "391(5)(a)",
+  "section": "391",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "The information is not generally known in the trade or business that uses or may use it.",
+  "quote": "is not generally known in the trade or business that uses or may use that information",
+  "conditions": [],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-391-5-B",
+  "provision": "391(5)(b)",
+  "section": "391",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "The information has economic value from not being generally known.",
+  "quote": "has economic value from not being generally known",
+  "conditions": [],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-391-5-C",
+  "provision": "391(5)(c)",
+  "section": "391",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "The information is subject to reasonable efforts in the circumstances to maintain secrecy.",
+  "quote": "is the subject of efforts that are reasonable under the circumstances to maintain its secrecy",
+  "conditions": [],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-4-A",
+  "provision": "382.1(4)(a)",
+  "section": "382.1",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "The information has not been generally disclosed.",
+  "quote": "has not been generally disclosed",
+  "conditions": [],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-382.1-4-B",
+  "provision": "382.1(4)(b)",
+  "section": "382.1",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "The information could reasonably be expected to significantly affect the market price or value of a security of the issuer.",
+  "quote": "could reasonably be expected to significantly affect the market price or value of a security of the issuer",
+  "conditions": [],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ }
+]
+
+
+## Rule shape
+# The rule shape: the encoding contract for the rules layer
+
+One page that states what a contributed rule must look like. It is
+derived from the F6 pilot as it stands: the core types in
+CaLaw/Rules.lean, the encodings in tools/rules_pilot.py, rendered
+to Rules/CriminalCode.lean and Rules/IncomeTaxAct.lean. Where the
+pilot is silent, this document says so instead of inventing a
+convention. New machinery (a field, a kind, a checker) starts as a
+one-page proposal under CONTRIBUTING.md, never as a silent
+extension inside a block.
+
+## Where a rule lives
+
+A rule is data, not a formula. The encoding is a record in a
+Python data file under tools/, in the pattern of
+tools/rules_pilot.py: the tool checks the data mechanically and
+renders it to a slice file under Rules/, which the Lean kernel
+then checks. Never edit a rendered Rules/*.lean file by hand; edit
+the data and re-render. The slice file is the unit of publication:
+one block, one slice.
+
+## One block means the whole block
+
+A landing pull request covers the whole registry scope of its
+block ID: every provision in the block's `scope` field in
+docs/rules-blocks.json, closed over the definitions it uses.
+A slice that covers part of a block's scope is work in progress,
+not a landing pull request: keep it as a draft, or split the
+block first. Splitting is a registry act, not a pull request
+shape: the original block is replaced in docs/rules-blocks.json
+by named sub-blocks, each with its own scope, and each sub-block
+is then claimed, encoded, and landed whole, one block, one
+slice. If a block looks too large to land whole, the time to
+say so is at the claim, before drafting, under the sizing rule
+in docs/block-sizing.md. Steward decides splits on the claim
+issue; a contributor never has to guess, and never discovers
+the question at pull request time.
+
+## The record
+
+Each `CaLaw.Rules.Rule` has these core fields. The record also
+has defaulted fields for formulas, amounts, definition links and
+typed conditions.
+
+- **id**: unique in the slice. Form: the Act prefix (`ITA` or
+  `CC`), a hyphen, the provision designation flattened with
+  hyphens, and a suffix letter when one provision yields several
+  rules. Examples: `ITA-2-1`, `ITA-18-1A`, `CC-25-3`, `CC-2-MD`
+  (a suffix may name the defined term).
+- **provision**: the provision designation as cited, for example
+  `"18(1)(a)"` or `"2"`. Must be the section label itself or the
+  section label followed by a parenthesised subdivision; the
+  kernel checks this (`provisionsMatchSections`).
+- **sectionLabel**: the provision's section label in the
+  structural layer, for example `"18"`. The kernel checks the
+  section exists (`sectionsExist`).
+- **kind**: one of the nine rule kinds below.
+- **actor**: who bears the norm, in plain words ("a taxpayer
+  computing income from a business or property", "the Minister").
+  Definition rules carry `"the Act"`.
+- **statement**: the rule in our words, one operative statement.
+  It may, and where true must, record partial coverage in words
+  (see Marked gaps).
+- **conditions**: the conditions the provision attaches, as plain
+  strings, including extent limits ("to the extent that...") and
+  carve-outs written inside the provision's own text.
+- **overrides**: the override edges, below. Empty list when the
+  provision states none.
+- **quote**: the source's words, verbatim from the official XML
+  text layer, whitespace normalised. A quote must be a verbatim
+  substring of the provision's section text; the checker tool
+  verifies this mechanically, and verifies every override edge's
+  `words` the same way. Take quotes from runs of operative text
+  that do not cross a marginal note: marginal notes interleave in
+  the text layer and are not part of the provision.
+
+## The nine rule kinds
+
+[`RuleKind`](../CaLaw/Rules.lean) has the seven pilot kinds and
+two added in stage 1. The rule's kind describes what the
+provision does. Each override edge has its own `OverrideKind`.
+
+- **duty**: someone must do something (pay the tax, s. 2(1); keep
+  records, s. 230(1)).
+- **prohibition**: something must not be done or may not happen
+  (no deduction for capital outlays, s. 18(1)(b); no conviction
+  for a common-law offence, CC s. 9).
+- **permission**: something may be deducted, done, or allowed
+  (the deduction chapeaux of ss. 8(1) and 20(1)).
+- **power**: someone is authorised to act on the world (inspect
+  and enter, s. 231.1(1)).
+- **definition**: the provision fixes what a term or a computed
+  amount means. By the pilot's stated convention this kind also
+  carries computation provisions (the definition of taxable
+  income, s. 2(2); the rate schedule, s. 117(2)), purpose and
+  principle statements, and scope provisions (CC s. 8(1)-(2)).
+- **penalty**: liability to a penalty and its measure (s. 163).
+- **exemption**: a class is taken out of a charge or a duty
+  (s. 241(3), taking proceedings out of the confidentiality
+  prohibitions).
+- **applicationGate**: the provision fixes when another rule
+  applies. For example, `DIV-83-2.2` gates the application of
+  subsection 83(2.1). Its `exception` edge points to that
+  subsection. A gate can also have a `subjectTo` edge, as in
+  the pilot's `ITA-245-4`. Choose the edge from the operative
+  words. The pilot used `definition` for that gate before
+  `applicationGate` existed.
+- **saving**: the provision preserves a right, power, status or
+  liability that another rule would otherwise affect. For
+  example, `BIA-68-16-S` preserves a court power. The rule has
+  kind `saving` and carries an `exception` edge naming the
+  preserved power as its target. Record the saving in the edge
+  note. The pilot's `CC-9` illustrates the edge convention.
+
+See [error patterns 13 and 14](error-patterns.md) for the checks
+against misclassifying a gate as an exemption or treating a
+saving as a condition.
+
+## Override edges
+
+An override is an edge, never a deletion: the overridden rule
+keeps its own record, and the edge names the target and quotes
+the override words. Each edge is an `OverrideEdge`:
+
+- **kind**: one of five. `subjectTo` ("subject to X"),
+  `notwithstanding` ("notwithstanding Y"), `forGreaterCertainty`,
+  `exception` ("except...", "does not apply"), `deeming` (the
+  provision directs that one thing be treated as another).
+- **target**: the provision designation overridden (for example
+  `"18(1)(a)"`), or, when the override aims outside the slice,
+  the words that name the target (for example `"this Part"`,
+  `"any other Act of Parliament or other law"`).
+- **targetEncoded**: whether the target is the provision of
+  another rule in the same slice. The checker computes this flag
+  from the slice; do not hand-tune it. The kernel then proves
+  every edge marked encoded resolves (`overridesResolve`).
+- **words**: the override words, verbatim, substring-checked
+  like the quote. The edge sits on the provision whose text
+  contains the words, never on the provision they describe.
+- **note**: anything the second reader needs about the edge; may
+  be empty. One quoted phrase that carries several edges gets
+  the full note on the first edge and empty notes on the rest.
+
+Deeming edges are the special case: their target is a subject
+matter, not a provision ("a trust, deemed an individual in
+respect of the trust property"), so a deeming edge is never
+marked encoded. Deeming rules themselves are ordinary rules
+(usually kind **definition**) whose overrides carry the deeming
+edges; a provision can deem more than once, and every deeming in
+it needs its own edge. The pilot missed a whole second deeming
+on its first pass (ITA-104-2); read for them.
+
+## Definitions and definition links
+
+- Every defined term a block relies on gets its own rule, kind
+  **definition**, one rule per term (CC s. 2, ITA s. 248(1) are
+  encoded term by term).
+- A definition by cross-reference ("taxable capital gain has the
+  meaning assigned by section 38") records the reference in its
+  **statement**, not as an override edge: nothing is overridden
+  (the pilot's ITA-248-TCG is the worked example).
+- A block's definition closure (every term its provisions use,
+  traced to a definition in the Act or the Regulations) is
+  counted before drafting starts; definitions a block uses but
+  does not encode are named in the block's pull request as gaps.
+
+## Formulas and thresholds
+
+The pilot carries computation in words: a rate schedule inside
+the **statement** (ITA-117-2), a measure inside the
+**conditions** ("the greater of $100 and 50 percent of...",
+ITA-163-2). That is still the form of the pilot slices, and it
+is recorded here as debt: the pilot's 63 rules carry
+prose formulas, and every check in this section applies only
+where a formula is typed. The pilot is not re-encoded to fix
+this; new blocks that compute amounts use the typed form.
+
+The typed form exists since stage 1 of the benefit regimes:
+a rule may carry a **formula**, a `CaLaw.Rules.Expr` over exact
+rational amounts (literals, variables, addition, subtraction,
+multiplication, rates, lesser, greater, and the excess
+operation, which is a subtraction floored at zero), evaluated
+by the kernel against named inputs. The Canada Workers Benefit
+slice (ss. 122.7 to 122.72) is the worked example: 41 rules,
+8 with typed formulas. A contribution must not invent a
+private representation beyond this expression type; where the
+expression type cannot state a computation, the computation
+stays in prose and the statement says so.
+
+Thresholds, day counts, deadlines, and dollar amounts that a
+typed formula uses live in the formula as literals. Amounts a
+prose rule uses still live in **conditions** or the
+**statement** as text.
+
+### What a block with typed formulas must also ship
+
+Three requirements, added 2026-12-09 with the verification
+upgrades recorded in docs/lawyer-agent.md:
+
+1. **Comparator accounting run.** tools/comparators.py over the
+   block's rules, English and French: every amount in the
+   provision text carries its comparator phrase, and the scan
+   checks each phrase against the comparator in the encoded
+   formula, in both directions, plus the statutory floor
+   phrase against the formula's floor. The run is recorded in
+   the block's registry entry, with its flags adjudicated.
+2. **A generated boundary suite, passing.** tools/boundary.py
+   generates Lean checks from the block's encoded thresholds
+   and comparators (threshold, one unit below, one unit above,
+   cap-crossing points), evaluated by `decide` against the
+   slice's own rule formulas. The suite lives under tests/,
+   outside the shipped slices, and must pass in full on the
+   block as published. The generator's discrimination report
+   (which comparator flips and threshold shifts its points can
+   and cannot detect) is part of the block's record; a flip
+   the suite cannot detect is stated, not hidden.
+3. **Properties stated, and proved or limited in writing.**
+   For each combination claim the block makes (phase-outs
+   meeting, a band existing, an exemption's direction, two
+   computations never netting), a property in the sense of
+   CaLaw/Rules/Properties.lean, proved over the full input
+   ranges of the typed formulas. Where a property cannot be
+   proved over the full range with the current machinery, the
+   property file states exactly where the proof stops, and
+   any sampled evidence (a grid) is labelled as sampled. A
+   property that fails on the encoding as written is a
+   finding: it is recorded, and the rule is not quietly
+   changed to make it pass.
+
+## The three checking layers and their registry fields
+
+The three requirements above are the block's checking layers.
+Each layer is recorded per block in the block's registry entry
+in docs/rules-blocks.json, in its own field. The field holds
+the recorded status only; a layer with no run recorded shows
+its starting value, and nothing is inferred from the block's
+other fields.
+
+- **Comparator accounting** (field `comparators`): whether
+  tools/comparators.py has run over the block's typed formulas,
+  in English and in French, and what it found. Values:
+  `not-run`, `run-clean`, `run-with-findings`,
+  `not-applicable` (the block carries no typed formulas).
+- **Boundary suites** (field `boundary`): whether
+  tools/boundary.py has generated a suite from the block's
+  encoded thresholds and comparators, and whether the suite
+  passes in full on the block as published. Values: `no-suite`,
+  `suite-generated`, `suite-passing`, `not-applicable`.
+- **Combination properties** (field `properties`): how far the
+  block's combination claims, stated as properties in the sense
+  of CaLaw/Rules/Properties.lean, have been carried. Values:
+  `no-candidates`, `candidates-listed`, `grid-tested`,
+  `proved`, `limits-recorded`, `not-applicable`. A block may
+  hold `proved` and `limits-recorded` at once only as two lines
+  in its properties note; the field value takes the weaker one,
+  `limits-recorded`.
+
+The closing rule: a block with typed formulas cannot be marked
+done until all three layers are recorded. Comparator accounting
+has run, the boundary suite passes, and every candidate
+property is either proved over the full input range or has its
+limit recorded in the property file. A block whose formulas are
+prose only records all three fields as `not-applicable`, with
+the prose formula debt named in the block's notes, as the
+pilots record it today.
+
+## Marked gaps
+
+Nothing is silently dropped. A gap is marked in one of three
+ways, all visible in the published slice:
+
+1. An override edge with `targetEncoded = false`: the target is
+   outside the slice (another Act, a whole Part, a fact or a
+   subject matter rather than a provision). 16 of the pilot's 29
+   edges are marked this way.
+2. A **statement** that names what is not encoded: "Only the
+   chapeau is encoded; the listed amounts are not" (ITA-8-1,
+   ITA-20-1); "the penalty amount is set by subsection (1.1),
+   which is not encoded" (ITA-163-1).
+3. A provision carried under a convention, with the strain
+   recorded in the statement or the edge note. For example,
+   the pilot carried a gate as a **definition**. New rules use
+   **applicationGate** for that case.
+
+Meaning that lives outside the statute book (a mental element
+fixed by case law, an amount set by ministerial publication) is
+a gap of the second kind: state what the text states, name what
+it does not.
+
+## What the kernel proves about a slice
+
+Every slice file ends with these theorems, all proved by
+`decide`, no `sorry`, no `native_decide` anywhere:
+
+- `ids_unique`: rule ids are distinct.
+- `sections_exist`: every rule's section exists in the Act's
+  structural section list (the slice carries the list as
+  `sectionLabels`).
+- `provisions_match_sections`: every provision designation is
+  its section label or the label plus a subdivision.
+- `quotes_present`: every rule carries a non-empty quote.
+- `overrides_resolve`: every edge marked encoded resolves to an
+  encoded provision.
+- Combination theorems (`combo_N`): `edgeExists` facts for the
+  block's load-bearing interactions, the edges a reader would
+  combine first. These are facts about the encoding, proved over
+  it, not legal conclusions.
+
+The checker tool additionally verifies, outside the kernel, that
+every quote and every edge's words are verbatim substrings of
+the provision's official XML text, and that every section label
+is in the structural layer. Both layers must pass: the tool run
+prints its counts and failures, and `lake env lean` on the slice
+file must exit clean.
+
+## Design Plan v2 additions (Dec 10, 2026)
+
+docs/design-plan.md sets the rules for the upgrade stages. Three of
+its rules extend this contract now, for work opened after it lands:
+
+- New fields arrive optional, with defaults, in the stage 1 pattern.
+  No existing field is removed or renamed outside a named migration
+  stage.
+- When the Cond type lands (stage 4a), conditions are typed Lean
+  predicates over typed domain structures. A string atom is not an
+  encoding. Until a block is lifted, prose conditions remain
+  acceptable and are recorded as marked debt under Marked gaps.
+- A finding that rests on a Lean counterexample names how it was
+  found (decide, M2, or M3). The finding template carries a field
+  for it.
+
+Work opened before Dec 10, 2026 is exempt from these additions.
+
+
+## English section 2 person definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="115069" ns0:id="115069"><Text><DefinedTermEn>every one</DefinedTermEn>, <DefinedTermEn>person</DefinedTermEn> and <DefinedTermEn>owner</DefinedTermEn>, and similar expressions, include Her Majesty and an organization; (<DefinedTermFr>quiconque</DefinedTermFr>, <DefinedTermFr>individu</DefinedTermFr>, <DefinedTermFr>personne</DefinedTermFr> et <DefinedTermFr>propriétaire</DefinedTermFr>)</Text></Definition>
+
+## English section 379
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-13" ns0:lastAmendedDate="2018-12-13" ns0:fid="122420" ns0:id="122420"><MarginalNote ns0:inforce-start-date="2018-12-13" ns0:fid="122421" ns0:id="122421">Definition of <DefinitionRef>goods</DefinitionRef></MarginalNote><Label>379</Label><Text>In this Part, <DefinedTermEn>goods</DefinedTermEn> means anything that is the subject of trade or commerce.</Text><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2018-12-13" ns0:fid="122423" ns0:id="122423">R.S., 1985, c. C-46, s. 379; 2018, c. 29, s. 43.1</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 382
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2004-09-15" ns0:lastAmendedDate="2019-09-19" ns0:fid="122476" ns0:id="122476"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="122477" ns0:id="122477">Fraudulent manipulation of stock exchange transactions</MarginalNote><Label>382</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1168566" ns0:id="1202248">Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction who, through the facility of a stock exchange, curb market or other market, with intent to create a false or misleading appearance of active public trading in a security or with intent to create a false or misleading appearance with respect to the market price of a security,</Text><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122478" ns0:id="122478"><Label>(a)</Label><Text>effects a transaction in the security that involves no change in the beneficial ownership thereof,</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122479" ns0:id="122479"><Label>(b)</Label><Text>enters an order for the purchase of the security, knowing that an order of substantially the same size at substantially the same time and at substantially the same price for the sale of the security has been or will be entered by or for the same or different persons, or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122480" ns0:id="1202250"><Label>(c)</Label><Text>enters an order for the sale of the security, knowing that an order of substantially the same size at substantially the same time and at substantially the same price for the purchase of the security has been or will be entered by or for the same or different persons.</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2004-09-15" ns0:fid="122483" ns0:id="122483">R.S., 1985, c. C-46, s. 382; 2004, c. 3, s. 4</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202251" ns0:id="1202251" ns0:enactId="1146859">2019, c. 25, s. 138</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 382.1
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2004-09-15" ns0:lastAmendedDate="2019-09-19" ns0:fid="122484" ns0:id="122484"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="122485" ns0:id="122485">Prohibited insider trading</MarginalNote><Label>382.1</Label><Subsection ns0:inforce-start-date="2004-09-15" ns0:fid="122486" ns0:id="122486"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1168567" ns0:id="1202252">Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction who, directly or indirectly, buys or sells a security, knowingly using inside information that they</Text><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122487" ns0:id="122487"><Label>(a)</Label><Text>possess by virtue of being a shareholder of the issuer of that security;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122488" ns0:id="122488"><Label>(b)</Label><Text>possess by virtue of, or obtained in the course of, their business or professional relationship with that issuer;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122489" ns0:id="122489"><Label>(c)</Label><Text>possess by virtue of, or obtained in the course of, a proposed takeover or reorganization of, or amalgamation, merger or similar business combination with, that issuer;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122490" ns0:id="122490"><Label>(d)</Label><Text>possess by virtue of, or obtained in the course of, their employment, office, duties or occupation with that issuer or with a person referred to in paragraphs (a) to (c); or</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122491" ns0:id="122491"><Label>(e)</Label><Text>obtained from a person who possesses or obtained the information in a manner referred to in paragraphs (a) to (d).</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2004-09-15" ns0:fid="122492" ns0:id="122492"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="122493" ns0:id="122493">Tipping</MarginalNote><Label>(2)</Label><Text>Except when necessary in the course of business, a person who knowingly conveys inside information that they possess or obtained in a manner referred to in subsection (1) to another person, knowing that there is a risk that the person will use the information to buy or sell, directly or indirectly, a security to which the information relates, or that they may convey the information to another person who may buy or sell such a security, is guilty of</Text><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122494" ns0:id="122494"><Label>(a)</Label><Text>an indictable offence and liable to imprisonment for a term not exceeding five years; or</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122495" ns0:id="122495"><Label>(b)</Label><Text>an offence punishable on summary conviction.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2004-09-15" ns0:fid="122496" ns0:id="122496"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="122497" ns0:id="122497">Saving</MarginalNote><Label>(3)</Label><Text>For greater certainty, an act is not an offence under this section if it is authorized or required, or is not prohibited, by any federal or provincial Act or regulation applicable to it.</Text></Subsection><Subsection ns0:inforce-start-date="2004-09-15" ns0:fid="122498" ns0:id="122498"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="122499" ns0:id="122499">Definition of <DefinedTermEn>inside information</DefinedTermEn></MarginalNote><Label>(4)</Label><Text>In this section, <DefinedTermEn>inside information</DefinedTermEn> means information relating to or affecting the issuer of a security or a security that they have issued, or are about to issue, that</Text><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122500" ns0:id="122500"><Label>(a)</Label><Text>has not been generally disclosed; and</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="122501" ns0:id="122501"><Label>(b)</Label><Text>could reasonably be expected to significantly affect the market price or value of a security of the issuer.</Text></Paragraph></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2004-09-15" ns0:fid="122503" ns0:id="122503">2004, c. 3, s. 5</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202253" ns0:id="1202253" ns0:enactId="1146867">2019, c. 25, s. 139</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 383
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="122504" ns0:id="122504"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122505" ns0:id="122505">Gaming in stocks or merchandise</MarginalNote><Label>383</Label><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="122506" ns0:id="122506"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1168568" ns0:id="1202254">Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction who, with intent to make gain or profit by the rise or fall in price of the stock of an incorporated or unincorporated company or undertaking, whether in or outside Canada, or of any goods, wares or merchandise,</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="122507" ns0:id="122507"><Label>(a)</Label><Text>makes or signs, or authorizes to be made or signed, any contract or agreement, oral or written, purporting to be for the purchase or sale of shares of stock or goods, wares or merchandise, without the <Language xml:lang="la">bona fide</Language> intention of acquiring the shares, goods, wares or merchandise or of selling them, as the case may be, or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122508" ns0:id="1202256"><Label>(b)</Label><Text>makes or signs, or authorizes to be made or signed, any contract or agreement, oral or written, purporting to be for the sale or purchase of shares of stock or goods, wares or merchandise in respect of which no delivery of the thing sold or purchased is made or received, and without the <Language xml:lang="la">bona fide</Language> intention of making or receiving delivery thereof, as the case may be.</Text></Paragraph><ContinuedSectionSubsection ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122509" ns0:id="1202255"><Text>This section does not apply if a broker, on behalf of a purchaser, receives delivery, even if the broker retains or pledges what is delivered as security for the advance of the purchase money or any part of it.</Text></ContinuedSectionSubsection></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="122510" ns0:id="122510"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122511" ns0:id="122511">Onus</MarginalNote><Label>(2)</Label><Text>Where, in proceedings under this section, it is established that the accused made or signed a contract or an agreement for the sale or purchase of shares of stock or goods, wares or merchandise, or acted, aided or abetted in the making or signing thereof, the burden of proof of a <Language xml:lang="la">bona fide</Language> intention to acquire or to sell the shares, goods, wares or merchandise or to deliver or to receive delivery thereof, as the case may be, lies on the accused.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122513" ns0:id="1202257" ns0:enactId="1146871" type="original">R.S., 1985, c. C-46, s. 383</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202258" ns0:id="1202258" ns0:enactId="1146871">2019, c. 25, s. 140</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 384
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:lastAmendedDate="2019-09-19" ns0:fid="122514" ns0:id="1202259"><MarginalNote ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202260" ns0:id="1202260">Broker reducing stock by selling for their own account</MarginalNote><Label>384</Label><Subsection ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202261" ns0:id="1202261"><Label>(1)</Label><Text>Every person commits an offence who, being an individual, or a member or employee of a partnership, or a director, officer or employee of a corporation, if they or the partnership or corporation is employed as a broker by any customer to buy and carry on margin any shares of an incorporated or unincorporated company or undertaking, whether in or outside Canada, later sells or causes to be sold shares of the company or undertaking for any account in which they or their firm or a partner of the firm or the corporation or a director of the corporation has a direct or indirect interest, if the effect of the sale is, otherwise than unintentionally, to reduce the amount of those shares in the hands of the broker or under their control in the ordinary course of business below the amount of those shares that the broker should be carrying for all customers.</Text></Subsection><Subsection ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202262" ns0:id="1202262"><MarginalNote ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202263" ns0:id="1202263">Punishment</MarginalNote><Label>(2)</Label><Text>Every person who commits an offence under subsection (1) is guilty of</Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202264" ns0:id="1202264"><Label>(a)</Label><Text>an indictable offence and liable to imprisonment for a term of not more than five years; or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202265" ns0:id="1202265"><Label>(b)</Label><Text>an offence punishable on summary conviction.</Text></Paragraph></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122520" ns0:id="1202266" ns0:enactId="1146876" type="original">R.S., 1985, c. C-46, s. 384</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202267" ns0:id="1202267" ns0:enactId="1146876">2019, c. 25, s. 141</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 391
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:lastAmendedDate="2020-07-01" ns0:fid="122570" ns0:id="1253506"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253507" ns0:id="1253507">Trade secret</MarginalNote><Label>391</Label><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253508" ns0:id="1253508"><Label>(1)</Label><Text>Everyone commits an offence who, by deceit, falsehood or other fraudulent means, knowingly obtains a trade secret or communicates or makes available a trade secret.</Text></Subsection><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253509" ns0:id="1253509"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253510" ns0:id="1253510">Trade secret — prior knowledge</MarginalNote><Label>(2)</Label><Text>Everyone commits an offence who knowingly obtains a trade secret or communicates or makes available a trade secret knowing that it was obtained by the commission of an offence under subsection (1).</Text></Subsection><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253511" ns0:id="1253511"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253512" ns0:id="1253512">Punishment</MarginalNote><Label>(3)</Label><Text>Everyone who commits an offence referred to in subsection (1) or (2) is guilty</Text><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253513" ns0:id="1253513"><Label>(a)</Label><Text>of an indictable offence and is liable to imprisonment for a term not exceeding 14 years; or</Text></Paragraph><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253514" ns0:id="1253514"><Label>(b)</Label><Text>of an offence punishable on summary conviction.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253515" ns0:id="1253515"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253516" ns0:id="1253516">For greater certainty</MarginalNote><Label>(4)</Label><Text>For greater certainty, no person commits an offence under subsection (1) or (2) if the trade secret was obtained by independent development or by reason only of reverse engineering.</Text></Subsection><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253517" ns0:id="1253517"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253518" ns0:id="1253518">Definition of <DefinitionRef>trade secret</DefinitionRef></MarginalNote><Label>(5)</Label><Text>For the purpose of this section, <DefinedTermEn>trade secret</DefinedTermEn> means any information that</Text><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253519" ns0:id="1253519"><Label>(a)</Label><Text>is not generally known in the trade or business that uses or may use that information;</Text></Paragraph><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253520" ns0:id="1253520"><Label>(b)</Label><Text>has economic value from not being generally known; and</Text></Paragraph><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253521" ns0:id="1253521"><Label>(c)</Label><Text>is the subject of efforts that are reasonable under the circumstances to maintain its secrecy.</Text></Paragraph></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253523" ns0:id="1253523" ns0:enactId="1237580">R.S., 1985, c. C-46, s. 391; 2003, c. 21, s. 6</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1253524" ns0:id="1253524" ns0:enactId="1237580">2020, c. 1, s. 37</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 2 person definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="112123" ns0:id="112123"><Text><DefinedTermFr>quiconque</DefinedTermFr>, <DefinedTermFr>individu</DefinedTermFr>, <DefinedTermFr>personne</DefinedTermFr> et <DefinedTermFr>propriétaire</DefinedTermFr> Sont notamment visées par ces expressions et autres expressions semblables Sa Majesté et les organisations. (<DefinedTermEn>every one</DefinedTermEn>, <DefinedTermEn>person</DefinedTermEn> and <DefinedTermEn>owner</DefinedTermEn>)</Text></Definition>
+
+## French section 379
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-13" ns0:lastAmendedDate="2018-12-13" ns0:fid="119198" ns0:id="119198"><MarginalNote ns0:inforce-start-date="2018-12-13" ns0:fid="119199" ns0:id="119199">Définition de <DefinitionRef>marchandises</DefinitionRef></MarginalNote><Label>379</Label><Text>Dans la présente partie, <DefinedTermFr>marchandises</DefinedTermFr> s’entend de toute chose qui fait l’objet d’un commerce.</Text><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2018-12-13" ns0:fid="119201" ns0:id="119201">L.R. (1985), ch. C-46, art. 379; 2018, ch. 29, art. 43.1</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 382
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2004-09-15" ns0:lastAmendedDate="2019-09-19" ns0:fid="119254" ns0:id="119254"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="119255" ns0:id="119255">Manipulations frauduleuses d’opérations boursières</MarginalNote><Label>382</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157193" ns0:id="1188534">Est coupable d’un acte criminel passible d’un emprisonnement maximal de dix ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, par l’intermédiaire des facilités d’une bourse de valeurs, d’un <Emphasis style="italic"><Language xml:lang="en">curb market</Language></Emphasis> ou d’une autre bourse, avec l’intention de créer une apparence fausse ou trompeuse de négociation publique active d’une valeur mobilière, ou avec l’intention de créer une apparence fausse ou trompeuse quant au prix courant d’une valeur mobilière, selon le cas :</Text><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119256" ns0:id="119256"><Label>a)</Label><Text>fait une opération sur cette valeur qui n’entraîne aucun changement dans la propriété bénéficiaire de cette valeur;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119257" ns0:id="119257"><Label>b)</Label><Text>passe un ordre pour l’achat de la valeur, sachant qu’un ordre sensiblement de même importance, à une époque sensiblement la même et à un prix sensiblement semblable pour la vente de la valeur, a été ou sera passé par ou pour les mêmes personnes ou des personnes différentes;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119258" ns0:id="119258"><Label>c)</Label><Text>passe un ordre pour la vente de la valeur, sachant qu’un ordre sensiblement de même importance, à une époque sensiblement la même et à un prix sensiblement semblable pour l’achat de la valeur, a été ou sera passé par ou pour les mêmes personnes ou des personnes différentes.</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2004-09-15" ns0:fid="119260" ns0:id="119260">L.R. (1985), ch. C-46, art. 382; 2004, ch. 3, art. 4</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188533" ns0:id="1188533" ns0:enactId="1133335">2019, ch. 25, art. 138</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 382.1
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2004-09-15" ns0:lastAmendedDate="2019-09-19" ns0:fid="119261" ns0:id="119261"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="119262" ns0:id="119262">Délit d’initié</MarginalNote><Label>382.1</Label><Subsection ns0:inforce-start-date="2004-09-15" ns0:fid="119263" ns0:id="119263"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157194" ns0:id="1188536">Est coupable d’un acte criminel passible d’un emprisonnement maximal de dix ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire toute personne qui, même indirectement, vend ou achète des valeurs mobilières en utilisant sciemment des renseignements confidentiels que, selon le cas :</Text><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119264" ns0:id="119264"><Label>a)</Label><Text>elle détient à titre d’actionnaire de l’émetteur des valeurs mobilières en cause;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119265" ns0:id="119265"><Label>b)</Label><Text>elle détient ou a obtenus dans le cadre de ses activités professionnelles auprès de l’émetteur;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119266" ns0:id="119266"><Label>c)</Label><Text>elle détient ou a obtenus à l’occasion d’une proposition — prise de contrôle, réorganisation, fusion ou regroupement similaire d’entreprises — concernant l’émetteur;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119267" ns0:id="119267"><Label>d)</Label><Text>elle détient ou a obtenus dans le cadre de son emploi, de sa charge ou de ses fonctions auprès de l’émetteur ou de toute personne visée à l’un ou l’autre des alinéas a) à c);</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119268" ns0:id="119268"><Label>e)</Label><Text>elle a obtenus auprès d’une personne qui les détient ou les a obtenus dans les circonstances visées à l’un ou l’autre des alinéas a) à d).</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2004-09-15" ns0:fid="119269" ns0:id="119269"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="119270" ns0:id="119270">Communication de renseignements confidentiels</MarginalNote><Label>(2)</Label><Text>Quiconque communique sciemment à une autre personne — exception faite de la communication nécessaire dans le cadre de ses activités professionnelles — des renseignements confidentiels qu’il détient ou a obtenus d’une façon mentionnée au paragraphe (1), sachant qu’ils seront vraisemblablement utilisés pour acheter ou vendre, même indirectement, les valeurs mobilières en cause ou qu’elle les communiquera vraisemblablement à d’autres personnes qui pourront en acheter ou en vendre, est coupable :</Text><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119271" ns0:id="119271"><Label>a)</Label><Text>soit d’un acte criminel et passible d’un emprisonnement maximal de cinq ans;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119272" ns0:id="119272"><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2004-09-15" ns0:fid="119273" ns0:id="119273"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="119274" ns0:id="119274">Précision</MarginalNote><Label>(3)</Label><Text>Il demeure entendu que tout acte accompli en conformité avec une loi ou un règlement fédéral ou provincial applicable à l’acte — ou en vertu d’une telle loi ou d’un tel règlement — ou tout acte qu’ils n’interdisent pas ne peut constituer une infraction prévue au présent article.</Text></Subsection><Subsection ns0:inforce-start-date="2004-09-15" ns0:fid="119275" ns0:id="119275"><MarginalNote ns0:inforce-start-date="2004-09-15" ns0:fid="119276" ns0:id="119276">Définition de <DefinitionRef>renseignements confidentiels</DefinitionRef></MarginalNote><Label>(4)</Label><Text>Pour l’application du présent article, <DefinedTermFr>renseignements confidentiels</DefinedTermFr> s’entend des renseignements qui concernent un émetteur de valeurs mobilières ou les valeurs mobilières qu’il a émises ou se propose d’émettre et qui, à la fois :</Text><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119277" ns0:id="119277"><Label>a)</Label><Text>n’ont pas été préalablement divulgués;</Text></Paragraph><Paragraph ns0:inforce-start-date="2004-09-15" ns0:fid="119278" ns0:id="119278"><Label>b)</Label><Text>peuvent être raisonnablement considérés comme susceptibles d’avoir une influence importante sur la valeur ou le prix des valeurs de l’émetteur.</Text></Paragraph></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2004-09-15" ns0:fid="119280" ns0:id="119280">2004, ch. 3, art. 5</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188535" ns0:id="1188535" ns0:enactId="1133343">2019, ch. 25, art. 139</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 383
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="119281" ns0:id="119281"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119282" ns0:id="119282">Agiotage sur les actions ou marchandises</MarginalNote><Label>383</Label><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="119283" ns0:id="119283"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157195" ns0:id="1188539">Est coupable d’un acte criminel passible d’un emprisonnement maximal de cinq ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, dans le dessein de réaliser un gain ou profit par la hausse ou la baisse des actions d’une compagnie ou entreprise constituée ou non en personne morale, soit au Canada, soit à l’étranger, ou d’effets, de denrées ou de marchandises, selon le cas :</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119284" ns0:id="119284"><Label>a)</Label><Text>conclut ou signe, ou donne l’autorisation de conclure ou de signer, un marché ou une convention, oral ou écrit, censé porter sur l’achat ou la vente d’actions ou d’effets, de denrées ou de marchandises, sans avoir de bonne foi l’intention d’acquérir ou de vendre, selon le cas, ces actions, effets, denrées ou marchandises;</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119285" ns0:id="119285"><Label>b)</Label><Text>conclut ou signe, ou donne l’autorisation de conclure ou de signer, un marché ou une convention, oral ou écrit, censé porter sur la vente ou l’achat d’actions ou d’effets, de denrées ou de marchandises, à l’égard desquels aucune livraison de la chose vendue ou achetée n’est opérée ou reçue, et sans avoir de bonne foi l’intention de les livrer ou d’en recevoir livraison, selon le cas.</Text></Paragraph><ContinuedSectionSubsection ns0:inforce-start-date="2003-01-01" ns0:fid="119286" ns0:id="119286"><Text>Le présent article ne s’applique pas lorsqu’un courtier, au nom d’un acheteur, reçoit livraison, même si le courtier garde ou engage ce qui est livré, en garantie de l’avance du prix d’achat ou d’une partie de ce prix.</Text></ContinuedSectionSubsection></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="119287" ns0:id="119287"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119288" ns0:id="119288">Fardeau de la preuve</MarginalNote><Label>(2)</Label><Text>Lorsque, dans des poursuites engagées en vertu du présent article, il est établi que le prévenu a conclu ou signé un marché ou une convention pour la vente ou l’achat d’actions ou d’effets, de denrées ou de marchandises, ou qu’il a participé, aidé ou incité à la conclusion ou signature d’un tel marché ou d’une telle convention, la preuve de la bonne foi de son intention d’acquérir ou de vendre ces actions, effets, denrées ou marchandises, ou de les livrer ou d’en recevoir livraison, selon le cas, incombe au prévenu.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119290" ns0:id="1188537" ns0:enactId="1133347" type="original">L.R. (1985), ch. C-46, art. 383</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188538" ns0:id="1188538" ns0:enactId="1133347">2019, ch. 25, art. 140</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 384
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:lastAmendedDate="2019-09-19" ns0:fid="119291" ns0:id="1188542"><MarginalNote ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188543" ns0:id="1188543">Courtier réduisant le nombre d’actions en vendant pour son propre compte</MarginalNote><Label>384</Label><Subsection ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188544" ns0:id="1188544"><Label>(1)</Label><Text>Commet une infraction toute personne qui, étant un particulier, ou un membre ou employé d’une société de personnes, ou un administrateur, dirigeant ou employé d’une personne morale, lorsque cette personne ou la société ou personne morale est employée comme courtier, par tout client, en vue d’acheter et de porter sur marge des actions d’une compagnie ou entreprise constituée en personne morale ou non, au Canada ou à l’étranger, par la suite vend ou fait vendre des actions de cette compagnie ou entreprise pour tout compte dans lequel soit cette personne, ou sa firme ou un de ses associés, soit la personne morale ou un de ses administrateurs a un intérêt direct ou indirect, si cette vente a pour effet, d’une autre manière qu’inintentionnellement, de réduire la quantité de ces actions entre les mains du courtier ou sous son contrôle, dans le cours ordinaire des affaires, au-dessous de la quantité des actions que le courtier devrait porter pour tous les clients.</Text></Subsection><Subsection ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188545" ns0:id="1188545"><MarginalNote ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188546" ns0:id="1188546">Peine</MarginalNote><Label>(2)</Label><Text>Quiconque commet une infraction prévue au paragraphe (1) est coupable :</Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188547" ns0:id="1188547"><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de cinq ans;</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188548" ns0:id="1188548"><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119297" ns0:id="1188540" ns0:enactId="1133352" type="original">L.R. (1985), ch. C-46, art. 384</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188541" ns0:id="1188541" ns0:enactId="1133352">2019, ch. 25, art. 141</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 391
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:lastAmendedDate="2020-07-01" ns0:fid="119343" ns0:id="1241554"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241555" ns0:id="1241555">Secrets industriels</MarginalNote><Label>391</Label><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241556" ns0:id="1241556"><Label>(1)</Label><Text>Commet une infraction quiconque sciemment, par supercherie, mensonge ou autre moyen dolosif, obtient, communique ou rend accessible des secrets industriels.</Text></Subsection><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241557" ns0:id="1241557"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241558" ns0:id="1241558">Secrets industriels — connaissance préalable</MarginalNote><Label>(2)</Label><Text>Commet une infraction quiconque sciemment obtient, communique ou rend accessible des secrets industriels sachant qu’il ont été obtenus par suite de la commission de l’infraction prévue au paragraphe (1).</Text></Subsection><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241559" ns0:id="1241559"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241560" ns0:id="1241560">Peine</MarginalNote><Label>(3)</Label><Text>Quiconque commet l’infraction prévue aux paragraphes (1) ou (2) est coupable :</Text><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241561" ns0:id="1241561"><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de quatorze ans;</Text></Paragraph><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241562" ns0:id="1241562"><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241563" ns0:id="1241563"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241564" ns0:id="1241564">Précision</MarginalNote><Label>(4)</Label><Text>Il est entendu que nul ne commet l’infraction prévue aux paragraphes (1) ou (2) dans le cas où le secret industriel a été obtenu à la suite d’une mise au point indépendante ou uniquement en raison de la rétrotechnique.</Text></Subsection><Subsection ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241565" ns0:id="1241565"><MarginalNote ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241566" ns0:id="1241566">Définition de <DefinitionRef>secret industriel</DefinitionRef></MarginalNote><Label>(5)</Label><Text>Pour l’application du présent article, <DefinedTermFr>secret industriel</DefinedTermFr> s’entend des renseignements qui, à la fois :</Text><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241567" ns0:id="1241567"><Label>a)</Label><Text>ne sont pas généralement connus dans une industrie ou un commerce qui utilise ou peut utiliser ces renseignements;</Text></Paragraph><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241568" ns0:id="1241568"><Label>b)</Label><Text>ont une valeur économique du fait qu’ils ne sont pas généralement connus;</Text></Paragraph><Paragraph ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241569" ns0:id="1241569"><Label>c)</Label><Text>font l’objet de mesures raisonnables dans les circonstances pour en protéger le caractère confidentiel.</Text></Paragraph></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241571" ns0:id="1241571" ns0:enactId="1223842">L.R. (1985), ch. C-46, art. 391; 2003, ch. 21, art. 6</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2020-07-01" ns0:enacted-date="2020-03-13" ns0:fid="1241572" ns0:id="1241572" ns0:enactId="1223842">2020, ch. 1, art. 37</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## Temporal source
+Pinned C-46 XML marks 382 and 382.1 as amended 2019-09-19, 383 and 384 as amended 2019-09-19, and 391 in force 2020-07-01. S.C. 2019 c.25 ss.138–141 and S.C. 2020 c.1 s.37 contain the amendments. Earlier law and case-specific interpretation remain outside the current slice.
+
+## Annual statute en 2019 s. 138
+<Section><MarginalNote>Offences relating to affidavits</MarginalNote><Label>138</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who</Text></Section>
+
+## Annual statute en 2019 s. 141
+<Section><MarginalNote>Compounding indictable offence</MarginalNote><Label>141</Label><Subsection><Label>(1)</Label><Text>Every person who asks for or obtains or agrees to receive or obtain any valuable consideration for themselves or any other person by agreeing to compound or conceal an indictable offence is guilty of</Text><Paragraph><Label>(a)</Label><Text>an indictable offence and liable to imprisonment for a term of not more than two years; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>an offence punishable on summary conviction.</Text></Paragraph></Subsection></Section>
+
+## Annual statute en 2019 s. 138
+<Section type="amending"><MarginalNote><HistoricalNote>2004, c. 3, s. 4(F)</HistoricalNote></MarginalNote><Label>138</Label><Subsection type="amending"><Label>(1)</Label><Text>The portion of section 382 of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Fraudulent manipulation of stock exchange transactions</MarginalNote><Label>382</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction who, through the facility of a stock exchange, curb market or other market, with intent to create a false or misleading appearance of active public trading in a security or with intent to create a false or misleading appearance with respect to the market price of a security,</Text></Section></AmendedText></Subsection><Subsection type="amending"><MarginalNote><HistoricalNote>2004, c. 3, s. 4(E)</HistoricalNote></MarginalNote><Label>(2)</Label><Text>The portion of section 382 of the English version of the Act after paragraph (c) is repealed.</Text></Subsection></Section>
+
+## Annual statute en 2019 s. 139
+<Section type="amending"><MarginalNote><HistoricalNote>2004, c. 3, s. 5</HistoricalNote></MarginalNote><Label>139</Label><Text>The portion of subsection 382.1(1) of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Prohibited insider trading</MarginalNote><Label>382.1</Label><Subsection><Label>(1)</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction who, directly or indirectly, buys or sells a security, knowingly using inside information that they</Text></Subsection></Section></AmendedText></Section>
+
+## Annual statute en 2019 s. 140
+<Section type="amending"><Label>140</Label><Subsection type="amending"><Label>(1)</Label><Text>The portion of subsection 383(1) of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Gaming in stocks or merchandise</MarginalNote><Label>383</Label><Subsection><Label>(1)</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction who, with intent to make gain or profit by the rise or fall in price of the stock of an incorporated or unincorporated company or undertaking, whether in or outside Canada, or of any goods, wares or merchandise,</Text></Subsection></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>The portion of subsection 383(1) of the English version of the Act after paragraph (b) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no" xml:lang="en"><SectionPiece><ContinuedSectionSubsection><Text>This section does not apply if a broker, on behalf of a purchaser, receives delivery, even if the broker retains or pledges what is delivered as security for the advance of the purchase money or any part of it.</Text></ContinuedSectionSubsection></SectionPiece></AmendedText></Subsection></Section>
+
+## Annual statute en 2019 s. 141
+<Section type="amending"><Label>141</Label><Text>Section 384 of the Act is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Broker reducing stock by selling for their own account</MarginalNote><Label>384</Label><Subsection><Label>(1)</Label><Text>Every person commits an offence who, being an individual, or a member or employee of a partnership, or a director, officer or employee of a corporation, if they or the partnership or corporation is employed as a broker by any customer to buy and carry on margin any shares of an incorporated or unincorporated company or undertaking, whether in or outside Canada, later sells or causes to be sold shares of the company or undertaking for any account in which they or their firm or a partner of the firm or the corporation or a director of the corporation has a direct or indirect interest, if the effect of the sale is, otherwise than unintentionally, to reduce the amount of those shares in the hands of the broker or under their control in the ordinary course of business below the amount of those shares that the broker should be carrying for all customers.</Text></Subsection><Subsection><MarginalNote>Punishment</MarginalNote><Label>(2)</Label><Text>Every person who commits an offence under subsection (1) is guilty of</Text><Paragraph><Label>(a)</Label><Text>an indictable offence and liable to imprisonment for a term of not more than five years; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>an offence punishable on summary conviction.</Text></Paragraph></Subsection></Section></AmendedText></Section>
+
+## Annual statute en 2020 s. 37
+<Section type="amending"><Label>37</Label><Text>The Act is amended by adding the following after section 390:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Trade secret</MarginalNote><Label>391</Label><Subsection><Label>(1)</Label><Text>Everyone commits an offence who, by deceit, falsehood or other fraudulent means, knowingly obtains a trade secret or communicates or makes available a trade secret.</Text></Subsection><Subsection><MarginalNote>Trade secret — prior knowledge</MarginalNote><Label>(2)</Label><Text>Everyone commits an offence who knowingly obtains a trade secret or communicates or makes available a trade secret knowing that it was obtained by the commission of an offence under subsection (1).</Text></Subsection><Subsection><MarginalNote>Punishment</MarginalNote><Label>(3)</Label><Text>Everyone who commits an offence referred to in subsection (1) or (2) is guilty</Text><Paragraph><Label>(a)</Label><Text>of an indictable offence and is liable to imprisonment for a term not exceeding 14 years; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>of an offence punishable on summary conviction.</Text></Paragraph></Subsection><Subsection><MarginalNote>For greater certainty</MarginalNote><Label>(4)</Label><Text>For greater certainty, no person commits an offence under subsection (1) or (2) if the trade secret was obtained by independent development or by reason only of reverse engineering.</Text></Subsection><Subsection><MarginalNote>Definition of <DefinitionRef>trade secret</DefinitionRef></MarginalNote><Label>(5)</Label><Text>For the purpose of this section, <DefinedTermEn>trade secret</DefinedTermEn> means any information that</Text><Paragraph><Label>(a)</Label><Text>is not generally known in the trade or business that uses or may use that information;</Text></Paragraph><Paragraph><Label>(b)</Label><Text>has economic value from not being generally known; and</Text></Paragraph><Paragraph><Label>(c)</Label><Text>is the subject of efforts that are reasonable under the circumstances to maintain its secrecy.</Text></Paragraph></Subsection></Section></AmendedText></Section>
+
+## Annual statute fr 2019 s. 138
+<Section><MarginalNote>Infractions relatives aux affidavits</MarginalNote><Label>138</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text></Section>
+
+## Annual statute fr 2019 s. 141
+<Section><MarginalNote>Composition avec un acte criminel</MarginalNote><Label>141</Label><Subsection><Label>(1)</Label><Text>Quiconque demande ou obtient, ou convient de recevoir ou d’obtenir, une contrepartie valable, pour lui-même ou quelque autre personne, en s’engageant à composer avec un acte criminel ou à le cacher est coupable :</Text><Paragraph><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de deux ans;</Text></Paragraph><Paragraph><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Subsection></Section>
+
+## Annual statute fr 2019 s. 138
+<Section type="amending"><MarginalNote><HistoricalNote>2004, ch. 3, art. 4(F)</HistoricalNote></MarginalNote><Label>138</Label><Subsection type="amending"><Label>(1)</Label><Text>Le passage de l’article 382 de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Manipulations frauduleuses d’opérations boursières</MarginalNote><Label>382</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de dix ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, par l’intermédiaire des facilités d’une bourse de valeurs, d’un <Emphasis style="italic"><Language xml:lang="en">curb market</Language></Emphasis> ou d’une autre bourse, avec l’intention de créer une apparence fausse ou trompeuse de négociation publique active d’une valeur mobilière, ou avec l’intention de créer une apparence fausse ou trompeuse quant au prix courant d’une valeur mobilière, selon le cas :</Text></Section></AmendedText></Subsection><Subsection type="amending"><MarginalNote><HistoricalNote>2004, ch. 3, art. 4(A)</HistoricalNote></MarginalNote><Label>(2)</Label><Text>Le passage de l’article 382 de la version anglaise de la même loi suivant l’alinéa c) est abrogé.</Text></Subsection></Section>
+
+## Annual statute fr 2019 s. 139
+<Section type="amending"><MarginalNote><HistoricalNote>2004, ch. 3, art. 5</HistoricalNote></MarginalNote><Label>139</Label><Text>Le passage du paragraphe 382.1(1) de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Délit d’initié</MarginalNote><Label>382.1</Label><Subsection><Label>(1)</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de dix ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire toute personne qui, même indirectement, vend ou achète des valeurs mobilières en utilisant sciemment des renseignements confidentiels que, selon le cas :</Text></Subsection></Section></AmendedText></Section>
+
+## Annual statute fr 2019 s. 140
+<Section type="amending"><Label>140</Label><Subsection type="amending"><Label>(1)</Label><Text>Le passage du paragraphe 383(1) de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Agiotage sur les actions ou marchandises</MarginalNote><Label>383</Label><Subsection><Label>(1)</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de cinq ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, dans le dessein de réaliser un gain ou profit par la hausse ou la baisse des actions d’une compagnie ou entreprise constituée ou non en personne morale, soit au Canada, soit à l’étranger, ou d’effets, de denrées ou de marchandises, selon le cas :</Text></Subsection></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>Le passage du paragraphe 383(1) de la version anglaise de la même loi suivant l’alinéa b) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no" xml:lang="en"><SectionPiece><ContinuedSectionSubsection><Text>This section does not apply if a broker, on behalf of a purchaser, receives delivery, even if the broker retains or pledges what is delivered as security for the advance of the purchase money or any part of it.</Text></ContinuedSectionSubsection></SectionPiece></AmendedText></Subsection></Section>
+
+## Annual statute fr 2019 s. 141
+<Section type="amending"><Label>141</Label><Text>L’article 384 de la même loi est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Courtier réduisant le nombre d’actions en vendant pour son propre compte</MarginalNote><Label>384</Label><Subsection><Label>(1)</Label><Text>Commet une infraction toute personne qui, étant un particulier, ou un membre ou employé d’une société de personnes, ou un administrateur, dirigeant ou employé d’une personne morale, lorsque cette personne ou la société ou personne morale est employée comme courtier, par tout client, en vue d’acheter et de porter sur marge des actions d’une compagnie ou entreprise constituée en personne morale ou non, au Canada ou à l’étranger, par la suite vend ou fait vendre des actions de cette compagnie ou entreprise pour tout compte dans lequel soit cette personne, ou sa firme ou un de ses associés, soit la personne morale ou un de ses administrateurs a un intérêt direct ou indirect, si cette vente a pour effet, d’une autre manière qu’inintentionnellement, de réduire la quantité de ces actions entre les mains du courtier ou sous son contrôle, dans le cours ordinaire des affaires, au-dessous de la quantité des actions que le courtier devrait porter pour tous les clients.</Text></Subsection><Subsection><MarginalNote>Peine</MarginalNote><Label>(2)</Label><Text>Quiconque commet une infraction prévue au paragraphe (1) est coupable :</Text><Paragraph><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de cinq ans;</Text></Paragraph><Paragraph><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Subsection></Section></AmendedText></Section>
+
+## Annual statute fr 2020 s. 37
+<Section type="amending"><Label>37</Label><Text>La même loi est modifiée par adjonction, après l’article 390, de ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Secrets industriels</MarginalNote><Label>391</Label><Subsection><Label>(1)</Label><Text>Commet une infraction quiconque sciemment, par supercherie, mensonge ou autre moyen dolosif, obtient, communique ou rend accessible des secrets industriels.</Text></Subsection><Subsection><MarginalNote>Secrets industriels — connaissance préalable</MarginalNote><Label>(2)</Label><Text>Commet une infraction quiconque sciemment obtient, communique ou rend accessible des secrets industriels sachant qu’il ont été obtenus par suite de la commission de l’infraction prévue au paragraphe (1).</Text></Subsection><Subsection><MarginalNote>Peine</MarginalNote><Label>(3)</Label><Text>Quiconque commet l’infraction prévue aux paragraphes (1) ou (2) est coupable :</Text><Paragraph><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de quatorze ans;</Text></Paragraph><Paragraph><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Subsection><Subsection><MarginalNote>Précision</MarginalNote><Label>(4)</Label><Text>Il est entendu que nul ne commet l’infraction prévue aux paragraphes (1) ou (2) dans le cas où le secret industriel a été obtenu à la suite d’une mise au point indépendante ou uniquement en raison de la rétrotechnique.</Text></Subsection><Subsection><MarginalNote>Définition de <DefinitionRef>secret industriel</DefinitionRef></MarginalNote><Label>(5)</Label><Text>Pour l’application du présent article, <DefinedTermFr>secret industriel</DefinedTermFr> s’entend des renseignements qui, à la fois :</Text><Paragraph><Label>a)</Label><Text>ne sont pas généralement connus dans une industrie ou un commerce qui utilise ou peut utiliser ces renseignements;</Text></Paragraph><Paragraph><Label>b)</Label><Text>ont une valeur économique du fait qu’ils ne sont pas généralement connus;</Text></Paragraph><Paragraph><Label>c)</Label><Text>font l’objet de mesures raisonnables dans les circonstances pour en protéger le caractère confidentiel.</Text></Paragraph></Subsection></Section></AmendedText></Section>

@@ -1,0 +1,9 @@
+# Recognizance default and enforcement mechanical record
+
+Claim #1409, draft base `bfa5ed92b2ca87173f01257e24a1b9eea5fc86fd`. The exact reviewed generator and export digests are in Steward's independent review.
+
+- `python3 tools/rules_cc-recognizances-default-enforcement.py` passed for 23 rules, one resolved edge, two local definition links, 39 prose conditions, one combination and ten golden theorems. All quote, override-words and section checks passed. The live operative Body has exactly the four approved section labels in both official versions.
+- `python3 tools/accounting.py --rules results/cc-recognizances-default-enforcement-rules.json --xml <operative English scope packet>` reported 23 rules and one raw override/T1 flag on s. 770(1). The phrase “subject to an undertaking” describes who has an instrument. Steward adjudicated the phrase match as a false positive because it supplies no priority target. Zero items remain unresolved.
+- `lake env lean CaLaw/Rules/RecognizancesDefaultEnforcement.lean` exited 0 on the initial and the final reviewed versions with Lean 4.23.0. Its core and toolchain matched the trusted `law-layer2-steward` build byte for byte. That exact core object's local copy was used when checking the slice. The closing theorems, encoded exception and fixed golden statements pass in the kernel. The complete pull-request build remains a separate CI check.
+- `python3 tools/check_golden.py --committed-only` reproduced all committed-file expectations. `python3 tools/check_counts.py` agreed with each recountable CSV. Design rules logged zero errors and 87 existing repository warnings. The new slice has no `sorry` or `native_decide`.
+- The pre-draft chronology and five expectations still match the SHA-256 sealed before drafting, `04f4a47c7bbe8956bf96f16d604d684089bb8100b7aef12f0fbf0f68ab95cdaf`.

@@ -21,4 +21,3 @@ theorem boundary_CSFA_D_NET_COSTS_1 : amountEq (evalExpr [("netCostsA", ⟨10000
 -- CSFA-D-TOTAL-PROG-NET-COSTS (14(6)): 2 cases
 theorem boundary_CSFA_D_TOTAL_PROG_NET_COSTS_0 : amountEq (evalExpr [("progCostsA", ⟨0, 1⟩), ("progCostsB", ⟨0, 1⟩), ("progCostsC", ⟨0, 1⟩), ("progCostsD", ⟨0, 1⟩)] (rule_CSFA_D_TOTAL_PROG_NET_COSTS.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_CSFA_D_TOTAL_PROG_NET_COSTS_1 : amountEq (evalExpr [("progCostsA", ⟨100000, 1⟩), ("progCostsB", ⟨100000, 1⟩), ("progCostsC", ⟨100000, 1⟩), ("progCostsD", ⟨100000, 1⟩)] (rule_CSFA_D_TOTAL_PROG_NET_COSTS.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

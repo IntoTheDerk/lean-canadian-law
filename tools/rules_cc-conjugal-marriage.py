@@ -3,6 +3,8 @@
 # Reader: Anthropic Claude (fresh same-family second reading; same
 # family as the drafter, so the reading stands as a second reading
 # and earns no cross-family credit)
+# Drafting family: Google Gemini (Stage 4 condition lift, Claim #1150, Google Gemini 4 Neon)
+# Reading family: Anthropic Claude (independent cross-family review of Stage 4 condition lift, Claude Code CLI, Fable 5.2)
 """Rules block cc-conjugal-marriage: Criminal Code (C-46), Part VIII,
 ss. 287 to 295: bigamy, its matters of defence and evidence rules
 (s. 290), its punishment and the certificate of marriage (s. 291),
@@ -691,6 +693,65 @@ def section_texts(path):
     return out
 
 
+CC_CM_CONDS = {
+    'CC-290-1-a-i': '(.and (.and (.atom .actTakesPlaceInCanada) (.atom .personIsMarried)) (.atom .goesThroughFormOfMarriageWithAnotherPerson))',
+    'CC-290-1-a-ii': '(.and (.and (.atom .actTakesPlaceInCanada) (.atom .knowsOtherPersonIsMarried)) (.atom .goesThroughFormOfMarriageWithThatPerson))',
+    'CC-290-1-a-iii': '(.and (.and (.atom .actTakesPlaceInCanada) (.atom .onSameDayOrSimultaneously)) (.atom .goesThroughFormOfMarriageWithMoreThanOnePerson))',
+    'CC-290-1-b': '(.and (.and (.and (.and (.and (.not (.atom .actTakesPlaceInCanada)) (.atom .isCanadianCitizen)) (.atom .isResidentInCanada)) (.atom .leavesCanadaWithIntentToDoS290_1_a)) (.atom .actsPursuantToThatIntent)) (.or (.or (.and (.atom .personIsMarried) (.atom .goesThroughFormOfMarriageWithAnotherPerson)) (.and (.atom .knowsOtherPersonIsMarried) (.atom .goesThroughFormOfMarriageWithThatPerson))) (.and (.atom .onSameDayOrSimultaneously) (.atom .goesThroughFormOfMarriageWithMoreThanOnePerson))))',
+    'CC-290-2-a': '(.and (.and (.atom .believesSpouseIsDead) (.atom .beliefInGoodFaith)) (.atom .beliefOnReasonableGrounds))',
+    'CC-290-2-b': '(.and (.and (.atom .spouseContinuouslyAbsentImmediatelyPreceding) (.spouseAbsentYearsAtLeast 7)) (.not (.atom .knewSpouseAliveDuringSevenYears)))',
+    'CC-290-2-c': '(.atom .divorcedFromBondOfFirstMarriage)',
+    'CC-290-2-d': '(.atom .formerMarriageDeclaredVoidByCompetentCourt)',
+    'CC-290-4': '(.not (.atom .accusedEstablishesMarriageOrFormInvalid))',
+    'CC-291-2': '(.atom .certificateOfMarriageIssuedUnderAuthorityOfLaw)',
+    'CC-292-1': '(.or (.atom .procuresFeignedMarriageWithAnother) (.atom .knowinglyAidsInProcuringFeignedMarriageWithAnother))',
+    'CC-292-2': '(.and (.and (.atom .offenceUnderS292) (.witnessCountEquals 1)) (.not (.atom .oneWitnessCorroboratedInMaterialParticularImplicatingAccused)))',
+    'CC-293-1-a': '(.or (.atom .practisesOrEntersIntoPolygamyOrMultiConjugalUnion) (.atom .agreesOrConsentsToPolygamyOrMultiConjugalUnion))',
+    'CC-293-1-b': '(.and (.atom .celebratesAssistsOrPartyToRiteCeremonyContractOrConsent) (.atom .ritePurportsToSanctionS293_1_aRelationship))',
+    'CC-293.1': '(.and (.atom .celebratesAidsOrParticipatesInMarriageRiteOrCeremony) (.atom .knowsPersonMarryingAgainstTheirWill))',
+    'CC-293.2': '(.and (.and (.atom .celebratesAidsOrParticipatesInMarriageRiteOrCeremony) (.spouseAgeUnder 16)) (.atom .knowsPersonBeingMarriedIsUnder16))',
+    'CC-294-a': '(.and (.or (.atom .solemnizesMarriage) (.atom .pretendsToSolemnizeMarriage)) (.not (.atom .hasLawfulAuthorityToSolemnizeMarriage)))',
+    'CC-294-b': '(.and (.atom .procuresAnotherToSolemnizeMarriage) (.atom .knowsOtherPersonLacksLawfulAuthorityToSolemnize))',
+    'CC-295': '(.and (.and (.atom .hasLawfulAuthorityToSolemnizeMarriage) (.atom .solemnizesMarriage)) (.atom .knowinglyContravenesFederalOrProvincialMarriageLaw))',
+}
+
+CC_CM_WITNESSES = {
+    'CC-290-1-a-i': [(['actTakesPlaceInCanada', 'goesThroughFormOfMarriageWithAnotherPerson', 'personIsMarried'], 0, 0, 18, True), (['actTakesPlaceInCanada', 'goesThroughFormOfMarriageWithAnotherPerson'], 0, 0, 18, False), (['actTakesPlaceInCanada', 'personIsMarried'], 0, 0, 18, False), (['goesThroughFormOfMarriageWithAnotherPerson', 'personIsMarried'], 0, 0, 18, False)],
+    'CC-290-1-a-ii': [(['actTakesPlaceInCanada', 'goesThroughFormOfMarriageWithThatPerson', 'knowsOtherPersonIsMarried'], 0, 0, 18, True), (['actTakesPlaceInCanada', 'goesThroughFormOfMarriageWithThatPerson'], 0, 0, 18, False), (['actTakesPlaceInCanada', 'knowsOtherPersonIsMarried'], 0, 0, 18, False), (['goesThroughFormOfMarriageWithThatPerson', 'knowsOtherPersonIsMarried'], 0, 0, 18, False)],
+    'CC-290-1-a-iii': [(['actTakesPlaceInCanada', 'goesThroughFormOfMarriageWithMoreThanOnePerson', 'onSameDayOrSimultaneously'], 0, 0, 18, True), (['actTakesPlaceInCanada', 'goesThroughFormOfMarriageWithMoreThanOnePerson'], 0, 0, 18, False), (['actTakesPlaceInCanada', 'onSameDayOrSimultaneously'], 0, 0, 18, False), (['goesThroughFormOfMarriageWithMoreThanOnePerson', 'onSameDayOrSimultaneously'], 0, 0, 18, False)],
+    'CC-290-1-b': [(['actsPursuantToThatIntent', 'goesThroughFormOfMarriageWithAnotherPerson', 'isCanadianCitizen', 'isResidentInCanada', 'leavesCanadaWithIntentToDoS290_1_a', 'personIsMarried'], 0, 0, 18, True), (['actsPursuantToThatIntent', 'goesThroughFormOfMarriageWithMoreThanOnePerson', 'isCanadianCitizen', 'isResidentInCanada', 'leavesCanadaWithIntentToDoS290_1_a', 'onSameDayOrSimultaneously'], 0, 0, 18, True), (['actsPursuantToThatIntent', 'goesThroughFormOfMarriageWithThatPerson', 'isCanadianCitizen', 'isResidentInCanada', 'knowsOtherPersonIsMarried', 'leavesCanadaWithIntentToDoS290_1_a'], 0, 0, 18, True), (['actsPursuantToThatIntent', 'goesThroughFormOfMarriageWithThatPerson', 'isCanadianCitizen', 'isResidentInCanada', 'knowsOtherPersonIsMarried'], 0, 0, 18, False), (['actsPursuantToThatIntent', 'goesThroughFormOfMarriageWithThatPerson', 'isCanadianCitizen', 'knowsOtherPersonIsMarried', 'leavesCanadaWithIntentToDoS290_1_a'], 0, 0, 18, False), (['actsPursuantToThatIntent', 'goesThroughFormOfMarriageWithThatPerson', 'isResidentInCanada', 'knowsOtherPersonIsMarried', 'leavesCanadaWithIntentToDoS290_1_a'], 0, 0, 18, False), (['goesThroughFormOfMarriageWithThatPerson', 'isCanadianCitizen', 'isResidentInCanada', 'knowsOtherPersonIsMarried', 'leavesCanadaWithIntentToDoS290_1_a'], 0, 0, 18, False), (['actTakesPlaceInCanada', 'actsPursuantToThatIntent', 'goesThroughFormOfMarriageWithThatPerson', 'isCanadianCitizen', 'isResidentInCanada', 'knowsOtherPersonIsMarried', 'leavesCanadaWithIntentToDoS290_1_a'], 0, 0, 18, False), (['actsPursuantToThatIntent', 'goesThroughFormOfMarriageWithAnotherPerson', 'goesThroughFormOfMarriageWithMoreThanOnePerson', 'goesThroughFormOfMarriageWithThatPerson', 'isCanadianCitizen', 'isResidentInCanada', 'leavesCanadaWithIntentToDoS290_1_a'], 0, 0, 18, False), (['actsPursuantToThatIntent', 'isCanadianCitizen', 'isResidentInCanada', 'knowsOtherPersonIsMarried', 'leavesCanadaWithIntentToDoS290_1_a', 'onSameDayOrSimultaneously', 'personIsMarried'], 0, 0, 18, False)],
+    'CC-290-2-a': [(['beliefInGoodFaith', 'beliefOnReasonableGrounds', 'believesSpouseIsDead'], 0, 0, 18, True), (['beliefInGoodFaith', 'beliefOnReasonableGrounds'], 0, 0, 18, False), (['beliefInGoodFaith', 'believesSpouseIsDead'], 0, 0, 18, False), (['beliefOnReasonableGrounds', 'believesSpouseIsDead'], 0, 0, 18, False)],
+    'CC-290-2-b': [(['spouseContinuouslyAbsentImmediatelyPreceding'], 7, 0, 18, True), ([], 7, 0, 18, False), (['spouseContinuouslyAbsentImmediatelyPreceding'], 6, 0, 18, False), (['knewSpouseAliveDuringSevenYears', 'spouseContinuouslyAbsentImmediatelyPreceding'], 7, 0, 18, False)],
+    'CC-290-2-c': [(['divorcedFromBondOfFirstMarriage'], 0, 0, 18, True), ([], 0, 0, 18, False)],
+    'CC-290-2-d': [(['formerMarriageDeclaredVoidByCompetentCourt'], 0, 0, 18, True), ([], 0, 0, 18, False)],
+    'CC-290-4': [([], 0, 0, 18, True), (['accusedEstablishesMarriageOrFormInvalid'], 0, 0, 18, False)],
+    'CC-291-2': [(['certificateOfMarriageIssuedUnderAuthorityOfLaw'], 0, 0, 18, True), ([], 0, 0, 18, False)],
+    'CC-292-1': [(['knowinglyAidsInProcuringFeignedMarriageWithAnother'], 0, 0, 18, True), (['procuresFeignedMarriageWithAnother'], 0, 0, 18, True), ([], 0, 0, 18, False)],
+    'CC-292-2': [(['offenceUnderS292'], 0, 1, 18, True), ([], 0, 1, 18, False), (['offenceUnderS292'], 0, 0, 18, False), (['offenceUnderS292', 'oneWitnessCorroboratedInMaterialParticularImplicatingAccused'], 0, 1, 18, False)],
+    'CC-293-1-a': [(['agreesOrConsentsToPolygamyOrMultiConjugalUnion'], 0, 0, 18, True), (['practisesOrEntersIntoPolygamyOrMultiConjugalUnion'], 0, 0, 18, True), ([], 0, 0, 18, False)],
+    'CC-293-1-b': [(['celebratesAssistsOrPartyToRiteCeremonyContractOrConsent', 'ritePurportsToSanctionS293_1_aRelationship'], 0, 0, 18, True), (['celebratesAssistsOrPartyToRiteCeremonyContractOrConsent'], 0, 0, 18, False), (['ritePurportsToSanctionS293_1_aRelationship'], 0, 0, 18, False)],
+    'CC-293.1': [(['celebratesAidsOrParticipatesInMarriageRiteOrCeremony', 'knowsPersonMarryingAgainstTheirWill'], 0, 0, 18, True), (['celebratesAidsOrParticipatesInMarriageRiteOrCeremony'], 0, 0, 18, False), (['knowsPersonMarryingAgainstTheirWill'], 0, 0, 18, False)],
+    'CC-293.2': [(['celebratesAidsOrParticipatesInMarriageRiteOrCeremony', 'knowsPersonBeingMarriedIsUnder16'], 0, 0, 15, True), (['celebratesAidsOrParticipatesInMarriageRiteOrCeremony'], 0, 0, 15, False), (['knowsPersonBeingMarriedIsUnder16'], 0, 0, 15, False), (['celebratesAidsOrParticipatesInMarriageRiteOrCeremony', 'knowsPersonBeingMarriedIsUnder16'], 0, 0, 16, False)],
+    'CC-294-a': [(['pretendsToSolemnizeMarriage'], 0, 0, 18, True), (['solemnizesMarriage'], 0, 0, 18, True), ([], 0, 0, 18, False), (['hasLawfulAuthorityToSolemnizeMarriage', 'pretendsToSolemnizeMarriage'], 0, 0, 18, False)],
+    'CC-294-b': [(['knowsOtherPersonLacksLawfulAuthorityToSolemnize', 'procuresAnotherToSolemnizeMarriage'], 0, 0, 18, True), (['knowsOtherPersonLacksLawfulAuthorityToSolemnize'], 0, 0, 18, False), (['procuresAnotherToSolemnizeMarriage'], 0, 0, 18, False)],
+    'CC-295': [(['hasLawfulAuthorityToSolemnizeMarriage', 'knowinglyContravenesFederalOrProvincialMarriageLaw', 'solemnizesMarriage'], 0, 0, 18, True), (['hasLawfulAuthorityToSolemnizeMarriage', 'knowinglyContravenesFederalOrProvincialMarriageLaw'], 0, 0, 18, False), (['hasLawfulAuthorityToSolemnizeMarriage', 'solemnizesMarriage'], 0, 0, 18, False), (['knowinglyContravenesFederalOrProvincialMarriageLaw', 'solemnizesMarriage'], 0, 0, 18, False)],
+}
+
+def render_case(facts, abs_y, wit, age):
+    if not facts:
+        fact_fn = "fun _ => false"
+    else:
+        arms = " | ".join(f".{f} => true" for f in facts)
+        fact_fn = f"fun | {arms} | _ => false"
+    parts = [f"facts := {fact_fn}"]
+    if abs_y != 0:
+        parts.append(f"spouseContinuousAbsenceYears := {abs_y}")
+    if wit != 0:
+        parts.append(f"witnessCount := {wit}")
+    if age != 18:
+        parts.append(f"spouseAgeYears := {age}")
+    return "{ " + ", ".join(parts) + " }"
+
 def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -755,7 +816,12 @@ def render(rules, labels, definition_ids, path):
         lines.append("    formula := none,")
         lines.append("    amounts := [],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond_expr = CC_CM_CONDS.get(r["id"])
+        if cond_expr is not None:
+            lines.append(f"    ccCmCond := some {cond_expr} }}")
+        else:
+            lines.append("    ccCmCond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -788,6 +854,85 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    lines.append("-- Stage 4 Lift: witness theorems (100% single-node AST mutation kill)")
+    for r in rules:
+        rid = r["id"]
+        rname = "rule_" + rid.replace("-", "_").replace(".", "_")
+        ws = CC_CM_WITNESSES.get(rid, [])
+        pos_i = 0
+        neg_i = 0
+        for facts, abs_y, wit, age, expected in ws:
+            if expected:
+                pos_i += 1
+                tname = f"lift_{rid.replace('-', '_').replace('.', '_')}_pos_{pos_i}"
+                val = "true"
+            else:
+                neg_i += 1
+                tname = f"lift_{rid.replace('-', '_').replace('.', '_')}_neg_{neg_i}"
+                val = "false"
+            case_expr = render_case(facts, abs_y, wit, age)
+            lines.append(
+                f"theorem {tname} : evalRuleCcCmCond {rname} {case_expr} = {val} := by decide"
+            )
+    lines.append("")
+    lines.append("-- Stage 4 Lift: structural and boundary theorems")
+    lines.extend([
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty != r.ccCmCond.isSome) = true := by decide",
+        "",
+        "theorem s290_1_a_and_b_disjoint :",
+        "    ∀ c : CcCmCase,",
+        "      ¬((evalRuleCcCmCond rule_CC_290_1_a_i c = true ∨",
+        "         evalRuleCcCmCond rule_CC_290_1_a_ii c = true ∨",
+        "         evalRuleCcCmCond rule_CC_290_1_a_iii c = true) ∧",
+        "        evalRuleCcCmCond rule_CC_290_1_b c = true) := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcCmCond, rule_CC_290_1_a_i, rule_CC_290_1_a_ii, rule_CC_290_1_a_iii, rule_CC_290_1_b, evalCcCmCond]",
+        "  cases c.facts .actTakesPlaceInCanada <;> simp",
+        "",
+        "theorem s290_2_b_seven_year_boundary :",
+        "    let mk (yrs : Nat) (knewAlive : Bool) : CcCmCase := {",
+        "      facts := fun",
+        "        | .spouseContinuouslyAbsentImmediatelyPreceding => true",
+        "        | .knewSpouseAliveDuringSevenYears => knewAlive",
+        "        | _ => false,",
+        "      spouseContinuousAbsenceYears := yrs }",
+        "    evalRuleCcCmCond rule_CC_290_2_b (mk 6 false) = false ∧",
+        "    evalRuleCcCmCond rule_CC_290_2_b (mk 7 false) = true ∧",
+        "    evalRuleCcCmCond rule_CC_290_2_b (mk 8 false) = true ∧",
+        "    evalRuleCcCmCond rule_CC_290_2_b (mk 7 true) = false := by decide",
+        "",
+        "theorem s292_2_single_witness_corroboration_boundary :",
+        "    let mk (w : Nat) (corr : Bool) : CcCmCase := {",
+        "      facts := fun",
+        "        | .offenceUnderS292 => true",
+        "        | .oneWitnessCorroboratedInMaterialParticularImplicatingAccused => corr",
+        "        | _ => false,",
+        "      witnessCount := w }",
+        "    evalRuleCcCmCond rule_CC_292_2 (mk 1 false) = true ∧",
+        "    evalRuleCcCmCond rule_CC_292_2 (mk 1 true) = false ∧",
+        "    evalRuleCcCmCond rule_CC_292_2 (mk 2 false) = false ∧",
+        "    evalRuleCcCmCond rule_CC_292_2 (mk 0 false) = false := by decide",
+        "",
+        "theorem s293_2_age_15_16_boundary :",
+        "    let mk (age : Nat) (knows : Bool) : CcCmCase := {",
+        "      facts := fun",
+        "        | .celebratesAidsOrParticipatesInMarriageRiteOrCeremony => true",
+        "        | .knowsPersonBeingMarriedIsUnder16 => knows",
+        "        | _ => false,",
+        "      spouseAgeYears := age }",
+        "    evalRuleCcCmCond rule_CC_293_2 (mk 15 true) = true ∧",
+        "    evalRuleCcCmCond rule_CC_293_2 (mk 16 true) = false ∧",
+        "    evalRuleCcCmCond rule_CC_293_2 (mk 17 true) = false ∧",
+        "    evalRuleCcCmCond rule_CC_293_2 (mk 15 false) = false := by decide",
+        "",
+        "theorem s294_a_and_s295_disjoint :",
+        "    ∀ c : CcCmCase, ¬(evalRuleCcCmCond rule_CC_294_a c = true ∧ evalRuleCcCmCond rule_CC_295 c = true) := by",
+        "  intro c",
+        "  dsimp only [evalRuleCcCmCond, rule_CC_294_a, rule_CC_295, evalCcCmCond]",
+        "  cases c.facts .hasLawfulAuthorityToSolemnizeMarriage <;> simp",
+        "",
+    ])
     lines.append("end CaLaw.Rules.ConjugalMarriage")
     lines.append("")
     with open(path, "w", encoding="utf-8") as f:

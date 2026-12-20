@@ -522,7 +522,7 @@ def rule_CC_7_3_73 : Rule :=
     conditions := ["commits outside Canada an act or omission that would constitute an offence against s. 83.02 (or conspiracy, attempt, accessory after the fact, or counselling)", "(a) on a Canadian ship, (b) on a Canadian aircraft, (c) by a Canadian citizen or stateless ordinary resident in Canada, (d) later present in Canada, or (e)-(g) purpose of committing a s. 83.02(a)/(b) act to compel Canada/a province, against a Canadian government/public facility abroad, or in Canada / against a Canadian citizen"],
     overrides := [
       { kind := .notwithstanding, target := "this Act or any other Act", targetEncoded := false, words := "Notwithstanding anything in this Act or any other Act", note := "" },
-      { kind := .deeming, target := "commission of the act or omission in Canada", targetEncoded := false, words := "is deemed to commit that act or omission in Canada", note := "" },
+      { kind := .deeming, target := "commission of the act or omission in Canada", targetEncoded := false, words := "is deemed to commit the act or omission in Canada", note := "" },
     ],
     quote := "Notwithstanding anything in this Act or any other Act, every one who, outside Canada, commits an act or omission that, if committed in Canada, would constitute an offence against, a conspiracy or an attempt to commit an offence against, or being an accessory after the fact or counselling in relation to an offence against, section 83.02",
     formula := none,

@@ -1,0 +1,2260 @@
+{
+  "run": {
+    "block": "eta-admin-return-interest",
+    "layer": "cross-family-judge",
+    "agentRole": "independent cross-family lawyer agent",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "gpt-6-luna",
+    "date": "2026-12-15",
+    "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French lims:pit-date 2026-10-29; consolidation 2026-10-30",
+    "packetPath": "verifications/eta-admin-return-interest/packets-openai-codex-gpt-6-luna-r3-2026-12-15.json",
+    "statementHash": "stmt-4f0fd5bf (verify in docs/rules-blocks.json)",
+    "drafterFamily": "Grok (recorded in the eta-admin-return-interest notes on main: independent second reading by a separate Grok subagent, same family as the drafter)",
+    "sameFamilyAsDrafter": false,
+    "sourceFiles": {
+      "enSha1": "aaef44c075d96b0eb23dd94224b85d05810ee29f",
+      "frSha1": "8f9648c7cb56c75e11700c73fab7296c20a39784",
+      "enSha256": "a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac",
+      "frSha256": "442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61"
+    }
+  },
+  "rules": [
+    {
+      "rule": "ETA-278-01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition is the right convention for “electronic payment means”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defining speaker in subsection 278(0.1)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The text defines “any payment or remittance”; the encoded statement uses a generic singular article. French uses the equivalent generic phrase, so the possible scope narrowing remains contestable rather than established."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition has no separate condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 278(0.1) states no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The definition contains no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The definition contains no override or deeming clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule introduces the term and needs no definition link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does “a payment or remittance” preserve the full statutory “any payment or remittance” scope?",
+          "readingA": "Yes: “a” is generic in context and French uses “d’un paiement ou d’un versement”.",
+          "readingB": "No: “any” may state broader coverage than the encoded “a”.",
+          "whatTurnsOnIt": [
+            "statement"
+          ]
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-278-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall file” creates a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Every person who is required under this Part to file a return” identifies the duty bearer."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statutory duty is to file “in the prescribed manner”; the statement adds a s. 123 explanation, French commentary and debt note not found in subsection 278(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The filing duty is limited to a person required under this Part to file a return."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 278(1) states no numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The filing rule contains no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection 278(1) states no override."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The statement relies on “prescribed” and its s. 123 interpretation but links to no definition rule."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "“prescribed” and the filing manner",
+          "where": "ETA s. 123(1) and any applicable ministerial instrument",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "How far does the definition of prescribed govern the prescribed filing manner in ETA 278(1)?",
+          "readingA": "The s. 123(1) definition supplies the Minister-authorization gloss.",
+          "readingB": "The operative packet only says “in the prescribed manner”; the gloss and link are outside the subsection packet.",
+          "whatTurnsOnIt": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-278-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall ... pay or remit” is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is “Every person who is required under this Part to pay or remit an amount”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text requires the amount “to the Receiver General” and creates an exception in the same sentence; the statement adds non-statutory block commentary after that operative text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The required payment/remittance and s. 221 exception track subsection (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 278(2) states no numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears in subsection (2)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge quotes the statutory “except where” clause and marks s. 221 outside this block."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term from this closure is needed to state the duty."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "collection by another person",
+          "where": "ETA s. 221",
+          "limits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-278-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall ... make the payment or remittance” is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person required to pay or remit to the Receiver General bears the duty."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Subsection 278(3) says payment goes “to the account of the Receiver General at or through” listed institutions; the statement appends gap and prose-debt commentary that is not statutory text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The $10,000 trigger and inability-to-pay-electronically exception track the text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The $10,000 threshold is recorded as an electronic-payment threshold, matching “$10,000 or more”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The payment-method rule has no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (3) contains no override clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Electronic payment is linked to ETA-278-01."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "restrictions on an authorized foreign bank",
+          "where": "Bank Act s. 524(2)",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-278p1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 278.1(1) defines electronic filing."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defining speaker."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "English defines the method as “using electronic media”; French says it is done “selon les modalités que le ministre établit par écrit” without expressly repeating electronic media, leaving a bilingual scope question."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition has no separate condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in subsection 278.1(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The definition has no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in subsection 278.1(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule introduces electronic filing and needs no prior link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does electronic filing require electronic media as an express element?",
+          "readingA": "EN says “using electronic media”; the statement tracks it.",
+          "readingB": "FR states “selon les modalités que le ministre établit par écrit” without expressly repeating that element.",
+          "whatTurnsOnIt": [
+            "statement"
+          ]
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-278p1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may file” grants permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is a person required to file a return with the Minister."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Subsection 278.1(2) permits electronic filing where the person “meets the criteria specified in writing by the Minister”; the statement appends a gap/debt annotation to that statutory proposition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The return-filing and written-criteria requirements both appear."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 278.1(2) states no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The permission contains no calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection 278.1(2) has no override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The electronic filing definition is linked as the permitted method."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "written criteria set by the Minister",
+          "where": "ministerial criteria under ETA s. 278.1(2)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-278p1-21",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall file” creates a duty for the prescribed class."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prescribed person or person of a prescribed class is correctly identified."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The provision says the person “shall file its return for the reporting period by way of electronic filing”; the statement appends named-gap and prose-debt annotations."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prescribed-person/class status in respect of a reporting period is the statutory trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 278.1(2.1) states no numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The duty contains no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in subsection 278.1(2.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Electronic filing is linked to ETA-278p1-1."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "prescribed person and prescribed class",
+          "where": "regulations under ETA s. 278.1(2.1)",
+          "limits": [
+            "actor",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-278p1-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The rule-shape convention permits a definition-kind rule for statutory deeming."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the deeming speaker."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The provision deems the filing to occur “on the day the Minister acknowledges acceptance of it”; the statement appends a prose-debt annotation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The deeming is triggered where a person files electronically."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 278.1(3) contains no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge words quote “deemed to be a return in prescribed form filed with the Minister” but omit “on the day the Minister acknowledges acceptance”; the statement and edge note supply the date, so edge coverage is uncertain."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The electronic-filing term is linked to ETA-278p1-1."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-279-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall be signed” imposes a duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The obligation is phrased passively: the document “shall be signed on behalf of the person by an individual”; the provision alone does not resolve whether the actor field should name the entity or the authorized signatory."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative text says the document “shall be signed on behalf of the person by an individual”; the appended prose-debt annotation is not part of that rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Document made under this Part/regulations and non-individual maker limitations track s. 279."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 279 states no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Section 279 contains no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cited sentence has no override edge to encode."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s. 278.1 electronic-filing definition is linked for the exclusion."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Who is the duty-bearer under the passive signing clause?",
+          "readingA": "The non-individual maker must ensure the document is signed on its behalf.",
+          "readingB": "The provision says it “shall be signed ... by an individual”, which may put the operative obligation on the signer.",
+          "whatTurnsOnIt": [
+            "actor"
+          ]
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-279-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The definition-kind convention covers the statutory deemed authorization."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act is the defining/deeming speaker."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text deems listed persons “to be so duly authorized”; the appended s. 123 definition notes and prose-debt note are reviewer commentary."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The corporate/association/organization and estate predicates track paragraphs (a) and (b)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 279 states no amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is present."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge records the “deemed to be so duly authorized” treatment and both classes."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "The link to ETA-278p1-1 is the electronic-filing definition, unrelated to persons “deemed to be so duly authorized”; officer and personal representative are the relevant terms."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "officer and personal representative definitions",
+          "where": "ETA s. 123(1), encoded in related blocks where available",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision says the person “shall pay interest”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A person failing to remit or pay when required is the duty bearer."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statute says the person “shall pay interest at the prescribed rate” for the stated period; the added Expr limitation, block mapping and prose-debt language are commentary."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Failure to remit or pay when required under this Part is the trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 280(1) contains no stated numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The rate and day-count remain in prose, matching this formula language’s limits."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The statutory chapeau reads “Subject to this section and section 281”; the s. 281 edge records only “section 281” and omits the operative subject-to relation. The self-section edge remains a separate target-scope escalation."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-closure defined term is needed; the rate and s. 281 remain named external dependencies."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "prescribed rate and relief under s. 281",
+          "where": "prescribed-rate instrument and eta-admin-relief-penalties",
+          "limits": [
+            "statement",
+            "formula",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Can the subjectTo edge target “this section” when the rule itself is in s. 280(1)?",
+          "readingA": "It points to the other provisions in s. 280 that qualify the general rule.",
+          "readingB": "It is a self-target marked unencoded, and the edge model does not identify which sibling provisions are meant.",
+          "whatTurnsOnIt": [
+            "overrides"
+          ]
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision says the institution “shall pay” interest."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A selected listed financial institution is named as the duty bearer."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative text requires interest “on the amount not paid” at the prescribed rate; the statement embeds external-section and prose-debt commentary."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Failure to pay all of the s. 228(2.1) amount within its time limit matches the statutory trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 280(1.1) states no fixed numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Interest computation remains prose because rate and day-count are external inputs."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“Despite subsection (1)” is correctly represented against ETA-280-1."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“selected listed financial institution” is defined in s. 123(1), and the block closure records that definition in another encoded block; no link is present."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "net tax, payment deadline, final-return deadline, prescribed rate, selected-listed-financial-institution definition",
+          "where": "ETA ss. 225, 228(2.1), 238(2.1), 123(1); related encoded blocks",
+          "limits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 280(2) imposes an interest-payment duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person who fails to pay an instalment under s. 237(1) is named."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statutory rule says interest applies to the unpaid instalment “Despite subsection (1)”; the statement appends an outside-block note and prose-debt commentary."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the instalment obligation and failure to pay within its time are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 280(2) gives no fixed numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The statutory interest computation stays in prose."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“Despite subsection (1)” correctly displaces the general rule for the instalment."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s. 237(1) dependency is named as outside the block."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "instalment due date and prescribed rate",
+          "where": "ETA s. 237(1) and prescribed-rate instrument",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition-kind is the rule-shape convention for this statutory capped computation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act states the cap."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The provision says the total interest “shall not exceed the amount, if any, by which” the two statutory interest measures differ; its appended formula-input commentary is not statutory text."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The statute limits the cap to “a reporting period for which an instalment on account of tax is payable”; the conditions field is empty."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The excess structure matches “amount, if any, by which (a) ... exceeds (b)”."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“Despite subsection (2)” correctly qualifies the instalment-interest duty."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The amount being capped is interest “payable by a person under that subsection”; the formula has no link to the encoded s. 280(2) rule that supplies that input."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "interest inputs, applicable prescribed rate and statutory calculation periods",
+          "where": "ETA s. 280(2) and prescribed-rate instrument",
+          "limits": [
+            "statement",
+            "formula",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition-kind represents the statutory deeming."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the deemed treatment."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statute deems the interest required “on or before that day” and not remitted “on or before that day”; the statement narrows this to “that day” and adds a prose-debt annotation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The s. 237 instalment-interest obligation and nonpayment by tax due date are included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 280(4) contains no fixed numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge captures deemed remittance but does not quote the statutory “on or before that day that has not been remitted on or before that day” status and timing."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s. 237 dependency is named in the rule text; no in-closure definition link is called for."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "instalment timing and tax remittance date",
+          "where": "ETA s. 237(1)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280-401",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition-kind represents the statutory deeming."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act applies the deemed treatment."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statutory trigger includes interest deemed remittable “on or before that day”; the statement adds bilingual-review/prose-debt commentary and the operative text also preserves English “specified in that paragraph” versus French “dans le délai imparti”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text requires the s. 228(2.1) amount to be paid “within the time specified in that paragraph”; the conditions refer to the subsection obligation but do not clearly preserve that time predicate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 280(4.01) contains no fixed amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge omits the statutory deeming boundary “on or before that day that has not been remitted on or before that day”; the statement supplies only a shortened paraphrase."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“selected listed financial institution” is an s. 123(1) defined term already encoded in another block, but this rule has no definition link."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "selected-listed-financial-institution definition, amount due and final-return deadline",
+          "where": "ETA s. 123(1), ss. 228(2.1), 238(2.1)",
+          "limits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "How should the EN/FR timing reference be reconciled?",
+          "readingA": "Preserve the enacted English “within the time specified in that paragraph” despite the subsection citation.",
+          "readingB": "French “dans le délai imparti” does not express that paragraph/subsection mismatch.",
+          "whatTurnsOnIt": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280-41",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition-kind represents the deemed payment timing."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act deems compounded interest paid at the stated time."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Section 280(4.1) says unpaid interest is “added to the amount at the end of the particular day”; the statement adds XML-character and prose-debt reviewer notes."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The provision makes nonpayment “by the end of the next following day” the condition for adding the interest; the encoded condition combines that later trigger with the consequence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 280(4.1) states no fixed numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation is supplied by the text."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The provision both deems the interest payable at day-end and says it “shall be added to the amount”; the edge records only the first effect."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-closure term link is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "interest rate and compounding conventions",
+          "where": "prescribed-rate instrument and relevant s. 280 rules",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may waive interest” is a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly given the power."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statutory precondition is that the Minister “has served a demand” and the waiver period ends “on the day of payment”; the statement substitutes a paraphrase and adds outside-block commentary."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The demand must cover all listed amounts and the person must pay the total on time."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 280(7) sets no numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is stated."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s. 264 amount is identified as an external dependency."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "amounts under s. 264",
+          "where": "ETA s. 264",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280p1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Liability for the statutory penalty is the correct kind."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The statute begins “Every person who fails to file”; ensure the actor description does not narrow that class."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The provision measures liability by “the sum of” paragraphs (a) and (b); the added typed-formula, month-input and prose-debt notes are reviewer commentary."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The statutory trigger is failure to file “a return for a reporting period as and when required”; the condition omits the reporting-period phrase."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 1%, one-quarter multiplier, and 12-month cap match the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The typed sum and lesser-of-12 month cap match the statutory measure."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated in s. 280.1."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule uses “reporting period” and “return”; the packet does not settle whether these s. 123 terms need explicit cross-block links."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "reporting-period and return definitions / return filing obligation",
+          "where": "ETA s. 123(1) and applicable filing provisions",
+          "limits": [
+            "actor",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does “Every person who fails to file” narrow the actor description?",
+          "readingA": "The current actor describes all persons with a filing obligation for the period.",
+          "readingB": "The phrase may be read as requiring filing only where the return was separately “required”.",
+          "whatTurnsOnIt": [
+            "actor"
+          ]
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280p2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the Minister may cancel” grants a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly authorized to cancel."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The power begins “If at any time a person pays or remits all tax”; the statement appends a prose-debt annotation to the legal proposition."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text specifies the liabilities are “for a reporting period of the person” and measures the total “immediately before that time”; conditions do not retain both scope phrases."
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "The amount tuple calls $25 a minimum, while the statutory ceiling is “not more than $25”."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation is required for the cancellation power."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection has no override clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-closure definition link is needed for the stated power."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "net tax and amounts under s. 264",
+          "where": "ETA ss. 225 and 264",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Do the current conditions fully preserve the reporting-period and immediately-before timing?",
+          "readingA": "Statement contains both timing qualifiers.",
+          "readingB": "The structured conditions omit some of the person/reporting-period scope and timing.",
+          "whatTurnsOnIt": [
+            "conditions"
+          ]
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280p3-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition-kind represents the statutory deeming."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act deems the charge to be an amount under this Part."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The provision deems the qualifying charge “to be an amount that becomes payable by the person at that time under this Part”; the appended named-gap note is editorial."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The text applies to a charge for “an instrument tendered in payment or settlement of an amount that is payable or remittable under this Part”; conditions are empty."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 280.3(1) states no fixed numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge states the result but omits the statutory trigger for “an instrument tendered in payment or settlement of an amount that is payable or remittable under this Part”."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Financial Administration Act s. 155.1 is named as an outside-closure gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "charge becoming payable for an instrument",
+          "where": "Financial Administration Act s. 155.1",
+          "limits": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ETA-280p3-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The subsection says “Part II of the Interest and Administrative Charges Regulations does not apply to the charge” and separately deems the debt extinguished; these are two operative effects in one rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act states the statutory treatment."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statute requires payment of “the total of the amount and any applicable interest under this Part”; the statement drops “applicable” and appends an editorial gap note."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Extinguishment occurs “at the time the total of the amount and any applicable interest under this Part is paid”; no condition records that trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 280.3(2) contains no fixed numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is stated."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The text makes extinction occur “at the time the total of the amount and any applicable interest under this Part is paid”; the edge omits this trigger."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "FAA s. 155.1 and the Regulations are named as external gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "non-application of Regulations Part II and FAA debt extinguishment",
+          "where": "Interest and Administrative Charges Regulations Part II and Financial Administration Act s. 155.1(3)",
+          "limits": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Can one rule kind represent both regulatory non-application and debt extinguishment by deeming?",
+          "readingA": "Definition convention captures the deeming, with an exception edge for non-application.",
+          "readingB": "The rule has two operative norms and the kind system has no compound kind.",
+          "whatTurnsOnIt": [
+            "kind"
+          ]
+        }
+      ],
+      "guidanceNotes": []
+    }
+  ],
+  "aggregate": {
+    "scope": "22/22 rules; 176/176 field judgments across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; EN/FR text read for every rule.",
+    "found": {
+      "byField": {
+        "statement": {
+          "contestable": 2,
+          "wrong": 20
+        },
+        "defLinks": {
+          "missing": 4,
+          "wrong": 1,
+          "contestable": 1
+        },
+        "overrides": {
+          "contestable": 6,
+          "wrong": 1
+        },
+        "actor": {
+          "contestable": 2
+        },
+        "conditions": {
+          "missing": 3,
+          "contestable": 4
+        },
+        "amounts": {
+          "wrong": 1
+        },
+        "kind": {
+          "contestable": 1
+        }
+      },
+      "classes": [
+        "editorial commentary embedded in statements",
+        "narrowed statutory timing or scope",
+        "missing or irrelevant definition links",
+        "incomplete override/deeming coverage",
+        "bilingual wording divergence",
+        "upper-limit amount mislabeled as minimum",
+        "compound-kind question"
+      ]
+    },
+    "gaps": [
+      {
+        "what": "The s. 123 prescribed gloss and definition relied on in ETA-278-1 are outside the packet closure.",
+        "where": "ETA s. 123(1), plus regulations and other referenced provisions listed in block closure notes.",
+        "limits": [
+          "ETA-278-1.statement",
+          "ETA-278-1.defLinks"
+        ]
+      },
+      {
+        "what": "Sections 221, 237, 264, 281, 228(2.1), 238(2.1), Bank Act s. 524(2), prescribed persons/classes and rates, FAA s. 155.1, and Interest and Administrative Charges Regulations Part II are external dependencies.",
+        "where": "Named instruments and statutory provisions.",
+        "limits": [
+          "conditions",
+          "statement",
+          "overrides",
+          "defLinks"
+        ]
+      },
+      {
+        "what": "No case law or guidance divergence review.",
+        "where": "Outside this packet.",
+        "limits": [
+          "all current-law interpretations"
+        ]
+      },
+      {
+        "what": "CBCA and provincial Securities Acts are not implicated by these ETA administration provisions.",
+        "where": "Outside this block scope.",
+        "limits": [
+          "all fields"
+        ]
+      }
+    ],
+    "escalations": [
+      {
+        "question": "Does an override edge targeting “this section” properly represent the qualification “Subject to this section” in ETA 280(1)?",
+        "readingA": "It is a valid edge to the later rules in s. 280 that qualify the general interest duty. Basis: “Subject to this section”.",
+        "readingB": "The edge points to the same section as the rule and is marked unencoded, so its target and scope are ambiguous under the edge model.",
+        "whatTurnsOnIt": "Whether this edge is a well-formed, correctly scoped override."
+      },
+      {
+        "question": "How should ETA 280(4.01) be read across the English “paragraph” reference and the French wording?",
+        "readingA": "Retain the English “within the time specified in that paragraph” because that is the enacted English text.",
+        "readingB": "French “dans le délai imparti” contains no paragraph/subsection mismatch; the two texts may diverge in cross-reference scope.",
+        "whatTurnsOnIt": "Whether a single rule statement can resolve this bilingual discrepancy; outside-source adjudication is needed."
+      },
+      {
+        "question": "Does ETA-278-1 need a definition link or should the added s. 123 prescription gloss be removed?",
+        "readingA": "The stated form-manner explanation may be useful if “prescribed” is resolved through s. 123.",
+        "readingB": "The rule quotes ETA 278(1), but its text only says “in the prescribed manner”; s. 123 is outside the assembled closure.",
+        "whatTurnsOnIt": "Statement accuracy and definition closure."
+      }
+    ],
+    "bilingual": {
+      "checked": "English and French provision texts read for all 22 rules.",
+      "divergence": "ETA 280(4.01) English says “specified in that paragraph”; French says “dans le délai imparti”."
+    }
+  },
+  "disagreementsWithPriorRuns": "After this run was recorded, verdicts were compared against every available earlier item-level OpenAI Codex artifact in this block folder. 139 field-level status differences are itemized in priorRunDisagreements, with source artifact, rule, field, and both statuses. The principal new class is editorial commentary embedded in operative statements.",
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedMenu": {
+    "French version": "checked for every rule; ETA-280(4.01) divergence remains an escalation",
+    "case law": "not checked",
+    "guidance divergence": "not checked",
+    "provisions outside the closure": "not checked beyond identifying named dependencies",
+    "versions after the pinned date": "not checked"
+  },
+  "mechanical": {
+    "golden": "python3 tools/check_golden.py --committed-only: passed, 0 faults moved to table class",
+    "counts": "python3 tools/check_counts.py: passed",
+    "blockChecker": "22 rules; 14 edges (3 resolved inside, 11 unencoded); 6 defLinks; 2 typed formulas; quote, override-words and section checks passed",
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/eta-admin-return-interest-rules.json --xml src-data/laws-lois-xml/eng/acts/E-15.xml",
+      "result": "5 unaccounted items; adjudicated known items in registry notes"
+    },
+    "comparators": {
+      "command": "python3 tools/comparators.py --rules results/eta-admin-return-interest-rules.json --xml-en src-data/laws-lois-xml/eng/acts/E-15.xml --xml-fr src-data/laws-lois-xml/fra/lois/E-15.xml",
+      "result": "2 flags for the 12-complete-month cap, known scanner limitation recorded in registry"
+    },
+    "boundary": "Generated 10 theorems over 2 formula rules; targeted lake env lean tests/boundary/BoundaryEtaAdminReturnInterest.lean passed.",
+    "lakeBuild": "PATH used the LeanLawBar lake shim; lake build CaLaw completed successfully, 113 jobs.",
+    "blockLean": "lake env lean CaLaw/Rules/EtaAdminReturnInterest.lean exited successfully.",
+    "sourceFetch": "fetch-source.sh was attempted; its fast-forward update declined because the checkout diverged. The available checkout matched pinned commit 855cdfc65207a6906c414e09a77d7f93267c5356 and both pinned XML SHA-1 hashes, so the packet used that exact source."
+  },
+  "priorRunDisagreements": [
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-278-01",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-278-1",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-278-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-278-2",
+      "field": "overrides",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-278-3",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-278-3",
+      "field": "overrides",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-278p1-1",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-278p1-3",
+      "field": "overrides",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-279-A",
+      "field": "actor",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-1",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-11",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-11",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-11",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-2",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-3",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-3",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-3",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-4",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-4",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-401",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-401",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-401",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-401",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-41",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-41",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280-41",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p1",
+      "field": "actor",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p1",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p1",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p1",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p2",
+      "field": "conditions",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p3-1",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p3-1",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p3-1",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p3-2",
+      "field": "kind",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p3-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p3-2",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json",
+      "rule": "ETA-280p3-2",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-278-01",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-278-1",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-278-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-278-2",
+      "field": "overrides",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-278-3",
+      "field": "conditions",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-278-3",
+      "field": "overrides",
+      "priorVerdict": "missing",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-278p1-1",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-278p1-3",
+      "field": "overrides",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-279-A",
+      "field": "actor",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-279-A",
+      "field": "overrides",
+      "priorVerdict": "missing",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-1",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-11",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-11",
+      "field": "conditions",
+      "priorVerdict": "missing",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-11",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-2",
+      "field": "conditions",
+      "priorVerdict": "missing",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-3",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-3",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-4",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-4",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-401",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-401",
+      "field": "conditions",
+      "priorVerdict": "missing",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-401",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-401",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-41",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-41",
+      "field": "conditions",
+      "priorVerdict": "missing",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280-41",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p1",
+      "field": "actor",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p1",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p1",
+      "field": "conditions",
+      "priorVerdict": "missing",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p1",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p2",
+      "field": "conditions",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p3-1",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p3-1",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p3-2",
+      "field": "statement",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json",
+      "rule": "ETA-280p3-2",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278-01",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278-1",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278-2",
+      "field": "overrides",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278-3",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278p1-1",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278p1-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278p1-21",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278p1-3",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-278p1-3",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-279-A",
+      "field": "actor",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-279-A",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-279-A",
+      "field": "defLinks",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-279-B",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-279-B",
+      "field": "conditions",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-1",
+      "field": "actor",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-1",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-1",
+      "field": "conditions",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-1",
+      "field": "overrides",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-11",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-2",
+      "field": "conditions",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-3",
+      "field": "statement",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-3",
+      "field": "conditions",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-3",
+      "field": "formula",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-3",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-4",
+      "field": "statement",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-401",
+      "field": "statement",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-41",
+      "field": "statement",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280-7",
+      "field": "statement",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280p1",
+      "field": "statement",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280p2",
+      "field": "statement",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280p2",
+      "field": "defLinks",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "ok"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json",
+      "rule": "ETA-280p3-1",
+      "field": "statement",
+      "priorVerdict": "contestable",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-278-01",
+      "field": "statement",
+      "priorVerdict": "wrong",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-278-1",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-278-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-278p1-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-278p1-21",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-278p1-3",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-279-A",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-279-B",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-3",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-3",
+      "field": "conditions",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "missing"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-4",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-4",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-401",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-401",
+      "field": "conditions",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-401",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-41",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-41",
+      "field": "conditions",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-41",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280-7",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280p1",
+      "field": "actor",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280p1",
+      "field": "conditions",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280p1",
+      "field": "defLinks",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280p2",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280p2",
+      "field": "conditions",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280p3-1",
+      "field": "statement",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "wrong"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280p3-1",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    },
+    {
+      "priorArtifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json",
+      "rule": "ETA-280p3-2",
+      "field": "overrides",
+      "priorVerdict": "ok",
+      "thisRunVerdict": "contestable"
+    }
+  ]
+}

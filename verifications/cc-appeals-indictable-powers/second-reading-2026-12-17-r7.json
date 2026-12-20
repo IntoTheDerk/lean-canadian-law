@@ -1,0 +1,25 @@
+{
+  "scope": "Round 7 focused recheck: every field of CC-688-1 (s. 688(1)), 9 fields, judged against the English and French texts of s. 688 and the rule-shape contract.",
+  "rules_judged": 1,
+  "fields_judged": 9,
+  "findings": [
+    {
+      "id": "CC-688-1",
+      "field": "defLinks",
+      "verdict": "defensible",
+      "reason": "Empty defLinks meets the brief's quote-based test: the quote (s. 688(1)) uses no linkable term in its defined sense (appellant, appeal and custody are not among the 11 linkable definitions). However, the statement and third condition now carry the s. 688(2) closing words 'the court of appeal or a judge of that court', which is the term defined for Part XXI by CC-673-1A; on error pattern 17 (a rule that uses a defined term links it) a link to CC-673-1A would also be a reasonable reading, and CC-688-2-a, which states the same words, links it.",
+      "suggested_fix": "Optional: add CC-673-1A, since the rule's statement and conditions now use 'court of appeal' in the s. 673 sense. Leaving it empty is also acceptable because the quote does not contain the term."
+    }
+  ],
+  "coverage_gaps": [
+    "'counsel' (s. 2; French 'avocat') is used in the statement and third condition ('represented by counsel') but no landed block encodes the s. 2 definition, so it cannot be linked.",
+    "'rules of court' (the court of appeal's rules, made under s. 482) is relied on in the statement and third condition and is not encoded in any landed block."
+  ],
+  "french_notes": [
+    "s. 688(1) reads the same in French: « Sous réserve du paragraphe (2), un appelant qui est sous garde a droit, s’il le désire, d’être présent à l’audition de l’appel. » 'if he desires' / « s’il le désire » and 'the hearing of the appeal' / « l’audition de l’appel » match the statement and conditions.",
+    "s. 688(2)(a): 'where the appeal is on a ground involving a question of law alone' / « lorsque l’appel porte sur un motif comportant une question de droit seulement »: the same test; the statement and third condition carry it accurately.",
+    "Closing words of s. 688(2): 'unless rules of court provide that he is entitled to be present or the court of appeal or a judge thereof gives him leave to be present' / « à moins que les règles de cour ne déclarent qu’il a droit d’être présent ou que la cour d’appel ou un de ses juges ne l’autorise à être présent ». « déclarent » (declare) and « l’autorise » (authorizes) carry the same meaning as 'provide' and 'gives him leave'; no divergence to record. In both flattened texts the unless clause follows paragraph (c); it is read, consistently with the sibling rules, as closing words applying to (a), (b) and (c), so carrying it into CC-688-1's (a) exception is right in both languages.",
+    "'represented by counsel' / « représenté par un avocat »: no divergence of substance for this rule."
+  ],
+  "summary": "CC-688-1 now carries the s. 688(2)(a) exception correctly. Kind (permission, an entitlement), actor, statement, conditions, overrides, quote, amounts and formula are right. The third condition is the exact negation of the s. 688(2)(a) exemption (represented AND question of law alone AND no rules-of-court entitlement AND no leave), so the entitlement and CC-688-2-a cannot both apply and cannot both fail on the same facts. The single subjectTo edge to 688(2)(a) has verbatim words from s. 688(1) ('Subject to subsection (2)'), the right direction, and a note that keeps the literal subsection citation and explains why (b) and (c) do not reach the hearing of the appeal. The quote is verbatim and stops before the 'Appellant represented by counsel' marginal note. Error pattern 66 (importing a neighbouring exception) does not apply: s. 688(1)'s own words make it subject to subsection (2). 0 wrong, 1 defensible (defLinks: a link to CC-673-1A is optional now that the statement uses 'court of appeal')."
+}

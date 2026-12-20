@@ -803,7 +803,7 @@ DATA = [
             E("notwithstanding", "this Act or any other Act",
               "Notwithstanding anything in this Act or any other Act"),
             E("deeming", "commission of the act or omission in Canada",
-              "is deemed to commit that act or omission in Canada"),
+              "is deemed to commit the act or omission in Canada"),
         ],
     ),
     R(

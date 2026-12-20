@@ -45,4 +45,3 @@ theorem boundary_ETA_167_11_5_1 : amountEq (evalExpr [("taxPaid", ⟨100000, 1�
 -- ETA-167.2-1 (167.2(1)): 2 cases
 theorem boundary_ETA_167_2_1_0 : amountEq (evalExpr [("facilityAndOtherConsideration", ⟨0, 1⟩), ("foodConsideration", ⟨0, 1⟩)] (rule_ETA_167_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_167_2_1_1 : amountEq (evalExpr [("facilityAndOtherConsideration", ⟨100000, 1⟩), ("foodConsideration", ⟨100000, 1⟩)] (rule_ETA_167_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨150000, 1⟩ = true := by decide
-

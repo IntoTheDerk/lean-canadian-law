@@ -165,7 +165,7 @@ DATA = [
     # =====================================================================
     rule(
         "CPP-91-ADD", "91", "91", "definition", THE_ACT,
-        "Definition, additional Canada Pension Plan: the part of the "
+        "Definition for Part III, additional Canada Pension Plan: the part of the "
         "Canada Pension Plan relating to the portions of benefits "
         "referred to in paragraphs 46(1)(b) and (c), subparagraphs "
         "56(1)(b)(ii) and (iii), clauses 58(1)(a)(ii)(B) and (C) and "
@@ -179,7 +179,7 @@ DATA = [
     ),
     rule(
         "CPP-91-BASE", "91", "91", "definition", THE_ACT,
-        "Definition, base Canada Pension Plan: the part of the Canada "
+        "Definition for Part III, base Canada Pension Plan: the part of the Canada "
         "Pension Plan relating to benefits and contributions under "
         "this Act, other than the portions of those benefits and "
         "contributions that are included in the additional Canada "
@@ -189,7 +189,7 @@ DATA = [
     ),
     rule(
         "CPP-91-IB", "91", "91", "definition", THE_ACT,
-        "Definition, Investment Board: the Canada Pension Plan "
+        "Definition for Part III, Investment Board: the Canada Pension Plan "
         "Investment Board established by section 3 of the Canada "
         "Pension Plan Investment Board Act (that Act is a named gap, "
         "not encoded in any block).",
@@ -243,6 +243,11 @@ DATA = [
         "analysis, research or evaluation related to the "
         "administration of this Act.",
         conditions=[],
+        overrides=[
+            edge("notwithstanding", "any other Act or law",
+                 "Despite any other Act or law",
+                 "Priority over other Acts and law is express; the target is not an individual provision."),
+        ],
         def_links=["CPP-91-MIN"],
     ),
     rule(
@@ -296,7 +301,8 @@ DATA = [
         "may request that it be reconsidered by the Minister "
         "(prose conditions marked debt).",
         conditions=[
-            "Application is made in the prescribed manner",
+            "To obtain the statement, the contributor applies in the prescribed manner",
+            "To request reconsideration, the contributor is dissatisfied with the statement",
         ],
         overrides=[
             edge("subjectTo", "105",
@@ -310,11 +316,8 @@ DATA = [
         "Appeal machinery for a s. 96 request: sections 81 and 82 "
         "apply with any modifications that the circumstances require "
         "to a request made under s. 96(1) as though it were an "
-        "application for a benefit. Sections 81 and 82 belong to "
-        "cpp-admin-review machinery outside this block's range and "
-        "are a named gap here; the division and pension-sharing "
-        "rules of cpp-post-retirement-sharing are used by reference "
-        "where a s. 96 statement concerns divided earnings.",
+        "application for a benefit. Sections 81 and 82 are outside "
+        "the encoded scope of this block.",
         conditions=[],
     ),
     rule(
@@ -333,6 +336,15 @@ DATA = [
             edge("notwithstanding", "96",
                  "Notwithstanding section 96",
                  "The presumption overrides the s. 96 statement and reconsideration route as a whole; the target is section 96 as a whole, not one encoded provision, so the edge is marked unencoded."),
+            edge("exception", "97",
+                 "except as provided in this section",
+                 "The exception applies to section 97 as a whole; the edges below identify the in-block rectification powers."),
+            edge("exception", "97(2)", "except as provided in this section",
+                 "Section 97(2) permits rectification for understated earnings."),
+            edge("exception", "97(2.1)", "except as provided in this section",
+                 "Section 97(2.1) permits removal of a misattributed contribution."),
+            edge("exception", "97(3)", "except as provided in this section",
+                 "Section 97(3) permits the related reduction in another contributor's earnings."),
         ],
         amounts=[["4 years after which an entry may not be called into question", 4, 1]],
     ),
@@ -394,15 +406,22 @@ DATA = [
         "shown to a contributor's account, whether under s. 97(3) "
         "or otherwise, and it appears from the Record of Earnings "
         "that the contributor had been informed under s. 96 of the "
-        "amount shown, the Minister must notify the contributor in "
+        "amount shown before the reduction, the Minister must notify "
+        "the contributor in "
         "prescribed manner, and a contributor who is not satisfied "
         "with the reduction may request reconsideration, to which "
-        "sections 81 and 82 apply as though it were an application "
-        "for a benefit (ss. 81 and 82 are a named gap for this "
-        "block, as on CPP-96-2).",
+        "sections 81 and 82 must govern that request as though it "
+        "were an application for a benefit, with the modifications "
+        "the circumstances require. Sections 81 and 82 are outside this block's scope "
+        "(prose conditions marked debt).",
         conditions=[
             "A reduction has been made in the unadjusted pensionable earnings shown to the contributor's account",
-            "The contributor had been informed under section 96 of the amount shown to their account",
+            "The contributor had been informed under section 96 of the amount shown to their account before the reduction",
+        ],
+        overrides=[
+            edge("deeming", "application for a benefit under sections 81 and 82",
+                 "as though it were an application for a benefit",
+                 "The reconsideration request is treated as a benefit application under the modified ss. 81 and 82 procedure."),
         ],
         def_links=["CPP-91-MIN"],
     ),
@@ -510,8 +529,8 @@ DATA += [
         "required under s. 98(5) to inform the employer of their "
         "Social Insurance Number shall do so within 30 days after "
         "the day on which they are required to do so by the "
-        "employer.",
-        conditions=[],
+        "employer (prose conditions marked debt).",
+        conditions=["The employee is required under s. 98(5) to inform the employer of their Social Insurance Number"],
         amounts=[["30 days for the employee to provide the number", 30, 1]],
     ),
     rule(
@@ -666,6 +685,11 @@ DATA += [
         "belongs to Part I machinery encoded in cpp-contributions, "
         "used by reference.",
         conditions=[],
+        overrides=[
+            edge("deeming", "41(6)",
+                 "as though for the reference therein to the Canada Revenue Agency and the Minister thereof there were substituted a reference to the Department of Employment and Social Development and the Minister",
+                 "Applies s. 41(6) with the specified institutional substitution for non-Part I matters."),
+        ],
         def_links=["CPP-91-MIN"],
     ),
     # =====================================================================
@@ -722,12 +746,19 @@ DATA += [
         "Department of Public Works and Government Services, the "
         "Department of Citizenship and Immigration or the Office "
         "of the Superintendent of Financial Institutions for the "
-        "purpose of the administration of this Act. Sections "
+        "purpose of the administration of this Act. The French text "
+        "expresses making information available as rendering it "
+        "accessible. Sections "
         "104.01 to 104.09, 104.101, 104.102 and 104.11 are "
         "repealed and carry no rule.",
         conditions=[
             "Information was obtained for the purpose of the administration of this Act",
             "Information is made available for the purpose of the administration of this Act",
+        ],
+        overrides=[
+            edge("notwithstanding", "any other Act or law",
+                 "Despite any other Act or law",
+                 "Priority over other Acts and law is express; the target is not an individual provision."),
         ],
         def_links=["CPP-104-PO", "CPP-104-ADMIN"],
     ),
@@ -737,8 +768,18 @@ DATA += [
         "under s. 104.1 shall not be made available to any other "
         "person or body unless the information is made available "
         "only for the same purpose and on any conditions that the "
-        "Minister may specify.",
-        conditions=[],
+        "Minister may specify. The English text refers to information "
+        "obtained under the section, and the French text expressly "
+        "identifies subsection (1), the information-sharing authority "
+        "in this section (prose conditions marked debt).",
+        conditions=[
+            "The information was obtained under s. 104.1 and would be released to another person or body",
+        ],
+        overrides=[
+            edge("exception", "release only for the same purpose and on the Minister's conditions",
+                 "unless the information is made available only for the same purpose and on any conditions that the Minister may specify",
+                 "A secondary release escapes the prohibition only when both statutory requirements are met."),
+        ],
         def_links=["CPP-104-PO", "CPP-91-MIN"],
     ),
     # =====================================================================
@@ -778,12 +819,21 @@ DATA += [
         "legislature of a province, administer oaths and take and "
         "receive affidavits, declarations and solemn affirmations, "
         "and every person so authorized has all the powers of a "
-        "commissioner for taking affidavits.",
+        "commissioner for taking affidavits with respect to those "
+        "oaths, affidavits, declarations and solemn affirmations. "
+        "The French text specifies that those acts are required for "
+        "administering the Act or its regulations and identifies "
+        "commissioner powers for that purpose (prose conditions marked debt).",
         conditions=[
-            "Person is employed in the administration or enforcement of Part I, or of this Part and Part II, as the case may be",
-            "Person is authorized by the Minister of National Revenue or the Minister, as the case may be, for the purpose",
+            "Either the person administers or enforces Part I or its regulations and is authorized by the Minister of National Revenue, or the person administers or enforces this Part and Part II or their regulations and is authorized by the Minister",
+            "The person acts in the course of their employment",
         ],
-        def_links=["CPP-104-ADMIN", "CPP-91-MIN"],
+        overrides=[
+            edge("subjectTo", "any other Act of Parliament or any Act of the legislature of a province",
+                 "subject to any other Act of Parliament or any Act of the legislature of a province",
+                 "The power is expressly subject to other applicable federal and provincial Acts."),
+        ],
+        def_links=["CPP-91-MIN"],
     ),
     rule(
         "CPP-106-2", "106(2)", "106", "permission",
@@ -794,11 +844,19 @@ DATA += [
         "the administration of this Part or Part II or their "
         "regulations, a person described in paragraph 106(1)(b), "
         "may accept any oath administered or affidavit, declaration "
-        "or solemn affirmation given by an officer or employee of a "
-        "specified federal or provincial department who has all "
-        "the powers of a commissioner for taking affidavits.",
-        conditions=[],
-        def_links=["CPP-104-ADMIN"],
+        "or solemn affirmation given by an officer or employee "
+        "of a department or other portion of the federal public "
+        "administration specified in Schedule I, IV or V to the "
+        "Financial Administration Act, or of a provincial government "
+        "department, who has all the powers of a commissioner for "
+        "taking affidavits. The French identifies agents of the Crown "
+        "or of a listed sector of the federal public administration "
+        "and provincial ministry officials and employees "
+        "(prose conditions marked debt).",
+        conditions=[
+            "Either the accepting person is described in s. 106(1)(a) and acts for Part I or its regulations, or the accepting person is described in s. 106(1)(b) and acts for this Part, Part II or regulations under either",
+            "The officer or employee meets the statutory institutional requirement and has all the powers of a commissioner for taking affidavits",
+        ],
     ),
     rule(
         "CPP-107-1", "107(1)", "107", "power", MINISTER,
@@ -811,12 +869,18 @@ DATA += [
         "into an agreement with the government of that country for "
         "reciprocal arrangements relating to the administration or "
         "operation of that law and of this Act, including the "
-        "exchange of information, the administration of benefits "
-        "payable under this Act to persons resident in that "
-        "country and under that law to persons resident in Canada, "
-        "and the extension and adjustment of benefits, and, subject "
+        "exchange of information obtained under either law as needed "
+        "to give effect to the arrangements. The arrangements may "
+        "administer benefits under this Act for residents of the other "
+        "country and benefits under that country's law for residents "
+        "of Canada. In either country, they may extend benefits under "
+        "either law and increase or decrease amounts payable to or in "
+        "respect of people employed or resident in that country. Subject "
         "to s. 107(4), any such agreement may extend to similar "
-        "arrangements for a provincial pension plan.",
+        "arrangements for a provincial pension plan. Where the English "
+        "text says foreign law provides for the payments, the French "
+        "text describes funds allocated to those payments under that "
+        "law. Any difference in the trigger remains for adjudication.",
         conditions=[
             "Law of a country other than Canada makes provision for the payment of old age or other benefits including survivors' or disability benefits",
             "Terms and conditions are approved by the Governor in Council",
@@ -835,14 +899,17 @@ DATA += [
         "under s. 107(1), the Governor in Council may make "
         "regulations respecting the manner in which this Act is to "
         "apply to any case or class of cases affected by the "
-        "agreement and for adapting this Act to such cases, and "
-        "the regulations may provide for the financial adjustments "
+        "agreement and for adapting this Act to such cases, where "
+        "the Governor in Council considers the regulations necessary "
+        "to give effect to the agreement. The regulations may provide "
+        "for the financial adjustments "
         "required under the agreement and for crediting or "
         "charging their amounts to the Canada Pension Plan Account "
         "or the Additional Canada Pension Plan Account. Subsection "
         "107(2) is repealed and carries no rule.",
         conditions=[
-            "Agreement has been entered into under subsection 107(1)",
+            "An agreement has been entered into under subsection 107(1)",
+            "The regulations appear necessary to the Governor in Council to give effect to that agreement",
         ],
         def_links=["CPP-91-ADD"],
     ),
@@ -862,6 +929,7 @@ DATA += [
         "adjustment credited or charged to the plan's accounts.",
         conditions=[
             "Government of a province providing a comprehensive pension plan requests the Government of Canada to enter into the agreement",
+            "The other country's law provides for payment of old age or other benefits, including survivors' or disability benefits",
             "Minister acts with the approval of the Governor in Council",
             "Provincial pension plan makes provision for entering into such an agreement and for carrying out its provisions",
         ],
@@ -874,8 +942,15 @@ DATA += [
         "dispose of such securities or other property subject to "
         "the terms, if any, on which the money, securities or "
         "other property is given, bequeathed or otherwise made "
-        "available to the Minister.",
-        conditions=[],
+        "available to the Minister. The English disposal duty expressly "
+        "names securities and other property, while the French describes "
+        "acquiring and using, managing or disposing of gifts, including "
+        "money, subject to their conditions. The difference remains open "
+        "for adjudication (prose conditions marked debt).",
+        conditions=[
+            "The disposition duty applies to securities or other property acquired by gift, bequest or otherwise under the English text",
+            "Disposition is subject to any terms of the gift, bequest or other provision",
+        ],
         def_links=["CPP-91-MIN"],
     ),
 ]

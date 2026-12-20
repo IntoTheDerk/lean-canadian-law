@@ -1,0 +1,1821 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent; Layer 5 adversarial re-reading and bilingual parity pass",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna (gpt-6-luna)",
+    "date": "2026-12-15",
+    "layer": "adversarial",
+    "drafterFamily": "Google / Gemini 4 Neon",
+    "sameFamilyAsDrafter": false,
+    "jurisdiction": "Federal (Canada)",
+    "sourceVersion": "Canada Pension Plan (C-8), Justice Canada EN/FR XML; lims:pit-date 2024-12-17; lims:current-date 2026-10-19; laws-lois-xml baseline 855cdfc65207a6906c414e09a77d7f93267c5356; EN SHA-256 8cf4d4049fa0dd74a9b372a4f89d59bcb59b9fd0318caf12e52f93614395f5b6; FR SHA-256 fd33e1764d74cfb9abbf45576529d8e69f78078602bba20eabaab758fddbdcdd",
+    "packetSources": [
+      "results/cpp-admin-finance-rules.json",
+      "src-data/laws-lois-xml/eng/acts/C-8.xml",
+      "src-data/laws-lois-xml/fra/lois/C-8.xml",
+      "docs/rule-shape.md",
+      "docs/error-patterns.md",
+      "CaLaw/Rules/CppAdminFinance.lean",
+      "CaLaw/Rules/CppAdminFinanceProperties.lean"
+    ],
+    "rulesJudged": 26,
+    "fieldsPerRule": [
+      "kind",
+      "actor",
+      "statement",
+      "conditions",
+      "amounts",
+      "formula",
+      "overrides",
+      "defLinks"
+    ],
+    "frenchReviewed": true,
+    "bilingualChecked": true,
+    "reviewMethod": "Read every encoded rule against its full subsection in both official XML versions, with an adversarial screen against all patterns in docs/error-patterns.md. An isolated fresh same-runner advisor was used for s.113(1) rule granularity and bilingual sequence; gpt-6.2-sol was unavailable.",
+    "advisorModelAvailability": "gpt-6.2-sol unavailable; fresh isolated gpt-6-luna advisor used for the s.113(1) hard call.",
+    "findingsSummary": {
+      "wrong": 13,
+      "contestable": 1,
+      "missing": 0,
+      "byField": {
+        "statement": 12,
+        "actor": 1,
+        "kind-contestable": 1
+      },
+      "ruleCountWithFindings": 13
+    },
+    "notChecked": [
+      "case law/context that might resolve the s.113(1)(b) priority divergence",
+      "administrative guidance divergence",
+      "provisions outside this block closure, including statutes and regulations named as dependencies",
+      "versions after the pinned 2024-12-17 pit-date snapshot",
+      "Amending statutes/commencement orders and savings establishing the observed provision start dates; no target facts or period supplied."
+    ],
+    "mechanicalChecks": {
+      "golden": "passed",
+      "counts": "passed",
+      "accountingEN": "26 rules, 0 unaccounted items",
+      "accountingFR": "26 rules, 0 unaccounted items",
+      "comparators": "5 formula rules, 4 C3 nil-floor warnings on CPP-108.1-1 and CPP-108.3-1 (EN/FR); adjudicated as textually bounded by “amounts ... that exceed” / “solde ... qui excède”.",
+      "boundary": "10 theorems generated over 5 formula rules; generated names refer to rule_* while the slice uses r_*. Temporary identifier substitution made the 10-theorem Lean check pass; unmodified generator output did not typecheck, so not recorded as suite-passing.",
+      "lakeBuild": "lake build CaLaw completed successfully (150 jobs)."
+    },
+    "errorPatternReview": {
+      "1-12": "Structural-layer patterns screened; not applicable to the rules-layer verdicts.",
+      "13-95": "Every rules-layer/error-pattern entry screened against all 26 rule records and both language texts. Direct matches: pattern 95 on reviewer commentary in statements; pattern 39/93 on CPP-113-1 combining distinct limbs; bilingual sequence ambiguity on CPP-113-1. No other match identified."
+    },
+    "applicability": {
+      "target": "Federal Canada; no fact-specific or transaction date supplied. Review is against the pinned consolidated snapshot.",
+      "sourcePair": [
+        "src-data/laws-lois-xml/eng/acts/C-8.xml",
+        "src-data/laws-lois-xml/fra/lois/C-8.xml"
+      ],
+      "sourceDates": {
+        "pitDate": "2024-12-17",
+        "currentDate": "2026-10-19"
+      },
+      "observedInForceStartDates": {
+        "ss.108,108.1,108.2,108.3,110,112,113": "2017-03-03",
+        "s.111.1": "2004-04-01"
+      },
+      "repealPlaceholders": "Direct EN and FR XML placeholders confirmed for s.108(2)(c), s.108(2.1), s.109, s.111, and s.113(1.2); none is encoded as a live rule.",
+      "limit": "XML in-force metadata and consolidation text were inspected; amending statutes/commencement orders and Interpretation Act savings were not independently traced, so no fact-specific effective-period conclusion is made."
+    }
+  },
+  "rules": [
+    {
+      "rule": "CPP-108-1",
+      "provision": "108(1)",
+      "quote": "(1)There is hereby established in the accounts of Canada an account to be known as the Canada Pension Plan Account.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“There is hereby established ... an account” is an account-establishing definition.",
+          "draftValue": "definition"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act establishes the account; FR “Est ouvert ... un compte” confirms that formulation.",
+          "draftValue": "the Act"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement identifies the Canada Pension Plan Account created by subsection (1).",
+          "draftValue": "Establishes in the accounts of Canada an account to be known as the Canada Pension Plan Account."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition qualifies “There is hereby established”; the same unconditional establishment appears in FR.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold or amount appears in subsection (1).",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision establishes an account and computes no amount.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Neither text gives a priority, exception, or displacement.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This provision establishes the term rather than using another encoded defined term.",
+          "draftValue": []
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(1)There is hereby established in the accounts of Canada an account to be known as the Canada Pension Plan Account.",
+        "frAnchor": "(1)There is hereby established in the accounts of Canada an account to be known as the Canada Pension Plan Account.",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108-2",
+      "provision": "108(2)",
+      "quote": "(2)There shall be paid into the Consolidated Revenue Fund and credited to the Canada Pension Plan Account(a)all amounts received under this Act as or on account of contributions under subsections 8(1), 9(1) and 10(1) or otherwise on account of the base Canada Pension Plan;",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“There shall be paid into ... and credited” / “Doivent être payés ... et portés au crédit” imposes a duty.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Government of Canada is the actor assigned in the draft; the text states the public-fund crediting duty.",
+          "draftValue": "the Government of Canada"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The listed credit classes (a), (b), and (d)–(g) are represented; paragraph (c) is repealed in the XML.",
+          "draftValue": "Amounts to be paid into the Consolidated Revenue Fund and credited to the Canada Pension Plan Account: (a) base CPP contributions under ss. 8(1), 9(1), 10(1) or otherwise; (b) amounts required to be credited under a s. 39(1) or s. 80(1) agreement or a s. 89(1)(j) or s. 107(3) regulation; (d) money and disposition proceeds received under s. 107.1 for the base CPP; (e) resource-use charges for base CPP administration; (f) interest or administrative charges collected on money payable under the Act for the base CPP; and (g) amounts received under s. 56(1) of the Canada Pension Plan Investment Board Act. Paragraph (c) and subsection (2.1) are repealed and carry no rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The operative class list supplies the limits; no separate condition is stated.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount threshold is stated; listed contributions are not fixed amounts.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No closed calculation is prescribed by the subsection.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection contains no priority clause.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The account link points to CPP-108-1, which defines the named account.",
+          "draftValue": [
+            "CPP-108-1"
+          ]
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Amounts/charges under CPPIB Act, agreements under CPP ss.39(1), 80(1), regulations under s.89(1)(j)/s.107(3), and appeal administration costs are not encoded here.",
+          "where": "C-8 s.108(2)-(3), s.108.2(2)-(3); CPPIB Act and DESDA Part 5.",
+          "fields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(2)There shall be paid into the Consolidated Revenue Fund and credited to the Canada Pension Plan Account(a)all amounts received under this Act as or ",
+        "frAnchor": "(2)There shall be paid into the Consolidated Revenue Fund and credited to the Canada Pension Plan Account(a)all amounts received under this Act as or ",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108-3",
+      "provision": "108(3)",
+      "quote": "(3)There shall be paid out of the Consolidated Revenue Fund and charged to the Canada Pension Plan Account(a)all amounts payable under this Act in relation to the base Canada Pension Plan as or on account of benefits or otherwise;",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“There shall be paid out ... and charged” / “Doivent être payés ... portés au débit” is mandatory.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Government of Canada is responsible for the payment and charge entries described.",
+          "draftValue": "the Government of Canada"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the listed benefit, agreement/regulation, cost and external-Act charge classes.",
+          "draftValue": "Amounts to be paid out of the Consolidated Revenue Fund and charged to the Canada Pension Plan Account: (a) base CPP benefits or other amounts payable under the Act; (b) amounts required to be charged under a s. 39(1) or s. 80(1) agreement or a s. 89(1)(j) or s. 107(3) regulation; (b.1) amounts credited under s. 108(2)(e); (c) base CPP administration costs under Parliament's authority; (d) amounts required to be charged under s. 57 of the Canada Pension Plan Investment Board Act; and (e) base CPP costs of administering Part 5 of the Department of Employment and Social Development Act for CPP appeals."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate condition attaches to the list of charges.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric amount or threshold occurs.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The subsection lists charge categories, not a formula.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108-1 supplies the account term used here.",
+          "draftValue": [
+            "CPP-108-1"
+          ]
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Amounts/charges under CPPIB Act, agreements under CPP ss.39(1), 80(1), regulations under s.89(1)(j)/s.107(3), and appeal administration costs are not encoded here.",
+          "where": "C-8 s.108(2)-(3), s.108.2(2)-(3); CPPIB Act and DESDA Part 5.",
+          "fields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(3)There shall be paid out of the Consolidated Revenue Fund and charged to the Canada Pension Plan Account(a)all amounts payable under this Act in rel",
+        "frAnchor": "(3)There shall be paid out of the Consolidated Revenue Fund and charged to the Canada Pension Plan Account(a)all amounts payable under this Act in rel",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108-4",
+      "provision": "108(4)",
+      "quote": "(4)No payment shall be made out of the Consolidated Revenue Fund under this section in excess of the total of(a)the amount of the balance to the credit of the Canada Pension Plan Account, and(b)the fair market value of the assets of the Investment Board less its liabilities, in relation to the base Canada Pension Plan.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“No payment shall be made ... in excess” / “Il ne peut être prélevé ... aucune somme qui excède” is a prohibition.",
+          "draftValue": "prohibition"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prohibition governs Government of Canada payments from the Fund.",
+          "draftValue": "the Government of Canada"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves the two ceiling components and their connection to base CPP.",
+          "draftValue": "Payment limitation for the base Canada Pension Plan: no payment shall be made out of the Consolidated Revenue Fund under s. 108 in excess of the total of (a) the credit balance of the Canada Pension Plan Account and (b) the fair market value of the Investment Board's assets less its liabilities in relation to the base Canada Pension Plan. Typed formula computes that statutory ceiling: accountBalance + (boardAssetsFmv - boardLiabilities)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The limitation applies to payments under this section, as the statement records.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No standalone threshold is omitted; the ceiling is the formula’s subject.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The formula adds account balance to fair market assets less liabilities, matching (a) and (b).",
+          "draftValue": {
+            "add": [
+              {
+                "var": "accountBalance"
+              },
+              {
+                "sub": [
+                  {
+                    "var": "boardAssetsFmv"
+                  },
+                  {
+                    "var": "boardLiabilities"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No exception or override appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108-1 defines the account whose balance supplies the first component.",
+          "draftValue": [
+            "CPP-108-1"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(4)No payment shall be made out of the Consolidated Revenue Fund under this section in excess of the total of(a)the amount of the balance to the credi",
+        "frAnchor": "(4)No payment shall be made out of the Consolidated Revenue Fund under this section in excess of the total of(a)the amount of the balance to the credi",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.1-1",
+      "provision": "108.1(1)",
+      "quote": "(1)Any amounts standing to the credit of the Canada Pension Plan Account that exceed the immediate obligations of that Account shall be transferred to the Investment Board, unless any agreement entered into under section 111.1 provides otherwise. The amounts shall be paid out of the Consolidated Revenue Fund and charged to the Canada Pension Plan Account.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative transfer “shall be transferred” / “est transféré” is a duty.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Government of Canada is assigned the transfer and account charge.",
+          "draftValue": "the Government of Canada"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement appends “Prose conditions marked debt (Design Plan v2),” a reviewer note rather than enacted law (pattern 95). The transfer duty itself tracks “amounts ... that exceed the immediate obligations”; its French counterpart says “solde créditeur ... qui excède les obligations immédiates.”",
+          "draftValue": "Sweep of excess base CPP Account funds: any amounts standing to the credit of the Canada Pension Plan Account that exceed its immediate obligations shall be transferred to the Investment Board (paid out of the Consolidated Revenue Fund and charged to the Account), unless an agreement entered into under s. 111.1 provides otherwise. Typed formula computes the transferable excess: excess(accountBalance, immediateObligations). Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The no-agreement condition corresponds to “unless any agreement ... provides otherwise” / “sauf disposition contraire d’un accord.”",
+          "draftValue": [
+            "No agreement entered into under section 111.1 provides otherwise"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed number is stated.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The positive excess is the amount described by “amounts ... that exceed” / “solde ... qui excède”; the encoding’s excess operation captures that conditional quantity.",
+          "draftValue": {
+            "excess": [
+              {
+                "var": "accountBalance"
+              },
+              {
+                "var": "immediateObligations"
+              }
+            ]
+          }
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge sits on this subsection and targets the agreement provision named by “unless any agreement ... under section 111.1.”",
+          "draftValue": [
+            {
+              "kind": "exception",
+              "target": "111.1(1)",
+              "targetEncoded": true,
+              "words": "unless any agreement entered into under section 111.1 provides otherwise",
+              "note": "Section 111.1(1) governs administration agreements for ss. 107.1 to 110; resolved inside this block."
+            }
+          ]
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108-1 defines the Canada Pension Plan Account.",
+          "draftValue": [
+            "CPP-108-1"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(1)Any amounts standing to the credit of the Canada Pension Plan Account that exceed the immediate obligations of that Account shall be transferred to",
+        "frAnchor": "(1)Any amounts standing to the credit of the Canada Pension Plan Account that exceed the immediate obligations of that Account shall be transferred to",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.1-2",
+      "provision": "108.1(2)",
+      "quote": "(2)The Minister may, by notice, and in accordance with any agreement entered into under section 111.1, require the Investment Board to pay into the Consolidated Revenue Fund any amount necessary to offset amounts charged or required to be charged to the Canada Pension Plan Account under subsection 108(3) and any interest charged under subsection 110(1).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may ... require” / “peut exiger” grants an operative power.",
+          "draftValue": "power"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly the actor in both versions.",
+          "draftValue": "the Minister"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement appends “Prose conditions marked debt (Design Plan v2),” which is drafting commentary and not operative law (pattern 95). The power is otherwise grounded in “may, by notice” / “Sur préavis” and the agreement condition.",
+          "draftValue": "Call on Investment Board for base CPP: the Minister (s. 91: Minister of Employment and Social Development) may, by notice and in accordance with any agreement under s. 111.1, require the Investment Board to pay into the Consolidated Revenue Fund any amount necessary to offset amounts charged or required to be charged to the Canada Pension Plan Account under s. 108(3) and any interest charged under s. 110(1). Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The notice and agreement requirements are both stated in the subsection.",
+          "draftValue": [
+            "Minister gives notice to the Investment Board",
+            "Demand is in accordance with any agreement entered into under section 111.1"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is specified; “any amount necessary” is variable.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No closed formula computes the amount necessary to offset the charges.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108-1 supports the named account; Minister and Investment Board definitions are outside this slice.",
+          "draftValue": [
+            "CPP-108-1"
+          ]
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning and terms of an agreement under s.111.1 are not specified by these powers.",
+          "where": "C-8 s.111.1 and any agreement made under it.",
+          "fields": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(2)The Minister may, by notice, and in accordance with any agreement entered into under section 111.1, require the Investment Board to pay into the Co",
+        "frAnchor": "(2)The Minister may, by notice, and in accordance with any agreement entered into under section 111.1, require the Investment Board to pay into the Co",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.1-3",
+      "provision": "108.1(3)",
+      "quote": "(3)The Minister of Finance shall credit interest to the Canada Pension Plan Account at market rates, as determined by that Minister, on any amount standing to the credit of that Account. The interest shall be paid out of the Consolidated Revenue Fund.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall credit interest” / “porte des intérêts au crédit” is mandatory.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance is named in both texts.",
+          "draftValue": "the Minister of Finance"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The phrase “on any amount ... standing to the credit ... paid out of the Consolidated Revenue Fund” wrongly makes the account balance the thing paid out. The enacted text says interest is credited “on any amount standing to the credit” and then separately “The interest shall be paid out” of the Fund; French likewise separates “sur tout solde créditeur” from “Ces intérêts sont prélevés sur le Trésor.” The added “No typed formula ... prose formula debt” is also reviewer commentary (pattern 95).",
+          "draftValue": "Interest credited to base CPP Account: the Minister of Finance shall credit interest to the Canada Pension Plan Account at market rates, as determined by that Minister, on any amount standing to the credit of that Account, paid out of the Consolidated Revenue Fund. No typed formula: the market rate is Minister-determined and varies over time (prose formula debt)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition qualifies the duty to credit interest.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed rate is stated; the rate is market-based.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The rate is determined as market rates by the Minister; no fixed closed formula is encoded.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108-1 supplies the account definition.",
+          "draftValue": [
+            "CPP-108-1"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(3)The Minister of Finance shall credit interest to the Canada Pension Plan Account at market rates, as determined by that Minister, on any amount sta",
+        "frAnchor": "(3)The Minister of Finance shall credit interest to the Canada Pension Plan Account at market rates, as determined by that Minister, on any amount sta",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.2-1",
+      "provision": "108.2(1)",
+      "quote": "(1)There is established in the accounts of Canada an account to be known as the Additional Canada Pension Plan Account.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“There is established ... an account” / “Est ouvert ... un compte” defines an account.",
+          "draftValue": "definition"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act establishes the account under the rule-shape convention for definitions.",
+          "draftValue": "the Act"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The named Additional Canada Pension Plan Account is stated in both languages.",
+          "draftValue": "Establishes in the accounts of Canada an account to be known as the Additional Canada Pension Plan Account."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is attached to establishment.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold appears.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation appears.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision establishes the account and does not use another encoded definition.",
+          "draftValue": []
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(1)There is established in the accounts of Canada an account to be known as the Additional Canada Pension Plan Account.",
+        "frAnchor": "(1)There is established in the accounts of Canada an account to be known as the Additional Canada Pension Plan Account.",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.2-2",
+      "provision": "108.2(2)",
+      "quote": "(2)There is to be paid into the Consolidated Revenue Fund and credited to the Additional Canada Pension Plan Account(a)all amounts received under this Act as or on account of contributions under subsections 8(1.1) and (1.2), 9(1.1) and (1.2) and 10(1.1) and (1.2) or otherwise on account of the additional Canada Pension Plan;",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“There is to be paid ... and credited” / “Doivent être payés ... portés au crédit” is a duty.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Government of Canada bears the payment and crediting responsibility.",
+          "draftValue": "the Government of Canada"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement covers additional-plan contributions, agreements/regulations, property, resource charges, interest/administrative charges and CPPIB Act receipts.",
+          "draftValue": "Amounts to be paid into the Consolidated Revenue Fund and credited to the Additional Canada Pension Plan Account: (a) additional CPP contributions under ss. 8(1.1)-(1.2), 9(1.1)-(1.2), 10(1.1)-(1.2) or otherwise; (b) amounts required to be credited under a s. 39(1) or s. 80(1) agreement or a s. 89(1)(j) or s. 107(3) regulation; (c) money and disposition proceeds received under s. 107.1 for the additional CPP; (d) resource-use charges for additional CPP administration; (e) interest or administrative charges collected on money payable under the Act for the additional CPP; and (f) amounts received under s. 56(1.1) of the Canada Pension Plan Investment Board Act."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The list itself limits the credit categories; no separate condition is stated.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric amount is prescribed.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is supplied for these credit categories.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108.2-1 defines the account named in the rule.",
+          "draftValue": [
+            "CPP-108.2-1"
+          ]
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Amounts/charges under CPPIB Act, agreements under CPP ss.39(1), 80(1), regulations under s.89(1)(j)/s.107(3), and appeal administration costs are not encoded here.",
+          "where": "C-8 s.108(2)-(3), s.108.2(2)-(3); CPPIB Act and DESDA Part 5.",
+          "fields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(2)There is to be paid into the Consolidated Revenue Fund and credited to the Additional Canada Pension Plan Account(a)all amounts received under this",
+        "frAnchor": "(2)There is to be paid into the Consolidated Revenue Fund and credited to the Additional Canada Pension Plan Account(a)all amounts received under this",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.2-3",
+      "provision": "108.2(3)",
+      "quote": "(3)There is to be paid out of the Consolidated Revenue Fund and charged to the Additional Canada Pension Plan Account(a)all amounts payable under this Act in relation to the additional Canada Pension Plan as or on account of benefits or otherwise;",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“There is to be paid ... and charged” / “Doivent être payés ... portés au débit” is mandatory.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Government of Canada bears the payment and charge duties.",
+          "draftValue": "the Government of Canada"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All six listed charge classes appear in the statement, including s. 57.1 external charges.",
+          "draftValue": "Amounts to be paid out of the Consolidated Revenue Fund and charged to the Additional Canada Pension Plan Account: (a) additional CPP benefits or other amounts payable under the Act; (b) amounts required to be charged under a s. 39(1) or s. 80(1) agreement or a s. 89(1)(j) or s. 107(3) regulation; (c) amounts credited under s. 108.2(2)(d); (d) additional CPP administration costs under Parliament's authority; (e) amounts required to be charged under s. 57.1 of the Canada Pension Plan Investment Board Act; and (f) additional CPP costs of administering Part 5 of the Department of Employment and Social Development Act for CPP appeals."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate triggering condition is attached to the list.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision enumerates charges rather than computing one.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108.2-1 defines the account.",
+          "draftValue": [
+            "CPP-108.2-1"
+          ]
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Amounts/charges under CPPIB Act, agreements under CPP ss.39(1), 80(1), regulations under s.89(1)(j)/s.107(3), and appeal administration costs are not encoded here.",
+          "where": "C-8 s.108(2)-(3), s.108.2(2)-(3); CPPIB Act and DESDA Part 5.",
+          "fields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(3)There is to be paid out of the Consolidated Revenue Fund and charged to the Additional Canada Pension Plan Account(a)all amounts payable under this",
+        "frAnchor": "(3)There is to be paid out of the Consolidated Revenue Fund and charged to the Additional Canada Pension Plan Account(a)all amounts payable under this",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.2-4",
+      "provision": "108.2(4)",
+      "quote": "(4)No payment is to be made out of the Consolidated Revenue Fund under this section in excess of the total of(a)the amount of the balance to the credit of the Additional Canada Pension Plan Account, and(b)the fair market value of the assets of the Investment Board less its liabilities, in relation to the additional Canada Pension Plan.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“No payment is to be made ... in excess” / “Il ne peut être prélevé ... aucune somme qui excède” prohibits excess payments.",
+          "draftValue": "prohibition"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Government of Canada payment is limited.",
+          "draftValue": "the Government of Canada"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both ceiling components and the additional-plan qualifier are carried.",
+          "draftValue": "Payment limitation for the additional Canada Pension Plan: no payment is to be made out of the Consolidated Revenue Fund under s. 108.2 in excess of the total of (a) the credit balance of the Additional Canada Pension Plan Account and (b) the fair market value of the Investment Board's assets less its liabilities in relation to the additional Canada Pension Plan. Typed formula computes that statutory ceiling: additionalAccountBalance + (additionalBoardAssetsFmv - additionalBoardLiabilities)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The limitation is confined to payments under this section.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The ceiling is computed rather than supplied as a separate threshold.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The formula adds the account balance to assets less liabilities, matching both statutory limbs.",
+          "draftValue": {
+            "add": [
+              {
+                "var": "additionalAccountBalance"
+              },
+              {
+                "sub": [
+                  {
+                    "var": "additionalBoardAssetsFmv"
+                  },
+                  {
+                    "var": "additionalBoardLiabilities"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108.2-1 supplies the Additional Account term.",
+          "draftValue": [
+            "CPP-108.2-1"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(4)No payment is to be made out of the Consolidated Revenue Fund under this section in excess of the total of(a)the amount of the balance to the credi",
+        "frAnchor": "(4)No payment is to be made out of the Consolidated Revenue Fund under this section in excess of the total of(a)the amount of the balance to the credi",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.3-1",
+      "provision": "108.3(1)",
+      "quote": "(1)Any amounts standing to the credit of the Additional Canada Pension Plan Account that exceed the immediate obligations of that Account are to be transferred to the Investment Board, unless any agreement entered into under section 111.1 provides otherwise. The amounts are to be paid out of the Consolidated Revenue Fund and charged to the Additional Canada Pension Plan Account.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“are to be transferred” / “est transféré” imposes the transfer.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Government of Canada carries the transfer and account charge.",
+          "draftValue": "the Government of Canada"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement appends “Prose conditions marked debt (Design Plan v2),” a reviewer note (pattern 95). The operative transfer rule otherwise follows “amounts ... that exceed its immediate obligations” / “solde créditeur ... qui excède les obligations immédiates.”",
+          "draftValue": "Sweep of excess Additional CPP Account funds: any amounts standing to the credit of the Additional Canada Pension Plan Account that exceed its immediate obligations are to be transferred to the Investment Board (paid out of the Consolidated Revenue Fund and charged to the Account), unless an agreement entered into under s. 111.1 provides otherwise. Typed formula computes the transferable excess: excess(additionalAccountBalance, additionalImmediateObligations). Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition matches “unless any agreement ... provides otherwise” / “sauf disposition contraire.”",
+          "draftValue": [
+            "No agreement entered into under section 111.1 provides otherwise"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount or threshold is given.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The excess operation matches “amounts ... exceed” / “solde ... excède.”",
+          "draftValue": {
+            "excess": [
+              {
+                "var": "additionalAccountBalance"
+              },
+              {
+                "var": "additionalImmediateObligations"
+              }
+            ]
+          }
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge quotes the exception in this provision and targets s. 111.1(1).",
+          "draftValue": [
+            {
+              "kind": "exception",
+              "target": "111.1(1)",
+              "targetEncoded": true,
+              "words": "unless any agreement entered into under section 111.1 provides otherwise",
+              "note": "Section 111.1(1) governs administration agreements for ss. 107.1 to 110; resolved inside this block."
+            }
+          ]
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108.2-1 defines the Additional Account.",
+          "draftValue": [
+            "CPP-108.2-1"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(1)Any amounts standing to the credit of the Additional Canada Pension Plan Account that exceed the immediate obligations of that Account are to be tr",
+        "frAnchor": "(1)Any amounts standing to the credit of the Additional Canada Pension Plan Account that exceed the immediate obligations of that Account are to be tr",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.3-2",
+      "provision": "108.3(2)",
+      "quote": "(2)The Minister may, by notice, and in accordance with any agreement entered into under section 111.1, require the Investment Board to pay into the Consolidated Revenue Fund any amount necessary to offset amounts charged or required to be charged to the Additional Canada Pension Plan Account under subsection 108.2(3) and any interest charged under subsection 110(2).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may ... require” / “peut exiger” grants a power.",
+          "draftValue": "power"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly named.",
+          "draftValue": "the Minister"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement appends “Prose conditions marked debt (Design Plan v2),” which is not enacted text (pattern 95). The operative power is “may, by notice” / “Sur préavis.”",
+          "draftValue": "Call on Investment Board for additional CPP: the Minister (s. 91: Minister of Employment and Social Development) may, by notice and in accordance with any agreement under s. 111.1, require the Investment Board to pay into the Consolidated Revenue Fund any amount necessary to offset amounts charged or required to be charged to the Additional Canada Pension Plan Account under s. 108.2(3) and any interest charged under s. 110(2). Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both notice and conformity with an agreement are statutory requirements.",
+          "draftValue": [
+            "Minister gives notice to the Investment Board",
+            "Demand is in accordance with any agreement entered into under section 111.1"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "“Any amount necessary” is variable and no fixed amount is omitted.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The offset is not stated as a closed arithmetic formula.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108.2-1 defines the account; Minister and Investment Board definitions reside outside the slice.",
+          "draftValue": [
+            "CPP-108.2-1"
+          ]
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning and terms of an agreement under s.111.1 are not specified by these powers.",
+          "where": "C-8 s.111.1 and any agreement made under it.",
+          "fields": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(2)The Minister may, by notice, and in accordance with any agreement entered into under section 111.1, require the Investment Board to pay into the Co",
+        "frAnchor": "(2)The Minister may, by notice, and in accordance with any agreement entered into under section 111.1, require the Investment Board to pay into the Co",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-108.3-3",
+      "provision": "108.3(3)",
+      "quote": "(3)The Minister of Finance shall credit interest to the Additional Canada Pension Plan Account at market rates, as determined by that Minister, on any amount standing to the credit of that Account. The interest is to be paid out of the Consolidated Revenue Fund.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall credit interest” / “porte des intérêts au crédit” imposes a duty.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance is named in both versions.",
+          "draftValue": "the Minister of Finance"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement wrongly attaches “paid out of the Consolidated Revenue Fund” to the account balance. Section 108.3(3) says interest is credited “on any amount standing to the credit” and then “The interest is to be paid out”; French says “sur tout solde créditeur” and “Ces intérêts sont prélevés.” “No typed formula ... debt” is reviewer commentary (pattern 95).",
+          "draftValue": "Interest credited to Additional CPP Account: the Minister of Finance shall credit interest to the Additional Canada Pension Plan Account at market rates, as determined by that Minister, on any amount standing to the credit of that Account, paid out of the Consolidated Revenue Fund. No typed formula: the market rate is Minister-determined and varies over time (prose formula debt)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate condition appears.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The rate is market-determined, not a fixed amount.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No closed formula is given for a Minister-determined market rate.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108.2-1 defines the Additional Account.",
+          "draftValue": [
+            "CPP-108.2-1"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(3)The Minister of Finance shall credit interest to the Additional Canada Pension Plan Account at market rates, as determined by that Minister, on any",
+        "frAnchor": "(3)The Minister of Finance shall credit interest to the Additional Canada Pension Plan Account at market rates, as determined by that Minister, on any",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-110-1",
+      "provision": "110(1)",
+      "quote": "(1)The Minister of Finance shall charge interest to the Canada Pension Plan Account at market rates, as determined by that Minister, on any amount paid out of the Consolidated Revenue Fund under subsection 108(3) that exceeds the balance to the credit of the Canada Pension Plan Account.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall charge interest” / “porte des intérêts au débit” is mandatory.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance is expressly named.",
+          "draftValue": "the Minister of Finance"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement appends “No typed formula ... (prose formula debt)” and “Section 109 is repealed and carries no rule,” which are reviewer/structural notes rather than the operative interest duty (pattern 95). The duty and period are stated separately in the statute: “shall charge interest” and “period beginning ... and ending ...”.",
+          "draftValue": "Overdraft interest on base CPP Account: the Minister of Finance shall charge interest to the Canada Pension Plan Account at market rates determined by that Minister on any amount paid out of the Consolidated Revenue Fund under s. 108(3) exceeding the Account's credit balance, from the day of payment under s. 108(3) to the day the Investment Board pays that amount into the Consolidated Revenue Fund under s. 56(1) of the Canada Pension Plan Investment Board Act. No typed formula: market rate and accrual period are external variables (prose formula debt). Section 109 is repealed and carries no rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition reproduces the amount paid under s.108(3) exceeding account balance.",
+          "draftValue": [
+            "An amount paid out of the Consolidated Revenue Fund under subsection 108(3) exceeds the balance to the credit of the Canada Pension Plan Account"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed rate or amount is stated.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Market rate and elapsed period are external variables, not a closed formula.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clause appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108-1 defines the base account.",
+          "draftValue": [
+            "CPP-108-1"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(1)The Minister of Finance shall charge interest to the Canada Pension Plan Account at market rates, as determined by that Minister, on any amount pai",
+        "frAnchor": "(1)The Minister of Finance shall charge interest to the Canada Pension Plan Account at market rates, as determined by that Minister, on any amount pai",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-110-2",
+      "provision": "110(2)",
+      "quote": "(2)The Minister of Finance shall charge interest to the Additional Canada Pension Plan Account at market rates, as determined by that Minister, on any amount paid out of the Consolidated Revenue Fund under subsection 108.2(3) that exceeds the balance to the credit of the Additional Canada Pension Plan Account.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall charge interest” / “porte des intérêts au débit” is mandatory.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance is named in both languages.",
+          "draftValue": "the Minister of Finance"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement appends “No typed formula ... (prose formula debt),” an internal review note (pattern 95). The enacted words support the interest duty and accrual period, not that annotation.",
+          "draftValue": "Overdraft interest on Additional CPP Account: the Minister of Finance shall charge interest to the Additional Canada Pension Plan Account at market rates determined by that Minister on any amount paid out of the Consolidated Revenue Fund under s. 108.2(3) exceeding the Account's credit balance, from the day of payment under s. 108.2(3) to the day the Investment Board pays that amount into the Consolidated Revenue Fund under s. 56(1.1) of the Canada Pension Plan Investment Board Act. No typed formula: market rate and accrual period are external variables (prose formula debt)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The excess payment trigger is stated in the condition.",
+          "draftValue": [
+            "An amount paid out of the Consolidated Revenue Fund under subsection 108.2(3) exceeds the balance to the credit of the Additional Canada Pension Plan Account"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount or rate appears.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The market rate and variable period prevent a closed formula here.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-108.2-1 defines the Additional Account.",
+          "draftValue": [
+            "CPP-108.2-1"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(2)The Minister of Finance shall charge interest to the Additional Canada Pension Plan Account at market rates, as determined by that Minister, on any",
+        "frAnchor": "(2)The Minister of Finance shall charge interest to the Additional Canada Pension Plan Account at market rates, as determined by that Minister, on any",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-111.1-1",
+      "provision": "111.1(1)",
+      "quote": "(1)The Minister of Finance may, on terms and conditions satisfactory to the Minister, enter into an agreement with the Investment Board with respect to the administration of any matter referred to in sections 107.1 to 110, including the payment of amounts out of the Consolidated Revenue Fund to the Investment Board, and the payment of amounts by the Investment Board into the Consolidated Revenue Fund.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may ... enter into an agreement” / “peut ... conclure un accord” grants a power.",
+          "draftValue": "power"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance is the named actor.",
+          "draftValue": "the Minister of Finance"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement appends both “Section 111 is repealed and carries no rule” and “Prose conditions marked debt (Design Plan v2),” which are registry/review commentary, not the agreement power (pattern 95).",
+          "draftValue": "Administration agreement for ss. 107.1 to 110: the Minister of Finance may, on terms and conditions satisfactory to the Minister (s. 91: Minister of Employment and Social Development), enter into an agreement with the Investment Board respecting the administration of any matter referred to in ss. 107.1 to 110, including payments out of the Consolidated Revenue Fund to the Investment Board and payments by the Investment Board into the Consolidated Revenue Fund. Section 111 is repealed and carries no rule. Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The satisfactory-terms qualifier is included.",
+          "draftValue": [
+            "Terms and conditions of the agreement are satisfactory to the Minister"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used in the operative rule; external actor definitions remain outside the slice.",
+          "draftValue": []
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(1)The Minister of Finance may, on terms and conditions satisfactory to the Minister, enter into an agreement with the Investment Board with respect t",
+        "frAnchor": "(1)The Minister of Finance may, on terms and conditions satisfactory to the Minister, enter into an agreement with the Investment Board with respect t",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-111.1-2",
+      "provision": "111.1(2)",
+      "quote": "(2)The Minister of Finance may enter into an agreement with the Investment Board with respect to the administration of any matter referred to in section 113.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may enter into an agreement” / “peut conclure un accord” grants a power.",
+          "draftValue": "power"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance is expressly named.",
+          "draftValue": "the Minister of Finance"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement correctly identifies the Investment Board agreement for matters under s.113.",
+          "draftValue": "Administration agreement for s. 113: the Minister of Finance may enter into an agreement with the Investment Board respecting the administration of any matter referred to in s. 113."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition is attached.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No threshold or amount appears.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is needed.",
+          "draftValue": []
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(2)The Minister of Finance may enter into an agreement with the Investment Board with respect to the administration of any matter referred to in secti",
+        "frAnchor": "(2)The Minister of Finance may enter into an agreement with the Investment Board with respect to the administration of any matter referred to in secti",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-112-1",
+      "provision": "112(1)",
+      "quote": "(1)The Minister shall, as soon as possible after the end of each fiscal year, prepare one set of annual financial statements for the Canada Pension Plan in respect of that year setting out",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall ... prepare” / “établit” imposes a duty.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the actor in both versions.",
+          "draftValue": "the Minister"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement includes the annual timing and all seven required financial statement contents.",
+          "draftValue": "Annual financial statements: the Minister shall, as soon as possible after the end of each fiscal year, prepare one set of annual financial statements for the Canada Pension Plan setting out: (a) combined credits/charges for both Accounts and the Investment Board during the year; (b) base CPP credits/charges schedule; (c) additional CPP credits/charges schedule; (d) combined year-end accounts statement; (e) base CPP year-end schedule; (f) additional CPP year-end schedule; and (g) any other accounts and information the Minister considers appropriate to present fairly the CPP's financial transactions and financial position."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate condition qualifies the preparation duty.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold is prescribed.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The contents are disclosure requirements, not a closed formula.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The two account terms link to their definitions in this block.",
+          "draftValue": [
+            "CPP-108-1",
+            "CPP-108.2-1"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(1)The Minister shall, as soon as possible after the end of each fiscal year, prepare one set of annual financial statements for the Canada Pension Pl",
+        "frAnchor": "(1)The Minister shall, as soon as possible after the end of each fiscal year, prepare one set of annual financial statements for the Canada Pension Pl",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-112-2",
+      "provision": "112(2)",
+      "quote": "(2)In preparing the annual financial statements, the Minister may rely on the annual financial statements prepared under subsection 39(4) of the Canada Pension Plan Investment Board Act.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may rely” / “peut ... se fonder” grants a permission.",
+          "draftValue": "permission"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is expressly the actor.",
+          "draftValue": "the Minister"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves the preparation context and CPPIB Act s.39(4) source.",
+          "draftValue": "Reliance on Investment Board statements: in preparing the annual financial statements under s. 112(1), the Minister may rely on the annual financial statements prepared under s. 39(4) of the Canada Pension Plan Investment Board Act."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“In preparing the annual financial statements” limits the permission and is retained.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount appears.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation is prescribed.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clause appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The external CPPIB Act statement is a named dependency, not an in-block definition.",
+          "draftValue": []
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The external statements that may be relied on are not encoded in this slice.",
+          "where": "Canada Pension Plan Investment Board Act s.39(4).",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(2)In preparing the annual financial statements, the Minister may rely on the annual financial statements prepared under subsection 39(4) of the Canad",
+        "frAnchor": "(2)In preparing the annual financial statements, the Minister may rely on the annual financial statements prepared under subsection 39(4) of the Canad",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-112-3",
+      "provision": "112(3)",
+      "quote": "(3)The annual financial statements of the Canada Pension Plan shall be audited annually by the Auditor General of Canada and a report of the audit shall be made to the Minister.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall be audited annually” / “vérifie chaque année” imposes the audit duty.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Auditor General of Canada is the actor in both texts.",
+          "draftValue": "the Auditor General of Canada"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The annual audit and report to the Minister are both included.",
+          "draftValue": "Annual audit: the annual financial statements of the Canada Pension Plan shall be audited annually by the Auditor General of Canada, and a report of the audit shall be made to the Minister."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition qualifies the duty.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No threshold is stated.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block term definition is required.",
+          "draftValue": []
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(3)The annual financial statements of the Canada Pension Plan shall be audited annually by the Auditor General of Canada and a report of the audit sha",
+        "frAnchor": "(3)The annual financial statements of the Canada Pension Plan shall be audited annually by the Auditor General of Canada and a report of the audit sha",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-112-4",
+      "provision": "112(4)",
+      "quote": "(4)The Investment Board and its auditor shall provide the Auditor General of Canada with any records, accounts, statements or other information that in the opinion of the Auditor General of Canada are necessary to audit the annual financial statements of the Canada Pension Plan.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall provide” / “sont tenus de fournir” imposes a duty.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Investment Board and its auditor are both identified as actors.",
+          "draftValue": "the Investment Board and its auditor"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement captures the covered records and the audit-necessity opinion test.",
+          "draftValue": "Duty to provide audit information: the Investment Board and its auditor shall provide the Auditor General of Canada with any records, accounts, statements or other information that in the opinion of the Auditor General of Canada are necessary to audit the annual financial statements of the Canada Pension Plan."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition expressly assigns necessity to the Auditor General’s opinion, matching “in the opinion” / “selon celui-ci.”",
+          "draftValue": [
+            "In the opinion of the Auditor General of Canada, the records, accounts, statements or other information are necessary to audit the annual financial statements of the Canada Pension Plan"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount appears.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation appears.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used.",
+          "draftValue": []
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(4)The Investment Board and its auditor shall provide the Auditor General of Canada with any records, accounts, statements or other information that i",
+        "frAnchor": "(4)The Investment Board and its auditor shall provide the Auditor General of Canada with any records, accounts, statements or other information that i",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-113-1",
+      "provision": "113(1)",
+      "quote": "(1)Where any regulation has been made under subsection 3(2) prescribing a province as a province described in paragraph (b) of the definition province providing a comprehensive pension plan in subsection 3(1),",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The subsection contains both a cessation effect in paragraph (a) and the Minister’s duty in paragraph (b). The draft labels the combined rule a duty. Rule-shape calls for one operative statement; the supplied schema does not establish the best kind for paragraph (a)’s statutory consequence, so the split and its classification need resolution.",
+          "draftValue": "duty"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The single actor “the Minister of Finance” accounts for paragraph (b), but paragraph (a) states the cessation effect as “all obligations and liabilities ... shall ... cease” without making the Minister its actor. The combined statement therefore merges a consequence and a separate ministerial duty.",
+          "draftValue": "the Minister of Finance"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement combines two distinct limbs: paragraph (a) makes specified benefit-payment obligations cease, while paragraph (b) imposes a payment duty on the Minister. It also appends “Prose conditions marked debt (Design Plan v2).” Paragraph (a)’s express scope—obligations “for the assumption of which” provincial law provides, and only those tied to employment/self-employed earnings in that province—is not fully carried into the statement. For paragraph (b), English says provincial securities first and Canada securities second; French “d’une part ... d’autre part” identifies both without expressly ordering them, so that sequence cannot be stated as an unqualified bilingual meaning.",
+          "draftValue": "Effect of a s. 3(2) opting-out regulation: where a regulation under s. 3(2) prescribes a province under paragraph (b) of the s. 3(1) definition of 'province providing a comprehensive pension plan', (a) accrued and accruing CPP benefit obligations assumed by the provincial plan cease from the regulation's effective day, and (b) the Minister of Finance shall pay the s. 113(2) amount to the provincial government by transferring first designated securities of that province, second designated securities of Canada (under s. 2 of the CPPIB Act), and paying any remaining balance in prescribed manner. Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition 2 explicitly says it applies “For paragraph 113(1)(a),” avoiding extension to the separate payment limb.",
+          "draftValue": [
+            "A regulation has been made under subsection 3(2) prescribing a province as a province described in paragraph (b) of the definition of province providing a comprehensive pension plan in subsection 3(1)",
+            "For paragraph 113(1)(a), provision has been made by provincial law for the assumption of the accrued or accruing obligations and liabilities under the provincial pension plan"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is given; the amount is determined under s.113(2).",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The rule carries no typed formula for the s.113(2) amount, which is outside this rule.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No express override wording occurs in s.113(1).",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-113-2 is the in-block definition of the amount used by paragraph (b).",
+          "draftValue": [
+            "CPP-113-2"
+          ]
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Whether the English securities priority is part of the shared meaning; the two supplied versions alone do not resolve it.",
+          "where": "C-8 s.113(1)(b), French “d’une part ... d’autre part”; any context/case law not in this packet.",
+          "fields": [
+            "statement",
+            "kind"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s.113(1)(b) impose a shared priority for provincial securities before Canada securities, and should (1)(a) and (1)(b) be separate rules?",
+          "readingA": {
+            "basis": "EN says provincial securities transfer “in the first instance” and Canada securities “in the second instance”; paragraph (a) separately states obligations “shall ... cease.”"
+          },
+          "readingB": {
+            "basis": "FR says “d’une part” provincial securities “et, d’autre part” Canada securities without express ordering; paragraph (a) is an automatic consequence while (b) is the Minister’s duty."
+          },
+          "whatTurnsOnIt": "Bilingual statement scope and rule granularity/kind for CPP-113-1."
+        }
+      ],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "diverge-contestable",
+        "enAnchor": "in the first instance ... and in the second instance",
+        "frAnchor": "d’une part ... et, d’autre part",
+        "note": "EN orders provincial securities before Canada securities; FR names both classes without explicit ordering. Shared text supports transferring both classes as needed, but the supplied texts leave sequence unresolved."
+      }
+    },
+    {
+      "rule": "CPP-113-1.1",
+      "provision": "113(1.1)",
+      "quote": "(1.1)The Minister of Finance may, by notice, and in accordance with any agreement entered into under section 111.1, require the Investment Board to pay to that Minister any amount, and to transfer to that Minister any securities of the province or of Canada referred to in paragraph (1)(b), that are necessary for the purposes of subsection (1).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may ... require” / “peut ... exiger” grants the Minister a power.",
+          "draftValue": "power"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance is expressly named.",
+          "draftValue": "the Minister of Finance"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement appends “Subsection 113(1.2) is repealed and carries no rule” and “Prose conditions marked debt (Design Plan v2),” internal structural/review notes (pattern 95). The operative power is the Minister’s ability, “by notice” / “sur préavis,” to require the described amount and securities transfer.",
+          "draftValue": "Transfer by Investment Board for provincial opt-out: the Minister of Finance may, by notice and in accordance with any agreement under s. 111.1, require the Investment Board to pay any amount and transfer any provincial or Canada securities referred to in s. 113(1)(b) that are necessary for s. 113(1). Subsection 113(1.2) is repealed and carries no rule. Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Notice and agreement requirements are represented.",
+          "draftValue": [
+            "Minister of Finance gives notice to the Investment Board",
+            "Demand is in accordance with any agreement entered into under section 111.1"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is supplied.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The necessary amount is variable and not a closed formula.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is needed.",
+          "draftValue": []
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning and terms of an agreement under s.111.1 are not specified by these powers.",
+          "where": "C-8 s.111.1 and any agreement made under it.",
+          "fields": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(1.1)The Minister of Finance may, by notice, and in accordance with any agreement entered into under section 111.1, require the Investment Board to pa",
+        "frAnchor": "(1.1)The Minister of Finance may, by notice, and in accordance with any agreement entered into under section 111.1, require the Investment Board to pa",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-113-2",
+      "provision": "113(2)",
+      "quote": "(2)For the purposes of subsection (1), the amount to be calculated as provided in this subsection in the case of any province shall be calculated by the Minister of Finance as the amount obtained by adding",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“amount ... shall be calculated” / “montant ... est calculé” fixes a computation, carried as a definition under the convention.",
+          "draftValue": "definition"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance calculates the amount in both versions.",
+          "draftValue": "the Minister of Finance"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement includes the two additions and two subtractions; proportional costs are represented as a derived input because the expression language lacks variable division.",
+          "draftValue": "Calculation of amount payable to an opting-out province: for s. 113(1), the Minister of Finance calculates the amount by adding (a) total contributions credited to both Accounts to the regulation's effective day for employment in or self-employed residents of that province and (b) the derived share of the Investment Board's net investment return and Account interest, and subtracting (c) benefits paid that would not have been payable had the province been a para. (a) province and (d) the proportional share of CPP administration costs (contributions ratio times total costs; variable-divisor ratio kept as input variable proportionalAdminCosts because Expr has no variable division). Typed formula: (provinceContributions + derivedNetReturnAndInterest) - (avoidedBenefits + proportionalAdminCosts)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate condition qualifies the calculation.",
+          "draftValue": []
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Contribution and return values are formula inputs; no fixed threshold is stated.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The typed subtraction matches total (a)+(b) less (c)+(d); the statutory text supplies no general nil floor.",
+          "draftValue": {
+            "sub": [
+              {
+                "add": [
+                  {
+                    "var": "provinceContributions"
+                  },
+                  {
+                    "var": "derivedNetReturnAndInterest"
+                  }
+                ]
+              },
+              {
+                "add": [
+                  {
+                    "var": "avoidedBenefits"
+                  },
+                  {
+                    "var": "proportionalAdminCosts"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clause appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Both Account definitions link to their corresponding in-block rules.",
+          "draftValue": [
+            "CPP-108-1",
+            "CPP-108.2-1"
+          ]
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The derived investment return, interest allocation, avoided-benefit counterfactual and proportional administration cost inputs require external records/facts.",
+          "where": "C-8 s.113(2)(b)-(d); underlying CPP accounts and provincial facts.",
+          "fields": [
+            "formula",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(2)For the purposes of subsection (1), the amount to be calculated as provided in this subsection in the case of any province shall be calculated by t",
+        "frAnchor": "(2)For the purposes of subsection (1), the amount to be calculated as provided in this subsection in the case of any province shall be calculated by t",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    },
+    {
+      "rule": "CPP-113-3",
+      "provision": "113(3)",
+      "quote": "(3)Where notice in writing has been given to the Minister by the government of a province as described in the definition province providing a comprehensive pension plan in subsection 3(1), the Minister, with the approval of the Governor in Council, may on behalf of the Government of Canada enter into an agreement with the government of that province,",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may ... enter into an agreement” / “peut conclure ... un accord” grants a power.",
+          "draftValue": "power"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is identified as the actor, with Governor in Council approval preserved as a condition.",
+          "draftValue": "the Minister"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement appends “Prose conditions marked debt (Design Plan v2),” not part of the agreement power (pattern 95). The enactment itself states the prerequisites: written notice and Governor in Council approval.",
+          "draftValue": "Agreement for assumption of obligations and liabilities: where a province gives written notice to the Minister under the s. 3(1) definition of 'province providing a comprehensive pension plan', the Minister, with Governor in Council approval, may enter into an agreement on behalf of the Government of Canada with that province (a) to furnish under prescribed conditions information obtained under the Act including Record of Earnings amounts for provincial contributors, and (b) generally to make arrangements necessary for the provincial plan to assume the accrued and accruing obligations and liabilities. Prose conditions marked debt (Design Plan v2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both written notice and Governor in Council approval are included.",
+          "draftValue": [
+            "Written notice has been given to the Minister by the government of the province as described in the subsection 3(1) definition",
+            "Governor in Council approves entering into the agreement"
+          ]
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold appears.",
+          "draftValue": []
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is given.",
+          "draftValue": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording appears.",
+          "draftValue": []
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used; provincial-plan definitions and prescribed conditions are outside this slice.",
+          "draftValue": []
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "operativePhraseAccounting": "The complete subsection was compared in EN and FR; each operative limitation is assigned to statement, conditions, formula, or overrides above.",
+      "bilingual": {
+        "result": "agree",
+        "enAnchor": "(3)Where notice in writing has been given to the Minister by the government of a province as described in the definition province providing a comprehe",
+        "frAnchor": "(3)Where notice in writing has been given to the Minister by the government of a province as described in the definition province providing a comprehe",
+        "note": "The operative scope and effect agree across the two versions."
+      }
+    }
+  ]
+}

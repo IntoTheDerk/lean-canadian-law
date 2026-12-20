@@ -1,11 +1,19 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fixture } from "./fixture.mjs";
 
 const dir = mkdtempSync(join(tmpdir(),"handoff-"));
-const generator = fixture(dir);
+const { generator, commitHistory } = fixture(dir);
+const registryFile = join(dir, "docs/rules-blocks.json");
+const registry = JSON.parse(readFileSync(registryFile, "utf8"));
+registry.blocks.push(
+  { id: "unclaimed-estimate", title: "Sizing only", act: "Test", status: "unclaimed", notes: "About 43 rules (sizing estimate)." },
+  { id: "unclaimed-export", title: "Exported rules", act: "Test", status: "unclaimed", notes: "About 43 rules (sizing estimate)." }
+);
+writeFileSync(registryFile, JSON.stringify(registry));
+writeFileSync(join(dir, "results/unclaimed-export-rules.json"), JSON.stringify([{ id: "R1" }]));
 const repo = "https://api.github.com/repos/richardsondx/lean-canadian-law";
 const user = { login: "writer" };
 const created_at = "2026-12-12T00:00:00Z";
@@ -21,6 +29,7 @@ const ok = data => ({ok:true,status:200,json:async()=>data});
 globalThis.fetch = async url => {
   if (!url.startsWith(repo + "/")) return {status:404};
   const path = url.slice(repo.length);
+  if (path.startsWith("/commits?")) return ok(commitHistory);
   if (path.startsWith("/issues/comments?")) return ok([
     comment(4,"writer",mark),comment(6,"richardsondx",mark),
     comment(6,"writer","Fixed", "2026-12-13T00:00:00Z")]);
@@ -38,6 +47,8 @@ try {
   process.argv[2] = join(dir,"out.json");
   await import(generator);
   const data = JSON.parse(readFileSync(process.argv[2]));
+  assert.equal(data.blocks.find(b => b.id === "unclaimed-estimate").rules, 0);
+  assert.equal(data.blocks.find(b => b.id === "unclaimed-export").rules, 1);
   const parent = data.blocks.find(b=>b.id==="cpp-adjustments-admin");
   assert.equal(parent.status,"in-review");
   assert.equal(parent.pr,6);

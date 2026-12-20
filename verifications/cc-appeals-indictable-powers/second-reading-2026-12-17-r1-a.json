@@ -1,0 +1,54 @@
+{
+  "scope": "Reader A, round 1: CC-686-1-a-i, CC-686-1-a-ii, CC-686-1-a-iii, CC-686-1-b-i, CC-686-1-b-ii, CC-686-1-b-iii, CC-686-1-b-iv, CC-686-1-c, CC-686-1-d, CC-686-2, CC-686-3, CC-686-4-a, CC-686-4-b-i, CC-686-4-b-ii, CC-686-6, CC-686-7, CC-686-8 (Criminal Code s. 686(1)-(4), (6)-(8))",
+  "rules_judged": 17,
+  "fields_judged": 153,
+  "findings": [
+    {
+      "id": "CC-686-1-d",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The subjectTo edge to 672.45 quotes \"any of the powers of the trial court conferred by or referred to in section 672.45\". Those are not override words: the paragraph gives the court of appeal the trial court's s. 672.45 powers by reference. Nothing in s. 672.45 is limited, displaced or given priority, and the text does not say \"subject to\". Under rule-shape.md (\"subjectTo\" is for \"subject to X\"; a cross-reference where nothing is overridden is recorded in the statement) and error pattern 94, a borrowing cross-reference is not an override edge. The house convention of subjectTo edges to applied provisions covers applicationGate rules whose text says a provision \"applies\". This rule is a power and its text says no such thing. The edge's own note (\"The disposition powers come from Part XX.1\") describes a borrowing, not an override.",
+      "suggested_fix": "Remove the edge and set overrides to []. The statement already names s. 672.45 and its powers. If the drafter wants the s. 672.45 reference visible as a gap, say in the statement that s. 672.45 is in Part XX.1 and relied on by reference."
+    },
+    {
+      "id": "CC-686-4-b-ii",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The English text limits the substituted guilty verdict to the offence of which the accused \"should have been found guilty but for the error in law\". The French s. 686(4)(b)(ii) says only \"l'infraction dont, à son avis, l'accusé aurait dû être déclaré coupable\" and has no equivalent of \"but for the error in law\". The rule encodes the English words in both its statement and conditions[2] and does not mention the difference. The English is the narrower shared meaning, so following it is a sound reading, and Crown appeals from acquittal are on law alone, which supports it. Still, the brief's checklist asks for a bilingual difference to be recorded, not encoded silently from one language.",
+      "suggested_fix": "Keep the English wording and add one sentence to the statement (or a parenthesis in conditions[2]): the French text has no equivalent of \"but for the error in law\". The English is followed as the shared, narrower meaning."
+    },
+    {
+      "id": "CC-686-7",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The conditions give the timing of the unfit verdict and the court's opinion. They do not say that an appeal against the unfit-to-stand-trial verdict is before the court of appeal, although the power (\"allow the appeal, set aside the verdict\") assumes one. Sibling CC-686-6 puts the appeal in its condition.",
+      "suggested_fix": "Optionally add a first condition: \"an appeal is taken against a verdict that the accused is unfit to stand trial\"."
+    },
+    {
+      "id": "CC-686-7",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The notwithstanding edge targets a fact (\"the propriety of the verdict\"), which the contract allows for an unencoded target. In effect, though, \"notwithstanding that the verdict is proper\" lets the court allow the appeal even though no ground in s. 686(1)(a) is made out. That is the position in which s. 686(1)(b)(ii) would otherwise lead to dismissal. A reader could instead target 686(1)(b)(ii) or 686(1)(a), which are encoded.",
+      "suggested_fix": "Either keep the fact target, or add to the note that the clause works against the dismissal path in s. 686(1)(b)(ii). No change is required."
+    },
+    {
+      "id": "CC-686-1-b-iv",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "Same structure as CC-686-7. The notwithstanding edge targets the fact \"procedural irregularity at trial\", which the contract allows. In effect the clause works against allowing the appeal under s. 686(1)(a)(ii) or (iii) for that irregularity, and a reader could record the target that way.",
+      "suggested_fix": "No change required. Optionally say in the note that the irregularity would otherwise be argued as a ground under s. 686(1)(a)."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 686(4)(b)(ii): the French has no equivalent of \"but for the error in law\" (see the CC-686-4-b-ii finding). This is the only real wording difference in scope.",
+    "s. 686(1)(b)(iii): the French \"aucun tort important ou aucune erreur judiciaire grave\" puts a qualifier on each limb. The English \"no substantial wrong or miscarriage of justice\" can be read with \"substantial\" on the first limb only. The rule follows the English words, and the two versions have a shared meaning in which no substantial wrong or (grave) miscarriage has occurred. Nothing to change, but a lift that types this condition should keep both limbs.",
+    "s. 686(1)(a)(i)-(iii), (b)(i)-(ii), (c), (d): the French reads the same as the English (\"peut admettre / rejeter / refuser d'admettre\", \"régulièrement déclaré coupable\", \"verdict spécial\", \"article 672.45\"). The French (b) chapeau \"dans l'un ou l'autre des cas suivants\" confirms that (b)(i)-(iv) are separate alternatives, as encoded.",
+    "s. 686(2): the French \"elle annule la condamnation et, selon le cas\" uses the present indicative (mandatory), which supports kind duty. \"condamnation\" here and \"déclaration de culpabilité\" in (1) both render \"conviction\".",
+    "s. 686(4) chapeau: the French \"rendu à l'égard de l'appelant ou l'intimé\" matches \"the appellant or respondent\".",
+    "s. 686(6): the French \"elle ordonne un nouveau procès, sous réserve du paragraphe (7)\" matches the duty and the subjectTo edge.",
+    "s. 686(7): the French \"bien que le verdict soit indiqué\" renders \"notwithstanding that the verdict is proper\", and \"annuler le verdict ... ordonner de consigner un jugement ou un verdict d'acquittement\" matches the English.",
+    "s. 686(8): the French \"elle peut en outre rendre toute ordonnance que la justice exige\" matches the English."
+  ],
+  "summary": "17 rules, 153 fields: 1 wrong, 4 defensible, everything else right. Wrong: CC-686-1-d carries a subjectTo edge to s. 672.45 whose words are a borrowing of powers by reference, not override words. Under rule-shape.md and error pattern 94 it should be removed, with the reference kept in the statement. Defensible: CC-686-4-b-ii encodes the English-only phrase \"but for the error in law\" (the French has no equivalent) without recording the difference; CC-686-7 conditions do not name the appeal against the unfit verdict; the fact-target notwithstanding edges on CC-686-7 and CC-686-1-b-iv could instead target the encoded s. 686(1) branches. Every quote and edge text is verbatim and unique within s. 686, and none crosses a marginal note. Chapeau conditions are carried on every s. 686(1) and (4) paragraph rule. Kinds (power for \"may\", duty for \"shall\" in (2) and (6)) and the actor are right throughout. No amounts, formulas or definition links are expected, and none are present. Coverage is complete: every operative paragraph of s. 686(1)-(4) and (6)-(8) is encoded, and s. 686(1)(e) is repealed."
+}

@@ -1,0 +1,157 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent, verification run",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna runner",
+    "date": "2026-12-15",
+    "layer": "second-reading",
+    "statementHash": "stmt-302b8f43 (verify in docs/rules-blocks.json)",
+    "sourceVersion": {
+      "instrument": "Canada Labour Code (L-2), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356",
+      "consolidation": "2026-10-30",
+      "englishPitDate": "2026-10-20",
+      "englishCurrentDate": "2026-10-29",
+      "frenchPitDate": "2026-10-20",
+      "frenchCurrentDate": "2026-10-29",
+      "englishXml": "src-data/laws-lois-xml/eng/acts/L-2.xml",
+      "englishSha256": "91159c8df7dadc1815582a3349893dbc4c01a5c56aaf665c67a331d6379ad73e",
+      "frenchXml": "src-data/laws-lois-xml/fra/lois/L-2.xml",
+      "frenchSha256": "c46ef8c6be95a93f27050b9efca6ca62a8a55ccc92a18ce4264ec048ac8418e4",
+      "applicableInterval": "No event facts or historical termination date are supplied. The reviewed source states that CLC s. 230(1), (1.1), (2.2) have lims:inforce-start-date 2024-02-01 and s. 230(3) has 2003-01-01; no end date appears in these live provisions. This does not establish the governing law for an individual event, commencement instruments or savings."
+    },
+    "packetPath": "results/clc-termination-rules.json; official English and French s. 230 in the XML paths above; semantic/interpretations/clc-230.json; semantic/labour.md; CaLaw/Semantics/Labour.lean; docs/error-patterns.md",
+    "scope": "All 4 rules; all 8 fields per rule (32 field verdicts), with the four recorded provisions checked in full in English and French."
+  },
+  "mechanical": {
+    "golden": "python3 tools/check_golden.py --committed-only: passed",
+    "counts": "python3 tools/check_counts.py: passed",
+    "accounting": "No clc-termination accounting vars file exists; not applicable.",
+    "comparators": "No typed formulas in this block; not applicable.",
+    "boundary": "No typed formulas in this block; not applicable.",
+    "lake": "LEANLAWBAR_LAKE_SHIM build CaLaw: passed, 151 jobs; pre-existing linter warnings only.",
+    "packetChecks": "Pinned English and French section 230 text read; xml:lang and both source hashes checked. No block-specific automated quote/accounting suite exists."
+  },
+  "rules": [
+    {
+      "rule": "CLC-230-1",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"Duty matches the mandatory verb: “must give the employee”."},
+        "actor": {"verdict":"ok","reason":"The statutory actor is “An employer”, matching employer."},
+        "statement": {"verdict":"ok","reason":"The shortfall proposition preserves the three alternatives and their aggregate measure: “any combination ... so that the total ... is equivalent to at least the applicable number of weeks”. The pilot represents the consequence of falling short, not the antecedent duty as a standalone employment-law rule."},
+        "conditions": {"verdict":"ok","reason":"A termination and an applicable service tier are needed for the encoded shortfall comparison; s. 230(1) repeatedly refers to the “applicable number of weeks set out in subsection (1.1)”."},
+        "amounts": {"verdict":"ok","reason":"No fixed numeric amount occurs in s. 230(1); its measure is the applicable number of weeks determined under subsection (1.1)."},
+        "formula": {"verdict":"ok","reason":"No arithmetic formula is stated in s. 230(1); the statutory comparison is expressed in words as a “total” equivalent to “at least” the applicable weeks."},
+        "overrides": {"verdict":"ok","reason":"No override or exception language appears in subsection (1); it supplies the alternative duty routes directly."},
+        "defLinks": {"verdict":"ok","reason":"No defined term is quoted as an Act definition in this rule. The linked service-tier rule is the explicit cross-reference “subsection (1.1)”, not an unrepresented definition link."}
+      },
+      "goldenCases": [
+        {"case":"CaLaw/Semantics/Labour.lean:135-138","expected":"At 36 months (three weeks due), one week notice plus two weeks wages passes; one week plus one week fails; a known regulatory exception defeats layoff support; an independently established termination remains sufficient.","status":"example theorems present; full build passed"}
+      ],
+      "operativePhrases": [
+        {"phrase":"notice in writing ... on a date specified ... at least the applicable number of weeks ... before that date","carriedBy":"statement and pilot notice route"},
+        {"phrase":"wages in lieu ... at their regular rate ... for their regular hours ... at least ... weeks","carriedBy":"statement and pilot wages route"},
+        {"phrase":"or ... any combination ... total ... equivalent to at least","carriedBy":"statement and the disjunctive shortfall comparison"}
+      ],
+      "bilingual": "English and French versions agree on the three alternatives and the minimum aggregate week measure. French: “soit ... soit ... soit, à la fois” and “au moins”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CLC-230-1.1",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"This subsection defines the applicable number of weeks: “The applicable number of weeks ... is” followed by the schedule."},
+        "actor": {"verdict":"ok","reason":"The Code supplies the applicable statutory schedule, consistent with actor “the Code”."},
+        "statement": {"verdict":"ok","reason":"The statement preserves the two-week floor at three consecutive months and the one-week increments at each completed service year through eight weeks at eight years: “two weeks, if ... at least three consecutive months” through “eight weeks ... at least eight consecutive years”."},
+        "conditions": {"verdict":"ok","reason":"The earliest eligibility boundary is “at least three consecutive months”; later thresholds and their consecutive-service requirement are retained in the statement itself."},
+        "amounts": {"verdict":"ok","reason":"The statement records each statutory week amount from “two weeks” through “eight weeks” and all corresponding thresholds."},
+        "formula": {"verdict":"ok","reason":"The provision supplies a tier schedule rather than arithmetic; no formula is required to preserve its stated amounts and thresholds."},
+        "overrides": {"verdict":"ok","reason":"No override language applies; the schedule defines the applicable number for subsections “(1) and (2)”."},
+        "defLinks": {"verdict":"ok","reason":"The schedule uses “continuous employment” descriptively and the complete rule preserves that concept as “continuous service”; no formal statutory definition link is supplied in this block. A broader definition closure remains a gap below."}
+      },
+      "goldenCases": [
+        {"case":"CaLaw/Semantics/Labour.lean:140-142","expected":"Two months has no tier; three months yields two weeks; 120 months is capped at eight weeks.","status":"example theorems present; full build passed"}
+      ],
+      "operativePhrases": [
+        {"phrase":"for the purposes of subsections (1) and (2)","carriedBy":"statement scope, with (1) material to this block"},
+        {"phrase":"two weeks ... at least three consecutive months","carriedBy":"statement and conditions"},
+        {"phrase":"three to eight weeks at each matching completed consecutive year threshold","carriedBy":"statement and amounts"}
+      ],
+      "bilingual": "Versions agree on the staged minimum schedule. English “completed ... consecutive years of continuous employment with the employer”; French “travaille sans interruption pour l’employeur depuis au moins ... ans” conveys the same continuous service with that employer.",
+      "gapCalls": [
+        {"what":"The meaning and any exclusions or deemed periods within continuous employment, plus employee/employer coverage under the Code.","whereItLives":"CLC s. 2, Part III and any applicable regulations or incorporated provisions; not included in the four-rule packet.","fieldsLimited":["statement","conditions","defLinks"]}
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CLC-230-2.2",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"The provision imposes a mandatory duty: “An employer must give ... a statement in writing”. The encoded rule evaluates whether its outer deadline was missed."},
+        "actor": {"verdict":"ok","reason":"The text names “An employer”, matching the encoded actor."},
+        "statement": {"verdict":"ok","reason":"Within the pilot's stated outer-deadline scope, the rule distinguishes notice, wages and combination routes, including the short-notice date: paragraph (c) says “unless the period of notice is shorter, in which case, the day on which notice is given”. It does not encode the content obligation or the distinct “as soon as possible” standard; these are expressly outside the evaluator's declared scope, rather than claims that the statutory duty lacks them."},
+        "conditions": {"verdict":"ok","reason":"The evaluator needs an established termination and one supplied route; the statute assigns deadlines “in the case of an employee who receives” each of the three listed payment/notice routes."},
+        "amounts": {"verdict":"ok","reason":"The deadline constants are carried by the statement: “two weeks before” for notice and combination routes, and “not later than the date” for wages alone."},
+        "formula": {"verdict":"ok","reason":"No arithmetic statutory formula is needed for the route-specific deadline; the short-notice exception directly selects “the day on which notice is given”."},
+        "overrides": {"verdict":"ok","reason":"Paragraph (c)'s “unless the period of notice is shorter” carve-out is preserved in the statement as the alternative notice-day deadline."},
+        "defLinks": {"verdict":"ok","reason":"The provision does not rely on a defined term for its deadline routes; it incorporates the described routes in subsection “(1)(a)”, “(1)(b)” and “(1)(c)”."}
+      },
+      "goldenCases": [
+        {"case":"CaLaw/Semantics/Labour.lean:143-148","expected":"Combination statement delivered on the due day passes and one day later is missed; a too-late notice-day combination is missed; wage-route delivery by termination passes and the next day is missed; notice-route delivery only on termination day is missed.","status":"example theorems present; full build passed"}
+      ],
+      "operativePhrases": [
+        {"phrase":"as soon as possible, but not later than two weeks before termination","carriedBy":"statement carries the outer two-week deadline; the inner standard is excluded by pilot scope"},
+        {"phrase":"not later than the date of termination","carriedBy":"statement for the wages route"},
+        {"phrase":"unless the period of notice is shorter ... the day on which notice is given","carriedBy":"statement and combination route deadline"},
+        {"phrase":"statement in writing ... vacation benefits, wages, severance pay and any other benefits and pay ... as at the date","carriedBy":"not represented by this deadline-only evaluator; recorded as a gap"}
+      ],
+      "bilingual": "The route deadlines and short-notice exception agree. French uses “dans les meilleurs délais mais au plus tard deux semaines” and, for shorter notice, “à la date où le préavis lui est donné”.",
+      "gapCalls": [
+        {"what":"The duty to give a written statement of vacation benefits, wages, severance pay and all other employment benefits/pay as at the statement date, and the independent ‘as soon as possible’ timing requirement.","whereItLives":"CLC s. 230(2.2), opening text and paragraphs (a), (c); the semantic pilot documentation expressly limits its check to the outer deadline.","fieldsLimited":["statement","conditions"]}
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CLC-230-3",
+      "fields": {
+        "kind": {"verdict":"ok","reason":"This is a deeming rule, classified as an application gate for determining whether termination is established; the text says “shall ... be deemed to have terminated”."},
+        "actor": {"verdict":"ok","reason":"The statutory actor is “an employer”, matching the subject of the deemed termination."},
+        "statement": {"verdict":"ok","reason":"The statement preserves the deemed termination upon layoff and its limit to “the purposes of this Division”; it also keeps independent termination as a separate sufficient basis in the pilot model."},
+        "conditions": {"verdict":"ok","reason":"The provision's trigger is a layoff, subject to its express exception “Except where otherwise prescribed by regulation”; the pilot represents the exception as a supplied finding rather than presuming it absent."},
+        "amounts": {"verdict":"ok","reason":"No numeric amount is stated in subsection (3)."},
+        "formula": {"verdict":"ok","reason":"The deeming operates categorically on a layoff, not by a numeric formula."},
+        "overrides": {"verdict":"ok","reason":"The regulatory defeater is preserved in the statement and represented as a defeasible support condition; it is not omitted from the rule's semantics."},
+        "defLinks": {"verdict":"ok","reason":"No defined term is invoked; the provision expressly limits the deeming to “this Division”."}
+      },
+      "goldenCases": [
+        {"case":"CaLaw/Semantics/Labour.lean:139, 143-145","expected":"A layoff without a resolved regulatory finding does not establish termination; a known exception blocks layoff support; a confirmed no-exception layoff supports it.","status":"example theorems present; full build passed"}
+      ],
+      "operativePhrases": [
+        {"phrase":"Except where otherwise prescribed by regulation","carriedBy":"statement and supplied defeater finding"},
+        {"phrase":"for the purposes of this Division","carriedBy":"statement and termination query scope"},
+        {"phrase":"when the employer lays off that employee","carriedBy":"statement and layoff trigger"}
+      ],
+      "bilingual": "Versions agree on the regulatory exception, Division-limited deeming, and layoff trigger. French: “Sauf disposition contraire d’un règlement ... pour l’application de la présente section ... la mise à pied ... assimilée au licenciement”.",
+      "gapCalls": [
+        {"what":"Which regulation, if any, prescribes an exception to layoff deeming and its factual operation.","whereItLives":"Regulations under the Canada Labour Code; no regulation text or applicability facts are included in this packet.","fieldsLimited":["statement","conditions","overrides"]},
+        {"what":"Whether the employee/employer and establishment fall within the Code division's application and any exclusions.","whereItLives":"CLC Part III, including Division applicability provisions and definitions outside the four-section closure.","fieldsLimited":["conditions","statement"]}
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ],
+  "aggregate": {
+    "fieldVerdicts": 32,
+    "countsByField": {"kind":{"ok":4},"actor":{"ok":4},"statement":{"ok":4},"conditions":{"ok":4},"amounts":{"ok":4},"formula":{"ok":4},"overrides":{"ok":4},"defLinks":{"ok":4}},
+    "defects": [],
+    "gapCallCount": 4,
+    "escalationCount": 0,
+    "disagreementsWithPriorRuns": "No prior verification runs are recorded in the clc-termination entry on main.",
+    "notCheckedMenu": ["French version","case law","guidance divergence","provisions outside the closure","versions after the pinned date"],
+    "notChecked": ["case law","guidance divergence","provisions outside the closure","versions after the pinned date"],
+    "notCheckedExplanation": {"French version":"Checked for all four provisions against the official French XML; the other four menu items were not checked."},
+    "calibration": "No seeded defects were included in the packet.",
+    "priorityIntersection": "Federal Canada Labour Code employment termination; no direct intersection with the priority ITA, ETA, BIA, Criminal Code, securities or corporate-statute areas was identified."
+  }
+}

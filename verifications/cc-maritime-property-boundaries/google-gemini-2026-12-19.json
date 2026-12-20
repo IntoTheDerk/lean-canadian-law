@@ -1,0 +1,496 @@
+{
+  "run": {
+    "role": "cross-family judge (Layer 4)",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor)",
+    "date": "2026-12-19",
+    "block": "cc-maritime-property-boundaries",
+    "claimIssue": 1461,
+    "statementHash": "stmt-671411fd",
+    "childBriefStatementHash": "stmt-3369abb4",
+    "drafterFamily": "OpenAI Codex GPT-6 family, as recorded in docs/rules-blocks.json on main (verifications[0].who)",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518, FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, EN/FR lims:pit-date 2026-07-18, lims:current-date 2026-07-21, Body ss. 438–443 (inforce-start-date 2003-01-01 for ss. 438(2), 439(1), 442, 443(2) and 2019-09-19 via S.C. 2019, c. 25, ss. 166–169 for ss. 438(1), 439(2), 440, 441, 443(1))",
+    "applicableInterval": "[2019-09-19, open) at pinned pit-date 2026-07-18 for the 2019, c. 25 amended provisions (ss. 438(1), 439(2), 440, 441, 443(1), and s. 787(1) via s. 316), and [2003-01-01, open) for unamended ss. 438(2), 439(1), 442, 443(2); pre-2019-09-19 offences remain governed by prior text under Interpretation Act s. 43(d)–(e) (and 2019, c. 25, s. 360 for summary limitation periods)",
+    "packetPath": "results/cc-maritime-property-boundaries-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/{C-46,I-21,T-18}.xml",
+    "scope": "All 24 rules (192 rule-fields: 24 x 8) in results/cc-maritime-property-boundaries-rules.json across C-46 Part XI ss. 438–443, judged field-by-field in EN and FR, with hard statutory and rule-shape questions escalated to an isolated Gemini Pro Orchestrator Neon statutory advisor subagent."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+    "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV)",
+    "blockChecker": "PASSED (C-46 cc-maritime-property-boundaries: 24 rules {'applicationGate': 2, 'penalty': 10, 'prohibition': 11, 'saving': 1}; 1 edges (0 resolved, 1 marked unencoded); 17 definition links; 45 prose conditions; 1 combinations; 16 golden theorems; all quote, override-words and section checks pass)",
+    "accounting": "PASSED (accounting: 24 rules, 0 unaccounted items)",
+    "comparators": "not-applicable (comparator accounting: 0 formula rules, 0 unaccounted items)",
+    "boundarySuite": "not-applicable (prose slice; 0 typed formulas)",
+    "properties": "not-applicable (prose slice; 0 typed formulas)",
+    "leanBuild": "PASSED (lake env lean CaLaw/Rules/CcMaritimePropertyBoundaries.lean exited 0; 0 sorry, 0 native_decide in CaLaw/ or Rules/)"
+  },
+  "totals": {
+    "rulesJudged": 24,
+    "rulesTotal": 24,
+    "fieldsJudged": 192,
+    "ok": 141,
+    "wrong": 28,
+    "missing": 18,
+    "contestable": 5,
+    "nonOkTotal": 51,
+    "byField": {
+      "kind": { "ok": 21, "wrong": 2, "missing": 0, "contestable": 1 },
+      "actor": { "ok": 10, "wrong": 13, "missing": 0, "contestable": 1 },
+      "statement": { "ok": 14, "wrong": 4, "missing": 6, "contestable": 0 },
+      "conditions": { "ok": 13, "wrong": 8, "missing": 0, "contestable": 3 },
+      "amounts": { "ok": 24, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 24, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 23, "wrong": 1, "missing": 0, "contestable": 0 },
+      "defLinks": { "ok": 12, "wrong": 0, "missing": 12, "contestable": 0 }
+    }
+  },
+  "gapCalls": [
+    {
+      "whatIsMissing": "General summary conviction penalty measure ($5,000 fine and/or 2 years less a day imprisonment) in C-46 s. 787(1), and the 6-month pre-2019-09-19 summary limitation transition in S.C. 2019, c. 25, s. 360 / Interpretation Act s. 43(d)–(e).",
+      "whereItLives": "C-46 s. 787(1) (encoded in unlinked block cc-summary-conviction-commencement) and C-46.xml RelatedOrNotInForce 2019, c. 25, s. 360; I-21 s. 43(d)–(e).",
+      "ruleFieldsLimited": [
+        "CC-438-1-SUMMARY.statement",
+        "CC-438-2.statement",
+        "CC-439-1.statement",
+        "CC-439-2-b.statement",
+        "CC-440-b.statement",
+        "CC-441-b.statement",
+        "CC-442.statement",
+        "CC-443-1-SUMMARY.statement"
+      ]
+    },
+    {
+      "whatIsMissing": "Unencoded Criminal Code s. 2 definitions relied on by ss. 438(2), 441, 443(1)(a), and 443(2)(b): 'wreck' / 'épave' (noted in CC-438-2 prose), 'dwelling-house' / 'maison d’habitation' (noted in CC-441-BUILDING prose), 'municipality' / 'municipalité' (unnoted in CC-443-1-a), and 'highway' / 'voie publique' (unnoted in CC-443-2-b).",
+      "whereItLives": "C-46 s. 2 (EN/FR definitions).",
+      "ruleFieldsLimited": [
+        "CC-438-2.defLinks",
+        "CC-441-BUILDING.defLinks",
+        "CC-443-1-a.defLinks",
+        "CC-443-2-b.defLinks"
+      ]
+    },
+    {
+      "whatIsMissing": "Unencoded Part XI general defence of legal justification, excuse or colour of right in s. 429(2) (applies to ss. 430–446, encoded on CC-429-2 in cc-mischief-general), and potential s. 429(3) partial/total interest rule where destruction or damage is an element.",
+      "whereItLives": "C-46 ss. 429(2) and 429(3) (cc-mischief-general).",
+      "ruleFieldsLimited": [
+        "CC-438-1-a.overrides",
+        "CC-438-1-b.overrides",
+        "CC-438-2.overrides",
+        "CC-439-1.overrides",
+        "CC-439-2.overrides",
+        "CC-440.overrides",
+        "CC-441-BUILDING.overrides",
+        "CC-441-SEVERANCE.overrides",
+        "CC-442.overrides",
+        "CC-443-1-a.overrides",
+        "CC-443-1-b.overrides"
+      ]
+    },
+    {
+      "whatIsMissing": "External mens rea / fault standard for s. 439(1) (no express mental-element word in statutory text; common-law mens rea or strict/absolute classification lives in case law).",
+      "whereItLives": "Common-law mens rea jurisprudence outside the statute book (docs/rule-shape.md Marked Gaps).",
+      "ruleFieldsLimited": [
+        "CC-439-1.statement",
+        "CC-439-1.conditions"
+      ]
+    },
+    {
+      "whatIsMissing": "Statutory authority establishing the 'Minister of Transport' / 'ministre des Transports' referenced in s. 440, and provincial property/civil-rights law governing 'freehold', 'fixture', 'immovable property', 'movable property', 'mortgagee', and 'hypothecary creditor' under s. 441.",
+      "whereItLives": "Department of Transport Act (R.S.C., 1985, c. T-18), ss. 2–3; Interpretation Act (I-21), ss. 8.1–8.2; provincial property law.",
+      "ruleFieldsLimited": [
+        "CC-440.conditions",
+        "CC-441-BUILDING.statement",
+        "CC-441-BUILDING.conditions",
+        "CC-441-SEVERANCE.statement",
+        "CC-441-SEVERANCE.conditions"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-441-SEVERANCE",
+      "question": "Does the s. 441 qualifier 'of which they are in possession or occupation' / 'dont il a la possession ou l’occupation' apply only to the first branch (pulling down/demolishing/removing a dwelling-house or other building) or also to the second branch (severing fixtures/movables from freehold/immovable property)?",
+      "readingA": "Literal syntactic attachment (currently adopted by CC-441-SEVERANCE.actor = 'every person' and conditions): the relative clause 'of which they are in possession or occupation' / 'dont il a la possession ou l’occupation' immediately follows and modifies only 'a dwelling-house or other building' / 'une maison d’habitation ou autre bâtiment', while the second limb ('or severs from the freehold...' / 'ou sépare de la propriété foncière ou d’un bien en propriété franche...') states no possession or occupation qualifier.",
+      "readingB": "Contextual/purposive occupant restriction: both the English and French marginal notes ('Occupant injuring building' / 'Occupant qui détériore un bâtiment') and the definite articles ('the freehold', 'the immovable property', 'la propriété foncière') suggest s. 441 as a whole targets waste/severance by an occupant/possessor to the prejudice of an owner or secured creditor.",
+      "whatTurnsOnIt": "Whether a non-occupant third party who intentionally severs a fixture or attached movable to the prejudice of an owner or mortgagee/hypothecary creditor commits the s. 441 offence (actor and conditions of CC-441-SEVERANCE)."
+    },
+    {
+      "rule": "CC-443-2",
+      "question": "Should s. 443(2) ('A land surveyor does not commit an offence under subsection (1) where...') be classified as kind 'saving' (matching its marginal note 'Saving provision' / 'Réserve') or kind 'exemption' under docs/rule-shape.md?",
+      "readingA": "Classify as 'exemption': docs/rule-shape.md defines 'exemption' as 'a class is taken out of a charge or a duty' and 'saving' as preserving 'a right, power, status or liability that another rule would otherwise affect'; s. 443(2) carves land surveyors out of criminal liability under s. 443(1)(b) rather than preserving a pre-existing right or power.",
+      "readingB": "Retain 'saving': the statutory marginal note explicitly reads 'Saving provision' / 'Réserve', matching the Criminal Code convention used on CC-430-6 and CC-430-7 in cc-mischief-general ('Saving' / 'Réserve' for 'No person commits mischief...').",
+      "whatTurnsOnIt": "RuleKind accuracy (`golden_surveyor_exclusion`) and consistent classification of statutory non-culpability carve-outs labelled 'Saving' in the Criminal Code."
+    },
+    {
+      "rule": "CC-443-2-a",
+      "question": "Under R. v. Daoust, what is the shared meaning of s. 443(2)(a) where EN says 'carefully replaces it as it was before he took it up' and FR says 'la replace soigneusement dans la position qu’elle occupait auparavant'?",
+      "readingA": "Narrower obligation (broader penal exemption) anchored in FR 'dans la position qu’elle occupait auparavant': careful replacement in the former position satisfies the exemption even if non-positional physical attributes (orientation/depth/original condition) are arguable under EN 'as it was before he took it up'.",
+      "readingB": "Conjunctive/stricter EN reading: requires restoration both in the former position and in the physical condition/manner 'as it was before he took it up' (which CC-443-2-a.conditions[3] encodes as 'in its former position as it was before' only 'In the common case').",
+      "whatTurnsOnIt": "Whether replacing a boundary mark in its exact former position in a slightly different physical state/manner satisfies the s. 443(2)(a) exemption."
+    },
+    {
+      "rule": "CC-443-2-b",
+      "question": "Under R. v. Daoust, what is the shared meaning of s. 443(2)(b) where EN says 'establishes a permanent record of the original position sufficient to permit that position to be ascertained' and FR says 'établit un levé permanent suffisamment précis pour permettre d’en déterminer l’emplacement'?",
+      "readingA": "Shared meaning is the narrower/more specific FR 'levé permanent' (a permanent survey / survey plan sufficiently precise to determine the location), which satisfies both FR 'levé permanent' and EN 'permanent record'; non-survey records are excluded under the shared-meaning canon.",
+      "readingB": "Broad penal-exemption reading favouring the accused under EN 'permanent record': any permanent written or documentary record sufficient to ascertain the original position satisfies s. 443(2)(b) even if not a formal 'levé' (survey).",
+      "whatTurnsOnIt": "Whether a non-survey permanent record satisfies s. 443(2)(b) and what CC-443-2-b.conditions[4] should state as the 'clear shared case'."
+    }
+  ],
+  "guidanceNotes": [
+    {
+      "rule": "CC-438-1-a",
+      "field": "statement",
+      "note": "No practice-guidance substitution detected; note that S.C. 2019, c. 25, s. 166 changed s. 438(1) mens rea from 'wilfully' to 'intentionally' on 2019-09-19 (with parallel updates in ss. 439(2), 440, 441, 443(1))."
+    },
+    {
+      "rule": "CC-441-SEVERANCE",
+      "field": "statement",
+      "note": "The rule treats bijural doublets ('a mortgagee, a hypothecary creditor' / 'from the freehold any fixture fixed to it or from the immovable property any movable property permanently attached or joined') as a bilingual shared-meaning problem rather than applying Interpretation Act ss. 8.1–8.2."
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "perRule": {
+    "CC-438-1-a": {
+      "rule": "CC-438-1-a",
+      "provision": "438(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches s. 438(1)(a), which creates an offence for anyone who 'intentionally prevents or impedes, or who intentionally endeavours to prevent or impede, (a) the saving of a vessel that is wrecked, stranded, abandoned or in distress' (FR: 'intentionnellement empêche ou entrave, ou intentionnellement cherche à empêcher ou à entraver : a) soit le sauvetage d’un navire naufragé, échoué, abandonné ou en détresse')." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches 'Every person' (FR: 'quiconque')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the substantive offence elements in EN and FR without altering scope or mens rea." },
+        "conditions": { "verdict": "ok", "reason": "Captures both required vessel status ('wrecked, stranded, abandoned or in distress') and intentional prevention/impediment or attempt thereof." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 438(1)(a)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "s. 438(1)(a) states no override words; external s. 429(2) colour-of-right exception properly sits on CC-429-2." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON' for 'Every person' / 'quiconque'." }
+      }
+    },
+    "CC-438-1-b": {
+      "rule": "CC-438-1-b",
+      "provision": "438(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches s. 438(1)(b) ('(b) a person who attempts to save a vessel that is wrecked, stranded, abandoned or in distress' / 'b) soit une personne qui tente de sauver un navire naufragé, échoué, abandonné ou en détresse')." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately restates both EN and FR for impeding a rescuer." },
+        "conditions": { "verdict": "ok", "reason": "Captures vessel status, rescuer's attempt to save, and actor's intentional prevention/impediment or endeavour." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 438(1)(b)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 438(1)(b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON' covering both 'Every person' and 'a person who attempts'." }
+      }
+    },
+    "CC-438-1-INDICTABLE": {
+      "rule": "CC-438-1-INDICTABLE",
+      "provision": "438(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches 'guilty of an indictable offence and liable to imprisonment for a term of not more than five years'." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 438(1) places liability on the offender: 'Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than five years' (FR: 'Est coupable d’un acte criminel passible d’un emprisonnement maximal de cinq ans ... quiconque'). No sentencing court is named." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the five-year maximum imprisonment on indictment for either branch of s. 438(1)." },
+        "conditions": { "verdict": "ok", "reason": "'The person is convicted on indictment of the offence in subsection 438(1).' reasonably states the procedural trigger for indictable punishment under 'guilty of an indictable offence and liable to imprisonment'." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; five-year term is stated in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 438(1)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' even though s. 438(1) binds 'Every person' ('quiconque') and conditions[0] refers to 'The person'." }
+      }
+    },
+    "CC-438-1-SUMMARY": {
+      "rule": "CC-438-1-SUMMARY",
+      "provision": "438(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches the summary-conviction limb of s. 438(1)." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 438(1) states 'Every person ... is guilty of an offence punishable on summary conviction' (FR: '...d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque'), placing liability on the person." },
+        "statement": { "verdict": "missing", "reason": "States only 'is punishable on summary conviction if prosecuted summarily', omitting the penalty measure and failing to mark per docs/rule-shape.md Marked Gaps that the measure ($5,000 fine / 2 years less a day imprisonment) is fixed outside the slice by s. 787(1) ('Unless otherwise provided by law, every person who is convicted of an offence punishable on summary conviction is liable to a fine of not more than $5,000 or to a term of imprisonment of not more than two years less a day, or to both')." },
+        "conditions": { "verdict": "wrong", "reason": "Circular precondition: 'The person is convicted summarily of the offence in subsection 438(1).' makes summary conviction a condition for the offence 'is punishable on summary conviction if prosecuted summarily', whereas s. 438(1) states 'is guilty of an offence punishable on summary conviction' (the classification upon committing the offence when prosecuted summarily, which triggers s. 787(1) upon conviction)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 438(1) itself (quantum sits in external s. 787(1))." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 438(1)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' for 'Every person' / 'quiconque' and conditions[0] 'The person'." }
+      }
+    },
+    "CC-438-2": {
+      "rule": "CC-438-2",
+      "provision": "438(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches 'Every one who wilfully prevents or impedes or wilfully endeavours to prevent or impede the saving of wreck is guilty of an offence punishable on summary conviction.' (FR: 'Est coupable d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque volontairement empêche ou entrave, ou volontairement cherche à empêcher ou à entraver le sauvetage d’une épave.')." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches 'Every one' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures EN/FR and marks the unencoded s. 2 definition gap ('Wreck takes its inclusive meaning from section 2.'); external s. 787(1) summary penalty measure is recorded in gapCalls." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the 'wreck' object and wilful prevention/impediment or endeavour." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 438(2)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 438(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON' ('Every one') and 'CC-429-1' (Part XI deeming for 'wilfully' / 'volontairement'); unencoded s. 2 'wreck' is marked in statement and gapCalls." }
+      }
+    },
+    "CC-439-1": {
+      "rule": "CC-439-1",
+      "provision": "439(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches 'Every one who makes fast a vessel or boat to a signal, buoy or other sea-mark that is used for purposes of navigation is guilty of an offence punishable on summary conviction.'" },
+        "actor": { "verdict": "ok", "reason": "'every person' matches 'Every one' / 'quiconque'." },
+        "statement": { "verdict": "missing", "reason": "Unlike ss. 438(1), 438(2), 439(2), 440, 441, 442, and 443(1), s. 439(1) ('Every one who makes fast a vessel or boat to a signal, buoy or other sea-mark that is used for purposes of navigation' / 'quiconque amarre un navire ou un bateau à un signal, une bouée ou un autre amer servant à la navigation') contains no express mental-element word; statement silently omits the case-law mens rea gap required by docs/rule-shape.md Marked Gaps ('a mental element fixed by case law ... state what the text states, name what it does not') as well as the external s. 787(1) penalty measure." },
+        "conditions": { "verdict": "ok", "reason": "Captures both navigation-use character of the mark and making a vessel or boat fast to it, without inventing an unstated mental element." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 439(1)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 439(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON' for 'Every one' / 'quiconque'." }
+      }
+    },
+    "CC-439-2": {
+      "rule": "CC-439-2",
+      "provision": "439(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches 'Every person who intentionally alters, removes or conceals a signal, buoy or other sea-mark that is used for purposes of navigation is guilty of' (FR: 'Quiconque intentionnellement change, enlève ou cache un signal, une bouée ou un autre amer servant à la navigation est coupable :')." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches 'Every person' / 'Quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures EN and FR elements." },
+        "conditions": { "verdict": "ok", "reason": "Captures navigation-use requirement and intentional altering, removing, or concealing." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in the prohibition chapeau of s. 439(2)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 439(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON'." }
+      }
+    },
+    "CC-439-2-a": {
+      "rule": "CC-439-2-a",
+      "provision": "439(2)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches 'an indictable offence and liable to imprisonment for a term of not more than 10 years' (FR: 'soit d’un acte criminel passible d’un emprisonnement maximal de dix ans')." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 439(2) places liability on 'Every person' ('Quiconque ... est coupable : a) soit d’un acte criminel passible d’un emprisonnement maximal de dix ans')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states ten-year maximum imprisonment on indictment." },
+        "conditions": { "verdict": "ok", "reason": "Captures indictable conviction trigger for s. 439(2) liability." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 10-year term is in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 439(2)(a)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' for 'Every person' / 'Quiconque' and conditions[0] 'The person'." }
+      }
+    },
+    "CC-439-2-b": {
+      "rule": "CC-439-2-b",
+      "provision": "439(2)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches s. 439(2)(b) ('an offence punishable on summary conviction')." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 439(2) states 'Every person who ... is guilty of ... (b) an offence punishable on summary conviction' (FR: 'Quiconque ... est coupable : ... b) soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire')." },
+        "statement": { "verdict": "missing", "reason": "Omits the default penalty measure and fails to mark that it is set outside the slice by s. 787(1) ('every person who is convicted of an offence punishable on summary conviction is liable to a fine of not more than $5,000 or to a term of imprisonment of not more than two years less a day, or to both')." },
+        "conditions": { "verdict": "wrong", "reason": "Circular precondition: 'The person is convicted summarily of the offence in subsection 439(2).' for 'is punishable on summary conviction if prosecuted summarily', whereas s. 439(2)(b) classifies the offence as 'an offence punishable on summary conviction'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 439(2)(b) itself." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 439(2)(b)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' for 'Every person' / 'Quiconque' and conditions[0] 'The person'." }
+      }
+    },
+    "CC-440": {
+      "rule": "CC-440",
+      "provision": "440",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches s. 440 ('Every person who knowingly and without the written permission of the Minister of Transport removes any stone, wood, earth or other material...')." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches 'Every person' / 'Quiconque'." },
+        "statement": { "verdict": "wrong", "reason": "Pronoun antecedent error: 'a natural bar necessary to the existence of a public harbour or a natural protection for it' makes 'it' refer to 'a public harbour', whereas EN requires 'a natural protection to such a bar' and FR requires 'une protection naturelle pour cette barre' (protection to the bar itself, as conditions[1] states)." },
+        "conditions": { "verdict": "contestable", "reason": "Places 'knowingly' solely in conditions[0] ('The person knowingly removes stone, wood, earth or other material.'), leaving ambiguous whether 'knowingly and without the written permission of the Minister of Transport' (FR: 'sciemment, et sans la permission écrite du ministre des Transports') also requires knowledge of the bar/protection character in conditions[1] and lack of permission in conditions[2]." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 440 offence chapeau." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 440." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON'; external T-18 'Minister of Transport' noted in gapCalls." }
+      }
+    },
+    "CC-440-a": {
+      "rule": "CC-440-a",
+      "provision": "440(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches 'an indictable offence and liable to imprisonment for a term of not more than two years' (FR: 'soit d’un acte criminel passible d’un emprisonnement maximal de deux ans')." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 440 places liability on 'Every person' ('Every person who ... is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than two years', FR: 'Quiconque ... est coupable : a) soit d’un acte criminel...')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states two-year maximum imprisonment on indictment." },
+        "conditions": { "verdict": "ok", "reason": "Captures indictable conviction trigger for s. 440 liability." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; two-year term is in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 440(a)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' for 'Every person' / 'Quiconque' and conditions[0] 'The person'." }
+      }
+    },
+    "CC-440-b": {
+      "rule": "CC-440-b",
+      "provision": "440(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches s. 440(b) ('an offence punishable on summary conviction')." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 440 states 'Every person who ... is guilty of ... (b) an offence punishable on summary conviction' (FR: 'Quiconque ... est coupable : ... b) soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire')." },
+        "statement": { "verdict": "missing", "reason": "Omits the default penalty measure and fails to mark that it is set outside the slice by s. 787(1) ('every person who is convicted of an offence punishable on summary conviction is liable to a fine of not more than $5,000 or to a term of imprisonment of not more than two years less a day, or to both')." },
+        "conditions": { "verdict": "wrong", "reason": "Circular precondition: 'The person is convicted summarily of the section 440 offence.' for 'is punishable on summary conviction if prosecuted summarily', whereas s. 440(b) classifies the offence as 'an offence punishable on summary conviction'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 440(b) itself." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 440(b)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' for 'Every person' / 'Quiconque' and conditions[0] 'The person'." }
+      }
+    },
+    "CC-441-BUILDING": {
+      "rule": "CC-441-BUILDING",
+      "provision": "441",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches the building-demolition branch of s. 441." },
+        "actor": { "verdict": "ok", "reason": "'the person in possession or occupation of the dwelling-house or other building' accurately captures 'Every person who ... pulls down, demolishes or removes all or any part of a dwelling-house or other building of which they are in possession or occupation' (FR: 'dont il a la possession ou l’occupation')." },
+        "statement": { "verdict": "wrong", "reason": "Misapplies Interpretation Act s. 8.2 by treating EN 'a mortgagee, a hypothecary creditor or an owner' vs FR 'd’un créancier hypothécaire ou d’un propriétaire' as a bilingual discrepancy requiring reservation ('Cases turning on a difference in the creditor language remain reserved'), and slightly misquotes FR as 'créancier hypothécaire ou propriétaire' (omitting 'd’un ... d’un'). Under I-21 s. 8.2, EN uses a bijural doublet while FR uses bivalent 'créancier hypothécaire' ('the civil law terminology or meaning is to be adopted in the Province of Quebec and the common law terminology or meaning is to be adopted in the other provinces')." },
+        "conditions": { "verdict": "wrong", "reason": "conditions[1] narrows 'to the prejudice of a mortgagee, a hypothecary creditor or an owner' (FR: 'au préjudice d’un créancier hypothécaire ou d’un propriétaire') with 'in the shared statutory scope', misapplying bilingual intersection to a bijural doublet governed by Interpretation Act ss. 8.1–8.2 (which preserves common-law mortgagee protection outside Quebec and civil-law hypothecary creditor protection in Quebec)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 441 offence chapeau." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 441." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON' (covering 'person' and 'owner'); unencoded s. 2 'dwelling-house' is explicitly marked in statement and logged in gapCalls." }
+      }
+    },
+    "CC-441-SEVERANCE": {
+      "rule": "CC-441-SEVERANCE",
+      "provision": "441",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches the severance branch of s. 441." },
+        "actor": { "verdict": "contestable", "reason": "Encodes 'every person' without possession/occupation, while statement itself flags 'a disputed possession or occupation requirement in the severance branch remain reserved'. Literally 'of which they are in possession or occupation' / 'dont il a la possession ou l’occupation' attaches only to 'a dwelling-house or other building', whereas the marginal note ('Occupant injuring building' / 'Occupant qui détériore un bâtiment') and definite articles ('the freehold', 'the immovable property') support an occupant-only reading (escalated)." },
+        "statement": { "verdict": "wrong", "reason": "Misstates FR 'sépare de la propriété foncière ou d’un bien en propriété franche toute chose qui y est fixée à demeure ou incorporée' as 'French refers to a thing permanently fixed to or incorporated in the real property', dropping 'ou d’un bien en propriété franche' (FR's common-law freehold term). Also misapplies Interpretation Act s. 8.2 by treating the bijural creditor and property doublets as a bilingual reservation rather than provincial-tradition routing." },
+        "conditions": { "verdict": "wrong", "reason": "conditions[1] encodes only EN 'severs a fixture from the freehold to which it is fixed or severs movable property from the immovable property to which it is permanently attached or joined' with 'in the shared case', omitting FR 'toute chose qui y est ... incorporée' ('anything ... incorporated in it', distinct from 'fixée à demeure' / 'permanently attached or joined'); and both conditions[0] ('in the shared statutory scope') and conditions[1] ('in the shared case') misapply bilingual intersection to bijural terms governed by Interpretation Act ss. 8.1–8.2." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 441 offence chapeau." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 441." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON' and 'CC-428' (Part XI 'property' definition)." }
+      }
+    },
+    "CC-441-a": {
+      "rule": "CC-441-a",
+      "provision": "441(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches 'an indictable offence and liable to imprisonment for a term of not more than five years' (FR: 'soit d’un acte criminel passible d’un emprisonnement maximal de cinq ans')." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 441 places liability on 'Every person' ('Every person who ... is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years', FR: 'Quiconque ... est coupable : a) soit d’un acte criminel...')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states five-year maximum imprisonment on indictment." },
+        "conditions": { "verdict": "ok", "reason": "Captures indictable conviction trigger for s. 441 liability." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; five-year term is in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 441(a)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' for 'Every person' / 'Quiconque' and conditions[0] 'The person'." }
+      }
+    },
+    "CC-441-b": {
+      "rule": "CC-441-b",
+      "provision": "441(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches s. 441(b) ('an offence punishable on summary conviction')." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 441 states 'Every person who ... is guilty of ... (b) an offence punishable on summary conviction' (FR: 'Quiconque ... est coupable : ... b) soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire')." },
+        "statement": { "verdict": "missing", "reason": "Omits the default penalty measure and fails to mark that it is set outside the slice by s. 787(1) ('every person who is convicted of an offence punishable on summary conviction is liable to a fine of not more than $5,000 or to a term of imprisonment of not more than two years less a day, or to both')." },
+        "conditions": { "verdict": "wrong", "reason": "Circular precondition: 'The person is convicted summarily of the section 441 offence.' for 'is punishable on summary conviction if prosecuted summarily', whereas s. 441(b) classifies the offence as 'an offence punishable on summary conviction'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 441(b) itself." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 441(b)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' for 'Every person' / 'Quiconque' and conditions[0] 'The person'." }
+      }
+    },
+    "CC-442": {
+      "rule": "CC-442",
+      "provision": "442",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches 'Every one who wilfully pulls down, defaces, alters or removes anything planted or set up as the boundary line or part of the boundary line of land is guilty of an offence punishable on summary conviction.'" },
+        "actor": { "verdict": "ok", "reason": "'every person' matches 'Every one' / 'quiconque'." },
+        "statement": { "verdict": "wrong", "reason": "Narrows statutory 'anything planted or set up as the boundary line or part of the boundary line of land' (FR: 'une chose plantée ou posée comme ligne de démarcation, ou partie de la ligne de démarcation de terrains') to 'an object planted or set up', which connotes an inanimate artifact and risks excluding living trees, shrubs, or hedges 'planted' as a boundary line. (External s. 787(1) penalty measure is also noted in gapCalls.)" },
+        "conditions": { "verdict": "wrong", "reason": "conditions[0] and conditions[1] repeat the narrowing substitution 'An object' / 'that object' in place of statutory 'anything' / 'une chose' ('anything planted or set up')." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 442." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 442." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON' and 'CC-429-1' (Part XI 'wilfully' deeming)." }
+      }
+    },
+    "CC-443-1-a": {
+      "rule": "CC-443-1-a",
+      "provision": "443(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches s. 443(1)(a)." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures EN 'a boundary mark lawfully placed to mark any international, provincial, county or municipal boundary' and FR 'une borne licitement placée pour indiquer une frontière ou limite internationale ou provinciale, ou les limites d’un comté ou d’une municipalité'." },
+        "conditions": { "verdict": "ok", "reason": "Captures lawful placement for the enumerated boundaries and intentional pulling down, defacing, altering, or removing." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 443(1)(a)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 443(1)(a)." },
+        "defLinks": { "verdict": "missing", "reason": "FR s. 443(1)(a) expressly uses the s. 2 defined term 'municipalité' ('ou les limites d’un comté ou d’une municipalité', EN 'municipal boundary'), defined in s. 2 ('municipality' / 'municipalité'), yet no definition rule is encoded/linked and statement does not mark the s. 2 gap." }
+      }
+    },
+    "CC-443-1-b": {
+      "rule": "CC-443-1-b",
+      "provision": "443(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition matches s. 443(1)(b)." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures EN and FR ('a boundary mark lawfully placed by a land surveyor to mark any limit, boundary or angle of a concession, range, lot or parcel of land' / 'une borne licitement placée par un arpenteur pour marquer une limite, ou un angle d’une concession, d’un rang, d’un lot ou d’un lopin de terre') and properly cross-references s. 443(2) in prose." },
+        "conditions": { "verdict": "ok", "reason": "Captures lawful placement by a land surveyor for the listed land divisions and intentional interference." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 443(1)(b)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "s. 443(1)(b) itself states no override words; under docs/rule-shape.md the exception edge belongs on s. 443(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON'." }
+      }
+    },
+    "CC-443-1-INDICTABLE": {
+      "rule": "CC-443-1-INDICTABLE",
+      "provision": "443(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches 'guilty of an indictable offence and liable to imprisonment for a term of not more than five years'." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 443(1) places liability on 'Every person' ('Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than five years', FR: 'Est coupable d’un acte criminel passible d’un emprisonnement maximal de cinq ans ... quiconque')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states five-year maximum imprisonment on indictment for either branch of s. 443(1)." },
+        "conditions": { "verdict": "ok", "reason": "Captures indictable conviction trigger under s. 443(1)." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; five-year term is in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 443(1)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' for 'Every person' / 'quiconque' and conditions[0] 'The person'." }
+      }
+    },
+    "CC-443-1-SUMMARY": {
+      "rule": "CC-443-1-SUMMARY",
+      "provision": "443(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches the summary-conviction limb of s. 443(1)." },
+        "actor": { "verdict": "wrong", "reason": "Error Pattern 46: encodes 'the sentencing court', whereas s. 443(1) places liability on 'Every person' ('is guilty of an offence punishable on summary conviction', FR: 'd’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque')." },
+        "statement": { "verdict": "missing", "reason": "Omits the default penalty measure and fails to mark that it is set outside the slice by s. 787(1) ('every person who is convicted of an offence punishable on summary conviction is liable to a fine of not more than $5,000 or to a term of imprisonment of not more than two years less a day, or to both')." },
+        "conditions": { "verdict": "wrong", "reason": "Circular precondition: 'The person is convicted summarily under subsection 443(1).' for 'is punishable on summary conviction if prosecuted summarily', whereas s. 443(1) states 'is guilty of an offence punishable on summary conviction'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 443(1) itself." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 443(1)." },
+        "defLinks": { "verdict": "missing", "reason": "Error Pattern 17: defLinks is empty, omitting 'CC-2-PERSON' for 'Every person' / 'quiconque' and conditions[0] 'The person'." }
+      }
+    },
+    "CC-443-2": {
+      "rule": "CC-443-2",
+      "provision": "443(2)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Encoded as 'saving' matching the XML marginal note ('Saving provision' / 'Réserve', parallel to CC-430-6/CC-430-7), whereas under docs/rule-shape.md 'saving' preserves a right, power, status or liability while 'exemption' takes a class out of a charge or duty, and the operative text states 'A land surveyor does not commit an offence under subsection (1) where...' (escalated)." },
+        "actor": { "verdict": "wrong", "reason": "Encodes 'the court determining guilt', whereas s. 443(2) never mentions a court and takes 'A land surveyor' (FR: 'Un arpenteur') acting 'in his operations as a land surveyor' as its grammatical and normative subject (consistent with defLinks linking 'CC-2-PERSON')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the chapeau non-culpability rule and paragraph (1)(b) scope restriction." },
+        "conditions": { "verdict": "ok", "reason": "Captures surveyor operations, paragraph 443(1)(b) mark scope, and disjunctive satisfaction of paragraph (2)(a) or (2)(b)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 443(2)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "wrong", "reason": "Carries an unencoded prose target ('protection from the subsection 443(1) offence in the specified land surveyor operations', targetEncoded: false) instead of pointing to the encoded target '443(1)(b)' (CC-443-1-b, targetEncoded: true). Under docs/rule-shape.md, target names 'the provision designation overridden ... or, when the override aims outside the slice, the words that name the target'; s. 443(2) takes 'a boundary mark mentioned in paragraph (1)(b)' out of s. 443(1)(b), which is encoded in this slice." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON' covering 'A land surveyor'." }
+      }
+    },
+    "CC-443-2-a": {
+      "rule": "CC-443-2-a",
+      "provision": "443(2)(a)",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Encoded as 'applicationGate' with overrides: [], whereas s. 443(2)(a) ('he takes up, when necessary, a boundary mark mentioned in paragraph (1)(b) and carefully replaces it as it was before he took it up') is one of two disjunctive substantive branches of the s. 443(2) exemption (or saving) rather than a rule gating when another rule applies under docs/rule-shape.md." },
+        "actor": { "verdict": "wrong", "reason": "Encodes 'the court determining guilt' and phrases statement as 'Apply the surveyor’s exclusion...', whereas s. 443(2)(a) governs 'A land surveyor' / 'Un arpenteur' acting 'in his operations as a land surveyor', never mentioning a court." },
+        "statement": { "verdict": "ok", "reason": "Faithfully captures the branch conditions and surfaces the EN/FR difference between 'carefully replaces it as it was before he took it up' and 'la replace soigneusement dans la position qu’elle occupait auparavant'." },
+        "conditions": { "verdict": "contestable", "reason": "conditions[3] writes 'In the common case, the surveyor carefully replaces the mark in its former position as it was before.', merging EN 'as it was before he took it up' and FR 'dans la position qu’elle occupait auparavant' rather than settling or recording the R. v. Daoust shared meaning (where FR focuses on position specifically, yielding a slightly broader penal exemption; escalated)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 443(2)(a)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Branch under s. 443(2); override words 'A land surveyor does not commit an offence under subsection (1)' sit in the s. 443(2) chapeau." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PERSON' covering 'A land surveyor'." }
+      }
+    },
+    "CC-443-2-b": {
+      "rule": "CC-443-2-b",
+      "provision": "443(2)(b)",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Encoded as 'applicationGate' with overrides: [], whereas s. 443(2)(b) ('he takes up a boundary mark mentioned in paragraph (1)(b) in the course of surveying for a highway or other work...') is a disjunctive substantive branch of the s. 443(2) surveyor exemption (or saving), not an application gate." },
+        "actor": { "verdict": "wrong", "reason": "Encodes 'the court determining guilt' and phrases statement as 'Apply the surveyor’s exclusion...', whereas s. 443(2)(b) governs 'A land surveyor' / 'Un arpenteur', never mentioning a court." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the highway/work impossibility trigger and explicitly reserves the bilingual divergence between EN 'permanent record' and FR 'levé permanent'." },
+        "conditions": { "verdict": "contestable", "reason": "conditions[4] states 'The surveyor establishes a permanent record sufficient to ascertain the original position in the clear shared case.' without naming the clear shared case itself (FR 'un levé permanent suffisamment précis pour permettre d’en déterminer l’emplacement', i.e., a sufficiently precise permanent survey, which satisfies both FR 'levé permanent' and EN 'permanent record'; escalated)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 443(2)(b)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Branch under s. 443(2); override words sit in the s. 443(2) chapeau." },
+        "defLinks": { "verdict": "missing", "reason": "s. 443(2)(b) uses the s. 2 defined term 'highway' ('surveying for a highway or other work' / 'une voie publique ou autre ouvrage'), defined in s. 2 as 'a road to which the public has the right of access, and includes bridges over which or tunnels through which a road passes' ('voie publique ou grande route'), yet no definition rule is encoded/linked and statement does not mark the s. 2 gap." }
+      }
+    }
+  }
+}

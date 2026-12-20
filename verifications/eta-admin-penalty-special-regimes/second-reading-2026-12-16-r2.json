@@ -1,0 +1,107 @@
+{
+  "scope": "Round 2 second reading, eta-admin-penalty-special-regimes: the 16 rules revised after round 1 (ETA-285.01-3-b, ETA-285.01-4-b, ETA-285.01-4-c, ETA-285.01-6, ETA-285.03-1-S325P, ETA-285.1-1-PROP, ETA-285.1-2, ETA-285.1-3-a, ETA-285.1-3-b, ETA-285.1-5, ETA-285.1-7, ETA-285.1-8-a, ETA-285.1-10, ETA-285.1-12-b, ETA-285.1-15-a, ETA-285.1-15-b), all 9 fields each, against the official English and French texts of ss. 285.01, 285.02, 285.03 and 285.1, docs/rule-shape.md and the error-pattern library. Same-family reader (Claude), English and French.",
+  "rules_judged": 16,
+  "fields_judged": 144,
+  "findings": [
+    {
+      "id": "ETA-285.1-5",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The second condition makes relevance of the false statement to the net tax for one reporting period, one amount of tax payable or one rebate (or 'one of each') a precondition of the s. 285.1(5) amount. The text sets no such precondition: (A), (B) and (C) are only the items of 'the total of all amounts each of which is'. If the statement is relevant to none of them the total is nil, (b) is nil and the penalty is still $1,000 under para. (a); the condition excludes that case. It also limits the rule to one period, tax or rebate, where the text totals every such amount. The formula's one-amount-per-branch limit is coverage, not a condition the provision attaches.",
+      "suggested_fix": "Keep only 'the person is liable to a penalty under s. 285.1(4) in respect of the false statement'. Move the coverage limit to the statement as a marked gap, for example: 'Where the statement is relevant to several reporting periods, taxes or rebates, subpara. (ii) totals every such amount; the formula carries one amount per branch and the rest is not encoded. A branch to which the statement is not relevant contributes nil.'"
+    },
+    {
+      "id": "ETA-285.1-5",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "Subpara. (ii) is paraphrased as '50% of the total of: (A)... (B)... (C)', which drops 'all amounts each of which is'. Read alone, the statement describes a total of three amounts, while the text totals any number of (A), (B) and (C) amounts. The closing note ('takes one amount under each') implies the limit but does not say the rest is not encoded.",
+      "suggested_fix": "Write '50% of the total of all amounts each of which is (A)...' and state the gap plainly, as in the conditions fix."
+    },
+    {
+      "id": "ETA-285.1-5",
+      "field": "amounts",
+      "verdict": "defensible",
+      "reason": "The label 'rate of the total understatement' uses a word the text does not use. Branch (C) is a rebate overstatement, not an understatement. The value 50/100 is right.",
+      "suggested_fix": "Use a label such as 'rate of the total of the (A), (B) and (C) amounts, %'."
+    },
+    {
+      "id": "ETA-285.1-12-b",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The conditions list is empty, although the provision attaches a scope ('For the purpose of applying this section'), a trigger (gross entitlements in respect of a planning or valuation activity in the course of which the person makes or furnishes, participates in the making of or causes another person to make or furnish a false statement) and limits on what is excluded: penalties determined under (3)(a), in respect of that false statement, notice sent before that time, and the in-text carve-out '(other than a penalty the assessment of which is void because of subsection (13))'. The contract puts carve-outs written in the provision's own text into conditions (error patterns 42 and 43). The statement carries them, but the structured field is empty.",
+      "suggested_fix": "Conditions: ['gross entitlements are being determined for the purpose of applying s. 285.1', 'the gross entitlements are in respect of a planning activity or a valuation activity in the course of which the person makes or furnishes, participates in the making of or causes another person to make or furnish a false statement', 'the amounts excluded are penalties determined under s. 285.1(3)(a) in respect of that false statement for which notice of assessment was sent to the person before that time', 'a penalty whose assessment is void because of s. 285.1(13) is not excluded']."
+    },
+    {
+      "id": "ETA-285.1-12-b",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "'shall exclude' cuts amounts out of the gross entitlements measure that the s. 285.1(1) definition and s. 285.1(3)(a) consume. With no edge, the graph does not show this interaction (error pattern 18), although none of the five edge words occurs literally. Its sibling (12)(a) carries edges to 285.1(3)(a).",
+      "suggested_fix": "Optionally add an exception edge to '285.1(3)(a)' (or to the s. 285.1(1) gross entitlements definition), with words 'shall exclude the total of all amounts each of which is the amount of a penalty' and a note that the exclusion reduces the gross entitlements (3)(a) uses. Otherwise, say in the statement that no edge is recorded."
+    },
+    {
+      "id": "ETA-285.1-12-b",
+      "field": "formula",
+      "verdict": "defensible",
+      "reason": "The exclusion is a computation (gross entitlements less the total of earlier (3)(a) penalties). It is left in prose and folded into the input variable grossEntitlements of ETA-285.1-3-a. That reading is reasonable, but the statement does not say the computation stays in prose.",
+      "suggested_fix": "Either type it, as excess or sub of grossEntitlementsBeforeExclusion and priorPara3aPenalties, or add one sentence: 'The exclusion is carried in prose; ETA-285.1-3-a takes grossEntitlements after it.'"
+    },
+    {
+      "id": "ETA-285.1-15-b",
+      "field": "defLinks",
+      "verdict": "wrong",
+      "reason": "Para. (b) operates only within the shared chapeau of s. 285.1(15), which excludes 'an employee engaged in an excluded activity'. The rule's own conditions restate that exclusion. 'excluded activity' is an in-block definition (ETA-285.1-1-EA) and is not linked. The sibling ETA-285.1-15-a links it (error pattern 17).",
+      "suggested_fix": "Add ETA-285.1-1-EA to defLinks."
+    },
+    {
+      "id": "ETA-285.1-15-b",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "'In the same case' leans on the sibling rule for its antecedent. A split paragraph rule should carry the chapeau's scope in its own statement (error pattern 65). The conditions do carry it.",
+      "suggested_fix": "Begin: 'If an employee (other than a specified employee as defined in s. 248(1) of the Income Tax Act, or an employee engaged in an excluded activity) is employed by the other person referred to in s. 285.1(2) and (4), the conduct of the employee is deemed...'."
+    },
+    {
+      "id": "ETA-285.1-15-b",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote starts at '(b)'. The chapeau tests the conditions restate (employment by the other person, not a specified employee, not engaged in an excluded activity) are therefore outside the verbatim check (error pattern 79). The chapeau, (a) and (b) are one contiguous run with no marginal note between them.",
+      "suggested_fix": "Quote the whole of s. 285.1(15), from 'If an employee' to 'to the other person.'"
+    },
+    {
+      "id": "ETA-285.1-15-a",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The third condition states 'the false statement could be used by or on behalf of the other person for a purpose of Part IX' as an all-or-nothing condition. In the text it is an extent limit ('to the extent that'). The statement keeps 'to the extent', so the structured field is weaker than the statement.",
+      "suggested_fix": "Write: 'to the extent that the false statement could be used by or on behalf of the other person for a purpose of Part IX'."
+    },
+    {
+      "id": "ETA-285.1-8-a",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The deeming applies 'For the purpose of applying this section (other than subsections (4) and (5))'. The single edge targets 285.1(2), and the note narrows it to 'the s. 285.1(2) and (3) penalty'. The deemed single false statement also matters for (12)(a)-(c) and for (14) ('the same false statement'), which are not excluded (error pattern 55, in a weak form).",
+      "suggested_fix": "Either target the subject matter, for example 'false statements for s. 285.1 other than subsections (4) and (5)', or keep the edge and widen the note: 'for every provision of s. 285.1 other than (4) and (5), including (2), (3), (12) and (14)'."
+    },
+    {
+      "id": "ETA-285.1-3-b",
+      "field": "defLinks",
+      "verdict": "defensible",
+      "reason": "The para. (b) text ('in any other case, $1,000') does not literally use 'planning activity', 'valuation activity' or 'false statement'. The PA and VA links rest on the 'any other case' anaphora to para. (a), and FS on the chapeau. The rule's conditions use all three, so the links are reasonable.",
+      "suggested_fix": "No change needed. Optionally extend the quote to the chapeau so that the FS link sits in the quoted text."
+    },
+    {
+      "id": "ETA-285.03-1-S325P",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The definition is expressly built from 'the following conditions' (a) and (b), including a 'one of the purposes' test. The conditions list is empty, and they appear only in the statement. Term definitions in this block keep conditions empty by house practice, so this is acceptable, but error pattern 42 warns against treating a definition as unconditional by default.",
+      "suggested_fix": "Optionally list (a) 'the transaction or series is, or is part of, a section 325 avoidance transaction' and (b) 'one of the purposes of the transaction or series is to reduce a transferee's s. 325 liability as described in subpara. (b)(i), or to reduce the person's or another person's ability to pay a Part IX amount'."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 285.1(5)(b)(ii)(B) and (C): the French says 'l'excédent éventuel du montant visé à la division (A) sur le montant visé à la division (B)' and then lists the two amounts as (I) and (II). This is an internal cross-label slip in the French (it means (I) over (II)), not a divergence of meaning. The direction is the same in both languages: tax payable over tax payable if true, and rebate if true over rebate payable. The encoded excess operands match both.",
+    "s. 285.03(1) 'section 325 avoidance planning' (b)(ii): the English says 'ability to pay any amount payable or remittable, or that may become payable or remittable', while the French says 'payer un montant dû, ou qui peut devenir dû', with no separate 'à verser' (remittable). 'dû' plausibly covers both, so the meaning is likely shared. Not recorded in ETA-285.03-1-S325P; consider a short note.",
+    "s. 285.1(8)(a)(i) and the s. 285.1(1) definitions: the French list has six items (arrangement, bien, entité, mécanisme, plan, régime) for the English five (arrangement, entity, plan, property, scheme), consistently across the section. English 'scheme' appears to be rendered by both 'mécanisme' and 'régime'. No divergence in effect.",
+    "s. 285.1(2): the French puts 'ou qui participe à un tel énoncé' at the end, for the English 'participates in the making of'. s. 285.1(2), (4) and (10): 'would reasonably be expected to know' / 'aurait vraisemblablement su' is used consistently. These read the same.",
+    "ss. 285.01(3)(b), (4)(b), (4)(c), (6); 285.1(3)(a) ('1 000 $ ou, s'il est plus élevé' = greater), (7), (10), (12)(b), (15)(a) and (b): checked, no divergence."
+  ],
+  "summary": "3 wrong, 10 defensible, 131 right of 144 fields. Wrong: ETA-285.1-5 conditions make relevance to one period, tax or rebate a precondition (this excludes the $1,000 minimum where the statement is relevant to none, and limits the rule to one amount per branch; the formula's coverage limit belongs in the statement as a gap); ETA-285.1-12-b conditions are empty despite the scope, the trigger and the in-text carve-out for void assessments under (13); ETA-285.1-15-b does not link 'excluded activity' (ETA-285.1-1-EA), which its chapeau and conditions use. All quotes and edge words are verbatim in their own subsections, every cited subsection checks out, the formulas of 285.1-3-a and 285.1-5 match both texts (comparators, literals 1,000 / 100,000 / 50%, s. 125 floor on (A), 'if any' floors on (B) and (C)), and coverage of ss. 285.01-285.1 is complete. Context only (not counted): the parallel branch ETA-285.1-12-c also omits the void-assessment carve-out, the extent limit and the prior-notice limit from its conditions, so fix it alongside 12-b."
+}

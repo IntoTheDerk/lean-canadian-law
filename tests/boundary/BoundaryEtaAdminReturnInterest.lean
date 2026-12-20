@@ -19,4 +19,3 @@ theorem boundary_ETA_280p1_4 : amountEq (evalExpr [("unpaidAtFilingDeadline", �
 theorem boundary_ETA_280p1_5 : amountEq (evalExpr [("unpaidAtFilingDeadline", ⟨100120, 1⟩), ("completeMonths", ⟨12, 1⟩)] (rule_ETA_280p1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨20024, 5⟩ = true := by decide
 theorem boundary_ETA_280p1_6 : amountEq (evalExpr [("unpaidAtFilingDeadline", ⟨0, 1⟩), ("completeMonths", ⟨13, 1⟩)] (rule_ETA_280p1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_280p1_7 : amountEq (evalExpr [("unpaidAtFilingDeadline", ⟨100120, 1⟩), ("completeMonths", ⟨13, 1⟩)] (rule_ETA_280p1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨20024, 5⟩ = true := by decide
-

@@ -3,6 +3,8 @@
 # Reader: Anthropic Claude (fresh same-family second reading; same
 # family as the drafter, so the reading stands as a second reading
 # and earns no cross-family credit)
+# Drafting family: Google Gemini (Stage 4 condition lift, Claim #1170, Google Gemini 4 Neon)
+# Reading family: Anthropic Claude (independent cross-family review of Stage 4 condition lift, Claude Code CLI, Fable 5.2)
 """Rules block ei-benefit-repayment: Employment Insurance Act (E-5.6),
 Part VII (ss. 144 to 152), benefit repayment: the year-end repayment of
 regular benefits by a claimant whose income for the taxation year
@@ -745,6 +747,82 @@ def eval_expr(e, env):
             "greater": max(a, b), "excess": max(Fraction(0), a - b)}[op]
 
 
+EI_BR_CONDS = {
+    'EIA-145-1': 'EiBrCond.incomeExceeds125PctMyie',
+    'EIA-145-2': 'EiBrCond.prior10YrRegularWeeksLt1',
+    'EIA-145-3': 'EiBrCond.atom .regularBenefitsBeforeJune30_1996',
+    'EIA-145-4-A': 'EiBrCond.atom .diedAfterOctBeforeMayNextYear',
+    'EIA-145-4-B': 'EiBrCond.not (EiBrCond.atom .diedAfterOctBeforeMayNextYear)',
+    'EIA-146-A': 'EiBrCond.and (EiBrCond.atom .requiredToMakeBenefitRepayment) (EiBrCond.atom .diedAfterOctBeforeMayNextYear)',
+    'EIA-146-B': 'EiBrCond.and (EiBrCond.atom .requiredToMakeBenefitRepayment) (EiBrCond.and (EiBrCond.not (EiBrCond.atom .diedAfterOctBeforeMayNextYear)) (EiBrCond.or (EiBrCond.not (EiBrCond.atom .filerIsAlternativeLegalRep)) (EiBrCond.atom .claimantUnableToFile)))',
+    'EIA-146-C': 'EiBrCond.and (EiBrCond.atom .requiredToMakeBenefitRepayment) (EiBrCond.and (EiBrCond.not (EiBrCond.atom .claimantOrRepFiledReturn)) (EiBrCond.atom .ministerRequiredByWrittenNotice))',
+    'EIA-147': 'EiBrCond.or (EiBrCond.or (EiBrCond.and (EiBrCond.atom .requiredToMakeBenefitRepayment) (EiBrCond.atom .diedAfterOctBeforeMayNextYear)) (EiBrCond.and (EiBrCond.atom .requiredToMakeBenefitRepayment) (EiBrCond.and (EiBrCond.not (EiBrCond.atom .diedAfterOctBeforeMayNextYear)) (EiBrCond.or (EiBrCond.not (EiBrCond.atom .filerIsAlternativeLegalRep)) (EiBrCond.atom .claimantUnableToFile))))) (EiBrCond.and (EiBrCond.atom .requiredToMakeBenefitRepayment) (EiBrCond.and (EiBrCond.not (EiBrCond.atom .claimantOrRepFiledReturn)) (EiBrCond.atom .ministerRequiredByWrittenNotice)))',
+    'EIA-151-1': 'EiBrCond.and (EiBrCond.atom .obtainedUnderITA) (EiBrCond.and (EiBrCond.atom .necessaryForPartVIIAndS43) (EiBrCond.atom .recipientIsCommissionOrAuthorized))',
+    'EIA-151-2': 'EiBrCond.and (EiBrCond.atom .obtainedUnderS151_1) (EiBrCond.atom .personAuthorizedByCommission)',
+    'EIA-152': 'EiBrCond.atom .governorInCouncilApprovesRegulations',
+}
+
+def render_lift_theorems():
+    out = [
+        "",
+        "-- Stage 4 Logic Lift (Claim #1170): all 12 conditional rules lifted into EiBrCond",
+        "theorem all_conditional_rules_lifted : (rules.all fun r => r.conditions.isEmpty || r.eiBrCond.isSome) = true := by decide",
+        "",
+        "theorem lift_EIA_145_1_pos_1 : evalRuleEiBrCond rule_EIA_145_1 { income := 75001, maxYearlyInsurableEarnings := 60000 } = true := by decide",
+        "theorem lift_EIA_145_1_neg_1 : evalRuleEiBrCond rule_EIA_145_1 { income := 75000, maxYearlyInsurableEarnings := 60000 } = false := by decide",
+        "theorem lift_EIA_145_2_pos_1 : evalRuleEiBrCond rule_EIA_145_2 {} = true := by decide",
+        "theorem lift_EIA_145_2_neg_1 : evalRuleEiBrCond rule_EIA_145_2 { prior10YrRegularBenefitWeeks := 1 } = false := by decide",
+        "theorem lift_EIA_145_3_pos_1 : evalRuleEiBrCond rule_EIA_145_3 { facts := [.regularBenefitsBeforeJune30_1996] } = true := by decide",
+        "theorem lift_EIA_145_3_neg_1 : evalRuleEiBrCond rule_EIA_145_3 {} = false := by decide",
+        "theorem lift_EIA_145_4_A_pos_1 : evalRuleEiBrCond rule_EIA_145_4_A { facts := [.diedAfterOctBeforeMayNextYear] } = true := by decide",
+        "theorem lift_EIA_145_4_A_neg_1 : evalRuleEiBrCond rule_EIA_145_4_A {} = false := by decide",
+        "theorem lift_EIA_145_4_B_pos_1 : evalRuleEiBrCond rule_EIA_145_4_B {} = true := by decide",
+        "theorem lift_EIA_145_4_B_neg_1 : evalRuleEiBrCond rule_EIA_145_4_B { facts := [.diedAfterOctBeforeMayNextYear] } = false := by decide",
+        "theorem lift_EIA_146_A_pos_1 : evalRuleEiBrCond rule_EIA_146_A { facts := [.diedAfterOctBeforeMayNextYear, .requiredToMakeBenefitRepayment] } = true := by decide",
+        "theorem lift_EIA_146_A_neg_1 : evalRuleEiBrCond rule_EIA_146_A {} = false := by decide",
+        "theorem lift_EIA_146_A_neg_2 : evalRuleEiBrCond rule_EIA_146_A { facts := [.requiredToMakeBenefitRepayment] } = false := by decide",
+        "theorem lift_EIA_146_A_neg_3 : evalRuleEiBrCond rule_EIA_146_A { facts := [.diedAfterOctBeforeMayNextYear] } = false := by decide",
+        "theorem lift_EIA_146_B_pos_1 : evalRuleEiBrCond rule_EIA_146_B { facts := [.requiredToMakeBenefitRepayment] } = true := by decide",
+        "theorem lift_EIA_146_B_neg_1 : evalRuleEiBrCond rule_EIA_146_B {} = false := by decide",
+        "theorem lift_EIA_146_B_neg_2 : evalRuleEiBrCond rule_EIA_146_B { facts := [.filerIsAlternativeLegalRep, .requiredToMakeBenefitRepayment] } = false := by decide",
+        "theorem lift_EIA_146_B_neg_3 : evalRuleEiBrCond rule_EIA_146_B { facts := [.diedAfterOctBeforeMayNextYear, .requiredToMakeBenefitRepayment] } = false := by decide",
+        "theorem lift_EIA_146_B_pos_2 : evalRuleEiBrCond rule_EIA_146_B { facts := [.claimantUnableToFile, .filerIsAlternativeLegalRep, .requiredToMakeBenefitRepayment] } = true := by decide",
+        "theorem lift_EIA_146_C_pos_1 : evalRuleEiBrCond rule_EIA_146_C { facts := [.ministerRequiredByWrittenNotice, .requiredToMakeBenefitRepayment] } = true := by decide",
+        "theorem lift_EIA_146_C_neg_1 : evalRuleEiBrCond rule_EIA_146_C {} = false := by decide",
+        "theorem lift_EIA_146_C_neg_2 : evalRuleEiBrCond rule_EIA_146_C { facts := [.claimantOrRepFiledReturn, .ministerRequiredByWrittenNotice, .requiredToMakeBenefitRepayment] } = false := by decide",
+        "theorem lift_EIA_146_C_neg_3 : evalRuleEiBrCond rule_EIA_146_C { facts := [.requiredToMakeBenefitRepayment] } = false := by decide",
+        "theorem lift_EIA_146_C_neg_4 : evalRuleEiBrCond rule_EIA_146_C { facts := [.ministerRequiredByWrittenNotice] } = false := by decide",
+        "theorem lift_EIA_147_pos_1 : evalRuleEiBrCond rule_EIA_147 { facts := [.requiredToMakeBenefitRepayment] } = true := by decide",
+        "theorem lift_EIA_147_neg_1 : evalRuleEiBrCond rule_EIA_147 {} = false := by decide",
+        "theorem lift_EIA_147_neg_2 : evalRuleEiBrCond rule_EIA_147 { facts := [.claimantOrRepFiledReturn, .filerIsAlternativeLegalRep, .ministerRequiredByWrittenNotice, .requiredToMakeBenefitRepayment] } = false := by decide",
+        "theorem lift_EIA_147_pos_2 : evalRuleEiBrCond rule_EIA_147 { facts := [.filerIsAlternativeLegalRep, .ministerRequiredByWrittenNotice, .requiredToMakeBenefitRepayment] } = true := by decide",
+        "theorem lift_EIA_147_pos_3 : evalRuleEiBrCond rule_EIA_147 { facts := [.diedAfterOctBeforeMayNextYear, .requiredToMakeBenefitRepayment] } = true := by decide",
+        "theorem lift_EIA_147_neg_3 : evalRuleEiBrCond rule_EIA_147 { facts := [.diedAfterOctBeforeMayNextYear, .ministerRequiredByWrittenNotice] } = false := by decide",
+        "theorem lift_EIA_147_neg_4 : evalRuleEiBrCond rule_EIA_147 { facts := [.filerIsAlternativeLegalRep, .requiredToMakeBenefitRepayment] } = false := by decide",
+        "theorem lift_EIA_147_pos_4 : evalRuleEiBrCond rule_EIA_147 { facts := [.claimantUnableToFile, .filerIsAlternativeLegalRep, .requiredToMakeBenefitRepayment] } = true := by decide",
+        "theorem lift_EIA_151_1_pos_1 : evalRuleEiBrCond rule_EIA_151_1 { facts := [.necessaryForPartVIIAndS43, .obtainedUnderITA, .recipientIsCommissionOrAuthorized] } = true := by decide",
+        "theorem lift_EIA_151_1_neg_1 : evalRuleEiBrCond rule_EIA_151_1 {} = false := by decide",
+        "theorem lift_EIA_151_1_neg_2 : evalRuleEiBrCond rule_EIA_151_1 { facts := [.obtainedUnderITA, .recipientIsCommissionOrAuthorized] } = false := by decide",
+        "theorem lift_EIA_151_1_neg_3 : evalRuleEiBrCond rule_EIA_151_1 { facts := [.necessaryForPartVIIAndS43, .recipientIsCommissionOrAuthorized] } = false := by decide",
+        "theorem lift_EIA_151_1_neg_4 : evalRuleEiBrCond rule_EIA_151_1 { facts := [.necessaryForPartVIIAndS43, .obtainedUnderITA] } = false := by decide",
+        "theorem lift_EIA_151_2_pos_1 : evalRuleEiBrCond rule_EIA_151_2 { facts := [.obtainedUnderS151_1, .personAuthorizedByCommission] } = true := by decide",
+        "theorem lift_EIA_151_2_neg_1 : evalRuleEiBrCond rule_EIA_151_2 {} = false := by decide",
+        "theorem lift_EIA_151_2_neg_2 : evalRuleEiBrCond rule_EIA_151_2 { facts := [.personAuthorizedByCommission] } = false := by decide",
+        "theorem lift_EIA_151_2_neg_3 : evalRuleEiBrCond rule_EIA_151_2 { facts := [.obtainedUnderS151_1] } = false := by decide",
+        "theorem lift_EIA_152_pos_1 : evalRuleEiBrCond rule_EIA_152 { facts := [.governorInCouncilApprovesRegulations] } = true := by decide",
+        "theorem lift_EIA_152_neg_1 : evalRuleEiBrCond rule_EIA_152 {} = false := by decide",
+        "",
+        "-- Structural and boundary theorems",
+        "theorem s145_1_clawback_boundaries : (evalRuleEiBrCond rule_EIA_145_1 { income := 74999, maxYearlyInsurableEarnings := 60000 } == false) && (evalRuleEiBrCond rule_EIA_145_1 { income := 75000, maxYearlyInsurableEarnings := 60000 } == false) && (evalRuleEiBrCond rule_EIA_145_1 { income := 75001, maxYearlyInsurableEarnings := 60000 } == true) && (evalRuleEiBrCond rule_EIA_145_1 { income := 100000, maxYearlyInsurableEarnings := 60000 } == true) && (evalRuleEiBrCond rule_EIA_145_1 { income := 79001, maxYearlyInsurableEarnings := 63201 } == false) && (evalRuleEiBrCond rule_EIA_145_1 { income := 79002, maxYearlyInsurableEarnings := 63201 } == true) = true := by decide",
+        "theorem s145_2_one_week_boundaries : (evalRuleEiBrCond rule_EIA_145_2 { prior10YrRegularBenefitWeeks := 0 } == true) && (evalRuleEiBrCond rule_EIA_145_2 { prior10YrRegularBenefitWeeks := 1 } == false) && (evalRuleEiBrCond rule_EIA_145_2 { prior10YrRegularBenefitWeeks := 2 } == false) = true := by decide",
+        "theorem s145_4_partition (c : EiBrCase) : evalRuleEiBrCond rule_EIA_145_4_A c = !(evalRuleEiBrCond rule_EIA_145_4_B c) := by simp [evalRuleEiBrCond, rule_EIA_145_4_A, rule_EIA_145_4_B, evalEiBrCond]",
+        "theorem s146_ab_disjoint (c : EiBrCase) : (evalRuleEiBrCond rule_EIA_146_A c && evalRuleEiBrCond rule_EIA_146_B c) = false := by simp only [evalRuleEiBrCond, rule_EIA_146_A, rule_EIA_146_B, evalEiBrCond]; cases c.facts.contains .diedAfterOctBeforeMayNextYear <;> simp",
+        "theorem s146_b_alternative_rep_requires_inability (c : EiBrCase) (hAlt : c.facts.contains .filerIsAlternativeLegalRep = true) (hAble : c.facts.contains .claimantUnableToFile = false) : evalRuleEiBrCond rule_EIA_146_B c = false := by simp only [evalRuleEiBrCond, rule_EIA_146_B, evalEiBrCond, hAlt, hAble]; simp",
+        "theorem s146_iff_s147 (c : EiBrCase) : evalRuleEiBrCond rule_EIA_147 c = (evalRuleEiBrCond rule_EIA_146_A c || evalRuleEiBrCond rule_EIA_146_B c || evalRuleEiBrCond rule_EIA_146_C c) := by simp only [evalRuleEiBrCond, rule_EIA_147, rule_EIA_146_A, rule_EIA_146_B, rule_EIA_146_C, evalEiBrCond]",
+        "theorem s146_requires_repayment (c : EiBrCase) (hNo : c.facts.contains .requiredToMakeBenefitRepayment = false) : evalRuleEiBrCond rule_EIA_147 c = false := by simp only [evalRuleEiBrCond, rule_EIA_147, evalEiBrCond, hNo]; simp",
+    ]
+    return out
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append(
@@ -753,7 +831,7 @@ def render(rules, labels, definition_ids, path):
     )
     lines.append(
         "-- Employment Insurance Act (E-5.6): rules block ei-benefit-repayment "
-        "(ss. 46(5), 57, 58 and 70.1(9))."
+        "(Part VII, ss. 144 to 152)."
     )
     lines.append("import CaLaw.Rules")
     lines.append("")
@@ -811,7 +889,11 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r["id"] in EI_BR_CONDS:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    eiBrCond := some ({EI_BR_CONDS[r['id']]}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -844,6 +926,8 @@ def render(rules, labels, definition_ids, path):
     lines.append(EVALUATOR)
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.extend(render_lift_theorems())
     lines.append("")
     lines.append("end CaLaw.Rules.EiBenefitRepayment")
     lines.append("")

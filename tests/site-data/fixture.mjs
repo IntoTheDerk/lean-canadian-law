@@ -1,9 +1,15 @@
 // Registry and lift stages move daily. Keep lifecycle tests independent of live data.
+import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export function fixture(dir) {
+  // The generator credits reports by Git history. This fixture starts with none.
+  execFileSync("git", ["-C", dir, "init", "-q"]);
+  execFileSync("git", ["-C", dir, "-c", "user.name=Site data fixture",
+    "-c", "user.email=fixture@example.test", "-c", "commit.gpgsign=false",
+    "commit", "--allow-empty", "-qm", "Initialize fixture history"]);
   for (const name of ["docs", "tools", "results"]) mkdirSync(join(dir, name));
   const write = (name, value) => writeFileSync(join(dir,name), JSON.stringify(value));
   write("results/counts.json", {});
@@ -15,7 +21,12 @@ export function fixture(dir) {
   write("docs/rules-blocks.json", { blocks: ids.map(id => ({
     id, title: id, act: "Test", status: done.includes(id) ? "done" : "unclaimed"
   })) });
-  const dest = join(dir,"tools/make-site-data.mjs");
-  copyFileSync(new URL("../../tools/make-site-data.mjs", import.meta.url), dest);
-  return pathToFileURL(dest).href;
+  for (const name of ["make-site-data.mjs", "finding-status.mjs"]) {
+    copyFileSync(new URL(`../../tools/${name}`, import.meta.url), join(dir, "tools", name));
+  }
+  const sha = execFileSync("git", ["-C", dir, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  return {
+    generator: pathToFileURL(join(dir, "tools", "make-site-data.mjs")).href,
+    commitHistory: [{ sha, parents: [] }],
+  };
 }

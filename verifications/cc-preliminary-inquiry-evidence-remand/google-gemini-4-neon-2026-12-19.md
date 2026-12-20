@@ -1,0 +1,9 @@
+# Google Gemini 4 Neon cross-family review
+
+Block cc-preliminary-inquiry-evidence-remand. December 19, 2026. Google Gemini 4 Neon independently reviewed the paired Justice Canada XML at 855cdfc65207a6906c414e09a77d7f93267c5356 and the rule-shape guide. The initial export SHA-256 was 0c21083684e28a062fd013091c8f0d2fb5220f43a3cf3c35d728c9d9a2313905. The [initial verdict](google-gemini-4-neon-2026-12-19-initial.json) covers all 44 rules and 352 fields, with 346 ok and six contestable fields.
+
+The maintainer corrected the actor for the receiving justice in CC-540-8, added the justice definition links to CC-541-2/3/4 and CC-543-2-RELEASE, and identified the justice and witnesses in CC-540-5-EXEMPT. The [intermediate reread](google-gemini-4-neon-2026-12-19-intermediate.json) covered these six rules at export SHA-256 3b350fdaf286776ce6677ed098af9d42993f4a2250c23f6c504d06dced9e4b52. It identified the notice-and-copy condition in CC-540-8, stale condition commentary in CC-541-2/4, and unsupported person links in CC-540-8, CC-543-2-RELEASE and CC-540-5-EXEMPT. These were corrected. The scope of the printed reference to 543(1)(a) remains unresolved, and the writing definition is named as a gap.
+
+The [final targeted reread](google-gemini-4-neon-2026-12-19-final.json) found all eight fields correct on CC-540-8. The final export SHA-256 is ef06bf5426339b32f2c7a6ff99904f226945b4eaab2fc4d76a148107bac3f24c. Other changed fields were covered by the initial and intermediate readings and the source-checked corrections above.
+
+The model did not check case law, provincial recording rules, historical transitions or the application of Part XVI in a particular case. It did not run the Lean or Python checks. The generator and local checks separately verify quotations, definition providers and the scoped kernel proof.

@@ -1,0 +1,2031 @@
+{
+  "header": {
+    "agentRole": "Layer 5 adversarial bilingual EN/FR verifier",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna",
+    "date": "2026-12-15",
+    "jurisdiction": "Federal (Canada)",
+    "sourceVersion": "Justice Canada laws-lois-xml baseline 855cdfc65207a6906c414e09a77d7f93267c5356; Excise Tax Act E-15, lims:pit-date 2026-10-29; English src-data/laws-lois-xml/eng/acts/E-15.xml SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; French src-data/laws-lois-xml/fra/lois/E-15.xml SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+    "block": "eta-admin-objections-appeals",
+    "layer": "adversarial",
+    "drafterModelFamily": "Google Gemini (Gemini 4 Neon)",
+    "sameFamilyAsDrafter": false,
+    "statementHash": "stmt-fba45961",
+    "scope": "46 rules / 368 rule fields; full English and French statutory pass; Layers 0-2 preflight and adversarial patterns screened",
+    "registryScopeHash": "stmt-85ac70cd",
+    "statementHashNote": "Claim issue #1190 and the generator header carry stmt-fba45961; the block registry notes additionally report stmt-85ac70cd as a hash computed from registry scope. This run uses the claim issue hash for the PR gate and preserves the registry discrepancy."
+  },
+  "mechanicalLayers": {
+    "generatorLayer0": "PASS: python3 tools/rules_eta-admin-objections-appeals.py; 46 rules; all quote, override-word, section, and defLink checks pass.",
+    "golden": "PASS: python3 tools/check_golden.py --committed-only; all committed golden expectations reproduced.",
+    "counts": "PASS: python3 tools/check_counts.py.",
+    "accounting": "46 rules, 4 flags: AOA-301-1.21/T1 ('does not apply'), AOA-307/T0 quote packet unavailable, AOA-311-7/T1 ('subject to'), AOA-312/T0 quote packet unavailable. Review: 301(1.21) negative scope is expressly in conditions, not an override; 311(7) 'not subject to any appeal' describes the endpoint, not a priority clause; 307/312 quote misses arise from accounting packet selection/text normalization and do not contradict the generator's verbatim quote checks. No substantive defect established by these four flags.",
+    "comparators": "NOT APPLICABLE: 0 typed formulas.",
+    "boundary": "NOT APPLICABLE: 0 typed formulas.",
+    "properties": "NOT APPLICABLE: 0 typed formulas.",
+    "lake": "PASS: LEANLAWBAR_LAKE_SHIM build CaLaw.Rules.EtaAdminObjectionsAppeals; build completed successfully (3 jobs)."
+  },
+  "bilingualReview": {
+    "method": "Compared each provision's official English and French text in the pinned E-15 XML and applied the shared-meaning approach in R. v. Daoust.",
+    "findings": [
+      {
+        "rule": "AOA-304-4",
+        "result": "versions diverge; shared meaning is limited to deeming a notice of objection valid as of the order date",
+        "english": "order that the notice of objection or the request be deemed to be a valid objection or request as of the date of the order",
+        "french": "ordonner que l’avis d’opposition soit réputé valide à compter de la date de l’ordonnance",
+        "adjudication": "The supplied French wording has no request/request-validity limb. The encoded request deeming and 274(6) deeming edge are unsupported on the shared text. A wider contextual meaning would require additional statutory context not present in the supplied quotations."
+      },
+      {
+        "rule": "AOA-310-2",
+        "result": "versions diverge and shared start date is contestable on this text alone",
+        "english": "the day proceedings are instituted in the Tax Court to have a question determined under subsection (1)",
+        "french": "la date à laquelle une question est soumise à la Cour canadienne de l’impôt",
+        "adjudication": "The rule follows the English trigger. The French trigger is phrased as submission of the question; the cited provision text does not establish whether the two dates are always identical."
+      },
+      {
+        "rule": "AOA-303-1",
+        "result": "no material bilingual scope divergence; English and French separate the applicant's request/application and Minister's extension/grant authority"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "rule": "AOA-301-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Definition: EN says ‘the person is a specified person’; FR says ‘est une personne déterminée’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The defined person is one assessed: EN ‘a person’; FR ‘la personne à l’égard de laquelle est établie une cotisation’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both texts set out listed-financial-institution branch (a) or non-charity threshold branch (b)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Both require threshold amounts to exceed the amount for both years: EN ‘for both ... fiscal year ... and ... previous fiscal year’; FR ‘pour son exercice ... ainsi que pour son exercice précédent’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "EN ‘exceed $6 million’; FR ‘dépasse 6 000 000 $’; amount and threshold direction are carried."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No closed-form calculation appears; the rule defines status from criteria and a threshold, EN ‘is a specified person’, FR ‘est une personne déterminée’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override; EN ‘if ...’; FR ‘si, selon le cas’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "This rule creates ‘specified person/personne déterminée’; its 149(1)(a) and 249(1) cross-references are criteria, not definitions encoded in this slice."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-1.1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Permission: EN ‘may ... file’; FR ‘peut ... présenter’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "EN ‘Any person who has been assessed and who objects’; FR ‘La personne qui fait opposition à la cotisation établie à son égard’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both allow filing a notice with the Minister, stating reasons and relevant facts: EN ‘setting out the reasons ... and all relevant facts’; FR ‘exposant les motifs ... et tous les faits pertinents’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Both impose 90 days from sending and prescribed filing manner: EN ‘within ninety days after the day notice ... is sent’; FR ‘dans les 90 jours suivant le jour où l’avis ... lui est envoyé’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No dollar amount occurs; the 90-day deadline is carried in conditions, EN ‘within ninety days’, FR ‘dans les 90 jours’."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No calculation appears; EN authorizes filing, FR ‘présenter ... un avis d’opposition’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override phrase appears in either version; EN ‘may ... file’, FR ‘peut ... présenter’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No term depends on a definition encoded in this slice; EN ‘Any person’, FR ‘La personne’."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-1.2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Duty: EN ‘shall’; FR ‘doit’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The notice bears the duty in both: EN ‘the notice of objection shall’; FR ‘l’avis d’opposition ... doit’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both require issue description, relief expressed as amount change, and supporting facts/reasons; EN (a)-(c), FR ‘description suffisante’, ‘redressement demandé’, ‘motifs et faits’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Both trigger on objection to an assessment for a specified person: EN ‘Where a person objects ... a specified person’; FR ‘une personne ... personne déterminée ... relativement à une cotisation’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount is set; EN says ‘change in any amount’, FR ‘changement apporté à un montant’."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No calculation is prescribed; the amount is described as relief sought, EN ‘expressed as the change’, FR ‘sous la forme du montant qui représente le changement’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language appears; EN ‘Where a person objects’; FR ‘L’avis d’opposition que produit’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Link to AOA-301-1 resolves ‘specified person/personne déterminée’ in EN and FR."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-1.21",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Duty: EN ‘shall’; FR ‘doit’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Financial institution’s notice bears the duty: EN ‘the notice of objection shall’; FR ‘l’avis d’opposition doit’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both specify issue, relief amount, and facts/reasons for an objection related to s.141.02; EN paragraphs (a)-(c), FR ‘description suffisante’, ‘redressement demandé’, ‘motifs et faits’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "All triggers match: EN ‘to which subsection (1.2) does not apply ... relates in any manner’; FR ‘auquel le paragraphe (1.2) ne s’applique pas ... se rapporte de quelque façon’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No fixed number appears; EN requires relief ‘expressed as the change in any amount’, FR ‘sous la forme du montant qui représente le changement’."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; the rule specifies notice contents in both texts, EN ‘reasonably describe each issue’, FR ‘description suffisante de la question’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "“Subsection (1.2) does not apply” / “le paragraphe (1.2) ne s’applique pas” states the condition defining this separate duty’s scope. It is fully carried in conditions and does not state an override edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded definition dependency appears; EN ‘financial institution’, FR ‘institution financière’."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-1.3",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "Two modalities are bundled: EN ‘the Minister may ... request’ plus ‘those paragraphs shall be deemed’; FR ‘le ministre peut demander’ plus ‘La personne est réputée’. Split power and deeming effect under the one-operative-statement rule (pattern 39)."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The subject “Minister” fits only “the Minister may in writing request” / “le ministre peut demander”; the second norm makes the person’s information deemed compliant (“those paragraphs shall be deemed” / “La personne est réputée”)."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "Although each clause is paraphrased, the statement joins discretionary request and conditional deemed compliance; EN ‘may ... request ... shall be deemed’, FR ‘peut demander ... est réputée’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The described issue and written 60-day submission test are preserved: EN ‘in respect of an issue ... described in the notice’ and ‘within 60 days ... in writing’; FR ‘relativement à une question ... exposée’ and ‘dans les 60 jours ... par écrit’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No dollar amount; the 60-day deadline is carried in conditions, EN ‘within 60 days’, FR ‘dans les 60 jours’."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No calculation; EN deems paragraphs complied with, FR says ‘est réputée s’être conformée’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The deeming effects point to both affected subsections; EN ‘those paragraphs shall be deemed’, FR ‘ces alinéas ... réputée’; targets 301(1.2)/(1.21) match."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition rule is relied on; EN ‘a person’, FR ‘la personne’."
+        }
+      },
+      "patterns": [
+        39
+      ],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-1.4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Permission: EN ‘the person may object’; FR ‘la personne peut faire opposition’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The person to whom (1.2)/(1.21) applies bears the permission in both texts."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Statement includes the particular-assessment trigger, the 274(8)/court-order carve-out, and both issue/relief limits; EN ‘except where ... or ... order of a court’; FR ‘sauf si ... ou ... ordonnance d’un tribunal’."
+        },
+        "conditions": {
+          "status": "missing",
+          "reason": "Conditions omit the carve-out although rule-shape requires in-provision carve-outs there: EN ‘except where the earlier assessment was made under subsection 274(8) or in accordance with an order of a court’; FR ‘sauf si ... établie en application du paragraphe 274(8) ou en conformité avec l’ordonnance d’un tribunal’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numerical amount appears; EN limits objection ‘only with respect to the relief sought’, FR ‘seulement à l’égard du redressement’."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; both texts set procedural issue limits, EN ‘only if’ and ‘only with respect’; FR ‘seulement si’ and ‘seulement à l’égard’."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The exception edge targets s. 274(8), but the same statutory phrase separately names “an order of a court” / “l’ordonnance d’un tribunal”. That second external exception needs its own edge."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition rule is used; EN/FR refer to provisions (1.2)/(1.21), not defined terms."
+        }
+      },
+      "patterns": [
+        18,
+        32
+      ],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-1.5",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Saving: EN ‘does not limit the right’; FR ‘n’a pas pour effet de limiter le droit’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The person retains the right in both texts: EN ‘the right of the person’; FR ‘le droit de la personne’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "A new issue must be part of the particular assessment and not the earlier one; EN ‘was part ... and not part’; FR ‘porte ... mais non la cotisation antérieure’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Prior objection, particular assessment under (3), and new-issue distinction are all stated in the record and both texts."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numerical amount; EN ‘an issue’, FR ‘une question’."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; this provision preserves an objection right, EN ‘does not limit the right’, FR ‘n’a pas pour effet de limiter le droit’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Exception/saving edge points to s.301(1.4), the limitation expressly named in both versions."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; EN uses ‘issue’, FR ‘question’."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-1.6",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition: EN ‘no objection may be made’; FR ‘aucune opposition ne peut être faite’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Applies to ‘a person’ / ‘une personne’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Written waiver of objection right bars objection in both: EN ‘waived in writing’; FR ‘renoncé par écrit’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Written waiver is retained as condition: EN ‘in writing’; FR ‘par écrit’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numerical amount; operative trigger is a written waiver in EN/FR."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; EN ‘no objection may be made’, FR ‘aucune opposition ne peut être faite’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Notwithstanding edge to (1.1) matches EN ‘Notwithstanding subsection (1.1)’ and FR ‘Malgré le paragraphe (1.1)’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; EN ‘right of objection’, FR ‘droit d’opposition’."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Power: EN ‘The Minister may accept’; FR ‘Le ministre peut accepter’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Minister is expressly the actor in both texts."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Acceptance despite improper filing manner is represented: EN ‘notwithstanding that it was not filed in the prescribed manner’; FR ‘qui n’a pas été produit selon les modalités’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "No separate prerequisite beyond the non-prescribed manner carried in statement; same EN/FR phrase anchors it."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric threshold or dollar amount; provision concerns manner of filing."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No calculation; EN/FR authorize acceptance of a notice."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Notwithstanding edge to ordinary filing rule (1.1) matches EN ‘notwithstanding’ and FR ‘peut accepter ... qui n’a pas été produit selon les modalités’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition rule dependency; EN ‘notice of objection’, FR ‘avis d’opposition’."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Duty: EN ‘shall’; FR ‘doit’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Minister bears duty in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Reconsider and vacate/confirm/reassess, promptly: EN ‘with all due dispatch’; FR ‘avec diligence’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Receipt trigger retained: EN ‘On receipt’; FR ‘Sur réception’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount; EN/FR describe procedural outcomes only."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; both require reconsideration and one of the stated assessment outcomes."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override wording in either version; EN ‘On receipt’, FR ‘Sur réception’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; ‘notice of objection/avis d’opposition’ is a procedural document."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Power: EN ‘the Minister may confirm’; FR ‘Le ministre peut confirmer’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Minister is the actor in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "May confirm without reconsideration is accurately stated in EN/FR."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Requires direct-appeal intention and request in notice: EN ‘requests the Minister not to reconsider’; FR ‘dans son avis ... intention d’en appeler directement’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No number or dollar amount occurs; only a request is specified."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; EN/FR authorize confirmation without reconsideration."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No express priority/exception phrase; the direct-appeal request is a condition, not an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; Tax Court is named institutionally in both versions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-301-5",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Duty: EN ‘shall send’; FR ‘fait part ... par avis envoyé’ imposes notice after the stated event."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Minister is expressly subject in EN and FR context."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Decision notice by registered or certified mail is carried in both versions."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Applies after reconsideration under (3) or confirmation under (4), as EN ‘After ...’ and FR ‘Après avoir ...’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount; registered/certified mail is method of service."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; provision requires sending notice."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override phrase in either text."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition rule dependency; ‘decision/décision’ is ordinary usage."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-302",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Permission: EN ‘the person may’; FR ‘peut’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The person who objected and received reassessment is actor in both; FR ‘La personne ... à qui le ministre a envoyé’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both allow appeal or, if appeal already instituted, amendment/joining on Tax Court terms; EN (a)/(b), FR a)/b)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Matter must have been dealt with in objection and action within 90 days after notice; FR ‘concernant l’objet ... dans les 90 jours suivant cet envoi’ matches EN."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No dollar amount; 90-day deadline appears in conditions, EN ‘within ninety days’, FR ‘dans les 90 jours’."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; alternatives are procedural appeal steps."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override words; EN ‘(a) ... or (b)’ and FR ‘a) ... b)’ enumerate alternatives."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; cross-references are to procedures and Tax Court directions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-303-1",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "Two norms are combined: applicant permission (EN ‘a person may make an application’; FR person presents a request) and Minister power (EN ‘Minister may grant’; FR ‘Le ministre peut proroger’). Pattern 39; split them."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "‘person and Minister’ combines separate bearers; EN and FR distinguish applicant from Minister."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "Statement covers both acts but violates the one-operative-statement contract; EN ‘may make an application ... and ... may grant’, FR applicant presents demande and Minister prorogates."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Trigger is failure to file objection or s.274(6) request in ordinary time; EN ‘within the time limit otherwise provided’, FR ‘dans le délai par ailleurs imparti’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No dollar amount; underlying default time is described as ‘time limit/délai’ and no numeric value is stated here."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No calculation; provision gives application and discretionary grant authority."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No priority/exception/deeming phrase; EN/FR state the application/grant process directly."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; references are to procedural notice/request provisions."
+        }
+      },
+      "patterns": [
+        39
+      ],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-303-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Duty: EN ‘shall set out’; FR ‘doit indiquer’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Application bears requirement: EN ‘An application ... shall’; FR ‘La demande doit’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Reasons for late objection/request are required in both; EN ‘why ... was not filed’; FR ‘les raisons ... n’a pas été produit’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Application under s.303(1) is the trigger in EN and FR context."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount; ‘time otherwise limited by this Part/délai par ailleurs imparti’ is carried in prose."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; it requires reasons in an application."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override phrase in EN or FR."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; notice/request are procedural terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-303-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Duty: EN ‘shall be made’; FR prescribes that application ‘est livrée ou postée’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Applicant/application is bearer in both; EN ‘An application ... shall be made’, FR ‘La demande ... est livrée ou postée’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Chief of Appeals destination and accompanying copy are retained; FR also says ‘accompagnée d’un exemplaire ... au chef des appels’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Application under (1), accompanied by copy of notice or request; EN/FR both state these conditions."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric threshold or dollar amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No calculation; filing manner and attachment are prescribed."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override wording in either language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; references are to subsection (1) and documents."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-303-4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Power: EN ‘The Minister may accept’; FR ‘Le ministre peut recevoir’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Minister in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "May accept despite delivery/posting to wrong person/place is stated in both."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Noncompliance concerns the destination in subsection (3), EN ‘person or place specified’; FR ‘personne ou endroit indiqué’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric threshold or dollar amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No calculation; it authorizes acceptance."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Edge to (3) matches EN ‘notwithstanding’ the specified delivery place and FR acceptance of an application not delivered/posted there."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; only subsection (3) is referenced."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-303-5",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Duty: EN ‘shall ... consider ... and ... notify’; FR ‘l’examine ... Dès lors, il avise’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Minister bears duties in EN and FR."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Prompt consideration, grant/refuse, and registered/certified notice are all represented."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Receipt of an application under (1), EN ‘On receipt’; FR ‘Sur réception’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric or dollar amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; the provision orders consideration and notification."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override phrase in either text."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; application and decision are procedural terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-303-6",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "This is a deeming effect, not an application gate: EN ‘shall be considered to have been filed’; FR ‘est réputé produit’. Rule-shape says deeming rules are usually definition-kind with deeming edges."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Notice/request is the object receiving a deemed filing date in EN ‘the notice ... or the request’ and FR ‘l’avis d’opposition ou la requête’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both set filing date as date the decision is mailed/sent: EN ‘on the day the decision ... is mailed’; FR ‘le jour de l’envoi de la décision’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Only if application is granted: EN ‘Where ... is granted’; FR ‘S’il est fait droit à la demande’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numerical amount or threshold appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No arithmetic calculation; the rule assigns a deemed legal filing date, EN/FR ‘considered ... filed’ / ‘réputé produit’."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Deeming edges reflect both notice and 274(6) request effects, EN ‘notice ... or the request’; FR same ‘l’avis ... ou la requête’."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; targets are operative filing provisions."
+        }
+      },
+      "patterns": [
+        15
+      ],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-303-7",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "Adjudication under rule-shape selects applicationGate: “No application shall be granted under this section unless” / “Il n’est fait droit à la demande que si” gates the encoded s. 303(1) grant power."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "This limits the Minister’s grant power established in 303(1): EN ‘the Minister may grant’; FR ‘Le ministre peut proroger’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement carries one-year limit and all three criteria, including incapacity OR bona fide intention; EN (a), (b)(i)-(iii), FR ‘Conditions d’acceptation’ and (a)/(b)(i)-(iii)."
+        },
+        "conditions": {
+          "status": "missing",
+          "reason": "Current condition only says application is considered; it omits one-year deadline, incapacity OR bona fide intent, just-and-equitable test, and as-soon-as-permitted test, explicitly enumerated in EN/FR (a), (b)(i)-(iii). Patterns 31, 45, 50."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No dollar amount; one-year limit is a time condition in EN ‘within one year’ and FR ‘dans l’année’."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation; grant depends on procedural tests, EN ‘unless’, FR ‘que si’."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The application gate has no edge to the encoded s. 303(1) grant power, despite “under this section” / “à la demande” restricting when that power may be exercised."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition dependency; cross-reference is to this section’s application procedure."
+        }
+      },
+      "patterns": [
+        13,
+        31,
+        36,
+        45,
+        50
+      ],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-304-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Permission: EN ‘may apply’; FR ‘peut demander’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Applicant: EN ‘A person who has made an application’; FR ‘La personne qui a présenté une demande’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both allow application after refusal/90 days, with 30-day bar: EN ‘no application … thirty days’; FR ‘ne peut être présentée … 30 jours’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Refusal, 90-day silence and 30-day limit appear: EN ‘after either (a)…or (b)…but no application’; FR ‘après : a)…b)…Toutefois…’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount; the time periods are stated in the rule."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version sets out an arithmetic formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override or deeming phrase appears."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No defined term is relied on; ‘person’ and ‘application’ are procedural ordinary-sense terms."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-304-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Mandatory filing: EN ‘shall be made by filing’; FR ‘se fait par dépôt’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The application is filed by its applicant: EN ‘An application … shall be made’; FR ‘La demande se fait’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Three copies of s.303(3) documents: EN ‘three copies’; FR ‘trois exemplaires’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Application under subsection (1): EN ‘under subsection (1)’; FR ‘aux termes du paragraphe 303(3)’ identifies the required documents."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The copy count is stated; no monetary amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version contains an arithmetic formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No defined term; subsection 303(3) is a procedural cross-reference."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-304-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Mandatory duty: EN ‘shall send’; FR ‘envoie’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Tax Court is expressly named in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both require a copy to the Commissioner’s office: EN ‘office of the Commissioner’; FR ‘bureau du commissaire’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Receipt triggers duty: EN ‘After receiving’; FR ‘Sur réception’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula appears."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No defined term is relied on."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-304-4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Court discretion in both: EN ‘may dispose’; FR ‘peut rejeter … ou y faire droit’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Tax Court is named as actor in EN and ‘La Cour canadienne de l’impôt’ in FR."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "EN permits deeming ‘the notice of objection or the request’ valid; FR only says ‘l’avis d’opposition soit réputé valide’. Shared meaning does not support the request limb."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Applies when disposing of s.304(1) application: EN ‘application made under subsection (1)’; FR ‘la demande’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No arithmetic formula appears."
+        },
+        "overrides": {
+          "status": "wrong",
+          "reason": "The 274(6) request deeming edge lacks FR support; FR’s ‘l’avis d’opposition soit réputé valide’ refers only to the objection."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No defined term; section references identify objection and request procedures."
+        }
+      },
+      "patterns": [
+        40,
+        70
+      ],
+      "escalation": "Adjudication on the quoted evidence concluded that the request limb is unsupported; any argument that French 'avis d’opposition' includes requests requires additional statutory context and remains a gap.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-304-5",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "Adjudication selects applicationGate: “No application shall be granted under this section unless” / “Il n’est fait droit à la demande que si” limits the grant power in s. 304(4)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Rule limits what the Court may grant; EN ‘shall be granted’; FR ‘il n’est fait droit’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "One-year limit and required showings: EN ‘within one year’/‘person demonstrates’; FR ‘dans l’année’/‘la personne démontre’."
+        },
+        "conditions": {
+          "status": "missing",
+          "reason": "The conditions field names only an application under s. 304; it omits the one-year limit and required tests following “unless” / “que si” in the English and French provisions."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "One-year period is carried; no dollar amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No arithmetic formula appears."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "As an applicationGate, the provision needs an edge to the encoded s. 304(4) grant power that it limits; no such edge is present."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No defined term; ss.303(1) and 274(6) are procedural cross-references."
+        }
+      },
+      "patterns": [
+        31,
+        36,
+        45
+      ],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-305-1",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "Two modalities: EN ‘a person may make an application … and the Court may make an order’; FR ‘La personne … peut présenter … Cette cour peut faire droit’. Permission and Court power must be separate."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The rule combines two actors, while EN names ‘a person’ and ‘the Court’ and FR separates ‘La personne’ from ‘Cette cour’."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The single statement bundles application permission and Court order-making power, separately expressed in EN ‘may make an application’/‘may make an order’ and FR ‘peut présenter’/‘peut faire droit’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "No appeal within the time is the trigger: EN ‘no appeal … instituted within the time’; FR ‘n’a pas interjeté appel … dans le délai imparti’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No arithmetic formula appears."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No defined term; s.306 is a procedural cross-reference."
+        }
+      },
+      "patterns": [
+        39
+      ],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-305-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Mandatory: EN ‘shall set out’; FR ‘doit indiquer’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Application-maker must state reasons: EN ‘An application … shall’; FR ‘La demande doit’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Reasons for failure to appeal on time: EN ‘why the appeal … was not instituted’; FR ‘raisons pour lesquelles l’appel n’a pas été interjeté’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Applies to s.305(1) application: EN ‘made under subsection (1)’; FR refers to ‘La demande’ following that application provision."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No arithmetic formula appears."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link; appeal reference is procedural."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-305-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Filing requirement: EN ‘shall be made by filing’; FR ‘est déposée’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Applicant files: EN ‘An application … shall’; FR ‘La demande … est déposée’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Three copies of application and notice: EN ‘three copies … accompanied by three copies’; FR ‘trois exemplaires … accompagnée de trois exemplaires’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Subsection (1) application: EN ‘under subsection (1)’; FR ‘La demande’ follows subsection (1)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Copy counts are carried; no monetary amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No arithmetic formula appears."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language appears."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No defined term; Tax Court of Canada Act is a procedural cross-reference."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-305-4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Mandatory: EN ‘shall send’; FR ‘envoie’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Tax Court is named in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Copy goes to Deputy Attorney General’s office in both: EN ‘office of the Deputy Attorney General of Canada’; FR ‘bureau du sous-procureur général du Canada’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Receipt triggers duty: EN ‘After receiving’; FR ‘Sur réception’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula appears."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link is required."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-305-5",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "Adjudication selects applicationGate: “No order shall be made under this section unless” / “Il n’est fait droit à la demande que si” limits the extension-order power in s. 305(1)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Court is decision-maker subject to criteria: EN ‘No order shall be made’; FR ‘Il n’est fait droit’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "One-year limit and four showings in both versions: EN ‘within one year’/‘reasonable grounds’; FR ‘dans l’année’/‘raisonnablement fondé’."
+        },
+        "conditions": {
+          "status": "missing",
+          "reason": "The conditions field names only an extension application; it omits the one-year deadline and all four statutory tests, including “reasonable grounds” / “raisonnablement fondé”."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "One-year period carried; no dollar amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No arithmetic formula appears."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "As an applicationGate, this rule needs an edge to the encoded s. 305(1) extension-order power; no gate edge is present."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No defined term; references are procedural."
+        }
+      },
+      "patterns": [
+        31,
+        36,
+        45
+      ],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-306",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Appeal permission: EN ‘may appeal’; FR ‘peut interjeter appel’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "A person who filed objection: EN ‘A person who has filed’; FR ‘La personne qui a produit’."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Confirmation/reassessment or 180-day wait, with 90-day bar, in both: EN ‘after either … but no appeal’; FR ‘lorsque … Toutefois, nul appel’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Objection filing, confirmation/reassessment or 180-day silence, and 90-day limit all appear in both texts."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "180-day and 90-day periods are carried; no monetary amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No arithmetic formula appears."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override phrase appears."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link; s.301 identifies the procedure referenced."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-306.1-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Limited permission: EN ‘may appeal’; FR ‘ne peut interjeter appel … qu’à l’égard’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Person governed by 301(1.2)/(1.21) who filed objection is identified in both texts."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Only compliant issues or 301(1.5) issues; paragraph (a) relief cap: EN ‘only with respect to the relief sought’; FR ‘mais seulement à l’égard du redressement’."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Qualifying person, filed objection, and permitted issue categories occur in both; FR rearranges the relief qualifier but retains its paragraph (a) scope."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No numeric amount or threshold appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula appears."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Both say ‘Despite sections 302 and 306’/‘Malgré les articles 302 et 306’; edges identify both."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link; references point to expressly identified sections."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-306.1-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition: EN ‘may not appeal’; FR ‘aucun appel ne peut être interjeté’."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "‘A person’/‘une personne’ bears prohibition in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both prohibit appeal to vacate/vary for an issue whose right was waived in writing."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Written waiver in both: EN ‘waived in writing’; FR ‘renoncé par écrit’."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount appears."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula appears."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Both say ‘Notwithstanding sections 302 and 306’/‘Malgré les articles 302 et 306’; edges match."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed; ss.302 and 306 are direct cross-references."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-307",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "EN ‘shall be instituted’ and FR ‘est interjeté’ support a duty."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The duty concerns an appeal to the Tax Court under the Act."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both versions prescribe the Tax Court of Canada Act or its rules, except s. 18.3001 appeals."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The appeal category appears in the statement; the s. 18.3001 carve-out is separately recorded as an exception."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a numeric amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The rule records the ‘other than’ / ‘sauf’ exception for s. 18.3001."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The provision names external statutes but uses no encoded defined term."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-308-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "EN ‘shall forthwith send’ and FR ‘adresse immédiatement’ impose a duty."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Tax Court is the actor in both versions (‘the Court’ / ‘la Cour’)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both require sending the notice of appeal to the Commissioner’s office for s. 18.3001 appeals."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule records the trigger: an appeal under s. 18.3001."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a numeric amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-309-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "EN ‘may dispose’ and FR ‘peut statuer’ confer a power."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Tax Court is the actor in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both allow dismissal or allowance; after allowance, the assessment may be vacated or referred back."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "“Dispose of an appeal from an assessment” / “statuer sur un appel concernant une cotisation” states the object of the Court power in the operative statement; it is not a separate prerequisite attached to that power."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a numeric amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-310-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "EN ‘shall be determined’ and FR ‘doit statuer’ impose a duty on the Court."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Tax Court is the actor in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both require determination of an assessment-related question after written agreement between the Minister and another person."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule records the written agreement and assessment-related question trigger."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a numeric amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-310-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Excluding a period from specified limitation calculations is an application rule."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The rule identifies the affected time-limit computations for a person who agreed in writing."
+        },
+        "statement": {
+          "status": "contestable",
+          "reason": "EN starts when ‘proceedings are instituted’; FR starts when ‘une question est soumise à la Cour’. The encoding follows EN, and the text alone does not establish these as the same start date."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule records proceedings to determine a subsection (1) question and the person’s written agreement."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The four-year period is a duration, not a monetary amount, and is identified in the statement."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The provision excludes time but states no closed-form arithmetic formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "patterns": [
+        74
+      ],
+      "escalation": "Gap: Tax Court filing/procedure material and any interpretive authority needed to establish whether institution and submission identify the same date are outside this block's supplied statutory text.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-311-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "EN ‘may apply’ and FR ‘il peut demander’ confer a power."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister is the actor in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both permit an application where the Minister considers a question common to assessments for two or more persons."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule records the Minister’s opinion and common-question condition."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a monetary amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-311-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "EN ‘shall set out’ and ‘shall be served’; FR ‘doit comporter’ and ‘signifie’ impose duties."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Minister supplies the information and serves the application in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both require the question, names, facts and reasons, and service on named persons and others likely affected."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule records that an application under subsection (1) has been made."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a monetary amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-311-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "EN ‘it may’ and FR ‘elle peut’ give the Court a power."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Tax Court is the actor in both versions."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both cover the no-appeal branch and the branch with one or more appeals, including joinder."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule records Court satisfaction, affected assessments, service, and naming in an order."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "‘Two or more’ persons is a class threshold, not a monetary amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-311-4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The rule makes a determination final and conclusive subject to subsection (5), fitting an application rule."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The rule identifies the determination and assessments of persons named by the Court."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "EN ‘final and conclusive’ and FR ‘définitive et sans appel’ express finality subject to the recorded appeal provision."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule records determination by the Court of a question in a section 311 application."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a monetary amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "‘Subject to subsection (5)’ is recorded as a subject-to edge to 311(5)."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-311-5",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "EN ‘may … appeal’ and FR ‘peut interjeter appel’ confer permission."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Both versions name the Minister and served persons named in an order."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The permission to appeal from the determination under the specified Acts matches both versions."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule records a determination and limits appellants to the Minister or named, served persons."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a monetary amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-311-6",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision establishes party status in an appeal following a subsection (4) determination."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The rule identifies parties bound by a subsection (4) determination."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "EN ‘are parties to any appeal’ and FR ‘sont parties à un appel’ agree on the effect."
+        },
+        "conditions": {
+          "status": "missing",
+          "reason": "The field is empty despite express references to a determination under subsection (4) and an appeal under subsection (5)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a monetary amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "patterns": [
+        30,
+        31
+      ],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-311-7",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Excluding time from limitation calculations is an application rule."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The rule identifies time computations for a person served under subsection (2)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both give separate endpoints for named and other persons and identify the affected periods."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The rule records service of an application under subsection (2)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "The four-year period is a duration, not a monetary amount, and is identified in the statement."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "The provision excludes time but states no closed-form arithmetic formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Neither version states an override; ‘not subject to any appeal’ describes an endpoint."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    },
+    {
+      "rule": "AOA-312",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "EN ‘no person has a right to recover’ and FR ‘nul n’a le droit de recouvrer’ state a prohibition."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Both versions address any person (‘no person’ / ‘nul’)."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Both bar recovery of money paid or taken into account as listed tax or other Part IX amounts, subject to listed statutes."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The statutory carve-outs are separately recorded as exceptions; neither version adds another trigger."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Neither version specifies a monetary amount."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "Neither version gives a closed-form computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The ‘Except as specifically provided’ / ‘Sauf disposition contraire expresse’ carve-outs are recorded for all three named statutes."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": []
+    }
+  ],
+  "additionalRuleChecks": {
+    "AOA-309-1": "No conditions defect: adjudication determined 'appeal from an assessment' / 'appel concernant une cotisation' states the object of the Court power directly in the statement, not a separate prerequisite.",
+    "AOA-301-1.21": "No override edge defect: 'subsection (1.2) does not apply' / 'le paragraphe (1.2) ne s’applique pas' is a negative scope condition already carried in conditions, not an override.",
+    "AOA-307": "English/French meaning agrees on the s. 18.3001 carve-out; the rule's statement and exception capture it. Accounting T0 quote-unavailable flag does not establish a statutory defect.",
+    "AOA-312": "The recovery prohibition and three express statutory exceptions are carried in the statement and exception edges; accounting T0 quote-unavailable flag does not establish a statutory defect."
+  },
+  "gapCalls": [
+    {
+      "what": "The consolidation snapshot does not establish the complete applicable interval for the target facts, commencement of each amendment, or savings/transitional rules affecting ss. 301-312.",
+      "whereItLives": "Amending Acts, commencement orders, and applicable transition/savings provisions (including Interpretation Act s. 43 where relevant), outside the pinned consolidated E-15 text.",
+      "fieldsLimited": "Current-law applicability of all 46 rules and the timing rules in ss. 303-311. The report verifies the encoded text against the 2026-10-29 consolidation only."
+    },
+    {
+      "what": "Whether the French s. 310(2) timing phrase 'une question est soumise' denotes exactly the English institution-of-proceedings date.",
+      "whereItLives": "Tax Court filing procedure or interpretive authority outside the provided E-15 provision texts.",
+      "fieldsLimited": "AOA-310-2 statement and conditions."
+    },
+    {
+      "what": "Whether additional context gives the English s. 304(4) request limb a French counterpart beyond 'l’avis d’opposition'.",
+      "whereItLives": "Broader statutory context beyond the quoted s. 304(4) texts.",
+      "fieldsLimited": "AOA-304-4 statement and deeming overrides."
+    }
+  ],
+  "escalations": [
+    {
+      "question": "Does ETA s. 304(4) permit a request under s. 274(6) to be deemed valid under the shared bilingual meaning?",
+      "readingA": "English expressly includes 'the notice of objection or the request' and 'a valid objection or request'.",
+      "readingB": "French says only 'l’avis d’opposition soit réputé valide'.",
+      "decision": "The shared text supports only the notice-of-objection deeming. The request limb is unsupported absent further context."
+    },
+    {
+      "question": "What kind best describes ss. 303(7), 304(5), and 305(5)?",
+      "readingA": "A prohibition, as in the original encoding, because the clauses say no application/order shall be granted/made unless criteria are met.",
+      "readingB": "An applicationGate because each provision fixes when the grant/order power in ss. 303(1), 304(4), or 305(1) may operate.",
+      "decision": "The isolated adjudication applying docs/rule-shape selected applicationGate for all three. Each lacks its edge to the encoded gated power."
+    }
+  ],
+  "guidanceNotes": [],
+  "patternsScreened": "All patterns in docs/error-patterns.md were screened against the 46 rules. Structural-layer patterns 1-12 do not apply to these direct E-15 host provisions; typed-formula patterns are not applicable (0 formulas). Rule findings are identified above, including patterns 15, 18, 30-32, 36, 39-40, 45, 50, 70, and 74.",
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ]
+}

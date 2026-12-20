@@ -108,4 +108,3 @@ theorem boundary_ITA_125_1_1_1 : amountEq (evalExpr [("grrp", ⟨100000, 1⟩), 
 -- ITA-125.1-2 (125.1(2)): 2 cases
 theorem boundary_ITA_125_1_2_0 : amountEq (evalExpr [("grrp", ⟨0, 1⟩), ("amtA", ⟨0, 1⟩), ("amtB", ⟨0, 1⟩)] (rule_ITA_125_1_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_125_1_2_1 : amountEq (evalExpr [("grrp", ⟨100000, 1⟩), ("amtA", ⟨100000, 1⟩), ("amtB", ⟨100000, 1⟩)] (rule_ITA_125_1_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-

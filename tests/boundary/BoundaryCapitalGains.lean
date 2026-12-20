@@ -83,4 +83,3 @@ theorem boundary_ITA_46_1B_1 : amountEq (evalExpr [("proceeds", ⟨110000, 1⟩)
 theorem boundary_ITA_46_1B_2 : amountEq (evalExpr [("proceeds", ⟨999, 1⟩)] (rule_ITA_46_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1000, 1⟩ = true := by decide
 theorem boundary_ITA_46_1B_3 : amountEq (evalExpr [("proceeds", ⟨1000, 1⟩)] (rule_ITA_46_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1000, 1⟩ = true := by decide
 theorem boundary_ITA_46_1B_4 : amountEq (evalExpr [("proceeds", ⟨1001, 1⟩)] (rule_ITA_46_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1001, 1⟩ = true := by decide
-

@@ -17,12 +17,15 @@ on:
   issue_comment:
     types: [created]
   issues:
-    types: [opened, closed, reopened]
+    types: [opened, closed, reopened, edited]
   check_run:
     types: [completed]
   schedule:
     - cron: "23 6 * * *"
   workflow_dispatch:
+
+env:
+  REGIONAL_LIVE_LEDGER: "1"
 
 permissions:
   contents: write
@@ -30,16 +33,47 @@ permissions:
   issues: read
   pull-requests: read
 
-concurrency:
-  group: site-data
-  cancel-in-progress: false
-
 jobs:
+  claim-gate:
+    if: github.event_name == 'issues' && github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    concurrency: claim-gate-${{ github.event.issue.number }}
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            tools/claim_cap.py
+            tools/claim_gate.py
+            tools/federal-picture.json
+            semantic/coverage.json
+            docs/rules-blocks.json
+            docs/claim-catalog.json
+            docs/regional-reviews.json
+          sparse-checkout-cone-mode: false
+      - run: python3 tools/claim_gate.py --apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   publish:
+    # Bot closures do not trigger another workflow. Read the final issue list.
+    needs: claim-gate
+    # Pull requests validate generation independently. Only events that can
+    # publish share the branch-write lock.
+    concurrency:
+      group: ${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_review') && format('site-data-{0}-{1}', github.event_name, github.event.pull_request.number) || (github.event_name == 'push' && github.ref != 'refs/heads/main') && format('site-data-push-{0}', github.ref) || 'site-data' }}
+      cancel-in-progress: false
     # A finished check run is what flips a pull request from "checks
     # running" to passed or failed in the data. Regenerate then, but
     # never on this workflow's own publish check, or it would loop.
-    if: github.event_name != 'check_run' || github.event.check_run.name != 'publish'
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'check_run' || github.event.check_run.name != 'publish')
     runs-on: ubuntu-latest
     steps:
       # Always generate from main. A pull request event otherwise
@@ -60,12 +94,60 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/make-site-data.mjs site-data.json
       - name: Publish to the site-data branch
-        # Fork pull requests get a read-only token, so the push can
-        # never succeed from one. Skipping the step keeps the check
-        # green on outside contributors' pull requests; the data is
-        # published when the pull request merges (push to main) and
-        # by the issue, comment, review, and daily triggers.
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        # PR and contribution-branch events validate generation against main.
+        # Their separate refresh job serializes writes to the shared branch.
+        if: >-
+          github.event_name != 'pull_request' && github.event_name != 'pull_request_review' &&
+          (github.event_name != 'push' || github.ref == 'refs/heads/main')
+        run: |
+          git config user.name "site-data-bot"
+          git config user.email "site-data-bot@users.noreply.github.com"
+          cp site-data.json /tmp/site-data.json
+          rm -f site-data.json
+          if git ls-remote --exit-code origin site-data >/dev/null 2>&1; then
+            git fetch origin site-data
+            git checkout site-data
+          else
+            git checkout --orphan site-data
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp /tmp/site-data.json site-data.json
+          git add site-data.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "data: site data $(date -u +%FT%TZ)"
+            git push origin site-data
+          fi
+
+  refresh-branch-state:
+    # Fork PR tokens cannot write the shared branch. Trusted check-run,
+    # issue and scheduled events refresh the feed for those PRs.
+    if: >-
+      ((github.event_name == 'pull_request' || github.event_name == 'pull_request_review') &&
+      github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'push' && github.ref != 'refs/heads/main')
+    concurrency: site-data
+    runs-on: ubuntu-latest
+    steps:
+      # Always generate from main. A pull request event otherwise
+      # checks out the pull request's branch, and a branch cut before
+      # a generator fix published stale data over the live file on
+      # Dec 12, 2026 (an old registry with fewer done blocks and no
+      # In review derivation). The triggers stay as they are; only
+      # the code and registry the generator reads are pinned.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate site-data.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/make-site-data.mjs site-data.json
+      - name: Publish to the site-data branch
         run: |
           git config user.name "site-data-bot"
           git config user.email "site-data-bot@users.noreply.github.com"

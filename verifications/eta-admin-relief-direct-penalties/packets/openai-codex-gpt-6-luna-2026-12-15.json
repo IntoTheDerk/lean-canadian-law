@@ -1,0 +1,1631 @@
+{
+  "agentRole": "independent lawyer agent",
+  "modelFamily": "OpenAI Codex",
+  "modelVersion": "GPT-6 Luna",
+  "reviewDate": "2026-12-15",
+  "sourceVersion": {
+    "justiceCanadaCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+    "consolidationDateEN": "2026-10-29",
+    "consolidationDateFR": "2026-10-29",
+    "EN": {
+      "date": "2026-10-29",
+      "path": "eng/acts/E-15.xml",
+      "sha256": "a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac",
+      "status": "consolidated"
+    },
+    "FR": {
+      "date": "2026-10-29",
+      "path": "fra/lois/E-15.xml",
+      "sha256": "442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+      "status": "consolidated"
+    },
+    "applicableInterval": "Current consolidated text as at 2026-10-29 only; dates/commencement and savings beyond the XML are not established in this packet.",
+    "supplementarySections": [
+      "E-15 s. 125, English and French, from the same pinned 2026-10-29 XMLs"
+    ]
+  },
+  "packetScope": "21 rules, Part IX, Division VIII, Subdivision B, ss. 281–285",
+  "goldenCases": [
+    {
+      "name": "actual_absolute_difference",
+      "inputs": {
+        "actualAmount": 100,
+        "reportedAmountOrZero": 300
+      },
+      "expected": 2
+    },
+    {
+      "name": "estimate_capped",
+      "inputs": {
+        "divisionIITax": 90000,
+        "inputTaxCreditsClaimed": 20000
+      },
+      "expected": 1000
+    },
+    {
+      "name": "false_statement_floor",
+      "inputs": {
+        "actualNetTax": 100,
+        "representedNetTax": 200
+      },
+      "expected": 250
+    },
+    {
+      "name": "false_statement_total",
+      "inputs": {
+        "actualNetTax": 200,
+        "representedNetTax": 400,
+        "actualTaxPayable": 1000,
+        "representedRebate": 400
+      },
+      "expected": 350
+    }
+  ],
+  "errorPatternLibrary": "# The error-pattern library\n\nThe distilled record of every way this project's encodings have\nactually been wrong, kept as a checklist. The falsifier agent\n(Layer 5) is briefed with this file; the accounting tool\n(tools/accounting.py) mechanizes the patterns that have a\nmechanical form; the second reading works through the rest.\n\n**Standing rule: every new verified finding, from any source\n(audit, second reading, cross-family judge, outside reader),\nbecomes a new entry in this file before its unit closes.** Each\nhuman or audit discovery is purchased once and then runs free.\n\nEach entry: what the pattern is, one real instance with its\ncitation, and the mechanical check that catches it where one\nexists.\n\n## Structural layer patterns (from CORRECTIONS.md and the model audit)\n\n### 1. Reprint blocks charged to the host Act\n\nBlocks that reprint another Act's provisions (Related Provisions,\nAmendments Not in Force) were read as the host Act's own text, so\ntheir references were charged to the host. Instance: Employment\nInsurance Act, schedule 8, section 226 pointing at section 224 is\nS.C. 2009, c. 2, s. 226(2) pointing at its own s. 224; it was\npublished as a dangling reference of the Employment Insurance Act.\nCheck: block-aware attribution in the generator, with golden\ncorpus cases per block type (CHARTER.md verification standard).\n\n### 2. Combined and ranged labels compared as strings\n\nA label naming two or more sections was compared whole between\nthe languages. Instance: \"154 and 155\" (English) against \"154 et\n155\" (French) produced two false \"section only in one language\"\nrows; 819 of the 948 English-only rows in the first publication\nwere this one pattern. Check: labels are split into the\ndesignations they name before any cross-language comparison;\na golden case carries a combined label with an expected\ndivergence count of zero.\n\n### 3. Adapted \"as read\" texts counted as host sections\n\nSections presented inside ReadAsText and AmendedText elements\n(an adapted or amended form of a section) were counted as the\nhost Act's own sections and collided with the real ones.\nInstance: Employment Insurance Act ss. 153.1301 to 153.1309\npresent ss. 44, 50, 112 and others \"as read\" for the emergency\nbenefit; the fix removed 98 false duplicate designations.\nCheck: ReadAsText and AmendedText content is classed as block\nsections, never as host sections.\n\n### 4. Definitions in a section's own text missed\n\nA term counted as defined only inside a Definition element.\nInstance: Employment Insurance Act s. 58 defines \"insured\nparticipant\" in its own words, its term element sitting directly\nin the section text; the first model published the term as\nundefined in its own Act, one of 2,077 false definition faults\nfrom this pattern. Check: term harvesting reads DefinedTermEn\nelements wherever they sit, including directly in section text.\n\n### 5. French definition terms read from the English element\n\nThe French files' definition lists were read from the English\nterm element, so a French file's own French definitions were\ninvisible to the check. Check: each language's terms are read\nfrom that language's term element.\n\n### 6. Annexed texts charged to the host instrument\n\nTreaties annexed to the orders that bring them into force were\ncharged to the host order (1,942 references). Check: quoted and\nannexed text is classed separately (results/quoted-refs.csv).\n\n### 7. Combined reference targets compared whole\n\nA reference target naming two designations was checked as one\nstring. Instance: \"317(1) and (2)\" was checked as a single\ntarget. Check: targets are split into the designations they\nname, including \"or\" forms, before resolution.\n\n### 8. Numbering restarts at Parts inside a schedule\n\nSection identity was (schedule, label) with no Part component,\nso Parts inside one schedule that restart numbering collided.\nInstance: the Radiation Emitting Devices Regulations bind a\ndozen product regulations into one schedule, each Part starting\nat section 1. Check: section identity carries its Part.\n\n### 9. References re-attributed on a naming in the wrong provision\n\nAn internal-tagged reference sometimes belongs to another Act\nthat the citing provision itself names; an early fix attributed\non a naming anywhere in the enclosing section. Instance: two\nFrench references in the Marine Personnel Regulations, s. 332,\nwere sent to the Canada Labour Code by a section-level naming,\nwhen their own provision's \"la Loi\" is a defined term for the\nCanada Shipping Act, 2001. Check: attribution only on a naming\nin the reference's own provision, or in a provision the citing\nprovision points back to; the split is published as a heuristic\nwith its margin (host count an upper bound, cross count a floor).\n\n### 10. References in marginal notes counted as enacted text\n\nReferences sitting in marginal notes, headings, and forms were\ncounted as ordinary references of the enacted text. Instance:\n231 of the 5,631 definition faults sit in marginal notes, which\nare not part of the enacted text (Interpretation Act, s. 14).\nCheck: every reference records the element it sits in, and the\nfault files carry the context as a column.\n\n### 11. Repealed placeholders resolved as live targets\n\nReferences resolving only to a repealed placeholder (a section\nwhose whole text is a repeal note) were counted as resolving.\nInstance: 149 references resolve only to placeholders, of the\n38,739 placeholders in the corpus. Check: tombstones are their\nown class in the headline counts and in fault reporting.\n\n### 12. Tagging differences counted as language divergences\n\nOne version tags a reference and the other prints it untagged;\nthe row was published as an English/French divergence.\nInstance: 1,232 of the first publication's divergence rows were\nthis pattern. Check: tagging gaps are filed separately\n(results/tagging-gaps.csv) and never counted as divergences.\n\n### 41. Second-direction exception override edges omitted in a paired carryforward/carryback rule\n\nA single prohibition rule encoding paired directional paragraphs —\ncarryforward restrictions in the first paragraph and carryback\nrestrictions in the second — populates `overrides` with `exception`\nedges quoting only the first paragraph's prohibition words while\nomitting the second paragraph's separate carryback override edges and\ndistinct target set. Because the first paragraph's edges already point\nto shared encoded deduction targets, `edgeExists` combo checks and\nsection-level trigger scans pass even though the second paragraph's\noverride words and asymmetric scope are absent from `overrides`.\nInstance: Income Tax Act s. 111(5) (`ITA-111-5` in `ita-losses`,\nFinding #731, Fix `fix-ita-111-5-carryback-edges`), whose `overrides`\ninitially carried three `exception` edges targeting `111(1)(a)`,\n`111(1)(a.1)`, and `111(1)(d)` from paragraph `111(5)(a)`'s\ncarryforward bar while omitting both `111(5)(b)` carryback\n`exception` edges targeting `111(1)(a)` and `111(1)(d)` (and excluding\n`111(1)(a.1)`, since restricted interest and financing expenses are\ncarried forward only). Check: no complete mechanical form; Layer 1\ntrigger accounting (`tools/accounting.py`) does not flag\n`\"no amount ... is deductible\"` prohibitions or distinguish which\nparagraph's words populate existing `exception` edges, and\n`edgeExists` proves only `(rule, target, kind)` existence. Second-reading\nchecks inspect every paragraph of a multi-paragraph override rule\nindividually against both official English and French texts to verify\nthat each directional bar has its own verbatim `overrides` edges and\nexact target list.\n\n## Rules layer patterns (from the F6 pilot)\n\n### 13. A gate encoded as an exemption\n\nA provision that fixes when another rule applies at all was\nencoded as an exemption, inventing an exempt class that does not\nexist. Instance: the GAAR application gate, Income Tax Act\ns. 245(4), in the pilot's first pass; caught on second reading.\nCheck: no complete mechanical form. A provision whose text fixes\nthe application of another provision must be kind\napplicationGate; the second reading checks kind against text\nfirst, before any other field.\n\n### 14. A saving encoded as a condition\n\nA provision that preserves a right or power from another rule's\neffect was encoded as a condition of the rule it saves from.\nInstance: the pilot's first pass; caught on second reading.\nCheck: no complete mechanical form. Trigger accounting (Layer 1)\nconfirms the saving's edge exists; the kind call is the second\nreading's.\n\n### 15. A second deeming in one provision missed\n\nA provision with two deeming sentences carried one deeming edge.\nInstance: Income Tax Act s. 104(2) in the pilot; the second\ndeeming was found on second reading. Check: trigger accounting\ncounts deeming occurrences in the provision text against\ndeeming edges (Layer 1, T1 family).\n\n## Accounting source selection\n\n### A nested label shadows the requested direct provision\n\nA document-order lookup selects a nested clause with the same\nlabel before the requested direct paragraph. In Income Tax Act\nsection 39, the nested clause (B) under paragraph 39(1)(a) can\nshadow paragraph 39(1)(b). Instance: [finding #132](https://github.com/richardsondx/lean-canadian-law/issues/132)\nand its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/132#issuecomment-7607343380).\nCheck: compare the selected element's full path with the rule's\nlocator. Include an earlier nested match and a real unlabelled\nwrapper, such as the XML wrapper for the paragraphs of Employment Insurance Act\nsection 77.1.\n\n## Rules layer patterns (from stage 1, Canada Workers Benefit)\n\n### 16. The dropped formula floor\n\nA benefit formula whose statute deems paid \"the amount, if any\"\nwas drafted as a bare subtraction, which can go negative.\nInstance: all five benefit formulas of Income Tax Act\nss. 122.7(2) and (3) in the stage 1 draft; every number, rate,\nand threshold was right, and the missing words were the law.\nCheck: Layer 1 floor accounting (T4 in tools/accounting.py):\nwhere the floor words appear, a formula whose top operation is\na bare subtraction is flagged. The lawyer agent's step 4\n(operative-phrase accounting) is the reading-level form.\n\n### 17. Dropped definition links\n\nA rule used a defined term, or a quantity another provision\ndeems, without linking the definition. Instance: 10 of stage 1's\n17 defects; six were the one link to the s. 122.72(4)\nspecified-months definition, repeated across s. 122.72, and\nthree rules missed both s. 122.7(1.3) deeming rules for the\nspouse-adjusted net income their formulas consume. Check:\nLayer 1 definition-closure accounting (D1 and D3 in\ntools/accounting.py).\n\n### 18. Missing override edges\n\nA provision that replaces or displaces another provision's\namounts carried no edge. Instance: s. 122.71 (replaces the\ns. 122.7(2) and (3) amounts where a provincial agreement is in\nforce) and s. 122.72(5) (displaces eligibility under\ns. 122.72(1)), both with empty override lists in the draft.\nCheck: Layer 1 replacement and displacement accounting (T2 and\nT3 in tools/accounting.py).\n\n### 19. A surplus definition link\n\nThe mirror of pattern 17: a link to a definition the rule does\nnot use. Instance: the stage 1 re-read found the s. 122.7(3)(c)\nrule's link to the eligible-dependant definition unused (that\nbranch turns on the spouse's disability deduction, not on a\ndependant) and removed it. Check: no mechanical form. The\naccounting tool flags missing links, not surplus ones; on the\nfixed rules it flags the (3)(c) rule's missing eligible-dependant\nlink as a false positive, which is this limit seen from the\nother side: inside one shared provision text, a machine cannot\nattribute a mention to the branch that uses it. The re-reading\nis the check.\n\n### 20. A flipped comparator in a typed formula\n\nA cap encoded with the wrong direction: the formula takes the\ngreater of the cap and the computed amount where the text\ntakes the lesser, so the benefit grows past its ceiling\ninstead of stopping at it. Instance: seeded, not live. In the\n2026-12-09 seeded-defect run (tests/seeded/), the s. 122.7(2)\nsingle rule's 1,395 cap was encoded with `greater` in place of\n`lesser`, in both the rule data and the Lean slice copy.\nCheck: comparator accounting (tools/comparators.py), which\nreads the comparator phrase attached to each amount in the\nofficial text, English and French, and compares it with the\nformula; and the generated boundary suite (13 of its theorems\nfail on the seeded copy). Number accounting does not catch\nthis class: every number is present and correct, only the\ndirection is wrong.\n\n### 21. A threshold corrupted inside the formula only\n\nThe formula's literal threshold diverges from the text while\nthe rule's amounts list still carries the correct number, so\ntext-to-encoding number checks pass over a wrong computation.\nTwo seeded instances, 2026-12-09, both on the s. 122.7(2)\nsingle rule: an off-by-one shift (the phase-out threshold\n22,944 encoded as 22,945 in the formula), and a units slip\n(the phase-in threshold 3,000 encoded as 300,000, a factor of\n100). Check: comparator accounting, which reads the formula's\nown literals against the text's amounts, catches both; the\ngenerated boundary suite catches both (1 and 4 failing\ntheorems). Number accounting misses both, for two distinct\nreasons worth remembering: it checks the text against the\namounts list, not against the formula's literals, and its\nreverse check groups rules by shared provision text, so a\nsibling rule carrying the correct number masks the corrupted\none. A number check that never reads the formula is not a\ncheck of the computation.\n\n### A named rational amount read as separate integers\n\nThe number checker treats the numerator and denominator of a\nnamed amount as independent values. For example, `['half', 1, 2]`\nshould account for the statutory fraction `1/2`; it should leave a\nseparately unencoded `$2` flagged. Instance: [finding #127](https://github.com/richardsondx/lean-canadian-law/issues/127)\nand its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/127#issuecomment-7607478460).\nCheck: exercise a correct fraction beside an unrelated integer, a\nwrong fraction, and the legacy scalar and list forms.\n\n### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257 / ETA s. 125)\n\nAn algebraic formula lacking an express `\"positive or negative\"`\n(`\"positif ou négatif\"`) carve-out was encoded with unfloored\n`Expr.sub` instead of `Expr.excess`, omitting the general nil\nfloor imposed by Income Tax Act s. 257 (and comparable general\nstatutory floor provisions such as Excise Tax Act s. 125).\nUnlike Pattern 16, these provisions write `\"the amount determined\nby the formula ...\"` without `\"the amount, if any\"` in the local\nsubsection, so Layer 1 floor accounting (`T4` in\n`tools/accounting.py`) and checks that look only for local\nfloor phrases miss them. Instances: (1) eight formula rules in\n`ita-registered-plans` (`ITA-146-8.92`, `ITA-146.3-6.3`,\n`ITA-146.2-9-C`, `ITA-146.6-5`, `ITA-146.6-12`, `ITA-204.2-1.2`,\n`ITA-207.01-1-EFA-A` outer and inner `D(ii)`, and\n`ITA-207.01-1-TPIB`; finding #223), where `ITA-207.01-1-EFA-A`\nevaluated to `-8,000` at all-zero inputs in\n`tests/boundary/BoundaryRegisteredPlans.lean`; (2) four formula\nrules in `eta-input-tax-credits` under Excise Tax Act s. 125\n(`ITC-123-BTC-A`, `ITC-123-BTC-B`, `ITC-177.1-LEVY`, and\n`ITC-201`; finding #238, fixed in PR #243), where\n`ITC-123-BTC-A` and `ITC-123-BTC-B` evaluated to `-100,010` in\n`tests/boundary/BoundaryEtaInputTaxCredits.lean`. Check: audit all\n`Expr.sub` nodes in typed formulas against the Act's general nil\nfloor section and verify at zero/small inputs in the boundary\nsuite (`tools/boundary.py`).\n\n### 23. A statement narrows a statutory condition beyond the enacted text\n\nA rule's `statement` paraphrases a statutory condition by\nsubstituting a narrower qualifying phrase than both the rule's\nown `conditions` list and the official English and French texts,\nsilently excluding real cases that satisfy the provision.\nInstance: Income Tax Act s. 146(8.1)(a)(ii) (`ITA-146-8.1` in\n`ita-registered-plans`, Finding #274, fixed in PR #287), where\n`statement` restricted estate property-rights orders or\nagreements to `\"on marriage or common-law partnership breakdown\"`\nwhile `conditions[1]` and the statute cover rights `\"in respect\nof property as a result of marriage or common-law partnership\"` /\n`\"relatif aux droits d’un époux ou conjoint de fait relativement\naux biens découlant du mariage ou de l’union de fait\"` (for\nexample, surviving-spouse property elections on death without\nbreakdown). Check: no complete mechanical form. Trigger and\ncomparator accounting pass because the rule's edges, links, and\n`conditions` already match the statute; only a second reading\ncomparing `statement` against both `conditions` and the bilingual\nenacted text catches the paraphrase narrowing.\n## Rules layer patterns (from bilingual judging and the finding protocol)\n\n### 24. Silent single-language encoding of a disjoint bilingual divergence\n\nA rule follows only one official language version where the English and\nFrench statutory texts designate irreconcilable, disjoint categories\nwith no shared meaning under *R. v. Daoust*, without recording the\nconflict or the contextual basis for provisionally encoding one text.\nInstance: `ITA-207.01-8` (`s. 207.01(8)(c)`) and `ITA-207.01-12`\n(`s. 207.01(12)(d)`) in `ita-registered-plans` (Finding #275,\n`fix-ita-207-01-bilingual`), where the English Income Tax Act\n(`I-3.3.xml`, `lims:pit-date 2026-06-18`) names `\"a RRIF or RRSP\"` and\nthe official French text names `\"un REEE ou un REEI\"` (RESP or RDSP —\ndisjoint registered plan types), while both rules initially carried\nonly `\"RRIF or RRSP\"` with zero mention of the French text. Check:\nStep 7 of `docs/lawyer-agent.md` (*R. v. Daoust* bilingual pass)\ncomparing English and French plan types, actors, cross-references,\ndates, and comparators/directions, paired with targeted XML\ncross-checks; any irreconcilable divergence must be flagged for\nadjudication and explicitly recorded in `statement` and the affected\n`conditions` with the Step 2 statutory context (here, `s. 207.05(4)`\nagrees across both EN `\"RRIF or RRSP\"` and FR `\"FERR ou un REER\"`).\n\n### 25. An adjacent subsection mis-cited in a prose cross-reference\n\nA rule's `statement` (or named-gap parenthetical) cites an\nadjacent subsection rather than the subsection that actually\nenacts the referenced rule, typically when consecutive\nsubsections govern the same mechanism and the cited neighbour is\nleft unencoded. Instance: Employment Insurance Act `s. 23.1(8)`\n(`EIA-23.1-8` in `ei-special-benefits`, Finding #271, PR #283):\nthe statement parenthetically cited `s. 23.1(8.1)` for dividing\nweeks per prescribed rules when claimants cannot agree, when\n`s. 23.1(8.1)` (\"Maximum number of weeks that can be divided\" /\n\"Nombre maximal de semaines pouvant être partagées\") only states\nthe 26-week combined ceiling across `s. 23.1` and `s. 152.06`,\nand `s. 23.1(9)` (\"Failure to agree\" / \"Absence d’entente\") is\nthe actual failure-to-agree division rule. Check: no mechanical\nform. Layer 0–2 checks verify verbatim `quote` and\n`overrides.words` substrings and encoded `overrides.target`\nresolution, not parenthetical subsection citations inside prose\n`statement` or `conditions` strings; the second reading must\nverify every cited unencoded subsection number against both\nofficial English and French statutory texts.\n\n### 26. Statutory deductibility recast as actual claiming\n\nA statement or typed formula variable replaces the statute's\nlegal eligibility test (\"deductible\" / \"not deductible\") with an\nactual-claim test (\"unclaimed\" / \"prior deductions\"). Under tax\nprovisions that reduce future relief by amounts that were\n*deductible* in earlier years—whether or not the taxpayer actually\nclaimed them—substituting \"unclaimed\" or \"prior deducted\" overstates\nwhat remains available when an earlier deduction went unclaimed, and\na parenthetical gloss in the statement cannot cure misleading input\nnames in the formula AST. Instance: Income Tax Act s. 91(4)\n(`ITA-91-4`, Finding #272), whose statement originally recast\n`\"not deductible under this subsection in any previous year\"`\n(`\"qui n’était pas déductible ... au cours d’une année antérieure\"`)\nand `\"deductible under this subsection in any of the 5 immediately\npreceding taxation years\"` (`\"montants ... qui sont déductibles\"`)\nas `\"unclaimed foreign accrual tax\"` and `\"prior s. 91(4)\ndeductions\"`, and whose typed formula retained `unclaimedFat` and\n`priorDeducted` until renamed on Gate 4 follow-up. Check: no\nmechanical form. Formula checks read operators and literals rather\nthan variable names, and a prose gloss can mask the mismatch; the\nsecond reading checks formula variable names, conditions, and\nstatements directly against both English and French texts.\n\n### 27. A statutory exclusion dropped from a parallel branch\n\nA parenthetical exclusion repeated across parallel branches of a\ndefinition or multi-limb rule is preserved in the first branch and\ndropped from a later parallel branch, silently widening the second\nbranch beyond both official texts. Instance: Income Tax Act\ns. 146(1) `\"earned income\"` (`ITA-146-1-EI`, Finding #273, fixed in\nPR #286). Inclusion `(a)` (resident employment/business/property\nincome) retained `\"(other than an amount described in paragraph\n12(1)(z))\"` (`\"sauf un montant visé à l’alinéa 12(1)z)\"`), while\nInclusion `(c)` (non-resident Canadian employment/business income)\ndropped the same `paragraph 12(1)(z)` carve-out, exposing amateur\nathlete trust payments already included under Inclusion `(b.2)` to\ndouble counting. Check: no complete mechanical form; section-level\naccounting passes because the excluded citation already appears in\nthe earlier branch. Second-reading checks compare every parallel\nbranch (resident vs. non-resident, spouse vs. dependant, earlier vs.\nlater paragraph) individually against both official texts for\nrepeated parenthetical carve-outs (`\"other than...\"` / `\"sauf...\"`).\n\n### 43. Enumerated-paragraph conditional deeming rules leaving `conditions` empty after a chapeau `quote`\n\nA rule classified as `kind = definition` carrying a statutory deeming\n(`overrides` containing a `deeming` edge) quotes only the opening\nchapeau ending at `\"if\"` (`\"dans les cas suivants :\"`) and summarizes the\nenumerated paragraphs in `statement`, while leaving `conditions` empty\n(`[]`) and omitting the provision's scope restriction and cumulative\nanti-avoidance prerequisites. Because `statement` narrates the\nparagraphs in prose and `quote` and `overrides.words` match the chapeau\nverbatim, Layer 0 quote/override checks and Layer 1 trigger, definition,\nand number accounting pass with zero flags (and typed-formula\ncomparator accounting does not run on formula-less deeming rules) even\nthough `conditions` omits every statutory trigger. Instance: Income Tax\nAct `s. 125(5.2)` (`ITA-125-5.2` in `ita-corp-basics`, Finding #727, Fix\n`fix-ita-125-5-2-conditions`), where `ITA-125-5.2` carried\n`conditions = []` and quoted only `\"A particular corporation and\nanother corporation are deemed to be associated with each other at a\nparticular time for the purposes of paragraph (5.1)(b) if\"`, omitting\nthe `\"for the purposes of paragraph (5.1)(b)\"` scope limit and\ncumulative paragraphs `(a)` (direct or indirect loan or transfer of\nproperty), `(b)` (other corporation related at the particular time but\nnot associated), and `(c)` (`\"one of the reasons\"` — `\"l’une des\nraisons\"` — being to reduce element `E` in `125(5.1)(b)`) in EN\n`I-3.3.xml` (`fid=\"300061\"`) and FR `I-3.3.xml` (`fid=\"292542\"`,\n`lims:pit-date=\"2026-06-18\"`). Check: no complete mechanical form;\nLayer 0 checks and Layer 1 accounting (`tools/accounting.py`) do not\ninspect whether a conditional `definition`/deeming rule whose chapeau\nends in `\"if\"` or `\"dans les cas suivants :\"` populates `conditions`.\nSecond-reading checks inspect every conditional `definition` and\ndeeming rule against both official English and French XML to verify\nthat all scope limits, cumulative or disjunctive paragraph triggers,\nand purpose thresholds (preserving statutory distinctions such as `\"one\nof the reasons\"` vs. `\"one of the main reasons\"`) appear explicitly in\n`conditions`.\n\n### 28. A shared subsection chapeau omitted from a nested power\n\nA rule encoding a power in a paragraph inherits the parent subsection's\ntrigger and duration, but the power record omits one or both limits,\neven though sibling paragraph rules carry them. Instance: Bankruptcy\nand Insolvency Act s. 176(1), `BIA-176-1-b-X` (Finding #515, draft\nfix PR #523): the examination power followed an order granted on terms\nor conditions or on the bankrupt consenting to judgment, and operated\nuntil those terms, conditions, or judgment were satisfied. The power's\nrecord had only \"The bankrupt is subject to a conditional order of\ndischarge\"; sibling rules `BIA-176-1-a` and `BIA-176-1-b` carried both\nthe trigger and satisfaction limit. Check: no complete mechanical\nform. For every rule nested in a subsection with a shared chapeau,\ncompare its conditions to the chapeau in English and French, and to\nsibling records, including powers encoded from the same subsection.\n\n### 29. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting\n\nA mechanical floor check (`C3` in `tools/comparators.py`) tested\nunfloored `sub` formulas only against two narrow exact strings\n(`\"amount, if any, determined by the formula\"` and `\"somme positive\nobtenue par la formule\"`), omitted common statutory nil-floor phrasings\n— including `\"amount, if any, by which\"` and `\"excédent\"` (which the\npre-fix `excess` branch already checked via a separate one-off regex) as\nwell as `\"amount by which ... exceeds\"`, `\"exceeds ... the/that excess\"`,\n`\"amount, if any, remaining when\"`, `\"somme positive\"`, and `\"somme qui\nreste/resterait\"` — and ignored general statutory nil-floor rules for\nalgebraic formulas lacking an express `\"positive or negative\"`\n(`\"positif ou négatif\"`) opt-out (Income Tax Act s. 257 and Excise Tax\nAct Part IX s. 125). In French definitions subsections, `packet_element_fr`\nalso fell back to the whole `<Subsection>`, allowing a sibling\ndefinition's `\"positif ou négatif\"` to mask an unfloored `sub` rule.\nConsequently, unfloored `sub` encodings silently passed `C3` while valid\n`excess` rules using omitted statutory phrasings drew false-positive `C3`\nflags. Instance: nine sampled Income Tax Act s. 122.5 GST/HST credit\nrules (of 12 across ss. `122.5(3.001)`–`(3.004)`) when unfloored under\ns. 257 (Finding #224 Gate 3 confirmation, `fix-gh-224-c3-formula-floors`),\n`ITA-123.4-1A` and `ITA-123.4-1B` (`\"the amount by which ... exceeds\"` /\n`\"l’excédent de ... sur\"`), `ITA-146-1-RDL` (FR `146(1)` sibling\ndefinition bleed), and `ITA-146-7` / `ITA-146-8.92` / `RF-228-2.3D-i` /\n`ITC-202-1` (`excess` false positives). Check: `tools/comparators.py`\ncheck `C3` uses symmetric bilingual floor patterns (`EN_FLOOR`,\n`FR_FLOOR`), `<Definition>` isolation in `packet_element_fr` via\n`<DefinedTermEn>`, XML-backed general nil-floor section detection\n(`general_floor_sections`) gated against express signed-amount opt-outs\n(`EN_SIGNED`, `FR_SIGNED`) evaluated on provision text outside\n`<FormulaGroup>` subtrees (`outer_formula_text`, so inner-component\nfloor or signed phrases cannot mask the outer formula, flagging both\nunfloored `sub` on floored provisions and floored `excess` on expressly\nsigned provisions such as `DIV-89-1-GRIP` while preserving controls such\nas `DIV-89-8`), and structural subtrahend-cap preservation\n(`is_bounded_sub`, preserving controls such as `ITA-41-2`), verified by\n`tests/test_comparators_c3.py`.\n\n### 30. Conditional non-definition rules leaving `conditions` empty\n\nA conditional non-definition rule (`applicationGate`, `duty`,\n`exemption`, `permission`, `power`, or `prohibition`) carries\n`conditions = []` despite explicit statutory triggers (`\"if\"`,\n`\"where\"`, `\"unless\"`, `\"lorsque\"`, `\"si\"`), deadlines, internal\ncarve-outs (`\"other than...\"` / `\"sauf...\"`), or extent limits (`\"to the\nextent that...\"` / `\"dans la mesure où...\"`) in the enacted text,\nleaving `conditions` silent while summarizing or compressing those\nprerequisites only inside `statement`. Because `quote` and\n`overrides.words` match verbatim substrings of the statutory text and\nprose rules carry no typed formulas, Layer 0 quote/override checks,\nLayer 1 accounting (`tools/accounting.py`, `tools/comparators.py`), and\n`edgeExists` combination theorems pass with zero flags. Instance:\nIncome Tax Act `ss. 82`–`187` in `ita-dividends-integration` (Finding\n`#479`, Fix `fix-ita-dividends-integration-empty-conditions`), where\n`63` of `64` non-definition rules with `conditions = []` (excluding\nunconditional `DIV-187-3`, `s. 187(3)`) carried statutory conditions in\nEN `I-3.3.xml` and FR `I-3.3.xml` (`lims:pit-date=\"2026-06-18\"`), such as\n`DIV-184-5` (`s. 184(5)`, `\"If each person...\"` and 30-month validity\nlimit), `DIV-129-2` (`s. 129(2)`, `\"where the corporation is liable or\nabout to become liable...\"`), and `DIV-112-5.5` (`s. 112(5.5)`,\npost-October 1994 taxation year and MTM/s. 112(5.2) branches). Check: no\ncomplete mechanical form without bilingual inspection (an unconditional\nrule like `s. 187(3)` legitimately has `conditions = []`);\nsecond-reading and lifted-coverage checks (`all_conditional_rules_lifted`)\nmust verify every non-definition rule with `conditions = []` against\nboth English and French XML so every trigger, temporal bound,\ncarve-out, and extent limit appears in `conditions` (and typed\n`Cond` predicates where lifted).\n\n### 31. Statutory prerequisites omitted from structured application-gate conditions\n\nAn `applicationGate` rule's `conditions` list is empty or incomplete even\nthough the enacted provision makes the rule's operation depend on a trigger\nand/or mandatory prerequisites. Accurate prose in `statement`, `quote`, or an\noverride note does not supply those structured conditions. Instance: Income\nTax Act s. 89(13) (`DIV-89-13`, Finding #722), where `conditions` was `[]`\ndespite the prior s. 89(12) revocation trigger, Ministerial written consent,\nand compliance with Ministerial conditions in paragraphs (a) and (b). Check:\nno complete mechanical form. For every `applicationGate`, the second reading\ncompares `conditions` individually against the operative trigger and each\nconjunctive or disjunctive prerequisite in both official English and French\ntexts; do not infer structured conditions from prose fields.\n\n### 32. Attached statutory conditions omitted from the structured conditions field\n\nA rule's prose statement may describe a provision's trigger or limits\nwhile its structured `conditions` field remains empty, losing the\nconditions from the field whose contract is to record conditions the\nprovision attaches. Instance: Income Tax Act s. 82(1.1)\n(`DIV-82-1.1`, Finding #717), where the statement described a taxable\ndividend received as part of a dividend rental arrangement and a share\nacquired before receipt and after April 1989, but `conditions` was\n`[]`. The statutory trigger and acquisition bounds were therefore not\npresent in the structured field. Check: no complete mechanical form;\nthe second reading compares each rule's attached statutory triggers,\ntime limits, and carve-outs against its structured `conditions` field\nin the official English and French texts, even when the statement or\nan override also describes some of them.\n\n### 42. Conditional definition or deeming rules leaving `conditions` empty\n\nA rule classified as `kind = definition` (including statutory deeming\nor fictional-computation rules) leaves `conditions` empty (`[]`) even\nthough the provision attaches explicit statutory triggers, conjunctive\nprerequisites, purpose tests, or scope limits (`\"Where ...\"`, `\"if ...\"`,\n`\"for the purposes of ...\"` / `\"dans le cas où ...\"`, `\"si ...\"`,\n`\"s’il ...\"`, `\"Pour l’application du présent article\"`). Because\n`statement` narrates those prerequisites in prose and `overrides` holds\nthe deeming edge, Layer 0 quote/override checks and Layer 1 trigger and\nnumber accounting pass while structured `conditions` remains empty.\nInstance: Income Tax Act `s. 125(6)` (`ITA-125-6` in `ita-corp-basics`,\nFinding #728, Fix `fix-ita-125-6-conditions`), where `ITA-125-6`\ninitially carried `conditions = []` while `s. 125(6)` (EN `I-3.3.xml`\n`fid=\"300066\"`, FR `fid=\"292547\"`, `lims:pit-date=\"2026-06-18\"`)\nattaches `\"for the purposes of this section\"` / `\"in respect of those\npartnerships\"` scope limits, membership of the corporation in a\nparticular partnership in a taxation year, membership of it or an\nassociated corporation in one or more other partnerships in the year,\nand the `\"one of the main reasons for the separate existence of the\npartnerships is to increase the amount of a deduction of any\ncorporation under subsection 125(1)\"` purpose prerequisite. Check: no\ncomplete mechanical form; Layer 0–1 checks (`tools/accounting.py`,\n`tools/comparators.py`) do not flag `kind = definition` rules with\n`conditions = []` when conditional or scope phrases appear in the\nprovision text. Second-reading checks inspect every conditional\n`definition` and deeming rule against both official English and French\nXML — never treating `definition` as unconditional by default — and\nverify that every statutory prerequisite, temporal bound, actor\ndisjunction, purpose test, and scope limit is explicitly recorded in\n`conditions`.\n\n### 33. A time-indexed proportional deeming flattened into an aggregate statement\n\nA rule paraphrases a statutory look-through or attribution deeming as a\ngeneral proportional relationship, dropping the time at which the deemed\nownership is measured, the statutory quantity being apportioned, or the\nperiod that supplies the proportion's numerator and denominator. Instance:\nIncome Tax Act s. 186(6) (`DIV-186-6`, Finding #691, draft fix PR #695):\nparagraph (b) deems each partnership member to own at any time a proportion\nof the number of shares held by the partnership at that time, calculated\nusing the member's share of dividends received in the partnership's fiscal\nperiod that includes that time over the total of those dividends. The\npre-fix statement reduced this to owning shares held by the partnership in\nproportion to dividend share “in that fiscal period,” losing the time anchor,\nshare-count object, and the independently anchored measurement period; its\nempty `conditions` field also carried none of these limits. Pattern 32 covers\nmissing structured conditions when the prose may describe the statutory\nlimits; it does not cover a statement that itself flattens a time-indexed\nratio. Check: no complete mechanical form. For each multi-clause deeming or\nlook-through provision, compare every actor, point-in-time property test,\nquantity being apportioned, and numerator/denominator period in the rule's\nstatement and conditions against both official language texts. In particular,\nverify that phrases such as “at any time,” “at that time,” and “the period\nthat includes that time” retain the same temporal anchor throughout the\ncalculation.\n\n### 34. A numeric eligibility threshold omitted from a typed rule's amounts\n\nA typed rule preserves the calculation operator but omits a numeric\nthreshold that limits when the calculation applies, so the recorded rule\ncan be applied without the statutory eligibility floor. Instance: Income\nTax Act s. 125(5)(a) (`ITA-125-5A`, Finding #493): the formula correctly\nuses `lesser(blFirst, blPart)`, but `amounts` was empty despite the\nstatutory requirement that association occur in “2 or more” taxation\nyears. Pattern 32 covers missing structured applicability conditions;\nthis pattern tracks the distinct numeric threshold missing from\n`amounts` while the typed arithmetic itself is intact. Check: no complete\nmechanical form. In a typed rule, the second reading checks numeric\neligibility thresholds in the official text against `amounts` even when\nthe same number is absent from the formula operands and the comparator\nmatches.\n### 35. A closing carve-out omitted inside a \"read-as\" replacement provision\n\nA provision that directs another provision to be \"read as\" or replaced\nfor a special case (`\"shall be read as\"` / `\"est remplacé par ce qui\nsuit\"`) has its chapeau and replacement lead-in captured by `quote` and\n`overrides`, while a closing exception (`\"except to the extent that...\"`\n/ `\"sauf dans la mesure où...\"`) inside the substituted text is omitted\nfrom both `statement` and `conditions`, turning a conditional offset into\nan unconditional reduction. Instance: Income Tax Act `s. 111(2)(b)`\n(`ITA-111-2` in `ita-losses`, Finding #564, fixed in PR #571), where\nread-as subparagraph `111(1.1)(b)(iii)` offsets prior `ss. 110.6`,\n`110.61`, or `110.62` deductions `\"except to the extent that, where the\nparticular year is the year in which the taxpayer died,\"` the\nimmediately preceding year's subparagraph `(i)` amount exceeded its\nsubparagraph `(ii)` amount (`\"sauf dans la mesure où, l’année donnée\nétant l’année du décès du contribuable...\"`), preventing the same\nexemption from reducing deductions in both years; `ITA-111-2` omitted\nthe carve-out completely. Check: `tools/accounting.py` records zero\nfindings when the rule already carries `exception` override edges for\nthe read-as lead-in (`\"shall be read as follows:\"`), and `quote` checks\nonly the anchored chapeau; second-reading checks must read every nested\nsubparagraph inside `\"read-as\"` / `\"remplacé par\"` blocks end-to-end\nagainst both English and French XML for closing `\"except to the extent\"`\n(`\"sauf dans la mesure où\"`) carve-outs.\n\n### 36. An application gate omits its edge to the gated rule\n\nAn `applicationGate` states that another encoded provision applies under\nspecified circumstances but carries no override edge to that provision,\nleaving the rule graph disconnected from the gate it describes. Instance:\nIncome Tax Act s. 112(5) (`DIV-112-5`, Finding #474), which says\n“Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a\ntaxation year where” but had `overrides: []` despite encoded s. 112(5.2).\nPattern 18 concerns missing edges for provisions that replace or displace\nanother provision's amounts; this pattern covers the application relation\ndeclared by a gate. Check: no complete mechanical form. For each\n`applicationGate`, the second reading identifies provisions named as\napplying in the operative English and French text and verifies that each\nencoded target has the corresponding override edge on the gate, quoting the\noperative words.\n### 37. An enacted disjunction between nested alternatives encoded as a sum\n\nWhen a statutory amount is stated as “equal to (iii) ... or (iv) ...” (or\nthe French equivalent “égal : (iii) soit ... (iv) soit ...”), an encoding\ncan replace the alternatives with “the total of (iii) ... and (iv) ...”,\nmaking both amounts additive. Instance: Income Tax Act s. 8(1)(c),\n`ITA-8-1C` in `ita-income-basics` (Finding #453, fix PR #460): the rule\nsaid “equal to the total of (iii) ... and (iv) ...”, while Justice Canada\nI-3.3 (consolidation 2026-10-30, `lims:pit-date=\"2026-06-18\"`,\n`laws-lois-xml` snapshot `855cdfc65207a6906c414e09a77d7f93267c5356`) EN ends\nsubparagraph (iii) with “or” before (iv), and FR marks (iii) and (iv) with\n“soit” respectively. A taxpayer with $10,000 under (iii)\nand a capped $6,000 under (iv) would be described as deducting $16,000 by\nthe erroneous sum wording, though the enacted text states alternatives.\nCheck: no complete mechanical form. For every encoded amount composed of\nlettered or numbered statutory branches, compare the branch connector in\nthe rule against both official language texts; preserve disjunction,\nconjunction, and additive operators explicitly rather than inferring an\noperator from labels or prose such as “total of”.\n\n## Rules layer patterns (from confirmed findings)\n\n### 38. A defined expenditure class used without its statutory qualifier\n\nA defined category in a reduction was summarized without the narrower\nqualifier attached to that category in the operative provision, making\nthe reduction appear to reach expenditures outside its statutory scope.\nInstance: Income Tax Act s. 37(1)(e)(ii) limits the prior subsection\n127(5) deductions in issue to a qualified expenditure of a current\nnature incurred in a preceding taxation year in respect of SR&ED for\nthe purposes of s. 127; the original `ITA-37-1` summary dropped that\nqualifier and could include capital-nature qualified expenditures.\nCheck: compare each summarized category in a reduction with its full\noperative statutory description, including modifiers and temporal and\npurpose limits, against the official Justice Laws XML; for s. 37(1)(e)\nverify the current-nature, preceding-year, and s. 127 SR&ED limits.\n\n### 39. Multiple statutory norms and actors collapsed into one rule\n\nA provision's separate operative clauses are encoded as one rule\nwith a combined actor or statement, merging distinct legal effects\nand the parties that bear them. Instances: Income Tax Act\ns. 218.3(2) (`ITA-218.3-2`, Finding #569, fixed in PR #577), where\nparagraph (a) deems a disposition by operation of law, paragraph\n(b) makes the non-resident investor liable for tax on the gain, and\nparagraph (c) imposes withholding, remittance, and reporting duties\non the payer; the original single `duty` rule named both investor\nand payer; and Bankruptcy and Insolvency Act s. 105(1)\n(`BIA-105-1`, Finding #540), where the official receiver's mandatory\nduty to chair the first meeting and decide disputes was merged with\nany creditor's permission to appeal, under one `power` rule attributed\nto the official receiver and quoting only the duty clause. Check: no\ncomplete mechanical form. Second reading compares each operative\nclause, actor, and modality in both official languages, then verifies\nthat each distinct norm is represented by a separate rule with one\noperative statement and the proper actor under `docs/rule-shape.md`.\n\n### 40. Bilingual property referents silently conflated across parallel limbs\n\nA rule compresses parallel English and French limbs into one paraphrase without\nrecording a difference in their property referents. Instance: Income Tax Act\ns. 74.5(6)(b) (`ITA-74.5-6`, Finding #565): English says “property,” while\nFrench says “ce bien”; the preceding paragraph (a) says “that property, or\nproperty substituted therefor” / “ce bien ou un bien y substitué.” The old\nshared paraphrase did not record the wording difference or its context. Check:\nno complete mechanical form. For parallel bilingual limbs, compare the\nreferents and antecedents in both official texts, and record textual\ndivergences explicitly without resolving legal effect unless the context\nsupports that conclusion.\n### 44. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`\n\nAn `applicationGate` rule — whose entire normative function is\nrestricting when another rule applies to the satisfaction of statutory\nprerequisites — leaves `conditions` empty (`[]`), compresses those\nprerequisites in prose inside `statement` (dropping a\n`\"having regard to all the circumstances, it may reasonably be\nconsidered\"` standard or distorting a single-year counterfactual tax\ncomparison into a multi-year aggregate), and tags its override edge to\nthe gated provision as `exception` instead of `subjectTo`\n(`docs/rule-shape.md`). Instance: Income Tax Act `s. 112(2.5)`\n(`DIV-112-2.5` in `ita-dividends-integration`, Finding `#726`, Fix\n`fix-div-112-2-5-conditions`; part of `21` of `24` `applicationGate`\nrules in that block initially carrying `conditions = []`), where\n`DIV-112-2.5` left `conditions = []`, omitted `\"having regard to all\nthe circumstances, it may reasonably be considered\"` (`\"il est\nraisonnable de considérer en contexte\"`) and `\"event\"` (`\"événement\"`),\ncompressed the single-year counterfactual comparing taxes payable\n`\"for a taxation year\"` against what they would be `\"for the year\"` if\nthe investment income were the corporation's only income `\"for the year\nand all other taxation years\"` with no `ss. 127(5)` or `127.2(1)`\ndeductions into `\"lower total tax ... across all years\"`, omitted the\nFrench `\"dividende reçu sur une action\"` (`\"received\"`), and tagged its\n`112(2.4)` gate edge as `exception` rather than `subjectTo`. Check: no\ncomplete mechanical form; Layer 0 quote/override checks, Layer 1\naccounting (`tools/accounting.py`, `tools/comparators.py`), and\n`edgeExists` combo checks pass when `quote` and `overrides.words` match\nthe XML and `conditions` is empty. Second-reading checks must verify\nthat every `applicationGate` rule populates `conditions` with every\nstatutory prerequisite, standard of review, and counterfactual test\nfrom both English and French XML and carries `subjectTo` on its gate\nedge.\n\n### 45. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`\n\nA conditional rule (`prohibition`, `applicationGate`, or conditional\n`definition`/deeming) carries `conditions = []` and narrates or\nparaphrases its statutory prerequisites only inside `statement`, often\ndropping limiting qualifiers such as a share-specific nexus (`\"in\nrespect of the share\"` / `\"relativement à l’action\"`), corporate\ncapital-stock qualifiers (`\"of the capital stock of a corporation\"` /\n`\"du capital-actions d’une société\"`), or cumulative paragraph triggers\nafter a chapeau ending in `\"where\"` or `\"if\"`. Because `quote` and\n`overrides.words` match the statutory opening text or chapeau verbatim\nand prose-only rules have no typed formulas, Layer 0 quote/override checks, Layer 1\naccounting (`tools/accounting.py`, `tools/comparators.py`), and\n`edgeExists` combo checks pass with zero flags even though\n`conditions` omits every prerequisite that triggers the norm. Instance:\nIncome Tax Act `s. 112(2.3)` (`DIV-112-2.3` in\n`ita-dividends-integration`, Finding `#724`, Fix\n`fix-div-112-2-3-conditions`; sibling conditional empty-`conditions`\nfindings `#726`, `#727`, and `#728` exemplify the same class across\n`applicationGate` and `definition` rules), where `DIV-112-2.3` left\n`conditions = []` and compressed `statement` to omit `\"of the capital\nstock of a corporation\"` (`\"du capital-actions d’une société\"`) and\n`\"in respect of the share\"` (`\"relativement à l’action\"`) from EN\n`I-3.3.xml` (`fid=\"297135\"`) and FR `I-3.3.xml` (`fid=\"289699\"`,\n`lims:pit-date=\"2026-06-18\"`). Check: no complete mechanical form;\nLayer 0 and Layer 1 checks do not inspect whether a conditional\nnon-definition rule or conditional `\"where\"`/`\"if\"` rule populates\n`conditions`. Second-reading checks compare every conditional rule\nwhose enacted text introduces prerequisites with `\"where\"`, `\"if\"`,\n`\"unless\"`, `\"s’il\"`, or `\"lorsque\"` against both English and French\nXML to verify that every trigger, nexus qualifier, and scope limit\nappears explicitly in `conditions` as well as `statement`.\n\n### 46. Penalty rules naming the sentencing court as actor instead of the person liable\n\nA penalty rule records the court that imposes the sentence as its `actor`,\nalthough the statute places the liability on the offender. Instance:\nCriminal Code s. 279(1.1)(a), where the encoded actor is “a court\nsentencing a person who commits an offence under s. 279(1)” but the statutory\nchapeau says “Every person who commits an offence under subsection (1) is\nguilty ... and liable to imprisonment”; the same actor error appears in\nparagraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,\n`cc-kidnapping-trafficking-abduction`, 2026-12-13). Check: no complete\nmechanical form. Compare the `actor` field to the provision's grammatical\nand legal subject of liability, distinguishing that person from the court\nauthorized to impose the punishment.\n\n### 47. A required agreement term recast as an actual performance condition\n\nA rule governing permission to enter an agreement recasts a required\nterm of the agreement at the time of entry into a condition requiring\nactual future performance. Instance: Bankruptcy and Insolvency Act\ns. 156.1 (`BIA-156.1` in `bia-claims-priorities`, Finding #258, PR #266),\nwhere the statute permits an eligible first-time bankrupt to enter a\ntrustee fee agreement if the total required under the agreement is not\nmore than the prescribed amount and `\"that total amount is to be paid\nbefore the expiry of the 12-month period after the bankrupt’s discharge\"`\n(FR: `\"un accord prévoyant le paiement par elle, avant l’expiration de la\npériode de douze mois suivant sa libération\"`), followed by `\"The\nagreement may be enforced after the bankrupt’s discharge\"` (FR: `\"Cet\naccord peut être exécuté après la libération du failli\"`). The draft\nencoded `\"and is paid within 12 months after discharge\"` in `statement`\nand `\"Paid before the end of the 12 months after discharge\"` in\n`conditions[3]`, which would defeat post-discharge enforcement of an\nunpaid agreement. Check: no mechanical form. Verbatim `quote` checks\nand `amounts` checks pass when the constant (`12`) is present; the\nsecond reading must verify whether statutory conditions describe\nrequired terms of an instrument/agreement (`\"is to be paid\"` /\n`\"prévoyant le paiement\"`) versus actual performance, and check\ninternal coherence with subsequent sentences (such as enforcement upon\nnon-payment).\n\n### 48. Shared chapeau override edges omitted from a sibling branch rule\n\nWhen a multi-paragraph subsection opens with a shared chapeau\nstating an override (`\"Notwithstanding ...\"` / `\"Malgré ...\"`) and\nis split into separate rules per paragraph, the chapeau's override\nedges are attached only to the first branch rule and omitted from\nsibling branch rules whose `quote` begins inside their own\nparagraph. Instance: Income Tax Act `s. 125(5)` (`ITA-125-5A` and\n`ITA-125-5B` in `ita-corp-basics`, Finding #478, PR #491):\n`s. 125(5)` opens `\"Notwithstanding subsections (2), (3) and (4),\"`\n(`\"Malgré les paragraphes (2), (3) et (4) :\"`), governing both\nparagraph `(a)` (`ITA-125-5A`) and paragraph `(b)` (`ITA-125-5B`,\nshort-taxation-year proration). `ITA-125-5A` carried all three\n`notwithstanding` edges targeting `125(2)`, `125(3)`, and `125(4)`,\nwhile `ITA-125-5B` had `overrides: []` even though a standalone\nCCPC with a short taxation year triggers `125(5)(b)` independently\nof `125(5)(a)`. Check: Layer 0 block checks validate only `overrides.words`\nsubstrings and `targetEncoded`, and Layer 1 trigger accounting (`T1` in\n`tools/accounting.py`) is not run automatically by block renderers and\ndoes not check that every listed target in a compound chapeau phrase\nhas its own edge; cross-branch override audits and second readings\nmust verify shared chapeau overrides on every split branch rule.\n\n### 49. Umbrella paraphrase mislabeling a mixed multi-limb branch and omitting a cross-referenced subclause\n\nA rule's `statement` summarizes an enumerated multi-subclause branch\nunder a narrower umbrella phrase generalized from adjacent limbs,\nwhile dropping subclauses whose character differs—especially when a\nsubclause pulls in its substance by cross-referencing an earlier\nclause rather than repeating the words inline. Instance: Income Tax\nAct s. 37(8)(a)(ii)(B) (`ITA-37-8` in `ita-sred`, Finding #374,\nPR #384), where `statement` described the proxy-method branch as\n`\"the listed current expenditures, including\"` salary or wages,\nmaterials, and 1/2 of certain lease expenditures—labeling the whole\nbranch as `\"current\"` and omitting both subclause `37(8)(a)(ii)(B)(III)`\n(`\"an expenditure described in subclause (A)(III)\"` / `\"une dépense\nvisée à la subdivision (A)(III)\"`, which incorporates capital\nexpenditures for premises, facilities or equipment other than general\npurpose office equipment or furniture) and subclause\n`37(8)(a)(ii)(B)(II)` (directly undertaken Canadian SR&ED contract\nexpenditures, also not limited to current nature). Check: no\ncomplete mechanical form. Trigger and number accounting check only\nwhether the `1/2` fraction and deeming words appear, not whether an\numbrella label in `statement` mischaracterizes mixed current and\ncapital subclauses; second reading must dereference every\ncross-referenced subclause (`\"described in subclause ...\"` /\n`\"visée à la subdivision ...\"`) and verify every limb `(I)`–`(N)`\nindividually against both official texts.\n\n### 50. Branch-specific qualifying provisos omitted when compressing subparagraphs\n\nWhen a multi-branch subsection or paragraph is summarized into one\nrule's `statement` and non-empty `conditions` list, a qualifying\nproviso attached only to specific subparagraphs (`\"but only where...\"` /\n`\"mais seulement dans le cas où...\"`) is dropped while the shared\nchapeau conditions are preserved, treating unconditioned branches as\nequivalent to conditioned ones. Because `conditions` is non-empty and\n`quote`, `overrides`, and typed formulas match the chapeau, mechanical\nchecks pass. Instance: Income Tax Act s. 37(1)(a) (`ITA-37-1` in\n`ita-sred`, Finding #538, PR #543), where `statement` and `conditions`\nsummarized paragraph `(a)`'s current-expenditure rules while omitting\nthe third-party payment requirement under subparagraphs `37(1)(a)(i.1)`\nand `37(1)(a)(ii)` (`\"but only where the taxpayer is entitled to exploit\nthe results of that scientific research and experimental development\"` /\n`\"mais seulement dans le cas où le contribuable est en droit d’exploiter\nles résultats de ces activités\"`), which does not apply to `(i)`,\n`(i.01)`, or `(iii)`. The shared related-to-business test is not\napplicable to all three branches: `(iii)(A)` modifies the other SR&ED\nactivities with which the results are to be used, and `(iii)(B)` separately\ntests potential application to unrelated businesses. Check: no complete\nmechanical form; second-reading checks compare every enumerated\nsubparagraph or clause of a summarized provision against both English and\nFrench XML for branch-specific \"but only where\" / \"mais seulement dans le\ncas où\" provisos and preserve their exact subparagraph scope.\n\n### 51. Anaphoric shorthand flips a statutory connective across parallel limbs\n\nA rule's `statement` replaces a later paragraph's spelled-out limbs\nwith an anaphoric shorthand (`\"believe so\"`, `\"otherwise\"`, `\"the\ncontrary\"`) whose antecedent in an earlier paragraph uses a\ndifferent boolean connective (`and` vs. `or`), silently inverting the\nsecond limb's logic and narrowing a statutory condition or defence\nbeyond the enacted text (a connective-inversion counterpart to\nPattern 23). Instance: Bankruptcy and Insolvency Act `s. 101(5)`\n(`BIA-101-5` in `bia-property-exemptions`, Finding #511, fixed in\nPR #519). Paragraph `(a)` requires directors to prove the corporation\n`\"was not insolvent ... and ... did not render the corporation\ninsolvable\"` (`\"n’était pas insolvable ... et ... ne la rendait pas\ninsolvable\"`), whereas paragraph `(b)` requires reasonable grounds to\nbelieve it `\"was not insolvent or ... would not render the\ncorporation insolvent\"` (`\"n’était pas insolvable ou ne la rendait\npas insolvable\"`). Summarizing `(b)` as `\"or (b) they had reasonable\ngrounds to believe so\"` made `\"believe so\"` inherit `(a)`'s\nconjunction instead of `(b)`'s disjunction. Check: no mechanical\nform; quote and trigger accounting pass on prose rules. The second\nreading must resolve every anaphoric shorthand (`\"so\"`,\n`\"otherwise\"`, `\"the contrary\"`) against each limb's `and`/`or`\n(`et`/`ou`) connective in both English and French statutory texts.\n\n### 52. Encoded subsections omitted from a ranged override\n\nAn override naming a statutory range was linked only to headline\nprovisions, omitting encoded safe-harbour subsections within that range.\nInstance: Income Tax Act s. 112(5.5) says subsections 112(3) to 112(4)\ndo not apply, but `DIV-112-5.5` omitted edges to encoded ss. 112(3.01),\n(3.11), (3.12), (3.31), and (3.32) (Finding #525). Check: enumerate\nthe subsections in the stated range and compare them with encoded\nprovisions and override targets; each encoded provision in range needs\nthe corresponding edge.\n\n### 53. Negated exceed phrases classified as excess bases\n\nThe comparator matched `exceed $A` inside negated ceiling phrases and\nclassified a cap as an excess-base rule. Instance: Income Tax Act\nss. 118.2(2)(b.1) and 118.2(2)(l.5) say expenses \"do not exceed\"\n$10,000 and \"does not exceed\" $2,000; Employment Insurance Act\nss. 96(8.9), (8.93), and (8.96) say refunds \"shall not exceed\"\n$1,000 (Finding #190, fixed in PR #198). Check: comparator accounting\nmust recognize `not (to )? exceed $A` as a cap and exclude the same\nnegated phrase from the `excess-base` match, while preserving positive\n\"exceed\" matches.\n\n### 54. Composite chapeau edge omitted for a named external target\n\nAn override phrase names several targets, but the rule records edges only\nfor some of them because one target is outside the encoded block. Instance:\nIncome Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and\n138(6), but `DIV-112-2.4` omitted the `.exception` edge to 138(6) (Finding\n#202, fixed in PR #203). Check: enumerate every provision named by a\ncomposite exception or override phrase and record an edge for each target;\nmark targets outside the slice `targetEncoded := false`.\n\n### 55. A deeming scope names multiple encoded provisions but records one\n\nA deeming provision expressly applies for the purposes of more\nthan one provision, but its override list records an edge for\nonly one of them. Instance: Income Tax Act s. 112(2.22) deems a\nshare issued at the guarantee time for purposes of both\nss. 112(2.2) and 112(2.21); `DIV-112-2.22` initially recorded\nonly the edge to s. 112(2.2), omitting encoded\n`DIV-112-2.21` (Finding #403). Check: compare each provision\nnamed in the deeming provision's scope with the rule's override\ntargets; the second reader checks this against the statutory text.\n\n\n## Statutory rate versions\n\n### 78. A formula retains a threshold from the previous statutory version\n\nA statutory amendment can change a branch selector and the constants in\nthe resulting formulas while leaving the provision numbers intact.\nFinding #1194 affected the first three insufficient-rate cases in Canada\nPension Plan s. 113.1(11.07)–(11.09). Check quotes, conditions, amounts,\nformula literals and property statements against the same pinned\nconsolidation. Include an input whose selected branch changes between\nthe old and new thresholds. Check separately dated schedules in their own\neffective-date scope.\n\n## Statutory quote scope\n\n### 63. A neighboring subsection masks a mismatched override quote\n\nA section-wide search can validate a phrase that belongs to a neighboring\nsubsection. Criminal Code s. 7(3.73) uses “the act or omission,” while\ns. 7(3.72) uses “that act or omission.” Finding #1148 was visible only\nwhen the deeming edge was checked against its own subsection. In the\nsecond reading, compare override words against the narrowest cited\nprovision before treating a section-level substring hit as confirmation.\n\n## Published board counts\n\n### 56. Unclaimed sizing estimates counted as written rules\n\nAn unclaimed block without an exported rules file may still mention an estimated rule count in its registry notes. Counting that number as written rules falsely labels the block as ready for checks. Prefer the actual exported list. With no export on an unclaimed row, count zero. Keep the legacy fallback for completed records. Regression cases exercise both an estimate-only row and an unclaimed row with a real export. Source: confirmed finding #1142.\n\n## Bilingual definition qualifiers\n\n### 57. The same qualification attaches to different actors in a definition\n\nExcise Tax Act s. 123(1), paragraph (b) of the definition of\n“telecommunication service”, qualifies the person whose facilities are made\navailable in English and the person making them available in French (Finding\n#682). A supplier can make another person's facilities available, so treating\nthe facility provider and the supplier as a single actor can hide the\ndifference. Check each language independently for the actor modified by the\nqualification. Record both attachments in the rule and refer unresolved\nshared meaning for adjudication.\n\n## Excise Tax Act charging and place of supply\n\n### 58. A collection exception imports its factual protection into the actor\n\nSection 221(3) names a carrier making a particular taxable supply and\nseparately applies the declaration and knowledge tests (Finding #680).\nCheck the actor independently of the protected circumstances, and tie the\nknowledge deadline to tax on the particular supply even if the collection\nexception also covers incidental supplies. Reviewed fix: #681.\n\n### 59. A defined class loses exclusions or switches the person performing a test\n\nThe definition of “related convention supplies” in s. 123(1) carries the\nsame person through acquisition, use and supply, with a separate recipient\ntest for promotional use (Finding #678). Trace each actor through the\nclauses. Retain both citations that disapply the catering exclusion and\nrecord the English and French attachment in paragraph (d). Reviewed fix:\n#679.\n\n### 60. A listed foreign issuer and an on-behalf-of scheme fall out of a definition\n\nThe definition of “emission allowance” lists foreign national governments\nseparately and permits a scheme implemented on a regulator's behalf\n(Finding #676). Check the eligible issuer and the eligible scheme\nindependently. Preserve the prescribed-scheme and prescribed-property\nalternatives. Reviewed fix: #677.\n\n### 61. Failed location test incorrectly selects the billing fallback\n\nSchedule IX, Part VIII, s. 1 selects a branch based on whether the charge\nuses a qualifying account (Finding #674). Once that branch is selected, a\nfailed ordinary-location test cannot trigger the initiating-facility test.\nCheck an account whose facilities span two provinces. Reviewed fix: #675.\n\n### 62. Failed journey-location test incorrectly selects negotiation location\n\nSchedule IX, Part VI, s. 2 selects the origin branch when the first\nservice's ticket or voucher specifies the continuous journey's origin\n(Finding #672). A specified origin with a failed origin or domestic\nstopover condition cannot trigger the negotiation branch. Check a journey\nwith a specified origin and a different place of negotiation. Reviewed\nfix: #673.\n\n### 64. A subject-to limitation embedded in a deeming omitted as an edge\n\nA provision recorded a deeming but omitted the separate `subjectTo` relation\nthat limits the deemed treatment by another encoded provision. Instance:\nIncome Tax Act s. 125.1(5)(b) deems electricity generation and steam\nproduction to be manufacturing or processing subject to paragraph (l) of\nthe definition in subsection (3); `ITA-125.1-5` had the deeming edge but no\nedge to encoded subsection `125.1(3)` (Finding #424). Check every\n“subject to” or “sous réserve de” phrase in a rule's operative text for its\nmatching `subjectTo` edge and target, including when nested in a deeming\nclause.\n\n### 65. Subparagraph rules detached from an anaphoric scope in their chapeau\n\nA rule split out for an enumerated subparagraph was written as a\nstandalone norm without carrying forward the antecedent that limits\nthe chapeau's exception to a specifically identified class. The\nresult makes the exception apply to the whole parent paragraph or\nto all property meeting the subparagraph's description. Instance:\nBankruptcy and Insolvency Act s. 67(1)(c), Finding #392,\n`BIA-67-1-c-i` and `BIA-67-1-c-ii`: French `la partie de ces\nremboursements` ties both exclusions to the bankrupt's specified\nIncome Tax Act refund, while the original child rules respectively\nreferred to paragraph (c) property generally and to any FOAEAA-\ngarnishable money payable under a summons. Check: no complete\nmechanical form; when rules are split by subparagraph, read each\nchild with its complete chapeau in both official languages and\ncarry any anaphoric antecedent or other scope limit into the child\nrule's statement and conditions.\n\n### 66. Conditions import a neighbouring exception and omit an in-provision extent limit\n\nA rule's conditions included an exception found only in a neighbouring\nsubsection, while omitting the statute's own limits on a formula variable.\nInstance: Income Tax Act s. 245(5.1), `ITA-245-5-1`: its conditions\nincorrectly said the s. 245(5.2) reasonable-reliance exception did not\napply, and omitted both limits on variable C (the penalty must relate to\nthe transaction or a series including it, and must not already have\nreduced a prior-year s. 245(5.1) penalty). The exception is already\nencoded on `ITA-245-5-2`; the limits appear in s. 245(5.1) itself.\nCheck: compare every condition with the text of its own provision; keep\ncross-subsection exceptions on the provision that states them, and\naccount for each statutory \"to the extent that\" qualification and\nnon-duplication limit in the conditions or an equally explicit operative\nstatement.\n\n### 67. A modifier in one disjunct applied as a rule-wide condition\n\nA condition attached to the first branch of a provision's disjunction\nwas recorded as applying to the entire rule, improperly narrowing a\nseparate branch. Instance: Bankruptcy and Insolvency Act\ns. 178(1)(a), `BIA-178-1-a` (Finding #380): “imposed by a court in\nrespect of an offence” modifies the listed fines and orders before\n“or”, not the separate recognizance or bail debt. The French text\nlikewise places “infligée ou rendue par un tribunal” in the first\nbranch and specifies “en matière pénale” for the second. Check: no\ncomplete mechanical form; read each condition against its own\ndisjunct in both official languages, and ensure it does not narrow\nanother branch unless the text carries it across the disjunction.\n\n### 68. A counterfactual rebate baseline and payment-application trigger omitted\n\nA rule summarized repayment of an excess rebate without preserving\nthat the earlier rebate must have included the amount and been paid to,\nor applied to a liability of, the person before the triggering event,\nand that excess is measured against the rebate entitlement assuming\nthe underlying amount had not been paid. Instance: Excise Tax Act\ns. 178.8(7)(c)(iii), `ITC-178.8-7C` (Finding #327): the rule said an\nexcess Division VI rebate previously paid/applied must be repaid, but\nomitted the inclusion trigger, application-to-liability branch, and\ncounterfactual entitlement baseline. Check: for recapture or repayment\nrules, account for every statutory trigger and compare the amount owing\nwith the express counterfactual baseline in the official provision;\nretain whether prior amounts were paid to or applied for the person's\nliability.\n\n### 69. A referring CPP or EI collection provision loses its collection filter\n\nA rule that stays the exercise of rights under a provision referring to\nITA 224(1.2) described the CPP or EI branch as covering any such referring\nprovision, without preserving that the provision must provide for collection\nof the enumerated contribution or premium classes and related interest,\npenalties or other amounts. Instance: Bankruptcy and Insolvency Act\ns. 69.1(1)(c), `BIA-69.1-1-c` (Finding #282), which also replaced the\nstatutory “in respect of the insolvent person” with “against an insolvent\nperson”. Check every CPP/EI cross-reference in a BIA collection stay against\nthe full statutory predicate: the referring provision, collection function,\nspecified contribution or premium class, related amounts, and the “in respect\nof” nexus to the insolvent person who is a tax debtor under that provision.\n\n### 70. Enumerated deeming substitutions left without individual edges\n\nA provision with one deeming directive in each listed paragraph\nor subparagraph carried an edge for only one directive, leaving\nthe remaining substitutions unrepresented. Instance: Excise Tax\nAct s. 167.11(4), where the draft encoded paragraph (a) but omitted\nparagraph (b) and subparagraphs (c)(i)–(vi), each of which makes\na distinct substitution. Check: compare the count and targets of\nevery `shall be read as` / `vaut mention de` directive in the\nprovision against its individual deeming edges; the second reading\nchecks that each edge quotes the corresponding substitution.\n\n\n### 71. An unguarded formula omits statutory preconditions or caps\n\nA typed formula was encoded without the statutory conditions that\nauthorize its use, including a cap whose excess triggers a separate\nnil result. Instance: Income Tax Act s. 125(3), `ITA-125-3`, whose\n`$500,000 × pct` formula lacked the requirement that associated CCPCs\nfile the prescribed-form agreement and the condition that total\nassigned percentages not exceed 100%; paragraph (b) makes the amount\nnil in any other case. Check: the second reading compares each typed\nformula with the complete provision and confirms that every statutory\nprecondition and cap/cliff is represented in `conditions` or named as\nan unencoded limitation in the statement.\n\n\n### 72. A formula rule loses gates inherited from its parent chapeau\n\nA nested formula rule was stated for a broad class while its\n`conditions` omitted both the parent subsection's temporal scope and\nthe paragraph's cumulative eligibility gates. Instance: Income Tax\nAct s. 129(5)(a)(ii), `DIV-129-5A-II` (Finding #406): the NERDTOH\nformula was stated as a transitional split “for CCPCs,” omitting the\nfirst taxation year to which the s. 129(4) ERDTOH definition applies,\ncontinuous CCPC status throughout that year and the preceding year,\nand the exclusion for a s. 89(11) election in either year. Check: for\neach nested formula rule, compare its effective scope against the\ncomplete parent chapeau and branch in both official languages; record\ninherited time limits, status tests, and election carve-outs in the\nconditions. No complete mechanical form.\n\n\n\n### 73. A paired deeming edge omits the shared operation\n\nA single deeming clause with branch-specific target comparators was split into\nseparate edges, but a later edge recorded only its alternate target and lost\nthe operation shared by the clause. Instance: Bankruptcy and Insolvency Act\ns. 86(3), `BIA-86-3` (Finding #281): the CPP 23(2) edge for subparagraph\n(c)(ii) did not carry the full shared operation that the provincial provision\n“is deemed to have the same effect and scope against any creditor, however\nsecured,” together with its (c)(ii) target and scope. This differs from a\nmissing second deeming occurrence, which has no edge at all. Check: for each\nedge split from a paired or multi-branch deeming clause, retain the shared\noperative predicate as well as that branch's target and scope; each distinct\nbranch edge must carry the operation it encodes.\n\n### 74. A bilingual timing test omits a distinct reference point in one version\n\nA rule records the timing condition from one official-language version but\ndoes not identify that the parallel version measures the same event at a\ndifferent reference point, leaving a boundary case invisible in the bilingual\nstatement. Instance: Old Age Security Act s. 8(2), `OASPAY-8-2` (Finding #949,\nfix claim #1179): English requires age 65 to have been attained before the day\nthe application was received, while French says the person has already\nattained 65 at receipt (`\"a déjà atteint l’âge de soixante-cinq ans au moment\nde la réception de la demande\"`). Receipt on the 65th birthday after the\nbirthday has occurred is outside the English test but may fall within the\nFrench wording; the fix records the difference without deciding shared legal\nmeaning. Check: compare timing reference points in both official texts for\neach bilingual condition, test the boundary event where their reference\npoints differ, and record the text and unresolved legal meaning in the rule's\nstatement and affected condition.\n\n### 75. Override edge direction contradicts the priority clause\n\nAn override kind can point priority the wrong way even when its target,\nquoted words, and explanatory note are individually plausible. Instance:\nBankruptcy and Insolvency Act s. 168.1(3) limits general discharge provisions\nto those not inconsistent with s. 168.1; the first record used `subjectTo`\nfrom s. 168.1(3) to the general provisions, although those provisions yield\nwhere inconsistent. Check: read the statutory qualifier and note together\nwith the direction assigned to the edge kind. Ensure an `exception` target\nnames the inconsistent portion to which the exception applies.\n\n### 76. A shared bilingual phrase is omitted while an extra-language limb is retained\n\nA rule silently follows only the extra limb in one language and loses a phrase\nthat both official texts share, without recording the express-text divergence.\nInstance: Excise Tax Act s. 171.1(1)(a), `ITC-171.1-1` (Finding #325): the\nEnglish text covers things done “in the course of that business or in\nconnection with it,” while French says “dans le cadre de cette entreprise.”\nThe published rule retained only “in connection with it,” omitting the shared\ncourse-of-business phrase and leaving the extra English wording unmarked. Check:\ncompare each operative phrase in both official-language texts; preserve shared\nmeaning in the rule and explicitly record any additional or absent limb in the\nstatement and affected edge note. No complete mechanical form.\n\n### 77. Temporal scope and valuation time omitted from an attribution rule\n\nA rule attributes income or loss under a statutory ratio but omits both\nthe period limitation on the income or loss and the time at which the\nproperty value is measured. Instance: Income Tax Act s. 74.1(3)\n(`ITA-74.1-3`, Finding #567), where the encoded proportion omitted income\nor loss \"derived after that time\" / « dérivé après ce moment » and described\nFMV without the statutory \"at that time\" / « à ce moment » anchor. Applying\nthe ratio to income earned before the property was used can overstate\nattribution, and valuing at another time can change the ratio. Check: no\ncomplete mechanical form; the second reading compares both the income\nperiod and valuation time in the statement and structured conditions\nagainst the official English and French text of the provision.\n\n### 79. Condition subject swapped while the rule quote stops short of the paragraph\n\nA multi-paragraph rule's `statement` and `conditions` paraphrase\na later paragraph by substituting a different limb from a\ncross-referenced provision as the grammatical subject of the test,\nwhile the rule's `quote` stops at an earlier paragraph so the\nverbatim substring checker never reads the swapped paragraph.\nInstance: Income Tax Act s. 127.1(2.3)(b) (`ITA-127.1-2-3` in\n`ita-sred`, Finding #186, fixed in PR #194): `statement` and\n`conditions[1]` tested whether `\"the cross-shareholding described\nin subsection (2.2)\"` (common shareholders, the first limb of\ns. 127.1(2.2)) was for the purpose of satisfying subsection (2.2)\nor 127(10.22), instead of `\"the existence of one or more\nshareholders of the particular corporation who is not a\nshareholder of the other corporation\"` or vice versa (`\"le fait\nqu’il existe un ou plusieurs actionnaires de la société donnée\nqui ne sont pas actionnaires de l’autre société, ou inversement\"`),\nwhile `quote` ended at paragraph `(a)`. Check: extend `quote` across\nevery paragraph that the rule's `statement` and `conditions`\nrestate (where operative text is contiguous without an intervening\nmarginal note) so the verbatim check covers the full span, and on\nsecond reading verify the grammatical subject of every purpose or\nsatisfaction test in `statement` and `conditions` against both\nofficial texts and any gated sibling rule (`ITA-127.1-2-2`).\n### 80. An exclusion's object dropped from the statement\n\nA rule's `statement` shortens a statutory exclusion of the form\n`\"X, other than X by it\"` to `\"X, other than by it\"` by dropping the\nrepeated noun phrase, leaving the exclusion free to attach to the\nwrong antecedent (such as the activity verb rather than the excluded\ngoods) and reversing or distorting the statutory carve-out. Instance:\nIncome Tax Act `s. 125.1(3)(l)(ii)` (`ITA-125.1-3-MP` in\n`ita-corp-basics`, Finding #253, `fix-ita-125-1-3-mp`, PR #261), where\n`statement` dropped subparagraph labels `(i)` and `(ii)` and shortened\n`\"the manufacturing or processing in Canada of goods for sale or\nlease, other than goods for sale or lease by it\"` (`\"sauf des\nmarchandises qu’elle devait vendre ou louer elle-même\"`) to `\"the\nmanufacturing or processing in Canada of goods for sale or lease,\nother than by it\"`, which could be read to exclude M&P performed by\nthe corporation itself rather than goods for sale or lease by it.\nCheck: screen exclusion phrases (`\"other than\"`, `\"except\"`,\n`\"unless\"`) together with their following words against the English\nsection text and verify the object of every carve-out against both\nEnglish and French statutory texts on second reading (Layer 0 quote\nchecks miss defects in `statement` when `quote` stops earlier in the\ndefinition).\n\n\n### 81. A statutory recovery permission merged into the payer's payment duty\n\nA provision that requires a payer to remit tax on another person's behalf\nwas encoded as one duty together with the payer's separate permission to\nrecover tax already paid from that person. Instance: Income Tax Act\ns. 215(6) in the first `ita-international` rules draft combined the\nliability for the whole amount that should have been withheld with the\nentitlement to deduct, withhold, or otherwise recover amounts actually paid\nas tax; the recovery limit and the full range of payment or credit routes\nwere not captured as a separate rule. Check: when a provision states a\nliability and a distinct entitlement, encode each operative statement under\nits own rule kind, quote the complete language for each, and carry any\nactual-payment limit into the permission's conditions. The second reading\nchecks the rule kinds and scopes against the statutory verbs and limits.\n\n### 82. A percentage threshold loses its statutory denominator and aggregation group\n\nA prose rule compresses a percentage test to an unqualified ownership\npercentage, dropping both the statutory unit to which the ceiling applies and\nthe persons whose ownership must be aggregated. Instance: Income Tax Act\nss. 112(3.32)(a), 112(4.01)(a), and 112(4.11)(a), `DIV-112-3.32`,\n`DIV-112-4.01`, and `DIV-112-4.11` (Finding #230): each statement reduced the\ntest to `<=5% ownership` or `<=5% aggregate ownership`, omitting the shares\n“of any class” and persons not dealing at arm's length (including the trust\nand beneficiary group in s. 112(3.32)). Check: for every statutory percentage\nthreshold in a prose rule, compare the complete denominator and aggregation\ngroup in both official languages with the statement and conditions; preserve\nthe share class, relevant persons, and timing of measurement. No complete\nmechanical form.\n\n### 83. Distinct land tests merged across limbs of a statutory definition\n\nWhen a definition assigns separate tests to land, common areas, or\nappurtenances in different subparagraphs, a compressed rule can merge\nthem and lose a proportion, attribution limit, or limb-specific\nreasonable-necessity condition. Instance: Excise Tax Act s. 123(1),\n“residential complex” (Finding #212; draft fix #218): paragraph (a)(i)\napplies a reasonable-necessity test to common areas, appurtenances,\nand contiguous land, while (a)(ii) includes a proportion of subjacent\nland; paragraph (c)(i) and (ii) then prescribe different additions\nand conditions for buildings and premises. Check every parallel limb\nagainst the English and French text independently, preserving its\nobject, measure, and qualifier. No complete mechanical check; a\nsecond reading compares each limb and its links to the official\nbilingual XML.\n### 84. A second actor's application is conflated with the first application\n\nA provision names one party's application to authorize a proceeding and\nthen separately makes a later remedy available on another party's\napplication, subject to the decision-maker's discretion. The encoding\ncarries only the first application as the condition for both steps and\nomits the second actor's application or the separate discretionary\nstandard. Instance: Bankruptcy and Insolvency Act s. 85(3),\n`BIA-85-3` (Finding #210): the trustee's application for authority to\ncommence an action under s. 85(2) was the only recorded condition, while\nthe partner's `\"on his application\"` / `\"à sa demande\"` and the court's\n`\"if it thinks fit\"` / `\"s’il l’estime utile\"` limits on a share of the\naction's proceeds were absent. Check: where a provision refers to more\nthan one application, identify the applicant and remedy attached to each;\nrecord each distinct application in the conditions for its own remedy,\nand preserve discretionary language in the statement. Compare the\ncomplete operative text in both official languages; a quote limited to an\nearlier notice or authorization clause does not validate a later remedy.\n\n### Bilingual flags from historical repeal notices\n\nH-5.8 retains six section-level repeal notices in English. French records\nthe repeal at Part III.1. Inspect direct instrument repeal elements before\nrelying on the root in-force attribute. Preserve the raw labels in\nresults/historical-differences.csv. Escalate conflicting language status.\nSee [the source protocol](law-sources.md).\n\n### 85. Schedule provisions omitted from section lookup\n\nSchedule and Part provisions encoded outside `<Section>` elements\nwere absent from the accounting tools' section index. Instance:\nExcise Tax Act Schedule VIII and Schedule IX Parts I to IX in\n`eta-charging-place-of-supply` (finding #214); 10 labels covering\n44 rules failed lookup in both languages. Check: schedule headings\nand their grouped provisions are indexed by the slice's canonical\n`Sch.` labels, and packet selection includes their XML structure.\n\n### 86. Clause-specific triggers and subject-matter limits flattened\n\nA rule combines several statutory grounds but drops a trigger or scope\nlimiter attached to only one ground, broadening when the consequence\napplies. Instance: Bankruptcy and Insolvency Act s. 176(2)\n(`BIA-176-2`, Finding #470): the pre-fix conditions omitted attendance\n“when required to do so” and the limit to questions about earnings,\nincome, after-acquired property or dealings; its statement also dropped\nthe subsection 176(1) link and those limits. Check: for provisions with\ncoordinated grounds, compare each ground clause-by-clause against both\nofficial language texts, retaining local triggers, cross-references, and\nsubject-matter limits in the statement and conditions.\n",
+  "rules": [
+    {
+      "rule": {
+        "id": "ETA-RP-281-1",
+        "provision": "281(1)",
+        "section": "281",
+        "kind": "power",
+        "actor": "the Minister",
+        "statement": "The Minister may at any time extend in writing the time to file a return or provide information under Part IX.",
+        "quote": "extend in writing the time for filing a return, or providing information, under this Part",
+        "conditions": [
+          "The filing or provision of information is under Part IX."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "281(1)",
+        "section": "281",
+        "en": {
+          "text": "Extension for returns281(1)The Minister may at any time extend in writing the time for filing a return, or providing information, under this Part.Effect of extension(2)If the Minister extends the time within which a return of a person is to be filed or information is to be provided by a person,(a)the return shall be filed, or information shall be provided, within the time as so extended;(b)any tax or net tax payable that the person is required to report in the return shall be paid or remitted within the time so extended;(c)any interest payable under section 280 on any tax or net tax payable that the person is required to report in the return shall be calculated as though the tax or net tax were required to be paid on or before the day on which the extended time expires; and(d)any penalty payable under section 280.1 in respect of the return shall be calculated as though the return were required to be filed on or before the day on which the extended time expires.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2006, c. 4, s. 148; 2010, c. 12, s. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "198209",
+            "{http://justice.gc.ca/lims}id": "198209"
+          }
+        },
+        "fr": {
+          "text": "Prorogation des délais de production281(1)Le ministre peut en tout temps proroger, par écrit, le délai de production d’une déclaration ou de communication de renseignements selon la présente partie.Effet de la prorogation(2)Les règles suivantes s’appliquent lorsque le ministre proroge le délai :a)la déclaration doit être produite ou les renseignements communiqués dans le délai prorogé;b)la taxe ou la taxe nette payable à indiquer dans la déclaration doit être payée ou versée dans le délai prorogé;c)les intérêts payables aux termes de l’article 280 sur toute taxe ou taxe nette payable à indiquer dans la déclaration sont calculés comme si la taxe ou la taxe nette devait être payée au plus tard à l’expiration du délai prorogé;d)la pénalité payable aux termes de l’article 280.1 au titre de la déclaration est calculée comme si la déclaration devait être produite au plus tard à l’expiration du délai prorogé.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2006, ch. 4, art. 148; 2010, ch. 12, art. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "193220",
+            "{http://justice.gc.ca/lims}id": "193220"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-281-2-A",
+        "provision": "281(2)(a)",
+        "section": "281",
+        "kind": "duty",
+        "actor": "the person",
+        "statement": "A person whose deadline is extended must file the return or provide the information within the extended time.",
+        "quote": "the return shall be filed, or information shall be provided, within the time as so extended",
+        "conditions": [
+          "The Minister extended the person's time for filing the return or providing information."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "281(2)(a)",
+        "section": "281",
+        "en": {
+          "text": "Extension for returns281(1)The Minister may at any time extend in writing the time for filing a return, or providing information, under this Part.Effect of extension(2)If the Minister extends the time within which a return of a person is to be filed or information is to be provided by a person,(a)the return shall be filed, or information shall be provided, within the time as so extended;(b)any tax or net tax payable that the person is required to report in the return shall be paid or remitted within the time so extended;(c)any interest payable under section 280 on any tax or net tax payable that the person is required to report in the return shall be calculated as though the tax or net tax were required to be paid on or before the day on which the extended time expires; and(d)any penalty payable under section 280.1 in respect of the return shall be calculated as though the return were required to be filed on or before the day on which the extended time expires.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2006, c. 4, s. 148; 2010, c. 12, s. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "198209",
+            "{http://justice.gc.ca/lims}id": "198209"
+          }
+        },
+        "fr": {
+          "text": "Prorogation des délais de production281(1)Le ministre peut en tout temps proroger, par écrit, le délai de production d’une déclaration ou de communication de renseignements selon la présente partie.Effet de la prorogation(2)Les règles suivantes s’appliquent lorsque le ministre proroge le délai :a)la déclaration doit être produite ou les renseignements communiqués dans le délai prorogé;b)la taxe ou la taxe nette payable à indiquer dans la déclaration doit être payée ou versée dans le délai prorogé;c)les intérêts payables aux termes de l’article 280 sur toute taxe ou taxe nette payable à indiquer dans la déclaration sont calculés comme si la taxe ou la taxe nette devait être payée au plus tard à l’expiration du délai prorogé;d)la pénalité payable aux termes de l’article 280.1 au titre de la déclaration est calculée comme si la déclaration devait être produite au plus tard à l’expiration du délai prorogé.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2006, ch. 4, art. 148; 2010, ch. 12, art. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "193220",
+            "{http://justice.gc.ca/lims}id": "193220"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-281-2-B",
+        "provision": "281(2)(b)",
+        "section": "281",
+        "kind": "duty",
+        "actor": "the person",
+        "statement": "Pay or remit any tax or net tax payable and required to be reported in the return within the extended time.",
+        "quote": "any tax or net tax payable that the person is required to report in the return shall be paid or remitted within the time so extended",
+        "conditions": [
+          "The Minister extended the person's time for filing the return or providing information.",
+          "The person must report the payable tax or net tax in the return."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "281(2)(b)",
+        "section": "281",
+        "en": {
+          "text": "Extension for returns281(1)The Minister may at any time extend in writing the time for filing a return, or providing information, under this Part.Effect of extension(2)If the Minister extends the time within which a return of a person is to be filed or information is to be provided by a person,(a)the return shall be filed, or information shall be provided, within the time as so extended;(b)any tax or net tax payable that the person is required to report in the return shall be paid or remitted within the time so extended;(c)any interest payable under section 280 on any tax or net tax payable that the person is required to report in the return shall be calculated as though the tax or net tax were required to be paid on or before the day on which the extended time expires; and(d)any penalty payable under section 280.1 in respect of the return shall be calculated as though the return were required to be filed on or before the day on which the extended time expires.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2006, c. 4, s. 148; 2010, c. 12, s. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "198209",
+            "{http://justice.gc.ca/lims}id": "198209"
+          }
+        },
+        "fr": {
+          "text": "Prorogation des délais de production281(1)Le ministre peut en tout temps proroger, par écrit, le délai de production d’une déclaration ou de communication de renseignements selon la présente partie.Effet de la prorogation(2)Les règles suivantes s’appliquent lorsque le ministre proroge le délai :a)la déclaration doit être produite ou les renseignements communiqués dans le délai prorogé;b)la taxe ou la taxe nette payable à indiquer dans la déclaration doit être payée ou versée dans le délai prorogé;c)les intérêts payables aux termes de l’article 280 sur toute taxe ou taxe nette payable à indiquer dans la déclaration sont calculés comme si la taxe ou la taxe nette devait être payée au plus tard à l’expiration du délai prorogé;d)la pénalité payable aux termes de l’article 280.1 au titre de la déclaration est calculée comme si la déclaration devait être produite au plus tard à l’expiration du délai prorogé.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2006, ch. 4, art. 148; 2010, ch. 12, art. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "193220",
+            "{http://justice.gc.ca/lims}id": "193220"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-281-2-C",
+        "provision": "281(2)(c)",
+        "section": "281",
+        "kind": "definition",
+        "actor": "the Act",
+        "statement": "Calculate s. 280 interest on tax or net tax reportable in the return as though the payment deadline were the day the extension expires.",
+        "quote": "shall be calculated as though the tax or net tax were required to be paid on or before the day on which the extended time expires",
+        "conditions": [
+          "The Minister extended the person's time for filing the return or providing information.",
+          "Section 280 interest is payable on tax or net tax required to be reported."
+        ],
+        "overrides": [
+          {
+            "kind": "deeming",
+            "target": "payment deadline for calculating section 280 interest",
+            "targetEncoded": false,
+            "words": "as though the tax or net tax were required to be paid on or before the day on which the extended time expires",
+            "note": ""
+          }
+        ],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "281(2)(c)",
+        "section": "281",
+        "en": {
+          "text": "Extension for returns281(1)The Minister may at any time extend in writing the time for filing a return, or providing information, under this Part.Effect of extension(2)If the Minister extends the time within which a return of a person is to be filed or information is to be provided by a person,(a)the return shall be filed, or information shall be provided, within the time as so extended;(b)any tax or net tax payable that the person is required to report in the return shall be paid or remitted within the time so extended;(c)any interest payable under section 280 on any tax or net tax payable that the person is required to report in the return shall be calculated as though the tax or net tax were required to be paid on or before the day on which the extended time expires; and(d)any penalty payable under section 280.1 in respect of the return shall be calculated as though the return were required to be filed on or before the day on which the extended time expires.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2006, c. 4, s. 148; 2010, c. 12, s. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "198209",
+            "{http://justice.gc.ca/lims}id": "198209"
+          }
+        },
+        "fr": {
+          "text": "Prorogation des délais de production281(1)Le ministre peut en tout temps proroger, par écrit, le délai de production d’une déclaration ou de communication de renseignements selon la présente partie.Effet de la prorogation(2)Les règles suivantes s’appliquent lorsque le ministre proroge le délai :a)la déclaration doit être produite ou les renseignements communiqués dans le délai prorogé;b)la taxe ou la taxe nette payable à indiquer dans la déclaration doit être payée ou versée dans le délai prorogé;c)les intérêts payables aux termes de l’article 280 sur toute taxe ou taxe nette payable à indiquer dans la déclaration sont calculés comme si la taxe ou la taxe nette devait être payée au plus tard à l’expiration du délai prorogé;d)la pénalité payable aux termes de l’article 280.1 au titre de la déclaration est calculée comme si la déclaration devait être produite au plus tard à l’expiration du délai prorogé.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2006, ch. 4, art. 148; 2010, ch. 12, art. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "193220",
+            "{http://justice.gc.ca/lims}id": "193220"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [
+          {
+            "kind": "deeming",
+            "target": "payment deadline for calculating section 280 interest",
+            "targetEncoded": false,
+            "words": "as though the tax or net tax were required to be paid on or before the day on which the extended time expires",
+            "note": ""
+          }
+        ],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-281-2-D",
+        "provision": "281(2)(d)",
+        "section": "281",
+        "kind": "definition",
+        "actor": "the Act",
+        "statement": "Calculate s. 280.1 penalty on the return as though the filing deadline were the day the extension expires.",
+        "quote": "shall be calculated as though the return were required to be filed on or before the day on which the extended time expires",
+        "conditions": [
+          "The Minister extended the person's time for filing the return or providing information.",
+          "A section 280.1 penalty is payable in respect of the return."
+        ],
+        "overrides": [
+          {
+            "kind": "deeming",
+            "target": "filing deadline for calculating section 280.1 penalty",
+            "targetEncoded": false,
+            "words": "as though the return were required to be filed on or before the day on which the extended time expires",
+            "note": ""
+          }
+        ],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "281(2)(d)",
+        "section": "281",
+        "en": {
+          "text": "Extension for returns281(1)The Minister may at any time extend in writing the time for filing a return, or providing information, under this Part.Effect of extension(2)If the Minister extends the time within which a return of a person is to be filed or information is to be provided by a person,(a)the return shall be filed, or information shall be provided, within the time as so extended;(b)any tax or net tax payable that the person is required to report in the return shall be paid or remitted within the time so extended;(c)any interest payable under section 280 on any tax or net tax payable that the person is required to report in the return shall be calculated as though the tax or net tax were required to be paid on or before the day on which the extended time expires; and(d)any penalty payable under section 280.1 in respect of the return shall be calculated as though the return were required to be filed on or before the day on which the extended time expires.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2006, c. 4, s. 148; 2010, c. 12, s. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "198209",
+            "{http://justice.gc.ca/lims}id": "198209"
+          }
+        },
+        "fr": {
+          "text": "Prorogation des délais de production281(1)Le ministre peut en tout temps proroger, par écrit, le délai de production d’une déclaration ou de communication de renseignements selon la présente partie.Effet de la prorogation(2)Les règles suivantes s’appliquent lorsque le ministre proroge le délai :a)la déclaration doit être produite ou les renseignements communiqués dans le délai prorogé;b)la taxe ou la taxe nette payable à indiquer dans la déclaration doit être payée ou versée dans le délai prorogé;c)les intérêts payables aux termes de l’article 280 sur toute taxe ou taxe nette payable à indiquer dans la déclaration sont calculés comme si la taxe ou la taxe nette devait être payée au plus tard à l’expiration du délai prorogé;d)la pénalité payable aux termes de l’article 280.1 au titre de la déclaration est calculée comme si la déclaration devait être produite au plus tard à l’expiration du délai prorogé.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2006, ch. 4, art. 148; 2010, ch. 12, art. 77",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "193220",
+            "{http://justice.gc.ca/lims}id": "193220"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [
+          {
+            "kind": "deeming",
+            "target": "filing deadline for calculating section 280.1 penalty",
+            "targetEncoded": false,
+            "words": "as though the return were required to be filed on or before the day on which the extended time expires",
+            "note": ""
+          }
+        ],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-281.1-1",
+        "provision": "281.1(1)",
+        "section": "281.1",
+        "kind": "power",
+        "actor": "the Minister",
+        "statement": "The Minister may waive or cancel section 280 interest on an amount the person must remit or pay under Part IX for the reporting period.",
+        "quote": "on or before the day that is 10 calendar years after the end of a reporting period of a person, or on application by the person on or before that day",
+        "conditions": [
+          "The Minister acts on or before the day ten calendar years after the reporting period ends, or the person applies by that day.",
+          "Interest under section 280 is payable on an amount required to be remitted or paid under Part IX in respect of the period."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [
+          [
+            "calendar years",
+            10,
+            1
+          ]
+        ],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "281.1(1)",
+        "section": "281.1",
+        "en": {
+          "text": "Waiving or cancelling interest281.1(1)The Minister may, on or before the day that is 10 calendar years after the end of a reporting period of a person, or on application by the person on or before that day, waive or cancel interest payable by the person under section 280 on an amount that is required to be remitted or paid by the person under this Part in respect of the reporting period.Waiving or cancelling penalties(2)The Minister may, on or before the day that is 10 calendar years after the end of a reporting period of a person, or on application by the person on or before that day, waive or cancel all or any portion of any(a)penalty that became payable by the person under section 280 before April 1, 2007, in respect of the reporting period; and(b)penalty payable by the person under section 280.1, 280.11 or 284.01 in respect of a return for the reporting period.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1993, c. 27, s. 127; 2006, c. 4, s. 149; 2007, c. 18, s. 46; 2009, c. 32, s. 40",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2009-12-15",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2009-12-15",
+            "{http://justice.gc.ca/lims}fid": "198220",
+            "{http://justice.gc.ca/lims}id": "198220"
+          }
+        },
+        "fr": {
+          "text": "Renonciation ou annulation — intérêts281.1(1)Le ministre peut, au plus tard le jour qui suit de dix années civiles la fin d’une période de déclaration d’une personne ou sur demande de la personne présentée au plus tard ce jour-là, annuler les intérêts payables par la personne en application de l’article 280 sur tout montant qu’elle est tenue de verser ou de payer en vertu de la présente partie relativement à la période de déclaration, ou y renoncer.Renonciation ou annulation — pénalité pour production tardive(2)Le ministre peut, au plus tard le jour qui suit de dix années civiles la fin d’une période de déclaration d’une personne ou sur demande de la personne présentée au plus tard ce jour-là, annuler tout ou partie des pénalités ci-après, ou y renoncer :a)toute pénalité devenue payable par la personne en application de l’article 280 avant le 1er avril 2007 relativement à la période de déclaration;b)toute pénalité payable par la personne en application des articles 280.1, 280.11 ou 284.01 relativement à une déclaration pour la période de déclaration.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1993, ch. 27, art. 127; 2006, ch. 4, art. 149; 2007, ch. 18, art. 46; 2009, ch. 32, art. 40",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2009-12-15",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2009-12-15",
+            "{http://justice.gc.ca/lims}fid": "193231",
+            "{http://justice.gc.ca/lims}id": "193231"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-281.1-2-A",
+        "provision": "281.1(2)(a)",
+        "section": "281.1",
+        "kind": "power",
+        "actor": "the Minister",
+        "statement": "The Minister may waive or cancel all or part of a penalty that became payable under section 280 before April 1, 2007 for the reporting period.",
+        "quote": "penalty that became payable by the person under section 280 before April 1, 2007, in respect of the reporting period",
+        "conditions": [
+          "The Minister acts on or before the day ten calendar years after the reporting period ends, or the person applies by that day.",
+          "The penalty under section 280 became payable before April 1, 2007 and relates to the reporting period."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [
+          [
+            "calendar years",
+            10,
+            1
+          ]
+        ],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "281.1(2)(a)",
+        "section": "281.1",
+        "en": {
+          "text": "Waiving or cancelling interest281.1(1)The Minister may, on or before the day that is 10 calendar years after the end of a reporting period of a person, or on application by the person on or before that day, waive or cancel interest payable by the person under section 280 on an amount that is required to be remitted or paid by the person under this Part in respect of the reporting period.Waiving or cancelling penalties(2)The Minister may, on or before the day that is 10 calendar years after the end of a reporting period of a person, or on application by the person on or before that day, waive or cancel all or any portion of any(a)penalty that became payable by the person under section 280 before April 1, 2007, in respect of the reporting period; and(b)penalty payable by the person under section 280.1, 280.11 or 284.01 in respect of a return for the reporting period.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1993, c. 27, s. 127; 2006, c. 4, s. 149; 2007, c. 18, s. 46; 2009, c. 32, s. 40",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2009-12-15",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2009-12-15",
+            "{http://justice.gc.ca/lims}fid": "198220",
+            "{http://justice.gc.ca/lims}id": "198220"
+          }
+        },
+        "fr": {
+          "text": "Renonciation ou annulation — intérêts281.1(1)Le ministre peut, au plus tard le jour qui suit de dix années civiles la fin d’une période de déclaration d’une personne ou sur demande de la personne présentée au plus tard ce jour-là, annuler les intérêts payables par la personne en application de l’article 280 sur tout montant qu’elle est tenue de verser ou de payer en vertu de la présente partie relativement à la période de déclaration, ou y renoncer.Renonciation ou annulation — pénalité pour production tardive(2)Le ministre peut, au plus tard le jour qui suit de dix années civiles la fin d’une période de déclaration d’une personne ou sur demande de la personne présentée au plus tard ce jour-là, annuler tout ou partie des pénalités ci-après, ou y renoncer :a)toute pénalité devenue payable par la personne en application de l’article 280 avant le 1er avril 2007 relativement à la période de déclaration;b)toute pénalité payable par la personne en application des articles 280.1, 280.11 ou 284.01 relativement à une déclaration pour la période de déclaration.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1993, ch. 27, art. 127; 2006, ch. 4, art. 149; 2007, ch. 18, art. 46; 2009, ch. 32, art. 40",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2009-12-15",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2009-12-15",
+            "{http://justice.gc.ca/lims}fid": "193231",
+            "{http://justice.gc.ca/lims}id": "193231"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-281.1-2-B",
+        "provision": "281.1(2)(b)",
+        "section": "281.1",
+        "kind": "power",
+        "actor": "the Minister",
+        "statement": "The Minister may waive or cancel all or part of a penalty payable under section 280.1, 280.11 or 284.01 in respect of a return for the period.",
+        "quote": "penalty payable by the person under section 280.1, 280.11 or 284.01 in respect of a return for the reporting period",
+        "conditions": [
+          "The Minister acts on or before the day ten calendar years after the reporting period ends, or the person applies by that day.",
+          "A penalty is payable under one of those sections in respect of the period's return."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [
+          [
+            "calendar years",
+            10,
+            1
+          ]
+        ],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "281.1(2)(b)",
+        "section": "281.1",
+        "en": {
+          "text": "Waiving or cancelling interest281.1(1)The Minister may, on or before the day that is 10 calendar years after the end of a reporting period of a person, or on application by the person on or before that day, waive or cancel interest payable by the person under section 280 on an amount that is required to be remitted or paid by the person under this Part in respect of the reporting period.Waiving or cancelling penalties(2)The Minister may, on or before the day that is 10 calendar years after the end of a reporting period of a person, or on application by the person on or before that day, waive or cancel all or any portion of any(a)penalty that became payable by the person under section 280 before April 1, 2007, in respect of the reporting period; and(b)penalty payable by the person under section 280.1, 280.11 or 284.01 in respect of a return for the reporting period.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1993, c. 27, s. 127; 2006, c. 4, s. 149; 2007, c. 18, s. 46; 2009, c. 32, s. 40",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2009-12-15",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2009-12-15",
+            "{http://justice.gc.ca/lims}fid": "198220",
+            "{http://justice.gc.ca/lims}id": "198220"
+          }
+        },
+        "fr": {
+          "text": "Renonciation ou annulation — intérêts281.1(1)Le ministre peut, au plus tard le jour qui suit de dix années civiles la fin d’une période de déclaration d’une personne ou sur demande de la personne présentée au plus tard ce jour-là, annuler les intérêts payables par la personne en application de l’article 280 sur tout montant qu’elle est tenue de verser ou de payer en vertu de la présente partie relativement à la période de déclaration, ou y renoncer.Renonciation ou annulation — pénalité pour production tardive(2)Le ministre peut, au plus tard le jour qui suit de dix années civiles la fin d’une période de déclaration d’une personne ou sur demande de la personne présentée au plus tard ce jour-là, annuler tout ou partie des pénalités ci-après, ou y renoncer :a)toute pénalité devenue payable par la personne en application de l’article 280 avant le 1er avril 2007 relativement à la période de déclaration;b)toute pénalité payable par la personne en application des articles 280.1, 280.11 ou 284.01 relativement à une déclaration pour la période de déclaration.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1993, ch. 27, art. 127; 2006, ch. 4, art. 149; 2007, ch. 18, art. 46; 2009, ch. 32, art. 40",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2009-12-15",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2009-12-15",
+            "{http://justice.gc.ca/lims}fid": "193231",
+            "{http://justice.gc.ca/lims}id": "193231"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-282",
+        "provision": "282",
+        "section": "282",
+        "kind": "power",
+        "actor": "the Minister",
+        "statement": "The Minister may send a demand requiring any person to file a Part IX return for the designated period or transaction within the reasonable time stipulated.",
+        "quote": "within any reasonable time stipulated in the demand, a return under this Part for any period or transaction designated in the demand",
+        "conditions": [
+          "The Minister sends a demand that designates the period or transaction and stipulates a reasonable time."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "282",
+        "section": "282",
+        "en": {
+          "text": "Demand for return282The Minister may, on demand sent by the Minister, require any person to file, within any reasonable time stipulated in the demand, a return under this Part for any period or transaction designated in the demand.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2012, c. 19, s. 24",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2012-06-29",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2012-06-29",
+            "{http://justice.gc.ca/lims}fid": "198229",
+            "{http://justice.gc.ca/lims}id": "198229"
+          }
+        },
+        "fr": {
+          "text": "Mise en demeure de produire une déclaration282Toute personne doit, sur mise en demeure du ministre, produire, dans le délai raisonnable fixé par la mise en demeure, une déclaration aux termes de la présente partie visant la période ou l’opération précisée dans la mise en demeure.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2012, ch. 19, art. 24",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2012-06-29",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2012-06-29",
+            "{http://justice.gc.ca/lims}fid": "193240",
+            "{http://justice.gc.ca/lims}id": "193240"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-282-DUTY",
+        "provision": "282",
+        "section": "282",
+        "kind": "duty",
+        "actor": "the person",
+        "statement": "On a demand by the Minister, the recipient must file the Part IX return for the designated period or transaction within the reasonable time in the demand.",
+        "quote": "require any person to file, within any reasonable time stipulated in the demand",
+        "conditions": [
+          "The Minister has sent a demand under section 282 specifying the period or transaction and a reasonable filing deadline."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "282",
+        "section": "282",
+        "en": {
+          "text": "Demand for return282The Minister may, on demand sent by the Minister, require any person to file, within any reasonable time stipulated in the demand, a return under this Part for any period or transaction designated in the demand.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2012, c. 19, s. 24",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2012-06-29",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2012-06-29",
+            "{http://justice.gc.ca/lims}fid": "198229",
+            "{http://justice.gc.ca/lims}id": "198229"
+          }
+        },
+        "fr": {
+          "text": "Mise en demeure de produire une déclaration282Toute personne doit, sur mise en demeure du ministre, produire, dans le délai raisonnable fixé par la mise en demeure, une déclaration aux termes de la présente partie visant la période ou l’opération précisée dans la mise en demeure.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2012, ch. 19, art. 24",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2012-06-29",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2012-06-29",
+            "{http://justice.gc.ca/lims}fid": "193240",
+            "{http://justice.gc.ca/lims}id": "193240"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-283",
+        "provision": "283",
+        "section": "283",
+        "kind": "penalty",
+        "actor": "the person",
+        "statement": "Failure to file as required by a section 282 demand incurs a $250 penalty.",
+        "quote": "fails to file a return when required pursuant to a demand issued under section 282",
+        "conditions": [
+          "The person fails to file when required by a section 282 demand."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [
+          [
+            "dollars",
+            250,
+            1
+          ]
+        ],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "283",
+        "section": "283",
+        "en": {
+          "text": "Failure to answer demand283Every person who fails to file a return when required pursuant to a demand issued under section 282 is liable to a penalty equal to $250.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2006, c. 4, s. 150",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2006-06-22",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2006-06-22",
+            "{http://justice.gc.ca/lims}fid": "198233",
+            "{http://justice.gc.ca/lims}id": "198233"
+          }
+        },
+        "fr": {
+          "text": "Défaut de donner suite à une mise en demeure283Quiconque ne se conforme pas à une mise en demeure de produire une déclaration en application de l’article 282 est passible d’une pénalité de 250 $.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2006, ch. 4, art. 150",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2006-06-22",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2006-06-22",
+            "{http://justice.gc.ca/lims}fid": "193244",
+            "{http://justice.gc.ca/lims}id": "193244"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-284",
+        "provision": "284",
+        "section": "284",
+        "kind": "penalty",
+        "actor": "the person",
+        "statement": "A person who fails to provide required information or a document when and as required incurs $100 per failure, subject to ministerial waiver and the reasonable-effort exception for information about another person.",
+        "quote": "liable to a penalty of $100 for every failure",
+        "conditions": [
+          "The person fails to provide information or a document when and as required under Part IX or its regulations.",
+          "The Minister has not waived the penalty.",
+          "Either the information was not required in respect of another person, or the person did not make a reasonable effort to obtain it."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [
+          [
+            "dollars per failure",
+            100,
+            1
+          ]
+        ],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "284",
+        "section": "284",
+        "en": {
+          "text": "Failure to provide information284Every person who fails to provide any information or document when and as required under this Part or under a regulation made under this Part is, except where the Minister waives the penalty, liable to a penalty of $100 for every failure unless, in the case of information required in respect of another person, a reasonable effort was made by the person to obtain the information.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "198237",
+            "{http://justice.gc.ca/lims}id": "198237"
+          }
+        },
+        "fr": {
+          "text": "Défaut de présenter des renseignements284Toute personne qui ne donne pas des renseignements ou des documents selon les modalités de temps ou autres prévues par la présente partie ou un règlement d’application est passible, sauf renonciation du ministre, d’une pénalité de 100 $ pour chaque défaut à moins que, s’il s’agit de renseignements concernant une autre personne, la personne se soit raisonnablement appliquée à les obtenir.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "193248",
+            "{http://justice.gc.ca/lims}id": "193248"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": [
+          {
+            "rule": "ETA-RP-284-WAIVER",
+            "edge": {
+              "kind": "exception",
+              "target": "284",
+              "targetEncoded": true,
+              "words": "except where the Minister waives the penalty",
+              "note": ""
+            }
+          },
+          {
+            "rule": "ETA-RP-284-EFFORT",
+            "edge": {
+              "kind": "exception",
+              "target": "284",
+              "targetEncoded": true,
+              "words": "unless, in the case of information required in respect of another person, a reasonable effort was made by the person to obtain the information",
+              "note": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-284-WAIVER",
+        "provision": "284",
+        "section": "284",
+        "kind": "power",
+        "actor": "the Minister",
+        "statement": "The Minister may waive the section 284 penalty.",
+        "quote": "except where the Minister waives the penalty",
+        "conditions": [
+          "A failure would otherwise attract the section 284 penalty."
+        ],
+        "overrides": [
+          {
+            "kind": "exception",
+            "target": "284",
+            "targetEncoded": true,
+            "words": "except where the Minister waives the penalty",
+            "note": ""
+          }
+        ],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "284",
+        "section": "284",
+        "en": {
+          "text": "Failure to provide information284Every person who fails to provide any information or document when and as required under this Part or under a regulation made under this Part is, except where the Minister waives the penalty, liable to a penalty of $100 for every failure unless, in the case of information required in respect of another person, a reasonable effort was made by the person to obtain the information.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "198237",
+            "{http://justice.gc.ca/lims}id": "198237"
+          }
+        },
+        "fr": {
+          "text": "Défaut de présenter des renseignements284Toute personne qui ne donne pas des renseignements ou des documents selon les modalités de temps ou autres prévues par la présente partie ou un règlement d’application est passible, sauf renonciation du ministre, d’une pénalité de 100 $ pour chaque défaut à moins que, s’il s’agit de renseignements concernant une autre personne, la personne se soit raisonnablement appliquée à les obtenir.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "193248",
+            "{http://justice.gc.ca/lims}id": "193248"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [
+          {
+            "kind": "exception",
+            "target": "284",
+            "targetEncoded": true,
+            "words": "except where the Minister waives the penalty",
+            "note": ""
+          }
+        ],
+        "inbound": [
+          {
+            "rule": "ETA-RP-284-WAIVER",
+            "edge": {
+              "kind": "exception",
+              "target": "284",
+              "targetEncoded": true,
+              "words": "except where the Minister waives the penalty",
+              "note": ""
+            }
+          },
+          {
+            "rule": "ETA-RP-284-EFFORT",
+            "edge": {
+              "kind": "exception",
+              "target": "284",
+              "targetEncoded": true,
+              "words": "unless, in the case of information required in respect of another person, a reasonable effort was made by the person to obtain the information",
+              "note": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-284-EFFORT",
+        "provision": "284",
+        "section": "284",
+        "kind": "exemption",
+        "actor": "the person",
+        "statement": "The section 284 penalty does not apply to a failure to provide information required in respect of another person if a reasonable effort was made to obtain it.",
+        "quote": "unless, in the case of information required in respect of another person, a reasonable effort was made by the person to obtain the information",
+        "conditions": [
+          "The required information is in respect of another person and the person made a reasonable effort to obtain it."
+        ],
+        "overrides": [
+          {
+            "kind": "exception",
+            "target": "284",
+            "targetEncoded": true,
+            "words": "unless, in the case of information required in respect of another person, a reasonable effort was made by the person to obtain the information",
+            "note": ""
+          }
+        ],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "284",
+        "section": "284",
+        "en": {
+          "text": "Failure to provide information284Every person who fails to provide any information or document when and as required under this Part or under a regulation made under this Part is, except where the Minister waives the penalty, liable to a penalty of $100 for every failure unless, in the case of information required in respect of another person, a reasonable effort was made by the person to obtain the information.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "198237",
+            "{http://justice.gc.ca/lims}id": "198237"
+          }
+        },
+        "fr": {
+          "text": "Défaut de présenter des renseignements284Toute personne qui ne donne pas des renseignements ou des documents selon les modalités de temps ou autres prévues par la présente partie ou un règlement d’application est passible, sauf renonciation du ministre, d’une pénalité de 100 $ pour chaque défaut à moins que, s’il s’agit de renseignements concernant une autre personne, la personne se soit raisonnablement appliquée à les obtenir.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "193248",
+            "{http://justice.gc.ca/lims}id": "193248"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [
+          {
+            "kind": "exception",
+            "target": "284",
+            "targetEncoded": true,
+            "words": "unless, in the case of information required in respect of another person, a reasonable effort was made by the person to obtain the information",
+            "note": ""
+          }
+        ],
+        "inbound": [
+          {
+            "rule": "ETA-RP-284-WAIVER",
+            "edge": {
+              "kind": "exception",
+              "target": "284",
+              "targetEncoded": true,
+              "words": "except where the Minister waives the penalty",
+              "note": ""
+            }
+          },
+          {
+            "rule": "ETA-RP-284-EFFORT",
+            "edge": {
+              "kind": "exception",
+              "target": "284",
+              "targetEncoded": true,
+              "words": "unless, in the case of information required in respect of another person, a reasonable effort was made by the person to obtain the information",
+              "note": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-284.01",
+        "provision": "284.01",
+        "section": "284.01",
+        "kind": "penalty",
+        "actor": "the person",
+        "statement": "Each failure to report a prescribed amount or supply prescribed information as and when required in a prescribed return, or each misstatement in that return, attracts an additional penalty in an amount determined in the prescribed manner.",
+        "quote": "equal to an amount determined in prescribed manner for each such failure or misstatement by the person",
+        "conditions": [
+          "The person fails to report or provide a prescribed amount or item of information as and when required in the prescribed return, including when nonfiling causes such a failure, or misstates it in that return."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "284.01",
+        "section": "284.01",
+        "en": {
+          "text": "Failure to provide information284.01Every person that fails to report an amount prescribed by regulation, or to provide information prescribed by regulation, as and when required in a return prescribed by regulation, or that misstates such an amount or such information in such a return, is liable to pay a penalty, in addition to any other penalty under this Part, equal to an amount determined in prescribed manner for each such failure or misstatement by the person.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 2009, c. 32, s. 41",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2009-12-15",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2009-12-15",
+            "{http://justice.gc.ca/lims}fid": "198241",
+            "{http://justice.gc.ca/lims}id": "198241"
+          }
+        },
+        "fr": {
+          "text": "Défaut de transmettre des renseignements284.01Toute personne qui omet de déclarer un montant visé par règlement, ou de transmettre des renseignements visés par règlement, dans le délai et selon les modalités prévus dans une déclaration visée par règlement ou qui indique un tel montant ou de tels renseignements de façon erronée dans une telle déclaration est passible, en plus de toute autre pénalité prévue par la présente partie, d’une pénalité égale à un montant déterminé selon les modalités réglementaires pour chaque défaut ou indication erronée.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 2009, ch. 32, art. 41",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2009-12-15",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2009-12-15",
+            "{http://justice.gc.ca/lims}fid": "193252",
+            "{http://justice.gc.ca/lims}id": "193252"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-284.1-1",
+        "provision": "284.1(1)",
+        "section": "284.1",
+        "kind": "penalty",
+        "actor": "the reporting institution",
+        "statement": "For each covered failure or misstatement without due diligence, the additional penalty is the lesser of $1,000 and 1% of the absolute difference between the actual amount and zero for failure or the reported amount for a misstatement.",
+        "quote": "equal to the lesser of $1,000 and 1% of the absolute value of the difference between the actual amount",
+        "conditions": [
+          "The reporting institution fails to report when and as required, or misstates, an actual amount in the subsection 273.2(3) information return.",
+          "Subsection 273.2(5) does not allow the reporting institution to provide a reasonable estimate for that amount.",
+          "The institution does not exercise due diligence in attempting to report the actual amount."
+        ],
+        "overrides": [],
+        "formula": {
+          "lesser": [
+            {
+              "lit": "1000"
+            },
+            {
+              "rate": [
+                "1/100",
+                {
+                  "add": [
+                    {
+                      "excess": [
+                        {
+                          "var": "actualAmount"
+                        },
+                        {
+                          "var": "reportedAmountOrZero"
+                        }
+                      ]
+                    },
+                    {
+                      "excess": [
+                        {
+                          "var": "reportedAmountOrZero"
+                        },
+                        {
+                          "var": "actualAmount"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "amounts": [
+          [
+            "dollars cap",
+            1000,
+            1
+          ],
+          [
+            "percent",
+            1,
+            1
+          ]
+        ],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "284.1(1)",
+        "section": "284.1",
+        "en": {
+          "text": "Failure to report actual amounts284.1(1)In addition to any other penalty under this Part, every reporting institution that fails to report an actual amount (other than an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5)) when and as required in an information return required to be filed under subsection 273.2(3), or that misstates such an actual amount in the information return, and that does not exercise due diligence in attempting to report the actual amount is liable to a penalty, for each such failure or misstatement, equal to the lesser of $1,000 and 1% of the absolute value of the difference between the actual amount and(a)if the reporting institution failed to report the actual amount when and as required, zero; or(b)if the reporting institution misstated the actual amount, the amount reported by the reporting institution in the information return.Failure to provide reasonable estimates(2)In addition to any other penalty under this Part, every reporting institution that fails to provide a reasonable estimate for an amount that is not an actual amount, or for an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5), when and as required in an information return required to be filed under subsection 273.2(3) for a fiscal year and that does not exercise due diligence in attempting to report such a reasonable estimate is liable to a penalty, for each such failure, equal to the lesser of $1,000 and 1% of the total of(a)all amounts, each of which is an amount that became collectible by the reporting institution, or that was collected by the reporting institution, as or on account of tax under Division II in a reporting period in the fiscal year; and(b)all amounts, each of which is an amount that the reporting institution claimed as an input tax credit in a return under Division V filed by the reporting institution for a reporting period in the fiscal year.Waiving or cancelling penalties(3)The Minister may waive or cancel all or any portion of a penalty payable under this section.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 2010, c. 12, s. 78",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "198245",
+            "{http://justice.gc.ca/lims}id": "198245"
+          }
+        },
+        "fr": {
+          "text": "Défaut de présenter des montants réels284.1(1)Toute institution déclarante qui omet d’indiquer, selon les modalités de temps ou autres, un montant réel (sauf celui à l’égard duquel elle est autorisée à faire une estimation raisonnable conformément au paragraphe 273.2(5)) dans une déclaration de renseignements qu’elle est tenue de produire selon le paragraphe 273.2(3), ou qui indique un tel montant de façon erronée dans la déclaration, et qui ne prend pas les mesures nécessaires pour parvenir à indiquer le montant réel est passible pour chaque défaut ou indication erronée, en sus des autres pénalités prévues par la présente partie, d’une pénalité égale à 1 000 $ ou, s’il est moins élevé, au montant représentant 1 % de la valeur absolue de la différence entre le montant réel et celui des montants ci-après qui est applicable :a)si l’institution déclarante a omis d’indiquer le montant réel selon les modalités de temps ou autres, zéro;b)si elle l’a indiqué de façon erronée, le montant qu’elle a indiqué dans la déclaration de renseignements.Défaut de présenter des estimations raisonnables(2)Toute institution déclarante qui omet de présenter, selon les modalités de temps ou autres, une estimation raisonnable d’un montant autre qu’un montant réel, ou d’un montant réel à l’égard duquel elle est autorisée à faire une estimation raisonnable conformément au paragraphe 273.2(5), dont le montant est à indiquer dans une déclaration de renseignements qu’elle est tenue de produire selon le paragraphe 273.2(3) pour un exercice, et qui ne prend pas les mesures nécessaires pour parvenir à indiquer le montant d’une telle estimation est passible pour chaque défaut, en sus des autres pénalités prévues par la présente partie, d’une pénalité égale à 1 000 $ ou, s’il est moins élevé, au montant représentant 1 % du total des montants suivants :a)le total des montants représentant chacun un montant qui est devenu percevable par l’institution déclarante, ou qui a été perçu par elle, au titre de la taxe prévue par la section II pour une période de déclaration comprise dans l’exercice;b)le total des montants représentant chacun un montant que l’institution déclarante a déduit à titre de crédit de taxe sur les intrants dans une déclaration qu’elle a produite aux termes de la section V pour une période de déclaration comprise dans l’exercice.Annulation ou renonciation — pénalité(3)Le ministre peut annuler tout ou partie d’une pénalité payable aux termes du présent article ou y renoncer.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 2010, ch. 12, art. 78",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "193256",
+            "{http://justice.gc.ca/lims}id": "193256"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": [
+          {
+            "rule": "ETA-RP-284.1-1-ESTIMATE",
+            "edge": {
+              "kind": "exception",
+              "target": "284.1(1)",
+              "targetEncoded": true,
+              "words": "other than an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5)",
+              "note": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-284.1-1-ESTIMATE",
+        "provision": "284.1(1)",
+        "section": "284.1",
+        "kind": "exemption",
+        "actor": "the reporting institution",
+        "statement": "The actual-amount penalty excludes an actual amount for which subsection 273.2(5) allows the institution to provide a reasonable estimate.",
+        "quote": "other than an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5)",
+        "conditions": [
+          "Subsection 273.2(5) allows the reporting institution to provide a reasonable estimate of the actual amount."
+        ],
+        "overrides": [
+          {
+            "kind": "exception",
+            "target": "284.1(1)",
+            "targetEncoded": true,
+            "words": "other than an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5)",
+            "note": ""
+          }
+        ],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "284.1(1)",
+        "section": "284.1",
+        "en": {
+          "text": "Failure to report actual amounts284.1(1)In addition to any other penalty under this Part, every reporting institution that fails to report an actual amount (other than an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5)) when and as required in an information return required to be filed under subsection 273.2(3), or that misstates such an actual amount in the information return, and that does not exercise due diligence in attempting to report the actual amount is liable to a penalty, for each such failure or misstatement, equal to the lesser of $1,000 and 1% of the absolute value of the difference between the actual amount and(a)if the reporting institution failed to report the actual amount when and as required, zero; or(b)if the reporting institution misstated the actual amount, the amount reported by the reporting institution in the information return.Failure to provide reasonable estimates(2)In addition to any other penalty under this Part, every reporting institution that fails to provide a reasonable estimate for an amount that is not an actual amount, or for an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5), when and as required in an information return required to be filed under subsection 273.2(3) for a fiscal year and that does not exercise due diligence in attempting to report such a reasonable estimate is liable to a penalty, for each such failure, equal to the lesser of $1,000 and 1% of the total of(a)all amounts, each of which is an amount that became collectible by the reporting institution, or that was collected by the reporting institution, as or on account of tax under Division II in a reporting period in the fiscal year; and(b)all amounts, each of which is an amount that the reporting institution claimed as an input tax credit in a return under Division V filed by the reporting institution for a reporting period in the fiscal year.Waiving or cancelling penalties(3)The Minister may waive or cancel all or any portion of a penalty payable under this section.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 2010, c. 12, s. 78",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "198245",
+            "{http://justice.gc.ca/lims}id": "198245"
+          }
+        },
+        "fr": {
+          "text": "Défaut de présenter des montants réels284.1(1)Toute institution déclarante qui omet d’indiquer, selon les modalités de temps ou autres, un montant réel (sauf celui à l’égard duquel elle est autorisée à faire une estimation raisonnable conformément au paragraphe 273.2(5)) dans une déclaration de renseignements qu’elle est tenue de produire selon le paragraphe 273.2(3), ou qui indique un tel montant de façon erronée dans la déclaration, et qui ne prend pas les mesures nécessaires pour parvenir à indiquer le montant réel est passible pour chaque défaut ou indication erronée, en sus des autres pénalités prévues par la présente partie, d’une pénalité égale à 1 000 $ ou, s’il est moins élevé, au montant représentant 1 % de la valeur absolue de la différence entre le montant réel et celui des montants ci-après qui est applicable :a)si l’institution déclarante a omis d’indiquer le montant réel selon les modalités de temps ou autres, zéro;b)si elle l’a indiqué de façon erronée, le montant qu’elle a indiqué dans la déclaration de renseignements.Défaut de présenter des estimations raisonnables(2)Toute institution déclarante qui omet de présenter, selon les modalités de temps ou autres, une estimation raisonnable d’un montant autre qu’un montant réel, ou d’un montant réel à l’égard duquel elle est autorisée à faire une estimation raisonnable conformément au paragraphe 273.2(5), dont le montant est à indiquer dans une déclaration de renseignements qu’elle est tenue de produire selon le paragraphe 273.2(3) pour un exercice, et qui ne prend pas les mesures nécessaires pour parvenir à indiquer le montant d’une telle estimation est passible pour chaque défaut, en sus des autres pénalités prévues par la présente partie, d’une pénalité égale à 1 000 $ ou, s’il est moins élevé, au montant représentant 1 % du total des montants suivants :a)le total des montants représentant chacun un montant qui est devenu percevable par l’institution déclarante, ou qui a été perçu par elle, au titre de la taxe prévue par la section II pour une période de déclaration comprise dans l’exercice;b)le total des montants représentant chacun un montant que l’institution déclarante a déduit à titre de crédit de taxe sur les intrants dans une déclaration qu’elle a produite aux termes de la section V pour une période de déclaration comprise dans l’exercice.Annulation ou renonciation — pénalité(3)Le ministre peut annuler tout ou partie d’une pénalité payable aux termes du présent article ou y renoncer.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 2010, ch. 12, art. 78",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "193256",
+            "{http://justice.gc.ca/lims}id": "193256"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [
+          {
+            "kind": "exception",
+            "target": "284.1(1)",
+            "targetEncoded": true,
+            "words": "other than an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5)",
+            "note": ""
+          }
+        ],
+        "inbound": [
+          {
+            "rule": "ETA-RP-284.1-1-ESTIMATE",
+            "edge": {
+              "kind": "exception",
+              "target": "284.1(1)",
+              "targetEncoded": true,
+              "words": "other than an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5)",
+              "note": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-284.1-2",
+        "provision": "284.1(2)",
+        "section": "284.1",
+        "kind": "penalty",
+        "actor": "the reporting institution",
+        "statement": "For each covered failure without due diligence, the additional penalty is the lesser of $1,000 and 1% of the sum of amounts that became collectible by or were collected by that institution as or on account of Division II tax and input tax credits it claimed in its filed Division V returns, for reporting periods in the fiscal year.",
+        "quote": "equal to the lesser of $1,000 and 1% of the total of",
+        "conditions": [
+          "The institution fails to provide a reasonable estimate when and as required in the subsection 273.2(3) information return for a fiscal year.",
+          "The amount is not an actual amount, or subsection 273.2(5) allows a reasonable estimate of the actual amount.",
+          "The institution does not exercise due diligence in attempting to report such an estimate."
+        ],
+        "overrides": [],
+        "formula": {
+          "lesser": [
+            {
+              "lit": "1000"
+            },
+            {
+              "rate": [
+                "1/100",
+                {
+                  "add": [
+                    {
+                      "var": "divisionIITax"
+                    },
+                    {
+                      "var": "inputTaxCreditsClaimed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "amounts": [
+          [
+            "dollars cap",
+            1000,
+            1
+          ],
+          [
+            "percent",
+            1,
+            1
+          ]
+        ],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "284.1(2)",
+        "section": "284.1",
+        "en": {
+          "text": "Failure to report actual amounts284.1(1)In addition to any other penalty under this Part, every reporting institution that fails to report an actual amount (other than an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5)) when and as required in an information return required to be filed under subsection 273.2(3), or that misstates such an actual amount in the information return, and that does not exercise due diligence in attempting to report the actual amount is liable to a penalty, for each such failure or misstatement, equal to the lesser of $1,000 and 1% of the absolute value of the difference between the actual amount and(a)if the reporting institution failed to report the actual amount when and as required, zero; or(b)if the reporting institution misstated the actual amount, the amount reported by the reporting institution in the information return.Failure to provide reasonable estimates(2)In addition to any other penalty under this Part, every reporting institution that fails to provide a reasonable estimate for an amount that is not an actual amount, or for an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5), when and as required in an information return required to be filed under subsection 273.2(3) for a fiscal year and that does not exercise due diligence in attempting to report such a reasonable estimate is liable to a penalty, for each such failure, equal to the lesser of $1,000 and 1% of the total of(a)all amounts, each of which is an amount that became collectible by the reporting institution, or that was collected by the reporting institution, as or on account of tax under Division II in a reporting period in the fiscal year; and(b)all amounts, each of which is an amount that the reporting institution claimed as an input tax credit in a return under Division V filed by the reporting institution for a reporting period in the fiscal year.Waiving or cancelling penalties(3)The Minister may waive or cancel all or any portion of a penalty payable under this section.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 2010, c. 12, s. 78",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "198245",
+            "{http://justice.gc.ca/lims}id": "198245"
+          }
+        },
+        "fr": {
+          "text": "Défaut de présenter des montants réels284.1(1)Toute institution déclarante qui omet d’indiquer, selon les modalités de temps ou autres, un montant réel (sauf celui à l’égard duquel elle est autorisée à faire une estimation raisonnable conformément au paragraphe 273.2(5)) dans une déclaration de renseignements qu’elle est tenue de produire selon le paragraphe 273.2(3), ou qui indique un tel montant de façon erronée dans la déclaration, et qui ne prend pas les mesures nécessaires pour parvenir à indiquer le montant réel est passible pour chaque défaut ou indication erronée, en sus des autres pénalités prévues par la présente partie, d’une pénalité égale à 1 000 $ ou, s’il est moins élevé, au montant représentant 1 % de la valeur absolue de la différence entre le montant réel et celui des montants ci-après qui est applicable :a)si l’institution déclarante a omis d’indiquer le montant réel selon les modalités de temps ou autres, zéro;b)si elle l’a indiqué de façon erronée, le montant qu’elle a indiqué dans la déclaration de renseignements.Défaut de présenter des estimations raisonnables(2)Toute institution déclarante qui omet de présenter, selon les modalités de temps ou autres, une estimation raisonnable d’un montant autre qu’un montant réel, ou d’un montant réel à l’égard duquel elle est autorisée à faire une estimation raisonnable conformément au paragraphe 273.2(5), dont le montant est à indiquer dans une déclaration de renseignements qu’elle est tenue de produire selon le paragraphe 273.2(3) pour un exercice, et qui ne prend pas les mesures nécessaires pour parvenir à indiquer le montant d’une telle estimation est passible pour chaque défaut, en sus des autres pénalités prévues par la présente partie, d’une pénalité égale à 1 000 $ ou, s’il est moins élevé, au montant représentant 1 % du total des montants suivants :a)le total des montants représentant chacun un montant qui est devenu percevable par l’institution déclarante, ou qui a été perçu par elle, au titre de la taxe prévue par la section II pour une période de déclaration comprise dans l’exercice;b)le total des montants représentant chacun un montant que l’institution déclarante a déduit à titre de crédit de taxe sur les intrants dans une déclaration qu’elle a produite aux termes de la section V pour une période de déclaration comprise dans l’exercice.Annulation ou renonciation — pénalité(3)Le ministre peut annuler tout ou partie d’une pénalité payable aux termes du présent article ou y renoncer.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 2010, ch. 12, art. 78",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "193256",
+            "{http://justice.gc.ca/lims}id": "193256"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-284.1-3",
+        "provision": "284.1(3)",
+        "section": "284.1",
+        "kind": "power",
+        "actor": "the Minister",
+        "statement": "The Minister may waive or cancel all or any portion of a penalty payable under section 284.1.",
+        "quote": "waive or cancel all or any portion of a penalty payable under this section",
+        "conditions": [
+          "A penalty is payable under section 284.1."
+        ],
+        "overrides": [],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "284.1(3)",
+        "section": "284.1",
+        "en": {
+          "text": "Failure to report actual amounts284.1(1)In addition to any other penalty under this Part, every reporting institution that fails to report an actual amount (other than an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5)) when and as required in an information return required to be filed under subsection 273.2(3), or that misstates such an actual amount in the information return, and that does not exercise due diligence in attempting to report the actual amount is liable to a penalty, for each such failure or misstatement, equal to the lesser of $1,000 and 1% of the absolute value of the difference between the actual amount and(a)if the reporting institution failed to report the actual amount when and as required, zero; or(b)if the reporting institution misstated the actual amount, the amount reported by the reporting institution in the information return.Failure to provide reasonable estimates(2)In addition to any other penalty under this Part, every reporting institution that fails to provide a reasonable estimate for an amount that is not an actual amount, or for an actual amount for which the reporting institution is allowed to provide a reasonable estimate pursuant to subsection 273.2(5), when and as required in an information return required to be filed under subsection 273.2(3) for a fiscal year and that does not exercise due diligence in attempting to report such a reasonable estimate is liable to a penalty, for each such failure, equal to the lesser of $1,000 and 1% of the total of(a)all amounts, each of which is an amount that became collectible by the reporting institution, or that was collected by the reporting institution, as or on account of tax under Division II in a reporting period in the fiscal year; and(b)all amounts, each of which is an amount that the reporting institution claimed as an input tax credit in a return under Division V filed by the reporting institution for a reporting period in the fiscal year.Waiving or cancelling penalties(3)The Minister may waive or cancel all or any portion of a penalty payable under this section.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 2010, c. 12, s. 78",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "198245",
+            "{http://justice.gc.ca/lims}id": "198245"
+          }
+        },
+        "fr": {
+          "text": "Défaut de présenter des montants réels284.1(1)Toute institution déclarante qui omet d’indiquer, selon les modalités de temps ou autres, un montant réel (sauf celui à l’égard duquel elle est autorisée à faire une estimation raisonnable conformément au paragraphe 273.2(5)) dans une déclaration de renseignements qu’elle est tenue de produire selon le paragraphe 273.2(3), ou qui indique un tel montant de façon erronée dans la déclaration, et qui ne prend pas les mesures nécessaires pour parvenir à indiquer le montant réel est passible pour chaque défaut ou indication erronée, en sus des autres pénalités prévues par la présente partie, d’une pénalité égale à 1 000 $ ou, s’il est moins élevé, au montant représentant 1 % de la valeur absolue de la différence entre le montant réel et celui des montants ci-après qui est applicable :a)si l’institution déclarante a omis d’indiquer le montant réel selon les modalités de temps ou autres, zéro;b)si elle l’a indiqué de façon erronée, le montant qu’elle a indiqué dans la déclaration de renseignements.Défaut de présenter des estimations raisonnables(2)Toute institution déclarante qui omet de présenter, selon les modalités de temps ou autres, une estimation raisonnable d’un montant autre qu’un montant réel, ou d’un montant réel à l’égard duquel elle est autorisée à faire une estimation raisonnable conformément au paragraphe 273.2(5), dont le montant est à indiquer dans une déclaration de renseignements qu’elle est tenue de produire selon le paragraphe 273.2(3) pour un exercice, et qui ne prend pas les mesures nécessaires pour parvenir à indiquer le montant d’une telle estimation est passible pour chaque défaut, en sus des autres pénalités prévues par la présente partie, d’une pénalité égale à 1 000 $ ou, s’il est moins élevé, au montant représentant 1 % du total des montants suivants :a)le total des montants représentant chacun un montant qui est devenu percevable par l’institution déclarante, ou qui a été perçu par elle, au titre de la taxe prévue par la section II pour une période de déclaration comprise dans l’exercice;b)le total des montants représentant chacun un montant que l’institution déclarante a déduit à titre de crédit de taxe sur les intrants dans une déclaration qu’elle a produite aux termes de la section V pour une période de déclaration comprise dans l’exercice.Annulation ou renonciation — pénalité(3)Le ministre peut annuler tout ou partie d’une pénalité payable aux termes du présent article ou y renoncer.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 2010, ch. 12, art. 78",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2010-07-12",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2010-07-12",
+            "{http://justice.gc.ca/lims}fid": "193256",
+            "{http://justice.gc.ca/lims}id": "193256"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-285-RETURN",
+        "provision": "285",
+        "section": "285",
+        "kind": "definition",
+        "actor": "the Act",
+        "statement": "For section 285, a return includes the listed return, application, form, certificate, statement, invoice or answer made in respect of a reporting period or transaction.",
+        "quote": "each of which is in this section referred to as a “return”",
+        "conditions": [],
+        "overrides": [],
+        "formula": null,
+        "amounts": [],
+        "defLinks": []
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "285",
+        "section": "285",
+        "en": {
+          "text": "False statements or omissions285Every person who knowingly, or under circumstances amounting to gross negligence, makes or participates in, assents to or acquiesces in the making of a false statement or omission in a return, application, form, certificate, statement, invoice or answer (each of which is in this section referred to as a “return”) made in respect of a reporting period or transaction is liable to a penalty of the greater of $250 and 25% of the total of(a)if the false statement or omission is relevant to the determination of the net tax of the person for a reporting period, the amount determined by the formulaA - BwhereAis the net tax of the person for the period, andBis the amount that would be the net tax of the person for the period if the net tax were determined on the basis of the information provided in the return,(b)if the false statement or omission is relevant to the determination of an amount of tax payable by the person, the amount, if any, by which(i)that tax payableexceeds(ii)the amount that would be the tax payable by the person if the tax were determined on the basis of the information provided in the return, and(c)if the false statement or omission is relevant to the determination of a rebate under this Part, the amount, if any, by which(i)the amount that would be the rebate payable to the person if the rebate were determined on the basis of the information provided in the returnexceeds(ii)the amount of the rebate payable to the person.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2000, c. 30, s. 84",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "198258",
+            "{http://justice.gc.ca/lims}id": "198258"
+          }
+        },
+        "fr": {
+          "text": "Faux énoncés ou omissions285Toute personne qui, sciemment ou dans des circonstances équivalant à faute lourde, fait un faux énoncé ou une omission dans une déclaration, une demande, un formulaire, un certificat, un état, une facture ou une réponse — appelés « déclaration » au présent article — établi pour une période de déclaration ou une opération, ou y participe, y consent ou y acquiesce, est passible d’une pénalité de 250 $ ou, s’il est plus élevé, d’un montant égal à 25 % de la somme des montants suivants :a)si le faux énoncé ou l’omission a trait au calcul de la taxe nette de la personne pour une période de déclaration, le montant obtenu par la formule suivante :A - Boù :Areprésente la taxe nette de la personne pour la période,Ble montant qui correspondrait à la taxe nette de la personne pour la période si elle était déterminée d’après les renseignements indiqués dans la déclaration;b)si le faux énoncé ou l’omission a trait au calcul de la taxe payable par la personne, l’excédent éventuel de cette taxe sur le montant qui correspondrait à cette taxe si elle était déterminée d’après les renseignements indiqués dans la déclaration;c)si le faux énoncé ou l’omission a trait au calcul d’un remboursement prévu par la présente partie, l’excédent éventuel du remboursement qui serait payable à la personne s’il était déterminé d’après les renseignements indiqués dans la déclaration sur le remboursement payable à la personne.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2000, ch. 30, art. 84",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "193269",
+            "{http://justice.gc.ca/lims}id": "193269"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    },
+    {
+      "rule": {
+        "id": "ETA-RP-285",
+        "provision": "285",
+        "section": "285",
+        "kind": "penalty",
+        "actor": "the person",
+        "statement": "The penalty is the greater of $250 and 25% of the sum of the relevant components: actual net tax for the reporting period less net tax for the same period calculated from the information in the return, with a nil floor under section 125, excess of actual over return-based tax payable, and excess of return-based over actual rebate under Part IX. Use zero for both inputs of any irrelevant branch.",
+        "quote": "a penalty of the greater of $250 and 25% of the total of",
+        "conditions": [
+          "The person makes, participates in, assents to or acquiesces in a false statement or omission knowingly or in circumstances amounting to gross negligence.",
+          "The statement or omission is in a return, application, form, certificate, statement, invoice or answer made for a reporting period or transaction."
+        ],
+        "overrides": [],
+        "formula": {
+          "greater": [
+            {
+              "lit": "250"
+            },
+            {
+              "rate": [
+                "25/100",
+                {
+                  "add": [
+                    {
+                      "add": [
+                        {
+                          "excess": [
+                            {
+                              "var": "actualNetTax"
+                            },
+                            {
+                              "var": "representedNetTax"
+                            }
+                          ]
+                        },
+                        {
+                          "excess": [
+                            {
+                              "var": "actualTaxPayable"
+                            },
+                            {
+                              "var": "representedTaxPayable"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "excess": [
+                        {
+                          "var": "representedRebate"
+                        },
+                        {
+                          "var": "actualRebate"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "amounts": [
+          [
+            "dollars minimum",
+            250,
+            1
+          ],
+          [
+            "percent",
+            25,
+            1
+          ]
+        ],
+        "defLinks": [
+          "ETA-RP-285-RETURN"
+        ]
+      },
+      "source": {
+        "instrument": "Excise Tax Act (E-15)",
+        "provision": "285",
+        "section": "285",
+        "en": {
+          "text": "False statements or omissions285Every person who knowingly, or under circumstances amounting to gross negligence, makes or participates in, assents to or acquiesces in the making of a false statement or omission in a return, application, form, certificate, statement, invoice or answer (each of which is in this section referred to as a “return”) made in respect of a reporting period or transaction is liable to a penalty of the greater of $250 and 25% of the total of(a)if the false statement or omission is relevant to the determination of the net tax of the person for a reporting period, the amount determined by the formulaA - BwhereAis the net tax of the person for the period, andBis the amount that would be the net tax of the person for the period if the net tax were determined on the basis of the information provided in the return,(b)if the false statement or omission is relevant to the determination of an amount of tax payable by the person, the amount, if any, by which(i)that tax payableexceeds(ii)the amount that would be the tax payable by the person if the tax were determined on the basis of the information provided in the return, and(c)if the false statement or omission is relevant to the determination of a rebate under this Part, the amount, if any, by which(i)the amount that would be the rebate payable to the person if the rebate were determined on the basis of the information provided in the returnexceeds(ii)the amount of the rebate payable to the person.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2000, c. 30, s. 84",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "198258",
+            "{http://justice.gc.ca/lims}id": "198258"
+          }
+        },
+        "fr": {
+          "text": "Faux énoncés ou omissions285Toute personne qui, sciemment ou dans des circonstances équivalant à faute lourde, fait un faux énoncé ou une omission dans une déclaration, une demande, un formulaire, un certificat, un état, une facture ou une réponse — appelés « déclaration » au présent article — établi pour une période de déclaration ou une opération, ou y participe, y consent ou y acquiesce, est passible d’une pénalité de 250 $ ou, s’il est plus élevé, d’un montant égal à 25 % de la somme des montants suivants :a)si le faux énoncé ou l’omission a trait au calcul de la taxe nette de la personne pour une période de déclaration, le montant obtenu par la formule suivante :A - Boù :Areprésente la taxe nette de la personne pour la période,Ble montant qui correspondrait à la taxe nette de la personne pour la période si elle était déterminée d’après les renseignements indiqués dans la déclaration;b)si le faux énoncé ou l’omission a trait au calcul de la taxe payable par la personne, l’excédent éventuel de cette taxe sur le montant qui correspondrait à cette taxe si elle était déterminée d’après les renseignements indiqués dans la déclaration;c)si le faux énoncé ou l’omission a trait au calcul d’un remboursement prévu par la présente partie, l’excédent éventuel du remboursement qui serait payable à la personne s’il était déterminé d’après les renseignements indiqués dans la déclaration sur le remboursement payable à la personne.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2000, ch. 30, art. 84",
+          "attrs": {
+            "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+            "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+            "{http://justice.gc.ca/lims}fid": "193269",
+            "{http://justice.gc.ca/lims}id": "193269"
+          }
+        }
+      },
+      "definitionClosure": {
+        "inBlock": [
+          {
+            "id": "ETA-RP-285-RETURN",
+            "provision": "285",
+            "section": "285",
+            "kind": "definition",
+            "actor": "the Act",
+            "statement": "For section 285, a return includes the listed return, application, form, certificate, statement, invoice or answer made in respect of a reporting period or transaction.",
+            "quote": "each of which is in this section referred to as a “return”",
+            "conditions": [],
+            "overrides": [],
+            "formula": null,
+            "amounts": [],
+            "defLinks": []
+          }
+        ],
+        "namedGaps": [
+          "ETA s. 123 Part IX definitions (including person, Minister, return, reporting period and net tax)",
+          "ETA ss. 273.2(3) and (5) for reporting institution, actual amount and reasonable estimate",
+          "ETA s. 280 and s. 280.1 for interest and filing penalty",
+          "ETA regulations for prescribed matters and the calculation under s. 284.01"
+        ]
+      },
+      "overrideNeighborhood": {
+        "outbound": [],
+        "inbound": []
+      }
+    }
+  ],
+  "accountingVariables": {
+    "variables": {
+      "actualAmount": {
+        "person": "reporting institution",
+        "quantity": "actual amount requiring report under subsection 284.1(1)"
+      },
+      "reportedAmountOrZero": {
+        "person": "reporting institution",
+        "quantity": "zero for reporting failure or the amount reported for a misstatement under subsection 284.1(1)"
+      },
+      "divisionIITax": {
+        "person": "reporting institution",
+        "quantity": "tax under Division II that became collectible or was collected by the institution in reporting periods in the fiscal year, counted once per qualifying amount"
+      },
+      "inputTaxCreditsClaimed": {
+        "person": "reporting institution",
+        "quantity": "input tax credits claimed by the institution in filed Division V returns for reporting periods in the fiscal year"
+      },
+      "actualNetTax": {
+        "person": "person liable for the penalty",
+        "quantity": "actual net tax of the person for the reporting period under paragraph 285(a)"
+      },
+      "representedNetTax": {
+        "person": "person liable for the penalty",
+        "quantity": "net tax of the person for the same period calculated based on the return under paragraph 285(a)"
+      },
+      "actualTaxPayable": {
+        "person": "person liable for the penalty",
+        "quantity": "tax payable by the person under subparagraph 285(b)(i)"
+      },
+      "representedTaxPayable": {
+        "person": "person liable for the penalty",
+        "quantity": "tax payable by the person calculated based on the return under subparagraph 285(b)(ii)"
+      },
+      "actualRebate": {
+        "person": "person liable for the penalty",
+        "quantity": "rebate payable to the person under subparagraph 285(c)(ii)"
+      },
+      "representedRebate": {
+        "person": "person liable for the penalty",
+        "quantity": "Part IX rebate payable to the person based on the return under subparagraph 285(c)(i)"
+      }
+    }
+  },
+  "supplementaryDependencies": [
+    {
+      "instrument": "Excise Tax Act (E-15)",
+      "provision": "125",
+      "reasonIncluded": "The draft statement for ETA-RP-285 invokes section 125, so the provision is required to judge that dependency.",
+      "en": {
+        "text": "Negative amounts125Except as specifically otherwise provided, where an amount or a number is required under this Part to be determined or calculated by or in accordance with an algebraic formula, if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12",
+        "attrs": {
+          "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+          "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+          "{http://justice.gc.ca/lims}fid": "189377",
+          "{http://justice.gc.ca/lims}id": "189377"
+        }
+      },
+      "fr": {
+        "text": "Résultats négatifs125Sauf disposition contraire, tout montant ou nombre dont la présente partie prévoit le calcul selon une formule algébrique et qui, une fois calculé, est négatif doit être considéré comme égal à zéro.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12",
+        "attrs": {
+          "{http://justice.gc.ca/lims}inforce-start-date": "2003-01-01",
+          "{http://justice.gc.ca/lims}lastAmendedDate": "2003-01-01",
+          "{http://justice.gc.ca/lims}fid": "184749",
+          "{http://justice.gc.ca/lims}id": "184749"
+        }
+      }
+    }
+  ]
+}

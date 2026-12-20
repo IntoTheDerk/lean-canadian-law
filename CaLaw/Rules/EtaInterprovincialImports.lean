@@ -100,7 +100,8 @@ def rule_IPI_220_03_1 : Rule :=
     quote := "the person is deemed for the purposes of this Division not to have brought the property into the province at that time",
     formula := none,
     amounts := [],
-    defLinks := ["IPI-220.01-TPP"] }
+    defLinks := ["IPI-220.01-TPP"],
+    ipiCond := some [[.tangiblePropertyBroughtInTransitBetweenOutsidePlaces, .noNonIncidentalStorageInProvince]] }
 
 def rule_IPI_220_04_1 : Rule :=
   { id := "IPI-220.04-1",
@@ -132,7 +133,8 @@ def rule_IPI_220_05_1 : Rule :=
     quote := "if at a particular time a person brings tangible personal property into a participating province from another province, the person shall pay tax to Her Majesty in right of Canada equal to the amount determined in prescribed manner",
     formula := none,
     amounts := [],
-    defLinks := ["IPI-220.01-TPP"] }
+    defLinks := ["IPI-220.01-TPP"],
+    ipiCond := some [[.tangibleGoodsBroughtIntoParticipatingProvinceFromAnotherProvince]] }
 
 def rule_IPI_220_05_2 : Rule :=
   { id := "IPI-220.05-2",
@@ -178,7 +180,8 @@ def rule_IPI_220_05_3_1 : Rule :=
     quote := "No tax is payable under subsection (1) in respect of property if a person that is a pension entity of a pension plan is the recipient of a particular supply of the property made by a participating employer of the pension plan",
     formula := none,
     amounts := [("pensionFormulaBFloor", ⟨0, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ipiCond := some [[.pensionSupplyFromParticipatingEmployer, .positiveAmountUnderCompleteSection172_1Branch]] }
 
 def rule_IPI_220_05_4 : Rule :=
   { id := "IPI-220.05-4",
@@ -212,7 +215,8 @@ def rule_IPI_220_06_1 : Rule :=
     quote := "the person shall pay tax to Her Majesty in right of Canada equal to the amount determined by the formula A × B where A is the tax rate for the participating province",
     formula := some (Expr.mul (Expr.var "provTaxRate") (Expr.lesser (Expr.var "considerationValue") (Expr.var "fairMarketValue"))),
     amounts := [],
-    defLinks := ["IPI-220.01-TPP"] }
+    defLinks := ["IPI-220.01-TPP"],
+    ipiCond := some [[.qualifyingTaxableTangibleSupply, .unregisteredNonresidentSupplier, .deliveredOrMadeAvailableInParticipatingProvince], [.qualifyingTaxableTangibleSupply, .unregisteredNonresidentSupplier, .mailedOrCourieredToParticipatingProvince]] }
 
 def rule_IPI_220_06_2 : Rule :=
   { id := "IPI-220.06-2",
@@ -274,7 +278,8 @@ def rule_IPI_220_07_1 : Rule :=
     quote := "shall pay, in addition to the tax imposed under section 212, tax calculated at the tax rate for that participating province on the value of the vehicle or goods",
     formula := some (Expr.mul (Expr.var "provTaxRate") (Expr.var "goodsValue")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ipiCond := some [[.specifiedVehicleOrAccountedCommercialGoodsBroughtIntoParticipatingProvinceFromAbroad, .liableForCustomsDuties], [.specifiedVehicleOrAccountedCommercialGoodsBroughtIntoParticipatingProvinceFromAbroad, .wouldBeLiableIfDutiable]] }
 
 def rule_IPI_220_07_2 : Rule :=
   { id := "IPI-220.07-2",
@@ -350,7 +355,8 @@ def rule_IPI_220_08_1 : Rule :=
     quote := "every person that is resident in a participating province and is the recipient of a taxable supply made in a particular province of intangible personal property or a service that is acquired by the person for consumption, use or supply in whole or in part in any participating province that is not the particular province must pay to Her Majesty in right of Canada",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ipiCond := some [[.residentInParticipatingProvince, .taxableIntangibleOrServiceSupply, .acquiredForUseConsumptionOrSupplyInOtherParticipatingProvince]] }
 
 def rule_IPI_220_08_2 : Rule :=
   { id := "IPI-220.08-2",
@@ -396,7 +402,8 @@ def rule_IPI_220_08_3_1 : Rule :=
     quote := "No tax is payable under subsection (1) in respect of a particular supply of property or a service made by a participating employer of a pension plan to a person that is a pension entity of the pension plan",
     formula := none,
     amounts := [("pensionFormulaBFloor", ⟨0, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ipiCond := some [[.pensionSupplyFromParticipatingEmployer, .positiveAmountUnderCompleteSection172_1Branch]] }
 
 def rule_IPI_220_08_4 : Rule :=
   { id := "IPI-220.08-4",
@@ -442,7 +449,8 @@ def rule_IPI_220_09_1 : Rule :=
     quote := "where the person is a registrant, the person shall, on or before the day on or before which the person’s return under section 238 for the reporting period in which the tax became payable is required to be filed, pay the tax to the Receiver General and",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ipiCond := some [[.divisionTaxPayable]] }
 
 def rule_IPI_220_09_2 : Rule :=
   { id := "IPI-220.09-2",
@@ -472,7 +480,8 @@ def rule_IPI_220_09_3 : Rule :=
     quote := "that amount shall be deducted from the tax payable in determining the amount required under subsection (1) to be paid",
     formula := some (Expr.excess (Expr.var "taxPayable") (Expr.var "prescribedDeduction")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ipiCond := some [[.divisionTaxPayable, .portionOfThisDivisionTaxPrescribedUnder234_3]] }
 
 def rule_IPI_220_09_4 : Rule :=
   { id := "IPI-220.09-4",
@@ -531,6 +540,43 @@ theorem golden_fp6_net22009_floor : amountEq (net22009 (d 100) (d 250)) (d 0) = 
 theorem combo_net_after_tax22007 : amountEq (net22009 (tax22007 ⟨8, 100⟩ (d 20000)) (d 600)) (d 1000) = true := by decide
 theorem combo_tax22006_equal_values : amountEq (tax22006 ⟨8, 100⟩ (d 5000) (d 5000)) (d 400) = true := by decide
 theorem combo_tax22006_zero_rate : amountEq (tax22006 (d 0) (d 5000) (d 4000)) (d 0) = true := by decide
+
+theorem all_explicit_condition_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty == r.ipiCond.isNone) = true := by decide
+theorem rule_IPI_220_03_1_gate_1 : evalRuleIpiCond rule_IPI_220_03_1 [.tangiblePropertyBroughtInTransitBetweenOutsidePlaces, .noNonIncidentalStorageInProvince] = true := by decide
+theorem rule_IPI_220_03_1_gate_1_without_1 : evalRuleIpiCond rule_IPI_220_03_1 [.noNonIncidentalStorageInProvince] = false := by decide
+theorem rule_IPI_220_03_1_gate_1_without_2 : evalRuleIpiCond rule_IPI_220_03_1 [.tangiblePropertyBroughtInTransitBetweenOutsidePlaces] = false := by decide
+theorem rule_IPI_220_05_1_gate_1 : evalRuleIpiCond rule_IPI_220_05_1 [.tangibleGoodsBroughtIntoParticipatingProvinceFromAnotherProvince] = true := by decide
+theorem rule_IPI_220_05_1_gate_1_without_1 : evalRuleIpiCond rule_IPI_220_05_1 [] = false := by decide
+theorem rule_IPI_220_05_3_1_gate_1 : evalRuleIpiCond rule_IPI_220_05_3_1 [.pensionSupplyFromParticipatingEmployer, .positiveAmountUnderCompleteSection172_1Branch] = true := by decide
+theorem rule_IPI_220_05_3_1_gate_1_without_1 : evalRuleIpiCond rule_IPI_220_05_3_1 [.positiveAmountUnderCompleteSection172_1Branch] = false := by decide
+theorem rule_IPI_220_05_3_1_gate_1_without_2 : evalRuleIpiCond rule_IPI_220_05_3_1 [.pensionSupplyFromParticipatingEmployer] = false := by decide
+theorem rule_IPI_220_06_1_gate_1 : evalRuleIpiCond rule_IPI_220_06_1 [.qualifyingTaxableTangibleSupply, .unregisteredNonresidentSupplier, .deliveredOrMadeAvailableInParticipatingProvince] = true := by decide
+theorem rule_IPI_220_06_1_gate_1_without_1 : evalRuleIpiCond rule_IPI_220_06_1 [.unregisteredNonresidentSupplier, .deliveredOrMadeAvailableInParticipatingProvince] = false := by decide
+theorem rule_IPI_220_06_1_gate_1_without_2 : evalRuleIpiCond rule_IPI_220_06_1 [.qualifyingTaxableTangibleSupply, .deliveredOrMadeAvailableInParticipatingProvince] = false := by decide
+theorem rule_IPI_220_06_1_gate_1_without_3 : evalRuleIpiCond rule_IPI_220_06_1 [.qualifyingTaxableTangibleSupply, .unregisteredNonresidentSupplier] = false := by decide
+theorem rule_IPI_220_06_1_gate_2 : evalRuleIpiCond rule_IPI_220_06_1 [.qualifyingTaxableTangibleSupply, .unregisteredNonresidentSupplier, .mailedOrCourieredToParticipatingProvince] = true := by decide
+theorem rule_IPI_220_06_1_gate_2_without_1 : evalRuleIpiCond rule_IPI_220_06_1 [.unregisteredNonresidentSupplier, .mailedOrCourieredToParticipatingProvince] = false := by decide
+theorem rule_IPI_220_06_1_gate_2_without_2 : evalRuleIpiCond rule_IPI_220_06_1 [.qualifyingTaxableTangibleSupply, .mailedOrCourieredToParticipatingProvince] = false := by decide
+theorem rule_IPI_220_06_1_gate_2_without_3 : evalRuleIpiCond rule_IPI_220_06_1 [.qualifyingTaxableTangibleSupply, .unregisteredNonresidentSupplier] = false := by decide
+theorem rule_IPI_220_07_1_gate_1 : evalRuleIpiCond rule_IPI_220_07_1 [.specifiedVehicleOrAccountedCommercialGoodsBroughtIntoParticipatingProvinceFromAbroad, .liableForCustomsDuties] = true := by decide
+theorem rule_IPI_220_07_1_gate_1_without_1 : evalRuleIpiCond rule_IPI_220_07_1 [.liableForCustomsDuties] = false := by decide
+theorem rule_IPI_220_07_1_gate_1_without_2 : evalRuleIpiCond rule_IPI_220_07_1 [.specifiedVehicleOrAccountedCommercialGoodsBroughtIntoParticipatingProvinceFromAbroad] = false := by decide
+theorem rule_IPI_220_07_1_gate_2 : evalRuleIpiCond rule_IPI_220_07_1 [.specifiedVehicleOrAccountedCommercialGoodsBroughtIntoParticipatingProvinceFromAbroad, .wouldBeLiableIfDutiable] = true := by decide
+theorem rule_IPI_220_07_1_gate_2_without_1 : evalRuleIpiCond rule_IPI_220_07_1 [.wouldBeLiableIfDutiable] = false := by decide
+theorem rule_IPI_220_07_1_gate_2_without_2 : evalRuleIpiCond rule_IPI_220_07_1 [.specifiedVehicleOrAccountedCommercialGoodsBroughtIntoParticipatingProvinceFromAbroad] = false := by decide
+theorem rule_IPI_220_08_1_gate_1 : evalRuleIpiCond rule_IPI_220_08_1 [.residentInParticipatingProvince, .taxableIntangibleOrServiceSupply, .acquiredForUseConsumptionOrSupplyInOtherParticipatingProvince] = true := by decide
+theorem rule_IPI_220_08_1_gate_1_without_1 : evalRuleIpiCond rule_IPI_220_08_1 [.taxableIntangibleOrServiceSupply, .acquiredForUseConsumptionOrSupplyInOtherParticipatingProvince] = false := by decide
+theorem rule_IPI_220_08_1_gate_1_without_2 : evalRuleIpiCond rule_IPI_220_08_1 [.residentInParticipatingProvince, .acquiredForUseConsumptionOrSupplyInOtherParticipatingProvince] = false := by decide
+theorem rule_IPI_220_08_1_gate_1_without_3 : evalRuleIpiCond rule_IPI_220_08_1 [.residentInParticipatingProvince, .taxableIntangibleOrServiceSupply] = false := by decide
+theorem rule_IPI_220_08_3_1_gate_1 : evalRuleIpiCond rule_IPI_220_08_3_1 [.pensionSupplyFromParticipatingEmployer, .positiveAmountUnderCompleteSection172_1Branch] = true := by decide
+theorem rule_IPI_220_08_3_1_gate_1_without_1 : evalRuleIpiCond rule_IPI_220_08_3_1 [.positiveAmountUnderCompleteSection172_1Branch] = false := by decide
+theorem rule_IPI_220_08_3_1_gate_1_without_2 : evalRuleIpiCond rule_IPI_220_08_3_1 [.pensionSupplyFromParticipatingEmployer] = false := by decide
+theorem rule_IPI_220_09_1_gate_1 : evalRuleIpiCond rule_IPI_220_09_1 [.divisionTaxPayable] = true := by decide
+theorem rule_IPI_220_09_1_gate_1_without_1 : evalRuleIpiCond rule_IPI_220_09_1 [] = false := by decide
+theorem rule_IPI_220_09_3_gate_1 : evalRuleIpiCond rule_IPI_220_09_3 [.divisionTaxPayable, .portionOfThisDivisionTaxPrescribedUnder234_3] = true := by decide
+theorem rule_IPI_220_09_3_gate_1_without_1 : evalRuleIpiCond rule_IPI_220_09_3 [.portionOfThisDivisionTaxPrescribedUnder234_3] = false := by decide
+theorem rule_IPI_220_09_3_gate_1_without_2 : evalRuleIpiCond rule_IPI_220_09_3 [.divisionTaxPayable] = false := by decide
 
 end CaLaw.Rules.EtaInterprovincialImports
 

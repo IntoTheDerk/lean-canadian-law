@@ -1,0 +1,252 @@
+{
+  "block": "cc-forgery-documents",
+  "scope": "Criminal Code (Canada), ss. 366–378; all 12 live sections",
+  "reviewer_of_record": {
+    "agent_role": "independent blind second reader",
+    "model_family_version": "OpenAI Codex (GPT-6 Luna)",
+    "date": "2026-12-15",
+    "source_version": "Justice Canada Criminal Code XML, laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, pit-date 2026-06-18, English and French"
+  },
+  "method": "Fresh isolated run had access only to the draft results JSON, full official provision text for the registry scope, and docs/rule-shape.md. Final reread followed the correction cycle.",
+  "drafting_family_match": "Same model family as drafting; recorded as an independent run, not cross-family credit.",
+  "rule_count": 55,
+  "final_result": "clean; no unresolved second-reading findings after re-judging corrected rules",
+  "field_tallies": {
+    "id": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "provision": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "section": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "sectionLabel": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "kind": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "actor": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "statement": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "conditions": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "overrides": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "quote": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "formula": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "amounts": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "defLinks": {
+      "ok": 55,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    }
+  },
+  "findings": [
+    {
+      "field": "statement/conditions/quote",
+      "rules": [
+        "CC-366-1-A"
+      ],
+      "disposition": "applied",
+      "detail": "Explicit prejudice and in-any-way intent retained; quote now includes the prejudice branch."
+    },
+    {
+      "field": "statement/conditions/quote/kind",
+      "rules": [
+        "CC-369-A",
+        "CC-369-B",
+        "CC-369-PENALTY"
+      ],
+      "disposition": "applied",
+      "detail": "Enumerated paper and seal classes are explicit; conduct and punishment are separate rules."
+    },
+    {
+      "field": "kind/statement",
+      "rules": [
+        "CC-376-3-A",
+        "CC-376-3-B"
+      ],
+      "disposition": "applied",
+      "detail": "Removed records that had treated components of the mark definition as standalone defined terms."
+    },
+    {
+      "field": "kind",
+      "rules": [
+        "CC-368.1",
+        "CC-369-A",
+        "CC-369-B",
+        "CC-375-CONDUCT",
+        "CC-375"
+      ],
+      "disposition": "applied",
+      "detail": "Separated conduct prohibitions from penalty rules where one provision states both."
+    },
+    {
+      "field": "statement/quote",
+      "rules": [
+        "CC-375-CONDUCT",
+        "CC-375"
+      ],
+      "disposition": "applied",
+      "detail": "Conduct scope and penalty are now separately stated and quoted."
+    },
+    {
+      "field": "statement/conditions",
+      "rules": [
+        "CC-372-1"
+      ],
+      "disposition": "applied",
+      "detail": "Distinguishes direct conveyance from causing conveyance by letter or telecommunications."
+    },
+    {
+      "field": "statement/conditions",
+      "rules": [
+        "CC-372-2"
+      ],
+      "disposition": "applied",
+      "detail": "States that intent is to alarm or annoy a person while the communication may be sent to that person or another."
+    },
+    {
+      "field": "defLinks",
+      "rules": [
+        "CC-376-2-A",
+        "CC-376-2-B",
+        "CC-376-2-C",
+        "CC-376-2-D"
+      ],
+      "disposition": "applied",
+      "detail": "Linked each mark offence to the s. 376(3) mark definition."
+    },
+    {
+      "field": "statement/gaps",
+      "rules": [
+        "CC-368.2"
+      ],
+      "disposition": "applied",
+      "detail": "Named the s. 25.1(1) public officer definition as an external gap."
+    },
+    {
+      "field": "quote",
+      "rules": [
+        "CC-377-1-A"
+      ],
+      "disposition": "applied",
+      "detail": "Expanded quote to substantiate the full register-damage conduct."
+    },
+    {
+      "field": "sectionLabel",
+      "rules": "all",
+      "disposition": "applied",
+      "detail": "Added canonical sectionLabel to data while retaining the established section key."
+    },
+    {
+      "field": "defLinks",
+      "rules": [
+        "CC-377-1-PENALTY"
+      ],
+      "disposition": "not-sustained",
+      "detail": "An initial suggestion to remove the election-document definition link was not sustained: the subsection-wide accounting packet contains the defined term in paragraphs (c) and (d), the final condition explains that scope, and accounting.py passes with the link."
+    },
+    {
+      "field": "coverage",
+      "rules": [
+        "370",
+        "371",
+        "373"
+      ],
+      "disposition": "not-sustained",
+      "detail": "These section numbers are repealed in the pinned Justice Canada XML; the registry scope has 12 live sections and all are encoded."
+    }
+  ],
+  "reconciliation": {
+    "total_findings": 13,
+    "applied": 11,
+    "not_sustained": 2,
+    "sustained_unapplied": 0,
+    "reconciles": true
+  },
+  "content_tallies": {
+    "kind_counts": {
+      "prohibition": 30,
+      "definition": 9,
+      "exemption": 2,
+      "penalty": 14
+    },
+    "conditions_nonempty": 49,
+    "conditions_empty": 6,
+    "debt_marker_rules": 49,
+    "formula_nonnull": 0,
+    "amount_records": 11,
+    "definition_links": 13,
+    "override_rules": 4,
+    "override_edges": 7,
+    "override_edges_encoded": 6,
+    "override_edges_external": 1,
+    "combination_theorems": 7,
+    "golden_cases": 3
+  },
+  "pre_fix_review": {
+    "rule_count": 53,
+    "rules_with_rule_specific_findings": 6,
+    "rules_without_rule_specific_findings": 47,
+    "affected_rule_ids": [
+      "CC-366-1-A",
+      "CC-368.1",
+      "CC-369",
+      "CC-375",
+      "CC-376-3-A",
+      "CC-376-3-B"
+    ],
+    "basis": "Counted the distinct rule IDs in the first blind reviewer’s rule-specific findings before corrections. Repealed sections were not counted as rules. The sectionLabel schema clarification was additive and is not counted as a substantive rule defect."
+  }
+}

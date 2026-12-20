@@ -1,0 +1,52 @@
+{
+  "run": {
+    "block": "ita-administration",
+    "role": "independent blind second reader",
+    "modelFamilyVersion": "OpenAI Codex GPT-6 Luna",
+    "date": "2026-12-13",
+    "layer": "targeted-second-reading",
+    "sourceVersion": "Income Tax Act (I-3.3), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; lims:pit-date 2026-06-18, lims:current-date 2026-10-29; English and French files available",
+    "sourceFiles": [
+      "src-data/laws-lois-xml/eng/acts/I-3.3.xml",
+      "src-data/laws-lois-xml/fra/lois/I-3.3.xml"
+    ],
+    "scope": "ITA-164-1A and ITA-164-1B; 16 fields across two changed rules; English statutory text",
+    "method": "Isolated blind second reading limited to draft rule records, statutory text, and docs/rule-shape.md.",
+    "fieldOrder": ["id/provision", "kind", "actor", "statement", "conditions", "overrides", "quote", "formula/amounts/defLinks"],
+    "verdicts": {
+      "ITA-164-1A": {
+        "id/provision": "right",
+        "kind": "right",
+        "actor": "right",
+        "statement": "wrong; corrected to state (i) and (ii) pre-assessment timing and (iii)'s limit to overpayment not refunded under (i) or (ii)",
+        "conditions": "right",
+        "overrides": "right",
+        "quote": "contestable; replaced chapeau-only quote with the verbatim subparagraph (iii) limitation",
+        "formula/amounts/defLinks": "formula and defLinks right; amount label clarified"
+      },
+      "ITA-164-1B": {
+        "id/provision": "right",
+        "kind": "right",
+        "actor": "right",
+        "statement": "right",
+        "conditions": "right",
+        "overrides": "right",
+        "quote": "right",
+        "formula/amounts/defLinks": "formula and defLinks right; amount correctly reflects the chapeau's three-year period"
+      }
+    },
+    "statutoryAnchors": [
+      "ITA 164(1) chapeau: return filed within 3 years from year-end",
+      "ITA 164(1)(a)(i)-(ii): refunds before sending notice of assessment",
+      "ITA 164(1)(a)(iii): refund after notice only to extent not refunded under (i) or (ii)",
+      "ITA 164(1)(b): written application within adjusted subsection 152(4) period"
+    ],
+    "tallies": "24 rules; 20 override edges (9 encoded, 11 unencoded); 1 definition link; 4 typed formulas; 13 golden cases and 4 worked fact-pattern theorems; no new formula, edge, definition link, or golden case from this split fix.",
+    "notChecked": [
+      "French full-text independent legal reading",
+      "case law and CRA guidance",
+      "cross-referenced provisions outside the encoded slice",
+      "versions after the pinned source snapshot"
+    ]
+  }
+}

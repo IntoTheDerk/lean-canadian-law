@@ -33,4 +33,3 @@ theorem boundary_CPP_59_2_1 : amountEq (evalExpr [("fullChildBenefit", ⟨100000
 -- CPP-59p2 (59.2): 2 cases
 theorem boundary_CPP_59p2_0 : amountEq (evalExpr [("priorPrdb", ⟨0, 1⟩), ("indexRatio", ⟨0, 1⟩)] (rule_CPP_59p2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_CPP_59p2_1 : amountEq (evalExpr [("priorPrdb", ⟨100000, 1⟩), ("indexRatio", ⟨100000, 1⟩)] (rule_CPP_59p2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000000000, 1⟩ = true := by decide
-
