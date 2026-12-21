@@ -1,0 +1,113 @@
+{
+  "run": {
+    "agentRole": "Layer 5 adversarial and bilingual EN/FR parity reviewer",
+    "modelFamilyVersion": "OpenAI Codex GPT-6 Luna",
+    "date": "2026-12-20",
+    "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, Criminal Code C-46 English/French, PIT 2026-07-18",
+    "sourceFiles": {
+      "english": {
+        "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+        "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+        "pitDate": "2026-07-18",
+        "currentDate": "2026-07-21"
+      },
+      "french": {
+        "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+        "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+        "pitDate": "2026-07-18",
+        "currentDate": "2026-07-21"
+      }
+    },
+    "packetPath": "results/cc-dangerous-offenders-rules.json",
+    "scope": "All 75 rules and all eight rule fields; English and French statutory text read for every in-scope provision. All applicable patterns from docs/error-patterns.md adversarially considered.",
+    "priorRuns": ["Google Gemini 4 Neon, Layer 4, 2026-12-20"],
+    "independentReading": "An isolated independent source reading found the same two bilingual issues. A separate quoted-evidence adjudication is recorded below.",
+    "rulesRead": 75,
+    "otherRulesResult": "No additional substantive defect was found in the other 73 rules after direct reading of their English and French statutory provisions. The 15 accounting warnings were individually treated as leads, not findings; they concern broad trigger/definition scans and did not establish a substantive omission or incorrect link on source review.",
+    "mechanicalChecks": {
+      "golden": "PASS: python3 tools/check_golden.py; every golden expectation reproduced.",
+      "counts": "PASS: python3 tools/check_counts.py; recountable counts agree.",
+      "accounting": "15 flags; individually reviewed, no further confirmed defect. Flags: CC-2-SUPERIOR-CRIMINAL-COURT; CC-753-4; CC-753.01-4; CC-753.01-6; CC-753.1-3-B; CC-753.2-3; CC-753.2-3-ONUS; CC-753.3-2; CC-753.3-2-CONSENT; CC-753.4-1; CC-754-4; CC-755-1; CC-759-1; CC-759-2; CC-759-3-A-II.",
+      "comparators": "PASS: English/French scan; 0 typed-formula rules and 0 unaccounted items. Not applicable to this prose-formula block.",
+      "boundary": "Not applicable: block has no typed formulas.",
+      "properties": "Not applicable: block has no typed formulas.",
+      "independentBlockCheck": "PASS: contributions/cc-dangerous-offenders/check.py; 75-rule rejudgment and six golden cases.",
+      "lake": "PASS: lake build CaLaw; completed successfully (278 jobs)."
+    },
+    "applicability": {
+      "jurisdiction": "Federal (Canada)",
+      "period": "The reviewed consolidation is PIT 2026-07-18, current-to 2026-07-21.",
+      "boundaryNote": "The two 752.01 rules carry a July 18, 2026 offence-date condition associated with S.C. 2026, c. 19, s. 116. This pass checked that represented condition against the block record and did not independently verify the amending Act's commencement instrument or saved-transition cases; no broader temporal applicability conclusion is made.",
+      "repealNote": "Section 756 is repealed and is not encoded as operative law."
+    }
+  },
+  "findings": [
+    {
+      "rule": "CC-753-1-B",
+      "provision": "753(1)(b)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "This is a mandatory dangerous-offender finding criterion: the text says the court shall find the offender dangerous if satisfied of the stated test."},
+        "actor": {"verdict": "ok", "reason": "The statutory subject is the court."},
+        "statement": {"verdict": "ok", "reason": "The statement records the required dangerous-offender finding; its French-text annotation correctly identifies prior sexual conduct."},
+        "conditions": {"verdict": "wrong", "reason": "The condition says ‘conduct in any sexual matter, including the offence’ but fails to carry the French temporal limit ‘conduite antérieure dans le domaine sexuel’ (s. 753(1)(b)). The shared narrower meaning requires prior sexual conduct, including the conduct involved in the offence."},
+        "amounts": {"verdict": "ok", "reason": "No amount is encoded or required by this paragraph."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override is expressed in this paragraph."},
+        "defLinks": {"verdict": "ok", "reason": "The encoded links cover the defined terms used by this condition."}
+      },
+      "bilingualEvidence": {
+        "english": "‘by his or her conduct in any sexual matter including that involved in the commission of the offence’",
+        "french": "‘sa conduite antérieure dans le domaine sexuel, y compris lors de la perpétration de l’infraction’",
+        "sharedMeaning": "Prior sexual conduct, including conduct involved in the offence.",
+        "daoustDisposition": "Use the narrower French temporal qualification; the English phrase does not exclude prior conduct.",
+        "adjudication": "The independent quoted-evidence adjudication agreed that the encoded condition is overbroad and should include ‘prior’; no further escalation is required."
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "CC-753.1-2-B-II",
+      "provision": "753.1(2)(b)(ii)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "This is one mandatory statutory risk criterion within the long-term-offender test."},
+        "actor": {"verdict": "ok", "reason": "The statutory subject is the court assessing the risk criterion."},
+        "statement": {"verdict": "ok", "reason": "The statement identifies the substantial-risk criterion; the issue is the exact causal/similarity qualification in the condition."},
+        "conditions": {"verdict": "contestable", "reason": "The encoded condition requires future harm ‘through similar offences’. English says ‘in the future through similar offences’; French says ‘à l’avenir ... de ce fait’ and also limits the predicate to ‘conduite antérieure dans le domaine sexuel’. The English-only ‘similar offences’ specificity cannot be treated as settled shared meaning from these quotations."},
+        "amounts": {"verdict": "ok", "reason": "No amount is encoded or required by this subparagraph."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override is expressed in this subparagraph."},
+        "defLinks": {"verdict": "ok", "reason": "The encoded links cover the defined terms used by this condition."}
+      },
+      "bilingualEvidence": {
+        "english": "‘in the future through similar offences’",
+        "french": "‘à l’avenir ... de ce fait’",
+        "sharedMeaning": "Future harm causally resulting from the offender’s prior sexual conduct, including conduct involved in the offence. Whether the shared meaning also requires ‘similar offences’ is not settled by the quoted texts.",
+        "daoustDisposition": "Contestable on the supplied wording; do not silently select the English-only specificity.",
+        "adjudication": "The independent quoted-evidence adjudication found that the prior-conduct point is clear but the ‘similar offences’ limitation remains contestable. The quoted evidence does not resolve it."
+      },
+      "gapCalls": [
+        {"what": "The bilingual texts do not settle whether the future harm must occur through offences similar to the offence under consideration.", "where": "Criminal Code s. 753.1(2)(b)(ii), English/French versions", "limits": ["conditions"]}
+      ],
+      "escalations": [
+        {"question": "Does the shared meaning of ‘through similar offences’ / ‘de ce fait’ require the future harm to occur through similar offences?", "readingA": {"reading": "Yes; the English expressly sets out this route.", "basis": "‘in the future through similar offences’ (EN)."}, "readingB": {"reading": "The French requires future harm resulting from prior sexual conduct but does not specify similar offences.", "basis": "‘sa conduite antérieure dans le domaine sexuel ... il est probable qu’il causera, à l’avenir ... de ce fait’ (FR)."}, "decision": "Contestable point retained. The adjudication had only the quoted evidence and could not determine whether the English specificity falls within the shared meaning."}
+      ]
+    }
+  ],
+  "patternReview": {
+    "structuralPatterns": "Patterns 1–12 were considered; they concern the structural/reference layer and do not present an in-scope defect in these rule records. Pattern 13's paired directional override omission was checked by reading each multi-part override provision in both languages; no such omission was found.",
+    "rulePatterns": "Patterns 14–16 were checked against rule kinds, saving/gate treatment, and all deeming clauses; no additional defect was found. Patterns 17–21 (formula floors, definition links, override edges, surplus links, and comparator direction) were checked; this prose-formula block has no formula-floor or comparator applicability, and source review found no additional defect.",
+    "newPattern": "No new confirmed error pattern."
+  },
+  "aggregate": {
+    "rulesReviewed": 75,
+    "confirmedWrongFields": {"conditions": 1},
+    "contestableFields": {"conditions": 1},
+    "otherDefects": 0,
+    "disagreementsWithPrior": [
+      {"rule": "CC-753-1-B", "field": "conditions", "thisRun": "wrong: French prior-conduct qualification is absent from the condition", "priorGeminiRun": "ok"},
+      {"rule": "CC-753.1-2-B-II", "field": "conditions", "thisRun": "contestable: English similar-offences specificity is not settled by the French text", "priorGeminiRun": "ok; it noted the wording difference but treated the rule as accurate"}
+    ],
+    "notChecked": ["Case law", "Guidance divergence", "Provisions outside the closure", "Versions after the pinned date"],
+    "crossStatuteIntersections": "No CBCA or provincial Securities Act intersection identified; this is a federal Criminal Code block."
+  }
+}

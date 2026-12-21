@@ -17,6 +17,7 @@ def rule_CC_696_dot_1_1 : Rule :=
     actor := "a qualifying person or someone acting on their behalf",
     statement := "A person who qualifies, or someone acting on that person's behalf, may apply to the Minister of Justice for review on the grounds of miscarriage of justice.",
     conditions := ["The person was convicted of an offence under an Act of Parliament or a regulation made under such an Act, or was found under Part XXIV to be a dangerous offender or long-term offender.", "The person has exhausted all available rights of judicial review or appeal regarding the conviction or finding."],
+    miscarriageReviewCond := some .apply,
     overrides := [],
     quote := "on the grounds of miscarriage of justice may be made to the Minister of Justice by or on behalf of a person",
     defLinks := [] }
@@ -29,6 +30,7 @@ def rule_CC_696_dot_1_2 : Rule :=
     actor := "the person making the application",
     statement := "The application must use the prescribed form, contain the prescribed information and be accompanied by any prescribed documents.",
     conditions := ["The application is made under Part XXI.1. SOR/2002-416 supplies the applicable form, information and documents."],
+    miscarriageReviewCond := some .prescribedApplication,
     overrides := [],
     quote := "must be in the form, contain the information and be accompanied by any documents prescribed by the regulations",
     defLinks := [] }
@@ -41,6 +43,7 @@ def rule_CC_696_dot_2_1 : Rule :=
     actor := "the Minister of Justice",
     statement := "On receiving a Part XXI.1 application, the Minister must review it in accordance with the regulations.",
     conditions := ["The Minister has received an application under Part XXI.1. SOR/2002-416 supplies the applicable review process."],
+    miscarriageReviewCond := some .review,
     overrides := [],
     quote := "On receipt of an application under this Part",
     defLinks := [] }
@@ -53,6 +56,7 @@ def rule_CC_696_dot_2_2 : Rule :=
     actor := "the Minister of Justice",
     statement := "For the investigation, the Minister has and may exercise the powers of a commissioner under Part I of the Inquiries Act, and the powers that may be conferred on a commissioner under section 11 of that Act.",
     conditions := ["An investigation relates to an application under Part XXI.1."],
+    miscarriageReviewCond := some .investigate,
     overrides := [],
     quote := "has and may exercise the powers of a commissioner under Part I of the Inquiries Act",
     defLinks := [] }
@@ -65,6 +69,7 @@ def rule_CC_696_dot_2_3 : Rule :=
     actor := "the Minister of Justice",
     statement := "The Minister may delegate the power to take evidence, issue subpoenas, enforce witness attendance, compel testimony and otherwise conduct the subsection (2) investigation, by written delegation to a qualified individual.",
     conditions := ["The delegation is written and is limited to the Minister's subsection 696.2(2) investigation powers.", "The delegate is a member in good standing of a provincial bar, a retired judge, or another individual who in the Minister's opinion has similar background or experience."],
+    miscarriageReviewCond := some .delegate,
     overrides := [{ kind := .notwithstanding, target := "Inquiries Act s. 11(3)", targetEncoded := false, words := "Despite subsection 11(3) of the Inquiries Act", note := "The Criminal Code's written delegation power applies despite the external provision." }],
     quote := "the Minister of Justice may delegate in writing",
     defLinks := [] }
@@ -89,6 +94,7 @@ def rule_CC_696_dot_3_2_REFER : Rule :=
     actor := "the Minister of Justice",
     statement := "The Minister may at any time refer a question relating to the application to the court of appeal for its opinion.",
     conditions := ["The Minister is dealing with an application under Part XXI.1.", "The Minister wants that court's assistance on the question."],
+    miscarriageReviewCond := some .referQuestion,
     overrides := [],
     quote := "refer to the court of appeal, for its opinion, any question in relation to an application under this Part",
     defLinks := ["CC-696.3-1"] }
@@ -101,6 +107,7 @@ def rule_CC_696_dot_3_2_OPINION : Rule :=
     actor := "the court of appeal for the province where the person was tried",
     statement := "The court of appeal must give its opinion on the question referred by the Minister.",
     conditions := ["The Minister refers a question under subsection 696.3(2) for the court's opinion."],
+    miscarriageReviewCond := some .furnishOpinion,
     overrides := [],
     quote := "the court shall furnish its opinion accordingly",
     defLinks := ["CC-696.3-1"] }
@@ -113,6 +120,7 @@ def rule_CC_696_dot_3_3_a_i : Rule :=
     actor := "the Minister of Justice",
     statement := "The Minister may direct by written order a new trial before any court the Minister considers proper, or, for a person found under Part XXIV to be a dangerous offender or long-term offender, a new hearing under that Part.",
     conditions := ["The Minister is dealing with an application under Part XXI.1.", "The Minister is satisfied that there is a reasonable basis to conclude that a miscarriage of justice likely occurred.", "A Part XXIV dangerous offender or long-term offender finding is required only for a direction ordering a new hearing under that Part."],
+    miscarriageReviewCond := some .directTrialOrHearing,
     overrides := [],
     quote := "direct, by order in writing, a new trial before any court that the Minister thinks proper",
     defLinks := [] }
@@ -125,6 +133,7 @@ def rule_CC_696_dot_3_3_a_ii : Rule :=
     actor := "the Minister of Justice",
     statement := "At any time, the Minister may refer the matter to the court of appeal to hear and determine as if it were an appeal by the convicted person or the person found under Part XXIV to be a dangerous offender or long-term offender.",
     conditions := ["The Minister is dealing with an application under Part XXI.1.", "The Minister is satisfied that there is a reasonable basis to conclude that a miscarriage of justice likely occurred."],
+    miscarriageReviewCond := some .appealReferral,
     overrides := [{ kind := .deeming, target := "appeal by the person concerned", targetEncoded := false, words := "as if it were an appeal", note := "On referral, the court hears and determines the matter under the statutory as-if treatment." }],
     quote := "refer the matter at any time to the court of appeal for hearing and determination by that court",
     defLinks := ["CC-696.3-1"] }
@@ -137,6 +146,7 @@ def rule_CC_696_dot_3_3_b : Rule :=
     actor := "the Minister of Justice",
     statement := "The Minister may dismiss the Part XXI.1 application.",
     conditions := ["The Minister is dealing with an application under Part XXI.1."],
+    miscarriageReviewCond := some .dismiss,
     overrides := [],
     quote := "dismiss the application",
     defLinks := [] }
@@ -149,6 +159,7 @@ def rule_CC_696_dot_3_4 : Rule :=
     actor := "a person seeking to appeal the Minister's decision",
     statement := "A Ministerial decision under subsection 696.3(3) is final and cannot be appealed. This record leaves judicial review outside its scope.",
     conditions := ["The decision was made under subsection 696.3(3)."],
+    miscarriageReviewCond := some .finalDecision,
     overrides := [],
     quote := "is final and is not subject to appeal",
     defLinks := [] }
@@ -161,6 +172,7 @@ def rule_CC_696_dot_4 : Rule :=
     actor := "the Minister of Justice",
     statement := "In deciding the application under subsection 696.3(3), the Minister must consider all matters the Minister considers relevant, including new significant matters, the relevance and reliability of the information, and the extraordinary character and purpose of the review.",
     conditions := ["When making a subsection 696.3(3) decision, consider whether new matters of significance support the application and were not considered by the courts or previously considered by the Minister on an application concerning the same conviction or Part XXIV finding.", "Consider the relevance and reliability of information presented in connection with the application.", "Consider that the application does not serve as a further appeal and the available remedy is extraordinary."],
+    miscarriageReviewCond := some .considerFactors,
     overrides := [],
     quote := "shall take into account all matters that the Minister considers relevant",
     defLinks := [] }
@@ -173,6 +185,7 @@ def rule_CC_696_dot_5 : Rule :=
     actor := "the Minister of Justice",
     statement := "The Minister must submit to Parliament an annual report concerning Part XXI.1 applications within six months after the end of each financial year.",
     conditions := ["Submit the report within six months after the end of each financial year."],
+    miscarriageReviewCond := some .annualReportTimely,
     overrides := [],
     quote := "within six months after the end of each financial year submit an annual report to Parliament",
     defLinks := [] }
@@ -234,5 +247,19 @@ theorem golden_report_regulation : rule_CC_696_dot_6_c.kind = .power := by decid
 theorem golden_exhausted_rights : "The person has exhausted all available rights of judicial review or appeal regarding the conviction or finding." ∈ rule_CC_696_dot_1_1.conditions := by decide
 theorem golden_likely_miscarriage : "The Minister is satisfied that there is a reasonable basis to conclude that a miscarriage of justice likely occurred." ∈ rule_CC_696_dot_3_3_a_i.conditions := by decide
 theorem golden_six_month_report : "Submit the report within six months after the end of each financial year." ∈ rule_CC_696_dot_5.conditions := by decide
+
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.miscarriageReviewCond.isSome == !r.conditions.isEmpty) = true := by decide
+
+theorem lift_application_exhaustion :
+    MiscarriageReviewCond.eval { qualifyingFinding := some .federalConviction } .apply = false ∧
+    MiscarriageReviewCond.eval
+      { qualifyingFinding := some .federalConviction, reviewAndAppealRightsExhausted := true }
+      .apply = true := by decide
+
+theorem lift_report_deadline_boundary :
+    MiscarriageReviewCond.eval { annualReportDates := some ⟨100, 281, 281⟩ } .annualReportTimely = true ∧
+    MiscarriageReviewCond.eval { annualReportDates := some ⟨100, 281, 282⟩ } .annualReportTimely = false ∧
+    MiscarriageReviewCond.eval {} .annualReportTimely = false := by decide
 
 end CaLaw.Rules.MiscarriagesOfJustice

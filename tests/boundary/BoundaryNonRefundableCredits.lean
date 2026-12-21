@@ -89,7 +89,7 @@ theorem boundary_ITA_118_06_2_0 : amountEq (evalExpr [] (rule_ITA_118_06_2.formu
 -- ITA-118.07-2 (118.07(2)): 1 cases
 theorem boundary_ITA_118_07_2_0 : amountEq (evalExpr [] (rule_ITA_118_07_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨840, 1⟩ = true := by decide
 
--- ITA-118.2-1 (118.2(1)): 20 cases
+-- ITA-118.2-1 (118.2(1)): 32 cases
 theorem boundary_ITA_118_2_1_0 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨0, 1⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_118_2_1_1 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨118130, 1⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1641129, 50⟩ = true := by decide
 theorem boundary_ITA_118_2_1_2 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨0, 1⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨82691, 5⟩ = true := by decide
@@ -105,15 +105,33 @@ theorem boundary_ITA_118_2_1_11 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("
 theorem boundary_ITA_118_2_1_12 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨1, 1⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨82690979, 5000⟩ = true := by decide
 theorem boundary_ITA_118_2_1_13 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨1, 1⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨82690979, 5000⟩ = true := by decide
 theorem boundary_ITA_118_2_1_14 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨1, 1⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨165381979, 5000⟩ = true := by decide
-theorem boundary_ITA_118_2_1_15 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨118130, 1⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨814219, 50⟩ = true := by decide
-theorem boundary_ITA_118_2_1_16 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨0, 1⟩), ("medDep", ⟨1, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨7, 50⟩ = true := by decide
-theorem boundary_ITA_118_2_1_17 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨118130, 1⟩), ("medDep", ⟨1, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_118_2_1_18 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨0, 1⟩), ("medDep", ⟨1, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨826917, 50⟩ = true := by decide
-theorem boundary_ITA_118_2_1_19 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨118130, 1⟩), ("medDep", ⟨1, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨407113, 25⟩ = true := by decide
+theorem boundary_ITA_118_2_1_15 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨181297, 3⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_1_16 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨181297, 3⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨81421921, 5000⟩ = true := by decide
+theorem boundary_ITA_118_2_1_17 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨181297, 3⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨81421921, 5000⟩ = true := by decide
+theorem boundary_ITA_118_2_1_18 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨181297, 3⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨164112921, 5000⟩ = true := by decide
+theorem boundary_ITA_118_2_1_19 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨181300, 3⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_1_20 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨181300, 3⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨814219, 50⟩ = true := by decide
+theorem boundary_ITA_118_2_1_21 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨181300, 3⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨814219, 50⟩ = true := by decide
+theorem boundary_ITA_118_2_1_22 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨181300, 3⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1641129, 50⟩ = true := by decide
+theorem boundary_ITA_118_2_1_23 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨181303, 3⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_1_24 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨181303, 3⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨814219, 50⟩ = true := by decide
+theorem boundary_ITA_118_2_1_25 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨181303, 3⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨814219, 50⟩ = true := by decide
+theorem boundary_ITA_118_2_1_26 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨181303, 3⟩), ("medDep", ⟨118130, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1641129, 50⟩ = true := by decide
+theorem boundary_ITA_118_2_1_27 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨118130, 1⟩), ("medDep", ⟨0, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨814219, 50⟩ = true := by decide
+theorem boundary_ITA_118_2_1_28 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨0, 1⟩), ("medDep", ⟨1, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨7, 50⟩ = true := by decide
+theorem boundary_ITA_118_2_1_29 : amountEq (evalExpr [("medExp", ⟨0, 1⟩), ("inc", ⟨118130, 1⟩), ("medDep", ⟨1, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_1_30 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨0, 1⟩), ("medDep", ⟨1, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨826917, 50⟩ = true := by decide
+theorem boundary_ITA_118_2_1_31 : amountEq (evalExpr [("medExp", ⟨118130, 1⟩), ("inc", ⟨118130, 1⟩), ("medDep", ⟨1, 1⟩)] (rule_ITA_118_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨407113, 25⟩ = true := by decide
 
--- ITA-118.2-1-F (118.2(1)): 2 cases
+-- ITA-118.2-1-F (118.2(1)): 8 cases
 theorem boundary_ITA_118_2_1_F_0 : amountEq (evalExpr [("depMedExp", ⟨0, 1⟩), ("depMedInc", ⟨0, 1⟩)] (rule_ITA_118_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_118_2_1_F_1 : amountEq (evalExpr [("depMedExp", ⟨118130, 1⟩), ("depMedInc", ⟨118130, 1⟩)] (rule_ITA_118_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨116317, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_1_F_2 : amountEq (evalExpr [("depMedExp", ⟨0, 1⟩), ("depMedInc", ⟨181297, 3⟩)] (rule_ITA_118_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_1_F_3 : amountEq (evalExpr [("depMedExp", ⟨118130, 1⟩), ("depMedInc", ⟨181297, 3⟩)] (rule_ITA_118_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨11631703, 100⟩ = true := by decide
+theorem boundary_ITA_118_2_1_F_4 : amountEq (evalExpr [("depMedExp", ⟨0, 1⟩), ("depMedInc", ⟨181300, 3⟩)] (rule_ITA_118_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_1_F_5 : amountEq (evalExpr [("depMedExp", ⟨118130, 1⟩), ("depMedInc", ⟨181300, 3⟩)] (rule_ITA_118_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨116317, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_1_F_6 : amountEq (evalExpr [("depMedExp", ⟨0, 1⟩), ("depMedInc", ⟨181303, 3⟩)] (rule_ITA_118_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_1_F_7 : amountEq (evalExpr [("depMedExp", ⟨118130, 1⟩), ("depMedInc", ⟨181303, 3⟩)] (rule_ITA_118_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨116317, 1⟩ = true := by decide
 
 -- ITA-118.2-2-B1 (118.2(2)(b.1)): 5 cases
 theorem boundary_ITA_118_2_2_B1_0 : amountEq (evalExpr [("attCare", ⟨0, 1⟩)] (rule_ITA_118_2_2_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
@@ -136,9 +154,10 @@ theorem boundary_ITA_118_2_2_L5_2 : amountEq (evalExpr [("movingExp", ⟨1999, 1
 theorem boundary_ITA_118_2_2_L5_3 : amountEq (evalExpr [("movingExp", ⟨2000, 1⟩)] (rule_ITA_118_2_2_L5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨2000, 1⟩ = true := by decide
 theorem boundary_ITA_118_2_2_L5_4 : amountEq (evalExpr [("movingExp", ⟨2001, 1⟩)] (rule_ITA_118_2_2_L5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨2000, 1⟩ = true := by decide
 
--- ITA-118.2-2-L7 (118.2(2)(l.7)): 2 cases
+-- ITA-118.2-2-L7 (118.2(2)(l.7)): 3 cases
 theorem boundary_ITA_118_2_2_L7_0 : amountEq (evalExpr [("vanCost", ⟨0, 1⟩), ("vanM", ⟨0, 1⟩)] (rule_ITA_118_2_2_L7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_118_2_2_L7_1 : amountEq (evalExpr [("vanCost", ⟨150000, 1⟩), ("vanM", ⟨150000, 1⟩)] (rule_ITA_118_2_2_L7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_118_2_2_L7_2 : amountEq (evalExpr [("vanCost", ⟨150000, 1⟩), ("vanM", ⟨0, 1⟩)] (rule_ITA_118_2_2_L7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨5000, 1⟩ = true := by decide
 
 -- ITA-118.3-1 (118.3(1)): 1 cases
 theorem boundary_ITA_118_3_1_0 : amountEq (evalExpr [] (rule_ITA_118_3_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨840, 1⟩ = true := by decide

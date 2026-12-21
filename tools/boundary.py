@@ -20,7 +20,10 @@ so the points exist whether or not anyone thought of them:
   - every variable also takes 0 and a rich value (all thresholds
     cleared at once) on the other baseline, so a dropped floor
     deep in the phase-out is exercised;
-  - the all-zero and all-rich environments themselves.
+  - the all-zero and all-rich environments themselves. If those
+    are the only cases, also try setting one variable to zero
+    at a time in the rich environment. Keep a mixed case only
+    if it distinguishes a previously undetected mutation.
 
 Each point is tested twice, once with the other variables at
 zero and once with them rich (one variable at a time). Expected
@@ -300,6 +303,23 @@ def generate(rules, module):
                         add_case(e1)
                         add_case(e2)
         walk(f, sum_points)
+
+        # With only the two uniform baselines, a difference of
+        # variables is always zero and can hide a binding cap.
+        # Finish selecting cases before scoring any comparator.
+        if len(cases) == 2 and len(vs) > 1:
+            for path, _, _ in nodes:
+                for kind in ("flip", "shift"):
+                    mutant = apply_mutation(f, path, kind)
+                    if mutant is None or any(
+                            evaluate(mutant, e) != evaluate(f, e) for e in cases):
+                        continue
+                    for v in vs:
+                        env = dict(rich_env)
+                        env[v] = Fraction(0)
+                        if evaluate(mutant, env) != evaluate(f, env):
+                            add_case(env)
+                            break
 
         # discrimination: each comparator node, flipped and
         # shifted. A mutation no generated case discriminates is

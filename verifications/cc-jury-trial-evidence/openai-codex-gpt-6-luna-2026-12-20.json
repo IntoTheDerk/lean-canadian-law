@@ -1,0 +1,87 @@
+{
+  "reviewer": {
+    "role": "Layer 5 adversarial bilingual EN/FR parity reviewer",
+    "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+    "date": "2026-12-20",
+    "sourceVersion": "Justice Canada paired Criminal Code XML, laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN/FR point-in-time 2026-07-18"
+  },
+  "reviewedExportSha256": "a65bf7b3a732922d83add1abc8dce61e48ee02977d5ecb331b913815ac0dec3d",
+  "sourceHashes": {
+    "EN": "70ba9fd981b10c85c32029cae10b58e31c4c6b49db955830d0bb6d8c6f2b58ec",
+    "FR": "cd9f2a46ac2598074dfba860d1209647861248c50cddb4cde70341211f43ede7"
+  },
+  "scope": "All 40 encoded rules and all eight required fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), with paired-text checks for every scoped provision and linked definition. Formula fields are not applicable because this block has no typed formulas.",
+  "fieldVerdicts": {
+    "rulesReviewed": 40,
+    "fieldsReviewed": 320,
+    "ok": 279,
+    "contestable": 1,
+    "wrong": 0,
+    "missing": 0,
+    "notApplicable": 40
+  },
+  "findings": [
+    {
+      "rule": "CC-656",
+      "field": "kind",
+      "verdict": "contestable",
+      "reason": "The provision creates a rebuttable evidentiary presumption but the nine-kind guide has no presumption kind. The current `definition` classification is retained only as a disclosed taxonomy limitation, without asserting that the presumption is a definition. English says “is presumed, in the absence of evidence raising a reasonable doubt to the contrary”; French says “elle est réputée, en l’absence de preuve contraire soulevant un doute raisonnable.”"
+    }
+  ],
+  "adjudication": [
+    {
+      "rule": "CC-656",
+      "field": "overrides",
+      "question": "Does s. 656 require a deeming override edge?",
+      "readingA": {
+        "conclusion": "Add a deeming edge.",
+        "basis": "French says “elle est réputée ... les avoir volés ou possédés illégalement”; English says the person “is presumed ... to have stolen or unlawfully possessed” the mineral. The French deemed wording could be read as directing that the person be treated as having stolen or unlawfully possessed it."
+      },
+      "readingB": {
+        "conclusion": "No deeming edge; this is a rebuttable evidentiary presumption.",
+        "basis": "Both versions expressly qualify the consequence by absence of contrary evidence raising a reasonable doubt. Rule-shape defines a deeming edge as directing that one thing be treated as another, while the text here states an evidentiary presumption and identifies no provision target being overridden."
+      },
+      "decision": "No edge. The evidence better supports the rebuttable-presumption characterization in both languages. The French “est réputée” makes the alternative plausible, so the distinction is recorded as an adjudicated, moderate-confidence point rather than treated as mechanically settled.",
+      "adjudicator": {
+        "role": "Isolated fresh second-reading adjudicator",
+        "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+        "date": "2026-12-20",
+        "basisLimit": "Saw only the draft rule, paired s. 656 text, and docs/rule-shape.md; did not see prior verdicts."
+      }
+    }
+  ],
+  "priorDisagreements": [
+    {
+      "rule": "CC-656",
+      "field": "overrides",
+      "priorReadings": "Google Gemini's full review called the empty override list wrong and proposed a deeming edge; its final disposition retained no edge because the provision is a rebuttable evidentiary presumption. The prior Codex final reading reported no sustained override finding but left the kind unresolved.",
+      "resolution": "Adjudicated no edge for the reasons and quoted bilingual evidence above."
+    }
+  ],
+  "patternAudit": {
+    "library": "docs/error-patterns.md",
+    "checkedThrough": "Pattern 106, including entries whose headings repeat or have out-of-sequence numbers.",
+    "outcome": "Patterns 1-12 concern structural extraction and are outside this rules-layer block review; all rule-layer patterns were checked against the 40-rule export and paired sources. No additional sustained defect was found. Pattern 25 was actively tested: all noticed English/French differences are expressly recorded in affected statements/conditions, with no unilateral-language legal effect selected. The known s. 656 taxonomy limitation is recorded above."
+  },
+  "mechanicalChecks": {
+    "generator": "tools/rules_cc-jury-trial-evidence.py: 40 rules; paired designation, quote, override-word, and section checks pass.",
+    "golden": "tools/check_golden.py: passed.",
+    "counts": "tools/check_counts.py: passed.",
+    "accounting": "tools/accounting.py: 7 unaccounted T1 items, all phrases “in the absence of”; reviewed against each paired provision and determined not to be override/deeming instructions. They express rebuttal conditions (ss. 656, 657.1(1), 657.2(1)-(2), 657.4(1)) or evidentiary admissibility/eligibility boundaries (ss. 658(4)-(5)).",
+    "comparators": "0 formula rules; 0 unaccounted items; not applicable to this prose-only block.",
+    "boundary": "0 theorems over 0 formula rules; not applicable to this prose-only block.",
+    "lean": "Targeted lake env lean was started through the LeanLawBar shim but the shim remained queued for its single build slot and the check was stopped before completion. No clean Lean result is claimed."
+  },
+  "gapCalls": [
+    "Legal effect of the s. 657.1(2)(c.1) English/French alternatives remains reserved in the rule; this run recorded the wording but did not resolve it.",
+    "A dedicated RuleKind for rebuttable evidentiary presumptions remains a taxonomy decision outside this verification."
+  ],
+  "escalations": [],
+  "guidanceNotes": [],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ]
+}

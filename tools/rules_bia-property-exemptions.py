@@ -773,12 +773,15 @@ DATA += [
       "approval, the court may not postpone the right for more than six "
       "months from that date unless interest more than six months in "
       "arrears is paid and other defaults of more than six months are "
-      "cured, and then only while none remains so, and in no case beyond "
-      "the date the secured debt becomes payable.",
+      "cured, and then only so long as no instalment of interest remains "
+      "in arrears or defaults remain uncured for more than six months, "
+      "and in no case beyond the date the secured debt becomes payable.",
       ["The debt does not become due until more than six months after "
        "approval or deemed approval",
-       "Longer postponement only if interest arrears and defaults of more "
-       "than six months are paid or cured, and only while none recurs",
+       "After the qualifying arrears and defaults are cured, continued "
+       "postponement is permitted only while no interest instalment remains "
+       "in arrears and no other default remains uncured for more than six "
+       "months",
        "Never beyond the date the secured debt becomes payable"],
       "unless all instalments of interest that are more than six months in "
       "arrears are paid and all other defaults of more than six months "
@@ -1490,19 +1493,22 @@ DATA += [
 # ---------------- s. 81.1: unpaid supplier's right to repossess ----------------
 DATA += [
     R("BIA-81.1-1", "81.1(1)", "81.1", "permission", "supplier",
-      "An unpaid supplier who sold and delivered goods for use in the "
-      "purchaser's business may have access to and repossess them at its "
-      "own expense, and the purchaser, trustee or receiver must release "
+      "An unpaid supplier who sold goods for use in relation to the "
+      "purchaser's business and delivered them to the purchaser or to the "
+      "purchaser's agent or mandatary may have access to and repossess them "
+      "at its own expense, and the purchaser, trustee or receiver, or the "
+      "purchaser's agent or mandatary, as the case may be, must release "
       "them, if (a) a written demand in the prescribed form is presented "
       "within 15 days after the purchaser became bankrupt or subject to a "
       "receivership, (b) the goods were delivered within 30 days before "
       "that day, (c) when the demand is presented the goods are in the "
       "possession of the purchaser, trustee or receiver, identifiable, in "
-      "the same state, not resold and not under an agreement for sale at "
-      "arm's length, and (d) the balance owing is not paid forthwith after "
-      "the demand." + PRESC,
-      ["Goods sold and delivered for use in the purchaser's business and "
-       "not fully paid for",
+      "the same state, not resold at arm's length and not under an agreement "
+      "for sale at arm's length, and (d) the balance owing is not paid "
+      "forthwith after the demand." + PRESC,
+      ["Goods sold for use in relation to the purchaser's business, "
+       "delivered to the purchaser or to the purchaser's agent or mandatary, "
+       "and not fully paid for",
        "(a) Written demand in the prescribed form within 15 days after the "
        "purchaser became bankrupt or subject to a receivership",
        "(b) Goods delivered within 30 days before that day",

@@ -754,13 +754,13 @@ DATA = [
       "of a bankrupt may be exercised concurrently."),
 
     # ---------------- s. 172.1 ----------------
-    R("BIA-172.1-1", "172.1(1)", "172.1", "applicationGate", "the Act",
-      "Section 172.1 governs the discharge of a bankrupt who has $200,000 or "
-      "more of personal income tax debt that is 75% or more of the "
-      "bankrupt's total unsecured proven claims: the discharge hearing may "
-      "not be held before the periods in paragraphs (a) to (c). Both "
-      "thresholds are inclusive; they are tests, not computations, and are "
-      "carried in conditions and amounts.",
+    R("BIA-172.1-1", "172.1(1)", "172.1", "prohibition", "the court",
+      "For a bankrupt who has $200,000 or more of personal income tax debt "
+      "that is 75% or more of the bankrupt's total unsecured proven claims, "
+      "the hearing of an application for a discharge may not be held before "
+      "the expiry of the periods in paragraphs (a) to (c). Both thresholds "
+      "are inclusive; they are tests, not computations, and are carried in "
+      "conditions and amounts.",
       ["Personal income tax debt of $200,000 or more",
        "Personal income tax debt of 75% or more of the bankrupt's total "
        "unsecured proven claims",
@@ -1317,29 +1317,31 @@ DATA = [
       "any debt for interest owed in relation to an amount referred to in "
       "any of paragraphs (a) to (g.1)."),
     R("BIA-178-1.1", "178(1.1)", "178", "power", "the court",
-      "More than five years after a bankrupt with a student or apprentice "
-      "loan debt ceases to be a student or eligible apprentice, the court "
+      "For a debt referred to in paragraph 178(1)(g) or (g.1), the court "
       "may, on application, order that subsection 178(1) does not apply to "
-      "the debt, if satisfied that the bankrupt has acted in good faith in "
-      "connection with the debt and has and will continue to experience "
-      "financial difficulty to the extent of being unable to pay it. The "
-      "student and apprentice loan statutes are not encoded.",
-      ["At any time after five years after the bankrupt ceases to be a full- "
-       "or part-time student or an eligible apprentice",
+      "the debt if satisfied that the bankrupt has acted in good faith in "
+      "connection with the bankrupt's liabilities under the debt and has and "
+      "will continue to experience financial difficulty such that the "
+      "bankrupt will be unable to pay the debt. The applicable student or "
+      "apprentice loan statutes are not encoded.",
+      ["The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). "
+       "EN: At any time after five years after the day on which the bankrupt "
+       "ceases to be a full- or part-time student or eligible apprentice under "
+       "the applicable Act or enactment. FR: The bankrupt has ceased to be a "
+       "full- or part-time student or eligible apprentice under the applicable "
+       "law for at least five years; the EN and FR time-threshold wording differs.",
        "On application",
-       "(a) the bankrupt has acted in good faith in connection with the "
-       "bankrupt's liabilities under the debt; and",
+       "The court is satisfied that (a) the bankrupt has acted in good faith "
+       "in connection with the bankrupt's liabilities under the debt; and "
        "(b) the bankrupt has and will continue to experience financial "
        "difficulty to such an extent that the bankrupt will be unable to pay "
-       "the debt"],
+       "the debt."],
       "the court may, on application, order that subsection (1) does not "
       "apply to the debt if the court is satisfied that",
-      [E("exception", "178(1)(g)",
+      [E("exception", "178(1)",
          "order that subsection (1) does not apply to the debt",
-         "The order lifts the non-release for a student or apprentice loan "
-         "debt."),
-       E("exception", "178(1)(g.1)",
-         "order that subsection (1) does not apply to the debt")],
+         "The order lifts the subsection 178(1) non-release prohibition for "
+         "a student or apprentice loan debt under (g) or (g.1).")],
       amounts=[("period after ceasing to be a student or apprentice (years)",
                 5, 1)]),
     R("BIA-178-2", "178(2)", "178", "exemption", "a discharged bankrupt",
@@ -1370,8 +1372,7 @@ COMBOS = [
     ("BIA-173-2", "173(1)(c)", "exception"),
     ("BIA-171-4", "171(3)", "notwithstanding"),
     ("BIA-178-2", "178(1)", "subjectTo"),
-    ("BIA-178-1.1", "178(1)(g)", "exception"),
-    ("BIA-178-1.1", "178(1)(g.1)", "exception"),
+    ("BIA-178-1.1", "178(1)", "exception"),
     ("BIA-168.1-6", "178(1)", "exception"),
     ("BIA-168.2-2", "170.1(1)", "exception"),
 ]

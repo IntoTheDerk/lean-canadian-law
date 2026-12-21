@@ -419,6 +419,186 @@ def check():
             raise ValueError(f"Unresolved definition link for {item['id']}")
 
 
+GENERAL_LIFT = {
+    "1": "layInformation",
+    "1-a": "injuryOrDamageFear",
+    "1-b": "section1621Fear",
+    "2": "receiveInformation",
+    "3": "recognizance",
+    "3.01": "committal",
+    "3.02": "optionalCondition",
+    "3.02-a": "optionalCondition",
+    "3.02-b": "sampleOnDemand",
+    "3.02-c": "sampleAtIntervals",
+    "3.1": "considerPossessionProhibition",
+    "3.1-ADD-CONDITION": "addPossessionProhibition",
+    "3.11": "specifySurrender",
+    "3.11-a": "specifySurrender",
+    "3.11-b": "specifySurrender",
+    "3.12": "recordReasonsForOmission",
+    "3.2": "considerProtectiveConditions",
+    "3.2-a": "locationCondition",
+    "3.2-b": "contactCondition",
+    "4": "form23Warrant",
+    "4.1": "varyCondition",
+    "5": "proceeding",
+}
+
+INTIMIDATION_OR_ORGANIZED_CRIME_LIFT = {
+    "1": "layInformation",
+    "2": "receiveInformation",
+    "3": "recognizance",
+    "3.1": "extendedRecognizance",
+    "4": "committal",
+    "4.1": "optionalCondition",
+    "4.1-a": "optionalCondition",
+    "4.1-b": "electronicMonitoring",
+    "4.1-c": "optionalCondition",
+    "4.1-d": "optionalCondition",
+    "4.1-e": "optionalCondition",
+    "4.1-f": "sampleOnDemand",
+    "4.1-g": "sampleAtIntervals",
+    "5": "considerPossessionProhibition",
+    "5-ADD-CONDITION": "addPossessionProhibition",
+    "5.1": "specifySurrender",
+    "5.2": "recordReasonsForOmission",
+    "6": "varyCondition",
+    "7": "appliesToRecognizance",
+    "8-AG": "proceeding",
+}
+
+LIFTED = {
+    **{f"CC-810-{suffix}": ("general", cond) for suffix, cond in GENERAL_LIFT.items()},
+    **{f"CC-810.01-{suffix}": ("intimidationOrOrganizedCrime", cond)
+       for suffix, cond in INTIMIDATION_OR_ORGANIZED_CRIME_LIFT.items()},
+}
+
+
+GENERAL = "general"
+SPECIAL = "intimidationOrOrganizedCrime"
+HEARING = "partiesAppearedAtHearing := true, adjudicatorSatisfiedOfReasonableGrounds := true"
+SETTING = "settingRecognizanceConditions := true"
+REASONABLE = f"{SETTING}, proposedConditionReasonable := true"
+GENERAL_OPTIONAL = f"{REASONABLE}, desirableForGoodConduct := true"
+SPECIAL_OPTIONAL = f"{REASONABLE}, desirableToPreventOffenceUnder81001 := true"
+ENTRY = "recognizanceOrdered := true, failedOrRefusedToEnter := true"
+COMMITTAL = f"{ENTRY}, codeCommittalRouteApplies := true"
+FRAMING = "framingRecognizanceOrder := true"
+MADE = "recognizanceMade := true"
+ABSTENTION = "abstentionConditionApplies := true"
+FEAR_81001 = "reasonablyFearedOffenceUnder81001 := some .criminalOrganization"
+
+WITNESSES = (
+    (GENERAL, "layInformation", "reasonableFearOfSection1621Offence := true", ""),
+    (SPECIAL, "layInformation", f"{FEAR_81001}, attorneyGeneralUnder81001Consents := true", FEAR_81001),
+    (GENERAL, "injuryOrDamageFear", "reasonableFearOfSpecifiedInjuryOrPropertyDamage := true",
+     "reasonableFearOfSection1621Offence := true"),
+    (GENERAL, "section1621Fear", "reasonableFearOfSection1621Offence := true",
+     "reasonableFearOfSpecifiedInjuryOrPropertyDamage := true"),
+    (GENERAL, "receiveInformation", "informationReceived := true", ""),
+    (SPECIAL, "receiveInformation", "informationReceived := true", ""),
+    (GENERAL, "recognizance", HEARING, "adjudicatorSatisfiedOfReasonableGrounds := true"),
+    (SPECIAL, "recognizance", HEARING, "partiesAppearedAtHearing := true"),
+    (SPECIAL, "extendedRecognizance", f"{HEARING}, priorConvictionUnder81001Found := some .intimidation", HEARING),
+    (GENERAL, "committal", COMMITTAL, ENTRY),
+    (SPECIAL, "committal", COMMITTAL, ENTRY),
+    (GENERAL, "optionalCondition", GENERAL_OPTIONAL, SPECIAL_OPTIONAL),
+    (SPECIAL, "optionalCondition", SPECIAL_OPTIONAL, GENERAL_OPTIONAL),
+    (GENERAL, "sampleOnDemand",
+     f"{GENERAL_OPTIONAL}, {ABSTENTION}, authorizedDemanderHasReasonableGroundsOfBreach := true",
+     f"{GENERAL_OPTIONAL}, {ABSTENTION}, lawfulForm51IntervalNoticeServed := true"),
+    (SPECIAL, "sampleOnDemand",
+     f"{SPECIAL_OPTIONAL}, {ABSTENTION}, authorizedDemanderHasReasonableGroundsOfBreach := true",
+     f"{SPECIAL_OPTIONAL}, {ABSTENTION}"),
+    (GENERAL, "sampleAtIntervals",
+     f"{GENERAL_OPTIONAL}, {ABSTENTION}, lawfulForm51IntervalNoticeServed := true",
+     f"{GENERAL_OPTIONAL}, {ABSTENTION}, authorizedDemanderHasReasonableGroundsOfBreach := true"),
+    (SPECIAL, "sampleAtIntervals",
+     f"{SPECIAL_OPTIONAL}, {ABSTENTION}, lawfulForm51IntervalNoticeServed := true",
+     f"{SPECIAL_OPTIONAL}, lawfulForm51IntervalNoticeServed := true"),
+    (SPECIAL, "electronicMonitoring",
+     f"{SPECIAL_OPTIONAL}, attorneyGeneralUnder81001RequestsMonitoring := true",
+     f"{SPECIAL_OPTIONAL}, attorneyGeneralUnder81001Consents := true"),
+    (GENERAL, "considerPossessionProhibition", FRAMING, ""),
+    (SPECIAL, "considerPossessionProhibition", FRAMING, ""),
+    (GENERAL, "addPossessionProhibition", f"{FRAMING}, possessionProhibitionDesirableForSafety := true", FRAMING),
+    (SPECIAL, "addPossessionProhibition", f"{FRAMING}, possessionProhibitionDesirableForSafety := true", FRAMING),
+    (GENERAL, "specifySurrender", "possessionProhibitionDisposition := some true", ""),
+    (SPECIAL, "specifySurrender", "possessionProhibitionDisposition := some true", ""),
+    (GENERAL, "recordReasonsForOmission", f"{MADE}, possessionProhibitionDisposition := some false", MADE),
+    (SPECIAL, "recordReasonsForOmission", f"{MADE}, possessionProhibitionDisposition := some false", MADE),
+    (GENERAL, "considerProtectiveConditions", FRAMING, ""),
+    (GENERAL, "locationCondition", "consideringLocationConditionUnder810 := true",
+     "consideringContactConditionUnder810 := true"),
+    (GENERAL, "contactCondition", "consideringContactConditionUnder810 := true",
+     "consideringLocationConditionUnder810 := true"),
+    (GENERAL, "form23Warrant", "warrantForNonEntryOfSubsection810_3Recognizance := true", ENTRY),
+    (GENERAL, "varyCondition", "applicantToVaryFixedCondition := some .defendant",
+     "applicantToVaryFixedCondition := some .attorneyGeneralUnder81001"),
+    (SPECIAL, "varyCondition", "applicantToVaryFixedCondition := some .attorneyGeneralUnder81001", ""),
+    (SPECIAL, "appliesToRecognizance", MADE, ""),
+)
+
+
+def lift_witnesses():
+    lines = [
+        "",
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.generalPeaceBondCond.isSome == !r.conditions.isEmpty) = true := by decide",
+    ]
+    for section, gate, positive, negative in WITNESSES:
+        for label, facts, expected in (("applies", positive, "true"), ("blocked", negative, "false")):
+            record = f"provisionRoute := .{section}"
+            if facts:
+                record += f", {facts}"
+            lines.extend([
+                "",
+                f"theorem lift_{section}_{gate}_{label} :",
+                f"    GeneralPeaceBondCond.eval {{ {record} }} .{section} .{gate} = {expected} := by decide",
+            ])
+    lines.extend([
+        "",
+        "theorem lift_proceedings_are_section_specific :",
+        "    GeneralPeaceBondCond.eval { provisionRoute := .general } .general .proceeding = true ∧",
+        "    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime }",
+        "      .intimidationOrOrganizedCrime .proceeding = true ∧",
+        "    GeneralPeaceBondCond.eval { provisionRoute := .general }",
+        "      .intimidationOrOrganizedCrime .proceeding = false ∧",
+        "    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime }",
+        "      .general .proceeding = false := by decide",
+        "",
+        "theorem lift_optional_conditions_require_reasonableness :",
+        "    GeneralPeaceBondCond.eval",
+        f"      {{ provisionRoute := .general, {SETTING}, desirableForGoodConduct := true }}",
+        "      .general .optionalCondition = false ∧",
+        "    GeneralPeaceBondCond.eval",
+        f"      {{ provisionRoute := .intimidationOrOrganizedCrime, {SETTING},",
+        "        desirableToPreventOffenceUnder81001 := true, attorneyGeneralUnder81001RequestsMonitoring := true }",
+        "      .intimidationOrOrganizedCrime .electronicMonitoring = false := by decide",
+        "",
+        "theorem lift_recognizance_ceilings :",
+        "    GeneralPeaceBondCase.recognizanceMaximumMonths",
+        f"      {{ provisionRoute := .general, {HEARING} }} = some 12 ∧",
+        "    GeneralPeaceBondCase.recognizanceMaximumMonths",
+        f"      {{ provisionRoute := .intimidationOrOrganizedCrime, {HEARING} }} = some 12 ∧",
+        "    GeneralPeaceBondCase.recognizanceMaximumMonths",
+        f"      {{ provisionRoute := .intimidationOrOrganizedCrime, {HEARING},",
+        "        priorConvictionUnder81001Found := some .intimidation } = some 24 ∧",
+        "    GeneralPeaceBondCase.recognizanceMaximumMonths",
+        "      { provisionRoute := .intimidationOrOrganizedCrime,",
+        "        priorConvictionUnder81001Found := some .intimidation } = none := by decide",
+        "",
+        "theorem lift_committal_ceilings :",
+        "    GeneralPeaceBondCase.committalMaximumMonths",
+        f"      {{ provisionRoute := .general, {COMMITTAL} }} = some 12 ∧",
+        "    GeneralPeaceBondCase.committalMaximumMonths",
+        f"      {{ provisionRoute := .intimidationOrOrganizedCrime, {COMMITTAL} }} = some 12 ∧",
+        "    GeneralPeaceBondCase.committalMaximumMonths",
+        f"      {{ provisionRoute := .general, {ENTRY} }} = none := by decide",
+    ])
+    return lines
+
+
 def render():
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py. Do not edit by hand.",
@@ -443,6 +623,8 @@ def render():
             f"    statement := {lean_str(item['statement'])},",
             f"    conditions := {lean_strings(item['conditions'])},",
         ])
+        section, gate = item["generalPeaceBondCond"]
+        lines.append(f"    generalPeaceBondCond := some (.{section}, .{gate}),")
         edges = [
             f"{{ kind := .{edge['kind']}, target := {lean_str(edge['target'])}, "
             f"targetEncoded := {str(edge['targetEncoded']).lower()}, words := {lean_str(edge['words'])}, "
@@ -490,6 +672,7 @@ def render():
             f"theorem golden_{label} : {lean_str(condition)} ∈ {lean_id(rid)}.conditions := by decide"
         )
 
+    lines.extend(lift_witnesses())
     lines.extend([
         "",
         f"end CaLaw.Rules.{MODULE}",
@@ -500,6 +683,14 @@ def render():
 
 def main():
     check()
+    if LIFTED.keys() != {item["id"] for item in DATA if item["conditions"]}:
+        raise ValueError("Lift inventory does not cover the accepted conditional records")
+    if set(LIFTED.values()) != {(section, gate) for section, gate, _, _ in WITNESSES} | {
+        (GENERAL, "proceeding"), (SPECIAL, "proceeding"),
+    }:
+        raise ValueError("Each section-specific lifted gate needs witnesses")
+    for item in DATA:
+        item["generalPeaceBondCond"] = LIFTED[item["id"]]
     render()
     EXPORT.write_text(json.dumps(DATA, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     edges = [override for item in DATA for override in item["overrides"]]

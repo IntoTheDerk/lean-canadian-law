@@ -36,9 +36,10 @@ theorem boundary_ITA_37_9_3_7 : amountEq (evalExpr [("ympe", ⟨103650, 1⟩), (
 theorem boundary_ITA_127_9_POOL_0 : amountEq (evalExpr [("a", ⟨0, 1⟩), ("b", ⟨0, 1⟩), ("c", ⟨0, 1⟩)] (rule_ITA_127_9_POOL.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_127_9_POOL_1 : amountEq (evalExpr [("a", ⟨100000, 1⟩), ("b", ⟨100000, 1⟩), ("c", ⟨100000, 1⟩)] (rule_ITA_127_9_POOL.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
 
--- ITA-127-9-SAB (127(9)): 2 cases
+-- ITA-127-9-SAB (127(9)): 3 cases
 theorem boundary_ITA_127_9_SAB_0 : amountEq (evalExpr [("a", ⟨0, 1⟩), ("b", ⟨0, 1⟩), ("c", ⟨0, 1⟩)] (rule_ITA_127_9_SAB.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_127_9_SAB_1 : amountEq (evalExpr [("a", ⟨100000, 1⟩), ("b", ⟨100000, 1⟩), ("c", ⟨100000, 1⟩)] (rule_ITA_127_9_SAB.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_127_9_SAB_2 : amountEq (evalExpr [("a", ⟨0, 1⟩), ("b", ⟨100000, 1⟩), ("c", ⟨100000, 1⟩)] (rule_ITA_127_9_SAB.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITA-127-9-ITC (127(9)): 2 cases
 theorem boundary_ITA_127_9_ITC_0 : amountEq (evalExpr [("earnTotal", ⟨0, 1⟩), ("consumeTotal", ⟨0, 1⟩)] (rule_ITA_127_9_ITC.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

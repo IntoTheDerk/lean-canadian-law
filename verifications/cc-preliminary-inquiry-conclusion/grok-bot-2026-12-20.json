@@ -1,0 +1,937 @@
+{
+ "run": {
+  "role": "lawyer agent, independent verification run (judge only; no fixes, no drafting)",
+  "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The block's registry verification entry records an earlier Steward reader from a declared family; because this runner's family is undeclared, whether it differs from that reader or the drafter cannot be established, so the run is filed as second-reading, not cross-family-judge.",
+  "modelFamily": "unknown (Grok Bot)",
+  "model": "unknown",
+  "date": "2026-12-20",
+  "block": "cc-preliminary-inquiry-conclusion",
+  "statementHash": "stmt-678232d9 (as recorded in the registry entry and claim issue #1646; not recomputed)",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "repoCommitJudged": "upstream main 60fbc2274; results/cc-preliminary-inquiry-conclusion-rules.json last changed in 2e0f51dc1 (Rules block cc-preliminary-inquiry-conclusion, PR #1650); export SHA-256 a9583b48fdbc4973051c432379101ede7ba617d05c279fcd527a17cc80c2b289, matching the Steward corrective reread",
+  "packets": "Assembled from results/cc-preliminary-inquiry-conclusion-rules.json and tools/rules_cc-preliminary-inquiry-conclusion.py, against the full English and French text of ss. 548 to 551 extracted from the pinned XML (eng/acts/C-46.xml, fra/lois/C-46.xml), the s. 2 definitions and s. 536.5, plus docs/rule-shape.md and docs/error-patterns.md.",
+  "relationToEarlierRuns": "The registry records one earlier reading (steward-corrective-reread.md, 2026-12-18); the directory also holds the historical 2026-12-18 receipt and steward-corrective-source.md. None of these was opened until every verdict in perRule was written and frozen (blind verdicts sha256 e25acceffa03a46623f9a2b10713ca52ed3c827dc02b43b384aa5e78b1d02e8e, frozen 2026-12-20 12:07 CST).",
+  "applicability": "ss. 548 to 551 are in force in the pinned consolidation; no subsection in the scope is repealed. Predecessor and savings questions at the 2004 and 2019 amendment boundaries were not checked."
+ },
+ "mechanical": {
+  "tools/rules_cc-preliminary-inquiry-conclusion.py": "exit 0; regenerated 15 rules, Lean and JSON unchanged",
+  "tools/accounting.py": "accounting: 15 rules, 0 unaccounted items",
+  "tools/comparators.py": "comparator accounting: 0 formula rules, 0 unaccounted items",
+  "tools/check_golden.py --committed-only": "GOLDEN CHECK PASSED (committed-only)",
+  "tools/check_counts.py": "COUNTS CHECK PASSED",
+  "tools/check_design_rules.py": "0 errors (106 pre-existing warnings, none on this block)",
+  "tools/test_law_history.py": "Ran 4 tests: OK",
+  "tests/test_semantic_*.py": "all 6 suites exited 0",
+  "tools/regenerate-check.sh": "PASS (exit 0)",
+  "lake build CaLaw": "Full-tree build not run (RAM limits on the shared box); left to GitHub Actions CI. This verification PR modifies no .lean file."
+ },
+ "accounting": {
+  "command": "python3 tools/accounting.py --rules results/cc-preliminary-inquiry-conclusion-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+  "result": "accounting: 15 rules, 0 unaccounted items"
+ },
+ "totals": {
+  "rulesJudged": 15,
+  "rulesTotal": 15,
+  "fieldsJudged": 120,
+  "ok": 107,
+  "wrong": 0,
+  "contestable": 13,
+  "missing": 0,
+  "byField": {
+   "kind": {
+    "ok": 13,
+    "wrong": 0,
+    "contestable": 2,
+    "missing": 0
+   },
+   "actor": {
+    "ok": 14,
+    "wrong": 0,
+    "contestable": 1,
+    "missing": 0
+   },
+   "statement": {
+    "ok": 10,
+    "wrong": 0,
+    "contestable": 5,
+    "missing": 0
+   },
+   "conditions": {
+    "ok": 12,
+    "wrong": 0,
+    "contestable": 3,
+    "missing": 0
+   },
+   "amounts": {
+    "ok": 15,
+    "wrong": 0,
+    "contestable": 0,
+    "missing": 0
+   },
+   "formula": {
+    "ok": 15,
+    "wrong": 0,
+    "contestable": 0,
+    "missing": 0
+   },
+   "overrides": {
+    "ok": 13,
+    "wrong": 0,
+    "contestable": 2,
+    "missing": 0
+   },
+   "defLinks": {
+    "ok": 15,
+    "wrong": 0,
+    "contestable": 0,
+    "missing": 0
+   }
+  },
+  "rulesRightOnEveryField": 7,
+  "rulesRightOnEveryFieldIds": [
+   "CC-548-1-a",
+   "CC-548-1-b",
+   "CC-548-2",
+   "CC-549-1",
+   "CC-549-2-endorse",
+   "CC-550-3",
+   "CC-550-5"
+  ]
+ },
+ "defects": [],
+ "contestable": [
+  {
+   "rule": "CC-548-2.1",
+   "field": "statement",
+   "summary": "Embeds a parenthetical bilingual gloss in the operative statement: '(French: la date à laquelle l'accusé devra comparaître pour connaître celle de son procès, without specifying appearance in the trial court)'. The EN/FR difference is real, but the gloss is reviewer text rather than the rule (Pattern 95), and unlike CC-548-3 and CC-550-1 the statement does not say whether the difference is reserved or resolved to the shared meaning."
+  },
+  {
+   "rule": "CC-548-3",
+   "field": "statement",
+   "summary": "Correctly carries the EN 'any defect' / FR 'vice de forme' difference and reserves application beyond the shared scope, which rule-shape permits for partial coverage; but the appended sentences 'The English version refers to any facial defect. The French version specifies a facial defect of form.' are reviewer description inside the operative statement (Pattern 95)."
+  },
+  {
+   "rule": "CC-548-3",
+   "field": "conditions",
+   "summary": "The second condition restates the bilingual review note ('English refers to any defect and French specifies a defect of form. Application beyond the shared scope is reserved.') instead of stating a condition the provision attaches."
+  },
+  {
+   "rule": "CC-548-3",
+   "field": "overrides",
+   "summary": "The exception edge's target is '548(3) validity-saving rule for orders to stand trial' with targetEncoded: false. The edge is the 'unless' carve-out of s. 548(3) itself, which is encoded in this block as CC-548-3, so the self-referential descriptive target and the unencoded flag are questionable; the exception words themselves are verbatim."
+  },
+  {
+   "rule": "CC-549-1.1",
+   "field": "statement",
+   "summary": "Embeds the parenthetical '(French: aucune preuve supplémentaire, any further evidence)' in the operative statement, a bilingual reviewer gloss (Pattern 95) rather than part of the rule."
+  },
+  {
+   "rule": "CC-549-2-deem",
+   "field": "kind",
+   "summary": "kind 'definition' for a deeming provision; rule-shape says deeming rules are 'usually kind definition', so the kind is acceptable but the deeming is a procedural consequence rather than a definition of a term."
+  },
+  {
+   "rule": "CC-549-2-deem",
+   "field": "overrides",
+   "summary": "The deeming edge target 'accused ordered to stand trial under section 548' is marked targetEncoded: false, which is correct for deeming edges by convention; but s. 548 is encoded in this same block (CC-548-1-a), and the edge is a status deeming rather than an override of s. 548."
+  },
+  {
+   "rule": "CC-550-1",
+   "field": "statement",
+   "summary": "Carries the EN 'material' / FR 'essentielle' difference and reserves the non-shared range, permitted as partial coverage; the closing sentences 'The English and French thresholds differ in wording. Application to evidence that is material but not essential is reserved.' are reviewer commentary in the operative statement (Pattern 95)."
+  },
+  {
+   "rule": "CC-550-1",
+   "field": "conditions",
+   "summary": "The second condition states the review reservation ('material in English and essentielle in French. Application where it is material but not essential is reserved.') rather than a condition of the provision."
+  },
+  {
+   "rule": "CC-550-2",
+   "field": "kind",
+   "summary": "kind 'permission' for a clarificatory provision on the form of the recognizance ('may be set out at the end of a deposition or be separate from it'); it confers no permission on a person, so a descriptive kind may fit better."
+  },
+  {
+   "rule": "CC-550-2",
+   "field": "actor",
+   "summary": "Names 'the justice' as actor, but s. 550(2) names no actor: 'A recognizance entered into under this section may be set out ...'. The rule regulates the form of the recognizance, not a power of the justice."
+  },
+  {
+   "rule": "CC-550-4",
+   "field": "conditions",
+   "summary": "The first condition adds 'lawfully' ('A justice has lawfully required the witness...'), which s. 550(4) does not say ('when required to do so by a justice'), and imports the s. 550(1) bilingual review reservation ('The bilingual threshold reservation in subsection 550(1) also applies to a requirement made under that subsection.')."
+  },
+  {
+   "rule": "CC-551",
+   "field": "statement",
+   "summary": "Embeds the parenthetical '(French: visant le prévenu)' in the operative statement, a bilingual reviewer gloss (Pattern 95); it does not say whether the broader French scope is reserved or resolved to the shared (narrower English) meaning."
+  }
+ ],
+ "gapCalls": [
+  "s. 2 'court of criminal jurisdiction' / 'court having criminal jurisdiction' (ss. 549(1), 549(1.1)); not linked, no encoded CC-2 definition found in results/",
+  "s. 2 'territorial division' (ss. 550(4), 550(5)); named external term, not linked",
+  "s. 2 'clerk of the court' linked as CC-2-CLERK; 'justice' as CC-2-JUSTICE; 'prosecutor' as CC-2-PROSECUTOR; all three resolve to landed providers in dependsOn",
+  "recognizance, prison, appearance notice, undertaking and release order (ss. 550, 551): Code terms defined or governed elsewhere, not linked",
+  "s. 536.5 (agreement to limit the preliminary inquiry, referenced in s. 549(1.1)) and s. 541 (written statement, referenced in s. 551), external to this block",
+  "Forms 24 and 39 (ss. 550(4), 550(5)), external",
+  "s. 548(1)(b): EN 'on the whole of the evidence' has no express FR counterpart; no difference of effect",
+  "French resolution of the divergences in ss. 548(2.1), 548(3), 550(1) and 551 (see escalations)"
+ ],
+ "escalations": [
+  "s. 548(2.1) (CC-548-2.1): EN 'appear in the trial court to have that date fixed' vs FR 'comparaître pour connaître celle de son procès' (appear to learn the trial date), court unspecified. Shared meaning is the narrower FR; the statement reports the difference without stating the shared meaning or reserving it.",
+  "s. 548(3) (CC-548-3): EN 'any defect apparent on the face' vs FR 'vice de forme apparent' (facial defect of form). Shared meaning is the narrower FR; the rule reserves application beyond it.",
+  "s. 550(1) (CC-550-1, carried into CC-550-4): EN 'material' vs FR 'essentielle'. Shared meaning is the narrower FR; the rule reserves evidence that is material but not essential.",
+  "s. 551 (CC-551): EN 'given by or issued to the accused' vs FR 'visant le prévenu' (concerning the accused). Shared meaning is the narrower EN; the statement reports the FR wording without stating the shared meaning or reserving it."
+ ],
+ "guidanceNotes": [],
+ "bilingualNotes": [
+  "s. 548(1) opening: FR 'tous les témoignages' renders EN 'all the evidence'; same effect.",
+  "s. 548(1)(b): EN 'on the whole of the evidence' not repeated in FR; no difference of effect.",
+  "s. 548(2.1): FR omits 'in the trial court'.",
+  "s. 548(3): EN 'any defect' vs FR 'vice de forme'.",
+  "s. 549(1.1): EN 'evidence on any other issues' vs FR 'aucune preuve supplémentaire relativement à toute question non visée par l'accord'; same effect.",
+  "s. 550(1): EN 'material' vs FR 'essentielle'.",
+  "s. 550(2): FR omits 'entered into under this section'; supplied by context.",
+  "s. 551: EN 'given by or issued to the accused' vs FR 'visant le prévenu'; FR dashes attach 'consignée par écrit conformément à l'article 541' to the accused's statement."
+ ],
+ "bilingualPass": "All 15 rules checked against the full English and French text of Criminal Code ss. 548 to 551 from the pinned Justice Canada XML.",
+ "bilingualSummary": "11 of 15 rules align across EN and FR. Four provisions diverge in scope: s. 548(2.1) ('in the trial court' only in EN), s. 548(3) ('any defect' EN vs 'vice de forme' FR), s. 550(1) ('material' EN vs 'essentielle' FR) and s. 551 ('given by or issued to the accused' EN vs 'visant le prévenu' FR). The encoded rules record all four differences; ss. 548(3) and 550(1) reserve the non-shared range, while ss. 548(2.1) and 551 report the French wording without stating the shared meaning.",
+ "perRule": {
+  "CC-548-1-a": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree. EN 'When all the evidence has been taken by the justice, he shall (a) if in his opinion there is sufficient evidence to put the accused on trial for the offence charged or any other indictable offence in respect of the same transaction, order the accused to stand trial'; FR 'Lorsque le juge de paix a recueilli tous les témoignages, il doit : a) renvoyer l'accusé pour qu'il subisse son procès, si à son avis la preuve ... est suffisante'. 'témoignages'/'preuve' render 'evidence'; 'qui découle de la même affaire' renders 'in respect of the same transaction'. Same operative effect.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-548-1-b": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree in substance. EN adds 'on the whole of the evidence' ('if in his opinion on the whole of the evidence no sufficient case is made out'), which FR does not repeat ('si à son avis la preuve ... n'est pas suffisante pour qu'il subisse un procès'); the French wording does not narrow the evidence considered, so the shared meaning is the same.",
+   "gapCalls": [
+    "s. 548(1)(b) EN 'on the whole of the evidence' has no express FR counterpart; recorded as a bilingual note, not a divergence of effect."
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-548-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree. EN 'the justice shall endorse on the information the charges on which he orders the accused to stand trial'; FR 'il doit mentionner sur la dénonciation quelles sont les accusations à l'égard desquelles l'accusé doit subir son procès'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-548-2.1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Embeds a parenthetical bilingual gloss in the operative statement: '(French: la date à laquelle l'accusé devra comparaître pour connaître celle de son procès, without specifying appearance in the trial court)'. The EN/FR difference is real, but the gloss is reviewer text rather than the rule (Pattern 95), and unlike CC-548-3 and CC-550-1 the statement does not say whether the difference is reserved or resolved to the shared meaning."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "versions diverge in scope. EN: 'the date on which the accused must appear in the trial court to have that date fixed'; FR: 'la date à laquelle l'accusé devra comparaître pour connaître celle de son procès' (appear in order to learn the trial date), without 'in the trial court'. Shared meaning under Daoust is the narrower French text: appearance to learn the trial date, court not specified. The statement records this and does not reserve it.",
+   "gapCalls": [],
+   "escalations": [
+    "s. 548(2.1): does the second option require appearance 'in the trial court' (EN) or merely appearance to learn the trial date (FR)? Reading A: EN specifies the trial court. Reading B: FR is silent on the court, so the shared meaning is the narrower FR. The statement reports both without stating the shared meaning."
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-548-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Correctly carries the EN 'any defect' / FR 'vice de forme' difference and reserves application beyond the shared scope, which rule-shape permits for partial coverage; but the appended sentences 'The English version refers to any facial defect. The French version specifies a facial defect of form.' are reviewer description inside the operative statement (Pattern 95)."
+   },
+   "conditions": {
+    "verdict": "contestable",
+    "reason": "The second condition restates the bilingual review note ('English refers to any defect and French specifies a defect of form. Application beyond the shared scope is reserved.') instead of stating a condition the provision attaches."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "The exception edge's target is '548(3) validity-saving rule for orders to stand trial' with targetEncoded: false. The edge is the 'unless' carve-out of s. 548(3) itself, which is encoded in this block as CC-548-3, so the self-referential descriptive target and the unencoded flag are questionable; the exception words themselves are verbatim."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "versions diverge. EN: 'any defect apparent on the face of the information'; FR: 'un vice de forme apparent à la face même de la dénonciation' (defect of form). Shared meaning is the narrower French scope, facial defects of form; the statement marks application beyond that shared scope as reserved.",
+   "gapCalls": [],
+   "escalations": [
+    "s. 548(3): EN 'any defect apparent on the face' vs FR 'vice de forme apparent'. Reading A: any facial defect (EN). Reading B: only facial defects of form (FR), the narrower shared meaning. Application beyond defects of form turns on it; the rule reserves it."
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-549-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree. EN 'Notwithstanding any other provision of this Act, the justice may, at any stage of a preliminary inquiry, with the consent of the accused and the prosecutor, order the accused to stand trial in the court having criminal jurisdiction, without taking or recording any evidence or further evidence'; FR 'Nonobstant toute autre disposition de la présente loi ... avec le consentement du prévenu et du poursuivant ... sans recueillir ni enregistrer aucune preuve ou preuve supplémentaire'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-549-1.1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Embeds the parenthetical '(French: aucune preuve supplémentaire, any further evidence)' in the operative statement, a bilingual reviewer gloss (Pattern 95) rather than part of the rule."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "minor difference. EN 'without taking or recording evidence on any other issues'; FR 'sans recueillir ni enregistrer aucune preuve supplémentaire relativement à toute question non visée par l'accord en cause' (any further evidence on any issue not covered by the agreement). 'on any other issues' and 'non visée par l'accord' coincide; 'supplémentaire' adds 'further', with no different operative effect.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-549-2-endorse": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree. EN 'the justice shall endorse on the information a statement of the consent of the accused and the prosecutor'; FR 'le juge de paix inscrit sur la dénonciation une mention du consentement du prévenu et du poursuivant'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-549-2-deem": {
+   "kind": {
+    "verdict": "contestable",
+    "reason": "kind 'definition' for a deeming provision; rule-shape says deeming rules are 'usually kind definition', so the kind is acceptable but the deeming is a procedural consequence rather than a definition of a term."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "The deeming edge target 'accused ordered to stand trial under section 548' is marked targetEncoded: false, which is correct for deeming edges by convention; but s. 548 is encoded in this same block (CC-548-1-a), and the edge is a status deeming rather than an override of s. 548."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree. EN 'the accused shall after that be dealt with in all respects as if ordered to stand trial under section 548'; FR 'le prévenu est par la suite traité à tous égards comme s'il était astreint à passer en jugement aux termes de l'article 548'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-550-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Carries the EN 'material' / FR 'essentielle' difference and reserves the non-shared range, permitted as partial coverage; the closing sentences 'The English and French thresholds differ in wording. Application to evidence that is material but not essential is reserved.' are reviewer commentary in the operative statement (Pattern 95)."
+   },
+   "conditions": {
+    "verdict": "contestable",
+    "reason": "The second condition states the review reservation ('material in English and essentielle in French. Application where it is material but not essential is reserved.') rather than a condition of the provision."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "versions diverge. EN: 'any witness whose evidence is, in his opinion, material'; FR: 'tout témoin dont la déposition est, d'après lui, essentielle' (essential). Shared meaning is the narrower French threshold, essential evidence; the statement reserves application to evidence that is material but not essential.",
+   "gapCalls": [],
+   "escalations": [
+    "s. 550(1): EN 'material' vs FR 'essentielle'. Reading A: material evidence (EN). Reading B: essential evidence (FR), narrower shared meaning. Whether a witness whose evidence is material but not essential can be required to enter a recognizance turns on it; the rule reserves it."
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-550-2": {
+   "kind": {
+    "verdict": "contestable",
+    "reason": "kind 'permission' for a clarificatory provision on the form of the recognizance ('may be set out at the end of a deposition or be separate from it'); it confers no permission on a person, so a descriptive kind may fit better."
+   },
+   "actor": {
+    "verdict": "contestable",
+    "reason": "Names 'the justice' as actor, but s. 550(2) names no actor: 'A recognizance entered into under this section may be set out ...'. The rule regulates the form of the recognizance, not a power of the justice."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree in substance. EN 'A recognizance entered into under this section may be set out at the end of a deposition or be separate from it'; FR 'L'engagement peut être énoncé à la fin d'une déposition ou en être séparé', omitting 'entered into under this section', which the section context supplies.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-550-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree. EN 'A justice may, for any reason satisfactory to him, require any witness entering into a recognizance pursuant to this section (a) to produce one or more sureties in such amount as he may direct; or (b) to deposit with him a sum of money sufficient in his opinion'; FR 'Un juge de paix, pour toute raison qu'il estime satisfaisante, peut exiger ... a) ou bien produise une ou plusieurs cautions ... b) ou bien dépose entre ses mains une somme d'argent suffisante'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-550-4": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "contestable",
+    "reason": "The first condition adds 'lawfully' ('A justice has lawfully required the witness...'), which s. 550(4) does not say ('when required to do so by a justice'), and imports the s. 550(1) bilingual review reservation ('The bilingual threshold reservation in subsection 550(1) also applies to a requirement made under that subsection.')."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree. EN 'he may be committed by the justice, by warrant in Form 24, to a prison in the territorial division where the trial is to be held, there to be kept until he does what is required of him or until the trial is concluded'; FR 'celui-ci peut, par mandat rédigé selon la formule 24, l'envoyer à une prison de la circonscription territoriale où le procès doit avoir lieu'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-550-5": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "agree. EN 'may, by order in Form 39, discharge the witness from custody when the trial is concluded'; FR 'peut, par une ordonnance rédigée selon la formule 39, le libérer de sa détention lorsque le procès est terminé'.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-551": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "Embeds the parenthetical '(French: visant le prévenu)' in the operative statement, a bilingual reviewer gloss (Pattern 95); it does not say whether the broader French scope is reserved or resolved to the shared (narrower English) meaning."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Verified against the full English and French text of the provision; accurate."
+   },
+   "bilingual": "versions diverge in scope. EN: 'any appearance notice, undertaking or release order given by or issued to the accused'; FR: 'citation à comparaître, promesse ou ordonnance de mise en liberté visant le prévenu' (concerning the accused). Shared meaning is the narrower English: given by or issued to the accused. Also FR sets off 'consignée par écrit conformément à l'article 541' with dashes after 'déclaration du prévenu', attaching the writing requirement to the accused's statement; EN is ambiguous but reads the same way.",
+   "gapCalls": [],
+   "escalations": [
+    "s. 551: EN 'given by or issued to the accused' vs FR 'visant le prévenu'. Reading A: only process given by or issued to the accused (EN), narrower shared meaning. Reading B: any such process concerning the accused (FR). Which documents the justice must transmit turns on it."
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  }
+ },
+ "disagreements": {
+  "comparedAgainst": "verifications/cc-preliminary-inquiry-conclusion/steward-corrective-reread.md (registered earlier reading) and verifications/cc-preliminary-inquiry-conclusion/the historical 2026-12-18 same-family receipt in the same directory",
+  "agreementFields": null,
+  "totalFields": 120,
+  "differenceCount": null,
+  "summary": "Field-level agreement cannot be computed: neither earlier artifact publishes per-field verdicts. The Steward corrective reread (same export, SHA-256 a9583b48...) found the block clear after the bilingual scope corrections to ss. 548(3), 550(1) and 550(4). This run agrees that no field is wrong or missing, and agrees on the four EN/FR divergences the historical receipt lists (ss. 548(2.1), 549(1.1), 550(1), 551) plus s. 548(3). It differs in marking 13 fields contestable: bilingual or review commentary embedded in statements and conditions (CC-548-2.1, CC-548-3, CC-549-1.1, CC-550-1, CC-550-4, CC-551), 'lawfully' added to CC-550-4 conditions, the actor and kind of the actorless clarification CC-550-2, the kind of the deeming CC-549-2-deem, and edge targets or targetEncoded flags on CC-548-3 and CC-549-2-deem. The historical receipt judged an earlier export (its listed JSON digest cb134dc7... differs from the current a9583b48...) and gave a PASS.",
+  "items": [
+   {
+    "rule": "CC-548-2.1",
+    "field": "statement",
+    "summary": "Embeds a parenthetical bilingual gloss in the operative statement: '(French: la date à laquelle l'accusé devra comparaître pour connaître celle de son procès, without specifying appearance in the trial court)'. The EN/FR difference is real, but the gloss is reviewer text rather than the rule (Pattern 95), and unlike CC-548-3 and CC-550-1 the statement does not say whether the difference is reserved or resolved to the shared meaning."
+   },
+   {
+    "rule": "CC-548-3",
+    "field": "statement",
+    "summary": "Correctly carries the EN 'any defect' / FR 'vice de forme' difference and reserves application beyond the shared scope, which rule-shape permits for partial coverage; but the appended sentences 'The English version refers to any facial defect. The French version specifies a facial defect of form.' are reviewer description inside the operative statement (Pattern 95)."
+   },
+   {
+    "rule": "CC-548-3",
+    "field": "conditions",
+    "summary": "The second condition restates the bilingual review note ('English refers to any defect and French specifies a defect of form. Application beyond the shared scope is reserved.') instead of stating a condition the provision attaches."
+   },
+   {
+    "rule": "CC-548-3",
+    "field": "overrides",
+    "summary": "The exception edge's target is '548(3) validity-saving rule for orders to stand trial' with targetEncoded: false. The edge is the 'unless' carve-out of s. 548(3) itself, which is encoded in this block as CC-548-3, so the self-referential descriptive target and the unencoded flag are questionable; the exception words themselves are verbatim."
+   },
+   {
+    "rule": "CC-549-1.1",
+    "field": "statement",
+    "summary": "Embeds the parenthetical '(French: aucune preuve supplémentaire, any further evidence)' in the operative statement, a bilingual reviewer gloss (Pattern 95) rather than part of the rule."
+   },
+   {
+    "rule": "CC-549-2-deem",
+    "field": "kind",
+    "summary": "kind 'definition' for a deeming provision; rule-shape says deeming rules are 'usually kind definition', so the kind is acceptable but the deeming is a procedural consequence rather than a definition of a term."
+   },
+   {
+    "rule": "CC-549-2-deem",
+    "field": "overrides",
+    "summary": "The deeming edge target 'accused ordered to stand trial under section 548' is marked targetEncoded: false, which is correct for deeming edges by convention; but s. 548 is encoded in this same block (CC-548-1-a), and the edge is a status deeming rather than an override of s. 548."
+   },
+   {
+    "rule": "CC-550-1",
+    "field": "statement",
+    "summary": "Carries the EN 'material' / FR 'essentielle' difference and reserves the non-shared range, permitted as partial coverage; the closing sentences 'The English and French thresholds differ in wording. Application to evidence that is material but not essential is reserved.' are reviewer commentary in the operative statement (Pattern 95)."
+   },
+   {
+    "rule": "CC-550-1",
+    "field": "conditions",
+    "summary": "The second condition states the review reservation ('material in English and essentielle in French. Application where it is material but not essential is reserved.') rather than a condition of the provision."
+   },
+   {
+    "rule": "CC-550-2",
+    "field": "kind",
+    "summary": "kind 'permission' for a clarificatory provision on the form of the recognizance ('may be set out at the end of a deposition or be separate from it'); it confers no permission on a person, so a descriptive kind may fit better."
+   },
+   {
+    "rule": "CC-550-2",
+    "field": "actor",
+    "summary": "Names 'the justice' as actor, but s. 550(2) names no actor: 'A recognizance entered into under this section may be set out ...'. The rule regulates the form of the recognizance, not a power of the justice."
+   },
+   {
+    "rule": "CC-550-4",
+    "field": "conditions",
+    "summary": "The first condition adds 'lawfully' ('A justice has lawfully required the witness...'), which s. 550(4) does not say ('when required to do so by a justice'), and imports the s. 550(1) bilingual review reservation ('The bilingual threshold reservation in subsection 550(1) also applies to a requirement made under that subsection.')."
+   },
+   {
+    "rule": "CC-551",
+    "field": "statement",
+    "summary": "Embeds the parenthetical '(French: visant le prévenu)' in the operative statement, a bilingual reviewer gloss (Pattern 95); it does not say whether the broader French scope is reserved or resolved to the shared (narrower English) meaning."
+   }
+  ]
+ },
+ "notChecked": [
+  "French version: covered; every scoped provision (ss. 548 to 551) was read in full in English and French.",
+  "case law: outside the packet by design.",
+  "guidance divergence: no guidance counterpart consulted.",
+  "provisions outside the closure: s. 2 definitions, ss. 536.5 and 541, Forms 24 and 39 read only for gap calls.",
+  "versions after the pinned date: not checked.",
+  "Statement hash stmt-678232d9: not recomputed."
+ ]
+}

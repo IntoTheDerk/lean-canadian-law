@@ -92,9 +92,10 @@ theorem boundary_EI_96_8_2_1 : amountEq (evalExpr [("laterQualifyingEarnings", �
 theorem boundary_EI_96_8_3_0 : amountEq (evalExpr [("laterQualifyingEarnings", ⟨0, 1⟩), ("baseQualifyingEarnings", ⟨0, 1⟩), ("currentRefundYearRate", ⟨0, 1⟩)] (rule_EI_96_8_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_EI_96_8_3_1 : amountEq (evalExpr [("laterQualifyingEarnings", ⟨100000, 1⟩), ("baseQualifyingEarnings", ⟨100000, 1⟩), ("currentRefundYearRate", ⟨100000, 1⟩)] (rule_EI_96_8_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
--- EI-96-8-7 (96(8.7)): 2 cases
+-- EI-96-8-7 (96(8.7)): 3 cases
 theorem boundary_EI_96_8_7_0 : amountEq (evalExpr [("laterEmployerPremium", ⟨0, 1⟩), ("priorEmployerPremium", ⟨0, 1⟩)] (rule_EI_96_8_7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_EI_96_8_7_1 : amountEq (evalExpr [("laterEmployerPremium", ⟨110000, 1⟩), ("priorEmployerPremium", ⟨110000, 1⟩)] (rule_EI_96_8_7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_EI_96_8_7_2 : amountEq (evalExpr [("laterEmployerPremium", ⟨110000, 1⟩), ("priorEmployerPremium", ⟨0, 1⟩)] (rule_EI_96_8_7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1000, 1⟩ = true := by decide
 
 -- EI-96-8-8 (96(8.8)): 1 cases
 theorem boundary_EI_96_8_8_0 : amountEq (evalExpr [] (rule_EI_96_8_8.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
@@ -102,9 +103,10 @@ theorem boundary_EI_96_8_8_0 : amountEq (evalExpr [] (rule_EI_96_8_8.formula.get
 -- EI-96-8-9 (96(8.9)): 1 cases
 theorem boundary_EI_96_8_9_0 : amountEq (evalExpr [] (rule_EI_96_8_9.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1000, 1⟩ = true := by decide
 
--- EI-96-8-91 (96(8.91)): 2 cases
+-- EI-96-8-91 (96(8.91)): 3 cases
 theorem boundary_EI_96_8_91_0 : amountEq (evalExpr [("laterEmployerPremium", ⟨0, 1⟩), ("priorEmployerPremium", ⟨0, 1⟩)] (rule_EI_96_8_91.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_EI_96_8_91_1 : amountEq (evalExpr [("laterEmployerPremium", ⟨110000, 1⟩), ("priorEmployerPremium", ⟨110000, 1⟩)] (rule_EI_96_8_91.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_EI_96_8_91_2 : amountEq (evalExpr [("laterEmployerPremium", ⟨110000, 1⟩), ("priorEmployerPremium", ⟨0, 1⟩)] (rule_EI_96_8_91.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1000, 1⟩ = true := by decide
 
 -- EI-96-8-92 (96(8.92)): 1 cases
 theorem boundary_EI_96_8_92_0 : amountEq (evalExpr [] (rule_EI_96_8_92.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
@@ -112,9 +114,10 @@ theorem boundary_EI_96_8_92_0 : amountEq (evalExpr [] (rule_EI_96_8_92.formula.g
 -- EI-96-8-93 (96(8.93)): 1 cases
 theorem boundary_EI_96_8_93_0 : amountEq (evalExpr [] (rule_EI_96_8_93.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1000, 1⟩ = true := by decide
 
--- EI-96-8-94 (96(8.94)): 2 cases
+-- EI-96-8-94 (96(8.94)): 3 cases
 theorem boundary_EI_96_8_94_0 : amountEq (evalExpr [("laterEmployerPremium", ⟨0, 1⟩), ("priorEmployerPremium", ⟨0, 1⟩)] (rule_EI_96_8_94.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_EI_96_8_94_1 : amountEq (evalExpr [("laterEmployerPremium", ⟨110000, 1⟩), ("priorEmployerPremium", ⟨110000, 1⟩)] (rule_EI_96_8_94.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_EI_96_8_94_2 : amountEq (evalExpr [("laterEmployerPremium", ⟨110000, 1⟩), ("priorEmployerPremium", ⟨0, 1⟩)] (rule_EI_96_8_94.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1000, 1⟩ = true := by decide
 
 -- EI-96-8-95 (96(8.95)): 1 cases
 theorem boundary_EI_96_8_95_0 : amountEq (evalExpr [] (rule_EI_96_8_95.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
