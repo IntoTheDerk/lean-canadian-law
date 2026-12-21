@@ -1,0 +1,161 @@
+{
+  "rules": [
+    {
+      "id": "CC-553-a-i",
+      "verdicts": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts/formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok",
+        "quote": "ok"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-553-a-ii",
+      "verdicts": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts/formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok",
+        "quote": "ok"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-553-a-iii",
+      "verdicts": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts/formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok",
+        "quote": "ok"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-553-a-iv",
+      "verdicts": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts/formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok",
+        "quote": "ok"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-553-a-v",
+      "verdicts": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts/formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok",
+        "quote": "ok"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-553-b-i",
+      "verdicts": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts/formula": "ok",
+        "overrides": "ok",
+        "defLinks": "ok",
+        "quote": "ok"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-553-b-ii",
+      "verdicts": {
+        "kind": "ok",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts/formula": "notApplicable",
+        "overrides": "ok",
+        "defLinks": "ok",
+        "quote": "ok"
+      },
+      "issues": []
+    },
+    {
+      "id": "CC-553-c-x",
+      "verdicts": {
+        "kind": "wrong",
+        "actor": "ok",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts/formula": "notApplicable",
+        "overrides": "ok",
+        "defLinks": "ok",
+        "quote": "ok"
+      },
+      "issues": [
+        {
+          "field": "kind",
+          "verdict": "wrong",
+          "reason": "Section 553(c)(x) shares the same operative chapeau as 553(a) and 553(b), conferring absolute trial jurisdiction on the judge rather than gating when another rule applies (and it carries no exception or subjectTo edge as required for applicationGate under the Rule Shape). All 553(a) and 553(b) rules use 'power', and the Author Source Record states that s. 553 rules use 'power'.",
+          "correction": "Change kind from \"applicationGate\" to \"power\"."
+        }
+      ]
+    },
+    {
+      "id": "CC-559-1",
+      "verdicts": {
+        "kind": "ok",
+        "actor": "wrong",
+        "statement": "ok",
+        "conditions": "ok",
+        "amounts/formula": "notApplicable",
+        "overrides": "ok",
+        "defLinks": "ok",
+        "quote": "ok"
+      },
+      "issues": [
+        {
+          "field": "actor",
+          "verdict": "wrong",
+          "reason": "Under the Rule Shape contract ('The record'), 'Definition rules carry \"the Act\".' Because CC-559-1 is encoded with kind \"definition\" to fix court-of-record status, setting actor to \"a judge holding a Part XIX trial\" violates the rule-shape convention.",
+          "correction": "Change actor to \"the Act\" and make the subject explicit in statement (e.g., \"A judge holding a Part XIX trial sits as a court of record for the trial and all proceedings connected with or relating to it.\")."
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "rulesAssessed": 9,
+    "rulesClean": 7,
+    "rulesWithIssues": 2,
+    "fieldVerdicts": {
+      "ok": 67,
+      "wrong": 2,
+      "contestable": 0,
+      "notApplicable": 3
+    }
+  },
+  "limits": [
+    "External statutory definitions not landed as RuleData providers in this snapshot remain unlinked dependencies: s. 2 'cattle' (CC-553-a-i) and s. 2 'testamentary instrument' / 'acte testamentaire' (CC-553-a-i to CC-553-a-v, CC-553-b-i).",
+    "Substantive offence definitions referenced by s. 553 (e.g., theft s. 322, mischief s. 430(4), secondary participation, and s. 4(4)(a) of the Controlled Drugs and Substances Act) lie outside this slice.",
+    "Bilingual divergences in s. 553(a) ('alleged value' vs 'sa valeur'; 'testamentary instrument' vs 'titre testamentaire' vs s. 2 'acte testamentaire') and s. 553(a)(iv) ('or' vs 'et') are appropriately reserved in the rule text; resolving outcome-sensitive disputes requires case law.",
+    "Out-of-scope sibling rules CC-553-c-i through CC-553-c-ix exhibit the same 'applicationGate' vs 'power' kind inconsistency observed in CC-553-c-x."
+  ]
+}

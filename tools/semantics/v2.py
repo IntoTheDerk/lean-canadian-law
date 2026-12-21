@@ -103,6 +103,7 @@ RULES = ("CanadaWorkersBenefit", "CanadaWorkersBenefitAdvances",
          "TheftDevicesMisappropriation",
          "TheftRobbery",
          "UndertakingsContinuity",
+         "EiBenefitRepayment",
          )
 
 

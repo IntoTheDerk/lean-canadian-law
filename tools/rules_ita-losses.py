@@ -276,8 +276,14 @@ DATA = [
         "inclusion-rate-adjusted claimed net capital losses (A x B/C using "
         "s. 38 fractions for claim year B and loss year C; variable "
         "denominator C carried in prose); (b) for an individual, the least "
-        "of $2,000, the pre-1986 capital loss balance, and the unclaimed "
-        "portion of paragraph (a); and (c) any reasonable Ministerial "
+        "of $2,000, the pre-1986 capital loss balance, and the amount, if "
+        "any, by which the amount claimed under paragraph 111(1)(b) in "
+        "respect of the taxpayer's net capital losses for the particular "
+        "year exceeds the total of the amounts in respect of those losses "
+        "that, using the formula in subparagraph 111(1.1)(a)(ii), would be "
+        "required to be claimed under paragraph 111(1)(b) for that year "
+        "to produce the amount determined under paragraph 111(1.1)(a); and "
+        "(c) any reasonable Ministerial "
         "adjustment. Section 3(b) and s. 38 fractions are named gaps "
         "(ita-capital-gains / pilot-ita).",
         [],
@@ -913,14 +919,19 @@ DATA = [
         "111",
         "definition",
         "the Act",
-        "In section 111, 'exchange rate' at any time means the Bank of "
-        "Canada quoted rate on that day (or immediately preceding business "
-        "day) or a rate acceptable to the Minister.",
+        "In section 111, 'exchange rate' at any time in respect of a "
+        "currency of a country other than Canada means the rate of exchange "
+        "between that currency and Canadian currency quoted by the Bank of "
+        "Canada on the day that includes that time (or, if that day is not a "
+        "business day, on the day that immediately precedes that day), or a "
+        "rate of exchange acceptable to the Minister.",
         [],
         "exchange rate , at any time in respect of a currency of a country "
         "other than Canada, means the rate of exchange between that currency "
         "and Canadian currency quoted by the Bank of Canada on the day that "
-        "includes that time",
+        "includes that time or, if that day is not a business day, on the day "
+        "that immediately precedes that day, or a rate of exchange acceptable "
+        "to the Minister;",
     ),
     R(
         "ITA-111-9",

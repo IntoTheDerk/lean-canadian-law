@@ -1,0 +1,684 @@
+{
+  "run": {
+    "role": "cross-family judge (Layer 4)",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor)",
+    "date": "2026-12-18",
+    "block": "cc-appeals-commission-establishment",
+    "claimIssue": 1393,
+    "statementHash": "stmt-e0f39e28",
+    "childBriefStatementHash": "stmt-5e6943f6",
+    "drafterFamily": "OpenAI Codex GPT-6 family, as recorded in docs/rules-blocks.json on main (verifications[0].who)",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518, FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, EN/FR lims:pit-date 2026-07-18, lims:current-date 2026-07-21, Body ss. 696.7–696.79 inforce-start-date 2025-03-06 (2024, c. 33, s. 4)",
+    "applicableInterval": "[2025-03-06, open) at pinned pit-date 2026-07-18 (with s. 696.72(a) case-review mandate internally gated on future commencement of S.C. 2024, c. 33, s. 3; NifProvs ss. 2, 3, 5, 6, 7–13 not yet in force)",
+    "packetPath": "results/cc-appeals-commission-establishment-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+    "scope": "All 28 rules (224 rule-fields: 28 x 8) in results/cc-appeals-commission-establishment-rules.json across C-46 Part XXI.2 ss. 696.7 to 696.79, judged field-by-field in EN and FR, with hard statutory/rule-shape calls reviewed by an isolated Gemini Pro Orchestrator Neon advisor subagent."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+    "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV)",
+    "blockChecker": "PASSED (C-46 cc-appeals-commission-establishment: 28 rules {'applicationGate': 1, 'definition': 12, 'duty': 7, 'permission': 2, 'power': 5, 'prohibition': 1}; 3 edges, 1 internal; 15 definition links; 20 prose conditions; 3 combination theorems, 9 golden theorems; all quote, override-words and section checks pass)",
+    "leanBuild": "PASSED (lake env lean CaLaw/Rules/CcAppealsCommissionEstablishment.lean exited 0; 0 sorry, 0 native_decide in CaLaw/ or Rules/)",
+    "comparators": "not-applicable (prose slice; 0 typed formulas)",
+    "boundarySuite": "not-applicable (prose slice; 0 typed formulas)",
+    "properties": "not-applicable (prose slice; 0 typed formulas)",
+    "accountingWithoutVars": "28 rules, 2 D1 flags (CC-696.71-1 missing CC-696.7-COMMISSION; CC-696.71-2-COMPOSITION missing CC-696.7-MINISTER), both confirmed non-defects as adjudicated in docs/rules-blocks.json (circular establishment reference in 696.71(1); shared subsection split between composition and appointment in 696.71(2))."
+  },
+  "totals": {
+    "rulesJudged": 28,
+    "rulesTotal": 28,
+    "fieldsJudged": 224,
+    "ok": 210,
+    "wrong": 4,
+    "missing": 2,
+    "contestable": 8,
+    "nonOkTotal": 14,
+    "byField": {
+      "kind": { "ok": 26, "wrong": 1, "missing": 0, "contestable": 1 },
+      "actor": { "ok": 24, "wrong": 0, "missing": 0, "contestable": 4 },
+      "statement": { "ok": 27, "wrong": 0, "missing": 0, "contestable": 1 },
+      "conditions": { "ok": 24, "wrong": 2, "missing": 2, "contestable": 0 },
+      "amounts": { "ok": 28, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 28, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 25, "wrong": 1, "missing": 0, "contestable": 2 },
+      "defLinks": { "ok": 28, "wrong": 0, "missing": 0, "contestable": 0 }
+    }
+  },
+  "gapCalls": [
+    {
+      "whatIsMissing": "Uncommenced replacement scheme and transitional rules enacted in S.C. 2024, c. 33, ss. 2, 3, 5, 6, and 7–13 (present in C-46.xml Schedule NifProvs but not in force at pit-date 2026-07-18).",
+      "whereItLives": "C-46.xml Schedule[@id='NifProvs'] (2024, c. 33, ss. 2, 3, 5, 6, 7–13) and future coming-into-force Orders in Council.",
+      "ruleFieldsLimited": ["CC-696.7-APPLICANT.statement", "CC-696.72-a.statement", "CC-696.72-a.conditions"]
+    },
+    {
+      "whatIsMissing": "External statutes and subordinate instruments incorporated or referenced by Part XXI.2: Part XXI.1 (ss. 696.1–696.6) and SOR/2002-416, Government Employees Compensation Act (G-5, ss. 2–4), Aeronautics Act (A-2, s. 9 and regulations), Treasury Board travel/living expense directives, and Governor in Council appointments/remuneration/head-office designations.",
+      "whereItLives": "C-46 ss. 696.1–696.6; G-5; A-2; SOR/2002-416; Treasury Board directives; Governor in Council orders.",
+      "ruleFieldsLimited": ["CC-696.71-3.statement", "CC-696.72-a.statement", "CC-696.78-1.statement", "CC-696.78-2.conditions", "CC-696.78-3-COMPENSATION.overrides", "CC-696.78-3-AERONAUTICS.overrides"]
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-696.71-3",
+      "question": "Does s. 696.71(3) ('The head office of the Commission must be in a place in Canada that is designated by the Governor in Council' / 'Le siège de la Commission est situé au Canada, au lieu que désigne le gouverneur en conseil') encode a single duty on the Commission or also confer an unencoded designation power on the Governor in Council (Error Pattern 39)?",
+      "readingA": "Encode only the Commission's mandatory head-office duty (actor 'the Commission'), treating the Governor in Council's designation as an external condition ('The Governor in Council has designated a place in Canada').",
+      "readingB": "Split or mark a gap for the Governor in Council's separate statutory power to designate a place in Canada for the head office, since no other provision in Part XXI.2 grants that designation authority.",
+      "whatTurnsOnIt": "Completeness of institutional powers in Part XXI.2 (Pattern 39) and whether 'conditions' requires an explicit GIC designation prerequisite."
+    },
+    {
+      "rule": "CC-696.72-a",
+      "question": "Should s. 696.72(a) ('The Commission’s mandate is to (a) review applications made under Part XXI.1 on the grounds of miscarriage of justice after section 3 ... comes into force') be classified as kind 'applicationGate' (actor 'the Commission', overrides []) or kind 'definition' (actor 'the Act'), parallel to sibling CC-696.72-b?",
+      "readingA": "Classify as 'definition' with actor 'the Act' (or 'power' with actor 'the Commission'), matching sibling CC-696.72-b under the shared chapeau 'The Commission’s mandate is to', because s. 696.72(a) defines the Commission's case-review mandate rather than fixing when another encoded rule applies (docs/rule-shape.md; Error Patterns 36 and 101).",
+      "readingB": "Keep 'applicationGate' to highlight that case-review authority is gated on the unmet commencement of S.C. 2024, c. 33, s. 3 (noting this departs from rule-shape.md's requirement of an override edge on applicationGate rules).",
+      "whatTurnsOnIt": "RuleKind accuracy (`golden_rule_CC_696_72_a`), actor consistency across s. 696.72(a)–(b), and override-edge completeness under Patterns 36 and 101."
+    },
+    {
+      "rule": "CC-696.75-1",
+      "question": "Who is the proper actor for s. 696.75(1) ('The commissioners must have, in the opinion of the Governor in Council, knowledge and experience that is related to the Commission’s mandate')?",
+      "readingA": "Assign actor 'the Governor in Council as appointing authority', matching siblings CC-696.75-2 and CC-696.75-3 (which also draft as 'commissioners must...') because only the Governor in Council can form the required opinion and appoint qualified commissioners.",
+      "readingB": "Keep actor 'commissioners' as the literal grammatical subject of 'The commissioners must have...', reflecting an ongoing qualification requirement.",
+      "whatTurnsOnIt": "Consistency of actor attribution across all three subsections of s. 696.75 and alignment with who applies the statutory 'in the opinion of the Governor in Council' standard."
+    },
+    {
+      "rule": "CC-696.76-2-LIMIT",
+      "question": "Should the 90-day acting limit in sentence 2 of s. 696.76(2) carry an 'exception' edge targeting shared provision '696.76(2)' (creating a provision-level self-loop), and does FR ('l’intérim ne peut dépasser quatre-vingt-dix jours') differ from EN ('The authorized commissioner is not, however, authorized to act ... for more than 90 days')?",
+      "readingA": "Drop the self-referential 'exception -> 696.76(2)' edge (or document the self-loop limit) because provision-level targeting resolves trivially to CC-696.76-2-LIMIT itself and 'however' restricts the co-located power in the same subsection; also note EN binds the individual authorized commissioner whereas FR caps 'l’intérim' (potentially capping total acting tenure across sequential acting commissioners).",
+      "readingB": "Retain the internal 'exception -> 696.76(2)' edge to model sentence 2 restricting sentence 1 (`CC-696.76-2-ACTING`) within the shared subsection.",
+      "whatTurnsOnIt": "Graph semantics of `combo_1` (`edgeExists`) and whether sequential 90-day acting appointments by different commissioners are barred under the FR text."
+    },
+    {
+      "rule": "CC-696.78-1",
+      "question": "Should s. 696.78(1) ('A commissioner is to receive the remuneration that is fixed by the Governor in Council' / 'Les commissaires reçoivent la rémunération fixée par le gouverneur en conseil') remain kind 'permission' on 'a commissioner' with conditions [], or be reclassified/split?",
+      "readingA": "Keep 'permission' only if explicitly marked as a convention strain for a statutory entitlement (Marked Gaps #3), add the Governor in Council's remuneration-fixing authority (Pattern 39), and add 'The Governor in Council has fixed the remuneration.' to conditions (matching CC-696.78-2).",
+      "readingB": "Reclassify as 'duty' (matching mandatory 'is to receive' / 'reçoivent' and s. 696.77(1) 'is to be appointed') with the Crown/Governor in Council as payer/fixing authority.",
+      "whatTurnsOnIt": "Accuracy of `kind`, `actor`, and `conditions` under mandatory federal drafting ('is to receive' vs s. 696.78(2) 'is entitled to be paid')."
+    }
+  ],
+  "guidanceNotes": [
+    {
+      "rule": "CC-696.72-a",
+      "field": "statement",
+      "note": "The rule cites 'section 3 of S.C. 2024, c. 33', which matches the HistoricalNote '2024, c. 33, s. 4' and Schedule NifProvs in C-46.xml, but the enacted text of s. 696.72(a) names the Act by title: 'Miscarriage of Justice Review Commission Act (David and Joyce Milgaard’s Law)' / 'Loi sur la Commission d’examen des erreurs du système judiciaire (Loi de David et Joyce Milgaard)'."
+    },
+    {
+      "rule": "CC-696.78-2",
+      "field": "statement",
+      "note": "The rule explicitly documents the bilingual difference between EN 'reasonable travel and living expenses' and FR 'frais de déplacement et de séjour' (lacking 'raisonnables'), reserving disputed unreasonable expenses under the French wording rather than silently collapsing the two texts."
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "perRule": {
+    "CC-696.7-APPLICANT": {
+      "rule": "CC-696.7-APPLICANT",
+      "provision": "696.7",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'The following definitions apply in this Part. applicant ... means...' ('Les définitions qui suivent s’appliquent à la présente partie. demandeur ...')." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md for a statutory definition rule." },
+        "statement": { "verdict": "ok", "reason": "Accurately states both Part XXI.2 scope and EN/FR meaning ('person who is the subject of the finding or verdict in question' / 'La personne visée par la déclaration ou le verdict')." },
+        "conditions": { "verdict": "ok", "reason": "Captures the contextual qualifier 'in relation to a miscarriage of justice review application made to the Commission' ('d’une demande d’examen présentée à la Commission au motif d’erreur judiciaire')." },
+        "amounts": { "verdict": "ok", "reason": "Prose definition with no numeric thresholds or deadlines in s. 696.7 'applicant'." },
+        "formula": { "verdict": "ok", "reason": "No numeric computation in s. 696.7 'applicant'." },
+        "overrides": { "verdict": "ok", "reason": "Contains no override or deeming directive; future NifProvs replacement (2024, c. 33, s. 5) is not in force at pit-date 2026-07-18." },
+        "defLinks": { "verdict": "ok", "reason": "Links both 'CC-2-PERSON' (valid because organizations may be convicted under s. 696.2(1)(a)) and 'CC-696.7-COMMISSION'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.7-COMMISSION": {
+      "rule": "CC-696.7-COMMISSION",
+      "provision": "696.7",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'Commission means the Miscarriage of Justice Review Commission established under subsection 696.71(1)' ('La Commission d’examen des erreurs du système judiciaire constituée par le paragraphe 696.71(1)')." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md for definition rules." },
+        "statement": { "verdict": "ok", "reason": "Preserves Part XXI.2 scope and the cross-reference to subsection 696.71(1)." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional definition within Part XXI.2 ('The following definitions apply in this Part')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.7 'Commission'." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.7 'Commission'." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.7 'Commission'." },
+        "defLinks": { "verdict": "ok", "reason": "No external or sibling defined term required; cross-reference to s. 696.71(1) is recorded in statement." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.7-MINISTER": {
+      "rule": "CC-696.7-MINISTER",
+      "provision": "696.7",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'Minister means the Minister of Justice' ('ministre Le ministre de la Justice')." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md for definition rules." },
+        "statement": { "verdict": "ok", "reason": "Accurately states Part XXI.2 scope and exact EN/FR equivalence." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional Part XXI.2 definition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.7 'Minister'." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.7 'Minister'." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.7 'Minister'." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no other encoded defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.71-1": {
+      "rule": "CC-696.71-1",
+      "provision": "696.71(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Constitutive establishment clause ('The Miscarriage of Justice Review Commission is established' / 'Est constituée la Commission d’examen des erreurs du système judiciaire') fits 'definition' under docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md for constitutive definition rules." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the statutory establishment of the Commission." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional establishment provision." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.71(1)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.71(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.71(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Accounting D1 flag for 'CC-696.7-COMMISSION' is a confirmed non-defect because s. 696.7 defines 'Commission' by reference to s. 696.71(1), so linking it here would be circular." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.71-2-COMPOSITION": {
+      "rule": "CC-696.71-2-COMPOSITION",
+      "provision": "696.71(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Constitutive composition rule ('The Commission consists of a Chief Commissioner and four to eight other commissioners' / 'La Commission se compose d’un commissaire en chef et de quatre à huit autres commissaires') fits 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Preserves the Chief Commissioner and 'four to eight other commissioners' numeric range." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional structural composition rule." },
+        "amounts": { "verdict": "ok", "reason": "Prose slice; 'four to eight' is carried in statement per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "No typed formula in prose slice." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.71(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION'; accounting D1 flag for 'CC-696.7-MINISTER' is a confirmed non-defect (Pattern 19 shared subsection text) because 'Minister' is used in sibling CC-696.71-2-APPOINTMENT." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.71-2-APPOINTMENT": {
+      "rule": "CC-696.71-2-APPOINTMENT",
+      "provision": "696.71(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Appointment authority ('appointed to hold office during good behaviour by the Governor in Council on the recommendation of the Minister' / 'nommés à titre inamovible par le gouverneur en conseil sur la recommandation du ministre') is 'power'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Governor in Council' matches EN 'by the Governor in Council' and FR 'par le gouverneur en conseil'." },
+        "statement": { "verdict": "ok", "reason": "Captures appointment of Chief Commissioner and other commissioners, Minister's recommendation, and good-behaviour tenure ('à titre inamovible')." },
+        "conditions": { "verdict": "ok", "reason": "Captures the precondition 'on the recommendation of the Minister' ('sur la recommandation du ministre')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in the appointment clause." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.71(2)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.71(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links both 'CC-696.7-COMMISSION' and 'CC-696.7-MINISTER'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.71-3": {
+      "rule": "CC-696.71-3",
+      "provision": "696.71(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory location rule ('The head office of the Commission must be in a place in Canada that is designated by the Governor in Council' / 'Le siège de la Commission est situé au Canada, au lieu que désigne le gouverneur en conseil') fits 'duty' for the Commission's head office." },
+        "actor": { "verdict": "contestable", "reason": "Assigns the rule solely to 'the Commission' for 'The head office of the Commission must be in a place in Canada that is designated by the Governor in Council' ('Le siège de la Commission est situé au Canada, au lieu que désigne le gouverneur en conseil'), omitting the Governor in Council's separate statutory designation power/role (Error Pattern 39) without a separate rule or marked gap." },
+        "statement": { "verdict": "ok", "reason": "Accurately paraphrases the location duty, Canadian territorial constraint, and Governor in Council designation." },
+        "conditions": { "verdict": "missing", "reason": "Leaves conditions empty despite the statutory prerequisite and geographic constraint 'in a place in Canada that is designated by the Governor in Council' ('au Canada, au lieu que désigne le gouverneur en conseil') — the Commission cannot satisfy its head-office duty unless the Governor in Council has designated a place in Canada (Error Patterns 30 and 45)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.71(3)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.71(3)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.71(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 696.71(3) encode only a duty on the Commission or also an unencoded Governor in Council designation power (Pattern 39)?",
+          "readingA": "Duty on 'the Commission' conditioned on GIC designation of a place in Canada.",
+          "readingB": "Split or mark gap for GIC's designation power ('designated by the Governor in Council' / 'au lieu que désigne le gouverneur en conseil').",
+          "whatTurnsOnIt": "Completeness of GIC powers in Part XXI.2."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.72-a": {
+      "rule": "CC-696.72-a",
+      "provision": "696.72(a)",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Encoded as 'applicationGate' with overrides: [], whereas 'The Commission’s mandate is to' / 'review applications made under Part XXI.1 on the grounds of miscarriage of justice after section 3 of the Miscarriage of Justice Review Commission Act (David and Joyce Milgaard’s Law) comes into force' ('La Commission a pour mission :' / 'd’examiner les demandes présentées en vertu de la partie XXI.1 au motif d’erreur judiciaire après l’entrée en vigueur de l’article 3') defines a mandate branch parallel to sibling CC-696.72-b ('definition') and does not fix when another rule applies under docs/rule-shape.md (Patterns 36 and 101)." },
+        "actor": { "verdict": "contestable", "reason": "Carries actor 'the Commission', conflicting with sibling CC-696.72-b ('the Act') under the shared chapeau 'The Commission’s mandate is to' ('La Commission a pour mission :'); if reclassified as 'definition', docs/rule-shape.md requires actor 'the Act'." },
+        "statement": { "verdict": "contestable", "reason": "Compresses 'review applications made under Part XXI.1 on the grounds of miscarriage of justice after section 3 of the Miscarriage of Justice Review Commission Act (David and Joyce Milgaard’s Law) comes into force' ('d’examiner les demandes présentées en vertu de la partie XXI.1 au motif d’erreur judiciaire après l’entrée en vigueur de l’article 3 de la Loi sur la Commission d’examen des erreurs du système judiciaire (Loi de David et Joyce Milgaard)') to 'applications for miscarriage of justice', substitutes 'S.C. 2024, c. 33' without the enacted Act title, and includes XML/pipeline commentary ('The active Body text', 'at the source pin'; cf. Pattern 95)." },
+        "conditions": { "verdict": "wrong", "reason": "Splitting into 'Section 3 of S.C. 2024, c. 33 has come into force.' and 'The application is made under Part XXI.1 on miscarriage-of-justice grounds.' severs the statutory temporal nexus 'applications made under Part XXI.1 on the grounds of miscarriage of justice after section 3 ... comes into force' ('les demandes présentées en vertu de la partie XXI.1 au motif d’erreur judiciaire après l’entrée en vigueur de l’article 3'), falsely capturing pre-commencement applications evaluated after commencement; also replaces the enacted Act title with 'S.C. 2024, c. 33'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.72(a)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.72(a)." },
+        "overrides": { "verdict": "contestable", "reason": "Under kind 'applicationGate', overrides: [] violates docs/rule-shape.md and Patterns 36/101 because 'The Commission’s mandate is to' / 'review applications made under Part XXI.1 on the grounds of miscarriage of justice' has no gate edge; would be ok once kind is corrected to 'definition' or 'power'." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should s. 696.72(a) be kind 'definition' (actor 'the Act', matching CC-696.72-b) rather than 'applicationGate' (actor 'the Commission', overrides [])?",
+          "readingA": "Reclassify as 'definition' ('the Act') or 'power' ('the Commission') because 'The Commission’s mandate is to (a) review...' defines mandate scope, not when another rule applies.",
+          "readingB": "Keep 'applicationGate' to highlight the unmet commencement gate on s. 3 of S.C. 2024, c. 33.",
+          "whatTurnsOnIt": "RuleKind accuracy (`golden_rule_CC_696_72_a`), actor uniformity across s. 696.72, and Pattern 36/101 compliance."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.72-b": {
+      "rule": "CC-696.72-b",
+      "provision": "696.72(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandate/scope clause ('The Commission’s mandate is to ... (b) make recommendations to address systemic issues...' / 'La Commission a pour mission : ... b) de faire des recommandations...') fits 'definition' per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md for scope definition rules." },
+        "statement": { "verdict": "ok", "reason": "Captures systemic-issue recommendations and all four illustrative recipient classes from EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional active mandate at pit-date 2026-07-18 (future NifProvs s. 6 replacement is not in force)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.72(b)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.72(b)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.72(b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.73": {
+      "rule": "CC-696.73",
+      "provision": "696.73",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty ('the Minister must seek ... and must take into account' / 'le ministre cherche ... et tient compte') matches 'duty'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Minister' matches EN 'the Minister' and FR 'le ministre'." },
+        "statement": { "verdict": "ok", "reason": "Captures diversity objective, gender equality, overrepresentation in the criminal justice system, and inclusion of Indigenous peoples and Black persons." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'In making recommendations for commissioner appointments' ('Lorsqu’il formule des recommandations de nomination aux postes de commissaires')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.73." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.73." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.73." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-MINISTER'; 'Commission' does not appear in s. 696.73." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.74-CHIEF": {
+      "rule": "CC-696.74-CHIEF",
+      "provision": "696.74",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes office status ('The Chief Commissioner is a full-time commissioner' / 'Le commissaire en chef exerce sa charge à temps plein') as 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Accurately states that the Chief Commissioner serves full-time." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional status rule." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.74 sentence 1." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.74." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.74." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.74-OTHER": {
+      "rule": "CC-696.74-OTHER",
+      "provision": "696.74",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary appointment basis ('The other commissioners may be appointed as full-time or part-time commissioners' / 'soit à temps plein, soit à temps partiel') fits 'power'." },
+        "actor": { "verdict": "ok", "reason": "Resolves passive 'may be appointed' to 'the Governor in Council' per s. 696.71(2)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states full-time or part-time appointment option for non-Chief commissioners." },
+        "conditions": { "verdict": "ok", "reason": "Captures restriction to 'The other commissioners' ('Les autres commissaires')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.74 sentence 2." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.74." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.74." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.75-1": {
+      "rule": "CC-696.75-1",
+      "provision": "696.75(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory qualification requirement ('must have, in the opinion of the Governor in Council, knowledge and experience' / 'doivent posséder, de l’avis du gouverneur en conseil...') is 'duty'." },
+        "actor": { "verdict": "contestable", "reason": "Assigns actor 'commissioners' from 'The commissioners must have, in the opinion of the Governor in Council, knowledge and experience that is related to the Commission’s mandate' ('Les commissaires doivent posséder, de l’avis du gouverneur en conseil, des connaissances et de l’expérience liées à la mission de la Commission'), conflicting with siblings CC-696.75-2 and CC-696.75-3 ('the Governor in Council as appointing authority') even though GIC forms the statutory opinion and makes appointments." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the requirement of mandate-related knowledge and experience in the Governor in Council's opinion." },
+        "conditions": { "verdict": "wrong", "reason": "Encodes 'The Governor in Council considers the knowledge and experience related to the mandate.' as a condition, converting the statutory subjective standard 'in the opinion of the Governor in Council' ('de l’avis du gouverneur en conseil') into an 'if' precondition (if GIC considers it related, then commissioners must have it) rather than an unconditional qualification requirement measured by GIC's opinion." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.75(1)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.75(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.75(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should s. 696.75(1)'s actor be 'the Governor in Council as appointing authority' (matching siblings CC-696.75-2 and CC-696.75-3) rather than 'commissioners'?",
+          "readingA": "Actor is 'the Governor in Council as appointing authority' because GIC holds the statutory opinion ('in the opinion of the Governor in Council') and exercises the appointment power.",
+          "readingB": "Actor is 'commissioners' as the grammatical subject of 'The commissioners must have...'.",
+          "whatTurnsOnIt": "Actor consistency across s. 696.75(1)–(3) and removing the inverted condition."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.75-2": {
+      "rule": "CC-696.75-2",
+      "provision": "696.75(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory composition threshold ('At least one third of the commissioners, including the Chief Commissioner, must be...' / 'Au moins le tiers des commissaires, dont le commissaire en chef, sont membres...') is 'duty'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Governor in Council as appointing authority' accurately reflects who satisfies appointment-time composition quotas." },
+        "statement": { "verdict": "ok", "reason": "Preserves one-third floor, Chief Commissioner inclusion, provincial bar good standing (territories included via Interpretation Act s. 35(1)), and 10 years' criminal-law practice at appointment." },
+        "conditions": { "verdict": "ok", "reason": "Captures both cumulative tests ('bar-standing and ten-year experience tests at the time of appointment') and Chief Commissioner inclusion (though phrased imperatively rather than as an 'if' trigger)." },
+        "amounts": { "verdict": "ok", "reason": "Prose slice; 'one third' and 'ten years' are carried in statement per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "No typed formula in prose slice." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.75(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.75-3": {
+      "rule": "CC-696.75-3",
+      "provision": "696.75(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory qualified-diversity target ('At least one half of the commissioners must not, if possible, be persons described in subsection (2)' / 'Au moins la moitié des commissaires sont des personnes qui ne sont pas, si possible, visées au paragraphe (2)') is 'duty'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Governor in Council as appointing authority' properly reflects appointment-composition responsibility." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the 'if possible' one-half floor outside the s. 696.75(2) class." },
+        "conditions": { "verdict": "ok", "reason": "Captures the statutory feasibility qualifier 'if possible' ('si possible')." },
+        "amounts": { "verdict": "ok", "reason": "Prose slice; 'one half' is carried in statement per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "No typed formula in prose slice." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.75(3)." },
+        "defLinks": { "verdict": "ok", "reason": "No link to CC-2-PERSON needed; 'persons described in subsection (2)' refers solely to natural-person commissioners (bar members)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.76-1": {
+      "rule": "CC-696.76-1",
+      "provision": "696.76(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Constitutive office-role provision ('The Chief Commissioner is the chief executive officer of the Commission and has supervision over and direction of...' / 'est le premier dirigeant de la Commission; à ce titre, il en assure la direction et contrôle la gestion de son personnel') fits 'definition' under docs/rule-shape.md (borderline with managerial 'power')." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md for definition rules." },
+        "statement": { "verdict": "ok", "reason": "Captures CEO status and supervision/direction of Commission work and employees (consistent with FR 'direction et contrôle la gestion de son personnel')." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional office-role rule." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.76(1)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.76(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.76(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.76-2-ACTING": {
+      "rule": "CC-696.76-2-ACTING",
+      "provision": "696.76(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary authorization ('the Commission may authorize' / 'la Commission peut autoriser') is 'power'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Commission' matches EN and FR text." },
+        "statement": { "verdict": "ok", "reason": "Captures authorization power, s. 696.75(2) qualification, absence/incapacity/vacancy triggers, and notes the 90-day limit in sentence 2." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the absence/incapacity/vacancy trigger and the s. 696.75(2) qualification requirement (explicit in FR 'doit remplir les exigences prévues au paragraphe 696.75(2)')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in sentence 1 of s. 696.76(2)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.76(2) sentence 1." },
+        "overrides": { "verdict": "ok", "reason": "Restrictive proviso edge sits on sibling CC-696.76-2-LIMIT whose words contain 'however'." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.76-2-LIMIT": {
+      "rule": "CC-696.76-2-LIMIT",
+      "provision": "696.76(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory restriction ('is not, however, authorized to act as Chief Commissioner for more than 90 days without the Governor in Council’s approval' / 'l’intérim ne peut dépasser quatre-vingt-dix jours sans l’approbation du gouverneur en conseil') is 'prohibition'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the authorized acting Chief Commissioner' matches EN 'The authorized commissioner'." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves the >90-day boundary and GIC approval requirement (noting EN binds the authorized commissioner while FR caps 'l’intérim')." },
+        "conditions": { "verdict": "ok", "reason": "Captures prior authorization under s. 696.76(2), exceeding 90 days, and absence of GIC approval." },
+        "amounts": { "verdict": "ok", "reason": "Prose slice; '90 days' is carried in statement and conditions per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "No typed formula in prose slice." },
+        "overrides": { "verdict": "contestable", "reason": "Carries exception edge targeting '696.76(2)', its own shared provision with CC-696.76-2-ACTING, creating a provision-level self-loop for an internal 'however' ('cependant') proviso ('is not, however, authorized to act as Chief Commissioner for more than 90 days without the Governor in Council’s approval') rather than an inter-provision exception; also note EN binds the commissioner whereas FR caps 'l’intérim ne peut dépasser quatre-vingt-dix jours'." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION' via the Chief Commissioner office in s. 696.76(2)." }
+      },
+      "bilingualPass": "versions diverge, shared meaning is contestable (minor: EN 'The authorized commissioner is not... authorized... for more than 90 days' vs FR 'l’intérim ne peut dépasser quatre-vingt-dix jours', which could cap sequential acting periods)",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should 'CC-696.76-2-LIMIT' retain a self-looping exception edge targeting shared provision '696.76(2)', and how does EN 'The authorized commissioner' compare to FR 'l’intérim'?",
+          "readingA": "Drop the self-referential exception edge since 'however' limits sentence 1 within the same provision designation, and note the EN/FR sequential-acting nuance.",
+          "readingB": "Keep the exception edge to represent sentence 2 restricting CC-696.76-2-ACTING (`combo_1`).",
+          "whatTurnsOnIt": "Self-loop semantics of provision-level override edges and sequential acting tenure."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.77-1": {
+      "rule": "CC-696.77-1",
+      "provision": "696.77(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory term-length and staggering rule ('is to be appointed to hold office for a term not exceeding seven years such that...' / 'Le mandat des commissaires est de sept ans au maximum...') is 'duty'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Governor in Council as appointing authority' accurately resolves the passive 'is to be appointed' via s. 696.71(2)." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'at most seven years' ('not exceeding seven years' / 'sept ans au maximum'), 'to the extent possible', calendar-year basis, and 'at most half' ('more than one half ... do not end' / 'au plus la moitié')." },
+        "conditions": { "verdict": "ok", "reason": "Captures appointment/term-fixing trigger, 'to the extent possible' qualifier, and calendar-year frame." },
+        "amounts": { "verdict": "ok", "reason": "Prose slice; 'seven years' and 'half' are carried in statement per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "No typed formula in prose slice." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.77(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.77-2": {
+      "rule": "CC-696.77-2",
+      "provision": "696.77(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary reappointment authority ('A commissioner may be reappointed' / 'Le mandat des commissaires peut être reconduit') is 'power'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Governor in Council as appointing authority' resolves passive voice via s. 696.71(2)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states that a commissioner may be reappointed." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional reappointment power." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.77(2)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.77(2)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.77(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.77-3": {
+      "rule": "CC-696.77-3",
+      "provision": "696.77(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Removal authority ('may be removed for cause by the Governor in Council' / 'peut être révoqué pour motif valable par le gouverneur en conseil') is 'power'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Governor in Council' matches EN and FR text." },
+        "statement": { "verdict": "ok", "reason": "Accurately states GIC removal power for cause." },
+        "conditions": { "verdict": "ok", "reason": "Captures the precondition 'for cause' ('pour motif valable')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.77(3)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.77(3)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.77(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.78-1": {
+      "rule": "CC-696.78-1",
+      "provision": "696.78(1)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Encoded as 'permission' without marking a Marked Gap #3 convention strain, whereas EN 'A commissioner is to receive the remuneration that is fixed by the Governor in Council' and FR 'Les commissaires reçoivent la rémunération fixée par le gouverneur en conseil' use mandatory entitlement/payment language (contrasting with 'is entitled to be paid' in s. 696.78(2) and matching 'is to be appointed' in s. 696.77(1), encoded as 'duty')." },
+        "actor": { "verdict": "contestable", "reason": "Names only 'a commissioner' for 'A commissioner is to receive the remuneration that is fixed by the Governor in Council' ('Les commissaires reçoivent la rémunération fixée par le gouverneur en conseil'), omitting the Governor in Council's separate statutory authority/function to fix remuneration (Error Pattern 39)." },
+        "statement": { "verdict": "ok", "reason": "States commissioner's entitlement to remuneration fixed by GIC and marks the missing numerical rate as a gap (noting that 'is entitled to receive' slightly softens mandatory 'is to receive')." },
+        "conditions": { "verdict": "missing", "reason": "Leaves conditions empty despite the statutory prerequisite 'that is fixed by the Governor in Council' ('fixée par le gouverneur en conseil'), inconsistent with sibling CC-696.78-2 which places 'Payment is in accordance with Treasury Board directives.' in conditions (Error Patterns 30 and 45)." },
+        "amounts": { "verdict": "ok", "reason": "No numerical rate in s. 696.78(1); marked gap noted in statement." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.78(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.78(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Is s. 696.78(1) properly encoded as 'permission' on 'a commissioner' with conditions: []?",
+          "readingA": "Add 'The Governor in Council has fixed the remuneration.' to conditions, mark the 'permission' convention strain (or reclassify as 'duty'), and add/mark GIC's fixing authority.",
+          "readingB": "Keep 'permission' as the project convention for statutory entitlements without a dedicated entitlement kind.",
+          "whatTurnsOnIt": "Alignment with mandatory 'is to receive' / 'reçoivent', GIC fixing-authority coverage, and consistency with CC-696.78-2."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.78-2": {
+      "rule": "CC-696.78-2",
+      "provision": "696.78(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory reimbursement entitlement ('is entitled to be paid' / 'sont indemnisés') uses 'permission' under the 9-kind schema (borderline Marked Gap #3 convention note)." },
+        "actor": { "verdict": "ok", "reason": "Actor 'a commissioner' matches EN 'A commissioner' and FR 'Ils'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures travel/living expenses, full-time workplace vs part-time residence distinction, Treasury Board directives, and explicitly documents the EN 'reasonable' vs FR omission per R. v. Daoust." },
+        "conditions": { "verdict": "ok", "reason": "Records all 4 statutory conditions including duties nexus, ordinary workplace/residence distinction, Treasury Board directives, and the reserved EN 'reasonable' vs FR wording point." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.78(2)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.78(2)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.78(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions diverge, shared meaning is contestable (expressly recorded in statement and conditions[3]: EN 'reasonable travel and living expenses' vs FR 'frais de déplacement et de séjour')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.78-3-COMPENSATION": {
+      "rule": "CC-696.78-3-COMPENSATION",
+      "provision": "696.78(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deeming rule ('A commissioner is deemed to be an employee for the purposes of the Government Employees Compensation Act' / 'Ils sont réputés être des agents de l’État...') is 'definition' per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the GECA employee deeming (FR 'agents de l’État' matches G-5 s. 2 defined term)." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional deeming for GECA purposes." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.78(3) first limb." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.78(3)." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge with full words 'is deemed to be an employee for the purposes of the Government Employees Compensation Act' and targetEncoded: false." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.78-3-AERONAUTICS": {
+      "rule": "CC-696.78-3-AERONAUTICS",
+      "provision": "696.78(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Second deeming limb of s. 696.78(3) is 'definition' per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Accurately states that a commissioner is deemed employed in the federal public administration for regulations under Aeronautics Act s. 9." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional deeming for Aeronautics Act s. 9 regulations." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.78(3) second limb." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.78(3)." },
+        "overrides": { "verdict": "wrong", "reason": "Deeming edge carries words 'to be employed in the federal public administration' with note: '', omitting both the shared deeming verb from sentence start ('A commissioner is deemed ... and to be employed in the federal public administration for the purposes of any regulations made under section 9 of the Aeronautics Act' / 'Ils sont réputés ... appartenir à l’administration publique fédérale pour l’application des règlements pris en vertu de l’article 9 de la Loi sur l’aéronautique') and the contiguous statutory purpose limit 'for the purposes of any regulations made under section 9 of the Aeronautics Act' already present in quote (Error Pattern 73)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.79-1": {
+      "rule": "CC-696.79-1",
+      "provision": "696.79(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Present indicative in federal drafting ('The Chief Commissioner convenes and presides at meetings of the Commission' / 'Le commissaire en chef convoque et préside les réunions de la Commission') states a mandatory institutional 'duty'." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Chief Commissioner' matches EN and FR text." },
+        "statement": { "verdict": "ok", "reason": "Accurately states both convening and presiding duties." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional ongoing duty of the Chief Commissioner." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.79(1)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.79(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.79(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.79-2": {
+      "rule": "CC-696.79-2",
+      "provision": "696.79(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Constitutive quorum rule ('One half of the commissioners holding office constitutes a quorum' / 'Le quorum est constitué par la moitié des commissaires en fonction') fits 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves 'one half of the commissioners holding office' ('en fonction')." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional quorum definition." },
+        "amounts": { "verdict": "ok", "reason": "Prose slice; 'One half' is carried in statement per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "No typed formula in prose slice." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.79(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no s. 696.7 defined term." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-696.79-3": {
+      "rule": "CC-696.79-3",
+      "provision": "696.79(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Constitutive decision rule ('A decision of a majority of the commissioners at a meeting is a decision of the Commission' / 'Les décisions de la Commission sont prises à la majorité des commissaires présents à la réunion') fits 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Harmonizes EN 'at a meeting' and FR 'présents à la réunion' accurately as 'present at the meeting'." },
+        "conditions": { "verdict": "ok", "reason": "No extra unstated conditions in s. 696.79(3)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 696.79(3)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 696.79(3)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 696.79(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-696.7-COMMISSION'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  }
+}

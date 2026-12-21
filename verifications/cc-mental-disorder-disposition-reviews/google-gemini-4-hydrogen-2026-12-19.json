@@ -1,0 +1,1578 @@
+{
+  "block": "cc-mental-disorder-disposition-reviews",
+  "title": "Disposition reviews",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-1ef89170",
+  "childBriefStatementHash": "stmt-bc2b2bd3",
+  "claimIssue": 1430,
+  "parentClaimIssue": 1404,
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual verification: docs/rules-blocks.json on main records the block's drafter and second reader as OpenAI Codex GPT-6 family ('same family as drafter'); this run uses Google Gemini (Gemini 4 Hydrogen (High) runner with isolated Orchestrator (Neon) and Gemini 4 Hydrogen (High) blind second-reading adjudicators) judging all 25 rules blind against official English and French C-46.xml.",
+  "who": "independent cross-family blind bilingual judge (all 25 rules, EN and FR): Google Gemini (Gemini 4 Hydrogen (High) runner with isolated Gemini Pro Orchestrator (Neon) and Gemini 4 Hydrogen (High) adjudications) judging an OpenAI Codex GPT-6 family encoding",
+  "model": "Google Gemini (Gemini 4 Hydrogen (High); isolated Gemini Pro Orchestrator (Neon) and Gemini 4 Hydrogen (High) blind adjudications)",
+  "date": "2026-12-19",
+  "sourceVersion": "Justice Canada XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code (C-46) EN (src-data/laws-lois-xml/eng/acts/C-46.xml, sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR (src-data/laws-lois-xml/fra/lois/C-46.xml, sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:lastAmendedDate 2026-07-18, lims:current-date 2026-07-21; National Defence Act (N-5) ss. 202.161, 202.162, 202.25; applicable release window [2026-07-18, 2026-07-22)",
+  "packetPath": "src-data/laws-lois-xml/eng/acts/C-46.xml, src-data/laws-lois-xml/fra/lois/C-46.xml, results/cc-mental-disorder-disposition-reviews-rules.json, results/cc-mental-disorder-definitions-rules.json, results/cc-mental-disorder-hearing-records-rules.json, results/cc-foundations-general-rules.json, results/cc-appeals-supreme-court-rules.json, docs/error-patterns.md",
+  "scope": "25 of 25 rules (200 of 200 fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, Part XX.1 ss. 672.81–672.85 (all 5 live sections; s. 672.83(2) verified repealed [2005, c. 22, s. 29] / [Abrogé, 2005, ch. 22, art. 29] in both languages; s. 672.81(1.3)(a) in force 2026-07-18 per S.C. 2026, c. 19, s. 54), every wrong and missing verdict anchored to a verbatim substring of official EN or FR XML",
+  "mechanical": {
+    "blockChecker": "python3 tools/rules_cc-mental-disorder-disposition-reviews.py: C-46 cc-mental-disorder-disposition-reviews: 25 rules {'applicationGate': 1, 'definition': 4, 'duty': 14, 'power': 6}; 18 edges (8 resolved, 10 marked unencoded); 84 definition links; 43 prose conditions; 7 combinations; 13 golden theorems; all quote, override-words and section checks pass",
+    "goldenCheck": "python3 tools/check_golden.py --committed-only: GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "countsCheck": "python3 tools/check_counts.py: COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+    "accounting": "python3 tools/accounting.py --rules results/cc-mental-disorder-disposition-reviews-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml: accounting: 25 rules, 2 unaccounted items (both raw T1 hits adjudicated as false positives: CC-672.81-1.2 status predicate 'subject to a disposition', and CC-672.84-5-SEND shared-subsection match from sentence 2 encoded on CC-672.84-5-REVIEW)",
+    "comparators": "python3 tools/comparators.py --rules results/cc-mental-disorder-disposition-reviews-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml: comparator accounting: 0 formula rules, 0 unaccounted items",
+    "boundary": "not-applicable (0 typed formula rules)",
+    "properties": "not-applicable (0 typed formula rules)",
+    "leanChecks": "\"$LEANLAWBAR_LAKE_SHIM\" env lean CaLaw/Rules/CcMentalDisorderDispositionReviews.lean exited 0; grep for sorry/native_decide in CaLaw/ and Rules/ clean (none found)"
+  },
+  "summary": {
+    "rulesTotal": 25,
+    "rulesAllOk": 22,
+    "fieldsTotal": 200,
+    "countsByVerdict": {
+      "ok": 197,
+      "wrong": 1,
+      "missing": 2,
+      "contestable": 0
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 25,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 25,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 24,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "conditions": {
+        "ok": 24,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 25,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 25,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 25,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 24,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 17,
+      "diverge-shared-meaning": 6,
+      "diverge-escalate": 2
+    },
+    "gapCallsTotal": 16,
+    "escalationsTotal": 2
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-672.81-1",
+      "provision": "672.81(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'every twelve months thereafter' aligns with FR 'à l’intérieur de chaque période de douze mois suivante'; both exclude absolute discharges under s. 672.54(a) ('other than' / 'à l’exception de')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory statutory command ('shall hold a hearing' / 'tient une nouvelle audience') is accurately classified as 'duty'.",
+          "anchor": "A Review Board shall hold a hearing"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the grammatical subject 'A Review Board' / 'La commission d’examen'.",
+          "anchor": "A Review Board shall hold a hearing"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 12-month initial and recurring annual review duty while the Board's disposition remains in force and excludes absolute discharges under para. 672.54(a), harmonizing EN and FR ('à l’intérieur de chaque période de douze mois suivante').",
+          "anchor": "not later than twelve months after making a disposition and every twelve months thereafter for as long as the disposition remains in force, to review any disposition that it has made in respect of an accused, other than an absolute discharge under paragraph 672.54(a)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites—an in-force disposition made by the Board concerning the accused and the para. 672.54(a) carve-out—are explicitly recorded.",
+          "anchor": "for as long as the disposition remains in force, to review any disposition that it has made in respect of an accused, other than an absolute discharge under paragraph 672.54(a)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule without typed formula; the 12-month intervals are carried in statement per docs/rule-shape.md.",
+          "anchor": "not later than twelve months after making a disposition and every twelve months thereafter"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(1); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records the internal carve-out ('other than an absolute discharge under paragraph 672.54(a)') as an unencoded exception edge with verbatim words.",
+          "anchor": "other than an absolute discharge under paragraph 672.54(a)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, and CC-672.1-DISPOSITION; all three defined terms appear in s. 672.81(1) without contrary intention.",
+          "anchor": "A Review Board shall hold a hearing not later than twelve months after making a disposition"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Encoded rule for paragraph 672.54(a) absolute discharge",
+          "whereItLives": "Criminal Code s. 672.54(a) (outside this slice; targetEncoded = false)",
+          "whichRuleFieldsItLimits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-1.1",
+      "provision": "672.81(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'holding a hearing' and FR 'tenue d’une audience de révision' share the same meaning under s. 672.81; both require counsel representation and consent of both the accused and the Attorney General."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority ('may extend' / 'peut proroger') is accurately classified as 'power'.",
+          "anchor": "the Review Board may extend the time for holding a hearing"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches 'the Review Board' / 'la commission d’examen'.",
+          "anchor": "the Review Board may extend the time"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the discretionary extension up to 24 months after the making or reviewing of a disposition.",
+          "anchor": "extend the time for holding a hearing to a maximum of twenty-four months after the making or reviewing of a disposition"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both cumulative statutory prerequisites—representation by counsel and mutual consent of the accused and the Attorney General—are recorded.",
+          "anchor": "if the accused is represented by counsel and the accused and the Attorney General consent to the extension."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; the 24-month ceiling is carried in statement per docs/rule-shape.md.",
+          "anchor": "to a maximum of twenty-four months"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(1.1); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the notwithstanding edge targeting encoded '672.81(1)' with verbatim words 'Despite subsection (1)' ('Par dérogation au paragraphe (1)').",
+          "anchor": "Despite subsection (1)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, CC-672.1-DISPOSITION, and CC-2-AG without contrary intention (s. 2 'counsel' is unencoded in dependsOn blocks and recorded as a gap call).",
+          "anchor": "the accused and the Attorney General consent to the extension."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of 'counsel' ('avocat') is encoded in cc-jury-qualifications-empanelling (CC-2-COUNSEL), outside this block's dependsOn list",
+          "whereItLives": "Criminal Code s. 2",
+          "whichRuleFieldsItLimits": [
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-1.2",
+      "provision": "672.81(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN para. (a) 'not criminally responsible' corresponds to FR 'verdict de non-responsabilité criminelle pour cause de troubles mentaux' (the defined s. 672.1(1) term). Both EN and FR literally cite paragraph 672.121(a) in para. (c). In para. (b), EN 'is subject to a disposition' / FR 'fait l’objet d’une décision' is a status predicate, not an override."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority ('may ... extend' / 'peut ... proroger') is accurately classified as 'power'.",
+          "anchor": "the Review Board may, after making a disposition, extend the time"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the enacted subject.",
+          "anchor": "the Review Board may, after making a disposition, extend the time"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the post-disposition power at the conclusion of a s. 672.81 hearing to extend the next s. 672.81 hearing up to 24 months when the statutory findings are made.",
+          "anchor": "at the conclusion of a hearing under this section the Review Board may, after making a disposition, extend the time for holding a subsequent hearing under this section to a maximum of twenty-four months"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the chapeau timing requirement and all three cumulative paragraphs (a), (b), and (c), including the literal statutory cross-reference to paragraph 672.121(a) present in both EN and FR.",
+          "anchor": "the accused has been found not criminally responsible for a serious personal injury offence;"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; the 24-month ceiling is carried in statement per docs/rule-shape.md.",
+          "anchor": "to a maximum of twenty-four months"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(1.2); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the notwithstanding edge targeting encoded '672.81(1)'. The accounting.py T1 hit on 'subject to' in paragraph (b) ('the accused is subject to a disposition made under paragraph 672.54(c)', FR 'l’accusé fait l’objet d’une décision') is a false positive for a status predicate, not an override.",
+          "anchor": "Despite subsection (1)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all seven relevant encoded definitions: CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, CC-672.1-DISPOSITION, CC-672.1-NCR-VERDICT, CC-672.51-1, CC-672.1-ASSESSMENT, and CC-672.81-1.3.",
+          "anchor": "disposition information within the meaning of subsection 672.51(1) and an assessment report made under an assessment ordered under paragraph 672.121(a)"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "External provisions 672.54(c) and 672.121(a) (noting the enacted literal reference to 672.121(a) rather than 672.121(b) in both EN and FR)",
+          "whereItLives": "Criminal Code ss. 672.54(c) and 672.121(a)",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-1.3",
+      "provision": "672.81(1.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN places 'including the accused’s intimate partner, a member of the intimate partner’s family and a member of the accused’s family' in the para. (a) chapeau modifying 'another person'; FR places it in subpara. (a)(i) and ties subpara. (a)(ii) back via 'cette personne'. Both languages cover the same victim scope across (i) and (ii), as replaced in force 2026-07-18 by S.C. 2026, c. 19, s. 54."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional provision ('serious personal injury offence means' / 'infraction grave contre la personne s’entend') is accurately classified as 'definition'.",
+          "anchor": "For the purposes of subsection (1.2), serious personal injury offence means"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 672.81(1.2) scope, both branches (conduct branch and listed-offence branch), every listed Criminal Code section (151, 152, 153, 153.1, 155, 160, 170, 171, 172, 271, 272, 273) and attempts, and the July 18, 2026 replacement including intimate partners and family members of the intimate partner or accused.",
+          "anchor": "an indictable offence involving any of the following in respect of another person, including the accused’s intimate partner, a member of the intimate partner’s family and a member of the accused’s family"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is consistent with docs/rule-shape.md for an unconditional definition whose scope ('For subsection 672.81(1.2)') and disjunctive branches are carried in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.81(1.3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(1.3); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.81(1.3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: defLinks is empty ([]), omitting CC-672.1-ACCUSED even though paragraph (a) expressly uses the defined Part XX.1 term 'accused' ('the accused’s intimate partner ... and a member of the accused’s family' / 'le partenaire intime de l’accusé ... ou de l’accusé') and CC-672.1-ACCUSED is encoded in cc-mental-disorder-definitions and imported in this slice.",
+          "anchor": "including the accused’s intimate partner, a member of the intimate partner’s family and a member of the accused’s family:"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of 'intimate partner' ('partenaire intime') is not encoded in any block in results/",
+          "whereItLives": "Criminal Code s. 2",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "defLinks"
+          ]
+        },
+        {
+          "whatIsMissing": "Commencement and transitional provisions of S.C. 2026, c. 19, s. 54 (which replaced s. 672.81(1.3)(a) in force 2026-07-18); annual-statutes-lois-annuelles in src-data/ ends at 2025 (Pattern 106 check)",
+          "whereItLives": "S.C. 2026, c. 19 (annual statute XML absent from src-data/laws-lois-xml/annual-statutes-lois-annuelles/)",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        },
+        {
+          "whatIsMissing": "Listed indictable offences in ss. 151, 152, 153, 153.1, 155, 160, 170, 171, 172, 271, 272, 273",
+          "whereItLives": "Criminal Code Part V and Part VIII",
+          "whichRuleFieldsItLimits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-1.31",
+      "provision": "672.81(1.31)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages authorize a 36-month consent extension for a high-risk accused despite subsections (1) to (1.2), on counsel representation and mutual consent of the accused and Attorney General."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority ('may extend' / 'peut ... proroger') is accurately classified as 'power'.",
+          "anchor": "the Review Board may extend the time for holding a hearing"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the statutory subject.",
+          "anchor": "the Review Board may extend the time"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the power to extend up to 36 months after making or reviewing a disposition for a high-risk accused.",
+          "anchor": "extend the time for holding a hearing in respect of a high-risk accused to a maximum of 36 months after making or reviewing a disposition"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all three conditions: high-risk accused status, representation by counsel, and consent of both accused and Attorney General.",
+          "anchor": "if the accused is represented by counsel and the accused and the Attorney General consent to the extension."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; the 36-month ceiling is carried in statement per docs/rule-shape.md.",
+          "anchor": "to a maximum of 36 months"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(1.31); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly expands the ranged override 'Despite subsections (1) to (1.2)' into three individual notwithstanding edges targeting encoded 672.81(1), 672.81(1.1), and 672.81(1.2) (Pattern 52 clean).",
+          "anchor": "Despite subsections (1) to (1.2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-HIGH-RISK, CC-672.1-REVIEW-BOARD, CC-672.1-DISPOSITION, and CC-2-AG without contrary intention.",
+          "anchor": "if the accused is represented by counsel and the accused and the Attorney General consent to the extension."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-1.32",
+      "provision": "672.81(1.32)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR align across the high-risk status trigger, s. 672.47(4) or s. 672.81 hearing anchor, s. 672.51(1) disposition information, s. 672.121(c) assessment report, and 36-month ceiling."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority ('may ... extend' / 'peut ... proroger') is accurately classified as 'power'.",
+          "anchor": "the Review Board may, after making a disposition, extend the time"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the statutory subject.",
+          "anchor": "the Review Board may, after making a disposition, extend the time"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 36-month subsequent-hearing extension power at the conclusion of a qualifying hearing after making a disposition.",
+          "anchor": "at the conclusion of a hearing under subsection 672.47(4) or this section in respect of a high-risk accused, the Review Board may, after making a disposition, extend the time for holding a subsequent hearing under this section to a maximum of 36 months"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records high-risk status, conclusion of a s. 672.47(4) or s. 672.81 hearing with disposition made, and Board satisfaction on relevant information including s. 672.51(1) disposition information and a para. 672.121(c) assessment report that improvement is unlikely and detention remains necessary.",
+          "anchor": "if the Review Board is satisfied on the basis of any relevant information, including disposition information as defined in subsection 672.51(1) and an assessment report made under an assessment ordered under paragraph 672.121(c), that the accused’s condition is not likely to improve and that detention remains necessary for the period of the extension."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; the 36-month ceiling is carried in statement per docs/rule-shape.md.",
+          "anchor": "to a maximum of 36 months"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(1.32); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly expands 'Despite subsections (1) to (1.2)' into three notwithstanding edges targeting encoded 672.81(1), 672.81(1.1), and 672.81(1.2).",
+          "anchor": "Despite subsections (1) to (1.2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-HIGH-RISK, CC-672.1-REVIEW-BOARD, CC-672.1-DISPOSITION, CC-672.51-1, and CC-672.1-ASSESSMENT.",
+          "anchor": "disposition information as defined in subsection 672.51(1) and an assessment report made under an assessment ordered under paragraph 672.121(c)"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "External provisions subsection 672.47(4) and paragraph 672.121(c)",
+          "whereItLives": "Criminal Code ss. 672.47(4) and 672.121(c)",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-1.4",
+      "provision": "672.81(1.4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall provide notice' and FR 'est tenue de donner avis' match identically across all three notice recipients."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall provide notice' / 'est tenue de donner avis') is accurately classified as 'duty'.",
+          "anchor": "it shall provide notice of the extension"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches 'the Review Board' / 'La commission d’examen'.",
+          "anchor": "If the Review Board extends the time"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately names the duty to notify the accused, prosecutor, and person in charge of the hospital where the accused is detained.",
+          "anchor": "shall provide notice of the extension to the accused, the prosecutor and the person in charge of the hospital where the accused is detained."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the condition triggering the notice duty: an extension under s. 672.81(1.2) or (1.32).",
+          "anchor": "If the Review Board extends the time for holding a hearing under subsection (1.2) or (1.32)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.81(1.4).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(1.4); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.81(1.4).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-2-PROSECUTOR, CC-672.1-HOSPITAL, and CC-672.1-REVIEW-BOARD without contrary intention.",
+          "anchor": "to the accused, the prosecutor and the person in charge of the hospital"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-1.5",
+      "provision": "672.81(1.5)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses a deeming fiction ('is deemed to be a disposition for the purpose of sections 672.72 to 672.78'), whereas FR applies the appeal provisions directly ('Les articles 672.72 à 672.78 s’appliquent à la décision...'). Both versions produce the identical legal result (appealability under ss. 672.72–672.78), and statement explicitly discloses the FR phrasing."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' follows docs/rule-shape.md ('Deeming rules themselves are ordinary rules (usually kind definition) whose overrides carry the deeming edges'), anchored to EN 'is deemed to be a disposition', with FR direct application expressly recorded in statement.",
+          "anchor": "is deemed to be a disposition for the purpose of sections 672.72 to 672.78."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows docs/rule-shape.md convention for deeming/definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the deemed-disposition rule for ss. 672.72–672.78 and records the FR direct-application phrasing.",
+          "anchor": "A decision by the Review Board to extend the time for holding a hearing under subsection (1.2) or (1.32) is deemed to be a disposition for the purpose of sections 672.72 to 672.78."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the prerequisite extension decision under s. 672.81(1.2) or (1.32).",
+          "anchor": "to extend the time for holding a hearing under subsection (1.2) or (1.32)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.81(1.5).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(1.5); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the deeming edge with verbatim words 'is deemed to be a disposition for the purpose of sections 672.72 to 672.78' and targetEncoded = false per docs/rule-shape.md.",
+          "anchor": "is deemed to be a disposition for the purpose of sections 672.72 to 672.78"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-REVIEW-BOARD and CC-672.1-DISPOSITION.",
+          "anchor": "is deemed to be a disposition for the purpose of sections 672.72 to 672.78."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Appeal provisions in Criminal Code ss. 672.72 to 672.78",
+          "whereItLives": "Criminal Code ss. 672.72–672.78",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-2",
+      "provision": "672.81(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the person in charge of the place where the accused is detained or directed to attend' and FR 'la personne responsable du lieu où l’accusé est détenu ou doit se présenter' match identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory command ('shall hold a hearing' / 'tient une audience') is accurately classified as 'duty'.",
+          "anchor": "The Review Board shall hold a hearing"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the statutory subject.",
+          "anchor": "The Review Board shall hold a hearing"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "cf. Pattern 23: statement invents 'the designated person’s request', whereas neither EN ('the person in charge of the place where the accused is detained or directed to attend') nor FR ('la personne responsable du lieu où l’accusé est détenu ou doit se présenter') uses 'designated'—a defined statutory concept elsewhere in Part XX.1 (s. 672.1(1) hospital, Review Board, assessment, party)—and s. 672.81(2) reaches any place where a conditionally discharged accused is directed to attend under para. 672.54(b).",
+          "anchor": "after receiving notice that the person in charge of the place where the accused is detained or directed to attend requests the review."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the para. 672.54(b) or (c) disposition prerequisite and receipt of notice of the request by the person in charge of the place where the accused is held or directed to attend.",
+          "anchor": "any disposition made under paragraph 672.54(b) or (c) as soon as practicable after receiving notice that the person in charge of the place where the accused is detained or directed to attend requests the review."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.81(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(2); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.81(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, and CC-672.1-DISPOSITION.",
+          "anchor": "The Review Board shall hold a hearing to review any disposition made under paragraph 672.54(b) or (c)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-2.1",
+      "provision": "672.81(2.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'a decision to significantly increase the restrictions on the liberty of the accused' and FR 'tout resserrement important des privations de liberté de l’accusé' match substantively alongside the s. 672.56(2) notice trigger."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall hold a hearing' / 'tient une audience') is accurately classified as 'duty'.",
+          "anchor": "The Review Board shall hold a hearing"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the statutory subject.",
+          "anchor": "The Review Board shall hold a hearing"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the duty to review a significant increase in restrictions on liberty as soon as practicable after receiving the s. 672.56(2) notice.",
+          "anchor": "to review a decision to significantly increase the restrictions on the liberty of the accused, as soon as practicable after receiving the notice referred to in subsection 672.56(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both the significant restriction-increase event and receipt of the s. 672.56(2) notice.",
+          "anchor": "a decision to significantly increase the restrictions on the liberty of the accused, as soon as practicable after receiving the notice referred to in subsection 672.56(2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.81(2.1) itself (the >7-day threshold lives in s. 672.56(2)).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(2.1); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.81(2.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-REVIEW-BOARD.",
+          "anchor": "The Review Board shall hold a hearing to review a decision to significantly increase the restrictions on the liberty of the accused"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Subsection 672.56(2) (which governs delegated restriction increases remaining in force > 7 days and the notice to the Review Board)",
+          "whereItLives": "Criminal Code s. 672.56(2)",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.81-3",
+      "provision": "672.81(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN states 'subsequently imposed' and 'after receiving notice of that sentence', while FR states 'après qu’elle est informée qu’une peine d’emprisonnement lui a été infligée' (omitting an explicit 'subsequently' adverb and using 'informée' rather than formal 'avis'). The rule encodes the narrower shared requirement ('subsequently imposed' and 'receives notice')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty ('shall hold a hearing' / 'doit tenir une audience') is accurately classified as 'duty'.",
+          "anchor": "the Review Board shall hold a hearing"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the statutory subject.",
+          "anchor": "the Review Board shall hold a hearing"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to hold a review hearing as soon as practicable after receiving notice of the subsequent sentence of imprisonment.",
+          "anchor": "the Review Board shall hold a hearing to review the disposition as soon as is practicable after receiving notice of that sentence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records custodial detention under para. 672.54(c), subsequent sentence of imprisonment for another offence, and receipt of notice by the Board.",
+          "anchor": "Where an accused is detained in custody pursuant to a disposition made under paragraph 672.54(c) and a sentence of imprisonment is subsequently imposed on the accused in respect of another offence"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.81(3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.81(3); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.81(3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, and CC-672.1-DISPOSITION.",
+          "anchor": "the Review Board shall hold a hearing to review the disposition"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.82-1",
+      "provision": "672.82(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'any of its dispositions at any time, of its own motion or at the request of the accused or any other party' aligns identically with FR 'en tout temps ... de sa propre initiative ou à la demande de l’accusé ou de toute autre partie pour réviser ses propres décisions'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority ('may hold a hearing' / 'peut ... tenir une audience') is accurately classified as 'power'.",
+          "anchor": "A Review Board may hold a hearing to review any of its dispositions at any time"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches 'A Review Board' / 'La commission d’examen'.",
+          "anchor": "A Review Board may hold a hearing"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures discretionary timing ('at any time'), limitation to the Board's own dispositions, and the disjunctive initiation modes (own motion, accused's request, or any other party's request).",
+          "anchor": "may hold a hearing to review any of its dispositions at any time, of its own motion or at the request of the accused or any other party."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate for an unconditional discretionary power without statutory trigger prerequisites, with the initiation modes recorded in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.82(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.82(1); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.82(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, CC-672.1-DISPOSITION, and CC-672.1-PARTY.",
+          "anchor": "A Review Board may hold a hearing to review any of its dispositions at any time, of its own motion or at the request of the accused or any other party."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.82-1.1",
+      "provision": "672.82(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR identically require notice to the prosecutor, accused, and any other party when the Board holds a s. 672.82(1) hearing of its own motion."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notice duty ('shall provide notice' / 'en donne avis') is accurately classified as 'duty'.",
+          "anchor": "it shall provide notice to the prosecutor, the accused and any other party."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the statutory subject.",
+          "anchor": "Where a Review Board holds a hearing under subsection (1) of its own motion, it shall provide notice"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the notice duty to the prosecutor, accused, and any other party.",
+          "anchor": "shall provide notice to the prosecutor, the accused and any other party."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the own-motion s. 672.82(1) hearing trigger.",
+          "anchor": "Where a Review Board holds a hearing under subsection (1) of its own motion"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.82(1.1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.82(1.1); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.82(1.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, CC-672.1-PARTY, and CC-2-PROSECUTOR.",
+          "anchor": "it shall provide notice to the prosecutor, the accused and any other party."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.82-2",
+      "provision": "672.82(2)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Under R. v. Daoust, EN attaches deemed abandonment upon the party requesting a review ('Where a party requests a review'), whereas FR attaches it only when the review commences at that party's request ('Lorsqu’une révision ... commence à la demande de cette partie'). The rule adopts the narrower shared meaning (commencement at the requesting party's request) in conditions[1] while transparently disclosing the divergence and reserving interval cases in statement (Pattern 74 compliant); escalated for Layer 6 / case-law confirmation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' follows docs/rule-shape.md convention for deeming provisions ('is deemed to abandon' / 'est réputé avoir été abandonné').",
+          "anchor": "the party is deemed to abandon any appeal against the disposition taken under section 672.72."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows docs/rule-shape.md convention for deeming/definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the deemed abandonment of the requesting party's s. 672.72 appeal and explicitly discloses the EN ('requests') vs FR ('commence') timing divergence and reserves cases turning on the interval (Pattern 74).",
+          "anchor": "Where a party requests a review of a disposition under this section, the party is deemed to abandon any appeal against the disposition taken under section 672.72."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both the party's s. 672.72 appeal and review request and the narrower shared-meaning point covered by both EN and FR (commencement of the review at the appellant's request).",
+          "anchor": "Lorsqu’une révision d’une décision visée par un appel interjeté par une partie en vertu de l’article 672.72 commence à la demande de cette partie, l’appel est réputé avoir été abandonné."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.82(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.82(2); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the deeming edge with verbatim EN words and targetEncoded = false.",
+          "anchor": "the party is deemed to abandon any appeal against the disposition taken under section 672.72"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-DISPOSITION and CC-672.1-PARTY.",
+          "anchor": "Where a party requests a review of a disposition"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Case law resolving the R. v. Daoust Step 2 choice between request and commencement under s. 672.82(2) where a discretionary s. 672.82(1) review has not yet begun or is declined",
+          "whereItLives": "Judicial decisions interpreting Criminal Code s. 672.82(2)",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does deemed abandonment of a s. 672.72 appeal take effect upon the appellant's request for review (EN) or only when the requested review actually commences (FR)?",
+          "readingA": "FR commencement trigger (shared narrower meaning): abandonment occurs when the review requested by the appellant begins ('Lorsqu’une révision d’une décision visée par un appel interjeté par une partie en vertu de l’article 672.72 commence à la demande de cette partie').",
+          "readingB": "EN request trigger: abandonment occurs immediately when the party requests a review ('Where a party requests a review of a disposition under this section').",
+          "whatTurnsOnIt": "Whether a party loses their s. 672.72 appeal during the interval between requesting a discretionary s. 672.82(1) review and the Board commencing it (or if the Board declines to hold the hearing)."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.83-1",
+      "provision": "672.83(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'make any other disposition', whereas FR says 'rend toute décision indiquée dans les circonstances' (without 'autre'). Both cover the Board's plenary disposition duty at a review hearing subject to the s. 672.48(1) fitness exception."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall ... review ... and make' / 'révise ... et rend') is accurately classified as 'duty'.",
+          "anchor": "the Review Board shall, except where a determination is made under subsection 672.48(1) that the accused is fit to stand trial, review the disposition"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the statutory subject.",
+          "anchor": "the Review Board shall"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to review the existing disposition and make an appropriate disposition, preserving the s. 672.48(1) fitness exception.",
+          "anchor": "review the disposition made in respect of the accused and make any other disposition that the Review Board considers to be appropriate in the circumstances."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both the s. 672.81/672.82 hearing trigger and the absence of a s. 672.48(1) fitness determination.",
+          "anchor": "At a hearing held pursuant to section 672.81 or 672.82, the Review Board shall, except where a determination is made under subsection 672.48(1) that the accused is fit to stand trial"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.83(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.83(1); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the unencoded exception edge for the s. 672.48(1) fitness carve-out with verbatim words and an explanatory note.",
+          "anchor": "except where a determination is made under subsection 672.48(1) that the accused is fit to stand trial"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, and CC-672.1-DISPOSITION.",
+          "anchor": "the Review Board shall, except where a determination is made under subsection 672.48(1) that the accused is fit to stand trial, review the disposition made in respect of the accused"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Subsection 672.48(1) (determination that an accused found unfit to stand trial is fit at the time of the hearing) and s. 2 'unfit to stand trial' (CC-2-UNFIT-TO-STAND-TRIAL in cc-appeals-supreme-court)",
+          "whereItLives": "Criminal Code s. 672.48(1) and s. 2",
+          "whichRuleFieldsItLimits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.84-1",
+      "provision": "672.84(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'not a substantial likelihood' and FR 'pas de probabilité marquée' match across s. 672.84(1), including coverage of high-risk findings under both para. 672.64(1)(a) and (b) and referral to the superior court of criminal jurisdiction."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty ('it shall ... refer' / 'elle est tenue ... de renvoyer') is accurately classified as 'duty'.",
+          "anchor": "refer the finding for review to the superior court of criminal jurisdiction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches 'a Review Board' / 'la commission d’examen'.",
+          "anchor": "If a Review Board holds a hearing"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the referral duty, evidentiary basis (disposition information under s. 672.51(1) and assessment report under para. 672.121(c)), threshold test, and coverage of both paras. 672.64(1)(a) and (b).",
+          "anchor": "whether found to be a high-risk accused under paragraph 672.64(1)(a) or (b) — will use violence that could endanger the life or safety of another person, refer the finding for review to the superior court of criminal jurisdiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the s. 672.81/672.82 hearing, high-risk accused status, and Board satisfaction on the stated evidentiary basis and likelihood threshold.",
+          "anchor": "If a Review Board holds a hearing under section 672.81 or 672.82 in respect of a high-risk accused, it shall, on the basis of any relevant information, including disposition information as defined in subsection 672.51(1) and an assessment report made under an assessment ordered under paragraph 672.121(c), if it is satisfied that there is not a substantial likelihood"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.84(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.84(1); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.84(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, CC-672.1-HIGH-RISK, CC-672.1-ASSESSMENT, and CC-672.51-1 (s. 2 'superior court of criminal jurisdiction' is unencoded anywhere and noted as a gap call; CC-672.1-COURT is properly omitted because 'the court' here refers to 'superior court of criminal jurisdiction' / FR 'la cour', not 'tribunal').",
+          "anchor": "including disposition information as defined in subsection 672.51(1) and an assessment report made under an assessment ordered under paragraph 672.121(c)"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of 'superior court of criminal jurisdiction' ('cour supérieure de juridiction criminelle') is not encoded in any block in results/",
+          "whereItLives": "Criminal Code s. 2",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "defLinks"
+          ]
+        },
+        {
+          "whatIsMissing": "High-risk accused finding provisions in Criminal Code s. 672.64(1)(a)-(b)",
+          "whereItLives": "Criminal Code s. 672.64(1)",
+          "whichRuleFieldsItLimits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.84-2",
+      "provision": "672.84(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both languages identically direct the Board, if not so satisfied, to review the detention conditions imposed under para. 672.54(c) subject to s. 672.64(3) restrictions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall review' / 'révise') is accurately classified as 'duty'.",
+          "anchor": "it shall review the conditions of detention"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches the statutory subject.",
+          "anchor": "If the Review Board is not so satisfied, it shall review the conditions of detention"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to review para. 672.54(c) detention conditions subject to s. 672.64(3) restrictions.",
+          "anchor": "it shall review the conditions of detention imposed under paragraph 672.54(c), subject to the restrictions set out in subsection 672.64(3)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Properly carries forward the shared s. 672.84(1) predicates (hearing under s. 672.81/672.82, high-risk accused) and negates the s. 672.84(1) satisfaction test ('not so satisfied').",
+          "anchor": "If the Review Board is not so satisfied"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.84(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.84(2); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the subjectTo edge pointing to external 'restrictions in subsection 672.64(3)' with verbatim words.",
+          "anchor": "subject to the restrictions set out in subsection 672.64(3)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, CC-672.1-HIGH-RISK, CC-672.1-DISPOSITION, CC-672.1-ASSESSMENT, and CC-672.51-1 (incorporating the s. 672.84(1) threshold terms).",
+          "anchor": "If the Review Board is not so satisfied, it shall review the conditions of detention"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Detention-absence restrictions in Criminal Code s. 672.64(3)",
+          "whereItLives": "Criminal Code s. 672.64(3)",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.84-3-REVOKE",
+      "provision": "672.84(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR identically require the superior court of criminal jurisdiction, at the conclusion of a hearing upon referral, to revoke the high-risk finding if satisfied there is no substantial likelihood of life/safety-endangering violence."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('the court shall ... revoke' / 'celle-ci ... révoque') is accurately classified as 'duty', properly split from the subsequent disposition duty (Pattern 39).",
+          "anchor": "the court shall, at the conclusion of a hearing, revoke the finding"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the superior court of criminal jurisdiction' matches 'the court' referring back to 'the superior court of criminal jurisdiction'.",
+          "anchor": "If the Review Board refers the finding to the superior court of criminal jurisdiction for review, the court shall"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the revocation duty at the conclusion of the hearing and the substantial-likelihood standard.",
+          "anchor": "the court shall, at the conclusion of a hearing, revoke the finding if the court is satisfied that there is not a substantial likelihood that the accused will use violence that could endanger the life or safety of another person"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both the s. 672.84(1) referral trigger and the court's satisfaction on the violence-likelihood test.",
+          "anchor": "If the Review Board refers the finding to the superior court of criminal jurisdiction for review, the court shall, at the conclusion of a hearing, revoke the finding if the court is satisfied that there is not a substantial likelihood that the accused will use violence that could endanger the life or safety of another person"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.84(3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.84(3); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.84(3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-REVIEW-BOARD, and CC-672.1-HIGH-RISK (s. 2 'superior court of criminal jurisdiction' noted as a gap call).",
+          "anchor": "If the Review Board refers the finding to the superior court of criminal jurisdiction for review"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.84-3-DISPOSITION",
+      "provision": "672.84(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'in which case the court or the Review Board shall make a disposition under any of paragraphs 672.54(a) to (c)' and FR 'dans ce cas, elle ou la commission d’examen rend une décision en application de l’un des alinéas 672.54a) à c)' match identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty ('shall make a disposition' / 'rend une décision') is accurately classified as 'duty'.",
+          "anchor": "the court or the Review Board shall make a disposition under any of paragraphs 672.54(a) to (c)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the superior court of criminal jurisdiction or the Review Board' matches 'the court or the Review Board' / 'elle ou la commission d’examen'.",
+          "anchor": "the court or the Review Board shall make a disposition"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the post-revocation duty to make a disposition under paras. 672.54(a) to (c).",
+          "anchor": "make a disposition under any of paragraphs 672.54(a) to (c)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records revocation of the high-risk finding by the superior court under s. 672.84(3) ('in which case' / 'dans ce cas').",
+          "anchor": "in which case the court or the Review Board shall make a disposition under any of paragraphs 672.54(a) to (c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.84(3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.84(3); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the second clause of s. 672.84(3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-REVIEW-BOARD, CC-672.1-HIGH-RISK, and CC-672.1-DISPOSITION.",
+          "anchor": "the Review Board shall make a disposition"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.84-4",
+      "provision": "672.84(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'is subject to sections 672.45 to 672.47 as if the revocation is a verdict' and FR 'est assujettie aux articles 672.45 à 672.47 comme si la révocation était un verdict' match identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Application-gating provision subjecting s. 672.84(3) dispositions to ss. 672.45–672.47 as if the revocation were a verdict is accurately classified as 'applicationGate'.",
+          "anchor": "Any disposition referred to in subsection (3) is subject to sections 672.45 to 672.47 as if the revocation is a verdict."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is appropriate for an applicationGate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that ss. 672.45 to 672.47 apply to a s. 672.84(3) disposition as if the revocation were a verdict.",
+          "anchor": "Any disposition referred to in subsection (3) is subject to sections 672.45 to 672.47 as if the revocation is a verdict."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the condition that a disposition is referred to in s. 672.84(3).",
+          "anchor": "Any disposition referred to in subsection (3)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.84(4).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.84(4); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries both the subjectTo edge to ss. 672.45–672.47 and the deeming edge ('as if the revocation is a verdict') with verbatim words and targetEncoded = false.",
+          "anchor": "subject to sections 672.45 to 672.47 as if the revocation is a verdict"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-DISPOSITION and CC-672.1-HIGH-RISK.",
+          "anchor": "Any disposition referred to in subsection (3)"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Hearing and interim-disposition rules in Criminal Code ss. 672.45 to 672.47",
+          "whereItLives": "Criminal Code ss. 672.45–672.47",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.84-5-SEND",
+      "provision": "672.84(5)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN specifies 'a transcript of the hearing' and 'all exhibits filed with it', whereas FR specifies 'le procès-verbal de l’audience' and 'tout autre renseignement ou pièce s’y rapportant'. Statement transparently records the transcript vs. procès-verbal divergence and reserves cases turning on record format; both versions condition the transmittal duty on possession ('if ... in its possession' / 'qui sont en sa possession')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('it shall immediately send' / 'elle fait parvenir sans délai') is accurately classified as 'duty'.",
+          "anchor": "it shall immediately send to the Review Board"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the superior court of criminal jurisdiction' matches 'the court' / 'la cour' carried from s. 672.84(3).",
+          "anchor": "If the court does not revoke the finding, it shall immediately send"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the immediate transmittal duty (in original or copied form), covers all listed record classes in the court's possession, and discloses and reserves the EN 'transcript' vs FR 'procès-verbal' divergence.",
+          "anchor": "it shall immediately send to the Review Board, in original or copied form, a transcript of the hearing, any other document or information related to the hearing, and all exhibits filed with it, if the transcript, document, information or exhibits are in its possession."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Pattern 32: conditions lists only the non-revocation trigger and omits the express statutory possession condition ('if the transcript, document, information or exhibits are in its possession' / 'qui sont en sa possession'), even though 'in the court’s possession' appears in statement.",
+          "anchor": "if the transcript, document, information or exhibits are in its possession."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in sentence 1 of s. 672.84(5).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.84(5); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Sentence 1 of s. 672.84(5) contains no override triggers in EN or FR; the accounting.py T1 hit on 'subject to' is confirmed to come solely from sentence 2 (encoded on CC-672.84-5-REVIEW).",
+          "anchor": "If the court does not revoke the finding, it shall immediately send to the Review Board, in original or copied form, a transcript of the hearing, any other document or information related to the hearing, and all exhibits filed with it, if the transcript, document, information or exhibits are in its possession."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-REVIEW-BOARD and CC-672.1-HIGH-RISK (s. 2 'superior court of criminal jurisdiction' noted as a gap call).",
+          "anchor": "it shall immediately send to the Review Board, in original or copied form"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 672.84(5) require sending a verbatim hearing transcript (EN) or only the minutes/procès-verbal (FR) when both or only one exists in the court's possession?",
+          "readingA": "EN: 'a transcript of the hearing' (verbatim record).",
+          "readingB": "FR: 'le procès-verbal de l’audience' (court minutes/record of proceedings).",
+          "whatTurnsOnIt": "Whether a superior court satisfies s. 672.84(5) by transmitting minutes/procès-verbal without a verbatim transcript, or must transmit a transcript if in its possession."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.84-5-REVIEW",
+      "provision": "672.84(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR identically require the Review Board, as soon as practicable and no later than 45 days after the court decides not to revoke the finding, to hold a hearing and review para. 672.54(c) detention conditions subject to s. 672.64(3) restrictions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall ... hold a hearing and review' / 'doit ... tenir une audience et réviser') is accurately classified as 'duty'.",
+          "anchor": "The Review Board shall, as soon as practicable but not later than 45 days after the day on which the court decides not to revoke the finding, hold a hearing and review the conditions of detention"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board' matches 'The Review Board' / 'La commission d’examen'.",
+          "anchor": "The Review Board shall"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both the 45-day / as-soon-as-practicable hearing deadline and the duty to review para. 672.54(c) detention conditions subject to s. 672.64(3) restrictions.",
+          "anchor": "as soon as practicable but not later than 45 days after the day on which the court decides not to revoke the finding, hold a hearing and review the conditions of detention imposed under paragraph 672.54(c), subject to the restrictions set out in subsection 672.64(3)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the court's decision not to revoke the high-risk finding.",
+          "anchor": "the day on which the court decides not to revoke the finding"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; the 45-day deadline is carried in statement per docs/rule-shape.md.",
+          "anchor": "not later than 45 days"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.84(5); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the subjectTo edge targeting external 'restrictions in subsection 672.64(3)' with verbatim words.",
+          "anchor": "subject to the restrictions set out in subsection 672.64(3)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-REVIEW-BOARD, CC-672.1-DISPOSITION, and CC-672.1-HIGH-RISK (s. 2 'day' 6am–9pm definition is displaced by context here, as '45 days' / 'quarante-cinq jours' denotes calendar days).",
+          "anchor": "The Review Board shall, as soon as practicable but not later than 45 days after the day on which the court decides not to revoke the finding, hold a hearing and review the conditions of detention imposed under paragraph 672.54(c)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.84-6",
+      "provision": "672.84(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN deems both decisions to be dispositions for ss. 672.72 to 672.78, whereas FR directly applies ss. 672.72 to 672.78 to any decision regarding referral or revocation. Both yield the same appealability result, and statement records the FR phrasing."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' follows docs/rule-shape.md convention for deeming provisions ('are deemed to be dispositions').",
+          "anchor": "are deemed to be dispositions for the purpose of sections 672.72 to 672.78."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows docs/rule-shape.md convention for definition/deeming rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately covers both the s. 672.84(1) referral decision and the s. 672.84(3) revocation decision and records the FR direct-application phrasing.",
+          "anchor": "A decision under subsection (1) about referring the finding to the court for review and a decision under subsection (3) about revoking the finding are deemed to be dispositions for the purpose of sections 672.72 to 672.78."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the disjunctive decision scope (referral under s. 672.84(1) or revocation under s. 672.84(3)).",
+          "anchor": "A decision under subsection (1) about referring the finding to the court for review and a decision under subsection (3) about revoking the finding"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.84(6).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.84(6); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records both distinct deeming operations (referral decision and revocation decision) as separate deeming edges per Pattern 15.",
+          "anchor": "are deemed to be dispositions for the purpose of sections 672.72 to 672.78"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-DISPOSITION and CC-672.1-HIGH-RISK.",
+          "anchor": "are deemed to be dispositions for the purpose of sections 672.72 to 672.78."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.85-a",
+      "provision": "672.85(a)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR para. (a) explicitly states 'si l’accusé visé par l’audience est détenu' (implied in EN by 'having custody' contrasted with para. (b) 'if the accused is not in custody') and specifies 'à l’heure, à la date et au lieu fixés' (EN 'at the time and place fixed'). Statement explicitly notes the FR date element and conditions[1] records custody."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall order' / 'ordonne') is accurately classified as 'duty', properly split from para. (b)'s discretionary power (Pattern 93).",
+          "anchor": "shall order the person having custody of the accused to bring the accused to the hearing"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board chairperson' matches 'the chairperson' / 'le président de la commission d’examen'.",
+          "anchor": "le président de la commission d’examen"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the custodial production order, the FR 'date' specification, and the chapeau's prior non-attendance clause.",
+          "anchor": "shall order the person having custody of the accused to bring the accused to the hearing at the time and place fixed for it"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both the pending Review Board hearing concerning the accused and the in-custody condition confirmed by FR 'si l’accusé visé par l’audience est détenu'.",
+          "anchor": "si l’accusé visé par l’audience est détenu"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.85(a).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.85(a); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.85(a).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-CHAIRPERSON, and CC-672.1-REVIEW-BOARD (s. 2 'summons' is unencoded in dependsOn blocks and recorded as a gap call).",
+          "anchor": "bringing the accused in respect of whom a hearing is to be held before the Review Board"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of 'summons' ('sommation', defining a Form 6 summons issued by a Review Board chairperson) and Part XXVIII Form 6",
+          "whereItLives": "Criminal Code s. 2 and Part XXVIII Form 6",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.85-b",
+      "provision": "672.85(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR specifies 'à l’heure, à la date et au lieu fixés pour l’audience' whereas EN says 'at the time and place fixed for it'; statement explicitly notes the FR date element."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority ('may ... issue a summons or warrant' / 'peut ... le contraindre') is accurately classified as 'power'.",
+          "anchor": "may, if the accused is not in custody, issue a summons or warrant"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Review Board chairperson' matches 'the chairperson' / 'le président de la commission d’examen'.",
+          "anchor": "the chairperson"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the discretionary summons/warrant power, the FR 'date' specification, and the chapeau's prior non-attendance inclusion.",
+          "anchor": "may, if the accused is not in custody, issue a summons or warrant to compel the accused to appear at the hearing at the time and place fixed for it."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both the pending Review Board hearing concerning the accused and the not-in-custody condition.",
+          "anchor": "if the accused is not in custody"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 672.85(b).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 672.85(b); null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.85(b).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-CHAIRPERSON, and CC-672.1-REVIEW-BOARD (s. 2 'summons' gap call noted on CC-672.85-a).",
+          "anchor": "if the accused is not in custody, issue a summons or warrant"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ]
+}

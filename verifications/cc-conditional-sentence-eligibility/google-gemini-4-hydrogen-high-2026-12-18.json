@@ -1,0 +1,1643 @@
+{
+  "block": "cc-conditional-sentence-eligibility",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-eaea42af",
+  "date": "2026-12-18",
+  "layer": "cross-family-judge",
+  "layerNote": "True cross-family judge run: docs/rules-blocks.json on upstream/main records the drafter and second-reading family as OpenAI Codex GPT-6 family; this independent blind bilingual run is Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated advisor).",
+  "who": "Independent cross-family lawyer agent, Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated advisor)",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22; B-0.5 EN (sha256 df10659f59be8427710f67e697060cffea2926168f8d0c49c0f46ffb37aa013a) and FR (sha256 c0052a952166bf1314583f11cdca0a0e24bb58650d253855780dc5a2de2785ba); I-21 EN (sha256 1e0d75e708e8f79751c982ba2ba48a1da3215885ee74adc41d5601ec87df0097) and FR (sha256 775b35dd6f631b5164181c817d8df0beba833a17b95f22a4a2662eaf17a0402b)",
+  "applicabilityPreflight": {
+    "reviewDate": "2026-12-18",
+    "applicableInterval": "[2026-07-18, 2026-07-19) under pinned PIT 2026-07-18 for current-law baseline; S.C. 2026, c. 11 (B-0.5) ss. 43, 58(1), 84(1) prospective offence-date boundary [2026-07-15, inf) vs [2022-11-17, 2026-07-15) for s. 742.1(c)(ii.1), (c)(ii.2), (c.1), (c.2); S.C. 2026, c. 19 s. 63 (s. 718.4) inforce-start-date 2026-07-18; ss. 742.1(e)–(f) repealed 2022, c. 15, s. 14 (no operative rules).",
+    "sourceDigestsChecked": true
+  },
+  "packetPath": "results/cc-conditional-sentence-eligibility-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/{C-46,B-0.5,I-21}.xml",
+  "layer0_2": {
+    "blockChecker": "tools/rules_cc-conditional-sentence-eligibility.py check() passed: 17 rules, 3 override edges (0 internal, 3 external), 12 defLinks, 27 prose conditions, 0 typed formulas",
+    "goldenCheck": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class)",
+    "countsCheck": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "accounting": "accounting: 17 rules, 0 unaccounted items",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items (not-applicable)",
+    "kernel": "lake env lean CaLaw/Rules/CcConditionalSentenceEligibility.lean exited 0; grep sorry/native_decide clean"
+  },
+  "summary": {
+    "rulesJudged": 17,
+    "fieldsJudged": 136,
+    "rulesAllOk": 11,
+    "anchorFailures": 0,
+    "tally": {
+      "ok": 125,
+      "wrong": 1,
+      "missing": 0,
+      "contestable": 10
+    },
+    "byField": {
+      "kind": {
+        "ok": 17,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 16,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 15,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "conditions": {
+        "ok": 14,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "amounts": {
+        "ok": 17,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 17,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 16,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "defLinks": {
+        "ok": 13,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 4
+      }
+    },
+    "bilingual": {
+      "agree": 15,
+      "diverge-shared-meaning": 1,
+      "diverge-escalate": 1
+    },
+    "gapCallsCount": 9,
+    "escalationsCount": 3
+  },
+  "notChecked": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "nonOkFindings": [
+    {
+      "id": "CC-742.1-a",
+      "provision": "742.1(a)",
+      "sitting": 1,
+      "field": "defLinks",
+      "verdict": "contestable",
+      "reason": "Links CC-716-COURT ('the court'), but omits CC-718 ('fundamental purpose of sentencing') which is encoded with kind=definition in dependsOn (pilot-cc / results/f6-rules.json) and expressly invoked by 'fundamental purpose and principles of sentencing set out in sections 718 to 718.2'. Contestable rather than wrong because s. 718 is a substantive principle carried as definition under pilot typology rather than a <Definition> term, and no slice in results/ links CC-718.",
+      "anchor": "the fundamental purpose and principles of sentencing set out in sections 718 to 718.2;",
+      "anchorLang": "en"
+    },
+    {
+      "id": "CC-742.1-c.1",
+      "provision": "742.1(c.1)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "Top-level sibling applicationGate rule encodes conditions in positive exclusion-trigger polarity (TRUE = excluded) rather than eligibility polarity ('not an offence...'), without a negating parent rule like CC-742.1-c, colliding with CC-742.1's condition that 'All statutory prerequisites in paragraphs (a) to (d) applicable to the offence are met.'",
+      "anchor": "(c.1)the offence is not an offence, prosecuted by way of indictment, under any of the following provisions:",
+      "anchorLang": "en"
+    },
+    {
+      "id": "CC-742.1-c.1",
+      "provision": "742.1(c.1)",
+      "sitting": 1,
+      "field": "defLinks",
+      "verdict": "contestable",
+      "reason": "Links CC-2-IND ('indictment includes (a) information or a count therein...'), which defines the charging document inclusively to cover an information, whereas 'prosecuted by way of indictment' / 'poursuivie par mise en accusation' refers to the indictable mode of prosecution (contrary intention under Step 6; FR does not use 'acte d’accusation').",
+      "anchor": "poursuivie par mise en accusation",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "CC-742.1-c.2",
+      "provision": "742.1(c.2)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "Top-level sibling applicationGate rule encodes conditions in positive exclusion-trigger polarity (TRUE = excluded) rather than eligibility polarity ('not an offence...'), without a negating parent rule like CC-742.1-c, colliding with CC-742.1's condition that 'All statutory prerequisites in paragraphs (a) to (d) applicable to the offence are met.'",
+      "anchor": "(c.2)the offence is not an offence, prosecuted by way of indictment, of a sexual nature, or committed for a sexual purpose, that involves a victim under 18 years of age;",
+      "anchorLang": "en"
+    },
+    {
+      "id": "CC-742.1-c.2",
+      "provision": "742.1(c.2)",
+      "sitting": 1,
+      "field": "defLinks",
+      "verdict": "contestable",
+      "reason": "CC-2-VICTIM link is proper, but linking CC-2-IND ('indictment includes information') on 'prosecuted by way of indictment' / 'poursuivie par mise en accusation' is contestable under Step 6 contrary-intention review (mode of prosecution vs. charging document).",
+      "anchor": "poursuivie par mise en accusation",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "CC-742.1-d",
+      "provision": "742.1(d)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "Top-level sibling applicationGate rule encodes conditions in positive exclusion-trigger polarity (TRUE = excluded) rather than eligibility polarity ('not a terrorism offence...'), without a negating parent rule like CC-742.1-c, colliding with CC-742.1's condition that 'All statutory prerequisites in paragraphs (a) to (d) applicable to the offence are met.'",
+      "anchor": "(d)the offence is not a terrorism offence, or a criminal organization offence, prosecuted by way of indictment, for which the maximum term of imprisonment is 10 years or more.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "CC-742.1-d",
+      "provision": "742.1(d)",
+      "sitting": 1,
+      "field": "defLinks",
+      "verdict": "contestable",
+      "reason": "Marks s. 2 terrorism/criminal organization offence gaps properly, but linking CC-2-IND ('indictment includes information') on 'prosecuted by way of indictment' / 'poursuivies par mise en accusation' is contestable under Step 6 contrary-intention review (mode of prosecution vs. charging document).",
+      "anchor": "poursuivies par mise en accusation",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "CC-742.2-1",
+      "provision": "742.2(1)",
+      "sitting": 1,
+      "field": "statement",
+      "verdict": "contestable",
+      "reason": "Honesty-preserving reservation ('The French describes verifying applicability... An outcome turning on a difference in the degree of verification is reserved') correctly flags the EN/FR divergence, but the primary operative sentence adopts only the broader English verb ('must consider') rather than framing the bilingual R. v. Daoust shared meaning ('verify/ascertain applicability') symmetrically or escalating for adjudication.",
+      "anchor": "le tribunal vérifie l’applicabilité des articles 109 ou 110.",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "CC-742.2-2",
+      "provision": "742.2(2)",
+      "sitting": 1,
+      "field": "actor",
+      "verdict": "wrong",
+      "reason": "Encoded actor is 'the sentencing court', which appears in neither EN nor FR text of s. 742.2(2) (and the rule itself omits CC-716-COURT from defLinks). Subsection 742.2(2) is a statutory-interaction saving ('the Act') governing the legal operation of ss. 109 and 110 across sentencing, variation/expiry (s. 742.4), and prohibition enforcement, not a norm borne solely by the sentencing court.",
+      "anchor": "For greater certainty, a condition of a conditional sentence order referred to in paragraph 742.3(2)(b) does not affect the operation of section 109 or 110.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "CC-742.2-2",
+      "provision": "742.2(2)",
+      "sitting": 1,
+      "field": "statement",
+      "verdict": "contestable",
+      "reason": "Accurately states that adding a s. 742.3(2)(b) condition leaves ss. 109 and 110 intact, but drops the opening statutory marker 'For greater certainty' / 'Il est entendu que' from statement (relegating it to overrides[0].note), losing the declaratory signal against an expressio unius reading for other s. 742.3(2) conditions.",
+      "anchor": "For greater certainty, a condition of a conditional sentence order referred to in paragraph 742.3(2)(b) does not affect the operation of section 109 or 110.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "CC-742.2-2",
+      "provision": "742.2(2)",
+      "sitting": 1,
+      "field": "overrides",
+      "verdict": "contestable",
+      "reason": "Carries two exception edges targeting '109' and '110' with saving note per docs/rule-shape.md's saving convention, but s. 742.2(2) opens with 'For greater certainty' / 'Il est entendu que', which triggers OverrideKind.forGreaterCertainty in docs/rule-shape.md's Override edges list without an explicit precedence rule between the two.",
+      "anchor": "For greater certainty, a condition of a conditional sentence order referred to in paragraph 742.3(2)(b) does not affect the operation of section 109 or 110.",
+      "anchorLang": "en"
+    }
+  ],
+  "bilingualNotes": [
+    {
+      "id": "CC-742-CHANGE",
+      "status": "agree",
+      "note": "EN 'change, in relation to optional conditions, includes deletions and additions' and FR 'modification Comprend, en ce qui concerne les conditions facultatives, les suppressions et les adjonctions' match across ss. 742.1–742.7."
+    },
+    {
+      "id": "CC-742-OPTIONAL-CONDITIONS",
+      "status": "agree",
+      "note": "EN 'optional conditions means the conditions referred to in subsection 742.3(2)' and FR 'conditions facultatives Les conditions prévues au paragraphe 742.3(2)' match substantively."
+    },
+    {
+      "id": "CC-742-SUPERVISOR",
+      "status": "agree",
+      "note": "EN 'a person designated by the Attorney General, either by name or by title of office, as a supervisor for the purposes of sections 742.1 to 742.7' and FR 'La personne désignée par le procureur général, par son nom ou par son titre, comme agent de surveillance pour l’application des articles 742.1 à 742.7' agree."
+    },
+    {
+      "id": "CC-742.1",
+      "status": "agree",
+      "note": "EN 'the court may, for the purpose of supervising the offender’s behaviour in the community, order that the offender serve the sentence in the community, subject to the conditions imposed under section 742.3, if' and FR 'Le tribunal peut ordonner à toute personne qui a été déclarée coupable d’une infraction de purger sa peine dans la collectivité afin que sa conduite puisse être surveillée — sous réserve des conditions qui lui sont imposées en application de l’article 742.3 —, si elle a été condamnée à un emprisonnement de moins de deux ans et si les conditions suivantes sont réunies :' agree."
+    },
+    {
+      "id": "CC-742.1-a",
+      "status": "agree",
+      "note": "EN 'the court is satisfied that the service of the sentence in the community would not endanger the safety of the community and would be consistent with the fundamental purpose and principles of sentencing set out in sections 718 to 718.2' and FR 'le tribunal est convaincu que la mesure ne met pas en danger la sécurité de la collectivité et est conforme à l’objectif essentiel et aux principes énoncés aux articles 718 à 718.2' agree."
+    },
+    {
+      "id": "CC-742.1-b",
+      "status": "agree",
+      "note": "EN 'the offence is not an offence punishable by a minimum term of imprisonment' and FR 'aucune peine minimale d’emprisonnement n’est prévue pour l’infraction' agree."
+    },
+    {
+      "id": "CC-742.1-c",
+      "status": "agree",
+      "note": "EN 'the offence is not an offence under any of the following provisions:' and FR 'il ne s’agit pas d’une infraction prévue à l’une ou l’autre des dispositions suivantes :' agree."
+    },
+    {
+      "id": "CC-742.1-c-i",
+      "status": "agree",
+      "note": "EN 'section 239, for which a sentence is imposed under paragraph 239(1)(b) (attempt to commit murder)' and FR 'l’article 239 (tentative de meurtre), pour laquelle une peine au titre de l’alinéa 239(1)b) est infligée' agree."
+    },
+    {
+      "id": "CC-742.1-c-ii",
+      "status": "agree",
+      "note": "EN 'section 269.1 (torture)' and FR 'l’article 269.1 (torture)' agree (2022-11-17 substance unchanged by July 15, 2026 EN connective refresh)."
+    },
+    {
+      "id": "CC-742.1-c-ii.1",
+      "status": "agree",
+      "note": "EN 'section 272 (sexual assault with a weapon, threats to a third party or causing bodily harm)' and FR 'l’article 272 (agression sexuelle armée, menaces à une tierce personne ou infliction de lésions corporelles)' agree, both effective 2026-07-15 under B-0.5 ss. 43, 58(1), 84(1)."
+    },
+    {
+      "id": "CC-742.1-c-ii.2",
+      "status": "agree",
+      "note": "EN 'section 273 (aggravated sexual assault), or' and FR 'l’article 273 (agression sexuelle grave)' agree, both effective 2026-07-15 under B-0.5 ss. 43, 58(1), 84(1)."
+    },
+    {
+      "id": "CC-742.1-c-iii",
+      "status": "agree",
+      "note": "EN 'section 318 (advocating genocide)' and FR 'l’article 318 (encouragement au génocide)' agree (2022-11-17 substance unchanged by July 15, 2026 EN connective refresh)."
+    },
+    {
+      "id": "CC-742.1-c.1",
+      "status": "agree",
+      "note": "EN 'the offence is not an offence, prosecuted by way of indictment, under any of the following provisions: (i) section 153.1..., or (ii) section 271...' and FR 'il ne s’agit pas d’une infraction prévue à l’une ou l’autre des dispositions ci-après qui est poursuivie par mise en accusation : (i) l’article 153.1..., (ii) l’article 271...' agree, effective 2026-07-15 under B-0.5 ss. 43, 58(1), 84(1)."
+    },
+    {
+      "id": "CC-742.1-c.2",
+      "status": "agree",
+      "note": "EN 'the offence is not an offence, prosecuted by way of indictment, of a sexual nature, or committed for a sexual purpose, that involves a victim under 18 years of age' and FR 'il ne s’agit pas d’une infraction poursuivie par mise en accusation de nature sexuelle ou commise dans un but sexuel impliquant une victime âgée de moins de 18 ans' agree, effective 2026-07-15 under B-0.5 ss. 43, 58(1), 84(1)."
+    },
+    {
+      "id": "CC-742.1-d",
+      "status": "diverge-shared-meaning",
+      "note": "EN 'a terrorism offence, or a criminal organization offence, prosecuted by way of indictment, for which the maximum term of imprisonment is 10 years or more' and FR 'une infraction de terrorisme ni d’une infraction d’organisation criminelle poursuivies par mise en accusation et passibles d’une peine maximale d’emprisonnement de dix ans ou plus' resolve together via FR plural adjectives ('poursuivies', 'passibles') governing both offence classes."
+    },
+    {
+      "id": "CC-742.2-1",
+      "status": "diverge-escalate",
+      "note": "EN 'the court shall consider whether section 109 or 110 is applicable' uses a broader deliberative verb ('consider'), whereas FR 'le tribunal vérifie l’applicabilité des articles 109 ou 110' uses a narrower verification verb ('vérifie'). Under R. v. Daoust, Step 1 points to the narrower shared meaning (ascertaining applicability), matching the mandatory firearms prohibition regime in s. 109."
+    },
+    {
+      "id": "CC-742.2-2",
+      "status": "agree",
+      "note": "EN 'For greater certainty, a condition of a conditional sentence order referred to in paragraph 742.3(2)(b) does not affect the operation of section 109 or 110' and FR 'Il est entendu que l’adjonction de la condition visée à l’alinéa 742.3(2)b) à une ordonnance de sursis ne porte pas atteinte à l’application des articles 109 ou 110' agree substantively (FR explicitly names 'l’adjonction')."
+    }
+  ],
+  "gapCalls": [
+    {
+      "rule": "CC-742-OPTIONAL-CONDITIONS",
+      "what": "Substantive list of optional conditions in s. 742.3(2)",
+      "where": "Criminal Code s. 742.3(2) (external block cc-conditional-sentence-conditions)",
+      "limits": [
+        "statement"
+      ]
+    },
+    {
+      "rule": "CC-742.1",
+      "what": "Criminal Code s. 2 definition of 'offender' (not in dependsOn; encoded in later block cc-jury-prior-convictions-jurisdiction)",
+      "where": "Criminal Code s. 2",
+      "limits": [
+        "defLinks"
+      ]
+    },
+    {
+      "rule": "CC-742.1",
+      "what": "Pre-2022-11-17 historical versions of s. 742.1 and s. 742.3 conditions regime",
+      "where": "Criminal Code ss. 742.1 (historical), 742.3",
+      "limits": [
+        "statement",
+        "overrides"
+      ]
+    },
+    {
+      "rule": "CC-742.1-a",
+      "what": "Criminal Code ss. 718.1 and 718.2 sentencing principles (outside dependsOn) and case law on community safety",
+      "where": "Criminal Code ss. 718.1–718.2; jurisprudence",
+      "limits": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "rule": "CC-742.1-b",
+      "what": "Offence-specific mandatory minimum provisions and S.C. 2026, c. 19 s. 111(2) full amending text",
+      "where": "Criminal Code offence sections; S.C. 2026, c. 19",
+      "limits": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "rule": "CC-742.1-c-i",
+      "what": "Substantive terms of s. 239 and s. 239(1)(b)",
+      "where": "Criminal Code s. 239",
+      "limits": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "rule": "CC-742.1-d",
+      "what": "Criminal Code s. 2 definitions of 'terrorism offence' and 'criminal organization offence'",
+      "where": "Criminal Code s. 2",
+      "limits": [
+        "defLinks",
+        "conditions"
+      ]
+    },
+    {
+      "rule": "CC-742.2-1",
+      "what": "Substantive triggers of ss. 109 and 110 firearms/weapons prohibition orders",
+      "where": "Criminal Code ss. 109, 110",
+      "limits": [
+        "statement"
+      ]
+    },
+    {
+      "rule": "CC-742.2-2",
+      "what": "Text of s. 742.3(2)(b) weapons condition and ss. 109, 110 prohibition regimes",
+      "where": "Criminal Code ss. 742.3(2)(b), 109, 110",
+      "limits": [
+        "statement",
+        "conditions",
+        "overrides"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-742.1-c.1",
+      "question": "Does CC-2-IND ('indictment includes information...') apply to 'prosecuted by way of indictment' / 'poursuivie par mise en accusation' in ss. 742.1(c.1), (c.2), and (d)?",
+      "readingA": "Lexical link on English token 'indictment' for Layer 1 definition-closure accounting ('prosecuted by way of indictment' in EN s. 742.1(c.1)/(c.2)/(d)).",
+      "readingB": "Contrary intention excludes CC-2-IND: s. 2 defines the document 'indictment'/'acte d’accusation' to include an information, whereas 'prosecuted by way of indictment'/'poursuivie par mise en accusation' designates the indictable mode of proceeding (consistent with Interpretation Act s. 34(1)); importing s. 2 would collapse summary and indictable offences.",
+      "whatTurnsOnIt": "Whether summary-conviction proceedings initiated by an information under s. 153.1, s. 271, or hybrid sexual/terrorism/criminal-organization offences could be mislinked to s. 2's inclusive definition."
+    },
+    {
+      "rule": "CC-742.2-1",
+      "question": "Under R. v. Daoust, does s. 742.2(1) require merely considering whether s. 109 or 110 applies (EN) or positively verifying applicability (FR)?",
+      "readingA": "English 'shall consider whether section 109 or 110 is applicable' requires the court to turn its mind to and consider applicability before imposing a conditional sentence.",
+      "readingB": "French 'vérifie l’applicabilité des articles 109 ou 110' is narrower and demands positive verification/ascertainment; under R. v. Daoust, the narrower French meaning is the shared meaning and aligns with mandatory s. 109 ('shall ... make an order').",
+      "whatTurnsOnIt": "Validity or error of a conditional sentence order where the court adverts superficially to firearms conditions without verifying whether a mandatory s. 109 or discretionary s. 110 order is triggered."
+    },
+    {
+      "rule": "CC-742.2-2",
+      "question": "Under docs/rule-shape.md, should a hybrid 'For greater certainty ... does not affect' saving carry OverrideKind.exception (per the saving rule-kind spec) or OverrideKind.forGreaterCertainty (per the Override edges lexical trigger)?",
+      "readingA": "OverrideKind.exception matches docs/rule-shape.md's saving convention ('The rule has kind saving and carries an exception edge naming the preserved power as its target. Record the saving in the edge note.').",
+      "readingB": "OverrideKind.forGreaterCertainty matches the literal statutory opening 'For greater certainty' / 'Il est entendu que' listed in docs/rule-shape.md's Override edges section.",
+      "whatTurnsOnIt": "Graph-edge classification of declaratory savings across Criminal Code and federal statutes."
+    }
+  ],
+  "rules": [
+    {
+      "rule": "CC-742-CHANGE",
+      "id": "CC-742-CHANGE",
+      "provision": "742",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines the statutory term 'change' for ss. 742.1–742.7, matching kind=definition.",
+          "anchor": "change, in relation to optional conditions, includes deletions and additions;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act' per docs/rule-shape.md.",
+          "anchor": "In sections 742.1 to 742.7,change, in relation to optional conditions, includes deletions and additions;",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates the ss. 742.1–742.7 scope and inclusive deletion/addition meaning.",
+          "anchor": "In sections 742.1 to 742.7,change, in relation to optional conditions, includes deletions and additions;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the intra-definition qualifier restricting 'change' to optional conditions (distinguishing s. 742.3(1)(e) changes of name/address/employment).",
+          "anchor": "in relation to optional conditions",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities appear in this definition.",
+          "anchor": "change, in relation to optional conditions, includes deletions and additions;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in s. 742.",
+          "anchor": "change, in relation to optional conditions, includes deletions and additions;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, deeming, or exception language in this definition.",
+          "anchor": "change, in relation to optional conditions, includes deletions and additions;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'optional conditions' to CC-742-OPTIONAL-CONDITIONS; no other defined terms used.",
+          "anchor": "in relation to optional conditions",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742-OPTIONAL-CONDITIONS",
+      "id": "CC-742-OPTIONAL-CONDITIONS",
+      "provision": "742",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cross-reference statutory definition properly classified as kind=definition.",
+          "anchor": "optional conditions means the conditions referred to in subsection 742.3(2);",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act' per docs/rule-shape.md.",
+          "anchor": "In sections 742.1 to 742.7,",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately records the ss. 742.1–742.7 scope and cross-reference to s. 742.3(2).",
+          "anchor": "optional conditions means the conditions referred to in subsection 742.3(2);",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional cross-reference definition with section scope carried in statement.",
+          "anchor": "optional conditions means the conditions referred to in subsection 742.3(2);",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "the conditions referred to in subsection 742.3(2)",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "the conditions referred to in subsection 742.3(2)",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition overrides nothing per docs/rule-shape.md.",
+          "anchor": "the conditions referred to in subsection 742.3(2)",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Cross-referenced s. 742.3(2) lies outside the slice and is noted in statement.",
+          "anchor": "subsection 742.3(2)",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Substantive list of optional conditions in s. 742.3(2)",
+          "where": "Criminal Code s. 742.3(2) (external block cc-conditional-sentence-conditions)",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742-SUPERVISOR",
+      "id": "CC-742-SUPERVISOR",
+      "provision": "742",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines the statutory term 'supervisor' for ss. 742.1–742.7; kind=definition is accurate.",
+          "anchor": "supervisor means a person designated by the Attorney General, either by name or by title of office, as a supervisor for the purposes of sections 742.1 to 742.7.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act' per docs/rule-shape.md.",
+          "anchor": "In sections 742.1 to 742.7,",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates designation by the Attorney General by name or title of office for ss. 742.1–742.7.",
+          "anchor": "a person designated by the Attorney General, either by name or by title of office, as a supervisor for the purposes of sections 742.1 to 742.7.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional definition with ss. 742.1–742.7 scope carried in statement.",
+          "anchor": "for the purposes of sections 742.1 to 742.7.",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "a person designated by the Attorney General, either by name or by title of office",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "a person designated by the Attorney General, either by name or by title of office",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language.",
+          "anchor": "a person designated by the Attorney General, either by name or by title of office",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both Criminal Code s. 2 defined terms used ('Attorney General' -> CC-2-AG, 'person' -> CC-2-PERSON).",
+          "anchor": "a person designated by the Attorney General",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1",
+      "id": "CC-742.1",
+      "provision": "742.1",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial authorization ('the court may ... order' / 'Le tribunal peut ordonner') properly encoded as kind=power.",
+          "anchor": "the court may, for the purpose of supervising the offender’s behaviour in the community, order that the offender serve the sentence in the community",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' accurately identifies the court imposing the sentence of imprisonment.",
+          "anchor": "the court imposes a sentence of imprisonment of less than two years, the court may",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures conviction, <2 years imprisonment, discretionary order, supervision purpose, s. 742.3 subject-to, cumulative (a)–(d) prerequisites, B-0.5 ss. 43/58(1)/84(1) July 15, 2026 gate, and s. 2 offender closure gap. (Minor phrasing nit: 'to supervise their behaviour there' reads slightly as if the court supervises rather than impersonal supervision.)",
+          "anchor": "If a person is convicted of an offence and the court imposes a sentence of imprisonment of less than two years, the court may, for the purpose of supervising the offender’s behaviour in the community, order that the offender serve the sentence in the community, subject to the conditions imposed under section 742.3",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures conviction, <2 years sentence, and cumulative satisfaction of applicable paragraphs (a) to (d); purpose modifier properly kept in statement rather than fabricated as a gate.",
+          "anchor": "If a person is convicted of an offence and the court imposes a sentence of imprisonment of less than two years",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule carries the '< 2 years' threshold in statement and conditions as permitted by docs/rule-shape.md.",
+          "anchor": "a sentence of imprisonment of less than two years",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula; prose inequality only.",
+          "anchor": "a sentence of imprisonment of less than two years",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures 'subject to the conditions imposed under section 742.3' as a subjectTo edge targeting external s. 742.3 with targetEncoded=false.",
+          "anchor": "subject to the conditions imposed under section 742.3",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links available dependsOn definitions CC-716-COURT and CC-2-PERSON, and explicitly marks s. 2 'offender' as an external closure gap (CC-2-OFFENDER resides in a later block not in dependsOn).",
+          "anchor": "If a person is convicted of an offence and the court imposes",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Criminal Code s. 2 definition of 'offender' (not in dependsOn; encoded in later block cc-jury-prior-convictions-jurisdiction)",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        },
+        {
+          "what": "Pre-2022-11-17 historical versions of s. 742.1 and s. 742.3 conditions regime",
+          "where": "Criminal Code ss. 742.1 (historical), 742.3",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-a",
+      "id": "CC-742.1-a",
+      "provision": "742.1(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory eligibility gate conditioning the s. 742.1 power; kind=applicationGate is accurate.",
+          "anchor": "(a)the court is satisfied that the service of the sentence in the community would not endanger the safety of the community and would be consistent with the fundamental purpose and principles of sentencing set out in sections 718 to 718.2;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' matches 'the court is satisfied' / 'le tribunal est convaincu'.",
+          "anchor": "the court is satisfied",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates both conjunctive judicial-satisfaction requirements and the reference to ss. 718 to 718.2.",
+          "anchor": "would not endanger the safety of the community and would be consistent with the fundamental purpose and principles of sentencing set out in sections 718 to 718.2;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Separates both conjunctive satisfaction prerequisites cleanly.",
+          "anchor": "would not endanger the safety of the community and would be consistent with the fundamental purpose and principles of sentencing set out in sections 718 to 718.2;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "would not endanger the safety of the community",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "would not endanger the safety of the community",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words inside paragraph (a).",
+          "anchor": "(a)the court is satisfied that the service of the sentence in the community would not endanger the safety of the community",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CC-716-COURT ('the court'), but omits CC-718 ('fundamental purpose of sentencing') which is encoded with kind=definition in dependsOn (pilot-cc / results/f6-rules.json) and expressly invoked by 'fundamental purpose and principles of sentencing set out in sections 718 to 718.2'. Contestable rather than wrong because s. 718 is a substantive principle carried as definition under pilot typology rather than a <Definition> term, and no slice in results/ links CC-718.",
+          "anchor": "the fundamental purpose and principles of sentencing set out in sections 718 to 718.2;",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Criminal Code ss. 718.1 and 718.2 sentencing principles (outside dependsOn) and case law on community safety",
+          "where": "Criminal Code ss. 718.1–718.2; jurisprudence",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-b",
+      "id": "CC-742.1-b",
+      "provision": "742.1(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory eligibility bar conditioning s. 742.1; kind=applicationGate is accurate.",
+          "anchor": "(b)the offence is not an offence punishable by a minimum term of imprisonment;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies this eligibility bar when exercising s. 742.1.",
+          "anchor": "the offence is not an offence punishable by a minimum term of imprisonment;",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves the statutory minimum-term bar, distinguishes it from imposed sentence length, and states s. 718.4(5) Part XXIII deeming conditionally on s. 718.4(1) applying.",
+          "anchor": "the offence is not an offence punishable by a minimum term of imprisonment;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches the negative eligibility prerequisite verbatim in plain words.",
+          "anchor": "the offence is not an offence punishable by a minimum term of imprisonment;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "the offence is not an offence punishable by a minimum term of imprisonment;",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "the offence is not an offence punishable by a minimum term of imprisonment;",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in paragraph (b).",
+          "anchor": "the offence is not an offence punishable by a minimum term of imprisonment;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links CC-718.4-5 (deemed minimum term of imprisonment for Part XXIII under s. 718.4(5), in force 2026-07-18).",
+          "anchor": "the offence is not an offence punishable by a minimum term of imprisonment;",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Offence-specific mandatory minimum provisions and S.C. 2026, c. 19 s. 111(2) full amending text",
+          "where": "Criminal Code offence sections; S.C. 2026, c. 19",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-c",
+      "id": "CC-742.1-c",
+      "provision": "742.1(c)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau gate for listed excluded offences; kind=applicationGate is accurate.",
+          "anchor": "(c)the offence is not an offence under any of the following provisions:",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies the paragraph (c) exclusion gate.",
+          "anchor": "the offence is not an offence under any of the following provisions:",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that s. 742.1 requires falling outside each applicable subparagraph of (c) and explains the July 15, 2026 addition of (ii.1) and (ii.2) versus existing (i), (ii), (iii).",
+          "anchor": "the offence is not an offence under any of the following provisions:",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Mediates the child exclusion rules cleanly ('None of the subparagraphs of paragraph (c) applicable to the offence excludes it.').",
+          "anchor": "the offence is not an offence under any of the following provisions:",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "the offence is not an offence under any of the following provisions:",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "the offence is not an offence under any of the following provisions:",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words in paragraph (c).",
+          "anchor": "the offence is not an offence under any of the following provisions:",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms used in paragraph (c) chapeau.",
+          "anchor": "the offence is not an offence under any of the following provisions:",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-c-i",
+      "id": "CC-742.1-c-i",
+      "provision": "742.1(c)(i)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exclusion branch under s. 742.1(c); kind=applicationGate is accurate.",
+          "anchor": "(i)section 239, for which a sentence is imposed under paragraph 239(1)(b) (attempt to commit murder),",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies the gate.",
+          "anchor": "section 239, for which a sentence is imposed under paragraph 239(1)(b)",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states exclusion of a s. 239 offence sentenced under s. 239(1)(b).",
+          "anchor": "section 239, for which a sentence is imposed under paragraph 239(1)(b)",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Exclusion-trigger polarity is explicitly mediated by parent rule CC-742.1-c ('None of the subparagraphs... excludes it').",
+          "anchor": "section 239, for which a sentence is imposed under paragraph 239(1)(b)",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "section 239, for which a sentence is imposed under paragraph 239(1)(b)",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "section 239, for which a sentence is imposed under paragraph 239(1)(b)",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words.",
+          "anchor": "section 239, for which a sentence is imposed under paragraph 239(1)(b)",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms used; s. 239(1)(b) is an external offence/sentencing cross-reference.",
+          "anchor": "section 239, for which a sentence is imposed under paragraph 239(1)(b)",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Substantive terms of s. 239 and s. 239(1)(b)",
+          "where": "Criminal Code s. 239",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-c-ii",
+      "id": "CC-742.1-c-ii",
+      "provision": "742.1(c)(ii)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exclusion branch under s. 742.1(c); kind=applicationGate is accurate.",
+          "anchor": "(ii)section 269.1 (torture),",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies the gate.",
+          "anchor": "section 269.1 (torture)",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states exclusion of a s. 269.1 offence without falsely attaching the July 15, 2026 date gate.",
+          "anchor": "section 269.1 (torture)",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Exclusion-trigger polarity is explicitly mediated by CC-742.1-c.",
+          "anchor": "section 269.1 (torture)",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "section 269.1 (torture)",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "section 269.1 (torture)",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words.",
+          "anchor": "section 269.1 (torture)",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms used.",
+          "anchor": "section 269.1 (torture)",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-c-ii.1",
+      "id": "CC-742.1-c-ii.1",
+      "provision": "742.1(c)(ii.1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exclusion branch under s. 742.1(c); kind=applicationGate is accurate.",
+          "anchor": "(ii.1)section 272 (sexual assault with a weapon, threats to a third party or causing bodily harm),",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies the gate.",
+          "anchor": "section 272 (sexual assault",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 272 exclusion and the S.C. 2026, c. 11 ss. 43/58(1)/84(1) July 15, 2026 offence-date restriction. (Cosmetic quote nit: quote truncates mid-parenthetical.)",
+          "anchor": "apply only with respect to an offence that is committed on or after the day on which those sections come into force.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes both the July 15, 2026 offence-date gate and s. 272 offence trigger, mediated by CC-742.1-c.",
+          "anchor": "section 272 (sexual assault with a weapon, threats to a third party or causing bodily harm),",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "section 272 (sexual assault",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "section 272 (sexual assault",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words.",
+          "anchor": "section 272 (sexual assault",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms used.",
+          "anchor": "section 272 (sexual assault",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-c-ii.2",
+      "id": "CC-742.1-c-ii.2",
+      "provision": "742.1(c)(ii.2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exclusion branch under s. 742.1(c); kind=applicationGate is accurate.",
+          "anchor": "(ii.2)section 273 (aggravated sexual assault), or",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies the gate.",
+          "anchor": "section 273 (aggravated sexual assault)",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 273 exclusion and the S.C. 2026, c. 11 July 15, 2026 offence-date gate.",
+          "anchor": "section 273 (aggravated sexual assault)",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes both the July 15, 2026 offence-date gate and s. 273 offence trigger, mediated by CC-742.1-c.",
+          "anchor": "section 273 (aggravated sexual assault)",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "section 273 (aggravated sexual assault)",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "section 273 (aggravated sexual assault)",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words.",
+          "anchor": "section 273 (aggravated sexual assault)",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms used.",
+          "anchor": "section 273 (aggravated sexual assault)",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-c-iii",
+      "id": "CC-742.1-c-iii",
+      "provision": "742.1(c)(iii)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exclusion branch under s. 742.1(c); kind=applicationGate is accurate.",
+          "anchor": "(iii)section 318 (advocating genocide);",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies the gate.",
+          "anchor": "section 318 (advocating genocide)",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 318 exclusion without falsely attaching the July 15, 2026 date gate.",
+          "anchor": "section 318 (advocating genocide)",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Exclusion-trigger polarity is explicitly mediated by CC-742.1-c.",
+          "anchor": "section 318 (advocating genocide)",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "section 318 (advocating genocide)",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "section 318 (advocating genocide)",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words.",
+          "anchor": "section 318 (advocating genocide)",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms used.",
+          "anchor": "section 318 (advocating genocide)",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-c.1",
+      "id": "CC-742.1-c.1",
+      "provision": "742.1(c.1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Top-level exclusion gate under s. 742.1; kind=applicationGate is accurate.",
+          "anchor": "(c.1)the offence is not an offence, prosecuted by way of indictment, under any of the following provisions:",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies the gate.",
+          "anchor": "the offence is not an offence, prosecuted by way of indictment",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 153.1 or s. 271 exclusion when prosecuted by indictment and the July 15, 2026 offence-date gate.",
+          "anchor": "(c.1)the offence is not an offence, prosecuted by way of indictment, under any of the following provisions:(i)section 153.1 (sexual exploitation of person with disability), or(ii)section 271 (sexual assault);",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Top-level sibling applicationGate rule encodes conditions in positive exclusion-trigger polarity (TRUE = excluded) rather than eligibility polarity ('not an offence...'), without a negating parent rule like CC-742.1-c, colliding with CC-742.1's condition that 'All statutory prerequisites in paragraphs (a) to (d) applicable to the offence are met.'",
+          "anchor": "(c.1)the offence is not an offence, prosecuted by way of indictment, under any of the following provisions:",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "the offence is not an offence, prosecuted by way of indictment",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "the offence is not an offence, prosecuted by way of indictment",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words in paragraph (c.1).",
+          "anchor": "the offence is not an offence, prosecuted by way of indictment",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CC-2-IND ('indictment includes (a) information or a count therein...'), which defines the charging document inclusively to cover an information, whereas 'prosecuted by way of indictment' / 'poursuivie par mise en accusation' refers to the indictable mode of prosecution (contrary intention under Step 6; FR does not use 'acte d’accusation').",
+          "anchor": "poursuivie par mise en accusation",
+          "anchorLang": "fr"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does CC-2-IND ('indictment includes information...') apply to 'prosecuted by way of indictment' / 'poursuivie par mise en accusation' in ss. 742.1(c.1), (c.2), and (d)?",
+          "readingA": "Lexical link on English token 'indictment' for Layer 1 definition-closure accounting ('prosecuted by way of indictment' in EN s. 742.1(c.1)/(c.2)/(d)).",
+          "readingB": "Contrary intention excludes CC-2-IND: s. 2 defines the document 'indictment'/'acte d’accusation' to include an information, whereas 'prosecuted by way of indictment'/'poursuivie par mise en accusation' designates the indictable mode of proceeding (consistent with Interpretation Act s. 34(1)); importing s. 2 would collapse summary and indictable offences.",
+          "whatTurnsOnIt": "Whether summary-conviction proceedings initiated by an information under s. 153.1, s. 271, or hybrid sexual/terrorism/criminal-organization offences could be mislinked to s. 2's inclusive definition."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-c.2",
+      "id": "CC-742.1-c.2",
+      "provision": "742.1(c.2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Top-level exclusion gate under s. 742.1; kind=applicationGate is accurate.",
+          "anchor": "(c.2)the offence is not an offence, prosecuted by way of indictment, of a sexual nature, or committed for a sexual purpose, that involves a victim under 18 years of age;",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies the gate.",
+          "anchor": "that involves a victim under 18 years of age",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves indictment, sexual nature or sexual purpose disjunction, strict under-18 victim boundary, and the July 15, 2026 offence-date gate.",
+          "anchor": "of a sexual nature, or committed for a sexual purpose, that involves a victim under 18 years of age;",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Top-level sibling applicationGate rule encodes conditions in positive exclusion-trigger polarity (TRUE = excluded) rather than eligibility polarity ('not an offence...'), without a negating parent rule like CC-742.1-c, colliding with CC-742.1's condition that 'All statutory prerequisites in paragraphs (a) to (d) applicable to the offence are met.'",
+          "anchor": "(c.2)the offence is not an offence, prosecuted by way of indictment, of a sexual nature, or committed for a sexual purpose, that involves a victim under 18 years of age;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule carries the '< 18 years' threshold accurately in statement and conditions ('younger than 18') per docs/rule-shape.md.",
+          "anchor": "a victim under 18 years of age",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "a victim under 18 years of age",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words in paragraph (c.2).",
+          "anchor": "that involves a victim under 18 years of age",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "CC-2-VICTIM link is proper, but linking CC-2-IND ('indictment includes information') on 'prosecuted by way of indictment' / 'poursuivie par mise en accusation' is contestable under Step 6 contrary-intention review (mode of prosecution vs. charging document).",
+          "anchor": "poursuivie par mise en accusation",
+          "anchorLang": "fr"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.1-d",
+      "id": "CC-742.1-d",
+      "provision": "742.1(d)",
+      "sitting": 1,
+      "bilingual": "diverge-shared-meaning",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Top-level exclusion gate under s. 742.1; kind=applicationGate is accurate.",
+          "anchor": "(d)the offence is not a terrorism offence, or a criminal organization offence, prosecuted by way of indictment, for which the maximum term of imprisonment is 10 years or more.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' applies the gate.",
+          "anchor": "for which the maximum term of imprisonment is 10 years or more.",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves both offence classes, indictment and >=10-year maximum qualifiers applying to both via FR plural agreement, and explicitly names s. 2 definitions of both offence categories as external closure gaps.",
+          "anchor": "poursuivies par mise en accusation et passibles d’une peine maximale d’emprisonnement de dix ans ou plus.",
+          "anchorLang": "fr"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Top-level sibling applicationGate rule encodes conditions in positive exclusion-trigger polarity (TRUE = excluded) rather than eligibility polarity ('not a terrorism offence...'), without a negating parent rule like CC-742.1-c, colliding with CC-742.1's condition that 'All statutory prerequisites in paragraphs (a) to (d) applicable to the offence are met.'",
+          "anchor": "(d)the offence is not a terrorism offence, or a criminal organization offence, prosecuted by way of indictment, for which the maximum term of imprisonment is 10 years or more.",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule carries the '>= 10 years' maximum-term boundary accurately in statement and conditions per docs/rule-shape.md.",
+          "anchor": "for which the maximum term of imprisonment is 10 years or more.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "for which the maximum term of imprisonment is 10 years or more.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words in paragraph (d).",
+          "anchor": "for which the maximum term of imprisonment is 10 years or more.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Marks s. 2 terrorism/criminal organization offence gaps properly, but linking CC-2-IND ('indictment includes information') on 'prosecuted by way of indictment' / 'poursuivies par mise en accusation' is contestable under Step 6 contrary-intention review (mode of prosecution vs. charging document).",
+          "anchor": "poursuivies par mise en accusation",
+          "anchorLang": "fr"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Criminal Code s. 2 definitions of 'terrorism offence' and 'criminal organization offence'",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.2-1",
+      "id": "CC-742.2-1",
+      "provision": "742.2(1)",
+      "sitting": 1,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty ('the court shall consider' / 'le tribunal vérifie') properly encoded as kind=duty.",
+          "anchor": "Before imposing a conditional sentence under section 742.1, the court shall consider whether section 109 or 110 is applicable.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the sentencing court' accurately matches 'the court' / 'le tribunal'.",
+          "anchor": "the court shall consider",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Honesty-preserving reservation ('The French describes verifying applicability... An outcome turning on a difference in the degree of verification is reserved') correctly flags the EN/FR divergence, but the primary operative sentence adopts only the broader English verb ('must consider') rather than framing the bilingual R. v. Daoust shared meaning ('verify/ascertain applicability') symmetrically or escalating for adjudication.",
+          "anchor": "le tribunal vérifie l’applicabilité des articles 109 ou 110.",
+          "anchorLang": "fr"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the pre-imposition timing trigger ('Before imposing a conditional sentence under section 742.1' / 'Avant d’octroyer le sursis').",
+          "anchor": "Before imposing a conditional sentence under section 742.1,",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "whether section 109 or 110 is applicable.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "whether section 109 or 110 is applicable.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or saving words in subsection (1).",
+          "anchor": "whether section 109 or 110 is applicable.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-716-COURT ('the court'); ss. 109 and 110 are external statutory sections.",
+          "anchor": "the court shall consider",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Substantive triggers of ss. 109 and 110 firearms/weapons prohibition orders",
+          "where": "Criminal Code ss. 109, 110",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does s. 742.2(1) require merely considering whether s. 109 or 110 applies (EN) or positively verifying applicability (FR)?",
+          "readingA": "English 'shall consider whether section 109 or 110 is applicable' requires the court to turn its mind to and consider applicability before imposing a conditional sentence.",
+          "readingB": "French 'vérifie l’applicabilité des articles 109 ou 110' is narrower and demands positive verification/ascertainment; under R. v. Daoust, the narrower French meaning is the shared meaning and aligns with mandatory s. 109 ('shall ... make an order').",
+          "whatTurnsOnIt": "Validity or error of a conditional sentence order where the court adverts superficially to firearms conditions without verifying whether a mandatory s. 109 or discretionary s. 110 order is triggered."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.2-2",
+      "id": "CC-742.2-2",
+      "provision": "742.2(2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Preserves the independent operation of ss. 109 and 110 against any inference from a s. 742.3(2)(b) weapons condition; kind=saving matches docs/rule-shape.md.",
+          "anchor": "does not affect the operation of section 109 or 110.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Encoded actor is 'the sentencing court', which appears in neither EN nor FR text of s. 742.2(2) (and the rule itself omits CC-716-COURT from defLinks). Subsection 742.2(2) is a statutory-interaction saving ('the Act') governing the legal operation of ss. 109 and 110 across sentencing, variation/expiry (s. 742.4), and prohibition enforcement, not a norm borne solely by the sentencing court.",
+          "anchor": "For greater certainty, a condition of a conditional sentence order referred to in paragraph 742.3(2)(b) does not affect the operation of section 109 or 110.",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Accurately states that adding a s. 742.3(2)(b) condition leaves ss. 109 and 110 intact, but drops the opening statutory marker 'For greater certainty' / 'Il est entendu que' from statement (relegating it to overrides[0].note), losing the declaratory signal against an expressio unius reading for other s. 742.3(2) conditions.",
+          "anchor": "For greater certainty, a condition of a conditional sentence order referred to in paragraph 742.3(2)(b) does not affect the operation of section 109 or 110.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately reflects the condition under which the saving is invoked ('A paragraph 742.3(2)(b) condition is included in the conditional sentence order').",
+          "anchor": "a condition of a conditional sentence order referred to in paragraph 742.3(2)(b)",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or quantities.",
+          "anchor": "does not affect the operation of section 109 or 110.",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation.",
+          "anchor": "does not affect the operation of section 109 or 110.",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries two exception edges targeting '109' and '110' with saving note per docs/rule-shape.md's saving convention, but s. 742.2(2) opens with 'For greater certainty' / 'Il est entendu que', which triggers OverrideKind.forGreaterCertainty in docs/rule-shape.md's Override edges list without an explicit precedence rule between the two.",
+          "anchor": "For greater certainty, a condition of a conditional sentence order referred to in paragraph 742.3(2)(b) does not affect the operation of section 109 or 110.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No local or dependsOn defined terms used in s. 742.2(2) (consistent with actor='the Act').",
+          "anchor": "does not affect the operation of section 109 or 110.",
+          "anchorLang": "en"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Text of s. 742.3(2)(b) weapons condition and ss. 109, 110 prohibition regimes",
+          "where": "Criminal Code ss. 742.3(2)(b), 109, 110",
+          "limits": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under docs/rule-shape.md, should a hybrid 'For greater certainty ... does not affect' saving carry OverrideKind.exception (per the saving rule-kind spec) or OverrideKind.forGreaterCertainty (per the Override edges lexical trigger)?",
+          "readingA": "OverrideKind.exception matches docs/rule-shape.md's saving convention ('The rule has kind saving and carries an exception edge naming the preserved power as its target. Record the saving in the edge note.').",
+          "readingB": "OverrideKind.forGreaterCertainty matches the literal statutory opening 'For greater certainty' / 'Il est entendu que' listed in docs/rule-shape.md's Override edges section.",
+          "whatTurnsOnIt": "Graph-edge classification of declaratory savings across Criminal Code and federal statutes."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

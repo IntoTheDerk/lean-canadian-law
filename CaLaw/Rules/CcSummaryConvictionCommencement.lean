@@ -137,6 +137,7 @@ def rule_CC_786_1 : Rule :=
     overrides := [{ kind := .exception, target := "the application of Part XXVII to the defined proceedings", targetEncoded := false, words := "Except where otherwise provided by law", note := "" }],
     amounts := [],
     quote := "this Part applies to proceedings as defined in this Part",
+    summaryCommencementCond := some .applyPart,
     defLinks := ["CC-785-PROCEEDINGS"] }
 
 def rule_CC_786_2 : Rule :=
@@ -150,6 +151,7 @@ def rule_CC_786_2 : Rule :=
     overrides := [{ kind := .exception, target := "the general 12-month filing limit", targetEncoded := false, words := "unless the prosecutor and the defendant so agree", note := "Mutual agreement of the prosecutor and the defendant is the exception in this subsection." }],
     amounts := [("general limit in calendar months", ⟨12, 1⟩)],
     quote := "No proceedings shall be instituted more than 12 months after the time when the subject matter of the proceedings arose",
+    summaryCommencementCond := some .generalFilingBar,
     defLinks := ["CC-2-PERSON", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR"] }
 
 def rule_CC_786_2_LEGACY : Rule :=
@@ -163,6 +165,7 @@ def rule_CC_786_2_LEGACY : Rule :=
     overrides := [{ kind := .exception, target := "786(2)", targetEncoded := true, words := "For any offence punishable on summary conviction committed before the coming into force of section 315", note := "S.C. 2019, c. 25, s. 360 displaces the current 12-month limit for this saved offence class. Section 315, commenced by s. 406, sets the transition date." }, { kind := .exception, target := "the legacy six-month filing limit", targetEncoded := false, words := "unless the prosecutor and the defendant so agree", note := "" }],
     amounts := [("legacy limit in calendar months", ⟨6, 1⟩)],
     quote := "no proceedings shall be instituted more than six months after the time when the subject matter of the proceedings arose",
+    summaryCommencementCond := some .legacyFilingBar,
     defLinks := ["CC-2-PERSON", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR"] }
 
 def rule_CC_787_1 : Rule :=
@@ -176,6 +179,7 @@ def rule_CC_787_1 : Rule :=
     overrides := [{ kind := .exception, target := "the general summary penalty under subsection 787(1)", targetEncoded := false, words := "Unless otherwise provided by law", note := "" }],
     amounts := [("maximum fine in dollars", ⟨5000, 1⟩), ("years in the ceiling before deducting one day", ⟨2, 1⟩), ("days to deduct from that ceiling", ⟨1, 1⟩)],
     quote := "a fine of not more than $5,000 or to a term of imprisonment of not more than two years less a day, or to both",
+    summaryCommencementCond := some .generalPenalty,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_787_2 : Rule :=
@@ -189,6 +193,7 @@ def rule_CC_787_2 : Rule :=
     overrides := [],
     amounts := [("years in the ceiling before deducting one day", ⟨2, 1⟩), ("days to deduct from that ceiling", ⟨1, 1⟩)],
     quote := "the court may order that in default of payment of the fine or compliance with the order",
+    summaryCommencementCond := some .defaultImprisonment,
     defLinks := ["CC-785-ORDER"] }
 
 def rule_CC_788_1 : Rule :=
@@ -202,6 +207,7 @@ def rule_CC_788_1 : Rule :=
     overrides := [],
     amounts := [],
     quote := "shall be commenced by laying an information in Form 2",
+    summaryCommencementCond := some .partProceeding,
     defLinks := ["CC-785-INFORMATION", "CC-785-INFORMANT", "CC-785-PROCEEDINGS"] }
 
 def rule_CC_788_2_a : Rule :=
@@ -215,6 +221,7 @@ def rule_CC_788_2_a : Rule :=
     overrides := [{ kind := .notwithstanding, target := "a law requiring an information to be laid before or tried by two or more justices", targetEncoded := false, words := "Notwithstanding any other law that requires an information to be laid before or to be tried by two or more justices", note := "This is preliminary authority and does not displace the joint trial rule in subsection 790(2)." }],
     amounts := [],
     quote := "receive the information",
+    summaryCommencementCond := some .preliminaryJustice,
     defLinks := ["CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
 
 def rule_CC_788_2_b : Rule :=
@@ -228,6 +235,7 @@ def rule_CC_788_2_b : Rule :=
     overrides := [{ kind := .notwithstanding, target := "a law requiring an information to be laid before or tried by two or more justices", targetEncoded := false, words := "Notwithstanding any other law that requires an information to be laid before or to be tried by two or more justices", note := "" }],
     amounts := [],
     quote := "issue a summons or warrant with respect to the information",
+    summaryCommencementCond := some .preliminaryJustice,
     defLinks := ["CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
 
 def rule_CC_788_2_c : Rule :=
@@ -241,6 +249,7 @@ def rule_CC_788_2_c : Rule :=
     overrides := [{ kind := .notwithstanding, target := "a law requiring an information to be laid before or tried by two or more justices", targetEncoded := false, words := "Notwithstanding any other law that requires an information to be laid before or to be tried by two or more justices", note := "" }],
     amounts := [],
     quote := "do all other things preliminary to the trial",
+    summaryCommencementCond := some .preliminaryJustice,
     defLinks := ["CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
 
 def rule_CC_789_1_a : Rule :=
@@ -254,6 +263,7 @@ def rule_CC_789_1_a : Rule :=
     overrides := [],
     amounts := [],
     quote := "shall be in writing and under oath",
+    summaryCommencementCond := some .partProceeding,
     defLinks := ["CC-785-INFORMANT", "CC-785-INFORMATION", "CC-785-PROCEEDINGS"] }
 
 def rule_CC_789_1_b_MULTIPLE : Rule :=
@@ -267,6 +277,7 @@ def rule_CC_789_1_b_MULTIPLE : Rule :=
     overrides := [],
     amounts := [],
     quote := "may charge more than one offence or relate to more than one matter of complaint",
+    summaryCommencementCond := some .partProceeding,
     defLinks := ["CC-785-INFORMANT", "CC-785-INFORMATION", "CC-785-PROCEEDINGS"] }
 
 def rule_CC_789_1_b_COUNTS : Rule :=
@@ -280,6 +291,7 @@ def rule_CC_789_1_b_COUNTS : Rule :=
     overrides := [],
     amounts := [],
     quote := "shall be set out in a separate count",
+    summaryCommencementCond := some .separateCounts,
     defLinks := ["CC-785-INFORMANT", "CC-785-INFORMATION", "CC-785-PROCEEDINGS"] }
 
 def rule_CC_789_2 : Rule :=
@@ -293,6 +305,7 @@ def rule_CC_789_2 : Rule :=
     overrides := [],
     amounts := [],
     quote := "No information in respect of an offence for which, by reason of previous convictions, a greater punishment may be imposed",
+    summaryCommencementCond := some .omitPriorConvictions,
     defLinks := ["CC-785-INFORMANT", "CC-785-INFORMATION", "CC-785-PROCEEDINGS"] }
 
 def rule_CC_790_1 : Rule :=
@@ -306,6 +319,7 @@ def rule_CC_790_1 : Rule :=
     overrides := [{ kind := .forGreaterCertainty, target := "a purported requirement that the justice who starts the proceedings or issues process also act at the trial", targetEncoded := false, words := "Nothing in this Act or any other law shall be deemed to require", note := "The provision rules out an inferred identity requirement from the specified procedural role." }],
     amounts := [],
     quote := "Nothing in this Act or any other law shall be deemed to require",
+    summaryCommencementCond := some .identityOfTrialJustice,
     defLinks := ["CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
 
 def rule_CC_790_2_TRIAL : Rule :=
@@ -319,6 +333,7 @@ def rule_CC_790_2_TRIAL : Rule :=
     overrides := [],
     amounts := [],
     quote := "they shall be present and act together at the trial",
+    summaryCommencementCond := some .jointTrial,
     defLinks := ["CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
 
 def rule_CC_790_2_AFTER : Rule :=
@@ -332,6 +347,7 @@ def rule_CC_790_2_AFTER : Rule :=
     overrides := [],
     amounts := [],
     quote := "one justice may thereafter do anything that is required or is authorized",
+    summaryCommencementCond := some .singleJusticeAfterTrial,
     defLinks := ["CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
 
 def sectionLabels : List String := ["785", "786", "787", "788", "789", "790"]
@@ -361,5 +377,106 @@ theorem golden_legacy_limit : amountEq ((rule_CC_786_2_LEGACY.amounts.find? (fun
 theorem golden_default_fine_ceiling : amountEq ((rule_CC_787_1.amounts.find? (fun pair => pair.1 == "maximum fine in dollars")).getD ("", Amount.ofInt 0)).2 ⟨5000, 1⟩ = true := by decide
 theorem golden_general_imprisonment_day_deduction : amountEq ((rule_CC_787_1.amounts.find? (fun pair => pair.1 == "days to deduct from that ceiling")).getD ("", Amount.ofInt 0)).2 ⟨1, 1⟩ = true := by decide
 theorem golden_default_imprisonment_day_deduction : amountEq ((rule_CC_787_2.amounts.find? (fun pair => pair.1 == "days to deduct from that ceiling")).getD ("", Amount.ofInt 0)).2 ⟨1, 1⟩ = true := by decide
+
+theorem lift_applyPart_applies :
+    SummaryCommencementCond.eval { withinProceedingsDefinition := true, lawOtherwiseProvides := some false } .applyPart = true := by decide
+theorem lift_applyPart_without_withinProceedingsDefinition :
+    SummaryCommencementCond.eval { lawOtherwiseProvides := some false } .applyPart = false := by decide
+theorem lift_applyPart_without_lawOtherwiseProvides :
+    SummaryCommencementCond.eval { withinProceedingsDefinition := true } .applyPart = false := by decide
+theorem lift_generalFilingBar_applies :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some false, filingAgainstTwelveMonthDeadline := some .gt, prosecutorAgreed := some false } .generalFilingBar = true := by decide
+theorem lift_generalFilingBar_without_governedByPartXXVII :
+    SummaryCommencementCond.eval { legacyOffence := some false, filingAgainstTwelveMonthDeadline := some .gt, prosecutorAgreed := some false } .generalFilingBar = false := by decide
+theorem lift_generalFilingBar_without_legacyOffence :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, filingAgainstTwelveMonthDeadline := some .gt, prosecutorAgreed := some false } .generalFilingBar = false := by decide
+theorem lift_generalFilingBar_without_filingAgainstTwelveMonthDeadline :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some false, prosecutorAgreed := some false } .generalFilingBar = false := by decide
+theorem lift_generalFilingBar_before_deadline :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some false, filingAgainstTwelveMonthDeadline := some .lt, prosecutorAgreed := some false } .generalFilingBar = false := by decide
+theorem lift_generalFilingBar_on_deadline :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some false, filingAgainstTwelveMonthDeadline := some .eq, prosecutorAgreed := some false } .generalFilingBar = false := by decide
+theorem lift_generalFilingBar_prosecutor_alone :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some false, filingAgainstTwelveMonthDeadline := some .gt, prosecutorAgreed := some true, defendantAgreed := some false } .generalFilingBar = true := by decide
+theorem lift_generalFilingBar_defendant_alone :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some false, filingAgainstTwelveMonthDeadline := some .gt, prosecutorAgreed := some false, defendantAgreed := some true } .generalFilingBar = true := by decide
+theorem lift_generalFilingBar_both_agree :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some false, filingAgainstTwelveMonthDeadline := some .gt, prosecutorAgreed := some true, defendantAgreed := some true } .generalFilingBar = false := by decide
+theorem lift_generalFilingBar_agreement_unknown :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some false, filingAgainstTwelveMonthDeadline := some .gt } .generalFilingBar = false := by decide
+theorem lift_legacyFilingBar_applies :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some true, filingAgainstSixMonthDeadline := some .gt, prosecutorAgreed := some false } .legacyFilingBar = true := by decide
+theorem lift_legacyFilingBar_without_governedByPartXXVII :
+    SummaryCommencementCond.eval { legacyOffence := some true, filingAgainstSixMonthDeadline := some .gt, prosecutorAgreed := some false } .legacyFilingBar = false := by decide
+theorem lift_legacyFilingBar_without_legacyOffence :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, filingAgainstSixMonthDeadline := some .gt, prosecutorAgreed := some false } .legacyFilingBar = false := by decide
+theorem lift_legacyFilingBar_without_filingAgainstSixMonthDeadline :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some true, prosecutorAgreed := some false } .legacyFilingBar = false := by decide
+theorem lift_legacyFilingBar_before_deadline :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some true, filingAgainstSixMonthDeadline := some .lt, prosecutorAgreed := some false } .legacyFilingBar = false := by decide
+theorem lift_legacyFilingBar_on_deadline :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some true, filingAgainstSixMonthDeadline := some .eq, prosecutorAgreed := some false } .legacyFilingBar = false := by decide
+theorem lift_legacyFilingBar_prosecutor_alone :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some true, filingAgainstSixMonthDeadline := some .gt, prosecutorAgreed := some true, defendantAgreed := some false } .legacyFilingBar = true := by decide
+theorem lift_legacyFilingBar_defendant_alone :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some true, filingAgainstSixMonthDeadline := some .gt, prosecutorAgreed := some false, defendantAgreed := some true } .legacyFilingBar = true := by decide
+theorem lift_legacyFilingBar_both_agree :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some true, filingAgainstSixMonthDeadline := some .gt, prosecutorAgreed := some true, defendantAgreed := some true } .legacyFilingBar = false := by decide
+theorem lift_legacyFilingBar_agreement_unknown :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, legacyOffence := some true, filingAgainstSixMonthDeadline := some .gt } .legacyFilingBar = false := by decide
+theorem lift_generalPenalty_applies :
+    SummaryCommencementCond.eval { convictedOfSummaryOffence := true, lawOtherwiseProvidesPunishment := some false } .generalPenalty = true := by decide
+theorem lift_generalPenalty_without_convictedOfSummaryOffence :
+    SummaryCommencementCond.eval { lawOtherwiseProvidesPunishment := some false } .generalPenalty = false := by decide
+theorem lift_generalPenalty_without_lawOtherwiseProvidesPunishment :
+    SummaryCommencementCond.eval { convictedOfSummaryOffence := true } .generalPenalty = false := by decide
+theorem lift_defaultImprisonment_applies :
+    SummaryCommencementCond.eval { fineOrPaymentOrderAuthorized := true, imprisonmentProvidedForCorrespondingDefault := some false } .defaultImprisonment = true := by decide
+theorem lift_defaultImprisonment_without_fineOrPaymentOrderAuthorized :
+    SummaryCommencementCond.eval { imprisonmentProvidedForCorrespondingDefault := some false } .defaultImprisonment = false := by decide
+theorem lift_defaultImprisonment_without_imprisonmentProvidedForCorrespondingDefault :
+    SummaryCommencementCond.eval { fineOrPaymentOrderAuthorized := true } .defaultImprisonment = false := by decide
+theorem lift_partProceeding_applies :
+    SummaryCommencementCond.eval { governedByPartXXVII := true } .partProceeding = true := by decide
+theorem lift_partProceeding_without_governedByPartXXVII :
+    SummaryCommencementCond.eval {  } .partProceeding = false := by decide
+theorem lift_preliminaryJustice_applies :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, justiceActingBeforeTrial := true } .preliminaryJustice = true := by decide
+theorem lift_preliminaryJustice_without_governedByPartXXVII :
+    SummaryCommencementCond.eval { justiceActingBeforeTrial := true } .preliminaryJustice = false := by decide
+theorem lift_preliminaryJustice_without_justiceActingBeforeTrial :
+    SummaryCommencementCond.eval { governedByPartXXVII := true } .preliminaryJustice = false := by decide
+theorem lift_separateCounts_applies :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, multipleOffencesOrMatters := true } .separateCounts = true := by decide
+theorem lift_separateCounts_without_governedByPartXXVII :
+    SummaryCommencementCond.eval { multipleOffencesOrMatters := true } .separateCounts = false := by decide
+theorem lift_separateCounts_without_multipleOffencesOrMatters :
+    SummaryCommencementCond.eval { governedByPartXXVII := true } .separateCounts = false := by decide
+theorem lift_omitPriorConvictions_applies :
+    SummaryCommencementCond.eval { governedByPartXXVII := true, priorConvictionsCanIncreasePunishment := true } .omitPriorConvictions = true := by decide
+theorem lift_omitPriorConvictions_without_governedByPartXXVII :
+    SummaryCommencementCond.eval { priorConvictionsCanIncreasePunishment := true } .omitPriorConvictions = false := by decide
+theorem lift_omitPriorConvictions_without_priorConvictionsCanIncreasePunishment :
+    SummaryCommencementCond.eval { governedByPartXXVII := true } .omitPriorConvictions = false := by decide
+theorem lift_identityOfTrialJustice_applies :
+    SummaryCommencementCond.eval { justiceReceivedCommencementOrIssuedProcess := true } .identityOfTrialJustice = true := by decide
+theorem lift_identityOfTrialJustice_without_justiceReceivedCommencementOrIssuedProcess :
+    SummaryCommencementCond.eval {  } .identityOfTrialJustice = false := by decide
+theorem lift_jointTrial_applies :
+    SummaryCommencementCond.eval { justicesWithJurisdiction := 2 } .jointTrial = true := by decide
+theorem lift_jointTrial_without_justicesWithJurisdiction :
+    SummaryCommencementCond.eval {  } .jointTrial = false := by decide
+theorem lift_jointTrial_one_justice :
+    SummaryCommencementCond.eval { justicesWithJurisdiction := 1 } .jointTrial = false := by decide
+theorem lift_singleJusticeAfterTrial_applies :
+    SummaryCommencementCond.eval { justicesWithJurisdiction := 2, trialHasTakenPlace := true } .singleJusticeAfterTrial = true := by decide
+theorem lift_singleJusticeAfterTrial_without_justicesWithJurisdiction :
+    SummaryCommencementCond.eval { trialHasTakenPlace := true } .singleJusticeAfterTrial = false := by decide
+theorem lift_singleJusticeAfterTrial_without_trialHasTakenPlace :
+    SummaryCommencementCond.eval { justicesWithJurisdiction := 2 } .singleJusticeAfterTrial = false := by decide
+theorem lift_singleJusticeAfterTrial_one_justice :
+    SummaryCommencementCond.eval { justicesWithJurisdiction := 1, trialHasTakenPlace := true } .singleJusticeAfterTrial = false := by decide
+theorem every_prose_condition_has_typed_gate :
+    rules.all (fun r => r.summaryCommencementCond.isSome == !r.conditions.isEmpty) = true := by decide
 
 end CaLaw.Rules.CcSummaryConvictionCommencement

@@ -65,9 +65,10 @@ theorem boundary_SF_118_1_E_1 : amountEq (evalExpr [("appropriatePct", ⟨100000
 theorem boundary_SF_118_7_0 : amountEq (evalExpr [("appropriatePct", ⟨0, 1⟩), ("eiPremiums", ⟨0, 1⟩), ("eiMaxPremiums", ⟨0, 1⟩), ("qpipEmployee", ⟨0, 1⟩), ("qpipEmpMax", ⟨0, 1⟩), ("qpipSelfEmp", ⟨0, 1⟩), ("qpipSelfMax", ⟨0, 1⟩), ("s60gDeduct", ⟨0, 1⟩), ("cppEmployee", ⟨0, 1⟩), ("cppEmpMax", ⟨0, 1⟩), ("cppSelfEmp", ⟨0, 1⟩), ("cppSelfMax", ⟨0, 1⟩), ("s60eDeduct", ⟨0, 1⟩)] (rule_SF_118_7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_SF_118_7_1 : amountEq (evalExpr [("appropriatePct", ⟨100000, 1⟩), ("eiPremiums", ⟨100000, 1⟩), ("eiMaxPremiums", ⟨100000, 1⟩), ("qpipEmployee", ⟨100000, 1⟩), ("qpipEmpMax", ⟨100000, 1⟩), ("qpipSelfEmp", ⟨100000, 1⟩), ("qpipSelfMax", ⟨100000, 1⟩), ("s60gDeduct", ⟨100000, 1⟩), ("cppEmployee", ⟨100000, 1⟩), ("cppEmpMax", ⟨100000, 1⟩), ("cppSelfEmp", ⟨100000, 1⟩), ("cppSelfMax", ⟨100000, 1⟩), ("s60eDeduct", ⟨100000, 1⟩)] (rule_SF_118_7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨30000000000, 1⟩ = true := by decide
 
--- SF-118.01-2 (118.01(2)): 2 cases
+-- SF-118.01-2 (118.01(2)): 3 cases
 theorem boundary_SF_118_01_2_0 : amountEq (evalExpr [("appropriatePct", ⟨0, 1⟩), ("adoptionExpenses", ⟨0, 1⟩), ("reimbursements", ⟨0, 1⟩)] (rule_SF_118_01_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_SF_118_01_2_1 : amountEq (evalExpr [("appropriatePct", ⟨250000, 1⟩), ("adoptionExpenses", ⟨250000, 1⟩), ("reimbursements", ⟨250000, 1⟩)] (rule_SF_118_01_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_SF_118_01_2_2 : amountEq (evalExpr [("appropriatePct", ⟨250000, 1⟩), ("adoptionExpenses", ⟨250000, 1⟩), ("reimbursements", ⟨0, 1⟩)] (rule_SF_118_01_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨3750000000, 1⟩ = true := by decide
 
 -- SF-118.041-3 (118.041(3)): 8 cases
 theorem boundary_SF_118_041_3_0 : amountEq (evalExpr [("appropriatePct", ⟨0, 1⟩), ("qualifyingExpenditures", ⟨0, 1⟩)] (rule_SF_118_041_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

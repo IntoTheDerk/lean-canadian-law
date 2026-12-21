@@ -17,6 +17,7 @@ def rule_CC_810_1 : Rule :=
     actor := "the person who fears harm or their representative",
     statement := "A person with reasonable grounds for a fear specified in paragraph (a) or (b) may lay an information before a justice, personally or through another person. The external definition in Code section 2 applies, including a justice of the peace, a provincial court judge or multiple justices where authorized by law.",
     conditions := ["There are reasonable grounds for at least one fear specified in paragraph (a) or (b)."],
+    generalPeaceBondCond := some (.general, .layInformation),
     amounts := [],
     overrides := [],
     quote := "An information may be laid before a justice by or on behalf of any person",
@@ -30,6 +31,7 @@ def rule_CC_810_1_a : Rule :=
     actor := "the person who fears harm",
     statement := "The harm branch concerns fear that another person will cause personal injury to the person who fears the harm, that person's intimate partner or child, or damage that person's property. The intimate-partner definition is external under section 2.",
     conditions := ["The person has reasonable grounds for the fear of at least one of those outcomes."],
+    generalPeaceBondCond := some (.general, .injuryOrDamageFear),
     amounts := [],
     overrides := [],
     quote := "will cause personal injury to them or to their intimate partner or child or will damage their property",
@@ -43,6 +45,7 @@ def rule_CC_810_1_b : Rule :=
     actor := "the person who fears the offence",
     statement := "The offence branch concerns fear that another person will commit an offence under section 162.1. Section 162.1 supplies the offence elements. The French operative wording was replaced on July 18, 2026, with the reference to the same section.",
     conditions := ["The person has reasonable grounds for the fear of that offence."],
+    generalPeaceBondCond := some (.general, .section1621Fear),
     amounts := [],
     overrides := [],
     quote := "will commit an offence under section 162.1",
@@ -56,6 +59,7 @@ def rule_CC_810_2 : Rule :=
     actor := "the justice receiving the information",
     statement := "The justice must cause the parties to appear before that justice or before a summary conviction court with jurisdiction in the same territorial division. Section 2 defines territorial division; the applicable division depends on the context.",
     conditions := ["The justice receives an information laid under subsection 810(1)."],
+    generalPeaceBondCond := some (.general, .receiveInformation),
     amounts := [],
     overrides := [],
     quote := "shall cause the parties to appear before him or before a summary conviction court having jurisdiction in the same territorial division",
@@ -69,6 +73,7 @@ def rule_CC_810_3 : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "The justice or summary conviction court before whom the parties appear may order a recognizance, with or without sureties, to keep the peace and be of good behaviour for up to 12 months. Section 2 defines a recognizance by reference to Form 32. For a young defendant, the separate YCJA ss. 14(2) and 20(2) forum rules apply. A justice acting under s. 20(2) refers failure or refusal to the youth justice court. This slice records those provisions as dependencies.",
     conditions := ["Evidence satisfies the adjudicator that the person on whose behalf the information was laid has reasonable grounds for the listed fear."],
+    generalPeaceBondCond := some (.general, .recognizance),
     amounts := [],
     overrides := [],
     quote := "with or without sureties, to keep the peace and be of good behaviour for a period of not more than 12 months",
@@ -82,6 +87,7 @@ def rule_CC_810_3_01 : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "The justice or summary conviction court may commit the defendant to prison for up to 12 months. Section 2 supplies the meaning of prison. YCJA ss. 14(2) and 20(2) supply separate youth sanctions or referral on non-entry.",
     conditions := ["The defendant fails or refuses to enter the recognizance.", "The Criminal Code committal route applies subject to YCJA sections 14(2) and 20(2), which supply the youth justice court sanction and the ordinary peace bond referral."],
+    generalPeaceBondCond := some (.general, .committal),
     amounts := [],
     overrides := [],
     quote := "may commit the defendant to prison for a term of not more than 12 months",
@@ -95,6 +101,7 @@ def rule_CC_810_3_02 : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "The justice or summary conviction court may add any reasonable conditions considered desirable to secure the defendant's good conduct, including the conditions in paragraphs (a) through (c).",
     conditions := ["The justice or court considers the condition desirable to secure the good conduct of the defendant."],
+    generalPeaceBondCond := some (.general, .optionalCondition),
     amounts := [],
     overrides := [],
     quote := "may add any reasonable conditions to the recognizance",
@@ -108,6 +115,7 @@ def rule_CC_810_3_02_a : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "Require abstinence from drugs unless taken under a medical prescription, from alcohol, or from any other intoxicating substance.",
     conditions := ["The condition meets subsection 810(3.02)."],
+    generalPeaceBondCond := some (.general, .optionalCondition),
     amounts := [],
     overrides := [],
     quote := "except in accordance with a medical prescription",
@@ -121,6 +129,7 @@ def rule_CC_810_3_02_b : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "Require a prescribed bodily sample for analysis on demand by a peace officer, probation officer or person designated under paragraph 810.3(2)(a), at the place, time and day the demander specifies. The sampling designations and prescribed samples depend on section 810.3 and SOR/2014-304.",
     conditions := ["The condition meets subsection 810(3.02).", "An abstinence condition applies to consumption of drugs, alcohol or other intoxicating substances.", "The authorized demander has reasonable grounds to believe the defendant breached the abstinence condition."],
+    generalPeaceBondCond := some (.general, .sampleOnDemand),
     amounts := [],
     overrides := [],
     quote := "on the demand of a peace officer, a probation officer or someone designated under paragraph 810.3(2)(a)",
@@ -134,6 +143,7 @@ def rule_CC_810_3_02_c : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "Require a prescribed bodily sample for analysis at regular intervals specified by a probation officer or person designated under paragraph 810.3(2)(b) in a Form 51 notice served on the defendant. The sampling designations and prescribed samples depend on section 810.3 and SOR/2014-304.",
     conditions := ["The condition meets subsection 810(3.02).", "An abstinence condition applies to consumption of drugs, alcohol or other intoxicating substances.", "A Form 51 notice specifying regular intervals is served on the defendant."],
+    generalPeaceBondCond := some (.general, .sampleAtIntervals),
     amounts := [],
     overrides := [],
     quote := "in a notice in Form 51 served on the defendant",
@@ -147,6 +157,7 @@ def rule_CC_810_3_1 : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "Under the English wording, before making a subsection (3) order, the justice or court must consider whether safety of the defendant or another person makes it desirable to prohibit possession of a firearm, cross-bow, prohibited weapon, restricted weapon, prohibited device, firearm part, ammunition, prohibited ammunition or explosive substance, or all of those things. The French wording states the safety finding and consequent duty for an adjudicator making the order. Firearm parts appear in both versions from September 1, 2024.",
     conditions := ["The adjudicator is making an order under subsection 810(3)."],
+    generalPeaceBondCond := some (.general, .considerPossessionProhibition),
     amounts := [],
     overrides := [],
     quote := "Before making an order under subsection (3), the justice or the summary conviction court shall consider whether it is desirable",
@@ -160,6 +171,7 @@ def rule_CC_810_3_1_ADD_CONDITION : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "If the justice or court decides on safety grounds that the prohibition is desirable, it must add a condition prohibiting possession of the selected things for the period specified in the recognizance. Relevant definitions are recorded as external dependencies under sections 2 and 84. Section 84(1) defines terms for Part III.",
     conditions := ["The justice or court making the subsection (3) order decides the condition is desirable for the safety of the defendant or another person."],
+    generalPeaceBondCond := some (.general, .addPossessionProhibition),
     amounts := [],
     overrides := [],
     quote := "shall add such a condition to the recognizance",
@@ -173,6 +185,7 @@ def rule_CC_810_3_11 : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "When imposing the possession condition, the adjudicator must specify in the order the manner and method of handling the covered things and surrendering the documents in the following paragraphs. French expresses both requirements together without separate paragraph labels.",
     conditions := ["The adjudicator adds the condition described in subsection 810(3.1)."],
+    generalPeaceBondCond := some (.general, .specifySurrender),
     amounts := [],
     overrides := [],
     quote := "shall specify in the order the manner and method by which",
@@ -186,6 +199,7 @@ def rule_CC_810_3_11_a : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "Specify how the things described in subsection (3.1) which the person possesses are to be surrendered, disposed of, detained or stored. English also provides for the things to be otherwise dealt with and describes the person as the accused. French uses defendant.",
     conditions := ["The adjudicator adds the condition described in subsection 810(3.1)."],
+    generalPeaceBondCond := some (.general, .specifySurrender),
     amounts := [],
     overrides := [],
     quote := "shall be surrendered, disposed of, detained, stored or dealt with",
@@ -199,6 +213,7 @@ def rule_CC_810_3_11_b : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "Specify how the authorizations, licences and registration certificates held by the person are to be surrendered.",
     conditions := ["The adjudicator adds the condition described in subsection 810(3.1)."],
+    generalPeaceBondCond := some (.general, .specifySurrender),
     amounts := [],
     overrides := [],
     quote := "the authorizations, licences and registration certificates held by the person shall be surrendered",
@@ -212,6 +227,7 @@ def rule_CC_810_3_12 : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "Give reasons for omitting the subsection (3.1) condition and include the reasons in the record of the proceeding.",
     conditions := ["The adjudicator makes a recognizance order without the condition described in subsection 810(3.1)."],
+    generalPeaceBondCond := some (.general, .recordReasonsForOmission),
     amounts := [],
     overrides := [],
     quote := "shall include in the record a statement of the reasons for not adding the condition",
@@ -225,6 +241,7 @@ def rule_CC_810_3_2 : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "The adjudicator must consider whether safety of the informant, the person represented, or the represented person's intimate partner or child makes either or both supplementary conditions desirable. English places the consideration before making the order, while French states the duty for an adjudicator making it. The intimate-partner definition is external under section 2.",
     conditions := ["The adjudicator is making an order under subsection 810(3)."],
+    generalPeaceBondCond := some (.general, .considerProtectiveConditions),
     amounts := [],
     overrides := [],
     quote := "shall consider whether it is desirable, in the interests of the safety of the informant",
@@ -238,6 +255,7 @@ def rule_CC_810_3_2_a : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "The location condition allows the adjudicator to prohibit the defendant from being at or within a specified distance of a specified place regularly frequented by the person represented or that person's intimate partner or child.",
     conditions := ["The location condition is considered under subsection 810(3.2)."],
+    generalPeaceBondCond := some (.general, .locationCondition),
     amounts := [],
     overrides := [],
     quote := "a condition prohibiting the defendant from being at, or within a distance specified in the recognizance from, a place specified in the recognizance",
@@ -251,6 +269,7 @@ def rule_CC_810_3_2_b : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "The contact condition allows the adjudicator to prohibit direct or indirect communication with the person represented or that person's intimate partner or child. English expressly includes communication in whole or in part, while French states direct or indirect communication.",
     conditions := ["The contact condition is considered under subsection 810(3.2)."],
+    generalPeaceBondCond := some (.general, .contactCondition),
     amounts := [],
     overrides := [],
     quote := "prohibiting the defendant from communicating, in whole or in part, directly or indirectly",
@@ -264,6 +283,7 @@ def rule_CC_810_4 : Rule :=
     actor := "the authority issuing the warrant of committal",
     statement := "A warrant of committal to prison for failure or refusal to enter the subsection (3) recognizance may be in Form 23. The form itself is outside the slice.",
     conditions := ["The warrant concerns failure or refusal to enter the subsection 810(3) recognizance."],
+    generalPeaceBondCond := some (.general, .form23Warrant),
     amounts := [],
     overrides := [],
     quote := "may be in Form 23",
@@ -277,6 +297,7 @@ def rule_CC_810_4_1 : Rule :=
     actor := "the justice or the summary conviction court",
     statement := "The justice or summary conviction court may vary the recognizance conditions on application of the informant or defendant.",
     conditions := ["The informant or defendant applies for a variation."],
+    generalPeaceBondCond := some (.general, .varyCondition),
     amounts := [],
     overrides := [],
     quote := "may, on application of the informant or the defendant, vary the conditions",
@@ -290,6 +311,7 @@ def rule_CC_810_5 : Rule :=
     actor := "the authority conducting the proceeding",
     statement := "Part XXVII applies to proceedings under section 810 with any modifications the circumstances require.",
     conditions := ["The proceeding is under section 810."],
+    generalPeaceBondCond := some (.general, .proceeding),
     amounts := [],
     overrides := [],
     quote := "The provisions of this Part apply, with such modifications as the circumstances require",
@@ -303,6 +325,7 @@ def rule_CC_810_01_1 : Rule :=
     actor := "the person who fears the offence",
     statement := "With the consent of the Attorney General as defined in subsection (8), the person may lay an information before a provincial court judge. For the offences, consult section 423.1 and the section 2 definition of criminal organization offence.",
     conditions := ["The person reasonably fears another person will commit a section 423.1 offence or a criminal organization offence.", "The Attorney General as defined in subsection 810.01(8) consents."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .layInformation),
     amounts := [],
     overrides := [],
     quote := "may, with the Attorney General’s consent, lay an information before a provincial court judge",
@@ -316,6 +339,7 @@ def rule_CC_810_01_2 : Rule :=
     actor := "the provincial court judge",
     statement := "A provincial court judge who receives the information may cause the parties to appear before a provincial court judge.",
     conditions := ["The judge receives an information under subsection 810.01(1)."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .receiveInformation),
     amounts := [],
     overrides := [],
     quote := "may cause the parties to appear before a provincial court judge",
@@ -329,6 +353,7 @@ def rule_CC_810_01_3 : Rule :=
     actor := "the provincial court judge",
     statement := "The provincial court judge before whom the parties appear may order a recognizance to keep the peace and be of good behaviour for up to 12 months. Section 2 defines a recognizance by reference to Form 32. For a young defendant, YCJA s. 14(2) gives the youth justice court exclusive jurisdiction and supplies a separate disposition on refusal or failure to enter. The justice route under YCJA s. 20(2) only names s. 810.",
     conditions := ["Evidence satisfies the provincial court judge that the informant has reasonable grounds for the fear under subsection 810.01(1)."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .recognizance),
     amounts := [],
     overrides := [],
     quote := "a recognizance to keep the peace and be of good behaviour for a period of not more than 12 months",
@@ -342,6 +367,7 @@ def rule_CC_810_01_3_1 : Rule :=
     actor := "the provincial court judge",
     statement := "The judge may order a recognizance for up to two years when also satisfied the defendant has previously been convicted of an offence referred to in subsection (1).",
     conditions := ["Evidence satisfies the provincial court judge that the informant has reasonable grounds for the fear under subsection 810.01(1).", "The judge is also satisfied the defendant was previously convicted of an offence described in subsection 810.01(1)."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .extendedRecognizance),
     amounts := [],
     overrides := [{ kind := .exception, target := "810.01(3)", targetEncoded := true, words := "However, if the provincial court judge is also satisfied", note := "The additional prior conviction finding opens the longer ceiling for this recognizance." }],
     quote := "the judge may order that the defendant enter into the recognizance for a period of not more than two years",
@@ -355,6 +381,7 @@ def rule_CC_810_01_4 : Rule :=
     actor := "the provincial court judge",
     statement := "The judge may commit the defendant to prison for up to 12 months. Section 2 supplies the meaning of prison. YCJA s. 14(2) supplies a separate disposition for a young defendant.",
     conditions := ["The defendant fails or refuses to enter the recognizance.", "The Criminal Code committal route applies subject to the YCJA section 14(2) youth justice court sanction."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .committal),
     amounts := [],
     overrides := [],
     quote := "may commit the defendant to prison for a term not exceeding twelve months",
@@ -368,6 +395,7 @@ def rule_CC_810_01_4_1 : Rule :=
     actor := "the provincial court judge",
     statement := "The judge may add any reasonable conditions considered desirable to prevent an offence referred to in subsection (1), including the conditions in paragraphs (a) through (g).",
     conditions := ["The judge considers the condition desirable to prevent a subsection 810.01(1) offence."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .optionalCondition),
     amounts := [],
     overrides := [],
     quote := "may add any reasonable conditions to the recognizance",
@@ -381,6 +409,7 @@ def rule_CC_810_01_4_1_a : Rule :=
     actor := "the provincial court judge",
     statement := "The judge may require participation in a treatment program.",
     conditions := ["The condition meets subsection 810.01(4.1)."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .optionalCondition),
     amounts := [],
     overrides := [],
     quote := "participate in a treatment program",
@@ -394,6 +423,7 @@ def rule_CC_810_01_4_1_b : Rule :=
     actor := "the provincial court judge",
     statement := "The judge may require the defendant to wear an electronic monitoring device when the locally defined Attorney General requests it.",
     conditions := ["The condition meets subsection 810.01(4.1).", "The Attorney General as defined in subsection 810.01(8) requests electronic monitoring."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .electronicMonitoring),
     amounts := [],
     overrides := [],
     quote := "wear an electronic monitoring device, if the Attorney General makes the request",
@@ -407,6 +437,7 @@ def rule_CC_810_01_4_1_c : Rule :=
     actor := "the provincial court judge",
     statement := "The judge may require the defendant to remain within a specified geographic area, except when the judge gives written permission to leave.",
     conditions := ["The condition meets subsection 810.01(4.1)."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .optionalCondition),
     amounts := [],
     overrides := [],
     quote := "remain within a specified geographic area unless written permission to leave that area is obtained from the judge",
@@ -420,6 +451,7 @@ def rule_CC_810_01_4_1_d : Rule :=
     actor := "the provincial court judge",
     statement := "The judge may require the defendant to return to and remain at their residence at specified times.",
     conditions := ["The condition meets subsection 810.01(4.1)."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .optionalCondition),
     amounts := [],
     overrides := [],
     quote := "return to and remain at their place of residence at specified times",
@@ -433,6 +465,7 @@ def rule_CC_810_01_4_1_e : Rule :=
     actor := "the provincial court judge",
     statement := "Require abstinence from drugs unless taken under a medical prescription, from alcohol, or from any other intoxicating substance.",
     conditions := ["The condition meets subsection 810.01(4.1)."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .optionalCondition),
     amounts := [],
     overrides := [],
     quote := "except in accordance with a medical prescription",
@@ -446,6 +479,7 @@ def rule_CC_810_01_4_1_f : Rule :=
     actor := "the provincial court judge",
     statement := "Require a prescribed bodily sample for analysis on demand by a peace officer, probation officer or person designated under paragraph 810.3(2)(a), at the place, time and day the demander specifies. The sampling designations and prescribed samples depend on section 810.3 and SOR/2014-304.",
     conditions := ["The condition meets subsection 810.01(4.1).", "An abstinence condition applies to consumption of drugs, alcohol or other intoxicating substances.", "The authorized demander has reasonable grounds to believe the defendant breached the abstinence condition."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .sampleOnDemand),
     amounts := [],
     overrides := [],
     quote := "on the demand of a peace officer, a probation officer or someone designated under paragraph 810.3(2)(a)",
@@ -459,6 +493,7 @@ def rule_CC_810_01_4_1_g : Rule :=
     actor := "the provincial court judge",
     statement := "Require a prescribed bodily sample for analysis at regular intervals specified by a probation officer or person designated under paragraph 810.3(2)(b) in a Form 51 notice served on the defendant. The sampling designations and prescribed samples depend on section 810.3 and SOR/2014-304.",
     conditions := ["The condition meets subsection 810.01(4.1).", "An abstinence condition applies to consumption of drugs, alcohol or other intoxicating substances.", "A Form 51 notice specifying regular intervals is served on the defendant."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .sampleAtIntervals),
     amounts := [],
     overrides := [],
     quote := "in a notice in Form 51 served on the defendant",
@@ -472,6 +507,7 @@ def rule_CC_810_01_5 : Rule :=
     actor := "the provincial court judge",
     statement := "English requires the judge to consider whether safety of the defendant or another person makes it desirable to prohibit possession of a firearm, cross-bow, prohibited weapon, restricted weapon, prohibited device, firearm part, ammunition, prohibited ammunition or explosive substance, or all of those things. French expressly requires the judge to decide whether that prohibition is desirable. Firearm parts appear in both versions from September 1, 2024.",
     conditions := ["The judge is making a recognizance under section 810.01."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .considerPossessionProhibition),
     amounts := [],
     overrides := [],
     quote := "shall consider whether it is desirable, in the interests of the defendant’s safety or that of any other person",
@@ -485,6 +521,7 @@ def rule_CC_810_01_5_ADD_CONDITION : Rule :=
     actor := "the provincial court judge",
     statement := "If the judge decides on safety grounds that a possession prohibition is desirable, the judge must add the condition and specify how long it applies. Relevant definitions are recorded as external dependencies under sections 2 and 84. Section 84(1) defines terms for Part III.",
     conditions := ["The judge decides that the prohibition is desirable for the safety of the defendant or another person."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .addPossessionProhibition),
     amounts := [],
     overrides := [],
     quote := "shall add that condition to the recognizance and specify the period during which the condition applies",
@@ -498,6 +535,7 @@ def rule_CC_810_01_5_1 : Rule :=
     actor := "the provincial court judge",
     statement := "Specify in the recognizance how the things referred to in subsection 810.01(5) that the defendant possesses must be surrendered, disposed of, detained or stored. The English list also includes how those things are to be otherwise dealt with. Separately specify how the authorizations, licences and registration certificates held by the defendant must be surrendered.",
     conditions := ["The judge adds the condition described in subsection 810.01(5)."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .specifySurrender),
     amounts := [],
     overrides := [],
     quote := "the judge shall specify in the recognizance how the things referred to in that subsection that are in the defendant’s possession shall be surrendered, disposed of, detained, stored or dealt with and how the authorizations, licences and registration certificates that are held by the defendant shall be surrendered",
@@ -511,6 +549,7 @@ def rule_CC_810_01_5_2 : Rule :=
     actor := "the provincial court judge",
     statement := "Give reasons for omitting the subsection (5) possession condition and include those reasons in the record.",
     conditions := ["The judge makes a recognizance without the condition described in subsection 810.01(5)."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .recordReasonsForOmission),
     amounts := [],
     overrides := [],
     quote := "shall include in the record a statement of the reasons for not adding the condition",
@@ -524,6 +563,7 @@ def rule_CC_810_01_6 : Rule :=
     actor := "a provincial court judge",
     statement := "A provincial court judge may vary conditions on application of the informant, the Attorney General as defined in subsection (8), or the defendant.",
     conditions := ["An eligible applicant seeks a variation of conditions."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .varyCondition),
     amounts := [],
     overrides := [],
     quote := "on application of the informant, the Attorney General or the defendant",
@@ -537,6 +577,7 @@ def rule_CC_810_01_7 : Rule :=
     actor := "the authority administering the recognizance",
     statement := "Apply only subsections 810(4) and (5) under this express incorporation, adapting them as the circumstances require.",
     conditions := ["The recognizance was made under section 810.01."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .appliesToRecognizance),
     amounts := [],
     overrides := [],
     quote := "Subsections 810(4) and (5) apply, with any modifications that the circumstances require",
@@ -550,6 +591,7 @@ def rule_CC_810_01_8_AG : Rule :=
     actor := "the Act",
     statement := "For section 810.01 proceedings, Attorney General means the Attorney General of Canada or of the province where the proceedings are taken, including the lawful deputy of either.",
     conditions := ["The proceedings are under section 810.01."],
+    generalPeaceBondCond := some (.intimidationOrOrganizedCrime, .proceeding),
     amounts := [],
     overrides := [],
     quote := "Attorney General means either the Attorney General of Canada or the Attorney General of the province in which those proceedings are taken and includes the lawful deputy of any of them",
@@ -578,5 +620,244 @@ theorem golden_special_evidence : "Evidence satisfies the provincial court judge
 theorem golden_separate_non_entry : "The defendant fails or refuses to enter the recognizance." ∈ rule_CC_810_01_4.conditions := by decide
 theorem golden_demand_reason : "The authorized demander has reasonable grounds to believe the defendant breached the abstinence condition." ∈ rule_CC_810_3_02_b.conditions := by decide
 theorem golden_interval_notice : "A Form 51 notice specifying regular intervals is served on the defendant." ∈ rule_CC_810_01_4_1_g.conditions := by decide
+
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.generalPeaceBondCond.isSome == !r.conditions.isEmpty) = true := by decide
+
+theorem lift_general_layInformation_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, reasonableFearOfSection1621Offence := true } .general .layInformation = true := by decide
+
+theorem lift_general_layInformation_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general } .general .layInformation = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_layInformation_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, reasonablyFearedOffenceUnder81001 := some .criminalOrganization, attorneyGeneralUnder81001Consents := true } .intimidationOrOrganizedCrime .layInformation = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_layInformation_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, reasonablyFearedOffenceUnder81001 := some .criminalOrganization } .intimidationOrOrganizedCrime .layInformation = false := by decide
+
+theorem lift_general_injuryOrDamageFear_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, reasonableFearOfSpecifiedInjuryOrPropertyDamage := true } .general .injuryOrDamageFear = true := by decide
+
+theorem lift_general_injuryOrDamageFear_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, reasonableFearOfSection1621Offence := true } .general .injuryOrDamageFear = false := by decide
+
+theorem lift_general_section1621Fear_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, reasonableFearOfSection1621Offence := true } .general .section1621Fear = true := by decide
+
+theorem lift_general_section1621Fear_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, reasonableFearOfSpecifiedInjuryOrPropertyDamage := true } .general .section1621Fear = false := by decide
+
+theorem lift_general_receiveInformation_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, informationReceived := true } .general .receiveInformation = true := by decide
+
+theorem lift_general_receiveInformation_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general } .general .receiveInformation = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_receiveInformation_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, informationReceived := true } .intimidationOrOrganizedCrime .receiveInformation = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_receiveInformation_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime } .intimidationOrOrganizedCrime .receiveInformation = false := by decide
+
+theorem lift_general_recognizance_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, partiesAppearedAtHearing := true, adjudicatorSatisfiedOfReasonableGrounds := true } .general .recognizance = true := by decide
+
+theorem lift_general_recognizance_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, adjudicatorSatisfiedOfReasonableGrounds := true } .general .recognizance = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_recognizance_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, partiesAppearedAtHearing := true, adjudicatorSatisfiedOfReasonableGrounds := true } .intimidationOrOrganizedCrime .recognizance = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_recognizance_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, partiesAppearedAtHearing := true } .intimidationOrOrganizedCrime .recognizance = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_extendedRecognizance_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, partiesAppearedAtHearing := true, adjudicatorSatisfiedOfReasonableGrounds := true, priorConvictionUnder81001Found := some .intimidation } .intimidationOrOrganizedCrime .extendedRecognizance = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_extendedRecognizance_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, partiesAppearedAtHearing := true, adjudicatorSatisfiedOfReasonableGrounds := true } .intimidationOrOrganizedCrime .extendedRecognizance = false := by decide
+
+theorem lift_general_committal_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, recognizanceOrdered := true, failedOrRefusedToEnter := true, codeCommittalRouteApplies := true } .general .committal = true := by decide
+
+theorem lift_general_committal_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, recognizanceOrdered := true, failedOrRefusedToEnter := true } .general .committal = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_committal_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, recognizanceOrdered := true, failedOrRefusedToEnter := true, codeCommittalRouteApplies := true } .intimidationOrOrganizedCrime .committal = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_committal_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, recognizanceOrdered := true, failedOrRefusedToEnter := true } .intimidationOrOrganizedCrime .committal = false := by decide
+
+theorem lift_general_optionalCondition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true } .general .optionalCondition = true := by decide
+
+theorem lift_general_optionalCondition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableToPreventOffenceUnder81001 := true } .general .optionalCondition = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_optionalCondition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableToPreventOffenceUnder81001 := true } .intimidationOrOrganizedCrime .optionalCondition = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_optionalCondition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true } .intimidationOrOrganizedCrime .optionalCondition = false := by decide
+
+theorem lift_general_sampleOnDemand_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true, abstentionConditionApplies := true, authorizedDemanderHasReasonableGroundsOfBreach := true } .general .sampleOnDemand = true := by decide
+
+theorem lift_general_sampleOnDemand_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true, abstentionConditionApplies := true, lawfulForm51IntervalNoticeServed := true } .general .sampleOnDemand = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_sampleOnDemand_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableToPreventOffenceUnder81001 := true, abstentionConditionApplies := true, authorizedDemanderHasReasonableGroundsOfBreach := true } .intimidationOrOrganizedCrime .sampleOnDemand = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_sampleOnDemand_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableToPreventOffenceUnder81001 := true, abstentionConditionApplies := true } .intimidationOrOrganizedCrime .sampleOnDemand = false := by decide
+
+theorem lift_general_sampleAtIntervals_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true, abstentionConditionApplies := true, lawfulForm51IntervalNoticeServed := true } .general .sampleAtIntervals = true := by decide
+
+theorem lift_general_sampleAtIntervals_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true, abstentionConditionApplies := true, authorizedDemanderHasReasonableGroundsOfBreach := true } .general .sampleAtIntervals = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_sampleAtIntervals_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableToPreventOffenceUnder81001 := true, abstentionConditionApplies := true, lawfulForm51IntervalNoticeServed := true } .intimidationOrOrganizedCrime .sampleAtIntervals = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_sampleAtIntervals_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableToPreventOffenceUnder81001 := true, lawfulForm51IntervalNoticeServed := true } .intimidationOrOrganizedCrime .sampleAtIntervals = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_electronicMonitoring_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableToPreventOffenceUnder81001 := true, attorneyGeneralUnder81001RequestsMonitoring := true } .intimidationOrOrganizedCrime .electronicMonitoring = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_electronicMonitoring_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableToPreventOffenceUnder81001 := true, attorneyGeneralUnder81001Consents := true } .intimidationOrOrganizedCrime .electronicMonitoring = false := by decide
+
+theorem lift_general_considerPossessionProhibition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, framingRecognizanceOrder := true } .general .considerPossessionProhibition = true := by decide
+
+theorem lift_general_considerPossessionProhibition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general } .general .considerPossessionProhibition = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_considerPossessionProhibition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, framingRecognizanceOrder := true } .intimidationOrOrganizedCrime .considerPossessionProhibition = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_considerPossessionProhibition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime } .intimidationOrOrganizedCrime .considerPossessionProhibition = false := by decide
+
+theorem lift_general_addPossessionProhibition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, framingRecognizanceOrder := true, possessionProhibitionDesirableForSafety := true } .general .addPossessionProhibition = true := by decide
+
+theorem lift_general_addPossessionProhibition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, framingRecognizanceOrder := true } .general .addPossessionProhibition = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_addPossessionProhibition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, framingRecognizanceOrder := true, possessionProhibitionDesirableForSafety := true } .intimidationOrOrganizedCrime .addPossessionProhibition = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_addPossessionProhibition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, framingRecognizanceOrder := true } .intimidationOrOrganizedCrime .addPossessionProhibition = false := by decide
+
+theorem lift_general_specifySurrender_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, possessionProhibitionDisposition := some true } .general .specifySurrender = true := by decide
+
+theorem lift_general_specifySurrender_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general } .general .specifySurrender = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_specifySurrender_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, possessionProhibitionDisposition := some true } .intimidationOrOrganizedCrime .specifySurrender = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_specifySurrender_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime } .intimidationOrOrganizedCrime .specifySurrender = false := by decide
+
+theorem lift_general_recordReasonsForOmission_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, recognizanceMade := true, possessionProhibitionDisposition := some false } .general .recordReasonsForOmission = true := by decide
+
+theorem lift_general_recordReasonsForOmission_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, recognizanceMade := true } .general .recordReasonsForOmission = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_recordReasonsForOmission_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, recognizanceMade := true, possessionProhibitionDisposition := some false } .intimidationOrOrganizedCrime .recordReasonsForOmission = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_recordReasonsForOmission_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, recognizanceMade := true } .intimidationOrOrganizedCrime .recordReasonsForOmission = false := by decide
+
+theorem lift_general_considerProtectiveConditions_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, framingRecognizanceOrder := true } .general .considerProtectiveConditions = true := by decide
+
+theorem lift_general_considerProtectiveConditions_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general } .general .considerProtectiveConditions = false := by decide
+
+theorem lift_general_locationCondition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, consideringLocationConditionUnder810 := true } .general .locationCondition = true := by decide
+
+theorem lift_general_locationCondition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, consideringContactConditionUnder810 := true } .general .locationCondition = false := by decide
+
+theorem lift_general_contactCondition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, consideringContactConditionUnder810 := true } .general .contactCondition = true := by decide
+
+theorem lift_general_contactCondition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, consideringLocationConditionUnder810 := true } .general .contactCondition = false := by decide
+
+theorem lift_general_form23Warrant_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, warrantForNonEntryOfSubsection810_3Recognizance := true } .general .form23Warrant = true := by decide
+
+theorem lift_general_form23Warrant_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, recognizanceOrdered := true, failedOrRefusedToEnter := true } .general .form23Warrant = false := by decide
+
+theorem lift_general_varyCondition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, applicantToVaryFixedCondition := some .defendant } .general .varyCondition = true := by decide
+
+theorem lift_general_varyCondition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .general, applicantToVaryFixedCondition := some .attorneyGeneralUnder81001 } .general .varyCondition = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_varyCondition_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, applicantToVaryFixedCondition := some .attorneyGeneralUnder81001 } .intimidationOrOrganizedCrime .varyCondition = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_varyCondition_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime } .intimidationOrOrganizedCrime .varyCondition = false := by decide
+
+theorem lift_intimidationOrOrganizedCrime_appliesToRecognizance_applies :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime, recognizanceMade := true } .intimidationOrOrganizedCrime .appliesToRecognizance = true := by decide
+
+theorem lift_intimidationOrOrganizedCrime_appliesToRecognizance_blocked :
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime } .intimidationOrOrganizedCrime .appliesToRecognizance = false := by decide
+
+theorem lift_proceedings_are_section_specific :
+    GeneralPeaceBondCond.eval { provisionRoute := .general } .general .proceeding = true ∧
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime }
+      .intimidationOrOrganizedCrime .proceeding = true ∧
+    GeneralPeaceBondCond.eval { provisionRoute := .general }
+      .intimidationOrOrganizedCrime .proceeding = false ∧
+    GeneralPeaceBondCond.eval { provisionRoute := .intimidationOrOrganizedCrime }
+      .general .proceeding = false := by decide
+
+theorem lift_optional_conditions_require_reasonableness :
+    GeneralPeaceBondCond.eval
+      { provisionRoute := .general, settingRecognizanceConditions := true, desirableForGoodConduct := true }
+      .general .optionalCondition = false ∧
+    GeneralPeaceBondCond.eval
+      { provisionRoute := .intimidationOrOrganizedCrime, settingRecognizanceConditions := true,
+        desirableToPreventOffenceUnder81001 := true, attorneyGeneralUnder81001RequestsMonitoring := true }
+      .intimidationOrOrganizedCrime .electronicMonitoring = false := by decide
+
+theorem lift_recognizance_ceilings :
+    GeneralPeaceBondCase.recognizanceMaximumMonths
+      { provisionRoute := .general, partiesAppearedAtHearing := true, adjudicatorSatisfiedOfReasonableGrounds := true } = some 12 ∧
+    GeneralPeaceBondCase.recognizanceMaximumMonths
+      { provisionRoute := .intimidationOrOrganizedCrime, partiesAppearedAtHearing := true, adjudicatorSatisfiedOfReasonableGrounds := true } = some 12 ∧
+    GeneralPeaceBondCase.recognizanceMaximumMonths
+      { provisionRoute := .intimidationOrOrganizedCrime, partiesAppearedAtHearing := true, adjudicatorSatisfiedOfReasonableGrounds := true,
+        priorConvictionUnder81001Found := some .intimidation } = some 24 ∧
+    GeneralPeaceBondCase.recognizanceMaximumMonths
+      { provisionRoute := .intimidationOrOrganizedCrime,
+        priorConvictionUnder81001Found := some .intimidation } = none := by decide
+
+theorem lift_committal_ceilings :
+    GeneralPeaceBondCase.committalMaximumMonths
+      { provisionRoute := .general, recognizanceOrdered := true, failedOrRefusedToEnter := true, codeCommittalRouteApplies := true } = some 12 ∧
+    GeneralPeaceBondCase.committalMaximumMonths
+      { provisionRoute := .intimidationOrOrganizedCrime, recognizanceOrdered := true, failedOrRefusedToEnter := true, codeCommittalRouteApplies := true } = some 12 ∧
+    GeneralPeaceBondCase.committalMaximumMonths
+      { provisionRoute := .general, recognizanceOrdered := true, failedOrRefusedToEnter := true } = none := by decide
 
 end CaLaw.Rules.CcSummaryPeaceBondGeneral

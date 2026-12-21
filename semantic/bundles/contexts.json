@@ -33712,5 +33712,260 @@
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.evaluate",
     "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.correct"
+  },
+  "calaw-eia-145-1-repayment": {
+    "bundle": "interp-eia-145-1-repayment-v1",
+    "sha256": "6162e19eea96eb8b0bf17d413972659ea29481c05cdcb7c242d35010a3d8bd5d",
+    "input_context": [
+      "benefits is supplied as the total in paragraph (a), already leaving out special benefits and Part VII.1 benefits, as an exact amount with a positive denominator.",
+      "income and the maximum yearly insurable earnings are supplied in whole dollars, as the generated case records them."
+    ],
+    "original_domain": {
+      "benefits": "exact Amount with positive denominator",
+      "income": "integer, whole dollars",
+      "myie": "natural number, whole dollars"
+    },
+    "evaluator": "CaLaw.Rules.EiBenefitRepayment.repayment",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.Repayment.correct"
+  },
+  "calaw-eia-145-2-exception": {
+    "bundle": "interp-eia-145-2-exception-v1",
+    "sha256": "c872210a6b91c98a5e608cd0821dfd8c6ecf79fc0d927f35d7da61cfc0614924",
+    "input_context": [
+      "The input records a whole number of weeks of regular benefits paid in the ten years before the taxation year, counted under subsections 145(3) and (5)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleEiBrCond",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.Exception.correct"
+  },
+  "calaw-eia-145-3-excluded-weeks": {
+    "bundle": "interp-eia-145-3-excluded-weeks-v1",
+    "sha256": "12bbee990e3610ee3bf143581bb57463606b70abc87191d5dab728089b16a768",
+    "input_context": [
+      "The input already records whether the regular benefits were paid for weeks beginning before June 30, 1996."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleEiBrCond",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.ExcludedWeeks.correct"
+  },
+  "calaw-eia-145-4-a-death-deadline": {
+    "bundle": "interp-eia-145-4-repayment-time-v1",
+    "sha256": "97b66c7d25cd89f15b5b750a9c33783c7a9aff6274715a047ce258319fe53ba8",
+    "input_context": [
+      "The input already records whether the claimant died after October in the year and before May in the next year."
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Rules.EiBrCase × Option CaLaw.Rules.Amount"
+    },
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.RepaymentAfterDeath.monthsAfterDeath",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.RepaymentAfterDeath.monthsAfterDeath_eq_reference"
+  },
+  "calaw-eia-145-4-b-other-deadline": {
+    "bundle": "interp-eia-145-4-repayment-time-v1",
+    "sha256": "97b66c7d25cd89f15b5b750a9c33783c7a9aff6274715a047ce258319fe53ba8",
+    "input_context": [
+      "The input already records whether the claimant died after October in the year and before May in the next year."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleEiBrCond",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.RepaymentOtherCase.correct"
+  },
+  "calaw-eia-145-5-limitation": {
+    "bundle": "interp-eia-145-5-limitation-v1",
+    "sha256": "7ea2cf667f9915001fa3d789f2caf6bd138765edf056ef1d2b0ad06ec625bd52",
+    "input_context": [
+      "The input records the whole weeks of regular benefits paid in the ten years, after subsection 145(3), and how many of them were later repaid under section 145."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.Limitation.exceptionApplies",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.Limitation.correct"
+  },
+  "calaw-eia-144-benefit-repayment": {
+    "bundle": "interp-eia-144-benefit-repayment-v1",
+    "sha256": "83f095c21497b3a62f63adecdce816b655f761b15d3efb0785325901c12e6807",
+    "input_context": [
+      "benefits, income and the maximum yearly insurable earnings are supplied as for subsection 145(1).",
+      "The week count is supplied as for subsection 145(2)."
+    ],
+    "original_domain": {
+      "benefits": "exact Amount with positive denominator",
+      "income": "integer, whole dollars",
+      "myie": "natural number, whole dollars",
+      "priorWeeks": "natural number of whole weeks"
+    },
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.Determination.benefitRepayment",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.Determination.correct"
+  },
+  "calaw-eia-146-a-return-after-death": {
+    "bundle": "interp-eia-146-returns-v1",
+    "sha256": "d8199dcde084aed60f60096bbae76f475443d76236a9fc460421738e657590a1",
+    "input_context": [
+      "The input already records whether the claimant is required to make a benefit repayment for the taxation year.",
+      "The other findings concern the same claimant, year and return: the period of death, who the filer is, whether the claimant is unable to file, whether a return was filed, and the Minister's written notice."
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Rules.EiBrCase × Option CaLaw.Rules.Amount"
+    },
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.ReturnAfterDeath.monthsAfterDeath",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.ReturnAfterDeath.monthsAfterDeath_eq_reference"
+  },
+  "calaw-eia-146-b-return-other-claimant": {
+    "bundle": "interp-eia-146-returns-v1",
+    "sha256": "d8199dcde084aed60f60096bbae76f475443d76236a9fc460421738e657590a1",
+    "input_context": [
+      "The input already records whether the claimant is required to make a benefit repayment for the taxation year.",
+      "The other findings concern the same claimant, year and return: the period of death, who the filer is, whether the claimant is unable to file, whether a return was filed, and the Minister's written notice."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleEiBrCond",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.ReturnOtherClaimant.correct"
+  },
+  "calaw-eia-146-c-return-on-notice": {
+    "bundle": "interp-eia-146-returns-v1",
+    "sha256": "d8199dcde084aed60f60096bbae76f475443d76236a9fc460421738e657590a1",
+    "input_context": [
+      "The input already records whether the claimant is required to make a benefit repayment for the taxation year.",
+      "The other findings concern the same claimant, year and return: the period of death, who the filer is, whether the claimant is unable to file, whether a return was filed, and the Minister's written notice."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleEiBrCond",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.ReturnOnNotice.correct"
+  },
+  "calaw-eia-147-estimate": {
+    "bundle": "interp-eia-147-estimate-v1",
+    "sha256": "d9f4f70bf4d808b04e3b17d9ff3b2dd735d7f8bddd349d2c0757dfbf814a5061",
+    "input_context": [
+      "The findings are those supplied for section 146, about the same person and return."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleEiBrCond",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.Estimate.correct"
+  },
+  "calaw-eia-149-wording": {
+    "bundle": "interp-eia-149-wording-v1",
+    "sha256": "6f235a00978fd4c739f1df7788397d4efb3d37c8a0c4f6cc8559208d87ac7491",
+    "input_context": [
+      "Each request concerns one expression in an applied Income Tax Act provision.",
+      "An expression outside paragraphs (a) to (e) is recorded as other and gets no stated substitution."
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.Term × CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.Reading"
+    },
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.readAs",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.readAs_eq_reference"
+  },
+  "calaw-eia-151-1-communication": {
+    "bundle": "interp-eia-151-1-communication-v1",
+    "sha256": "c6053bc87c7736f6f719de34857e3b4f6e5f098c6da75fc0e2f1372ae6c552f1",
+    "input_context": [
+      "The input already records where the information was obtained, whether it is necessary for the stated purposes, and who receives it."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleEiBrCond",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.Communication.correct"
+  },
+  "calaw-eia-151-2-authorized-person": {
+    "bundle": "interp-eia-151-2-authorized-person-v1",
+    "sha256": "2cf5c7fd79fe7663ceab885e70bb15e4ebf4504aa4da01b7036bd5ca364ff64e",
+    "input_context": [
+      "The input already records whether the information was obtained under subsection 151(1) and whether the Commission authorized the person."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleEiBrCond",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.AuthorizedPerson.correct"
+  },
+  "calaw-eia-152-regulations": {
+    "bundle": "interp-eia-152-regulations-v1",
+    "sha256": "46a82fb564a9bd28f75f7171b90215c818a4795ce0844799cd64c077d70daf3d",
+    "input_context": [
+      "The input already records whether the Governor in Council approves the regulations."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleEiBrCond",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.Regulations.correct"
+  },
+  "calaw-eia-144-benefits": {
+    "bundle": "interp-eia-144-definitions-v1",
+    "sha256": "a7018d25bb10261c43b7af18c76204de0f39c88bcc19cdc443e6b57fa74df89f",
+    "input_context": [
+      "The generated record is prose. The reading applies only while the record keeps the statement and kind it was written for.",
+      "All findings are supplied for the same person, period and provision of Part VII.",
+      "For income, the Income Tax Act income and the seven listed amounts are supplied in whole dollars, each as actually deducted or included in that income."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.BenefitsDefined.counts",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.BenefitsDefined.correct"
+  },
+  "calaw-eia-144-income": {
+    "bundle": "interp-eia-144-definitions-v1",
+    "sha256": "a7018d25bb10261c43b7af18c76204de0f39c88bcc19cdc443e6b57fa74df89f",
+    "input_context": [
+      "The generated record is prose. The reading applies only while the record keeps the statement and kind it was written for.",
+      "All findings are supplied for the same person, period and provision of Part VII.",
+      "For income, the Income Tax Act income and the seven listed amounts are supplied in whole dollars, each as actually deducted or included in that income."
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Semantics.EiBenefitRepayment.IncomeDefined.Input × Option Int"
+    },
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.IncomeDefined.income",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.IncomeDefined.income_eq_reference"
+  },
+  "calaw-eia-144-minister": {
+    "bundle": "interp-eia-144-definitions-v1",
+    "sha256": "a7018d25bb10261c43b7af18c76204de0f39c88bcc19cdc443e6b57fa74df89f",
+    "input_context": [
+      "The generated record is prose. The reading applies only while the record keeps the statement and kind it was written for.",
+      "All findings are supplied for the same person, period and provision of Part VII.",
+      "For income, the Income Tax Act income and the seven listed amounts are supplied in whole dollars, each as actually deducted or included in that income."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.MinisterDefined.isMinister",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.MinisterDefined.correct"
+  },
+  "calaw-eia-144-person": {
+    "bundle": "interp-eia-144-definitions-v1",
+    "sha256": "a7018d25bb10261c43b7af18c76204de0f39c88bcc19cdc443e6b57fa74df89f",
+    "input_context": [
+      "The generated record is prose. The reading applies only while the record keeps the statement and kind it was written for.",
+      "All findings are supplied for the same person, period and provision of Part VII.",
+      "For income, the Income Tax Act income and the seven listed amounts are supplied in whole dollars, each as actually deducted or included in that income."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.PersonDefined.isPerson",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.PersonDefined.correct"
+  },
+  "calaw-eia-144-taxation-year": {
+    "bundle": "interp-eia-144-definitions-v1",
+    "sha256": "a7018d25bb10261c43b7af18c76204de0f39c88bcc19cdc443e6b57fa74df89f",
+    "input_context": [
+      "The generated record is prose. The reading applies only while the record keeps the statement and kind it was written for.",
+      "All findings are supplied for the same person, period and provision of Part VII.",
+      "For income, the Income Tax Act income and the seven listed amounts are supplied in whole dollars, each as actually deducted or included in that income."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.TaxationYearDefined.isTaxationYear",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.TaxationYearDefined.correct"
+  },
+  "calaw-eia-148-responsible-minister": {
+    "bundle": "interp-eia-148-responsible-minister-v1",
+    "sha256": "bddbb9f03002488283b700ca1e09588d154dc0e708d034f8bd7845a69f53c451",
+    "input_context": [
+      "The generated record is prose. The reading applies only while the record keeps the statement and kind it was written for.",
+      "The input records which Minister is in question and whether the provision is one of Part VII."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.ResponsibleMinister.mustAdminister",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.ResponsibleMinister.correct"
+  },
+  "calaw-eia-150-crown-debts": {
+    "bundle": "interp-eia-150-crown-debts-v1",
+    "sha256": "691653bc4374d82ef1fa8b3b39df35c79fde72e93155cdc4090b1fd212b7274e",
+    "input_context": [
+      "The generated record is prose. The reading applies only while the record keeps the statement and kind it was written for.",
+      "The input records whether the amount is payable by a claimant, the provisions it is payable under, and the proposed way of recovering it."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.EiBenefitRepayment.CrownDebt.recoverable",
+    "correspondence": "CaLaw.Semantics.EiBenefitRepayment.CrownDebt.correct"
   }
 }
