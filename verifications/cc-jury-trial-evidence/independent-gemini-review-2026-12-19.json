@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-19",
+  "sourceVersion": "Justice Canada paired Criminal Code XML, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, EN/FR point-in-time 2026-07-18",
+  "reviewer": "Google Gemini 4 Neon (Google AI Studio)",
+  "sourceHashes": {
+    "EN": "5fd63a32354d845ca713d8f36be0539bf81c64370a0b72dd600494e4e103ec28",
+    "FR": "f67160ac45aa485dd9e939ed593951557982e1c493b4c02a118d92c88fdd6e35"
+  },
+  "finalExportSha256": "709e4e8a376104c4d13b062efb740122d9d441aa828edacd2430692f3b2504c3",
+  "reviews": [
+    {
+      "role": "independent bilingual full reading",
+      "model": "google/gemini-4-neon",
+      "provider": "Google AI Studio",
+      "responseId": "gen-1797704764-UfqZ41w4ckq3TvDNIVkm",
+      "finishReason": "stop",
+      "reviewedExportSha256": "cb9cca956621db872dde200d17e8245a82ed834bd3264c891802c12f57e20062",
+      "inputPacketSha256": "3928a89291d5b4532b095a06497e4c4800d5cdc742a39b18620c0df87da08f1b",
+      "rawResponse": "gemini-full-review-2026-12-19.json",
+      "rawResponseSha256": "37dae07d1c4fe0669085aafc3b8de5cb63d1fb40c44e4eff42d3b2bf484fc0b1",
+      "rulesReviewed": 40,
+      "fieldVerdictCounts": {
+        "ok": 230,
+        "notApplicable": 82,
+        "contestable": 7,
+        "wrong": 1
+      }
+    },
+    {
+      "role": "independent targeted corrective reread",
+      "model": "google/gemini-4-neon",
+      "provider": "Google AI Studio",
+      "responseId": "gen-1797705667-09K0IpjFnaGa2qJezYYw",
+      "finishReason": "stop",
+      "reviewedExportSha256": "709e4e8a376104c4d13b062efb740122d9d441aa828edacd2430692f3b2504c3",
+      "inputPacketSha256": "2e4fbbe24129add018968a61a4f65522546a2f1c72ba84db771a2b17962adf52",
+      "rawResponse": "gemini-targeted-review-2026-12-19.json",
+      "rawResponseSha256": "872a66b3687188eaddab039d2081f56e764b56040b006ef0d7032af1ac0bc901",
+      "rulesReviewed": 11,
+      "fieldVerdictCounts": {
+        "ok": 76,
+        "notApplicable": 11,
+        "contestable": 1
+      }
+    }
+  ],
+  "dispositions": [
+    {
+      "ids": [
+        "CC-655",
+        "CC-657",
+        "CC-657.1-3",
+        "CC-657.3-6",
+        "CC-657.4-3",
+        "CC-659"
+      ],
+      "decision": "Removed person links where only accused or other non-defined terms appear."
+    },
+    {
+      "ids": [
+        "CC-656"
+      ],
+      "decision": "Changed definition-kind actor to the Act. Retained no deeming edge: the provision creates a rebuttable evidentiary presumption, while the guide describes deeming as treating a subject as another. The model contested this distinction and the presumption-kind taxonomy remains unresolved."
+    },
+    {
+      "ids": [
+        "CC-657",
+        "CC-657.1-3",
+        "CC-657.3-4-c",
+        "CC-657.3-6",
+        "CC-657.3-7",
+        "CC-657.4-3"
+      ],
+      "decision": "Represented internal carve-outs as conditions, removing self-targeting exception edges."
+    },
+    {
+      "ids": [
+        "CC-657.1-4"
+      ],
+      "decision": "Added apparent signer condition tied to subsection (1)."
+    },
+    {
+      "ids": [
+        "CC-657.4-2-d"
+      ],
+      "decision": "Linked person, expressly used in English."
+    },
+    {
+      "ids": [
+        "CC-659"
+      ],
+      "decision": "Added exception edge naming the abrogated mandatory warning requirement."
+    },
+    {
+      "ids": [
+        "CC-656",
+        "CC-657.1-4",
+        "CC-657.3-6",
+        "CC-657.4-2-d",
+        "CC-657.4-3"
+      ],
+      "decision": "External definition providers are absent from the isolated rule array but resolved through the generator and Lean imports. No new local definitions required."
+    }
+  ],
+  "limitations": [
+    "The full review applies to its recorded baseline export. The targeted review covers all 11 changed rules, and does not constitute a fresh full-block review.",
+    "Prior Codex receipt applies only to its historical hashes.",
+    "No independent conclusion on the legal effect of the bilingual differences or the classification of statutory presumptions."
+  ],
+  "sourceExtracts": {
+    "EN": "gemini-reviewed-EN.source.txt",
+    "FR": "gemini-reviewed-FR.source.txt"
+  },
+  "inputPackets": {
+    "full": "gemini-inputs/full.txt",
+    "targeted": "gemini-inputs/targeted-v6.txt"
+  }
+}

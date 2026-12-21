@@ -114895,5 +114895,997 @@
     "route": "C",
     "dependencies": [],
     "expected_scope": "Criminal Code 790(2) (CC-790-2-AFTER). Declared findings for power before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-145-1-repayment",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.Repayment.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(1)",
+        "revision": "855cdfc",
+        "sha256": "5ffcf11d62f59e1343bf92a293395a83e24592f01a60f472a34e668bc93446a4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(1)",
+        "revision": "855cdfc",
+        "sha256": "a12404b3ee68eaca38b20a2145bc3d093f018737decada41604b9aaa56f6fa06",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-145-1-repayment-v1",
+    "reference_representation": "(30% of min(benefits, max(0, income - 1.25 * myie)), income > 1.25 * myie)",
+    "variable_mapping": {
+      "total benefits in paragraph (a)": "benefits",
+      "claimant's income for the taxation year": "income",
+      "maximum yearly insurable earnings": "myie"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.EiBenefitRepayment.Repayment.evaluate",
+      "encode_declaration": "CaLaw.Semantics.EiBenefitRepayment.Repayment.reference",
+      "preserves": [
+        "Thirty per cent of the lesser of the supplied benefits and the amount by which income exceeds 1.25 times the maximum yearly insurable earnings, equal field by field to the generated formula's output, paired with whether income exceeds that threshold."
+      ],
+      "omits": [
+        "Which benefits count under paragraph (a), including the exclusion of special benefits and Part VII.1 benefits",
+        "Determination of income under section 144 and of the maximum yearly insurable earnings under section 4",
+        "The subsection 145(2) exception",
+        "Rounding of the repayment to cents"
+      ],
+      "restriction": "benefits supplied with a positive denominator. income and myie supplied in whole dollars.",
+      "binder": "x : CaLaw.Semantics.EiBenefitRepayment.Repayment.Input",
+      "preserved_proposition": "CaLaw.Semantics.EiBenefitRepayment.Repayment.evaluate x = CaLaw.Semantics.EiBenefitRepayment.Repayment.reference x",
+      "proof_theorem": "CaLaw.Semantics.EiBenefitRepayment.Repayment.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 145(1): the repayment amount and its income threshold, on supplied benefits, income and maximum yearly insurable earnings. Not the subsection 145(2) exception, and not which benefits or income count."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-145-2-exception",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Rules.evalRuleEiBrCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(2)",
+        "revision": "855cdfc",
+        "sha256": "adb89c4d934093bbc923157c79b66cc5da219d06475cb17f7ae04ae3f617ade9",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(2)",
+        "revision": "855cdfc",
+        "sha256": "6891d8b4aeff87f212c37068d824d0f0d03c3faec42f4b6666b734dbf517e592",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-145-2-exception-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.EiBrCase",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.Exception.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleEiBrCond CaLaw.Rules.EiBenefitRepayment.rule_EIA_145_2 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "weeks of regular benefits paid in the ten years before the taxation year": "caseFacts.prior10YrRegularBenefitWeeks"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.Exception.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 145(2)'s exception on a supplied whole-week count for the ten years before the taxation year. Not how weeks are counted."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-145-3-excluded-weeks",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Rules.evalRuleEiBrCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(3)",
+        "revision": "855cdfc",
+        "sha256": "09b229fec7625193c40355b3c9011a0d15a934487f1d8e3ac7bb32ff60805d4c",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(3)",
+        "revision": "855cdfc",
+        "sha256": "1340c263773cc3ab8544ba21bc5d75edadf1fd6846c22c456fc0ddf8a23acc48",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-145-3-excluded-weeks-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.EiBrCase",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.ExcludedWeeks.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleEiBrCond CaLaw.Rules.EiBenefitRepayment.rule_EIA_145_3 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "regular benefits paid for weeks beginning before June 30, 1996": "caseFacts.facts.contains .regularBenefitsBeforeJune30_1996"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.ExcludedWeeks.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 145(3): the exclusion reaches regular benefits declared as paid for weeks beginning before June 30, 1996. Not the count of the remaining weeks."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-145-4-a-death-deadline",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.RepaymentAfterDeath.outcomeMatches",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(4)",
+        "revision": "855cdfc",
+        "sha256": "087ce11302394407b5b0d0665c622289185f1810a980b1d02eae103bd62869ec",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(4)",
+        "revision": "855cdfc",
+        "sha256": "dbf3de5316832432220ffa4878927207729203ac15dea17aa3dabf1f559b708d",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-145-4-repayment-time-v1",
+    "reference_representation": {
+      "binder": "q : CaLaw.Rules.EiBrCase × Option CaLaw.Rules.Amount",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.RepaymentAfterDeath.reference q.1 = q.2",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.RepaymentAfterDeath.outcomeMatches q",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "claimant died after October in the year and before May in the next year": "q.1.facts.contains .diedAfterOctBeforeMayNextYear",
+      "proposed number of months after the day of death": "q.2"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.RepaymentAfterDeath.outcomeMatches_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 145(4)(a): repayment within six months after the day of death, where the claimant is declared to have died after October in the year and before May in the next year. The six months come from the record's own amount."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-145-4-b-other-deadline",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Rules.evalRuleEiBrCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(4)",
+        "revision": "855cdfc",
+        "sha256": "087ce11302394407b5b0d0665c622289185f1810a980b1d02eae103bd62869ec",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(4)",
+        "revision": "855cdfc",
+        "sha256": "dbf3de5316832432220ffa4878927207729203ac15dea17aa3dabf1f559b708d",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-145-4-repayment-time-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.EiBrCase",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.RepaymentOtherCase.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleEiBrCond CaLaw.Rules.EiBenefitRepayment.rule_EIA_145_4_B caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "claimant died after October in the year and before May in the next year": "caseFacts.facts.contains .diedAfterOctBeforeMayNextYear"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.RepaymentOtherCase.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 145(4)(b) applies exactly when paragraph (a) does not. The April 30 date itself is not computed."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-145-5-limitation",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.Limitation.exceptionApplies",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(5)",
+        "revision": "855cdfc",
+        "sha256": "3f06485ceaa9619500e33226e115d5bcc2658f7bd29ae246cab065490fa77907",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(5)",
+        "revision": "855cdfc",
+        "sha256": "d358f434484a501ba6c6c57da3d19e5563cab9df441fc972efe7de6365a2aa6b",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(2)",
+        "revision": "855cdfc",
+        "sha256": "adb89c4d934093bbc923157c79b66cc5da219d06475cb17f7ae04ae3f617ade9",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(2)",
+        "revision": "855cdfc",
+        "sha256": "6891d8b4aeff87f212c37068d824d0f0d03c3faec42f4b6666b734dbf517e592",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-145-5-limitation-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.EiBenefitRepayment.Limitation.Input",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.Limitation.reference x",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.Limitation.exceptionApplies x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "weeks of regular benefits paid": "x.weeksPaid",
+      "weeks later repaid under section 145": "x.weeksRepaid"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.Limitation.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 145(5): the subsection 145(2) count uses the weeks of regular benefits paid, whatever was later repaid. Composes the generated subsection (2) condition with the record's edge to that subsection."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-144-benefit-repayment",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.Determination.benefitRepayment",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "103eef2716a3d0c7efd5963b5e6e6e7cc1c3d4e0792c2dba0f1fd00f664cd6a0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "204ca30f29af61a613ecb5653981f3c48e645fe34fd0560dc9682398b2d153f8",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(1)",
+        "revision": "855cdfc",
+        "sha256": "5ffcf11d62f59e1343bf92a293395a83e24592f01a60f472a34e668bc93446a4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(1)",
+        "revision": "855cdfc",
+        "sha256": "a12404b3ee68eaca38b20a2145bc3d093f018737decada41604b9aaa56f6fa06",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(2)",
+        "revision": "855cdfc",
+        "sha256": "adb89c4d934093bbc923157c79b66cc5da219d06475cb17f7ae04ae3f617ade9",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:145(2)",
+        "revision": "855cdfc",
+        "sha256": "6891d8b4aeff87f212c37068d824d0f0d03c3faec42f4b6666b734dbf517e592",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-144-benefit-repayment-v1",
+    "reference_representation": "if income > 1.25 * myie and priorWeeks >= 1 then 30% of min(benefits, max(0, income - 1.25 * myie)) else none",
+    "variable_mapping": {
+      "total benefits in paragraph 145(1)(a)": "benefits",
+      "claimant's income for the taxation year": "income",
+      "maximum yearly insurable earnings": "myie",
+      "weeks of regular benefits paid in the ten years before the taxation year": "priorWeeks"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.EiBenefitRepayment.Determination.benefitRepayment",
+      "encode_declaration": "CaLaw.Semantics.EiBenefitRepayment.Determination.reference",
+      "preserves": [
+        "Whether an amount is determined under section 145, and that amount equal field by field to the generated subsection 145(1) formula's output. Composes the generated conditions of subsections 145(1) and (2) and the exception edge between them."
+      ],
+      "omits": [
+        "Which benefits count, and determination of income and of the maximum yearly insurable earnings",
+        "Counting of weeks under subsections 145(3) and (5)",
+        "The time for repayment under subsection 145(4)",
+        "Rounding of the repayment to cents"
+      ],
+      "restriction": "benefits supplied with a positive denominator. income and myie supplied in whole dollars. priorWeeks supplied as a whole number of weeks.",
+      "binder": "x : CaLaw.Semantics.EiBenefitRepayment.Determination.Input",
+      "preserved_proposition": "CaLaw.Semantics.EiBenefitRepayment.Determination.benefitRepayment x = CaLaw.Semantics.EiBenefitRepayment.Determination.reference x",
+      "proof_theorem": "CaLaw.Semantics.EiBenefitRepayment.Determination.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "The section 144 definition of benefit repayment as the amount determined under section 145: subsection 145(1) on its own condition, unless subsection 145(2) excepts the claimant. Uses supplied benefits, income, maximum yearly insurable earnings and week count."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-146-a-return-after-death",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.ReturnAfterDeath.outcomeMatches",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:146",
+        "revision": "855cdfc",
+        "sha256": "c8904ce24022bcd42bf61bfcfdf90fd110e18051075c09db7bc18630a6035bf1",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:146",
+        "revision": "855cdfc",
+        "sha256": "0f8ae7bb234c45dce8ce257b1ae526bcd3f8b0d0f7370d6ec8d6b146e8b7ee67",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-146-returns-v1",
+    "reference_representation": {
+      "binder": "q : CaLaw.Rules.EiBrCase × Option CaLaw.Rules.Amount",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.ReturnAfterDeath.reference q.1 = q.2",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.ReturnAfterDeath.outcomeMatches q",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "claimant required to make a benefit repayment": "q.1.facts.contains .requiredToMakeBenefitRepayment",
+      "claimant died after October 31 in the year and before May 1 in the next year": "q.1.facts.contains .diedAfterOctBeforeMayNextYear",
+      "proposed number of months after the day of death": "q.2"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.ReturnAfterDeath.outcomeMatches_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 146(a): the legal representative files within six months after the day of death, where a benefit repayment is declared required and the claimant died in the stated period. The six months come from the record's own amount."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-146-b-return-other-claimant",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Rules.evalRuleEiBrCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:146",
+        "revision": "855cdfc",
+        "sha256": "c8904ce24022bcd42bf61bfcfdf90fd110e18051075c09db7bc18630a6035bf1",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:146",
+        "revision": "855cdfc",
+        "sha256": "0f8ae7bb234c45dce8ce257b1ae526bcd3f8b0d0f7370d6ec8d6b146e8b7ee67",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-146-returns-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.EiBrCase",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.ReturnOtherClaimant.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleEiBrCond CaLaw.Rules.EiBenefitRepayment.rule_EIA_146_B caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "claimant required to make a benefit repayment": "caseFacts.facts.contains .requiredToMakeBenefitRepayment",
+      "claimant died after October 31 in the year and before May 1 in the next year": "caseFacts.facts.contains .diedAfterOctBeforeMayNextYear",
+      "filer is the guardian, curator, tutor, committee or other legal representative": "caseFacts.facts.contains .filerIsAlternativeLegalRep",
+      "claimant unable to file the return": "caseFacts.facts.contains .claimantUnableToFile"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.ReturnOtherClaimant.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 146(b) on declared findings: a repayment is required, paragraph (a) does not apply, and a guardian or other legal representative files only where the claimant is unable to. The filing-due date is not computed."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-146-c-return-on-notice",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Rules.evalRuleEiBrCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:146",
+        "revision": "855cdfc",
+        "sha256": "c8904ce24022bcd42bf61bfcfdf90fd110e18051075c09db7bc18630a6035bf1",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:146",
+        "revision": "855cdfc",
+        "sha256": "0f8ae7bb234c45dce8ce257b1ae526bcd3f8b0d0f7370d6ec8d6b146e8b7ee67",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-146-returns-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.EiBrCase",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.ReturnOnNotice.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleEiBrCond CaLaw.Rules.EiBenefitRepayment.rule_EIA_146_C caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "claimant required to make a benefit repayment": "caseFacts.facts.contains .requiredToMakeBenefitRepayment",
+      "claimant or their legal representative filed the return": "caseFacts.facts.contains .claimantOrRepFiledReturn",
+      "Minister required the person by notice in writing to file": "caseFacts.facts.contains .ministerRequiredByWrittenNotice"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.ReturnOnNotice.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 146(c) on declared findings: a repayment is required, neither the claimant nor their legal representative has filed, and the Minister required the person by written notice to file. The time the notice specifies is not computed."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-147-estimate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Rules.evalRuleEiBrCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:147",
+        "revision": "855cdfc",
+        "sha256": "6dc8ebf8b60ca1a0d16e9b185d42117b6bbf1f3cb031d441494e5cf3bd44f914",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:147",
+        "revision": "855cdfc",
+        "sha256": "6567b4c5a0b69501a53b3228681c2a9a99644878adcb0c723ec5a0119aa27c78",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:146",
+        "revision": "855cdfc",
+        "sha256": "c8904ce24022bcd42bf61bfcfdf90fd110e18051075c09db7bc18630a6035bf1",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:146",
+        "revision": "855cdfc",
+        "sha256": "0f8ae7bb234c45dce8ce257b1ae526bcd3f8b0d0f7370d6ec8d6b146e8b7ee67",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-147-estimate-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.EiBrCase",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.Estimate.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleEiBrCond CaLaw.Rules.EiBenefitRepayment.rule_EIA_147 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "required by section 146(a) to file": "CaLaw.Semantics.EiBenefitRepayment.ReturnAfterDeath.applies caseFacts",
+      "required by section 146(b) to file": "CaLaw.Semantics.EiBenefitRepayment.ReturnOtherClaimant.reference caseFacts",
+      "required by section 146(c) to file": "CaLaw.Semantics.EiBenefitRepayment.ReturnOnNotice.reference caseFacts"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.Estimate.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 147's duty to estimate applies exactly to a person whom one of the three paragraphs of section 146 requires to file. Not how the estimate is made."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-149-wording",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.readingMatches",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:149",
+        "revision": "855cdfc",
+        "sha256": "80b3a288c8cfe0a540677b0f796bfb0b2f88bd8da95915e7cf0498593626a7e4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:149",
+        "revision": "855cdfc",
+        "sha256": "8207b2122ff8b3c2e550f4e6e221210f37df54fa4fc6e8d64db6ceec3dc00827",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-149-wording-v1",
+    "reference_representation": {
+      "binder": "q : CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.Term × CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.Reading",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.reference q.1 = q.2",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.readingMatches q",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "expression in an applied Income Tax Act provision": "q.1",
+      "proposed reading": "q.2"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.IncomeTaxWording.readingMatches_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "The five read-as substitutions in section 149(a) to (e), read through the record's deeming edges. Not which Income Tax Act provisions apply, and not the other modifications the circumstances require."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-151-1-communication",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Rules.evalRuleEiBrCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:151(1)",
+        "revision": "855cdfc",
+        "sha256": "51f3f0a8e2bed58a6000d8c69007d56121a8addd5e76693892b5ddd5c0fd746c",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:151(1)",
+        "revision": "855cdfc",
+        "sha256": "ff6ceea00996eba0bebdf16816bf84b87782fbbf2e7509967e0995064708a7b0",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-151-1-communication-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.EiBrCase",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.Communication.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleEiBrCond CaLaw.Rules.EiBenefitRepayment.rule_EIA_151_1 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "information obtained under the Income Tax Act": "caseFacts.facts.contains .obtainedUnderITA",
+      "necessary for the administration and enforcement of Part VII and section 43": "caseFacts.facts.contains .necessaryForPartVIIAndS43",
+      "recipient is the Commission or a person it authorizes": "caseFacts.facts.contains .recipientIsCommissionOrAuthorized"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.Communication.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 151(1)'s permission on three declared findings: the information was obtained under the Income Tax Act, it is necessary for administering and enforcing Part VII and section 43, and the recipient is the Commission or a person it authorizes."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-151-2-authorized-person",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Rules.evalRuleEiBrCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:151(2)",
+        "revision": "855cdfc",
+        "sha256": "cef87be53fdcf42ea4e22336ef7296799b2231d7a6aa60cf9d6e22b04aaa1072",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:151(2)",
+        "revision": "855cdfc",
+        "sha256": "4e257b0bb7b0843380b0e0cf34bdb6d79912da1ee1894e1d850a76936a6d8748",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-151-2-authorized-person-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.EiBrCase",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.AuthorizedPerson.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleEiBrCond CaLaw.Rules.EiBenefitRepayment.rule_EIA_151_2 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "information obtained under subsection 151(1)": "caseFacts.facts.contains .obtainedUnderS151_1",
+      "person authorized by the Commission": "caseFacts.facts.contains .personAuthorizedByCommission"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.AuthorizedPerson.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 151(2) reaches a person on two declared findings: the information was obtained under subsection 151(1) and the Commission authorized the person. Not the Income Tax Act rules that then apply."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-152-regulations",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Rules.evalRuleEiBrCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:152",
+        "revision": "855cdfc",
+        "sha256": "49db2d95262ef8bfbda8d954740957169abf92585580b56f83ca794625d44ed1",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:152",
+        "revision": "855cdfc",
+        "sha256": "b11f199bdca5c9928e720cb9e43c24334109b726ca51cd49c8107ad3a94155bd",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-152-regulations-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.EiBrCase",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.Regulations.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleEiBrCond CaLaw.Rules.EiBenefitRepayment.rule_EIA_152 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "approval of the Governor in Council": "caseFacts.facts.contains .governorInCouncilApprovesRegulations"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.Regulations.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 152's regulation-making power on the declared approval of the Governor in Council. Not the subject matter or validity of a regulation."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-144-benefits",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.BenefitsDefined.counts",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "103eef2716a3d0c7efd5963b5e6e6e7cc1c3d4e0792c2dba0f1fd00f664cd6a0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "204ca30f29af61a613ecb5653981f3c48e645fe34fd0560dc9682398b2d153f8",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-144-definitions-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.EiBenefitRepayment.BenefitsDefined.Findings",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.BenefitsDefined.reference x",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.BenefitsDefined.counts x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "benefit under the Act": "x.benefitUnderAct",
+      "later repaid under Part VII": "x.repaidUnderPartVII"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.BenefitsDefined.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "The section 144 definition of benefits on declared findings: a benefit under the Act counts whether or not it was repaid under Part VII. A reading of a prose record, matched to its statement and kind."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-144-income",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.IncomeDefined.outcomeMatches",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "103eef2716a3d0c7efd5963b5e6e6e7cc1c3d4e0792c2dba0f1fd00f664cd6a0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "204ca30f29af61a613ecb5653981f3c48e645fe34fd0560dc9682398b2d153f8",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-144-definitions-v1",
+    "reference_representation": {
+      "binder": "q : CaLaw.Semantics.EiBenefitRepayment.IncomeDefined.Input × Option Int",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.IncomeDefined.reference q.1 = q.2",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.IncomeDefined.outcomeMatches q",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "income determined under the Income Tax Act": "q.1.itaIncome",
+      "amounts deducted under paragraphs 60(v.1), (w), (y) and (z)": "q.1.deducted60v1, q.1.deducted60w, q.1.deducted60y, q.1.deducted60z",
+      "amounts included for a section 79 gain and under paragraph 56(1)(q.1) and subsection 56(6)": "q.1.includedSection79Gain, q.1.included56_1_q1, q.1.included56_6",
+      "proposed income for Part VII": "q.2"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.IncomeDefined.outcomeMatches_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "The section 144 definition of income as arithmetic on supplied whole-dollar amounts: Income Tax Act income, plus the four listed deductions, less the three listed inclusions. A reading of a prose record, matched to its statement and kind."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-144-minister",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.MinisterDefined.isMinister",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "103eef2716a3d0c7efd5963b5e6e6e7cc1c3d4e0792c2dba0f1fd00f664cd6a0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "204ca30f29af61a613ecb5653981f3c48e645fe34fd0560dc9682398b2d153f8",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-144-definitions-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.EiBenefitRepayment.MinisterDefined.Findings",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.MinisterDefined.reference x",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.MinisterDefined.isMinister x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "Minister in question": "x.minister",
+      "reference made in Part VII": "x.inPartVII"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.MinisterDefined.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "The section 144 definition of Minister on declared findings: in Part VII, the Minister of National Revenue. A reading of a prose record, matched to its statement and kind."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-144-person",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.PersonDefined.isPerson",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "103eef2716a3d0c7efd5963b5e6e6e7cc1c3d4e0792c2dba0f1fd00f664cd6a0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "204ca30f29af61a613ecb5653981f3c48e645fe34fd0560dc9682398b2d153f8",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-144-definitions-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.EiBenefitRepayment.PersonDefined.Findings",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.PersonDefined.reference x",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.PersonDefined.isPerson x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "person within subsection 248(1) of the Income Tax Act": "x.personUnderIta248_1",
+      "reference made in Part VII": "x.inPartVII"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.PersonDefined.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "The section 144 definition of person on a declared Income Tax Act finding. A reading of a prose record, matched to its statement and kind."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-144-taxation-year",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.TaxationYearDefined.isTaxationYear",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "103eef2716a3d0c7efd5963b5e6e6e7cc1c3d4e0792c2dba0f1fd00f664cd6a0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "204ca30f29af61a613ecb5653981f3c48e645fe34fd0560dc9682398b2d153f8",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-144-definitions-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.EiBenefitRepayment.TaxationYearDefined.Findings",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.TaxationYearDefined.reference x",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.TaxationYearDefined.isTaxationYear x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "taxation year within the meaning of the Income Tax Act": "x.taxationYearUnderIta",
+      "reference made in Part VII": "x.inPartVII"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.TaxationYearDefined.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "The section 144 definition of taxation year on a declared Income Tax Act finding. A reading of a prose record, matched to its statement and kind."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-148-responsible-minister",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.ResponsibleMinister.mustAdminister",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:148",
+        "revision": "855cdfc",
+        "sha256": "a06fb2b83bb32c3e5da972c0c572d6d9416b26fee68b1a551551f2b7032823d4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:148",
+        "revision": "855cdfc",
+        "sha256": "ead34ae19c3bd29010ab49a026f0ca11c2f96aa85c8d464f905328ab3a609aac",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "103eef2716a3d0c7efd5963b5e6e6e7cc1c3d4e0792c2dba0f1fd00f664cd6a0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:144",
+        "revision": "855cdfc",
+        "sha256": "204ca30f29af61a613ecb5653981f3c48e645fe34fd0560dc9682398b2d153f8",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-148-responsible-minister-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.EiBenefitRepayment.ResponsibleMinister.Findings",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.ResponsibleMinister.reference x",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.ResponsibleMinister.mustAdminister x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "Minister in question": "x.minister",
+      "provision of Part VII": "x.provisionOfPartVII"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.ResponsibleMinister.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 148 on declared findings: the duty to administer and enforce a provision of Part VII falls on the Minister of National Revenue, through the record's link to the section 144 definition. A reading of a prose record, matched to its statement and kind."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-eia-150-crown-debts",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.EiBenefitRepayment",
+    "declaration": "CaLaw.Semantics.EiBenefitRepayment.CrownDebt.recoverable",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:E-5.6:150",
+        "revision": "855cdfc",
+        "sha256": "a4087d95a53dc3fd7bc66c17560431dfb2f8eb0a9d36a25fc7b788783350297a",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:E-5.6:150",
+        "revision": "855cdfc",
+        "sha256": "323ca8eba6c21b1006dea821e8aa91f64fb906a4037eec50df74eae834c912c7",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-eia-150-crown-debts-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.EiBenefitRepayment.CrownDebt.Findings",
+      "proposition": "CaLaw.Semantics.EiBenefitRepayment.CrownDebt.reference x",
+      "target": "CaLaw.Semantics.EiBenefitRepayment.CrownDebt.recoverable x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "amount payable by a claimant": "x.payableByClaimant",
+      "provisions the amount is payable under": "x.source",
+      "proposed way of recovering it": "x.route"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.EiBenefitRepayment.CrownDebt.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 150 on declared findings: an amount payable by a claimant under Part VII or the applied Income Tax Act provisions is a debt due to Her Majesty, recoverable in the Federal Court, another competent court or a manner the Income Tax Act provides. A reading of a prose record, matched to its statement and kind."
   }
 ]

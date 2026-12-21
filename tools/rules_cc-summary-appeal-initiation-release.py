@@ -164,6 +164,131 @@ add("820(2)", "definition", "the Act", "A conviction, order or sentence is presu
     "A conviction, order or sentence shall be deemed not to have been appealed against until the contrary is shown",
     overrides=(edge("deeming", "the status of a conviction, order or sentence as appealed against", "shall be deemed not to have been appealed against", "The text deems these outcomes not to have been appealed against until the contrary is shown."),))
 
+# Each proposed condition has an established positive case and a changed fact
+# that blocks it. The accepted conditions remain available in their original wording.
+DEFENDANT_APPEAL = "underPartXXVII := true, noOtherLawProvidesOtherwise := true, appellant := some .defendant"
+PROSECUTION_APPEAL = "underPartXXVII := true, noOtherLawProvidesOtherwise := true, appellant := some .informant"
+FEDERAL_APPEAL = ("underPartXXVII := true, noOtherLawProvidesOtherwise := true, appellant := some .federalAttorneyGeneralAgent, "
+                  "institutedAtFederalInstance := true, conductedForFederalGovernment := true")
+CUSTODY = "wasDefendantBeforeSummaryCourt := true, appealsUnder813 := true, inCustody := true"
+RECOGNIZANCE = "notAttorneyGeneralOrActingCounselAppeal := true"
+REVIEW = "reviewHeardUnder818 := true, partiesGivenReasonableOpportunity := true"
+CUSTODY_DELAY = ("convictedBySummaryCourt := true, custodyPendingAppealHearing := true, "
+                 "hearingStartedWithinThirtyDays := some false")
+
+LIFTED = {
+    "CC-812-1": ("forumDefinition", "construedSection := some 813", "construedSection := some 812"),
+    "CC-812-2": ("nunavutForumEnglish", "construedSection := some 813, nunavutSummaryCourtJudge := true, appealedOutcome := some .otherVerdict",
+                 "construedSection := some 812, nunavutSummaryCourtJudge := true, appealedOutcome := some .otherVerdict"),
+    "CC-813-a-CONVICTION-ORDER": ("defendantConvictionOrOrder", f"{DEFENDANT_APPEAL}, appealedOutcome := some .conviction",
+                                  f"{DEFENDANT_APPEAL}, appealedOutcome := some .otherOrder"),
+    "CC-813-a-SENTENCE": ("defendantSentence", f"{DEFENDANT_APPEAL}, appealedOutcome := some .sentence",
+                         "underPartXXVII := true, appellant := some .defendant, appealedOutcome := some .sentence"),
+    "CC-813-a-VERDICT": ("defendantVerdict", f"{DEFENDANT_APPEAL}, appealedOutcome := some .unfitToStandTrial",
+                        f"{DEFENDANT_APPEAL}, appealedOutcome := some .otherVerdict"),
+    "CC-813-b-ORDER": ("prosecutionStayOrDismissal", f"{PROSECUTION_APPEAL}, appealedOutcome := some .stayOrDismissalOfInformation",
+                      f"{PROSECUTION_APPEAL}, appealedOutcome := some .orderAgainstDefendant"),
+    "CC-813-b-SENTENCE": ("prosecutionSentence", f"{PROSECUTION_APPEAL}, appealedOutcome := some .sentence",
+                         f"{DEFENDANT_APPEAL}, appealedOutcome := some .sentence"),
+    "CC-813-b-VERDICT": ("prosecutionVerdict", f"{PROSECUTION_APPEAL}, appealedOutcome := some .notCriminallyResponsible",
+                        f"{PROSECUTION_APPEAL}, appealedOutcome := some .otherVerdict"),
+    "CC-813": ("federalAppealRights", FEDERAL_APPEAL,
+               "underPartXXVII := true, appellant := some .federalAttorneyGeneralAgent, institutedAtFederalInstance := true, conductedForFederalGovernment := true"),
+    "CC-814-1": ("manitobaAlbertaVenue", "appealsUnder813 := true, jurisdiction := some .manitoba",
+                 "appealsUnder813 := true, jurisdiction := some .saskatchewan"),
+    "CC-814-1-OTHER-PLACE": ("manitobaAlbertaOtherPlace",
+                             "appealsUnder813 := true, jurisdiction := some .alberta, partyRequestsAnotherPlace := true",
+                             "appealsUnder813 := true, jurisdiction := some .alberta"),
+    "CC-814-2": ("saskatchewanVenue", "appealsUnder813 := true, jurisdiction := some .saskatchewan",
+                 "jurisdiction := some .saskatchewan"),
+    "CC-814-2-OTHER-PLACE": ("saskatchewanOtherPlace",
+                             "appealsUnder813 := true, jurisdiction := some .saskatchewan, partyRequestsAnotherPlace := true",
+                             "appealsUnder813 := true, jurisdiction := some .saskatchewan"),
+    "CC-814-3": ("britishColumbiaVenue", "appealsUnder813 := true, jurisdiction := some .britishColumbia",
+                 "appealsUnder813 := true, jurisdiction := some .alberta"),
+    "CC-814-3-OTHER-PLACE": ("britishColumbiaOtherPlace",
+                             "appealsUnder813 := true, jurisdiction := some .britishColumbia, partyRequestsAnotherPlace := true",
+                             "appealsUnder813 := true, jurisdiction := some .britishColumbia"),
+    "CC-814-4": ("territorialVenue", "appealsUnder813 := true, jurisdiction := some .nunavut",
+                 "appealsUnder813 := true, jurisdiction := some .britishColumbia"),
+    "CC-815-1": ("notice", "proposesAppealToAppealCourt := true", ""),
+    "CC-816-1": ("custody", CUSTODY, "wasDefendantBeforeSummaryCourt := true, appealsUnder813 := true"),
+    "CC-816-1-SURRENDER": ("surrenderTerm", "releaseOrderUnder816 := some true", "releaseOrderUnder816 := some false"),
+    "CC-816-1.1": ("immediateRelease", "releaseOrderUnder816 := some true, compliesWithReleaseOrder := true",
+                   "releaseOrderUnder816 := some true"),
+    "CC-816-2": ("incorporatedReleaseProcedure", "proceedingUnder816 := true", "appealsUnder813 := true"),
+    "CC-817-1": ("appearBeforeJustice",
+                 f"{RECOGNIZANCE}, prosecutorBeforeSummaryCourt := true, appealsUnder813 := true, noticeFiledUnder815 := true, proofOfServiceFiledUnder815 := true",
+                 f"{RECOGNIZANCE}, prosecutorBeforeSummaryCourt := true, appealsUnder813 := true, noticeFiledUnder815 := true"),
+    "CC-817-1-RECOGNIZANCE": ("orderRecognizance", f"{RECOGNIZANCE}, appearsUnder817 := true, prosecutorAndRespondentGivenReasonableOpportunity := true",
+                                f"{RECOGNIZANCE}, appearsUnder817 := true"),
+    "CC-817-2": ("recognizanceAppearanceTerm", f"{RECOGNIZANCE}, recognizanceUnder817 := true", "recognizanceUnder817 := true"),
+    "CC-818-1": ("canSeekReview", "justiceOrderUnder817 := true", "recognizanceUnder817 := true"),
+    "CC-818-2-a-DISMISS": ("dismissReview", f"{REVIEW}, reviewCauseShown := some false", REVIEW),
+    "CC-818-2-b-ALLOW": ("allowReview", f"{REVIEW}, reviewCauseShown := some true", f"{REVIEW}, reviewCauseShown := some false"),
+    "CC-819-1": ("requestHearingDate", f"{CUSTODY_DELAY}, daysSinceNoticeUnder815 := some 30",
+                 f"{CUSTODY_DELAY}, daysSinceNoticeUnder815 := some 29"),
+    "CC-819-2": ("fixHearingDate", "receives819Application := true, prosecutorGivenReasonableOpportunity := true",
+                 "receives819Application := true"),
+    "CC-820-1": ("paymentSaving", "entitledToAppealUnder813 := true, paidFineImposedOnConviction := true, noIndicationOfAppeal := true, noReservationOfAppealRight := true",
+                 "paidFineImposedOnConviction := true, noIndicationOfAppeal := true, noReservationOfAppealRight := true"),
+}
+
+def lift_witnesses():
+    lines = ["", "theorem all_conditional_rules_lifted :",
+             "    rules.all (fun r => r.summaryAppealInitiationCond.isSome == !r.conditions.isEmpty) = true := by decide"]
+    for gate, present, blocked in LIFTED.values():
+        for suffix, facts, expected in (("applies", present, "true"), ("blocked", blocked, "false")):
+            lines.extend([
+                "",
+                f"theorem lift_{gate}_{suffix} :",
+                f"    SummaryAppealInitiationCond.{gate}.eval",
+                f"      {{ {facts} }} = {expected} := by decide",
+            ])
+    lines.extend([
+        "",
+        "theorem lift_nunavut_verdict_language_boundary :",
+        "    SummaryAppealInitiationCase.nunavutForumFrench",
+        "      { construedSection := some 813, nunavutSummaryCourtJudge := true,",
+        "        appealedOutcome := some .conviction } = true ∧",
+        "    !(SummaryAppealInitiationCase.nunavutForumFrench",
+        "      { construedSection := some 813, nunavutSummaryCourtJudge := true,",
+        "        appealedOutcome := some .otherVerdict }) = true := by decide",
+        "",
+        "theorem lift_nunavut_forum_scope_end :",
+        "    SummaryAppealInitiationCond.nunavutForumEnglish.eval",
+        "      { construedSection := some 828, nunavutSummaryCourtJudge := true,",
+        "        appealedOutcome := some .conviction } = true ∧",
+        "    SummaryAppealInitiationCond.nunavutForumEnglish.eval",
+        "      { construedSection := some 829, nunavutSummaryCourtJudge := true,",
+        "        appealedOutcome := some .conviction } = false := by decide",
+        "",
+        "theorem lift_review_application_requires_timing_and_standing :",
+        "    SummaryAppealInitiationCase.reviewApplicationPermitted",
+        "      { justiceOrderUnder817 := true, reviewApplicantIsAppellantOrRespondent := true,",
+        "        beforeOrDuringAppealHearing := true } = true ∧",
+        "    SummaryAppealInitiationCase.reviewApplicationPermitted",
+        "      { justiceOrderUnder817 := true, reviewApplicantIsAppellantOrRespondent := true } = false ∧",
+        "    SummaryAppealInitiationCase.reviewApplicationPermitted",
+        "      { justiceOrderUnder817 := true, beforeOrDuringAppealHearing := true } = false := by decide",
+        "",
+        "theorem lift_forum_upper_boundary :",
+        "    SummaryAppealInitiationCond.forumDefinition.eval { construedSection := some 828 } = true ∧",
+        "    SummaryAppealInitiationCond.forumDefinition.eval { construedSection := some 829 } = false := by decide",
+        "",
+        "theorem lift_custody_requires_absence_of_release_order :",
+        f"    SummaryAppealInitiationCase.mustRemainInCustody {{ {CUSTODY}, releaseOrderUnder816 := some false }} = true ∧",
+        f"    SummaryAppealInitiationCase.mustRemainInCustody {{ {CUSTODY}, releaseOrderUnder816 := some true }} = false ∧",
+        f"    SummaryAppealInitiationCase.mustRemainInCustody {{ {CUSTODY} }} = false := by decide",
+        "",
+        "theorem lift_delay_requires_known_interval_and_hearing_status :",
+        f"    SummaryAppealInitiationCond.requestHearingDate.eval {{ {CUSTODY_DELAY} }} = false ∧",
+        "    SummaryAppealInitiationCond.requestHearingDate.eval",
+        "      { convictedBySummaryCourt := true, custodyPendingAppealHearing := true,",
+        "        hearingStartedWithinThirtyDays := some true, daysSinceNoticeUnder815 := some 30 } = false := by decide",
+    ])
+    return lines
+
 GOLDENS = (
     ("defendant_appeal_right", "CC-813-a-CONVICTION-ORDER", "permission"),
     ("notice_extension_power", "CC-815-2", "power"),
@@ -237,11 +362,14 @@ def render(definition_refs):
       "def definitionIds : List String := ["+", ".join(lean_str(identifier) if provider==MODULE else f"{provider}.{lname(identifier)}.id" for provider,identifier in definition_refs)+"]",""]
     for r in RULES:
       lines += [f"def {lname(r['id'])} : Rule :=", f"  {{ id := {lean_str(r['id'])},",f"    provision := {lean_str(r['provision'])},",f"    sectionLabel := {lean_str(r['section'])},",f"    kind := .{r['kind']},",f"    actor := {lean_str(r['actor'])},",f"    statement := {lean_str(r['statement'])},", "    conditions := ["+", ".join(map(lean_str,r['conditions']))+"],"]
+      if gate := r.get("summaryAppealInitiationCond"):
+          lines.append(f"    summaryAppealInitiationCond := some .{gate},")
       edges=", ".join("{ kind := .%s, target := %s, targetEncoded := %s, words := %s, note := %s }"%(e['kind'],lean_str(e['target']),str(e['targetEncoded']).lower(),lean_str(e['words']),lean_str(e['note'])) for e in r['overrides'])
       lines += [f"    overrides := [{edges}],", f"    quote := {lean_str(r['quote'])},", "    defLinks := ["+", ".join(map(lean_str,r['defLinks']))+"] }",""]
     lines += ["def sectionLabels : List String := ["+", ".join(map(lean_str,SCOPE))+"]", "def rules : List Rule := ["+", ".join(lname(r['id']) for r in RULES)+"]", "",
       "theorem ids_unique : idsUnique rules = true := by decide", "theorem sections_exist : sectionsExist sectionLabels rules = true := by decide", "theorem provisions_match_sections : provisionsMatchSections rules = true := by decide", "theorem quotes_present : quotesPresent rules = true := by decide", "theorem overrides_resolve : overridesResolve rules = true := by decide", "theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide"]
     lines += [f"theorem golden_{name} : {lname(rid)}.kind = .{kind} := by decide" for name,rid,kind in GOLDENS]
+    lines += lift_witnesses()
     lines += ["",f"end CaLaw.Rules.{MODULE}",""]
     LEAN.write_text("\n".join(lines),encoding="utf-8")
 
@@ -278,6 +406,11 @@ def main():
         if norm(e['words']) not in en: raise ValueError(f"Override quote missing: {r['id']}")
         e['targetEncoded']=any(other is not r and other['provision']==e['target'] for other in RULES)
       if set(r['defLinks'])-definitions: raise ValueError(f"Unresolved definition link: {r['id']}")
+    if set(LIFTED) != {r["id"] for r in RULES if r["conditions"]}:
+        raise ValueError("Typed applicability coverage does not match the conditional rules")
+    for r in RULES:
+        if gate := LIFTED.get(r["id"]):
+            r["summaryAppealInitiationCond"] = gate[0]
     render(definition_refs)
     EXPORT.write_text(json.dumps(RULES,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
     (ROOT/"results"/f"{BLOCK}-golden.json").write_text(json.dumps(GOLDEN_CASES,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

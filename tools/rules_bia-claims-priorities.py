@@ -391,7 +391,8 @@ DATA += [
       "A trustee who is proxyholder for a creditor may vote as a creditor.",
       ["The trustee is a proxyholder for a creditor"],
       "the trustee may vote as a creditor at any meeting of creditors"),
-    R("BIA-113-2", "113(2)", "113", "prohibition", "the trustee",
+    R("BIA-113-2", "113(2)", "113", "prohibition",
+      "the trustee, or the partner, clerk or legal counsel of the trustee, or the clerk of the legal counsel of the trustee",
       "The vote of the trustee, or of its partner, clerk or legal counsel "
       "or the counsel's clerk, as proxyholder, is not counted on a "
       "resolution affecting the trustee's remuneration or conduct.",
@@ -1461,11 +1462,19 @@ DATA += [
       ["The inspectors have approved them"],
       "The trustee shall forward a copy of the statement and dividend "
       "sheet to the Superintendent"),
-    R("BIA-152-4", "152(4)", "152", "power", "the Superintendent",
-      "The Superintendent may comment, and the trustee must put the "
-      "comments before the taxing officer on the taxation of its accounts.",
+    R("BIA-152-4A", "152(4)", "152", "power", "the Superintendent",
+      "The Superintendent may comment as he sees fit.",
       [],
       "The Superintendent may comment as he sees fit"),
+    R("BIA-152-4B", "152(4)", "152", "duty", "the trustee",
+      "The trustee must place the Superintendent's comments before the taxing "
+      "officer for the taxing officer's consideration on the taxation of the "
+      "trustee's accounts.",
+      ["The Superintendent has commented under 152(4)",
+       "The trustee's accounts are on taxation before the taxing officer"],
+      "his comments shall be placed by the trustee before the taxing "
+      "officer for his consideration on the taxation of the trustee’s "
+      "accounts"),
     R("BIA-152-5", "152(5)", "152", "duty", "the trustee",
       "Once the Superintendent has commented or said it has none, and the "
       "accounts are taxed, the trustee must send every proved creditor, "

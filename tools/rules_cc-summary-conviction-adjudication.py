@@ -94,6 +94,95 @@ def words(value):
     return " ".join(value.split())
 
 
+TYPED_CONDITIONS = {
+    "CC-804": "adjudicate",
+    "CC-806-1-MINUTE": "minute",
+    "CC-806-1-COPY": "certifiedConvictionOrOrder",
+    "CC-806-2": "committalWarrant",
+    "CC-806-3": "admitCertifiedForm21",
+    "CC-807-CAP": "disbursementCap",
+    "CC-807-RESIDUE": "disbursementResidue",
+    "CC-808-1-ORDER": "dismissalOrder",
+    "CC-808-1-CERTIFIED-COPY": "deliverDismissalCopy",
+    "CC-808-2": "dismissalBar",
+    "CC-809-1-a": "defendantCosts",
+    "CC-809-1-b": "informantCosts",
+    "CC-809-2": "recordCosts",
+    "CC-809-3-DEFAULT": "defaultTerm",
+    "CC-809-3-DEEMING": "costsDeeming",
+    "CC-809-4": "costsOnlyDefault",
+}
+
+
+LIFT_CASES = """
+private def applies (r : Rule) (c : SummaryAdjudicationCase) : Bool :=
+  (r.summaryAdjudicationCond.map (SummaryAdjudicationCond.eval c)).getD false
+
+example : applies rule_CC_804
+    { heardProsecutorDefendantAndWitnesses := true, consideredMatter := true } = true := by decide
+example : applies rule_CC_804 { heardProsecutorDefendantAndWitnesses := true } = false := by decide
+
+private def relatedOrder : SummaryAdjudicationCase := { outcome := some .orderInRelationToDefendant }
+
+example : applies rule_CC_806_1_MINUTE relatedOrder = true := by decide
+example : applies rule_CC_806_1_COPY relatedOrder = false := by decide
+example : applies rule_CC_806_1_COPY
+    { relatedOrder with convictionOrOrderRequested := true } = true := by decide
+example : applies rule_CC_806_2 relatedOrder = false := by decide
+example : applies rule_CC_806_2 { outcome := some .orderAgainstDefendant } = true := by decide
+example : applies rule_CC_806_3
+    { courtClerkSignedForm21 := true, sameClerkCertifiedCopy := true } = true := by decide
+example : applies rule_CC_806_3 { courtClerkSignedForm21 := true } = false := by decide
+
+private def joined : SummaryAdjudicationCase :=
+  { joinedInCommittingSameOffence := true, eachAdjudgedOnConvictionToPayAggrievedPerson := true }
+
+example : applies rule_CC_807_CAP joined = true := by decide
+example : applies rule_CC_807_CAP { joined with joinedInCommittingSameOffence := false } = false := by decide
+example : applies rule_CC_807_RESIDUE joined = false := by decide
+example : applies rule_CC_807_RESIDUE { joined with residueRemains := true } = true := by decide
+
+private def dismissed : SummaryAdjudicationCase := { outcome := some .dismissal }
+
+example : applies rule_CC_808_1_ORDER dismissed = false := by decide
+example : applies rule_CC_808_1_ORDER { dismissed with defendantRequestedDismissalOrder := true } = true := by decide
+example : applies rule_CC_808_1_CERTIFIED_COPY dismissed = false := by decide
+example : applies rule_CC_808_1_CERTIFIED_COPY
+    { dismissed with courtDrewUpDismissalOrderUnder808One := true } = true := by decide
+example : applies rule_CC_808_2 { dismissalOrderCopyCertifiedUnder808One := true } = false := by decide
+example : applies rule_CC_808_2
+    { dismissalOrderCopyCertifiedUnder808One := true, laterProceedingAgainstSameDefendantForSameCause := true } = true := by decide
+
+private def costs : SummaryAdjudicationCase :=
+  { outcome := some .conviction, courtConsidersCostsReasonableAndConsistentWith840 := true }
+
+example : applies rule_CC_809_1_a costs = true := by decide
+example : applies rule_CC_809_1_a { costs with outcome := some .dismissal } = false := by decide
+example : applies rule_CC_809_1_b costs = false := by decide
+example : applies rule_CC_809_1_b { costs with outcome := some .dismissal } = true := by decide
+example : applies rule_CC_809_2 { courtMadeCostsOrderUnder809One := true } = true := by decide
+
+private def defaultTerm : SummaryAdjudicationCase :=
+  { fineOrSumAdjudgedPayableByDefendant := some true, imprisonmentTermInDefaultImposed := true }
+
+example : applies rule_CC_809_3_DEFAULT defaultTerm = false := by decide
+example : applies rule_CC_809_3_DEFAULT
+    { defaultTerm with defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts := true } = true := by decide
+example : applies rule_CC_809_3_DEEMING { defaultTerm with costsAwardedAgainst := some .defendant } = true := by decide
+example : applies rule_CC_809_3_DEEMING { defaultTerm with costsAwardedAgainst := some .informant } = false := by decide
+
+private def costsOnlyDefault : SummaryAdjudicationCase :=
+  { fineOrSumAdjudgedPayableByDefendant := some false, costsAwardedAgainst := some .informant
+    costsPayerDefaulted := true }
+
+example : applies rule_CC_809_4 costsOnlyDefault = true := by decide
+example : applies rule_CC_809_4 { costsOnlyDefault with costsAwardedAgainst := some .defendant } = true := by decide
+example : applies rule_CC_809_4 { costsOnlyDefault with fineOrSumAdjudgedPayableByDefendant := none } = false := by decide
+example : applies rule_CC_809_4 { costsOnlyDefault with fineOrSumAdjudgedPayableByDefendant := some true } = false := by decide
+example : rule_CC_809_5.summaryAdjudicationCond = none := by decide
+"""
+
+
 def render(rules, definitions):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py. Do not edit by hand.",
@@ -118,6 +207,8 @@ def render(rules, definitions):
             lines.append(f"    {field} := {lean_str(item[field])},")
         conditions = ", ".join(map(lean_str, item["conditions"]))
         lines.append(f"    conditions := [{conditions}],")
+        if predicate := item.get("summaryAdjudicationCond"):
+            lines.append(f"    summaryAdjudicationCond := some .{predicate},")
         edges = []
         for override in item["overrides"]:
             encoded = str(override["targetEncoded"]).lower()
@@ -162,7 +253,7 @@ def render(rules, definitions):
             f"(({lean_name(rule_id)}.amounts.find? (fun pair => pair.1 == {lean_str(name)})).getD "
             f'("", Amount.ofInt 0)).2 ⟨{value}, {denominator}⟩ = true := by decide'
         )
-    lines.extend(["", f"end CaLaw.Rules.{MODULE}", ""])
+    lines.extend(["", LIFT_CASES.strip(), "", f"end CaLaw.Rules.{MODULE}", ""])
     LEAN.write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -331,6 +422,11 @@ def main():
         if set(entry["defLinks"]) - definitions:
             raise ValueError(f"Unresolved definition link in {provision}")
 
+    if set(TYPED_CONDITIONS) != {item["id"] for item in DATA if item["conditions"]}:
+        raise ValueError("Typed conditions must cover every conditional rule")
+    for item in DATA:
+        if predicate := TYPED_CONDITIONS.get(item["id"]):
+            item["summaryAdjudicationCond"] = predicate
     render(DATA, definitions)
     RULE_JSON.write_text(json.dumps(DATA, indent=1, ensure_ascii=False) + "\n")
     edges = [edge for entry in DATA for edge in entry["overrides"]]

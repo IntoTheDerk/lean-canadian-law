@@ -18,7 +18,8 @@ const repo = "https://api.github.com/repos/richardsondx/lean-canadian-law";
 const user = { login: "writer" };
 const created_at = "2026-12-12T00:00:00Z";
 const item = (number,title,body="") => ({number,title,body,user,created_at,updated_at:created_at,head:{sha:"abc"}});
-const claims = [item(1,"Claim: cpp-adjustments-admin"),item(2,"Claim: ei-self-employed-fishing"),item(3,"Lift: ita-cwb")];
+const claims = [item(1,"Claim: cpp-adjustments-admin"),item(2,"Claim: ei-self-employed-fishing"),item(3,"Lift: ita-cwb"),
+  item(9,"Lift: cc-parties-defences")];
 const prs = [item(4,"Verify cpp-adjustments-admin","Claim #1"),
   {...item(5,"Rules block cpp-core","Claim #1"), draft:true},
   item(6,"Rules block cpp-core","Earlier claim #99\nClaim issue: #1\nReferences #1"),
@@ -26,6 +27,14 @@ const prs = [item(4,"Verify cpp-adjustments-admin","Claim #1"),
 const mark = "I am Steward. I review claims and pull requests for this project.";
 const comment = (n,login,body,date=created_at) => ({issue_url:repo+"/issues/"+n, user:{login},body,created_at:date});
 const ok = data => ({ok:true,status:200,json:async()=>data});
+// A tip already in the pinned history needs no detail request. Later
+// branches with a different author or a pre-claim date must not replace it.
+const liftTip = (sha, author, date) => ({
+  sha, author, parents: [], commit: { message: "Lift cc-parties-defences (claim #9)", committer: { date } }
+});
+commitHistory.push(liftTip("matched", user, created_at), liftTip("other", {login:"other"}, created_at),
+  liftTip("early", user, "2026-12-11T23:59:59Z"));
+const detailRequests = [];
 globalThis.fetch = async url => {
   if (!url.startsWith(repo + "/")) return {status:404};
   const path = url.slice(repo.length);
@@ -36,7 +45,11 @@ globalThis.fetch = async url => {
   if (path.startsWith("/pulls?state=open")) return ok(prs);
   if (path.startsWith("/pulls?state=closed")) return ok([{...item(8,"Lift ita-cwb","Lift claim issue #3"),merged_at:created_at}]);
   if (path.startsWith("/issues?state=open")) return ok(claims);
-  if (path.startsWith("/branches?")) return ok([{name:"rules/ei-first",commit:{sha:"tip"}}]);
+  if (path.startsWith("/branches?")) return ok([
+    {name:"rules/ei-first",commit:{sha:"tip"}},
+    ...["matched","other","early"].map(sha => ({name:"lift/" + sha,commit:{sha}}))
+  ]);
+  if (/^\/commits\/[^/]+$/.test(path)) detailRequests.push(path);
   if (path === "/commits/tip") return ok({author:user,commit:{message:"Rules block ei-first (claim #2)",committer:{date:created_at}}});
   if (path.startsWith("/commits/")) return ok({check_runs:[
     {name:"publish",status:"completed",conclusion:"failure"},
@@ -57,6 +70,8 @@ try {
   assert.equal(review.authorReplied,true);
   assert.equal(review.checks,"green");
   const branch = data.submissions.claims.find(c=>c.number===2);
+  assert.deepEqual(detailRequests, ["/commits/tip"]);
+  assert.equal(data.federalPicture.blockLiftClaims["cc-parties-defences"].branch, "lift/matched");
   assert.equal(branch.branch,"rules/ei-first");
   assert.equal(branch.pr,null);
   assert.equal(branch.lastProgress,null);

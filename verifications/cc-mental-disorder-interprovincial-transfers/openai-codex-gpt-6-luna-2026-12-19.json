@@ -1,0 +1,839 @@
+{
+  "block": "cc-mental-disorder-interprovincial-transfers",
+  "layer": "second-reading",
+  "reviewerRole": "independent blind field-by-field reading",
+  "modelFamily": "OpenAI",
+  "modelVersion": "GPT-6 Luna",
+  "date": "2026-12-19",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; point-in-time 2026-07-18",
+  "packetPath": "results/cc-mental-disorder-interprovincial-transfers-rules.json; docs/rule-shape.md; docs/error-patterns.md; src-data/laws-lois-xml/eng/acts/C-46.xml; src-data/laws-lois-xml/fra/lois/C-46.xml; applicability evidence in verifications/cc-mental-disorder-interprovincial-transfers/pre-draft.md",
+  "scope": "16 rules, eight fields each",
+  "summary": {
+    "fieldVerdicts": 128,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 8,
+    "ok": 120,
+    "note": "Contestable entries concern the French officer designation, subsection 672.86(2.1) purpose/status language, and modal divergence for duties in 672.88(1) and 672.89(1). No rule edit proposed."
+  },
+  "verdicts": [
+    {
+      "rule": "CC-672.86-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.86(1), “may be transferred to any other place in Canada” supports the encoded permission characterization: the text authorizes transfer."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “may be transferred to any other place in Canada” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The operative account captures the transfer permission, but its consent construction is not settled: French “le fonctionnaire que désigne l’un ou l’autre” can bear on whether a designated officer may act for both sides; the statement correctly reserves that issue. “may be transferred to any other place in Canada”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The listed bilateral consent conditions reflect the shared provincial consent structure, but French officer designation “le fonctionnaire que désigne l’un ou l’autre” leaves the authorizing-side relationship unresolved; it is flagged in the statement. Anchor: “may be transferred to any other place in Canada”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “may be transferred to any other place in Canada”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “may be transferred to any other place in Canada”."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "French subsection text includes the lawful deputy of the Attorney General of Canada and differs in reference scope from the English paragraph reference.",
+          "where": "s. 672.86(1), French version",
+          "whichRuleFields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "How should French “le fonctionnaire que désigne l’un ou l’autre” be reconciled with the English Attorney General or authorized officer consent structure?",
+          "readingA": "Each province’s Attorney General or that Attorney General’s authorized officer gives that province’s consent (conditions state each side separately).",
+          "readingB": "The compressed French designation by either Attorney General may permit one designated officer to act across both sides.",
+          "whatTurnsOnIt": "Whether one officer can supply both provinces’ consents."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.86(2), “shall sign a warrant specifying the place in Canada” supports the encoded duty characterization: the text imposes a mandatory act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “shall sign a warrant specifying the place in Canada” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “shall sign a warrant specifying the place in Canada” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “shall sign a warrant specifying the place in Canada” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “shall sign a warrant specifying the place in Canada”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “shall sign a warrant specifying the place in Canada”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-2.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.86(2.1), “An accused who is not detained in custody may be transferred to any other place in Canada” supports the encoded permission characterization: the text authorizes transfer."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “An accused who is not detained in custody may be transferred to any other place in Canada” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The operative account captures the transfer permission, but its consent construction is not settled: French “le fonctionnaire que désigne l’un ou l’autre” can bear on whether a designated officer may act for both sides; the statement correctly reserves that issue. “An accused who is not detained in custody may be transferred to any other place in Canada”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The non-custody status and recommendation conditions are encoded; French “aux fins de garde” and “en liberté” create reserved scope questions. Anchor: “An accused who is not detained in custody may be transferred to any other place in Canada”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “An accused who is not detained in custody may be transferred to any other place in Canada”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “An accused who is not detained in custody may be transferred to any other place in Canada”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "How should French “le fonctionnaire que désigne l’un ou l’autre” be reconciled with the English Attorney General or authorized officer consent structure?",
+          "readingA": "Each province’s Attorney General or that Attorney General’s authorized officer gives that province’s consent (conditions state each side separately).",
+          "readingB": "The compressed French designation by either Attorney General may permit one designated officer to act across both sides.",
+          "whatTurnsOnIt": "Whether one officer can supply both provinces’ consents."
+        },
+        {
+          "question": "Does French “aux fins de garde” permit custody as the sole recommendation aim, and how does “en liberté” map to “not detained in custody”?",
+          "readingA": "The provision applies only to an accused not detained in custody, and lists reintegration, recovery or treatment as aims.",
+          "readingB": "French wording expressly adds custody as an aim and describes the status as at liberty.",
+          "whatTurnsOnIt": "Eligibility and permissible purpose of transfer under subsection (2.1)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.86(3), “the Review Board of the province from which the accused is being transferred shall, by order” supports the encoded duty characterization: the text imposes a mandatory act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “the Review Board of the province from which the accused is being transferred shall, by order” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “the Review Board of the province from which the accused is being transferred shall, by order” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “the Review Board of the province from which the accused is being transferred shall, by order” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “the Review Board of the province from which the accused is being transferred shall, by order”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “the Review Board of the province from which the accused is being transferred shall, by order”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-3-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.86(3)(a), “direct that the accused be taken into custody and transferred pursuant to a warrant under subsection (2)” supports the encoded duty characterization: the text imposes a mandatory act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “direct that the accused be taken into custody and transferred pursuant to a warrant under subsection (2)” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “direct that the accused be taken into custody and transferred pursuant to a warrant under subsection (2)” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “direct that the accused be taken into custody and transferred pursuant to a warrant under subsection (2)” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “direct that the accused be taken into custody and transferred pursuant to a warrant under subsection (2)”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “direct that the accused be taken into custody and transferred pursuant to a warrant under subsection (2)”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-3-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.86(3)(b), “direct that the accused attend at a specified place in Canada” supports the encoded duty characterization: the text imposes a mandatory act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “direct that the accused attend at a specified place in Canada” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “direct that the accused attend at a specified place in Canada” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “direct that the accused attend at a specified place in Canada” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “direct that the accused attend at a specified place in Canada”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “direct that the accused attend at a specified place in Canada”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.87-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.87(a), “to have the accused taken into custody and conveyed to the person in charge of the place specified in the warrant” supports the encoded power characterization: the text authorizes the actor to act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “to have the accused taken into custody and conveyed to the person in charge of the place specified in the warrant” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “to have the accused taken into custody and conveyed to the person in charge of the place specified in the warrant” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “to have the accused taken into custody and conveyed to the person in charge of the place specified in the warrant” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “to have the accused taken into custody and conveyed to the person in charge of the place specified in the warrant”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “to have the accused taken into custody and conveyed to the person in charge of the place specified in the warrant”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.87-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.87(b), “to detain the accused in accordance with any disposition” supports the encoded power characterization: the text authorizes the actor to act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “to detain the accused in accordance with any disposition” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “to detain the accused in accordance with any disposition” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “to detain the accused in accordance with any disposition” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “to detain the accused in accordance with any disposition”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “to detain the accused in accordance with any disposition”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.88-1-JURISDICTION",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.88(1), “has exclusive jurisdiction over the accused” supports the encoded applicationGate characterization: the text assigns the applicable jurisdictional regime."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “has exclusive jurisdiction over the accused” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “has exclusive jurisdiction over the accused” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “has exclusive jurisdiction over the accused” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The recorded edges quote the operative override/deeming words and identify their targets."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “has exclusive jurisdiction over the accused”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.88-1-POWERS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.88(1), “may exercise the powers” supports the encoded power characterization: the text authorizes the actor to act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “may exercise the powers” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “may exercise the powers” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “may exercise the powers” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “may exercise the powers”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “may exercise the powers”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.88-1-DUTIES",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.88(1), “shall perform the duties mentioned in sections 672.5 and 672.81 to 672.84” supports the encoded duty characterization: the text imposes a mandatory act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “shall perform the duties mentioned in sections 672.5 and 672.81 to 672.84” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The duty follows English “shall perform the duties mentioned in sections 672.5 and 672.81 to 672.84”; French uses “peut exercer [toutes] les attributions,” a permissive formulation. The encoded duty is textually grounded in English but shared modal force remains contestable and is expressly reserved."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The transfer trigger is stated; the duty consequence is English “shall perform the duties mentioned in sections 672.5 and 672.81 to 672.84”, while French “peut exercer [toutes] les attributions” is permissive. Shared modal force is reserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “shall perform the duties mentioned in sections 672.5 and 672.81 to 672.84”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “shall perform the duties mentioned in sections 672.5 and 672.81 to 672.84”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the French permissive “peut exercer [toutes] les attributions” express a mandatory duty equivalent to English “shall perform/continue to perform the duties”?",
+          "readingA": "English makes performance mandatory.",
+          "readingB": "French says the Board may exercise the attributions.",
+          "whatTurnsOnIt": "Whether the Board is legally obliged to perform the listed functions."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.88-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.88(2), “may enter into an agreement subject to this Act” supports the encoded power characterization: the text authorizes the actor to act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “may enter into an agreement subject to this Act” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “may enter into an agreement subject to this Act” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “may enter into an agreement subject to this Act” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The recorded edges quote the operative override/deeming words and identify their targets."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “may enter into an agreement subject to this Act”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.89-1-JURISDICTION",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.89(1), “has exclusive jurisdiction over the accused” supports the encoded applicationGate characterization: the text assigns the applicable jurisdictional regime."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “has exclusive jurisdiction over the accused” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “has exclusive jurisdiction over the accused” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “has exclusive jurisdiction over the accused” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “has exclusive jurisdiction over the accused”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “has exclusive jurisdiction over the accused”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.89-1-POWERS",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.89(1), “may continue to exercise the powers” supports the encoded power characterization: the text authorizes the actor to act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “may continue to exercise the powers” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “may continue to exercise the powers” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “may continue to exercise the powers” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “may continue to exercise the powers”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “may continue to exercise the powers”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.89-1-DUTIES",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.89(1), “shall continue to perform the duties mentioned in sections 672.5 and 672.81 to 672.84” supports the encoded duty characterization: the text imposes a mandatory act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “shall continue to perform the duties mentioned in sections 672.5 and 672.81 to 672.84” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The duty follows English “shall continue to perform the duties mentioned in sections 672.5 and 672.81 to 672.84”; French uses “peut exercer [toutes] les attributions,” a permissive formulation. The encoded duty is textually grounded in English but shared modal force remains contestable and is expressly reserved."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The transfer trigger is stated; the duty consequence is English “shall continue to perform the duties mentioned in sections 672.5 and 672.81 to 672.84”, while French “peut exercer [toutes] les attributions” is permissive. Shared modal force is reserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is indicated by “shall continue to perform the duties mentioned in sections 672.5 and 672.81 to 672.84”; an empty list is appropriate."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “shall continue to perform the duties mentioned in sections 672.5 and 672.81 to 672.84”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the French permissive “peut exercer [toutes] les attributions” express a mandatory duty equivalent to English “shall perform/continue to perform the duties”?",
+          "readingA": "English makes performance mandatory.",
+          "readingB": "French says the Board may exercise the attributions.",
+          "whatTurnsOnIt": "Whether the Board is legally obliged to perform the listed functions."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.89-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "For 672.89(2), “may, after the transfer is made, enter into an agreement subject to this Act” supports the encoded power characterization: the text authorizes the actor to act."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is consistent with the role expressed in “may, after the transfer is made, enter into an agreement subject to this Act” and the provision’s assigned authority."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement tracks the operative effect of “may, after the transfer is made, enter into an agreement subject to this Act” without an identified substantive contradiction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The stated conditions track the provision’s trigger and scope; “may, after the transfer is made, enter into an agreement subject to this Act” anchors the operative rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or threshold is encoded or required for this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is made by this provision; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The recorded edges quote the operative override/deeming words and identify their targets."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links point to the Act’s relevant defined terms and interpretive references used by this rule; no unsupported link is apparent from “may, after the transfer is made, enter into an agreement subject to this Act”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "bilingual": "English and French operative text reviewed; identified differences are individually reserved in the relevant verdicts.",
+  "gapCalls": [
+    {
+      "what": "French subsection 672.86(1) additionally names the lawful deputy of the Attorney General of Canada, and its reference scope differs from English paragraph 672.86(1)(b).",
+      "where": "Criminal Code s. 672.86(1), French text",
+      "whichRuleFields": [
+        "CC-672.86-1.statement",
+        "CC-672.86-1.conditions"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "question": "Does the French designation “le fonctionnaire que désigne l’un ou l’autre” allow one officer to act for both provincial sides?",
+      "readingA": "The authorization is side-specific, as conditions encode.",
+      "readingB": "The French wording may permit cross-side designation.",
+      "whatTurnsOnIt": "Whether one officer can supply both consents."
+    },
+    {
+      "question": "Does “aux fins de garde” add custody as an independent transfer purpose in 672.86(2.1), and how does “en liberté” align with “not detained in custody”?",
+      "readingA": "English purpose list/status govern the shared rule.",
+      "readingB": "French adds custody and uses a distinct status formulation.",
+      "whatTurnsOnIt": "Transfer eligibility and purpose."
+    },
+    {
+      "question": "Do French “peut exercer [toutes] les attributions” formulations in 672.88(1), 672.89(1) carry mandatory force equivalent to English shall duties?",
+      "readingA": "Mandatory English duty.",
+      "readingB": "Permissive French authority.",
+      "whatTurnsOnIt": "Whether continued performance is obligatory."
+    }
+  ],
+  "priorRunDisagreements": [],
+  "guidanceNotes": [],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ]
+}

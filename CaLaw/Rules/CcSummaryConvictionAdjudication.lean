@@ -17,6 +17,7 @@ def rule_CC_804 : Rule :=
     actor := "Summary conviction court",
     statement := "After hearing the prosecutor, defendant and witnesses and considering the matter, the court must convict the defendant, discharge the defendant under section 730, make an order against the defendant or dismiss the information, as applicable.",
     conditions := ["The court has heard the prosecutor, defendant and witnesses.", "The court has considered the matter."],
+    summaryAdjudicationCond := some .adjudicate,
     overrides := [],
     amounts := [],
     quote := "it shall, after considering the matter, convict the defendant, discharge the defendant under section 730, make an order against the defendant or dismiss the information, as the case may be.",
@@ -30,6 +31,7 @@ def rule_CC_806_1_MINUTE : Rule :=
     actor := "Summary conviction court",
     statement := "The court must make a minute or memorandum of the conviction or order indicating that it dealt with the matter under Part XXVII. The French text expressly specifies that this minute or memorandum is made without charge.",
     conditions := ["A defendant is convicted or an order is made in relation to the defendant."],
+    summaryAdjudicationCond := some .minute,
     overrides := [],
     amounts := [],
     quote := "a minute or memorandum of the conviction or order must be made by the summary conviction court indicating that the matter was dealt with under this Part",
@@ -43,6 +45,7 @@ def rule_CC_806_1_COPY : Rule :=
     actor := "Summary conviction court",
     statement := "The court must draw up the conviction or order in Form 35 or 36, as appropriate, draw up a certified copy, and deliver it to the requester.",
     conditions := ["A defendant is convicted or an order is made in relation to the defendant.", "The defendant, prosecutor or another person requests the record."],
+    summaryAdjudicationCond := some .certifiedConvictionOrOrder,
     overrides := [],
     amounts := [],
     quote := "a conviction or order in Form 35 or 36, as the case may be, and a certified copy of the conviction or order must be drawn up and the certified copy must be delivered to the person making the request.",
@@ -56,6 +59,7 @@ def rule_CC_806_2 : Rule :=
     actor := "Summary conviction court",
     statement := "The court must issue a warrant of committal in Form 21 or 22. Section 528 applies to that warrant.",
     conditions := ["A defendant is convicted or an order is made against the defendant."],
+    summaryAdjudicationCond := some .committalWarrant,
     overrides := [],
     amounts := [],
     quote := "shall issue a warrant of committal in Form 21 or 22, and section 528 applies in respect of a warrant of committal issued under this subsection.",
@@ -69,6 +73,7 @@ def rule_CC_806_3 : Rule :=
     actor := "Parties and courts in any proceeding",
     statement := "A copy of the Form 21 warrant of committal is admissible in evidence in any proceeding if it was signed by a clerk of a court and the copy is certified by that clerk.",
     conditions := ["A clerk of a court signed a Form 21 warrant of committal.", "That clerk certified the copy."],
+    summaryAdjudicationCond := some .admitCertifiedForm21,
     overrides := [],
     amounts := [],
     quote := "a copy of the warrant of committal, certified by the clerk, is admissible in evidence in any proceeding.",
@@ -82,6 +87,7 @@ def rule_CC_807_CAP : Rule :=
     actor := "Person disbursing amounts adjudged payable",
     statement := "The aggregate disbursement to the aggrieved person must not exceed the applicable value of the destroyed or injured property or the amount of the injury done, together with costs, if any.",
     conditions := ["Several persons joined in committing the same offence.", "On conviction each was adjudged to pay an amount to the aggrieved person."],
+    summaryAdjudicationCond := some .disbursementCap,
     overrides := [],
     amounts := [],
     quote := "no more shall be paid to that person than an amount equal to the value of the property destroyed or injured or the amount of the injury done, together with costs, if any",
@@ -95,6 +101,7 @@ def rule_CC_807_RESIDUE : Rule :=
     actor := "Person applying the residue",
     statement := "Any residue of the amount adjudged to be paid must be applied in the manner directed for other penalties imposed by law.",
     conditions := ["Several persons joined in committing the same offence.", "On conviction each was adjudged to pay an amount to the aggrieved person.", "There is a residue of the amount adjudged to be paid."],
+    summaryAdjudicationCond := some .disbursementResidue,
     overrides := [],
     amounts := [],
     quote := "the residue of the amount adjudged to be paid shall be applied in the manner in which other penalties imposed by law are directed to be applied.",
@@ -108,6 +115,7 @@ def rule_CC_808_1_ORDER : Rule :=
     actor := "Summary conviction court",
     statement := "The court may draw up a dismissal order at the defendant's request.",
     conditions := ["The summary conviction court dismisses the information.", "The defendant requests the order."],
+    summaryAdjudicationCond := some .dismissalOrder,
     overrides := [],
     amounts := [],
     quote := "it may, if requested by the defendant, draw up an order of dismissal",
@@ -121,6 +129,7 @@ def rule_CC_808_1_CERTIFIED_COPY : Rule :=
     actor := "Summary conviction court",
     statement := "The court must give the defendant a certified copy of the dismissal order it draws up under subsection 808(1).",
     conditions := ["The court has drawn up a dismissal order under subsection 808(1)."],
+    summaryAdjudicationCond := some .deliverDismissalCopy,
     overrides := [],
     amounts := [],
     quote := "shall give to the defendant a certified copy of the order of dismissal.",
@@ -134,6 +143,7 @@ def rule_CC_808_2 : Rule :=
     actor := "Subsequent proceedings against the defendant",
     statement := "A dismissal order copy certified under subsection 808(1) bars subsequent proceedings against the same defendant for the same cause, without further proof.",
     conditions := ["The dismissal order copy is certified in accordance with subsection 808(1).", "The subsequent proceedings are against the defendant for the same cause."],
+    summaryAdjudicationCond := some .dismissalBar,
     overrides := [],
     amounts := [],
     quote := "is, without further proof, a bar to any subsequent proceedings against the defendant in respect of the same cause.",
@@ -147,6 +157,7 @@ def rule_CC_809_1_a : Rule :=
     actor := "Summary conviction court",
     statement := "The court may in its discretion award reasonable costs not inconsistent with the applicable section 840 fees and order the defendant to pay them to the informant.",
     conditions := ["The court convicts the defendant or makes an order against the defendant.", "The court considers the costs reasonable and not inconsistent with the section 840 fees that may be taken or allowed in proceedings before it."],
+    summaryAdjudicationCond := some .defendantCosts,
     overrides := [],
     amounts := [],
     quote := "to the informant by the defendant, where the summary conviction court convicts or makes an order against the defendant",
@@ -160,6 +171,7 @@ def rule_CC_809_1_b : Rule :=
     actor := "Summary conviction court",
     statement := "The court may in its discretion award reasonable costs not inconsistent with the applicable section 840 fees and order the informant to pay them to the defendant.",
     conditions := ["The summary conviction court dismisses the information.", "The court considers the costs reasonable and not inconsistent with the section 840 fees that may be taken or allowed in proceedings before it."],
+    summaryAdjudicationCond := some .informantCosts,
     overrides := [],
     amounts := [],
     quote := "to the defendant by the informant, where the summary conviction court dismisses an information.",
@@ -173,6 +185,7 @@ def rule_CC_809_2 : Rule :=
     actor := "Summary conviction court",
     statement := "The court must set out an order under subsection 809(1) in the conviction, order or order of dismissal, as applicable.",
     conditions := ["The court made an order under subsection 809(1)."],
+    summaryAdjudicationCond := some .recordCosts,
     overrides := [],
     amounts := [],
     quote := "An order under subsection (1) shall be set out in the conviction, order or order of dismissal, as the case may be.",
@@ -186,6 +199,7 @@ def rule_CC_809_3_DEFAULT : Rule :=
     actor := "Defendant",
     statement := "When a fine, sum of money or both are adjudged payable by the defendant and a default term is imposed, the defendant is liable to serve that term on default. For this subsection, costs awarded against the defendant form part of the adjudged fine or sum.",
     conditions := ["A fine, sum of money or both are adjudged payable by the defendant.", "A term of imprisonment in default of payment is imposed.", "The defendant defaults on payment of the adjudged fine or sum, which includes awarded costs for this subsection."],
+    summaryAdjudicationCond := some .defaultTerm,
     overrides := [],
     amounts := [],
     quote := "the defendant is, in default of payment, liable to serve the term of imprisonment imposed",
@@ -199,6 +213,7 @@ def rule_CC_809_3_DEEMING : Rule :=
     actor := "Subsection 809(3)",
     statement := "For subsection 809(3), costs awarded against the defendant are deemed part of the adjudged fine or sum of money.",
     conditions := ["A fine, sum of money or both are adjudged payable by the defendant.", "A term of imprisonment in default of payment is imposed.", "Costs are awarded against the defendant."],
+    summaryAdjudicationCond := some .costsDeeming,
     overrides := [{ kind := .deeming, target := "costs awarded against the defendant, deemed part of the adjudged fine or sum", targetEncoded := false, words := "shall be deemed to be part of the fine or sum of money adjudged to be paid", note := "Applies solely for subsection 809(3)." }],
     amounts := [],
     quote := "any costs that are awarded against the defendant shall be deemed to be part of the fine or sum of money adjudged to be paid.",
@@ -212,6 +227,7 @@ def rule_CC_809_4 : Rule :=
     actor := "Defendant or informant liable to pay costs",
     statement := "Where no fine or sum of money is adjudged payable by the defendant, the defendant or informant ordered to pay costs is liable to one month of imprisonment on default.",
     conditions := ["No fine or sum of money is adjudged payable by the defendant.", "Costs are awarded against the defendant or the informant.", "The liable person defaults on payment."],
+    summaryAdjudicationCond := some .costsOnlyDefault,
     overrides := [],
     amounts := [("default imprisonment (months)", ⟨1, 1⟩)],
     quote := "the person who is liable to pay them is, in default of payment, liable to imprisonment for one month.",
@@ -255,5 +271,71 @@ theorem golden_cost_tariff_dismissal : "The court considers the costs reasonable
 theorem golden_default_term : "A term of imprisonment in default of payment is imposed." ∈ rule_CC_809_3_DEFAULT.conditions := by decide
 theorem golden_cost_default : "The liable person defaults on payment." ∈ rule_CC_809_4.conditions := by decide
 theorem golden_cost_default_duration : amountEq ((rule_CC_809_4.amounts.find? (fun pair => pair.1 == "default imprisonment (months)")).getD ("", Amount.ofInt 0)).2 ⟨1, 1⟩ = true := by decide
+
+private def applies (r : Rule) (c : SummaryAdjudicationCase) : Bool :=
+  (r.summaryAdjudicationCond.map (SummaryAdjudicationCond.eval c)).getD false
+
+example : applies rule_CC_804
+    { heardProsecutorDefendantAndWitnesses := true, consideredMatter := true } = true := by decide
+example : applies rule_CC_804 { heardProsecutorDefendantAndWitnesses := true } = false := by decide
+
+private def relatedOrder : SummaryAdjudicationCase := { outcome := some .orderInRelationToDefendant }
+
+example : applies rule_CC_806_1_MINUTE relatedOrder = true := by decide
+example : applies rule_CC_806_1_COPY relatedOrder = false := by decide
+example : applies rule_CC_806_1_COPY
+    { relatedOrder with convictionOrOrderRequested := true } = true := by decide
+example : applies rule_CC_806_2 relatedOrder = false := by decide
+example : applies rule_CC_806_2 { outcome := some .orderAgainstDefendant } = true := by decide
+example : applies rule_CC_806_3
+    { courtClerkSignedForm21 := true, sameClerkCertifiedCopy := true } = true := by decide
+example : applies rule_CC_806_3 { courtClerkSignedForm21 := true } = false := by decide
+
+private def joined : SummaryAdjudicationCase :=
+  { joinedInCommittingSameOffence := true, eachAdjudgedOnConvictionToPayAggrievedPerson := true }
+
+example : applies rule_CC_807_CAP joined = true := by decide
+example : applies rule_CC_807_CAP { joined with joinedInCommittingSameOffence := false } = false := by decide
+example : applies rule_CC_807_RESIDUE joined = false := by decide
+example : applies rule_CC_807_RESIDUE { joined with residueRemains := true } = true := by decide
+
+private def dismissed : SummaryAdjudicationCase := { outcome := some .dismissal }
+
+example : applies rule_CC_808_1_ORDER dismissed = false := by decide
+example : applies rule_CC_808_1_ORDER { dismissed with defendantRequestedDismissalOrder := true } = true := by decide
+example : applies rule_CC_808_1_CERTIFIED_COPY dismissed = false := by decide
+example : applies rule_CC_808_1_CERTIFIED_COPY
+    { dismissed with courtDrewUpDismissalOrderUnder808One := true } = true := by decide
+example : applies rule_CC_808_2 { dismissalOrderCopyCertifiedUnder808One := true } = false := by decide
+example : applies rule_CC_808_2
+    { dismissalOrderCopyCertifiedUnder808One := true, laterProceedingAgainstSameDefendantForSameCause := true } = true := by decide
+
+private def costs : SummaryAdjudicationCase :=
+  { outcome := some .conviction, courtConsidersCostsReasonableAndConsistentWith840 := true }
+
+example : applies rule_CC_809_1_a costs = true := by decide
+example : applies rule_CC_809_1_a { costs with outcome := some .dismissal } = false := by decide
+example : applies rule_CC_809_1_b costs = false := by decide
+example : applies rule_CC_809_1_b { costs with outcome := some .dismissal } = true := by decide
+example : applies rule_CC_809_2 { courtMadeCostsOrderUnder809One := true } = true := by decide
+
+private def defaultTerm : SummaryAdjudicationCase :=
+  { fineOrSumAdjudgedPayableByDefendant := some true, imprisonmentTermInDefaultImposed := true }
+
+example : applies rule_CC_809_3_DEFAULT defaultTerm = false := by decide
+example : applies rule_CC_809_3_DEFAULT
+    { defaultTerm with defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts := true } = true := by decide
+example : applies rule_CC_809_3_DEEMING { defaultTerm with costsAwardedAgainst := some .defendant } = true := by decide
+example : applies rule_CC_809_3_DEEMING { defaultTerm with costsAwardedAgainst := some .informant } = false := by decide
+
+private def costsOnlyDefault : SummaryAdjudicationCase :=
+  { fineOrSumAdjudgedPayableByDefendant := some false, costsAwardedAgainst := some .informant
+    costsPayerDefaulted := true }
+
+example : applies rule_CC_809_4 costsOnlyDefault = true := by decide
+example : applies rule_CC_809_4 { costsOnlyDefault with costsAwardedAgainst := some .defendant } = true := by decide
+example : applies rule_CC_809_4 { costsOnlyDefault with fineOrSumAdjudgedPayableByDefendant := none } = false := by decide
+example : applies rule_CC_809_4 { costsOnlyDefault with fineOrSumAdjudgedPayableByDefendant := some true } = false := by decide
+example : rule_CC_809_5.summaryAdjudicationCond = none := by decide
 
 end CaLaw.Rules.CcSummaryConvictionAdjudication
