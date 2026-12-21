@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-oas-7.1-2-deferred-partial-v1",
+  "provision": "Old Age Security Act s. 7.1(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:7.1(2)",
+      "language": "en",
+      "text": "Voluntary deferral — partial monthly pension(2)If a person applies for their pension after they become qualified to receive a partial monthly pension, the amount of that pension, as it is calculated in accordance with subsection 3(3) without regard to subsection 7(5), at the time that they become qualified for that pension, is increased by 0.6% for each month in the period that begins in the month after that time and that ends in the month in which the person’s application is approved.",
+      "sha256": "ee69a86ae37f345ace192df797277d5b3402b8aff76947329a848facbf9e9ec8"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:7.1(2)",
+      "language": "fr",
+      "text": "Report volontaire de la pension — pension partielle(2)Lorsqu’une personne présente une demande de pension après le moment où elle devient admissible à la pension partielle, le montant de cette pension, calculé conformément au paragraphe 3(3), compte non tenu de la majoration prévue au paragraphe 7(5), au moment où elle y devient admissible, est majoré de 0,6 pour cent pour chaque mois de la période commençant le mois suivant ce moment et se terminant le mois où sa demande de pension est agréée.",
+      "sha256": "0f4d4562db71914e4616bfa92ba1dbc57aa56145a4e27841b6702b455e6f7a21"
+    }
+  ],
+  "readings": {
+    "en": "If a person applies after becoming qualified to receive a partial monthly pension, the amount of that pension, as calculated under subsection 3(3) without regard to subsection 7(5) at the time of qualification, is increased by 0.6% for each month in the period from the month after that time to the month in which the application is approved. Formal term: partialAtQualification + months * (6/1000 * partialAtQualification).",
+    "fr": "The French gives the same increase, 'majoré de 0,6 pour cent pour chaque mois de la période', on the amount 'calculé conformément au paragraphe 3(3), compte non tenu de la majoration prévue au paragraphe 7(5), au moment où elle y devient admissible'.",
+    "joint": "Both versions add 0.6% of the partial pension as calculated at qualification for each month of the period. Each month's increase is taken on that calculated amount, so the total is (1000 + 6 * months) thousandths of it."
+  },
+  "assumptions": [
+    "partialAtQualification is supplied as the partial monthly pension calculated under subsection 3(3), without regard to subsection 7(5), at the time the person became qualified, as an exact amount with a positive denominator.",
+    "months is supplied as the whole number of months that count in the period after the subsection 7.1(4) limits are applied."
+  ],
+  "unresolved": [
+    "Counting of the months in the period, including the subsection 7.1(4) limits: no month before July 2013, none after the month the person attains 70, and none in which the pension would not be paid or would be suspended.",
+    "Whether and when the person became qualified, and when the application is approved.",
+    "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction.",
+    "Calculation of the partial pension at qualification under subsection 3(3), including the exclusion of the subsection 7(5) increase."
+  ],
+  "authorities": []
+}

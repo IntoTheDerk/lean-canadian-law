@@ -1,0 +1,1291 @@
+{
+  "block": "cc-alternative-measures-a",
+  "act": "Criminal Code (R.S.C., 1985, c. C-46)",
+  "claimIssue": 1299,
+  "statementHash": "stmt-bb984339 (docs/rules-blocks.json, inherited from parent claim #1221; agent.txt lists stmt-ff626b91)",
+  "layer": "cross-family-judge",
+  "layerNote": "Filed as cross-family-judge because docs/rules-blocks.json on main records the drafter's model family in the existing verifications entries ('OpenAI Codex (gpt-6-luna), same family as drafter'), and this independent blind bilingual run is by Google Gemini (Gemini 4 Hydrogen High runner + isolated Orchestrator (Neon) statutory advisor on hard/borderline calls).",
+  "who": "cross-family lawyer agent (independent blind bilingual judge, Google Gemini — Gemini 4 Hydrogen High runner + isolated Orchestrator (Neon) statutory advisor for hard/borderline calls)",
+  "model": "google/gemini-4-hydrogen",
+  "date": "2026-12-20",
+  "sourceVersion": "Justice Canada Criminal Code (C-46) XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN eng/acts/C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518), FR fra/lois/C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679); lims:pit-date 2026-07-18, lims:lastAmendedDate 2026-07-18, lims:current-date 2026-07-21, enacted-date 2026-06-18 (2026, c. 19, s. 59), inforce-start-date 2026-07-18",
+  "applicabilityPreflight": {
+    "applicableInterval": "[2026-07-18, open) as of pinned consolidation 2026-07-18 (current-to 2026-07-21)",
+    "enactingProvision": "2026, c. 19, s. 59 (enacted 2026-06-18; commencement day = 30th day after royal assent per 2026, c. 19, s. 96, i.e., 2026-07-18)",
+    "repealAndTransition": [
+      "Predecessor alternative-measures provisions Criminal Code ss. 717 to 717.4 repealed by 2026, c. 19, s. 61.",
+      "2026, c. 19, s. 111(1) (RelatedOrNotInForce): An alternative measure used under ss. 717–717.4 before 2026-07-18 is deemed on or after 2026-07-18 to be an alternative measure as defined in s. 715.44.",
+      "2026, c. 19, s. 111(2) (RelatedOrNotInForce): Provisions enacted by s. 59 (Part XXII.2) apply with respect to any matter or proceeding that is ongoing on 2026-07-18."
+    ],
+    "xmlPaths": {
+      "en": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "fr": "src-data/laws-lois-xml/fra/lois/C-46.xml"
+    },
+    "xmlSha256": {
+      "en": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+      "fr": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+    }
+  },
+  "packetPath": "results/cc-alternative-measures-a-rules.json, results/cc-alternative-measures-a-definition-closure.json, src-data/laws-lois-xml/eng/acts/C-46.xml, src-data/laws-lois-xml/fra/lois/C-46.xml, CaLaw/Rules/FoundationsGeneral.lean, CaLaw/Rules/CcAppealsSupremeCourt.lean, docs/error-patterns.md",
+  "scope": "16 of 16 rules, 128 of 128 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass (R. v. Daoust), plus definition closure and transitional applicability verification",
+  "mechanical": [
+    "python3 tools/rules_cc-alternative-measures-a.py: cc-alternative-measures-a: 16 rules, 4 override edges; all quote, override-words and section checks pass",
+    "python3 tools/check_golden.py --committed-only: GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "python3 tools/check_counts.py: COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "python3 tools/accounting.py --rules results/cc-alternative-measures-a-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml: accounting: 16 rules, 0 unaccounted items",
+    "python3 tools/comparators.py --rules results/cc-alternative-measures-a-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml: comparator accounting: 0 formula rules, 0 unaccounted items",
+    "lake env lean CaLaw/Rules/AlternativeMeasuresA.lean: clean exit 0",
+    "grep -rnE '\\b(sorry|native_decide)\\b' CaLaw/ Rules/: CLEAN (none found)",
+    "python3 tools/check_design_rules.py: 112 warning(s), 0 error(s)"
+  ],
+  "summary": {
+    "rulesTotal": 16,
+    "rulesAllOk": 0,
+    "fieldsTotal": 128,
+    "countsByVerdict": {
+      "ok": 98,
+      "wrong": 19,
+      "missing": 6,
+      "contestable": 5
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 15,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 14,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 2,
+        "wrong": 12,
+        "missing": 0,
+        "contestable": 2
+      },
+      "conditions": {
+        "ok": 9,
+        "wrong": 4,
+        "missing": 1,
+        "contestable": 2
+      },
+      "amounts": {
+        "ok": 16,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 16,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 15,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 11,
+        "wrong": 1,
+        "missing": 4,
+        "contestable": 0
+      }
+    },
+    "bilingualSummary": {
+      "agree": 7,
+      "diverge-shared-meaning": 2,
+      "diverge-escalate": 7
+    },
+    "gapCallsTotal": 4,
+    "escalationsTotal": 9
+  },
+  "closureFindings": [
+    {
+      "item": "counsel (avocat, Criminal Code s. 2)",
+      "verdict": "missing",
+      "reason": "Criminal Code s. 2 defines 'counsel' ('avocat') Act-wide, and s. 715.49(d) invokes it ('right to be represented by counsel' / 'droit aux services d’un avocat'), yet it is absent from encodedInBlock, encodedEarlier, and gaps in results/cc-alternative-measures-a-definition-closure.json (only informally touched in otherNamedGaps as 'consent and advice of counsel')."
+    },
+    {
+      "item": "Part XXIII.1 exception (otherNamedGaps)",
+      "verdict": "wrong",
+      "reason": "Stray/erroneous entry: 'Part XXIII.1' does not exist anywhere in C-46.xml (EN or FR) and ss. 715.44–715.52 contain no such reference (Part XXII.2 is followed directly by Part XXIII Sentencing)."
+    },
+    {
+      "item": "offence (gaps -> Criminal Code s. 2)",
+      "verdict": "wrong",
+      "reason": "Criminal Code s. 2 does not define 'offence' ('infraction') in EN or FR; the Code's only definitions of 'offence' are Part-scoped (s. 183 Part VI, s. 715.3 Part XXII.1). It belongs in otherNamedGaps as an undefined term rather than attributed to s. 2."
+    },
+    {
+      "item": "police officer (gaps -> Criminal Code s. 183)",
+      "verdict": "wrong",
+      "reason": "Criminal Code s. 183 is explicitly scoped 'In this Part,' (Part VI) and defines FR 'policier', whereas s. 715.47 in Part XXII.2 uses FR 'agent de police'. Neither s. 183 nor s. 2 defines 'police officer' for Part XXII.2 (s. 2 defines 'peace officer' / 'agent de la paix')."
+    },
+    {
+      "item": "justice (gaps -> Criminal Code s. 2)",
+      "verdict": "wrong",
+      "reason": "False-positive closure entry: s. 2 defines 'justice' ('juge de paix') as a justice of the peace or provincial court judge, whereas ss. 715.44–715.45 use 'justice' only in the ordinary abstract sense ('criminal justice system' / 'système de justice pénale', 'approach to justice' / 'approche relative à la justice')."
+    },
+    {
+      "item": "2026, c. 19, ss. 96 & 111 transitional applicability",
+      "verdict": "missing",
+      "reason": "otherNamedGaps omits the enacted transitional rules in RelatedOrNotInForce: s. 96 sets commencement day at 30 days post-assent (2026-07-18); s. 111(1) deems pre-commencement alternative measures under repealed ss. 717–717.4 to be s. 715.44 alternative measures; s. 111(2) applies s. 59 (Part XXII.2) to any matter or proceeding ongoing on 2026-07-18."
+    }
+  ],
+  "notChecked": [
+    "French version: covered; every scoped provision was read in full in English and French.",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-715-44-ALTMEAS",
+      "provision": "715.44",
+      "bilingualStatus": "agree",
+      "bilingualNote": "EN 'measures other than judicial proceedings under this Act that are applicable in respect of a person who is 18 years of age or older and is alleged to have committed an offence' and FR 'Mesures, à l’exception de procédures judiciaires prévues par la présente loi, qui sont applicables à l’endroit d’une personne de dix-huit ans et plus à qui une infraction est imputée' agree.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches s. 715.44 under docs/rule-shape.md.",
+          "anchor": "The following definitions apply in this Part.",
+          "frAnchor": "Les définitions qui suivent s’appliquent à la présente partie."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' as actor under docs/rule-shape.md.",
+          "anchor": "The following definitions apply in this Part.",
+          "frAnchor": "Les définitions qui suivent s’appliquent à la présente partie."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Omits the section chapeau scope 'The following definitions apply in this Part.' ('Les définitions qui suivent s’appliquent à la présente partie.') — i.e., 'For Part XXII.2' — making a Part-scoped definition appear Act-wide (contrast CC-673-1-A in CcAppealsSupremeCourt.lean).",
+          "anchor": "The following definitions apply in this Part.",
+          "frAnchor": "Les définitions qui suivent s’appliquent à la présente partie."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional lexical definition; age-18+ and alleged-offence elements are part of the definitional statement.",
+          "anchor": "alternative measures means measures other than judicial proceedings under this Act that are applicable in respect of a person who is 18 years of age or older and is alleged to have committed an offence.",
+          "frAnchor": "mesures de rechange Mesures, à l’exception de procédures judiciaires prévues par la présente loi, qui sont applicables à l’endroit d’une personne de dix-huit ans et plus à qui une infraction est imputée."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule without a typed formula; age 18 threshold properly lives in statement under docs/rule-shape.md.",
+          "anchor": "18 years of age or older",
+          "frAnchor": "de dix-huit ans et plus"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No quantitative formula in s. 715.44; 'none' is appropriate.",
+          "anchor": "alternative measures means measures other than judicial proceedings under this Act",
+          "frAnchor": "mesures de rechange Mesures, à l’exception de procédures judiciaires prévues par la présente loi"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 715.44 states no override edges ('other than judicial proceedings' is a definitional exclusion; 2026, c. 19, s. 111(1) deeming is in the amending Act).",
+          "anchor": "measures other than judicial proceedings under this Act",
+          "frAnchor": "Mesures, à l’exception de procédures judiciaires prévues par la présente loi"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON; Step 6 contrary-intention check notes 'who is 18 years of age or older' ('de dix-huit ans et plus') restricts 'person' here to a natural person (unlike CC-2-PERSON's inclusion of Her Majesty and organizations); 'offence' is undefined in s. 2 and 'Act' (s. 2) is outside block dependencies.",
+          "anchor": "applicable in respect of a person who is 18 years of age or older and is alleged to have committed an offence.",
+          "frAnchor": "applicables à l’endroit d’une personne de dix-huit ans et plus à qui une infraction est imputée."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Transitional deeming under 2026, c. 19, s. 111(1) deeming pre-commencement ss. 717–717.4 alternative measures to be s. 715.44 alternative measures on or after 2026-07-18, and s. 111(2) application to ongoing matters/proceedings.",
+          "whereItLives": "C-46.xml RelatedOrNotInForce (2026, c. 19, ss. 96, 111)",
+          "whichRuleFieldsItLimits": "statement, conditions (temporal and transitional scope)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-44-RJ",
+      "provision": "715.44",
+      "bilingualStatus": "agree",
+      "bilingualNote": "EN 'in respect of the criminal justice system, means an approach to justice that seeks to repair the harm caused by an offence to individuals and their relationships' and FR 'À l’égard du système de justice pénale, approche relative à la justice qui vise la réparation du tort causé par une infraction aux individus et à leurs relations' agree.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches s. 715.44 under docs/rule-shape.md.",
+          "anchor": "in respect of the criminal justice system, means an approach to justice that seeks to repair the harm caused by an offence to individuals and their relationships.",
+          "frAnchor": "À l’égard du système de justice pénale, approche relative à la justice qui vise la réparation du tort causé par une infraction aux individus et à leurs relations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' as actor.",
+          "anchor": "The following definitions apply in this Part.",
+          "frAnchor": "Les définitions qui suivent s’appliquent à la présente partie."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Omits the chapeau scope 'The following definitions apply in this Part.' ('For Part XXII.2'), presenting a Part-scoped definition as Act-wide.",
+          "anchor": "The following definitions apply in this Part.",
+          "frAnchor": "Les définitions qui suivent s’appliquent à la présente partie."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional lexical definition; 'in respect of the criminal justice system' is preserved in statement.",
+          "anchor": "in respect of the criminal justice system, means an approach to justice",
+          "frAnchor": "À l’égard du système de justice pénale, approche relative à la justice"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "in respect of the criminal justice system, means an approach to justice that seeks to repair the harm caused by an offence to individuals and their relationships.",
+          "frAnchor": "À l’égard du système de justice pénale, approche relative à la justice qui vise la réparation du tort causé par une infraction aux individus et à leurs relations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "in respect of the criminal justice system, means an approach to justice that seeks to repair the harm caused by an offence to individuals and their relationships.",
+          "frAnchor": "À l’égard du système de justice pénale, approche relative à la justice qui vise la réparation du tort causé par une infraction aux individus et à leurs relations."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in provision.",
+          "anchor": "in respect of the criminal justice system, means an approach to justice that seeks to repair the harm caused by an offence to individuals and their relationships.",
+          "frAnchor": "À l’égard du système de justice pénale, approche relative à la justice qui vise la réparation du tort causé par une infraction aux individus et à leurs relations."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms from dependencies used; Step 6 contrary-intention check confirms 'justice' in 'criminal justice system' / 'approach to justice' (FR 'système de justice pénale' / 'approche relative à la justice') is ordinary-sense justice, not s. 2 'justice' ('juge de paix').",
+          "anchor": "in respect of the criminal justice system, means an approach to justice",
+          "frAnchor": "À l’égard du système de justice pénale, approche relative à la justice"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-44-RJP",
+      "provision": "715.44",
+      "bilingualStatus": "agree",
+      "bilingualNote": "EN and FR definitions of 'restorative justice process' / 'processus de justice réparatrice' match across participants, direct/indirect communication, subject matter, and purpose.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches s. 715.44 under docs/rule-shape.md.",
+          "anchor": "restorative justice process means a process that provides an opportunity for a person alleged to have committed an offence, an offender, a victim or members of a community, as the case may be, to communicate, directly or indirectly, about the causes, circumstances and impacts of an offence or alleged offence in order to seek a resolution to repair the harm caused.",
+          "frAnchor": "processus de justice réparatrice Processus qui offre à la personne à qui est imputée une infraction, au contrevenant, à la victime ou aux membres de la collectivité, selon le cas, l’occasion de communiquer, directement ou indirectement, au sujet des causes, des circonstances et des répercussions de l’infraction ou de la prétendue infraction afin d’obtenir une résolution ayant pour but de réparer le tort causé."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' as actor.",
+          "anchor": "The following definitions apply in this Part.",
+          "frAnchor": "Les définitions qui suivent s’appliquent à la présente partie."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Omits the chapeau scope 'The following definitions apply in this Part.' ('For Part XXII.2'), presenting a Part-scoped definition as Act-wide.",
+          "anchor": "The following definitions apply in this Part.",
+          "frAnchor": "Les définitions qui suivent s’appliquent à la présente partie."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional lexical definition; all definitional elements appear in statement.",
+          "anchor": "restorative justice process means a process that provides an opportunity for a person alleged to have committed an offence, an offender, a victim or members of a community, as the case may be",
+          "frAnchor": "processus de justice réparatrice Processus qui offre à la personne à qui est imputée une infraction, au contrevenant, à la victime ou aux membres de la collectivité, selon le cas"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "restorative justice process means a process",
+          "frAnchor": "processus de justice réparatrice Processus"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "restorative justice process means a process",
+          "frAnchor": "processus de justice réparatrice Processus"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in provision.",
+          "anchor": "restorative justice process means a process",
+          "frAnchor": "processus de justice réparatrice Processus"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-2-VICTIM; 'offender' (s. 2) is documented as a gap under this block's Dec 16 dependency set (CC-2-OFFENDER was published later on Dec 18 in cc-jury-prior-convictions-jurisdiction), and 'community' is in otherNamedGaps.",
+          "anchor": "a person alleged to have committed an offence, an offender, a victim or members of a community",
+          "frAnchor": "à la personne à qui est imputée une infraction, au contrevenant, à la victime ou aux membres de la collectivité"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of 'offender' (Criminal Code s. 2; not in this block's Dec 16 dependencies) and 'community' (undefined).",
+          "whereItLives": "Criminal Code s. 2 (CC-2-OFFENDER outside dependsOn)",
+          "whichRuleFieldsItLimits": "defLinks, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-45-1",
+      "provision": "715.45",
+      "bilingualStatus": "agree",
+      "bilingualNote": "EN 'including by' and FR 'notamment par les moyens suivants' agree as non-exhaustive; FR (e) 'prévenir des torts additionnels et d’autres démêlés avec le système de justice pénale' matches EN 'preventing further harm and involvement in the criminal justice system'.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches purpose statements under docs/rule-shape.md.",
+          "anchor": "The purpose of this Part is to contribute to the respect for the law and the maintenance of a just, peaceful and safe society, including by",
+          "frAnchor": "L’objectif de la présente partie est de contribuer au respect de la loi et au maintien d’une société juste, paisible et sûre, notamment par les moyens suivants :"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Purpose statements encoded as 'definition' carry 'the Act' as actor under docs/rule-shape.md.",
+          "anchor": "The purpose of this Part is to contribute to the respect for the law",
+          "frAnchor": "L’objectif de la présente partie est de contribuer au respect de la loi"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Replaces non-exhaustive 'including by' ('notamment par les moyens suivants') with closed 'through', turning an illustrative list into an exhaustive one; omits 'or alleged offence' ('ou de la prétendue infraction') in (a)-(b) and drops the statutory subjects 'a person alleged to have committed an offence or an offender' from (a) and (d) (Pattern 30).",
+          "anchor": "including by (a) holding a person alleged to have committed an offence or an offender accountable in respect of the offence or alleged offence; (b) promoting a sense of responsibility for the offence or alleged offence and acknowledging the harm caused to the victim and the community; (c) repairing the harm caused to the victim and the community; (d) promoting the rehabilitation and reintegration of the person alleged to have committed an offence or the offender; and (e) preventing further harm and involvement in the criminal justice system.",
+          "frAnchor": "notamment par les moyens suivants : a) tenir la personne à qui est imputée une infraction ou le contrevenant responsable de l’infraction ou de la prétendue infraction; b) susciter la conscience de la responsabilité à l’égard de l’infraction ou de la prétendue infraction et la reconnaissance du tort causé à la victime et à la collectivité; c) réparer le tort causé à ceux-ci; d) favoriser la réadaptation et la réinsertion sociale de la personne à qui est imputée une infraction ou du contrevenant; e) prévenir des torts additionnels et d’autres démêlés avec le système de justice pénale."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional purpose provision.",
+          "anchor": "The purpose of this Part is to contribute to the respect for the law and the maintenance of a just, peaceful and safe society",
+          "frAnchor": "L’objectif de la présente partie est de contribuer au respect de la loi et au maintien d’une société juste, paisible et sûre"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "The purpose of this Part is",
+          "frAnchor": "L’objectif de la présente partie est"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "The purpose of this Part is",
+          "frAnchor": "L’objectif de la présente partie est"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 715.45.",
+          "anchor": "The purpose of this Part is",
+          "frAnchor": "L’objectif de la présente partie est"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-2-VICTIM; 'offender' is a documented gap in this block's dependency closure, and 'justice' in 'criminal justice system' is ordinary sense.",
+          "anchor": "a person alleged to have committed an offence or an offender accountable in respect of the offence or alleged offence; (b) promoting a sense of responsibility for the offence or alleged offence and acknowledging the harm caused to the victim and the community",
+          "frAnchor": "la personne à qui est imputée une infraction ou le contrevenant responsable de l’infraction ou de la prétendue infraction; b) susciter la conscience de la responsabilité à l’égard de l’infraction ou de la prétendue infraction et la reconnaissance du tort causé à la victime et à la collectivité"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-46-1",
+      "provision": "715.46",
+      "bilingualStatus": "agree",
+      "bilingualNote": "EN and FR agree across paragraphs (a)–(d); minor phrasing difference in (b) between EN 'circumstances underlying' and FR 'causes sous-jacentes' shares the same functional core.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches principle statements under docs/rule-shape.md.",
+          "anchor": "The following principles apply to this Part:",
+          "frAnchor": "Les principes ci-après s’appliquent à la présente partie :"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Principle statements encoded as 'definition' carry 'the Act' as actor.",
+          "anchor": "The following principles apply to this Part:",
+          "frAnchor": "Les principes ci-après s’appliquent à la présente partie :"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Compresses (a)–(c) into topic nouns ('The Part's principles concern...'), reducing (c)'s normative rule ('crime has a harmful impact on victims and on society and measures that are taken under this Part should take into consideration their interests') to bare 'victims' and society's interests' and omitting 'effective' and 'the offence or alleged offence' in (b) (Pattern 89).",
+          "anchor": "(b) measures that are taken under this Part allow for effective and timely intervention focused on addressing the circumstances underlying the offence or alleged offence; (c) crime has a harmful impact on victims and on society and measures that are taken under this Part should take into consideration their interests; and",
+          "frAnchor": "b) les mesures prises en application de la présente partie permettent l’intervention efficace et en temps utile dans le but de s’attaquer aux causes sous-jacentes de l’infraction ou de la prétendue infraction; c) la criminalité a des répercussions préjudiciables sur les victimes et la société et les mesures prises en application de la présente partie devraient tenir compte des intérêts de celles-ci;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional principles provision.",
+          "anchor": "The following principles apply to this Part:",
+          "frAnchor": "Les principes ci-après s’appliquent à la présente partie :"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "The following principles apply to this Part:",
+          "frAnchor": "Les principes ci-après s’appliquent à la présente partie :"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "The following principles apply to this Part:",
+          "frAnchor": "Les principes ci-après s’appliquent à la présente partie :"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 715.46.",
+          "anchor": "The following principles apply to this Part:",
+          "frAnchor": "Les principes ci-après s’appliquent à la présente partie :"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-2-VICTIM; 'offender' is a documented gap in this block's closure, and 'Aboriginal persons' / 'Black persons' are in otherNamedGaps.",
+          "anchor": "the personal circumstances and characteristics of the person alleged to have committed the offence or of the offender and of the victim, as the case may be, with particular attention to the needs of Aboriginal persons and Black persons.",
+          "frAnchor": "la situation et des caractéristiques personnelles de la personne à qui l’infraction est imputée ou du contrevenant et de la victime, selon le cas, en portant une attention particulière aux besoins des personnes autochtones et des personnes noires."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-47-1",
+      "provision": "715.47(1)",
+      "bilingualStatus": "diverge-escalate",
+      "bilingualNote": "Material divergence under R. v. Daoust: EN says 'A police officer must ... consider, instead of proceeding with the laying of an information ... (a) ... (b) ... or (c) ...' (duty to consider options), whereas FR says 'L’agent de police décide ... plutôt que de déposer une dénonciation ... : a) soit ... b) soit ... c) soit ...' (mandatory present indicative directing a decision among (a)–(c) rather than laying an information).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches both EN 'must ... consider' and FR mandatory present indicative 'décide'.",
+          "anchor": "A police officer must, if it is appropriate in the circumstances and does not pose a risk to the safety of the public",
+          "frAnchor": "L’agent de police décide, s’il est approprié dans les circonstances de le faire et que cela ne présente pas de risque pour la sécurité du public"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a police officer' matches EN 'A police officer' and FR 'L’agent de police'.",
+          "anchor": "A police officer must",
+          "frAnchor": "L’agent de police décide"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Silently encodes only EN 'must ... consider' without recording the material FR divergence 'décide ... : a) soit ... b) soit ... c) soit ...' or the R. v. Daoust shared-meaning question in the rule record (Patterns 25 & 76); also drops 'against the person alleged to have committed the offence' from the 'instead of proceeding' clause.",
+          "anchor": "consider, instead of proceeding with the laying of an information against the person alleged to have committed the offence, (a) taking no further action; (b) issuing a warning to the person; or (c) with the consent of the person, referring them to a program or to an agency or another service provider in the community that may assist them or, if authorized to do so, to an alternative measure.",
+          "frAnchor": "L’agent de police décide, s’il est approprié dans les circonstances de le faire et que cela ne présente pas de risque pour la sécurité du public, compte tenu de l’intérêt de la victime, de la société et de la personne à qui est imputée une infraction et compte tenu de l’objectif et des principes énoncés aux articles 715.45 et 715.46, plutôt que de déposer une dénonciation contre la personne à qui est imputée l’infraction : a) soit de ne prendre aucune mesure; b) soit de lui donner un avertissement; c) soit de la renvoyer, si elle y consent, à un programme ou un organisme ou un autre fournisseur de services dans la collectivité susceptibles de l’aider ou, s’il y est autorisé, à des mesures de rechange."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Captures the chapeau 'if' gate ('appropriate in the circumstances and does not pose a risk to the safety of the public'), but omits the procedural posture ('instead of proceeding with the laying of an information against the person alleged to have committed the offence') and para. (c)-specific gates ('with the consent of the person' and 'if authorized to do so' for alternative-measure referral, Pattern 50).",
+          "anchor": "if it is appropriate in the circumstances and does not pose a risk to the safety of the public",
+          "frAnchor": "s’il est approprié dans les circonstances de le faire et que cela ne présente pas de risque pour la sécurité du public"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "A police officer must",
+          "frAnchor": "L’agent de police décide"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "A police officer must",
+          "frAnchor": "L’agent de police décide"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 715.47(1).",
+          "anchor": "A police officer must",
+          "frAnchor": "L’agent de police décide"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-715-44-ALTMEAS, CC-2-PERSON, and CC-2-VICTIM; 'police officer' ('agent de police') has no Part XXII.2 or s. 2 definition (note closure JSON misattributes it to Part VI s. 183 'policier').",
+          "anchor": "the interests of the victim, of society and of the person alleged to have committed an offence",
+          "frAnchor": "de l’intérêt de la victime, de la société et de la personne à qui est imputée une infraction"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Program authorization/designation rules for 'if authorized to do so' alternative-measure referrals and undefined 'police officer' ('agent de police') in Part XXII.2.",
+          "whereItLives": "Provincial/Attorney General program authorizations; Criminal Code s. 715.47(1)",
+          "whichRuleFieldsItLimits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does s. 715.47(1) impose only a duty to consider non-charge options before laying an information, or a mandatory duty to decide upon one of (a)–(c) instead of laying an information when appropriate and safe?",
+          "readingA": "English 'must ... consider, instead of proceeding with the laying of an information' imposes a deliberative duty to consider (a)–(c), leaving discretion to lay an information after consideration (supported by s. 715.52(2) and s. 715.47(2) 'failure ... to consider the options').",
+          "readingB": "French 'L’agent de police décide ... plutôt que de déposer une dénonciation ... : a) soit ... b) soit ... c) soit ...' uses the mandatory present indicative to require selecting one of (a)–(c) rather than laying an information whenever appropriate and without public-safety risk.",
+          "whatTurnsOnIt": "Whether a police officer who considers (a)–(c) and still lays an information violates s. 715.47(1) (even though s. 715.47(2) saves the charge's validity)."
+        },
+        {
+          "question": "Should CC-715-47-1.conditions include the pre-information procedural posture and para. (c)-specific consent/authorization prerequisites?",
+          "readingA": "Keep conditions limited to the rule-wide 'if' gate so para. (c)-only gates do not falsely appear rule-wide.",
+          "readingB": "Include the triggering pre-information posture and conditional branch-scoped prerequisites ('For para. (c) referral: with the person's consent...') under Pattern 50.",
+          "whatTurnsOnIt": "Completeness of structured preconditions for triggering the duty and executing para. (c)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-47-2",
+      "provision": "715.47(2)",
+      "bilingualStatus": "diverge-escalate",
+      "bilingualNote": "EN saves 'The failure of a police officer to consider the options set out in subsection (1)', whereas FR saves the materially broader 'Le fait pour l’agent de police de ne pas se conformer au paragraphe (1)' (any failure to comply with subs. (1), not only failing to consider options).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'saving' matches preservation of charge validity under docs/rule-shape.md.",
+          "anchor": "The failure of a police officer to consider the options set out in subsection (1) does not invalidate any subsequent charges against the person for the offence.",
+          "frAnchor": "Le fait pour l’agent de police de ne pas se conformer au paragraphe (1) n’a pas pour effet d’invalider les accusations portées ultérieurement contre la personne pour l’infraction en cause."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches sibling saving rules in this block.",
+          "anchor": "does not invalidate any subsequent charges against the person for the offence.",
+          "frAnchor": "n’a pas pour effet d’invalider les accusations portées ultérieurement contre la personne pour l’infraction en cause."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Silently encodes only EN 'Failure by a police officer to consider subsection (1) options' while omitting the broader FR 'Le fait pour l’agent de police de ne pas se conformer au paragraphe (1)' (absent even from definition-closure.json), drops 'against the person', and narrows 'any subsequent charges' to 'a subsequent charge' (Patterns 25 & 76).",
+          "anchor": "The failure of a police officer to consider the options set out in subsection (1) does not invalidate any subsequent charges against the person for the offence.",
+          "frAnchor": "Le fait pour l’agent de police de ne pas se conformer au paragraphe (1) n’a pas pour effet d’invalider les accusations portées ultérieurement contre la personne pour l’infraction en cause."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Saving rule; triggering non-compliance is stated in statement.",
+          "anchor": "The failure of a police officer to consider the options set out in subsection (1) does not invalidate",
+          "frAnchor": "Le fait pour l’agent de police de ne pas se conformer au paragraphe (1) n’a pas pour effet d’invalider"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "does not invalidate any subsequent charges",
+          "frAnchor": "n’a pas pour effet d’invalider les accusations"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "does not invalidate any subsequent charges",
+          "frAnchor": "n’a pas pour effet d’invalider les accusations"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge targeting 'any subsequent charges against the person for the offence' (targetEncoded: false) with verbatim words matching docs/rule-shape.md.",
+          "anchor": "The failure of a police officer to consider the options set out in subsection (1) does not invalidate",
+          "frAnchor": "Le fait pour l’agent de police de ne pas se conformer au paragraphe (1) n’a pas pour effet d’invalider"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text explicitly uses 'the person' ('contre la personne'), yet defLinks is empty, omitting CC-2-PERSON (encoded in CcAppealsSupremeCourt.lean and linked on CC-715-47-1; Pattern 18).",
+          "anchor": "against the person for the offence.",
+          "frAnchor": "contre la personne pour l’infraction en cause."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 715.47(2) save subsequent charges only from failure to consider s. 715.47(1) options (EN) or from any non-compliance with s. 715.47(1) (FR)?",
+          "readingA": "English 'failure ... to consider the options set out in subsection (1)' limits the saving to failure to consider.",
+          "readingB": "French 'de ne pas se conformer au paragraphe (1)' covers any non-compliance with subsection (1), including failing to weigh victim/society interests, principles, or to divert.",
+          "whatTurnsOnIt": "Whether non-consideration defects other than pure failure to consider (e.g., failing to take victim interests into account) could be argued to affect validity."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-48-1",
+      "provision": "715.48(1)",
+      "bilingualStatus": "diverge-escalate",
+      "bilingualNote": "Two material divergences under R. v. Daoust: (1) EN 'must ... consider' vs FR 'décide ... : a) soit ... b) soit ...'; and (2) EN temporal 'before commencing or continuing judicial proceedings' vs FR substitutionary 'plutôt que d’engager ou de continuer des poursuites' ('instead of').",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches both EN 'must ... consider' and FR mandatory present indicative 'décide'.",
+          "anchor": "A prosecutor must, if it is appropriate in the circumstances and does not pose a risk to the safety of the public",
+          "frAnchor": "Le poursuivant décide, s’il est approprié dans les circonstances de le faire et que cela ne présente pas de risque pour la sécurité du public"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a prosecutor' matches EN 'A prosecutor' and FR 'Le poursuivant'.",
+          "anchor": "A prosecutor must",
+          "frAnchor": "Le poursuivant décide"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Silently encodes only EN 'must ... consider, before commencing or continuing judicial proceedings' while omitting both FR divergences ('décide ... : a) soit ... b) soit ...' and 'plutôt que d’engager ou de continuer des poursuites', the second of which is omitted even from definition-closure.json; Patterns 25 & 76); also drops 'against the person alleged to have committed the offence' in the commencing/continuing clause.",
+          "anchor": "consider, before commencing or continuing judicial proceedings against the person alleged to have committed the offence, (a) issuing a warning to the person; or (b) with the consent of the person, referring them to a program or to an agency or another service provider in the community that may assist them or to an alternative measure.",
+          "frAnchor": "Le poursuivant décide, s’il est approprié dans les circonstances de le faire et que cela ne présente pas de risque pour la sécurité du public, compte tenu de l’intérêt de la victime, de la société et de la personne à qui est imputée une infraction et compte tenu de l’objectif et des principes énoncés aux articles 715.45 et 715.46, plutôt que d’engager ou de continuer des poursuites contre la personne à qui est imputée l’infraction : a) soit de lui donner un avertissement; b) soit de la renvoyer, si elle y consent, à un programme ou un organisme ou un autre fournisseur de services dans la collectivité susceptibles de l’aider ou à des mesures de rechange."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Captures the chapeau 'if' gate ('appropriate in the circumstances and does not pose a risk to the safety of the public'), but omits the temporal/procedural trigger ('before commencing or continuing judicial proceedings' / 'plutôt que d’engager ou de continuer des poursuites') and para. (b)'s 'with the consent of the person' (Pattern 50).",
+          "anchor": "if it is appropriate in the circumstances and does not pose a risk to the safety of the public",
+          "frAnchor": "s’il est approprié dans les circonstances de le faire et que cela ne présente pas de risque pour la sécurité du public"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "A prosecutor must",
+          "frAnchor": "Le poursuivant décide"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "A prosecutor must",
+          "frAnchor": "Le poursuivant décide"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 715.48(1).",
+          "anchor": "A prosecutor must",
+          "frAnchor": "Le poursuivant décide"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-715-44-ALTMEAS, CC-2-PERSON, CC-2-PROSECUTOR, and CC-2-VICTIM.",
+          "anchor": "A prosecutor must, if it is appropriate in the circumstances and does not pose a risk to the safety of the public, while taking into account the interests of the victim, of society and of the person alleged to have committed an offence",
+          "frAnchor": "Le poursuivant décide, s’il est approprié dans les circonstances de le faire et que cela ne présente pas de risque pour la sécurité du public, compte tenu de l’intérêt de la victime, de la société et de la personne à qui est imputée une infraction"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, how do EN 'must ... consider, before commencing or continuing judicial proceedings' and FR 'décide ... plutôt que d’engager ou de continuer des poursuites ... : a) soit ... b) soit ...' reconcile?",
+          "readingA": "EN requires considering (a)–(b) temporally before commencing or continuing proceedings, leaving discretion to prosecute afterward.",
+          "readingB": "FR requires deciding among (a)–(b) instead of ('plutôt que') commencing or continuing prosecutions whenever appropriate and safe.",
+          "whatTurnsOnIt": "Scope of prosecutorial duty and timing ('before' vs 'instead of') when deciding whether to divert."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-48-2",
+      "provision": "715.48(2)",
+      "bilingualStatus": "diverge-escalate",
+      "bilingualNote": "EN saves 'The failure of a prosecutor to consider the options set out in subsection (1)', whereas FR saves the materially broader 'Le fait pour le poursuivant de ne pas se conformer au paragraphe (1)' (any failure to comply with subs. (1)).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'saving' matches preservation of proceeding validity under docs/rule-shape.md.",
+          "anchor": "The failure of a prosecutor to consider the options set out in subsection (1) does not invalidate any proceedings against the person for the offence.",
+          "frAnchor": "Le fait pour le poursuivant de ne pas se conformer au paragraphe (1) n’a pas pour effet d’invalider les poursuites contre la personne pour l’infraction en cause."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches sibling saving rules in this block.",
+          "anchor": "does not invalidate any proceedings against the person for the offence.",
+          "frAnchor": "n’a pas pour effet d’invalider les poursuites contre la personne pour l’infraction en cause."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Silently encodes only EN 'Failure by a prosecutor to consider subsection (1) options' while omitting the broader FR 'Le fait pour le poursuivant de ne pas se conformer au paragraphe (1)' (absent even from definition-closure.json), and drops 'against the person' ('contre la personne') (Patterns 25 & 76).",
+          "anchor": "The failure of a prosecutor to consider the options set out in subsection (1) does not invalidate any proceedings against the person for the offence.",
+          "frAnchor": "Le fait pour le poursuivant de ne pas se conformer au paragraphe (1) n’a pas pour effet d’invalider les poursuites contre la personne pour l’infraction en cause."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Saving rule; triggering non-compliance is stated in statement.",
+          "anchor": "The failure of a prosecutor to consider the options set out in subsection (1) does not invalidate",
+          "frAnchor": "Le fait pour le poursuivant de ne pas se conformer au paragraphe (1) n’a pas pour effet d’invalider"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "does not invalidate any proceedings",
+          "frAnchor": "n’a pas pour effet d’invalider les poursuites"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "does not invalidate any proceedings",
+          "frAnchor": "n’a pas pour effet d’invalider les poursuites"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge targeting 'any proceedings against the person for the offence' (targetEncoded: false) with verbatim words matching docs/rule-shape.md.",
+          "anchor": "The failure of a prosecutor to consider the options set out in subsection (1) does not invalidate",
+          "frAnchor": "Le fait pour le poursuivant de ne pas se conformer au paragraphe (1) n’a pas pour effet d’invalider"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text explicitly uses both 'a prosecutor' ('le poursuivant') and 'the person' ('contre la personne'), yet defLinks is empty, omitting both CC-2-PROSECUTOR and CC-2-PERSON (Pattern 18).",
+          "anchor": "The failure of a prosecutor to consider the options set out in subsection (1) does not invalidate any proceedings against the person for the offence.",
+          "frAnchor": "Le fait pour le poursuivant de ne pas se conformer au paragraphe (1) n’a pas pour effet d’invalider les poursuites contre la personne pour l’infraction en cause."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-49-1",
+      "provision": "715.49",
+      "bilingualStatus": "diverge-escalate",
+      "bilingualNote": "Material divergence in (c) and (d): EN (c) requires 'fully and freely consents to participate in it' (and (d) 'before consenting to participate'), whereas FR (c) requires 'a librement manifesté sa ferme volonté d’y participer' (freely manifested firm intention to participate) and FR (d) 'avant de manifester sa volonté de participer'.",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as 'applicationGate' ('fixes when another rule applies'), whereas s. 715.49 names no other provision whose application it gates and instead directly authorizes/permits the use of alternative measures subject to conditions (a)–(g): EN 'Alternative measures may be used ... if the following conditions are met:', FR 'Le recours à des mesures de rechange ... peut se faire si les conditions suivantes sont réunies :'. Under docs/rule-shape.md and Pattern 82, it is a 'permission' (paired with s. 715.5's 'prohibition').",
+          "anchor": "Alternative measures may be used in respect of a person alleged to have committed an offence if the following conditions are met:",
+          "frAnchor": "Le recours à des mesures de rechange à l’endroit d’une personne à qui une infraction est imputée peut se faire si les conditions suivantes sont réunies :"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a person considering use of an alternative measure' accords with para. (b) 'the person who is considering whether to use the alternative measure' and the passive chapeau.",
+          "anchor": "the person who is considering whether to use the alternative measure",
+          "frAnchor": "la personne qui envisage de recourir à ces mesures"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Inserts 'only if' where EN says 'may be used ... if' and FR says 'peut se faire si', tightening permissive statutory wording into an exclusive gate, and omits 'in respect of a person alleged to have committed an offence'.",
+          "anchor": "Alternative measures may be used in respect of a person alleged to have committed an offence if the following conditions are met:",
+          "frAnchor": "Le recours à des mesures de rechange à l’endroit d’une personne à qui une infraction est imputée peut se faire si les conditions suivantes sont réunies :"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Conditions[2] (715.49(c)) omits 'having been informed of the alternative measure' and 'to participate in it' and silently encodes only EN 'fully and freely consents' without FR 'a librement manifesté sa ferme volonté d’y participer' (Patterns 25, 76); conditions[4] (715.49(e)) drops 'that forms the basis of the offence' ('à l’origine de l’infraction'), detaching responsibility from the alleged offence (Patterns 24, 89); also compresses qualifiers in conditions[0], [3], [5], [6] and omits 'a person alleged to have committed an offence'.",
+          "anchor": "(c) the person alleged to have committed the offence, having been informed of the alternative measure, fully and freely consents to participate in it; (d) the person alleged to have committed the offence has, before consenting to participate in the alternative measure, been advised of the right to be represented by counsel; (e) the person alleged to have committed the offence accepts responsibility for the act or omission that forms the basis of the offence;",
+          "frAnchor": "c) la personne à qui l’infraction est imputée est informée de ces mesures et a librement manifesté sa ferme volonté d’y participer; d) la personne à qui l’infraction est imputée, avant de manifester sa volonté de participer à la mesure, a été avisée de son droit aux services d’un avocat; e) la personne à qui l’infraction est imputée se reconnaît responsable de l’acte ou de l’omission à l’origine de l’infraction;"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "if the following conditions are met:",
+          "frAnchor": "si les conditions suivantes sont réunies :"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "if the following conditions are met:",
+          "frAnchor": "si les conditions suivantes sont réunies :"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 715.49 states no override edges and names no other provision (consistent with 'permission'; would conflict only with 'applicationGate').",
+          "anchor": "Alternative measures may be used in respect of a person alleged to have committed an offence if the following conditions are met:",
+          "frAnchor": "Le recours à des mesures de rechange à l’endroit d’une personne à qui une infraction est imputée peut se faire si les conditions suivantes sont réunies :"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Paragraph (d) invokes 'counsel' ('avocat'), an Act-wide defined term in Criminal Code s. 2, which is neither linked in defLinks nor listed in definition-closure.json gaps (Pattern 18).",
+          "anchor": "been advised of the right to be represented by counsel;",
+          "frAnchor": "a été avisée de son droit aux services d’un avocat;"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of 'counsel' ('avocat'), omitted from definition-closure.json gaps; plus provincial/Attorney General program authorization instruments under para. (a).",
+          "whereItLives": "Criminal Code s. 2 (CC-2-COUNSEL published later in cc-jury-qualifications-empanelling on Dec 17); provincial LGIC designations and AG delegations",
+          "whichRuleFieldsItLimits": "defLinks, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 715.49 statement properly use 'only if' (exclusive authorization condition) vs enacted 'may be used ... if' ('peut se faire si')?",
+          "readingA": "Read in context with s. 715.5, s. 715.49's enumerated list states the mandatory statutory conditions for lawful use ('only if').",
+          "readingB": "The enacted text uses permissive 'may be used ... if' ('peut se faire si') without 'only', and encoding 'only if' silently hardens the text.",
+          "whatTurnsOnIt": "Whether statement accurately reflects permissive vs exclusive statutory phrasing."
+        },
+        {
+          "question": "Under R. v. Daoust, what is the shared meaning of s. 715.49(c)–(d) between EN 'fully and freely consents' and FR 'a librement manifesté sa ferme volonté d’y participer'?",
+          "readingA": "EN requires full and free internal consent.",
+          "readingB": "FR requires an overt, freely manifested firm intention ('ferme volonté') to participate, which may require clearer outward expression.",
+          "whatTurnsOnIt": "Evidentiary threshold for valid consent/manifestation of intention under para. (c)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-5-1",
+      "provision": "715.5",
+      "bilingualStatus": "diverge-shared-meaning",
+      "bilingualNote": "Minor difference in (a): EN 'denies participation or involvement in the commission of the offence' vs FR 'a nié toute participation à la perpétration de l’infraction' ('has denied any participation'); shared meaning bars alternative measures when the person denies involvement in the commission of the offence.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' matches EN 'must not be used' and FR 'On ne peut avoir recours'.",
+          "anchor": "Alternative measures must not be used in respect of a person who",
+          "frAnchor": "On ne peut avoir recours à des mesures de rechange à l’égard d’une personne dans les cas suivants :"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a person considering use of an alternative measure' matches the passive/impersonal prohibition ('must not be used' / 'On ne peut avoir recours') consistently with s. 715.49.",
+          "anchor": "Alternative measures must not be used in respect of a person who",
+          "frAnchor": "On ne peut avoir recours à des mesures de rechange à l’égard d’une personne dans les cas suivants :"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Replaces EN 'expresses the wish' / FR 'a manifesté le désir' in para. (b) with 'wishes', converting an overt expressed election into an unexpressed subjective desire; also drops 'against them' ('portée contre elle') and changes 'the court' ('au tribunal') to 'a court' (Patterns 24, 89).",
+          "anchor": "(b) expresses the wish to have any charge against them dealt with by the court.",
+          "frAnchor": "b) elle a manifesté le désir de voir déférer au tribunal toute accusation portée contre elle."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditional prohibition carries conditions = [] despite explicit disjunctive triggers in paras. (a) and (b) ('who (a) denies ...; or (b) expresses the wish ...' / 'dans les cas suivants : a) ... b) ...'), instantiating Patterns 33 and 46.",
+          "anchor": "Alternative measures must not be used in respect of a person who (a) denies participation or involvement in the commission of the offence; or (b) expresses the wish to have any charge against them dealt with by the court.",
+          "frAnchor": "On ne peut avoir recours à des mesures de rechange à l’égard d’une personne dans les cas suivants : a) elle a nié toute participation à la perpétration de l’infraction; b) elle a manifesté le désir de voir déférer au tribunal toute accusation portée contre elle."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "Alternative measures must not be used",
+          "frAnchor": "On ne peut avoir recours à des mesures de rechange"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "Alternative measures must not be used",
+          "frAnchor": "On ne peut avoir recours à des mesures de rechange"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 715.5.",
+          "anchor": "Alternative measures must not be used",
+          "frAnchor": "On ne peut avoir recours à des mesures de rechange"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-715-44-ALTMEAS and CC-2-PERSON.",
+          "anchor": "Alternative measures must not be used in respect of a person who",
+          "frAnchor": "On ne peut avoir recours à des mesures de rechange à l’égard d’une personne"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-51-1",
+      "provision": "715.51",
+      "bilingualStatus": "diverge-escalate",
+      "bilingualNote": "Material divergence under R. v. Daoust: EN excludes statements made 'as a condition of the person being dealt with by an alternative measure', whereas FR uses a broader purposive trigger 'lorsqu’elle les a faits pour pouvoir bénéficier de mesures de rechange' ('when made in order to be able to benefit from alternative measures'); FR also says 'Les aveux de culpabilité ou les déclarations' and 'dirigées contre elle'.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' matches EN 'No admission ... is admissible in evidence' and FR 'ne sont pas ... admissibles en preuve'.",
+          "anchor": "No admission, confession or statement accepting responsibility for a given act or omission made by a person alleged to have committed an offence as a condition of the person being dealt with by an alternative measure is admissible in evidence against that person in any civil or criminal proceedings.",
+          "frAnchor": "Les aveux de culpabilité ou les déclarations par lesquels la personne à qui une infraction est imputée se reconnaît responsable d’un acte ou d’une omission déterminés ne sont pas, lorsqu’elle les a faits pour pouvoir bénéficier de mesures de rechange, admissibles en preuve dans les actions civiles ou les poursuites pénales dirigées contre elle."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Actor 'a party tendering evidence' is non-textual: an evidentiary inadmissibility bar governs admissibility before a court or adjudicator ('is admissible in evidence ... in any civil or criminal proceedings' / 'admissibles en preuve dans les actions civiles ou les poursuites pénales'), not merely a tendering party.",
+          "anchor": "is admissible in evidence against that person in any civil or criminal proceedings.",
+          "frAnchor": "admissibles en preuve dans les actions civiles ou les poursuites pénales dirigées contre elle."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Omits 'made by a person alleged to have committed an offence' (leaving 'the person' unanchored and failing to restrict the declarant; Pattern 30), substitutes opaque 'qualifying' for 'accepting responsibility for a given act or omission', and silently encodes only EN 'as a condition of' without recording FR's purposive 'pour pouvoir bénéficier de mesures de rechange' (Patterns 25, 76).",
+          "anchor": "No admission, confession or statement accepting responsibility for a given act or omission made by a person alleged to have committed an offence as a condition of the person being dealt with by an alternative measure is admissible in evidence against that person in any civil or criminal proceedings.",
+          "frAnchor": "Les aveux de culpabilité ou les déclarations par lesquels la personne à qui une infraction est imputée se reconnaît responsable d’un acte ou d’une omission déterminés ne sont pas, lorsqu’elle les a faits pour pouvoir bénéficier de mesures de rechange, admissibles en preuve dans les actions civiles ou les poursuites pénales dirigées contre elle."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Omits the declarant prerequisite 'made by a person alleged to have committed an offence' (so third-party or post-conviction statements are not excluded), and conditions[1] silently encodes only EN 'as a condition of dealing with the person by alternative measures' without recording FR 'pour pouvoir bénéficier de mesures de rechange' (Patterns 25, 76).",
+          "anchor": "made by a person alleged to have committed an offence as a condition of the person being dealt with by an alternative measure",
+          "frAnchor": "par lesquels la personne à qui une infraction est imputée se reconnaît responsable d’un acte ou d’une omission déterminés ne sont pas, lorsqu’elle les a faits pour pouvoir bénéficier de mesures de rechange"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "No admission, confession or statement",
+          "frAnchor": "Les aveux de culpabilité ou les déclarations"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "No admission, confession or statement",
+          "frAnchor": "Les aveux de culpabilité ou les déclarations"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 715.51.",
+          "anchor": "No admission, confession or statement",
+          "frAnchor": "Les aveux de culpabilité ou les déclarations"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-715-44-ALTMEAS and CC-2-PERSON.",
+          "anchor": "made by a person alleged to have committed an offence as a condition of the person being dealt with by an alternative measure",
+          "frAnchor": "Les aveux de culpabilité ou les déclarations par lesquels la personne à qui une infraction est imputée se reconnaît responsable d’un acte ou d’une omission déterminés ne sont pas, lorsqu’elle les a faits pour pouvoir bénéficier de mesures de rechange"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does s. 715.51 exclude only admissions made 'as a condition of' being dealt with by an alternative measure (EN) or also statements made in order to qualify/benefit from alternative measures (FR 'pour pouvoir bénéficier de')?",
+          "readingA": "English 'as a condition of the person being dealt with by an alternative measure' is narrower and requires the admission to be a condition of the measure.",
+          "readingB": "French 'pour pouvoir bénéficier de mesures de rechange' reaches statements made for the purpose of obtaining alternative measures, even prior to formal imposition as a condition.",
+          "whatTurnsOnIt": "Admissibility of voluntary pre-referral or application-stage admissions made to seek eligibility for alternative measures."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-52-1",
+      "provision": "715.52(1)",
+      "bilingualStatus": "agree",
+      "bilingualNote": "EN 'The use of alternative measures in respect of a person alleged to have committed an offence is not a bar to proceedings against the person under this Act' and FR 'Le recours aux mesures de rechange à l’endroit d’une personne à qui une infraction a été imputée n’empêche pas la mise en oeuvre de poursuites dans le cadre de la présente loi' agree.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'saving' matches preservation of proceedings under docs/rule-shape.md.",
+          "anchor": "The use of alternative measures in respect of a person alleged to have committed an offence is not a bar to proceedings against the person under this Act",
+          "frAnchor": "Le recours aux mesures de rechange à l’endroit d’une personne à qui une infraction a été imputée n’empêche pas la mise en oeuvre de poursuites dans le cadre de la présente loi"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches sibling saving rules in this block.",
+          "anchor": "is not a bar to proceedings against the person under this Act",
+          "frAnchor": "n’empêche pas la mise en oeuvre de poursuites dans le cadre de la présente loi"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the opening no-bar saving clause of s. 715.52(1), while paras. (a) and (b) encode the charge-dismissal qualifications separately.",
+          "anchor": "The use of alternative measures in respect of a person alleged to have committed an offence is not a bar to proceedings against the person under this Act",
+          "frAnchor": "Le recours aux mesures de rechange à l’endroit d’une personne à qui une infraction a été imputée n’empêche pas la mise en oeuvre de poursuites dans le cadre de la présente loi"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional saving clause (use of alternative measures is stated in statement).",
+          "anchor": "The use of alternative measures in respect of a person alleged to have committed an offence is not a bar",
+          "frAnchor": "Le recours aux mesures de rechange à l’endroit d’une personne à qui une infraction a été imputée n’empêche pas"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "is not a bar to proceedings",
+          "frAnchor": "n’empêche pas la mise en oeuvre de poursuites"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "is not a bar to proceedings",
+          "frAnchor": "n’empêche pas la mise en oeuvre de poursuites"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge targeting 'proceedings against the person under this Act' (targetEncoded: false) with verbatim words matching docs/rule-shape.md.",
+          "anchor": "is not a bar to proceedings against the person under this Act",
+          "frAnchor": "n’empêche pas la mise en oeuvre de poursuites dans le cadre de la présente loi"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text explicitly uses 'a person alleged to have committed an offence ... against the person' ('une personne ... contre elle'), yet defLinks omits CC-2-PERSON despite sibling rules CC-715-52-2 and CC-715-52-3 linking it (Pattern 18).",
+          "anchor": "in respect of a person alleged to have committed an offence is not a bar to proceedings against the person under this Act",
+          "frAnchor": "à l’endroit d’une personne à qui une infraction a été imputée n’empêche pas la mise en oeuvre de poursuites dans le cadre de la présente loi"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-52-2",
+      "provision": "715.52(1)(a)",
+      "bilingualStatus": "agree",
+      "bilingualNote": "EN 'if the court is satisfied on a balance of probabilities that the person has totally complied with the terms and conditions of the alternative measures, the court must dismiss the charge' and FR 'lorsque le tribunal est convaincu, selon la prépondérance des probabilités, que cette personne : a) a entièrement accompli les modalités de ces mesures, il rejette l’accusation' agree.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches EN 'must dismiss' and FR mandatory indicative 'il rejette'.",
+          "anchor": "the court must dismiss the charge; and",
+          "frAnchor": "il rejette l’accusation;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the court' matches EN 'the court' and FR 'le tribunal'.",
+          "anchor": "if the court is satisfied on a balance of probabilities",
+          "frAnchor": "lorsque le tribunal est convaincu, selon la prépondérance des probabilités"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the mandatory dismissal duty on balance-of-probabilities proof of total compliance with alternative-measure terms and conditions.",
+          "anchor": "if the court is satisfied on a balance of probabilities that the person has totally complied with the terms and conditions of the alternative measures, the court must dismiss the charge; and",
+          "frAnchor": "lorsque le tribunal est convaincu, selon la prépondérance des probabilités, que cette personne : a) a entièrement accompli les modalités de ces mesures, il rejette l’accusation;"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Conditions[0] omits the shared s. 715.52(1) chapeau antecedent that alternative measures were used in respect of that person alleged to have committed that offence (Patterns 31 & 65), and conditions[1] truncates 'that the person has totally complied with the terms and conditions of the alternative measures' ('a entièrement accompli les modalités de ces mesures') to 'of total compliance', leaving alternative measures absent from conditions.",
+          "anchor": "The use of alternative measures in respect of a person alleged to have committed an offence is not a bar to proceedings against the person under this Act, but, in the case where a charge is laid against that person in respect of that offence, (a) if the court is satisfied on a balance of probabilities that the person has totally complied with the terms and conditions of the alternative measures, the court must dismiss the charge; and",
+          "frAnchor": "Le recours aux mesures de rechange à l’endroit d’une personne à qui une infraction a été imputée n’empêche pas la mise en oeuvre de poursuites dans le cadre de la présente loi; toutefois, dans le cas où une accusation est portée contre elle pour cette infraction et lorsque le tribunal est convaincu, selon la prépondérance des probabilités, que cette personne : a) a entièrement accompli les modalités de ces mesures, il rejette l’accusation;"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "the court must dismiss the charge; and",
+          "frAnchor": "il rejette l’accusation;"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "the court must dismiss the charge; and",
+          "frAnchor": "il rejette l’accusation;"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in para. (a); the parent subsection's priority over s. 715.52(2) is carried by CC-715-52-4's subjectTo edge to 715.52(1).",
+          "anchor": "the court must dismiss the charge; and",
+          "frAnchor": "il rejette l’accusation;"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-715-44-ALTMEAS and CC-2-PERSON.",
+          "anchor": "that the person has totally complied with the terms and conditions of the alternative measures",
+          "frAnchor": "a entièrement accompli les modalités de ces mesures"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-52-3",
+      "provision": "715.52(1)(b)",
+      "bilingualStatus": "diverge-escalate",
+      "bilingualNote": "Material structural divergence under R. v. Daoust: EN assesses unfairness 'having regard to the circumstances and that person’s compliance with respect to the alternative measures', whereas FR assesses unfairness 'eu égard aux circonstances' and separately provides a permissive power 'le tribunal peut, avant de rendre une décision, tenir compte du fait que cette personne s’est conformée à ces mesures'.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' matches EN 'the court may dismiss' and FR 'il peut ... rejeter'.",
+          "anchor": "the court may dismiss the charge",
+          "frAnchor": "il peut, s’il estime que la poursuite est injuste eu égard aux circonstances, rejeter l’accusation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the court' matches EN 'the court' and FR 'le tribunal'.",
+          "anchor": "the court may dismiss the charge",
+          "frAnchor": "le tribunal peut, avant de rendre une décision, tenir compte"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Silently encodes only EN 'if prosecution would be unfair having regard to the circumstances and the person's compliance' without recording FR's structurally distinct rule (where unfairness is evaluated 'eu égard aux circonstances' and compliance is a separate permissive factor: 'le tribunal peut, avant de rendre une décision, tenir compte du fait que cette personne s’est conformée à ces mesures'; Patterns 25, 76); also omits 'in the opinion of the court'.",
+          "anchor": "the court may dismiss the charge if, in the opinion of the court, the prosecution of the charge would be unfair, having regard to the circumstances and that person’s compliance with respect to the alternative measures.",
+          "frAnchor": "il peut, s’il estime que la poursuite est injuste eu égard aux circonstances, rejeter l’accusation; le tribunal peut, avant de rendre une décision, tenir compte du fait que cette personne s’est conformée à ces mesures."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Conditions[0] omits the shared s. 715.52(1) chapeau antecedent that alternative measures were used in respect of that person (Patterns 31, 65), and conditions[2] silently encodes only EN's integrated unfairness test ('having regard to the circumstances and the person's compliance') without recording FR's permissive 'peut ... tenir compte' clause, while dropping 'of the charge' and 'with respect to the alternative measures'.",
+          "anchor": "if the court is satisfied on a balance of probabilities that the person has partially complied with the terms and conditions of the alternative measures, the court may dismiss the charge if, in the opinion of the court, the prosecution of the charge would be unfair, having regard to the circumstances and that person’s compliance with respect to the alternative measures.",
+          "frAnchor": "a partiellement accompli les modalités de ces mesures, il peut, s’il estime que la poursuite est injuste eu égard aux circonstances, rejeter l’accusation; le tribunal peut, avant de rendre une décision, tenir compte du fait que cette personne s’est conformée à ces mesures."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "the court may dismiss the charge",
+          "frAnchor": "rejeter l’accusation"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "the court may dismiss the charge",
+          "frAnchor": "rejeter l’accusation"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in para. (b).",
+          "anchor": "the court may dismiss the charge",
+          "frAnchor": "rejeter l’accusation"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-715-44-ALTMEAS and CC-2-PERSON.",
+          "anchor": "that the person has partially complied with the terms and conditions of the alternative measures",
+          "frAnchor": "a partiellement accompli les modalités de ces mesures"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under s. 715.52(1)(b), must the court consider the person's compliance when forming its opinion on unfairness (EN), or is considering compliance permissive before deciding (FR)?",
+          "readingA": "English 'would be unfair, having regard to the circumstances and that person’s compliance' makes compliance part of the unfairness assessment.",
+          "readingB": "French assesses unfairness 'eu égard aux circonstances' and separately states 'le tribunal peut, avant de rendre une décision, tenir compte du fait que cette personne s’est conformée à ces mesures' (permissive consideration).",
+          "whatTurnsOnIt": "Whether a court evaluating partial-compliance dismissal is required to weigh the partial compliance or merely permitted to do so."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-715-52-4",
+      "provision": "715.52(2)",
+      "bilingualStatus": "diverge-shared-meaning",
+      "bilingualNote": "EN 'proceeding with the prosecution of any offence' is slightly broader than FR 'ou de continuer des poursuites' ('or continuing prosecutions'); shared core preserves existing prosecution steps alongside laying an information and issuing/confirming process, subject to s. 715.52(1).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'saving' matches 'nothing in this Part is to be construed as preventing...' / 'aucune disposition de la présente partie n’a pour effet d’empêcher...'.",
+          "anchor": "Subject to subsection (1), nothing in this Part is to be construed as preventing any person from laying an information, obtaining the issue or confirmation of any process or proceeding with the prosecution of any offence, in accordance with the law.",
+          "frAnchor": "Sous réserve du paragraphe (1), aucune disposition de la présente partie n’a pour effet d’empêcher quiconque de faire une dénonciation, d’obtenir un acte judiciaire ou la confirmation d’un tel acte ou de continuer des poursuites, conformément à la loi."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses 'any person' (the beneficiary whose acts are saved), inconsistent with all three sibling saving rules in this block (CC-715-47-2, CC-715-48-2, CC-715-52-1) which use 'the Act' for statutory saving / non-preclusion rules.",
+          "anchor": "nothing in this Part is to be construed as preventing any person from laying an information",
+          "frAnchor": "aucune disposition de la présente partie n’a pour effet d’empêcher quiconque de faire une dénonciation"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Silently encodes only EN 'proceeding with prosecution' (also changing 'any offence' to 'an offence'), without noting FR 'ou de continuer des poursuites' ('or continuing prosecutions').",
+          "anchor": "or proceeding with the prosecution of any offence, in accordance with the law.",
+          "frAnchor": "ou de continuer des poursuites, conformément à la loi."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional saving rule subject to subsection (1) via its override edge.",
+          "anchor": "Subject to subsection (1), nothing in this Part is to be construed as preventing",
+          "frAnchor": "Sous réserve du paragraphe (1), aucune disposition de la présente partie n’a pour effet d’empêcher"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in text.",
+          "anchor": "Subject to subsection (1)",
+          "frAnchor": "Sous réserve du paragraphe (1)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "anchor": "Subject to subsection (1)",
+          "frAnchor": "Sous réserve du paragraphe (1)"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Carries only subjectTo targeting '715.52(1)' (targetEncoded: true), omitting the operative exception saving edge quoting 'nothing in this Part is to be construed as preventing' (targeting preserved prosecution steps / 'this Part', targetEncoded: false) required for saving rules under docs/rule-shape.md and carried by sibling savings CC-715-47-2, CC-715-48-2, and CC-715-52-1.",
+          "anchor": "nothing in this Part is to be construed as preventing any person from laying an information, obtaining the issue or confirmation of any process or proceeding with the prosecution of any offence",
+          "frAnchor": "aucune disposition de la présente partie n’a pour effet d’empêcher quiconque de faire une dénonciation, d’obtenir un acte judiciaire ou la confirmation d’un tel acte ou de continuer des poursuites"
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Two errors: (1) missing CC-2-PERSON ('any person' / 'quiconque', defined in s. 2 CC-2-PERSON; Pattern 18); and (2) surplus CC-715-44-ALTMEAS, because neither 'alternative measures' nor 'mesures de rechange' appears anywhere in s. 715.52(2) (Pattern 20).",
+          "anchor": "Subject to subsection (1), nothing in this Part is to be construed as preventing any person from laying an information, obtaining the issue or confirmation of any process or proceeding with the prosecution of any offence, in accordance with the law.",
+          "frAnchor": "Sous réserve du paragraphe (1), aucune disposition de la présente partie n’a pour effet d’empêcher quiconque de faire une dénonciation, d’obtenir un acte judiciaire ou la confirmation d’un tel acte ou de continuer des poursuites, conformément à la loi."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-715-52-4.actor be 'the Act' (consistent with CC-715-47-2, CC-715-48-2, CC-715-52-1) or 'any person' (the beneficiary whose prosecution steps are preserved)?",
+          "readingA": "'the Act' governs the rule-of-construction saving ('nothing in this Part is to be construed as preventing...').",
+          "readingB": "'any person' names the person whose ability to lay an information, obtain process, or prosecute is preserved.",
+          "whatTurnsOnIt": "Actor consistency across saving rules in Part XXII.2."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: covered; every scoped provision was read in full in English and French.",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

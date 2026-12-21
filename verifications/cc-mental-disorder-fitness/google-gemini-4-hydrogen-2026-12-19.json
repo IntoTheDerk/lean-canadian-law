@@ -1,0 +1,1557 @@
+{
+  "block": "cc-mental-disorder-fitness",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-1ef89170",
+  "claimIssue": 1435,
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual verification: docs/rules-blocks.json on main records the drafter as OpenAI Codex (2026-12-16) and the prior second-reading agent as OpenAI Codex (same family); this run is Google Gemini judging all 27 rules blind against official English and French C-46.xml.",
+  "who": "independent cross-family blind bilingual lawyer agent (all 27 rules, EN and FR): Google Gemini (Gemini 4 Hydrogen High runner with Orchestrator Neon isolated escalation review) judging an OpenAI Codex encoding",
+  "model": "Google Gemini (Gemini 4 Hydrogen High; Orchestrator Neon isolated escalation review)",
+  "date": "2026-12-19",
+  "sourceVersion": "Criminal Code (C-46), lims pit-date 2026-07-18 (lims current-date 2026-07-21), src-data/laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN eng/acts/C-46.xml SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR fra/lois/C-46.xml SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "applicabilityPreflight": {
+    "status": "passed",
+    "checkingDate": "2026-12-19",
+    "rootInForce": "yes",
+    "applicableIntervals": [
+      {
+        "sections": "672.22 to 672.32",
+        "start": "2003-01-01",
+        "end": "2026-07-18",
+        "endExclusive": false,
+        "evidence": "lims:inforce-start-date=2003-01-01, lims:lastAmendedDate=2003-01-01 (S.C. 1991, c. 43, s. 4; 1997, c. 18, s. 82 on s. 672.24); no repeal placeholders or uncommenced amendments in pinned XML; post-2026-07-18 versions notChecked"
+      },
+      {
+        "sections": "672.33",
+        "start": "2006-01-02",
+        "end": "2026-07-18",
+        "endExclusive": false,
+        "evidence": "lims:inforce-start-date=2006-01-02, lims:lastAmendedDate=2006-01-02 (S.C. 1991, c. 43, s. 4; S.C. 2005, c. 22, ss. 13, 42(F)); no repeal placeholders or uncommenced amendments in pinned XML; post-2026-07-18 versions notChecked"
+      }
+    ],
+    "note": "docs/rules-blocks.json records claimIssue 1435 and statementHash stmt-1ef89170 (matching tools/rules_cc-mental-disorder-fitness.py and CaLaw/Rules/CcMentalDisorderFitness.lean). Note that the static brief at law.nshipyard.com/b/cc-mental-disorder-fitness/agent.txt lists an earlier split-issue hash stmt-7b40f8dc; per task instructions, docs/rules-blocks.json governs."
+  },
+  "scope": "27 of 27 rules (216 of 216 fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, every wrong, missing, and contestable verdict anchored to a verbatim normalized substring of the official EN or FR XML packet",
+  "mechanical": {
+    "blockChecker": "python3 tools/rules_cc-mental-disorder-fitness.py: C-46 cc-mental-disorder-fitness: 27 rules {'definition': 4, 'duty': 12, 'permission': 2, 'power': 8, 'prohibition': 1}; 1 edges (1 resolved, 0 marked unencoded); 43 definition links; 44 prose conditions; 1 combinations; 5 golden theorems; all bilingual provision, quote and section checks pass",
+    "goldenCheck": "python3 tools/check_golden.py --committed-only: GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "countsCheck": "python3 tools/check_counts.py: COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "leanChecks": "lake env lean CaLaw/Rules/CcMentalDisorderFitness.lean exited 0; grep -rn 'sorry|native_decide' CaLaw/ Rules/ returned 0 matches",
+    "accounting": "python3 tools/accounting.py --rules results/cc-mental-disorder-fitness-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml: accounting: 27 rules, 0 unaccounted items",
+    "comparators": "python3 tools/comparators.py --rules results/cc-mental-disorder-fitness-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml: comparator accounting: 0 formula rules, 0 unaccounted items",
+    "boundary": "not-applicable (0 formula rules)"
+  },
+  "summary": {
+    "rulesTotal": 27,
+    "rulesAllOk": 9,
+    "fieldsTotal": 216,
+    "countsByVerdict": {
+      "ok": 173,
+      "wrong": 16,
+      "missing": 11,
+      "contestable": 16
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 22,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 5
+      },
+      "actor": {
+        "ok": 23,
+        "wrong": 4,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 13,
+        "wrong": 8,
+        "missing": 0,
+        "contestable": 6
+      },
+      "conditions": {
+        "ok": 13,
+        "wrong": 4,
+        "missing": 9,
+        "contestable": 1
+      },
+      "amounts": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "defLinks": {
+        "ok": 22,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 3
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 17,
+      "diverge-shared-meaning": 4,
+      "diverge-escalate": 6
+    },
+    "escalationsTotal": 6
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-672.22",
+      "provision": "672.22",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'unless the court is satisfied on the balance of probabilities that the accused is unfit to stand trial' and FR 'sauf si le tribunal, compte tenu de la prépondérance des probabilités, est convaincu de son inaptitude' express the same rebuttable presumption and civil standard of proof."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Encodes a statutory presumption as 'definition' under the docs/rule-shape.md convention (mirroring CC-16-2 in cc-foundations-general), though the statement omits an explicit convention note."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "docs/rule-shape.md mandates 'Definition rules carry \"the Act\"'. Here 'the court' only appears in the 'unless' rebuttal clause rather than as actor of the passive statutory presumption (contrast CC-16-2, which uses 'the Act').",
+          "anchor": "An accused is presumed fit to stand trial unless the court is satisfied on the balance of probabilities that the accused is unfit to stand trial"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the rebuttable presumption of fitness and the balance-of-probabilities rebuttal standard."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Leaves conditions empty despite the express 'unless' / 'sauf si' defeasance clause and evidentiary threshold (Error Patterns 30 and 42).",
+          "anchor": "unless the court is satisfied on the balance of probabilities that the accused is unfit to stand trial"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts or typed formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; prose rule under docs/rule-shape.md."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 672.22."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT; 'unfit to stand trial' (s. 2) is outside the dependency closure and recorded as a gap call."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'unfit to stand trial' ('inaptitude à subir son procès')",
+          "where": "Criminal Code s. 2 (not encoded in pilot-cc, cc-foundations-general, or cc-mental-disorder-definitions)",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.23-1",
+      "provision": "672.23(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'that the issue of fitness of the accused be tried' and FR 'que cette aptitude soit déterminée' carry the same Part XX.1 procedural meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the court may direct' / 'peut ... ordonner' grants a discretionary judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' holds the power to direct trial of the fitness issue."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the discretionary power to direct a fitness trial on the court's own motion or on application by the accused or prosecutor."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits 'at any stage of the proceedings' / 'à toute étape des procédures' entirely from the rule record, and attaches 'before a verdict is rendered' to the direction rather than to the temporal window in which the court has reasonable grounds.",
+          "anchor": "Where the court has reasonable grounds, at any stage of the proceedings before a verdict is rendered, to believe that the accused is unfit to stand trial"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 672.23(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT; 'unfit to stand trial' and 'prosecutor' (s. 2) are outside the dependency closure."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined terms 'unfit to stand trial' and 'prosecutor'",
+          "where": "Criminal Code s. 2 (not encoded in pilot-cc, cc-foundations-general, or cc-mental-disorder-definitions)",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.23-2",
+      "provision": "672.23(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'has the burden of proof that the accused is unfit to stand trial' and FR 'la charge de prouver l’inaptitude de l’accusé à subir son procès incombe à l’auteur de la demande' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Carried as 'definition' under the disclosed burden-allocation convention (mirroring CC-16-3)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'an accused or prosecutor applying under subsection (1)' matches the party assigned the burden."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the burden of proving unfitness on the applicant and explicitly discloses the definition-kind convention."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the precondition of making an application under s. 672.23(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 672.23(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED; 'prosecutor' and 'unfit to stand trial' (s. 2) are external gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined terms 'prosecutor' and 'unfit to stand trial'",
+          "where": "Criminal Code s. 2 (external to dependency closure)",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.24-1",
+      "provision": "672.24(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'order that the accused be represented by counsel' and FR 'est tenu ... de lui en désigner un' share the same mandatory assignment meaning (reflected in s. 672.24(2) 'assigned' / 'désigné')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the court shall order' / 'est tenu ... de lui en désigner un' imposes a mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court's duty to order counsel representation for an unrepresented accused."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both statutory conditions: reasonable grounds to believe the accused is unfit and the accused is not represented by counsel."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT; 'unfit to stand trial' and 'counsel' (s. 2) are external gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined terms 'unfit to stand trial' and 'counsel'",
+          "where": "Criminal Code s. 2 (external to dependency closure)",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.24-2",
+      "provision": "672.24(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall be paid by the Attorney General' and FR 'le procureur général en cause paie' agree; FR 'en cause' aligns with the s. 2 Attorney General definition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be paid by the Attorney General' / 'paie' imposes a mandatory payment duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Attorney General' bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the Attorney General's duty to pay assigned counsel's fees and disbursements to the extent the accused cannot pay."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the express statutory extent limit 'to the extent that the accused is unable to pay them' / 'dans la mesure où l’accusé ne peut les payer lui-même' from conditions (docs/rule-shape.md requires extent limits in conditions; Error Pattern 66), and omits 'to the accused' in conditions[1].",
+          "anchor": "the fees and disbursements of counsel shall be paid by the Attorney General to the extent that the accused is unable to pay them"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-2-AG; 'counsel' (s. 2) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'counsel' and provincial legal aid program eligibility rules",
+          "where": "Criminal Code s. 2 and provincial legal aid statutes",
+          "limits": [
+            "defLinks",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.24-3-APPLICATION",
+      "provision": "672.24(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR 'Dans le cas de l’application du paragraphe (2)' narrows taxation applications to subsection (2) assigned-counsel cases and 'sur leur montant' narrows disagreement to amount; EN 'the registrar of the court' and 'disputed' add specificity compared to FR 'le registraire' and 'les honoraires et les dépenses de l’avocat'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may apply' grants a procedural permission to the Attorney General or counsel."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Attorney General or counsel' matches the applicants named in EN and FR."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Mischaracterizes FR's narrowing subsection (2) limitation ('Dans le cas de l’application du paragraphe (2)') as 'added scope', drops 'of the court' after 'registrar', and omits FR 'sur leur montant'.",
+          "anchor": "Dans le cas de l’application du paragraphe (2), le registraire peut, sur demande du procureur général ou de l’avocat, taxer les honoraires et les dépenses de l’avocat si le procureur général et ce dernier ne s’entendent pas sur leur montant."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the narrower FR condition 'Dans le cas de l’application du paragraphe (2)' (the shared-meaning scope limit under R. v. Daoust) and FR 'sur leur montant' (Error Patterns 24 and 74).",
+          "anchor": "Dans le cas de l’application du paragraphe (2)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CC-2-AG but omits CC-672.1-COURT even though EN says 'the registrar of the court' (though 'registrar of the court' is a court officer rather than the adjudicating court and FR omits 'du tribunal').",
+          "anchor": "the Attorney General or the counsel may apply to the registrar of the court"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'counsel' and court taxation procedure",
+          "where": "Criminal Code s. 2 and provincial court rules",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.24-3-TAXATION",
+      "provision": "672.24(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR 'Dans le cas de l’application du paragraphe (2)' and 'sur leur montant' are narrower/more specific; EN 'the registrar of the court' and 'the disputed fees and disbursements' are more specific than FR 'le registraire' and 'les honoraires et les dépenses de l’avocat'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the registrar may tax' / 'le registraire peut ... taxer' grants a discretionary statutory power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the registrar of the court' matches EN (with FR saying 'le registraire')."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Mischaracterizes FR's narrowing subsection (2) restriction as 'additional scope' and silently blends EN 'disputed' (absent in FR) with FR 'on the amount' ('sur leur montant', absent in EN) without distinguishing them.",
+          "anchor": "Dans le cas de l’application du paragraphe (2), le registraire peut, sur demande du procureur général ou de l’avocat, taxer les honoraires et les dépenses de l’avocat si le procureur général et ce dernier ne s’entendent pas sur leur montant."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits FR's narrowing prerequisite 'Dans le cas de l’application du paragraphe (2)' and 'sur leur montant', and drops 'of the court' in conditions[1].",
+          "anchor": "Dans le cas de l’application du paragraphe (2)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CC-2-AG but omits CC-672.1-COURT despite 'the registrar of the court' appearing in both EN text and the rule's own actor field (though FR omits 'du tribunal' and CC-672.1-COURT defines adjudicating judicial actors).",
+          "anchor": "the registrar of the court and the registrar may tax the disputed fees and disbursements"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'counsel'",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.25-1",
+      "provision": "672.25(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'choisi le mode de poursuite' matches EN 'elected to proceed by way of indictment or summary conviction' in light of the opening dual-procedure clause."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court shall postpone' / 'le tribunal est tenu de différer' imposes a mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' bears the duty."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Uses the uninformative placeholder 'in the specified proceedings' rather than stating 'in proceedings for an offence for which the accused may be prosecuted by indictment or that is punishable on summary conviction' (though conditions[0] supplies the offence scope).",
+          "anchor": "The court shall postpone directing the trial of the issue of fitness of an accused in proceedings for an offence for which the accused may be prosecuted by indictment or that is punishable on summary conviction"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both the hybrid/dual-procedure offence scope and the unmade election condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT, but omits CC-2-IND ('indictment', already encoded in dependency block pilot-cc); contestable rather than missing because 'prosecuted by indictment' / 'by way of indictment' names a mode of prosecution rather than the charging instrument itself.",
+          "anchor": "an offence for which the accused may be prosecuted by indictment or that is punishable on summary conviction, until the prosecutor has elected to proceed by way of indictment or summary conviction"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'prosecutor' (s. 2); pilot-cc dependency JSON not loaded by block generator",
+          "where": "Criminal Code s. 2; results/f6-rules.json (CC-2-IND)",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.25-2-a",
+      "provision": "672.25(2)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match in permitting postponement until no later than when the accused is called on to answer to the charge."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may postpone' / 'Le tribunal peut différer' grants a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' holds the power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the discretionary postponement power and outer limit at a preliminary inquiry."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states when the issue arises and the outer limit on postponement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.25-2-b",
+      "provision": "672.25(2)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'any later time that the court may direct' and FR 'jusqu’à tout autre moment ultérieur' share the same meaning when read with the chapeau 'Le tribunal peut différer'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may postpone' grants a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' holds the power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the trial postponement power, default outer limit, and accused-motion extension."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both the trial trigger and the outer-limit / accused-motion proviso."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.26-a",
+      "provision": "672.26(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'où le procès se tient ou doit se tenir' matches the chapeau ('Where an accused is tried or is to be tried'); substantive requirements agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be sworn' / 'doit être assermenté' states a mandatory duty."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "'the jury' is the passive grammatical subject of 'shall be sworn' / 'doit être assermenté' (Error Pattern 46); an unsworn jury cannot compose or swear itself. The court/judge empanels and swears the jury (which then tries the issue).",
+          "anchor": "a jury composed of the number of jurors required in respect of the indictment in the province where the trial is to be held shall be sworn to try that issue"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Distorts 'a jury composed of the number of jurors required in respect of the indictment in the province where the trial is to be held' into 'the required provincial jury' (dropping the juror-count requirement) and weakens mandatory 'shall be sworn' to 'is also sworn' for the indictment issues.",
+          "anchor": "a jury composed of the number of jurors required in respect of the indictment in the province where the trial is to be held shall be sworn to try that issue and, with the consent of the accused, the issues to be tried on the indictment"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[0] drops 'a court composed of' from the chapeau, and conditions[2] mixes a branch-specific consent prerequisite with explanatory commentary ('consent is not a prerequisite to swearing the jury to try fitness').",
+          "anchor": "Where an accused is tried or is to be tried before a court composed of a judge and jury"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits both CC-672.1-COURT (expressly used in the s. 672.26 chapeau 'before a court composed of a judge and jury' / 'devant un tribunal composé d’un juge et d’un jury') and CC-2-IND ('indictment' / 'acte d’accusation', encoded in dependency block pilot-cc) (Error Pattern 17).",
+          "anchor": "Where an accused is tried or is to be tried before a court composed of a judge and jury"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.26-b",
+      "provision": "672.26(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on swearing the already-empanelled jury to try the fitness issue in addition to the indictment issues."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the jury shall be sworn' / 'le jury doit être assermenté' states a mandatory duty."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Same passive-voice error as CC-672.26-a: the court/judge administers the oath to the jury ('the jury shall be sworn' / 'le jury doit être assermenté'), rather than the jury swearing itself.",
+          "anchor": "the jury shall be sworn to try that issue in addition to the issues in respect of which it is already sworn"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Compresses 'in addition to the issues in respect of which it is already sworn' ('en plus de celles pour lesquelles il a déjà été assermenté') to 'also', obscuring that the jury remains sworn on its existing indictment issues.",
+          "anchor": "the jury shall be sworn to try that issue in addition to the issues in respect of which it is already sworn"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the judge-and-jury chapeau and post-charge timing trigger (minor omission of 'a court composed of')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits both CC-672.1-COURT (chapeau 'before a court composed of a judge and jury') and CC-2-IND ('trial on the indictment' / 'procès sur l’acte d’accusation', encoded in dependency block pilot-cc) (Error Pattern 17).",
+          "anchor": "Where an accused is tried or is to be tried before a court composed of a judge and jury"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.27",
+      "provision": "672.27",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR combines EN paragraphs (a) and (b) into a single sentence with identical substantive scope and mandatory duty ('doit déterminer la question et rendre un verdict')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court shall try ... and render a verdict' states a mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court's duty across both branches and discloses the French structural consolidation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the disjunction of non-jury court trial and preliminary-inquiry / other-stage proceedings."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.28",
+      "provision": "672.28",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'les procédures se poursuivent comme si la question n’avait pas été soulevée' carries the same legal effect as EN 'the arraignment, preliminary inquiry, trial or other stage of the proceeding shall continue as if the issue of fitness of the accused had never arisen'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall continue' / 'se poursuivent' states a mandatory procedural continuation rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' is the implicit institutional actor conducting the proceeding."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states continuation of the proceeding as if the fitness issue had never arisen."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the fit-verdict precondition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Contains a counterfactual simile ('as if ... had never arisen'), not a statutory deeming of a fact or status."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED ('court' does not appear in s. 672.28's text); 'fit to stand trial' / 'unfit to stand trial' (s. 2) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'unfit to stand trial' (correlated with 'fit to stand trial')",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.29",
+      "provision": "672.29",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'detained in custody on delivery of a verdict ... if the court has reasonable grounds to believe that the accused would become unfit to stand trial if released' and FR 'détenu au moment où est rendu le verdict ... s’il a des motifs raisonnables de croire qu’il deviendra inapte à subir son procès s’il est mis en liberté' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the court may order' grants a discretionary judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' holds the power."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Replaces the statutory reasonable-grounds-to-believe standard ('if the court has reasonable grounds to believe that the accused would become unfit to stand trial if released') with 'release would likely make the accused unfit', loosens 'detained in custody on delivery of a verdict' to 'in custody after a fit verdict', and substitutes 'may detain' for 'may order the accused to be detained' (Error Pattern 23).",
+          "anchor": "Where an accused is detained in custody on delivery of a verdict that the accused is fit to stand trial, the court may order the accused to be detained in a hospital until the completion of the trial, if the court has reasonable grounds to believe that the accused would become unfit to stand trial if released."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both custody on delivery of the fit verdict and reasonable grounds to believe the accused would become unfit if released."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-COURT, and CC-672.1-HOSPITAL; 'unfit to stand trial' (s. 2) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'unfit to stand trial'",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.3",
+      "provision": "672.3",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Two substantive EN/FR divergences: (1) EN 'it shall not be tried' (prohibition on trying the issue) vs FR 'le tribunal est dessaisi de la question' (divestment of court jurisdiction/seisin); (2) EN 'before the issue is tried' vs FR 'avant qu’un verdict ne soit rendu à l’égard de la question' (later timing cutoff extending until verdict)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Matches EN 'it shall not be tried' (prohibition), whereas FR 'le tribunal est dessaisi de la question' divests the court of seisin/jurisdiction rather than stating a bare prohibition.",
+          "anchor": "le tribunal est dessaisi de la question"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' matches FR 'le tribunal' and the actor conducting the postponed trial in EN."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Discloses the 'shall not be tried' vs 'dessaisi' divergence, but completely omits the second bilingual divergence on the discharge/acquittal timing cutoff: EN 'before the issue is tried' vs FR 'avant qu’un verdict ne soit rendu à l’égard de la question' (Error Pattern 74).",
+          "anchor": "avant qu’un verdict ne soit rendu à l’égard de la question"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "conditions[1] encodes only EN 'before the issue is tried' and omits the distinct FR cutoff 'avant qu’un verdict ne soit rendu à l’égard de la question' (Error Patterns 24 and 74).",
+          "anchor": "et que l’accusé est acquitté ou libéré avant qu’un verdict ne soit rendu à l’égard de la question"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No explicit override trigger phrase appears in s. 672.3."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In s. 672.3, what is the shared meaning and procedural rule where EN cuts off at 'before the issue is tried' ('it shall not be tried') while FR cuts off at 'avant qu’un verdict ne soit rendu à l’égard de la question' ('le tribunal est dessaisi de la question')?",
+          "readingA": "English text: if discharge/acquittal occurs before the fitness issue is tried, the fitness issue shall not be tried (prohibition; unclear under EN alone if acquittal occurs mid-fitness-trial before verdict). Anchor: 'and the accused is discharged or acquitted before the issue is tried, it shall not be tried.'",
+          "readingB": "French text: if discharge/acquittal occurs at any time before a fitness verdict is rendered, the court loses jurisdiction over the fitness issue ('le tribunal est dessaisi de la question'). Anchor: 'et que l’accusé est acquitté ou libéré avant qu’un verdict ne soit rendu à l’égard de la question, le tribunal est dessaisi de la question.'",
+          "whatTurnsOnIt": "Whether an acquittal/discharge entered after a postponed fitness trial starts—but before a fitness verdict is rendered—terminates the fitness proceeding, and whether 'dessaisi' carries broader jurisdictional consequences than 'shall not be tried'."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.31",
+      "provision": "672.31",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'les plaidoyers sont mis de côté et le jury est libéré' uses legislative present indicative with mandatory effect matching EN 'any plea that has been made shall be set aside and any jury shall be discharged'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be set aside and ... discharged' imposes mandatory duties on an unfit verdict."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' is the institutional actor setting aside pleas and discharging the jury."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the consequences of an unfit verdict."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the unfit-verdict trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED ('court' is not in s. 672.31 text); 'unfit to stand trial' (s. 2) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'unfit to stand trial'",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.32-1",
+      "provision": "672.32(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall not prevent the accused from being tried subsequently where the accused becomes fit to stand trial' and FR 'n’empêche pas l’accusé de subir un procès par la suite lorsqu’il devient apte à le subir' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'permission', whereas 'shall not prevent ... from being tried subsequently' preserves the prosecutorial/judicial power and accused's liability to subsequent trial against preclusion by an unfit verdict (characteristic of 'saving' under docs/rule-shape.md).",
+          "anchor": "A verdict of unfit to stand trial shall not prevent the accused from being tried subsequently where the accused becomes fit to stand trial."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "'the parties' does not appear in s. 672.32(1), collides with the Part XX.1 defined term 'party' (CC-672.1-PARTY, which includes hospital heads and interested persons), and 'the parties' do not try an accused—the court and prosecutor try the accused.",
+          "anchor": "shall not prevent the accused from being tried subsequently where the accused becomes fit to stand trial"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes non-preclusion of a subsequent trial if the accused becomes fit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures prior unfit verdict and subsequent restoration of fitness."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "If reclassified as 'saving' under docs/rule-shape.md, it would require an exception edge naming the preserved subsequent-trial liability/power; acceptable as empty if retained as 'permission'.",
+          "anchor": "shall not prevent the accused from being tried subsequently"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED; 'unfit to stand trial' (s. 2) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'unfit to stand trial'",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.32-2",
+      "provision": "672.32(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'on the party who asserts it, and is discharged by proof on the balance of probabilities' and FR 'La partie qui entend démontrer ... a la charge de le prouver, la preuve se faisant selon la prépondérance des probabilités' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Carried as 'definition' under the explicitly disclosed burden-allocation convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the party asserting restored fitness' matches 'the party who asserts it'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the burden and balance-of-probabilities standard, with convention disclosure."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures assertion of subsequent fitness."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED; 'unfit to stand trial' / fitness test (s. 2) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'unfit to stand trial' (and 'party' in trial vs disposition context)",
+          "where": "Criminal Code s. 2 / s. 672.1",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.33-1",
+      "provision": "672.33(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'whether sufficient evidence can be adduced at that time to put the accused on trial' is slightly narrower/more specific than FR 's’il existe toujours suffisamment d’éléments de preuve pour ordonner que l’accusé subisse son procès' (evidence existing might not be adducible; shared meaning requires sufficient adducible evidence at the time of the inquiry)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall hold an inquiry' / 'doit tenir une audience' imposes a mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court with jurisdiction in respect of the offence' accurately identifies the duty-bearing court."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Compresses 'to put the accused on trial' / 'pour ordonner que l’accusé subisse son procès' to 'for trial' (dropping the committal-style threshold phrasing) and adopts EN 'can then be adduced' without noting FR 's’il existe toujours'.",
+          "anchor": "to decide whether sufficient evidence can be adduced at that time to put the accused on trial"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Lists only 'The accused was found unfit to stand trial.', omitting the two-year timing schedule and the statutory termination condition ('until the accused is acquitted pursuant to subsection (6) or tried') (Error Patterns 30 and 32).",
+          "anchor": "not later than two years after the verdict is rendered and every two years thereafter until the accused is acquitted pursuant to subsection (6) or tried"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; deadlines ('two years') live in prose statement under docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words on s. 672.33(1); incoming notwithstanding edge sits on CC-672.33-1.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT; 'unfit to stand trial' (s. 2) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'unfit to stand trial'",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.33-1.1",
+      "provision": "672.33(1.1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN requires the court to be 'satisfied ... that the extension is necessary for the proper administration of justice', whereas FR uses the materially lower threshold 's’il est d’avis ... que cela servirait la bonne administration de la justice' ('would serve' rather than 'is necessary')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the court may extend' grants a discretionary judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' holds the power."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Silently encodes only the stricter EN threshold ('satisfied ... necessary for the proper administration of justice') without disclosing the materially broader FR threshold ('est d’avis ... cela servirait la bonne administration de la justice') (Error Patterns 24 and 74).",
+          "anchor": "s’il est d’avis, en se fondant sur la demande du poursuivant ou de l’accusé, que cela servirait la bonne administration de la justice"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Silently encodes only EN 'satisfied ... necessary' without recording FR 'est d’avis ... cela servirait', and conditions[1] omits the statutory evidentiary nexus 'on the basis of an application by the prosecutor or the accused'.",
+          "anchor": "where it is satisfied on the basis of an application by the prosecutor or the accused that the extension is necessary for the proper administration of justice"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the exact notwithstanding edge targeting 672.33(1) with verbatim words 'Despite subsection (1)'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT; 'prosecutor' (s. 2) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'prosecutor'",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "In s. 672.33(1.1), does extending the two-year inquiry period require strict 'necessity' (EN) or merely that extension 'would serve' the proper administration of justice (FR)?",
+          "readingA": "English text (narrower common meaning under R. v. Daoust Step 1): the court must be satisfied that the extension is 'necessary' for the proper administration of justice. Anchor: 'where it is satisfied on the basis of an application by the prosecutor or the accused that the extension is necessary for the proper administration of justice.'",
+          "readingB": "French text: the court need only be of the view ('s’il est d’avis') that extending the period 'would serve' ('servirait') the proper administration of justice. Anchor: 's’il est d’avis, en se fondant sur la demande du poursuivant ou de l’accusé, que cela servirait la bonne administration de la justice.'",
+          "whatTurnsOnIt": "Whether extensions of the two-year prima facie inquiry deadline require necessity or only administrative/judicial expediency serving the proper administration of justice."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.33-2",
+      "provision": "672.33(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'satisfied' is narrower than FR 'est d’avis'; EN 'any written material' clarifies FR 'les documents écrits'; EN 'prima facie case' aligns in Step 2 context (and marginal notes) with FR 'toujours suffisamment d’éléments de preuve pour ordonner que l’accusé subisse son procès'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the court may order' grants a discretionary judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' holds the power."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Drops the court's statutory decision standard 'if it is satisfied' / 'S’il est d’avis', turning a judicial satisfaction gate into a flat objective test ('if the application and submitted written material give reason to doubt'), and drops 'any' and 'by the accused'.",
+          "anchor": "if it is satisfied, on the basis of the application and any written material submitted by the accused, that there is reason to doubt that there is a prima facie case against the accused"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[1] omits the statutory cognitive predicate 'the court is satisfied, on the basis of...' / 'S’il est d’avis, en se fondant sur...'.",
+          "anchor": "if it is satisfied, on the basis of the application and any written material submitted by the accused, that there is reason to doubt that there is a prima facie case against the accused"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.33-3",
+      "provision": "672.33(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'sufficient evidence can be adduced to put the accused on trial' and FR 'il existe suffisamment d’éléments de preuve pour ordonner que l’accusé subisse son procès' agree in allocating the prima facie burden to the prosecutor."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Carried as 'definition' under the explicitly disclosed burden-allocation convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the prosecutor' bears the burden."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the prosecutor's burden at a s. 672.33 inquiry and discloses the convention."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 672.33 inquiry context."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED; 'prosecutor' (s. 2) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'prosecutor'",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.33-4-a",
+      "provision": "672.33(4)(a)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Two divergences: (1) EN imposes a mandatory duty on the court ('the court shall admit as evidence'), whereas FR states an impersonal admissibility rule ('Est admissible à l’audience'); (2) EN 'any affidavit containing evidence that would be admissible if given by the person making the affidavit as a witness in court' vs FR 'l’affidavit dont le contenu correspond aux déclarations qui, si elles étaient faites par le signataire à titre de témoin devant un tribunal, seraient admissibles en preuve'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "EN 'the court shall admit as evidence' supports 'duty', whereas FR 'Est admissible à l’audience' states an evidentiary admissibility rule without imposing a mandatory duty on the court.",
+          "anchor": "Est admissible à l’audience l’affidavit dont le contenu correspond aux déclarations qui, si elles étaient faites par le signataire à titre de témoin devant un tribunal, seraient admissibles en preuve"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' matches EN ('the court shall admit'), while FR uses impersonal 'Est admissible'."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Paraphrases 'shall admit' as 'shall receive', omits the EN mandatory-duty vs FR admissibility-rule modality divergence, and vaguely summarizes FR as 'qualifies it by its contents' instead of recording FR's signatory-witness declaration test.",
+          "anchor": "Est admissible à l’audience l’affidavit dont le contenu correspond aux déclarations qui, si elles étaient faites par le signataire à titre de témoin devant un tribunal, seraient admissibles en preuve"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Lists only 'An inquiry is held under section 672.33.', omitting the substantive admissibility prerequisite that the affidavit's evidence/statements would be admissible if given by the maker/signatory as a witness in court (Error Patterns 30 and 32).",
+          "anchor": "any affidavit containing evidence that would be admissible if given by the person making the affidavit as a witness in court"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In s. 672.33(4)(a), is the rule a mandatory duty to admit qualifying affidavits (EN) or an admissibility rule (FR), and how does EN 'containing evidence' compare to FR 'dont le contenu correspond aux déclarations ... par le signataire'?",
+          "readingA": "English text: the court has a mandatory duty ('shall admit as evidence') to receive any affidavit containing evidence admissible if given orally by its maker as a witness in court. Anchor: 'the court shall admit as evidence (a) any affidavit containing evidence that would be admissible if given by the person making the affidavit as a witness in court'",
+          "readingB": "French text: an affidavit whose contents correspond to statements that would be admissible if made by the signatory as a witness before a court is admissible ('Est admissible'), without 'shall admit' mandatory framing. Anchor: 'Est admissible à l’audience l’affidavit dont le contenu correspond aux déclarations qui, si elles étaient faites par le signataire à titre de témoin devant un tribunal, seraient admissibles en preuve'",
+          "whatTurnsOnIt": "Whether the court retains residual evidentiary exclusion discretion and whether mixed/partially inadmissible affidavits are governed by EN 'containing' vs FR content-correspondence."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.33-4-b",
+      "provision": "672.33(4)(b)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Three divergences: (1) EN 'the court shall admit as evidence' vs FR 'sont également admissibles'; (2) EN 'oral testimony' vs FR 'témoignages'; (3) EN 'a previous inquiry or hearing held before a court' vs FR 'd’audiences semblables ou à l’occasion de procédures judiciaires' (FR 'audiences semblables' is narrower than any hearing while 'procédures judiciaires' is broader/different)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "EN 'the court shall admit as evidence' supports 'duty', whereas FR 'sont également admissibles' states an evidentiary admissibility rule.",
+          "anchor": "sont également admissibles les copies conformes des témoignages déjà recueillis lors d’audiences semblables ou à l’occasion de procédures judiciaires portant sur l’infraction reprochée à l’accusé"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' matches EN ('the court shall admit'), while FR uses impersonal 'sont également admissibles'."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Omits the EN 'shall admit' vs FR 'sont également admissibles' modality gap and EN 'oral testimony' vs FR 'témoignages', mischaracterizes FR as uniformly 'the broader French wording' when 'audiences semblables' is narrower than 'previous inquiry or hearing', and changes 'admit' to 'receive'.",
+          "anchor": "any certified copy of the oral testimony given at a previous inquiry or hearing held before a court in respect of the offence with which the accused is charged"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Lists only 'An inquiry is held under section 672.33.', omitting all qualifying conditions on the certified copy, prior testimony, prior court/judicial forum, and nexus to the charged offence (Error Patterns 30 and 32).",
+          "anchor": "any certified copy of the oral testimony given at a previous inquiry or hearing held before a court in respect of the offence with which the accused is charged"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In s. 672.33(4)(b), what prior proceedings and testimony types qualify across EN ('oral testimony given at a previous inquiry or hearing held before a court') and FR ('témoignages déjà recueillis lors d’audiences semblables ou à l’occasion de procédures judiciaires')?",
+          "readingA": "English text: mandatory admission of certified copies of oral testimony from any previous inquiry or hearing held before a court concerning the charged offence. Anchor: 'the court shall admit as evidence ... (b) any certified copy of the oral testimony given at a previous inquiry or hearing held before a court in respect of the offence with which the accused is charged.'",
+          "readingB": "French text: admissibility rule covering 'témoignages' (not explicitly limited to oral) taken at 'similar hearings' ('audiences semblables'—narrower) or 'judicial proceedings' ('procédures judiciaires'—not limited to 'held before a court' hearings) concerning the charged offence. Anchor: 'sont également admissibles les copies conformes des témoignages déjà recueillis lors d’audiences semblables ou à l’occasion de procédures judiciaires portant sur l’infraction reprochée à l’accusé.'",
+          "whatTurnsOnIt": "Whether non-similar court hearings or non-court judicial proceedings and non-oral recorded testimony fall within s. 672.33(4)(b), and whether admission is mandatory or subject to residual judicial control."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.33-5",
+      "provision": "672.33(5)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Two divergences: (1) EN permissive 'The court may determine' vs FR legislative present indicative 'Le tribunal détermine' (mandatory/declarative, contrasted with 'et peut ordonner' in the next clause); (2) EN 'may follow the practices and procedures in respect of a preliminary inquiry under Part XVIII' vs FR 'peut ordonner qu’elle se tienne en conformité avec les dispositions de la partie XVIII applicables aux enquêtes préliminaires'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Bundles two differently triggered norms into one 'power' rule (Error Patterns 39 and 93) and masks the bilingual contrast between EN 'may determine' and FR indicative 'détermine' (contrasted with 'et peut ordonner').",
+          "anchor": "Le tribunal détermine la façon de tenir l’audience et peut ordonner qu’elle se tienne en conformité avec les dispositions de la partie XVIII applicables aux enquêtes préliminaires s’il conclut que l’intérêt de la justice l’exige."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' exercises both functions."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Drops the court's conclusion predicate ('where it concludes' / 's’il conclut'), silently omits both bilingual divergences ('may determine' vs 'détermine'; 'follow the practices and procedures' vs 'ordonner qu’elle se tienne en conformité avec les dispositions de la partie XVIII'), and bundles two differently conditioned norms.",
+          "anchor": "The court may determine the manner in which an inquiry under this section is conducted and may follow the practices and procedures in respect of a preliminary inquiry under Part XVIII where it concludes that the interests of justice so require."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Error Pattern 67: conditions[1] ('The court concludes that the interests of justice require following those practices and procedures.') attaches a limb-specific condition from the second clause as a rule-wide condition governing the unconditional first clause ('determine the manner'), and omits FR 'ordonner qu’elle se tienne en conformité avec les dispositions de la partie XVIII'.",
+          "anchor": "where it concludes that the interests of justice so require"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-COURT ('accused' is not in s. 672.33(5))."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In s. 672.33(5), is determining the inquiry manner discretionary (EN 'may determine') or mandatory (FR 'détermine'), and does the second limb empower informal adoption of Part XVIII practices/procedures (EN) or a formal order applying Part XVIII statutory provisions (FR)?",
+          "readingA": "English text: 'The court may determine the manner ... and may follow the practices and procedures in respect of a preliminary inquiry under Part XVIII where it concludes that the interests of justice so require.'",
+          "readingB": "French text: 'Le tribunal détermine la façon de tenir l’audience et peut ordonner qu’elle se tienne en conformité avec les dispositions de la partie XVIII applicables aux enquêtes préliminaires s’il conclut que l’intérêt de la justice l’exige.'",
+          "whatTurnsOnIt": "Whether the court must establish the manner of inquiry and whether invoking Part XVIII requires a formal order binding the inquiry to Part XVIII statutory provisions rather than merely following preliminary-inquiry practices."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-672.33-6",
+      "provision": "672.33(6)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Four divergences: (1) scope EN 'an inquiry under this section' (including s. 672.33(2) accused-initiated inquiries) vs FR 'à l’audience tenue en conformité avec le paragraphe (1)'; (2) timing EN 'on the completion' vs FR 'à l’audience'; (3) burden/polarity EN 'sufficient evidence cannot be adduced' vs FR 'le poursuivant n’a pas démontré'; (4) evidentiary test EN 'cannot be adduced' vs FR 'existe toujours'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the court shall acquit' / 'Le tribunal acquitte' imposes a mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' bears the duty."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Drops 's’il est convaincu' ('if satisfied/convinced') and 'pour ordonner que l’accusé subisse son procès' ('to order that the accused stand trial') from the FR summary, and omits both EN 'on the completion' vs FR 'à l’audience' and the 'under this section' vs 'paragraphe (1)' scope divergence from the closing reservation ('distinct test or timing').",
+          "anchor": "Le tribunal acquitte l’accusé s’il est convaincu que le poursuivant n’a pas démontré, à l’audience tenue en conformité avec le paragraphe (1), qu’il existe toujours suffisamment d’éléments de preuve pour ordonner que l’accusé subisse son procès."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[0] ('An inquiry under section 672.33 is complete.') hard-codes EN's 'on the completion of an inquiry under this section' as a shared rule-wide condition conflicting with FR 'à l’audience tenue en conformité avec le paragraphe (1)'; conditions[2] drops 's’il est convaincu'; and flat conjunctive listing reads the reserved EN and FR tests cumulatively rather than disjunctively.",
+          "anchor": "Where, on the completion of an inquiry under this section, the court is satisfied that sufficient evidence cannot be adduced to put the accused on trial"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule with no numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-COURT; 'prosecutor' (s. 2, used in FR) is an external gap."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Defined term 'prosecutor' (used in FR text)",
+          "where": "Criminal Code s. 2",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "In s. 672.33(6), does mandatory acquittal apply on completion of any s. 672.33 inquiry when satisfied sufficient evidence cannot be adduced (EN), or only at a s. 672.33(1) inquiry when convinced the prosecutor has failed to show sufficient evidence still exists (FR)?",
+          "readingA": "English text: applies 'on the completion of an inquiry under this section' (including s. 672.33(2) accused-initiated inquiries) if the court is satisfied 'sufficient evidence cannot be adduced to put the accused on trial'. Anchor: 'Where, on the completion of an inquiry under this section, the court is satisfied that sufficient evidence cannot be adduced to put the accused on trial, the court shall acquit the accused.'",
+          "readingB": "French text: applies at an inquiry held under subsection (1) ('à l’audience tenue en conformité avec le paragraphe (1)') if convinced that the prosecutor has failed to demonstrate that sufficient evidence still exists ('n’a pas démontré ... qu’il existe toujours suffisamment d’éléments de preuve pour ordonner que l’accusé subisse son procès'). Anchor: 'Le tribunal acquitte l’accusé s’il est convaincu que le poursuivant n’a pas démontré, à l’audience tenue en conformité avec le paragraphe (1), qu’il existe toujours suffisamment d’éléments de preuve pour ordonner que l’accusé subisse son procès.'",
+          "whatTurnsOnIt": "Whether an accused-initiated s. 672.33(2) inquiry can trigger mandatory s. 672.33(6) acquittal, whether acquittal may occur mid-hearing before formal completion, and whether uncertainty/tie falls on the prosecutor (FR) or requires positive judicial satisfaction of non-adducibility (EN)."
+        }
+      ],
+      "guidanceNotes": []
+    }
+  ]
+}

@@ -98,6 +98,165 @@ theorem correct (x : Input) : evaluate x = reference x := pensionStages_eq_refer
 
 end Pension
 
+namespace PartialPension
+
+structure Input where
+  years : Nat
+  full : ExactAmount
+
+def evaluate (x : Input) :=
+  OasPensionEligibilityAmount.partialMonthlyPension (Amount.ofInt x.years) x.full.val
+
+def reference (x : Input) :=
+  partialPensionReference x.years x.full.val
+
+theorem correct (x : Input) : evaluate x = reference x := partialMonthlyPension_eq_reference x.years x.full.val
+
+end PartialPension
+
+abbrev NonNegAmount := {a : Amount // 0 < a.den ∧ 0 ≤ a.num}
+
+namespace BasicAmount
+
+structure Input where
+  quarterStart : Nat
+
+def evaluate (x : Input) :=
+  (OasPensionEligibilityAmount.basicFullPension1985,
+   evalRuleOasPensionCond OasPensionEligibilityAmount.rule_OASP_7_1
+     { paymentQuarterStartYyyymmdd := x.quarterStart })
+
+def reference (x : Input) :=
+  (OasAmounts.basicAmountReference, decide (x.quarterStart = 19850101))
+
+theorem correct (x : Input) : evaluate x = reference x :=
+  Prod.ext OasAmounts.basicFullPension1985_eq_reference
+    (OasAmounts.basicAmountApplies_eq x.quarterStart)
+
+end BasicAmount
+
+namespace Age75Full
+
+structure Input where
+  base : ExactAmount
+  timing : OasAmounts.Age75Timing
+
+def evaluate (x : Input) :=
+  (OasPensionEligibilityAmount.age75FullPension x.base.val,
+   evalRuleOasPensionCond OasPensionEligibilityAmount.rule_OASP_7_5
+     (OasAmounts.age75Case x.timing .fullPensionBaseCalculatedUnderS7_1To4))
+
+def reference (x : Input) :=
+  (OasAmounts.increaseByTenPercent x.base.val,
+   OasAmounts.age75PeriodReference x.timing)
+
+theorem correct (x : Input) : evaluate x = reference x :=
+  Prod.ext (OasAmounts.age75FullPension_eq_reference x.base.val) (OasAmounts.age75_full_applies x.timing)
+
+end Age75Full
+
+namespace DeferredFull
+
+structure Input where
+  base : ExactAmount
+  months : Nat
+
+def evaluate (x : Input) :=
+  OasPensionEligibilityAmount.deferredFullPension x.base.val (Amount.ofInt x.months)
+
+def reference (x : Input) :=
+  OasAmounts.deferralReference x.base.val x.months
+
+theorem correct (x : Input) : evaluate x = reference x :=
+  OasAmounts.deferredFullPension_eq_reference x.base.val x.months
+
+end DeferredFull
+
+namespace DeferredPartial
+
+structure Input where
+  partialAtQualification : ExactAmount
+  months : Nat
+
+def evaluate (x : Input) :=
+  OasPensionEligibilityAmount.deferredPartialPension x.partialAtQualification.val
+    (Amount.ofInt x.months)
+
+def reference (x : Input) :=
+  OasAmounts.deferralReference x.partialAtQualification.val x.months
+
+theorem correct (x : Input) : evaluate x = reference x :=
+  OasAmounts.deferredPartialPension_eq_reference x.partialAtQualification.val x.months
+
+end DeferredPartial
+
+namespace Greatest
+
+structure Input where
+  deferredFull : Option NonNegAmount
+  deferredPartial : NonNegAmount
+  approvalPartial : NonNegAmount
+  decidesOtherwise : Bool
+
+def evaluate (x : Input) :=
+  (OasAmounts.greatestEvaluated (x.deferredFull.map (·.val)) x.deferredPartial.val
+     x.approvalPartial.val,
+   evalRuleOasPensionCond OasPensionEligibilityAmount.rule_OASP_7_1_3
+     (OasAmounts.greatestCase x.decidesOtherwise))
+
+def reference (x : Input) :=
+  (OasAmounts.greatestReference (x.deferredFull.map (·.val)) x.deferredPartial.val
+     x.approvalPartial.val,
+   !x.decidesOtherwise)
+
+theorem correct (x : Input) : evaluate x = reference x :=
+  Prod.ext
+    (OasAmounts.greatestEvaluated_eq_reference _ _ _ x.deferredPartial.property.2
+      x.approvalPartial.property.2)
+    (OasAmounts.greatest_applies x.decidesOtherwise)
+
+end Greatest
+
+namespace Age75DeferredFull
+
+structure Input where
+  deferredFull : ExactAmount
+  timing : OasAmounts.Age75Timing
+
+def evaluate (x : Input) :=
+  (OasPensionEligibilityAmount.age75DeferredFullPension x.deferredFull.val,
+   evalRuleOasPensionCond OasPensionEligibilityAmount.rule_OASP_7_1_5
+     (OasAmounts.age75Case x.timing .deferredFullUnderS7_1_1))
+
+def reference (x : Input) :=
+  (OasAmounts.increaseByTenPercent x.deferredFull.val,
+   OasAmounts.age75PeriodReference x.timing)
+
+theorem correct (x : Input) : evaluate x = reference x :=
+  Prod.ext (OasAmounts.age75DeferredFullPension_eq_reference x.deferredFull.val) (OasAmounts.age75_deferredFull_applies x.timing)
+
+end Age75DeferredFull
+
+namespace Age75DeferredPartial
+
+structure Input where
+  deferredPartial : ExactAmount
+  timing : OasAmounts.Age75Timing
+
+def evaluate (x : Input) :=
+  (OasPensionEligibilityAmount.age75DeferredPartialPension x.deferredPartial.val,
+   evalRuleOasPensionCond OasPensionEligibilityAmount.rule_OASP_7_1_6
+     (OasAmounts.age75Case x.timing .deferredPartialUnderS7_1_2))
+
+def reference (x : Input) :=
+  (OasAmounts.increaseByTenPercent x.deferredPartial.val,
+   OasAmounts.age75PeriodReference x.timing)
+
+theorem correct (x : Input) : evaluate x = reference x :=
+  Prod.ext (OasAmounts.age75DeferredPartialPension_eq_reference x.deferredPartial.val) (OasAmounts.age75_deferredPartial_applies x.timing)
+
+end Age75DeferredPartial
+
 namespace SingleSupplement
 
 structure Input where

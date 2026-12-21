@@ -1,0 +1,100 @@
+{
+  "run": {
+    "status": "blocked",
+    "agentRole": "Independent second-reading lawyer agent; mechanical pre-pass only",
+    "modelFamilyVersion": "OpenAI Codex (GPT-6)",
+    "date": "2026-12-19",
+    "jurisdiction": "Federal (Canada)",
+    "block": "eta-rebates",
+    "sourceVersion": {
+      "instrument": "Excise Tax Act (E-15)",
+      "justiceCanadaXmlCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+      "englishPath": "src-data/laws-lois-xml/eng/acts/E-15.xml",
+      "frenchPath": "src-data/laws-lois-xml/fra/lois/E-15.xml",
+      "pointInTimeDate": "2026-10-29",
+      "englishAndFrench": "yes; source commit matches the registry pin",
+      "rulesJsonSha256": "e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2"
+    },
+    "claimStatementHash": "stmt-7bbf5bb4 (verify in docs/rules-blocks.json)",
+    "drafterFamily": "not recorded in the block registry entry on main; therefore filed as second-reading",
+    "scopeIntended": "All 494 rules (3,952 rule-field slots), bilingual statutory text, applicability preflight, and docs/error-patterns.md.",
+    "rulesJudged": [],
+    "fieldVerdicts": [],
+    "gapCalls": [],
+    "escalations": [],
+    "guidanceNotes": [],
+    "notChecked": [
+      "French version",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date",
+      "All 494 rules and their fields: no substantive rule-by-rule judgment was completed.",
+      "Error patterns 1–106 were not applied to individual rules.",
+      "Applicability, commencement, transition and savings evidence was not packet-checked.",
+      "Boundary suite and full lake build were not completed; the targeted Lean process remained queued for the shared Lake slot."
+    ],
+    "mechanicalChecks": {
+      "golden": {
+        "command": "python3 tools/check_golden.py --committed-only",
+        "result": "pass",
+        "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+      },
+      "counts": {
+        "command": "python3 tools/check_counts.py",
+        "result": "pass",
+        "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+      },
+      "accounting": {
+        "command": "python3 tools/accounting.py --rules results/eta-rebates-rules.json --xml src-data/laws-lois-xml/eng/acts/E-15.xml --out /tmp/eta-rebates-accounting",
+        "result": "763 unadjudicated scanner findings",
+        "rules": 494,
+        "accountingVarsFile": "none for eta-rebates",
+        "findingsAreLegalVerdicts": false
+      },
+      "comparators": {
+        "command": "python3 tools/comparators.py --rules results/eta-rebates-rules.json --xml-en src-data/laws-lois-xml/eng/acts/E-15.xml --xml-fr src-data/laws-lois-xml/fra/lois/E-15.xml",
+        "result": "72 unadjudicated scanner findings",
+        "formulaRules": 102,
+        "languages": [
+          "English",
+          "French"
+        ],
+        "findingsAreLegalVerdicts": false
+      },
+      "boundary": {
+        "command": "LEANLAWBAR_LAKE_SHIM env lean tests/boundary/BoundaryEtaRebates.lean",
+        "result": "not completed; queued behind occupied shared Lake slot and stopped without starting a concurrent Lake process"
+      },
+      "targetedLean": {
+        "command": "LEANLAWBAR_LAKE_SHIM env lean CaLaw/Rules/EtaRebates.lean",
+        "result": "not completed; queued behind occupied shared Lake slot and stopped"
+      },
+      "fullLakeBuild": "not run"
+    },
+    "blockers": [
+      {
+        "kind": "unadjudicated-layer-1-findings",
+        "detail": "Accounting produced 763 findings and bilingual comparator accounting produced 72 findings. The registry describes unresolved/unexamined diagnostics; this run did not determine which flags are substantive, documented false positives, or otherwise resolved. No rule-level claims are made."
+      },
+      {
+        "kind": "layer-2-lean-check-not-completed",
+        "detail": "The targeted boundary and Lean checks remained queued for the shared Lake slot. They were stopped without launching concurrent Lake processes."
+      },
+      {
+        "kind": "review-scope",
+        "detail": "The required field-by-field packet judgment covers 494 rules and was not completed. This artifact records a blocked pre-pass, not a substantive verification."
+      }
+    ],
+    "priorRunComparison": {
+      "registryRunsBeforeThisRun": 2,
+      "disagreements": [],
+      "detail": "No substantive comparison is possible because this run issued no rule-field verdicts. The prior records describe a targeted reading and a blocked adversarial attempt; the previous Codex artifact records a source-pin mismatch, while this checkout now matches the pinned commit."
+    },
+    "patternChecklist": {
+      "library": "docs/error-patterns.md",
+      "total": 106,
+      "status": "not-tested-against-rules"
+    }
+  }
+}

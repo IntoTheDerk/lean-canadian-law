@@ -61,6 +61,29 @@ SLICE = os.path.join(ROOT, "CaLaw", "Rules", "CcAppealsIndictablePowers.lean")
 JSON_OUT = os.path.join(ROOT, "results", "cc-appeals-indictable-powers-rules.json")
 
 
+# Definitions relied on from landed blocks, checked against their results
+# files and resolved in the slice by importing their modules.
+EXTERNAL_DEFINITIONS = {
+    "cc-appeals-indictable-rights": {
+        "CC-673-1A": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1A",
+        "CC-673-1B": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1B",
+        "CC-673-1C": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1C",
+        "CC-673-1D": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1D",
+        "CC-673-1E": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1E",
+    },
+    "cc-appeals-supreme-court": {
+        "CC-2-PROSECUTOR": "CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR",
+        "CC-2-PROVINCIAL-COURT-JUDGE": "CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_PROVINCIAL_COURT_JUDGE",
+        "CC-2-UNFIT-TO-STAND-TRIAL": "CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_UNFIT_TO_STAND_TRIAL",
+        "CC-2-MENTAL-DISORDER": "CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_MENTAL_DISORDER",
+    },
+    "cc-foundations-general": {
+        "CC-2-AG": "CaLaw.Rules.FoundationsGeneral.rule_CC_2_AG",
+        "CC-2-PROP": "CaLaw.Rules.FoundationsGeneral.rule_CC_2_PROP",
+    },
+}
+
+
 def E(kind, target, words, note=""):
     """An override edge; targetEncoded is computed by main()."""
     return {
@@ -119,7 +142,7 @@ D1 = [
               'supported by the evidence,',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-UNFIT-TO-STAND-TRIAL', 'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-1-a-ii',
      'provision': '686(1)(a)(ii)',
      'section': '686',
@@ -144,7 +167,7 @@ D1 = [
               'the ground of a wrong decision on a question of law, or',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1E', 'CC-2-UNFIT-TO-STAND-TRIAL', 'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-1-a-iii',
      'provision': '686(1)(a)(iii)',
      'section': '686',
@@ -169,7 +192,7 @@ D1 = [
               'miscarriage of justice;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1E', 'CC-2-UNFIT-TO-STAND-TRIAL', 'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-1-b-i',
      'provision': '686(1)(b)(i)',
      'section': '686',
@@ -198,7 +221,11 @@ D1 = [
               'of the indictment, was properly convicted on another count or part of the indictment,',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A',
+                  'CC-673-1B',
+                  'CC-673-1E',
+                  'CC-2-UNFIT-TO-STAND-TRIAL',
+                  'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-1-b-ii',
      'provision': '686(1)(b)(ii)',
      'section': '686',
@@ -227,7 +254,11 @@ D1 = [
               'paragraph (a),',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A',
+                  'CC-673-1B',
+                  'CC-673-1E',
+                  'CC-2-UNFIT-TO-STAND-TRIAL',
+                  'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-1-b-iii',
      'provision': '686(1)(b)(iii)',
      'section': '686',
@@ -268,7 +299,11 @@ D1 = [
               'occurred, or',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A',
+                  'CC-673-1B',
+                  'CC-673-1E',
+                  'CC-2-UNFIT-TO-STAND-TRIAL',
+                  'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-1-b-iv',
      'provision': '686(1)(b)(iv)',
      'section': '686',
@@ -311,7 +346,11 @@ D1 = [
               'court of appeal is of the opinion that the appellant suffered no prejudice thereby;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A',
+                  'CC-673-1B',
+                  'CC-673-1E',
+                  'CC-2-UNFIT-TO-STAND-TRIAL',
+                  'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-1-c',
      'provision': '686(1)(c)',
      'section': '686',
@@ -353,7 +392,12 @@ D1 = [
               'the trial court; or',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A',
+                  'CC-673-1B',
+                  'CC-673-1D',
+                  'CC-673-1E',
+                  'CC-2-UNFIT-TO-STAND-TRIAL',
+                  'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-1-d',
      'provision': '686(1)(d)',
      'section': '686',
@@ -396,7 +440,12 @@ D1 = [
               '672.45 in any manner deemed appropriate to the court of appeal in the circumstances.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A',
+                  'CC-673-1B',
+                  'CC-673-1D',
+                  'CC-673-1E',
+                  'CC-2-UNFIT-TO-STAND-TRIAL',
+                  'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-2',
      'provision': '686(2)',
      'section': '686',
@@ -412,7 +461,7 @@ D1 = [
               'order a new trial.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-686-3',
      'provision': '686(3)',
      'section': '686',
@@ -432,7 +481,7 @@ D1 = [
               'that is warranted in law.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1D', 'CC-673-1E']},
     {'id': 'CC-686-4-a',
      'provision': '686(4)(a)',
      'section': '686',
@@ -450,7 +499,7 @@ D1 = [
               'of appeal may (a) dismiss the appeal;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-UNFIT-TO-STAND-TRIAL', 'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-4-b-i',
      'provision': '686(4)(b)(i)',
      'section': '686',
@@ -470,7 +519,7 @@ D1 = [
               'and (i) order a new trial, or',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-UNFIT-TO-STAND-TRIAL', 'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-4-b-ii',
      'provision': '686(4)(b)(ii)',
      'section': '686',
@@ -509,7 +558,11 @@ D1 = [
               'direct the trial court to impose a sentence that is warranted in law.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A',
+                  'CC-673-1D',
+                  'CC-673-1E',
+                  'CC-2-UNFIT-TO-STAND-TRIAL',
+                  'CC-2-MENTAL-DISORDER']},
     {'id': 'CC-686-5-a',
      'provision': '686(5)(a)',
      'section': '686',
@@ -554,7 +607,7 @@ D1 = [
               'court composed of a judge and jury, the new trial shall be held accordingly;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-686-5-b',
      'provision': '686(5)(b)',
      'section': '686',
@@ -611,7 +664,7 @@ D1 = [
               'judge or provincial court judge who tried the accused in the first instance;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-PROVINCIAL-COURT-JUDGE']},
     {'id': 'CC-686-5-c',
      'provision': '686(5)(c)',
      'section': '686',
@@ -664,7 +717,7 @@ D1 = [
               'forth the offence in respect of which the new trial was ordered; and',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1B', 'CC-2-PROVINCIAL-COURT-JUDGE']},
     {'id': 'CC-686-5-d',
      'provision': '686(5)(d)',
      'section': '686',
@@ -735,7 +788,7 @@ D1 = [
               'who tried the accused in the first instance.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1B', 'CC-2-PROVINCIAL-COURT-JUDGE']},
     {'id': 'CC-686-5.01-a',
      'provision': '686(5.01)(a)',
      'section': '686',
@@ -829,7 +882,7 @@ D1 = [
               'in writing setting forth the offence in respect of which the new trial was ordered; and',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1B']},
     {'id': 'CC-686-5.01-d',
      'provision': '686(5.01)(d)',
      'section': '686',
@@ -877,7 +930,7 @@ D1 = [
               'before the judge who tried the accused in the first instance.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1B']},
     {'id': 'CC-686-5.1-a',
      'provision': '686(5.1)(a)',
      'section': '686',
@@ -900,7 +953,7 @@ D1 = [
               'provincial court judge;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-PROSECUTOR', 'CC-2-PROVINCIAL-COURT-JUDGE']},
     {'id': 'CC-686-5.1-b',
      'provision': '686(5.1)(b)',
      'section': '686',
@@ -965,7 +1018,7 @@ D1 = [
               'elect to have the trial heard before a judge without a jury.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-2-PROSECUTOR']},
     {'id': 'CC-686-5.2-DEEM',
      'provision': '686(5.2)',
      'section': '686',
@@ -1022,7 +1075,7 @@ D1 = [
               'stand trial, it shall, subject to subsection (7), order a new trial.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-UNFIT-TO-STAND-TRIAL']},
     {'id': 'CC-686-7',
      'provision': '686(7)',
      'section': '686',
@@ -1049,7 +1102,7 @@ D1 = [
               'and direct a judgment or verdict of acquittal to be entered.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-UNFIT-TO-STAND-TRIAL']},
     {'id': 'CC-686-8',
      'provision': '686(8)',
      'section': '686',
@@ -1063,7 +1116,7 @@ D1 = [
               '(6) or (7), it may make any order, in addition, that justice requires.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-687-1',
      'provision': '687(1)',
      'section': '687',
@@ -1078,7 +1131,7 @@ D1 = [
               'sentence is one fixed by law, consider the fitness of the sentence appealed against',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1D']},
     {'id': 'CC-687-1-a',
      'provision': '687(1)(a)',
      'section': '687',
@@ -1099,7 +1152,7 @@ D1 = [
               'was convicted; or',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1D']},
     {'id': 'CC-687-1-b',
      'provision': '687(1)(b)',
      'section': '687',
@@ -1116,7 +1169,7 @@ D1 = [
               'was convicted; or (b) dismiss the appeal.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1D']},
     {'id': 'CC-687-2',
      'provision': '687(2)',
      'section': '687',
@@ -1138,20 +1191,32 @@ D1 = [
               'court.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1D', 'CC-673-1E']},
     {'id': 'CC-688-1',
      'provision': '688(1)',
      'section': '688',
      'kind': 'permission',
      'actor': 'an appellant who is in custody',
      'statement': 'An appellant who is in custody is entitled, if the appellant wishes, to be present '
-                  'at the hearing of the appeal.',
-     'conditions': ['the appellant is in custody', 'the appellant wishes to be present'],
+                  'at the hearing of the appeal. Under s. 688(2)(a), an appellant who is represented '
+                  'by counsel is not so entitled where the appeal is on a ground involving a question '
+                  'of law alone, unless rules of court provide that the appellant is entitled to be '
+                  'present or the court of appeal or a judge of that court gives the appellant leave '
+                  'to be present.',
+     'conditions': ['the appellant is in custody',
+                    'the appellant wishes to be present',
+                    'the appellant is not represented by counsel, or the appeal is not on a ground '
+                    'involving a question of law alone, or rules of court provide that the appellant '
+                    'is entitled to be present, or the court of appeal or a judge of that court has '
+                    'given the appellant leave to be present'],
      'overrides': [{'kind': 'subjectTo',
-                    'target': '688(2)',
+                    'target': '688(2)(a)',
                     'targetEncoded': False,
                     'words': 'Subject to subsection (2)',
-                    'note': 'A represented appellant has no right to attend the listed proceedings.'}],
+                    'note': 'The text cites subsection (2) as a whole. Of its paragraphs, only (a) '
+                            'limits the hearing of the appeal, the one proceeding s. 688(1) covers; '
+                            '(b) and (c) concern other proceedings. The rules-of-court and leave '
+                            "qualifications of s. 688(2) are in this rule's conditions."}],
      'quote': 'Subject to subsection (2), an appellant who is in custody is entitled, if he desires, '
               'to be present at the hearing of the appeal.',
      'formula': None,
@@ -1186,7 +1251,7 @@ D1 = [
               'gives him leave to be present.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-688-2-b',
      'provision': '688(2)(b)',
      'section': '688',
@@ -1201,12 +1266,7 @@ D1 = [
                     'rules of court do not provide that the appellant is entitled to be present',
                     'the court of appeal or a judge of that court has not given the appellant leave to '
                     'be present'],
-     'overrides': [{'kind': 'exception',
-                    'target': '688(1)',
-                    'targetEncoded': False,
-                    'words': 'is not entitled to be present',
-                    'note': 'Marks the limit beside the s. 688(1) entitlement, which itself covers '
-                            'only the hearing of the appeal.'}],
+     'overrides': [],
      'quote': 'An appellant who is in custody and who is represented by counsel is not entitled to be '
               'present (a) at the hearing of the appeal, where the appeal is on a ground involving a '
               'question of law alone, (b) on an application for leave to appeal, or (c) on any '
@@ -1215,7 +1275,7 @@ D1 = [
               'gives him leave to be present.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-688-2-c',
      'provision': '688(2)(c)',
      'section': '688',
@@ -1230,12 +1290,7 @@ D1 = [
                     'rules of court do not provide that the appellant is entitled to be present',
                     'the court of appeal or a judge of that court has not given the appellant leave to '
                     'be present'],
-     'overrides': [{'kind': 'exception',
-                    'target': '688(1)',
-                    'targetEncoded': False,
-                    'words': 'is not entitled to be present',
-                    'note': 'Marks the limit beside the s. 688(1) entitlement, which itself covers '
-                            'only the hearing of the appeal.'}],
+     'overrides': [],
      'quote': 'An appellant who is in custody and who is represented by counsel is not entitled to be '
               'present (a) at the hearing of the appeal, where the appeal is on a ground involving a '
               'question of law alone, (b) on an application for leave to appeal, or (c) on any '
@@ -1244,7 +1299,7 @@ D1 = [
               'gives him leave to be present.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-688-2-LEAVE',
      'provision': '688(2)',
      'section': '688',
@@ -1253,13 +1308,20 @@ D1 = [
      'statement': 'The court of appeal or a judge of that court may give an appellant who is in '
                   'custody and is represented by counsel leave to be present at a proceeding listed in '
                   's. 688(2).',
-     'conditions': ['the appellant is in custody and is represented by counsel'],
+     'conditions': ['the appellant is in custody and is represented by counsel',
+                    'the proceeding is the hearing of an appeal on a ground involving a question of '
+                    'law alone, an application for leave to appeal, or proceedings preliminary or '
+                    'incidental to an appeal'],
      'overrides': [],
-     'quote': 'unless rules of court provide that he is entitled to be present or the court of appeal '
-              'or a judge thereof gives him leave to be present.',
+     'quote': 'An appellant who is in custody and who is represented by counsel is not entitled to be '
+              'present (a) at the hearing of the appeal, where the appeal is on a ground involving a '
+              'question of law alone, (b) on an application for leave to appeal, or (c) on any '
+              'proceedings that are preliminary or incidental to an appeal, unless rules of court '
+              'provide that he is entitled to be present or the court of appeal or a judge thereof '
+              'gives him leave to be present.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-688-2.1-a',
      'provision': '688(2.1)(a)',
      'section': '688',
@@ -1335,25 +1397,49 @@ D1 = [
      'quote': 'and the court of appeal shall consider any case of argument so presented.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-688-4',
      'provision': '688(4)',
      'section': '688',
-     'kind': 'power',
-     'actor': 'a court of appeal',
-     'statement': 'A court of appeal may exercise its power to impose sentence even though the '
-                  'appellant is not present.',
-     'conditions': [],
-     'overrides': [{'kind': 'notwithstanding',
-                    'target': "the appellant's absence",
+     'kind': 'saving',
+     'actor': 'the Act',
+     'statement': "Section 688(4) preserves a court of appeal's power to impose sentence, including "
+                  'under ss. 686(1)(c), 686(3)(b), 686(4)(b)(ii) and 687(1)(a): the court may exercise '
+                  'it even though the appellant is not present.',
+     'conditions': ['the court of appeal is exercising its power to impose sentence',
+                    'the appellant is not present'],
+     'overrides': [{'kind': 'exception',
+                    'target': '686(1)(c)',
                     'targetEncoded': False,
-                    'words': 'notwithstanding that the appellant is not present',
-                    'note': "The appellant's absence does not prevent sentencing."}],
+                    'words': 'may exercise its power to impose sentence notwithstanding that the '
+                             'appellant is not present',
+                    'note': 'Preserves this power to impose sentence: the court of appeal may exercise '
+                            'it even though the appellant is not present. The same holds for each '
+                            'sentencing power listed on the edges below.'},
+                   {'kind': 'exception',
+                    'target': '686(3)',
+                    'targetEncoded': False,
+                    'words': 'may exercise its power to impose sentence notwithstanding that the '
+                             'appellant is not present',
+                    'note': 's. 686(3)(b), on substituting a verdict.'},
+                   {'kind': 'exception',
+                    'target': '686(4)(b)(ii)',
+                    'targetEncoded': False,
+                    'words': 'may exercise its power to impose sentence notwithstanding that the '
+                             'appellant is not present',
+                    'note': 'On the literal text: s. 686(4) appeals are usually brought against the '
+                            'accused as respondent, and s. 688(4) speaks of the appellant.'},
+                   {'kind': 'exception',
+                    'target': '687(1)(a)',
+                    'targetEncoded': False,
+                    'words': 'may exercise its power to impose sentence notwithstanding that the '
+                             'appellant is not present',
+                    'note': 'Varying a sentence on a sentence appeal.'}],
      'quote': 'A court of appeal may exercise its power to impose sentence notwithstanding that the '
               'appellant is not present.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1D']},
     {'id': 'CC-689-1-a',
      'provision': '689(1)(a)',
      'section': '689',
@@ -1377,7 +1463,7 @@ D1 = [
               'appeal; and',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1E', 'CC-2-PROP']},
     {'id': 'CC-689-1-b',
      'provision': '689(1)(b)',
      'section': '689',
@@ -1402,7 +1488,7 @@ D1 = [
               'determined, where an appeal is taken or application for leave to appeal is made.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1E', 'CC-2-PROP']},
     {'id': 'CC-689-2',
      'provision': '689(2)',
      'section': '689',
@@ -1421,7 +1507,7 @@ D1 = [
               'conviction is quashed.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1E', 'CC-2-PROP']},
 ]
 
 
@@ -1433,9 +1519,9 @@ COMBOS = [
     ("CC-686-5-d", "686(5)(a)", "notwithstanding"),
     ("CC-686-5.01-d", "686(5.01)(a)", "notwithstanding"),
     ("CC-686-6", "686(7)", "subjectTo"),
-    ("CC-688-1", "688(2)", "subjectTo"),
     ("CC-688-2-a", "688(1)", "exception"),
-    ("CC-688-2-b", "688(1)", "exception"),
+    ("CC-688-1", "688(2)(a)", "subjectTo"),
+    ("CC-688-4", "687(1)(a)", "exception"),
 ]
 
 # No provision computes an amount: no value cases.
@@ -1487,10 +1573,12 @@ GOLDEN = [
      'rule_CC_687_2.kind == .definition && rule_CC_687_2.overrides.any (·.kind == .deeming)) = true'),
     # G8: presence and argument.
     ("golden_688_presence",
-     '(rule_CC_688_1.kind == .permission && edgeExists rules "CC-688-1" "688(2)" .subjectTo && '
-     '["CC-688-2-a", "CC-688-2-b", "CC-688-2-c"].all (fun i => edgeExists rules i "688(1)" .exception) && '
+     '(rule_CC_688_1.kind == .permission && edgeExists rules "CC-688-1" "688(2)(a)" .subjectTo && rule_CC_688_1.overrides.length == 1 && '
+     'edgeExists rules "CC-688-2-a" "688(1)" .exception && '
+     '[rule_CC_688_2_b, rule_CC_688_2_c].all (fun r => r.kind == .exemption && r.overrides.isEmpty && '
+     'r.conditions.contains "the court of appeal or a judge of that court has not given the appellant leave to be present") && '
      'rule_CC_688_2_LEAVE.kind == .power && rule_CC_688_3_a.kind == .permission && rule_CC_688_3_b.kind == .duty && '
-     'rule_CC_688_4.kind == .power) = true'),
+     'rule_CC_688_4.kind == .saving && (["686(1)(c)", "686(3)", "686(4)(b)(ii)", "687(1)(a)"].all (fun t => edgeExists rules "CC-688-4" t .exception))) = true'),
     # G9: restitution and forfeiture pending appeal.
     ("golden_689_suspension",
      '(rule_CC_689_1_a.kind == .definition && rule_CC_689_1_b.kind == .definition && '
@@ -1608,7 +1696,8 @@ def eval_expr(e, env):
             "greater": max(a, b), "excess": max(Fraction(0), a - b)}[op]
 
 
-def render(rules, labels, definition_ids, path):
+def render(rules, labels, definition_ids, path, ext=None):
+    ext = ext or {}
     lines = []
     lines.append(
         "-- Generated by tools/rules_cc-appeals-indictable-powers.py from its "
@@ -1619,6 +1708,8 @@ def render(rules, labels, definition_ids, path):
         "(Part XXI, ss. 686 to 690)."
     )
     lines.append("import CaLaw.Rules")
+    for mod in sorted({binding.rsplit(".", 1)[0] for bindings in ext.values() for binding in bindings.values()}):
+        lines.append(f"import {mod}")
     lines.append("")
     lines.append("set_option maxRecDepth 16384")
     lines.append("set_option maxHeartbeats 0")
@@ -1634,7 +1725,7 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     lines.append(
         f"def definitionIds : List String := "
-        f"[{', '.join(lean_str(x) for x in definition_ids)}]"
+        f"[{', '.join([binding + '.id' for bindings in ext.values() for binding in bindings.values()] + [lean_str(x) for x in definition_ids])}]"
     )
     lines.append("")
     names = []
@@ -1732,6 +1823,18 @@ def main():
     if len(lean_names) != len(set(lean_names)):
         failures.append("duplicate generated Lean rule names")
     definition_ids = [r["id"] for r in rules if r["kind"] == "definition"]
+    ext = globals().get("EXTERNAL_DEFINITIONS", {})
+    for block, bindings in ext.items():
+        # Each borrowed definition must be a landed definition rule of the
+        # named block; the slice imports that block's module and lists the
+        # binding's id, so the kernel checks the link too.
+        with open(os.path.join(ROOT, "results", f"{block}-rules.json"), encoding="utf-8") as fh:
+            landed = json.load(fh)
+        present = {x["id"] for x in landed if x["kind"] == "definition"}
+        missing = sorted(set(bindings) - present)
+        if missing:
+            failures.append(f"{block}: missing definitions {missing}")
+    link_ids = definition_ids + [i for bindings in ext.values() for i in bindings]
     provisions = {r["provision"] for r in rules}
     for r in rules:
         if r["kind"] not in KINDS:
@@ -1762,10 +1865,10 @@ def main():
                 o["kind"] != "deeming" and o["target"] in provisions
             )
         for link in r["defLinks"]:
-            if link not in definition_ids:
+            if link not in link_ids:
                 failures.append(
                     f"{r['id']}: defLink {link} is not an encoded "
-                    f"definition rule"
+                    f"definition rule (in-block or listed in EXTERNAL_DEFINITIONS)"
                 )
         for a in r["amounts"]:
             # Every recorded amount (label, numerator, denominator) must be
@@ -1819,7 +1922,7 @@ def main():
                 f"golden {name}: {rid} evaluates to {got}, expected {want}"
             )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
-    render(rules, labels, definition_ids, SLICE)
+    render(rules, labels, definition_ids, SLICE, ext)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
     total_edges = sum(len(r["overrides"]) for r in rules)

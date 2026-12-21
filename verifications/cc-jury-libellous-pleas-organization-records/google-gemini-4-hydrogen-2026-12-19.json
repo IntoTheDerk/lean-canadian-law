@@ -1,0 +1,1634 @@
+{
+  "block": "cc-jury-libellous-pleas-organization-records",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-7a29a4b2",
+  "layer": "second-reading",
+  "layerNote": "Filed as second-reading per verification protocol: docs/rules-blocks.json on main records holder 'richardsondx' and a prior second-reading by 'Separate OpenAI Codex GPT-6 Steward source-first bilingual reading', without explicitly naming the drafter's model family on main. This independent blind bilingual run uses Google Gemini (Gemini 4 Hydrogen (High) runner with an isolated Gemini Pro (Orchestrator Neon) advisor pass) across both official English and French C-46.xml.",
+  "who": "independent blind bilingual lawyer agent (second-reading; Google Gemini: Gemini 4 Hydrogen (High) runner with isolated Orchestrator (Neon) bilingual statutory advisor)",
+  "model": "Google Gemini (Gemini 4 Hydrogen (High); isolated Orchestrator (Neon) bilingual review)",
+  "date": "2026-12-19",
+  "sourceVersion": "Justice Canada XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code (C-46) EN (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21; export sha256 8fc93eae595162348ba4381eee11111e11e026a19d8b322902ea8c8541c599fd; applicable release window [2026-07-18, 2026-07-22) (with ss. 620-623 in force from 2004-03-31 under S.C. 2003, c. 21, s. 11 / SI/2004-22, ss. 614-619 repealed from 1992-02-04 under S.C. 1991, c. 43, s. 3 / SI/92-9, s. 625.1(1) from 1997-06-16 under S.C. 1997, c. 18, s. 73 / SI/97-68, and s. 625.1(2) from 2002-07-23 under S.C. 2002, c. 13, s. 50 / SI/2002-106)",
+  "scope": "25 of 25 rules (200 of 200 fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, Part XX ss. 611-625.1 (10 live sections; grouped ss. 614 to 619 / 614 à 619 verified repealed in both languages), every wrong, missing, and contestable verdict anchored to a verbatim substring of the official EN or FR XML packet",
+  "mechanical": {
+    "blockChecker": "python3 tools/rules_cc-jury-libellous-pleas-organization-records.py: C-46 cc-jury-libellous-pleas-organization-records: 25 rules {'applicationGate': 1, 'definition': 1, 'duty': 10, 'permission': 8, 'power': 4, 'prohibition': 1}; 4 edges with 2 internal; 40 definition links; 33 prose conditions; 4 combination and 15 Lean golden checks; all bilingual designation, commencement, repeal, quote, override-words and section checks pass",
+    "goldenCheck": "python3 tools/check_golden.py --committed-only: GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "countsCheck": "python3 tools/check_counts.py: COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+    "accounting": "python3 tools/accounting.py --rules results/cc-jury-libellous-pleas-organization-records-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml: accounting: 25 rules, 1 unaccounted items (CC-612-1 [overrides/T1] trigger 'in the absence of' — documented false positive in Steward record; condition phrase, not an override edge)",
+    "comparators": "python3 tools/comparators.py --rules results/cc-jury-libellous-pleas-organization-records-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml: comparator accounting: 0 formula rules, 0 unaccounted items",
+    "boundary": "not-applicable (0 typed formula rules)",
+    "leanChecks": "\"$LEANLAWBAR_LAKE_SHIM\" env lean CaLaw/Rules/CcJuryLibellousPleasOrganizationRecords.lean passed cleanly (exit 0); 0 sorry/native_decide in CaLaw/ or Rules/"
+  },
+  "summary": {
+    "rulesTotal": 25,
+    "rulesAllOk": 16,
+    "fieldsTotal": 200,
+    "countsByVerdict": {
+      "ok": 189,
+      "wrong": 5,
+      "missing": 3,
+      "contestable": 3
+    },
+    "countsByField": {
+      "kind": { "ok": 25, "wrong": 0, "missing": 0, "contestable": 0 },
+      "actor": { "ok": 25, "wrong": 0, "missing": 0, "contestable": 0 },
+      "statement": { "ok": 23, "wrong": 1, "missing": 0, "contestable": 1 },
+      "conditions": { "ok": 22, "wrong": 2, "missing": 0, "contestable": 1 },
+      "amounts": { "ok": 25, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 25, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 24, "wrong": 0, "missing": 0, "contestable": 1 },
+      "defLinks": { "ok": 20, "wrong": 2, "missing": 3, "contestable": 0 }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 22,
+      "diverge-shared-meaning": 1,
+      "diverge-escalate": 2
+    },
+    "escalationsTotal": 3
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-611-1",
+      "provision": "611(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'An accused who is charged with publishing a defamatory libel may plead that the defamatory matter published by him was true, and that it was for the public benefit...' and FR 'Un prévenu inculpé de publication de libelle diffamatoire peut invoquer comme défense que la chose diffamatoire par lui publiée était vraie et qu’il était d’intérêt public...' agree in every operative element."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately reflects 'may plead' ('peut invoquer comme défense').",
+          "anchor": "An accused who is charged with publishing a defamatory libel may plead that the defamatory matter published by him was true"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the accused' matches 'An accused who is charged with publishing a defamatory libel' ('Un prévenu').",
+          "anchor": "An accused who is charged with publishing a defamatory libel"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement preserves both cumulative plea elements (truth and public benefit in the manner and at the time of publication).",
+          "anchor": "may plead that the defamatory matter published by him was true, and that it was for the public benefit that the matter should have been published in the manner in which and at the time when it was published."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition captures the statutory prerequisite ('who is charged with publishing a defamatory libel'); prose condition is marked Design Plan v2 debt.",
+          "anchor": "who is charged with publishing a defamatory libel"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 611(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 611(1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 611(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-298-1' ('defamatory libel' / 'defamatory matter') and 'CC-299' ('publishing').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Substantive truth-and-public-benefit defence rule (s. 311), offence provisions (ss. 300-301), special-plea routing (s. 607(2)), and meaning of 'public benefit' ('intérêt public')",
+          "where": "Criminal Code ss. 300, 301, 311, 607(2) (outside slice) and case law",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-611-2",
+      "provision": "611(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may justify the defamatory matter in any sense in which it is specified in the count, or in the sense that the defamatory matter bears without being specified' and FR 'peut justifier la matière diffamatoire dans tout sens où elle est spécifiée dans le chef d’accusation, ou dans le sens que la matière diffamatoire comporte sans être spécifiée' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately reflects 'may justify' ('peut justifier').",
+          "anchor": "may justify the defamatory matter in any sense in which it is specified in the count"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the accused pleading justification' accurately identifies the person making the subsection (1) plea.",
+          "anchor": "A plea that is made under subsection (1) may justify the defamatory matter"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes both alternatives in the first limb (sense specified in the count or unspecified sense borne by the matter).",
+          "anchor": "may justify the defamatory matter in any sense in which it is specified in the count, or in the sense that the defamatory matter bears without being specified"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition 'A plea of justification under section 611 is made.' accurately reflects 'A plea that is made under subsection (1)' (since s. 611 has only one justification plea under s. 611(1)).",
+          "anchor": "A plea that is made under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in this limb of s. 611(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 611(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the first limb of s. 611(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-298-1' ('defamatory matter' / s. 611(1) libel plea) and 'CC-2-COUNT' ('count').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-611-2-SEPARATE-SENSES",
+      "provision": "611(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'separate pleas justifying the defamatory matter in each sense may be pleaded separately to each count as if two libels had been charged in separate counts' and FR 'des défenses distinctes justifiant la matière diffamatoire dans chacun des sens peuvent être invoquées séparément pour chaque chef d’accusation, comme s’il avait été imputé deux libelles dans des chefs d’accusation séparés' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately reflects 'may be pleaded separately' ('peuvent être invoquées séparément').",
+          "anchor": "separate pleas justifying the defamatory matter in each sense may be pleaded separately to each count"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the accused pleading justification' accurately supplies the party bearing the procedural permission.",
+          "anchor": "separate pleas justifying the defamatory matter in each sense may be pleaded separately to each count"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully states separate justification per sense, separate pleading to each count, and the 'as if two libels' treatment.",
+          "anchor": "separate pleas justifying the defamatory matter in each sense may be pleaded separately to each count as if two libels had been charged in separate counts."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition captures the s. 611 justification-plea context; plurality of senses is stated directly in the statement.",
+          "anchor": "A plea that is made under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Word 'two' in 'as if two libels had been charged' is an illustrative simile inside the deeming clause, not a statutory threshold or quantity.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 611(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge correctly quotes 'as if two libels had been charged in separate counts' with subject-matter target and targetEncoded=false.",
+          "anchor": "as if two libels had been charged in separate counts"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-298-1' ('defamatory matter' / 'libels') and 'CC-2-COUNT' ('count' / 'counts').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-611-3",
+      "provision": "611(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'A plea that is made under subsection (1) shall be in writing' and FR 'Une défense prévue par le paragraphe (1) est établie par écrit' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall be in writing' ('est établie par écrit').",
+          "anchor": "shall be in writing"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the accused pleading justification' accurately supplies the party required to make the plea in writing.",
+          "anchor": "A plea that is made under subsection (1) shall be in writing"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately states the written-form requirement and expressly notes the Criminal Code s. 2 definition of 'writing'.",
+          "anchor": "A plea that is made under subsection (1) shall be in writing"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately reflects 'A plea that is made under subsection (1)'.",
+          "anchor": "A plea that is made under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 611(3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 611(3); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 611(3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 dropped definition link: 'defLinks: []' omits Criminal Code s. 2 'writing' ('écrit'), which is substantive ('includes a document of any kind and any mode in which, and any material on which, words or figures... are written, printed or otherwise expressed') and is explicitly invoked by statement ('within the Code section 2 meaning'), while remaining unencoded in the slice and its imported providers.",
+          "anchor": "shall be in writing"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Criminal Code s. 2 definition of 'writing' ('écrit') (CC-2-WRITING, unencoded in slice or imported dependencies)",
+          "where": "Criminal Code s. 2 (C-46.xml)",
+          "limits": "defLinks, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-611-3-FACTS",
+      "provision": "611(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'and shall set out the particular facts by reason of which it is alleged to have been for the public good that the matter should have been published' and FR 'et expose les faits particuliers en raison desquels il est allégué qu’il fallait, pour le bien public, publier cette chose' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall set out' ('expose').",
+          "anchor": "shall set out the particular facts"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the accused pleading justification' accurately identifies who must plead the particular facts.",
+          "anchor": "A plea that is made under subsection (1) shall be in writing and shall set out the particular facts"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the duty to plead particular facts showing publication was for the public good.",
+          "anchor": "shall set out the particular facts by reason of which it is alleged to have been for the public good that the matter should have been published."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately reflects 'A plea that is made under subsection (1)'.",
+          "anchor": "A plea that is made under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 611(3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 611(3); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 611(3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 dropped definition link: 'defLinks: []' omits 'CC-299' (s. 299 'Publishing' / 'Publication'), which is already imported in the slice (linked by CC-611-1, CC-612-1, CC-612-1-KNOWLEDGE) and directly defines 'published' ('publier') in this clause of s. 611(3) ('that the matter should have been published').",
+          "anchor": "that the matter should have been published."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-611-4",
+      "provision": "611(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'The prosecutor may in his reply deny generally the truth of a plea that is made under this section.' and FR 'Le poursuivant peut, dans sa réplique, nier d’une manière générale la vérité d’une défense invoquée en vertu du présent article.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately reflects 'may in his reply deny generally' ('peut, dans sa réplique, nier').",
+          "anchor": "The prosecutor may in his reply deny generally the truth of a plea that is made under this section."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the prosecutor' matches 'The prosecutor' ('Le poursuivant').",
+          "anchor": "The prosecutor"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully states the prosecutor's right of general denial in reply.",
+          "anchor": "The prosecutor may in his reply deny generally the truth of a plea that is made under this section."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately reflects 'a plea that is made under this section'.",
+          "anchor": "a plea that is made under this section."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 611(4).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 611(4); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 611(4).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-PROSECUTOR' ('prosecutor'), the sole defined term in s. 611(4).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-612-1",
+      "provision": "612(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'The truth of the matters charged in an alleged libel shall not be inquired into in the absence of a plea of justification under section 611 unless the accused is charged with publishing the libel knowing it to be false' and FR 'La vérité des matières imputées dans un prétendu libelle ne peut être examinée en l’absence d’un plaidoyer de justification prévu par l’article 611, à moins que le prévenu ne soit accusé d’avoir publié le libelle, sachant qu’il était faux.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' accurately reflects 'shall not be inquired into' ('ne peut être examinée').",
+          "anchor": "The truth of the matters charged in an alleged libel shall not be inquired into"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the trier considering the alleged libel' appropriately names the judge/jury conducting the inquiry.",
+          "anchor": "The truth of the matters charged in an alleged libel shall not be inquired into"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the bar on inquiring into truth absent a s. 611 justification plea and notes the knowing-false-publication exception.",
+          "anchor": "The truth of the matters charged in an alleged libel shall not be inquired into in the absence of a plea of justification under section 611 unless the accused is charged with publishing the libel knowing it to be false"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both applicability conditions ('no plea of justification under section 611' and 'not charged with publishing the libel knowing it was false') match the statute.",
+          "anchor": "in the absence of a plea of justification under section 611 unless the accused is charged with publishing the libel knowing it to be false"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 612(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 612(1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is accurate: 'in the absence of a plea of justification under section 611' is a procedural applicability condition reinforcing s. 611 rather than an override of s. 611 (so the raw Layer 1 accounting.py T1 flag is a false positive), and the 'unless' exception is carried on CC-612-1-KNOWLEDGE.",
+          "anchor": "in the absence of a plea of justification under section 611"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-298-1' ('libel') and 'CC-299' ('publishing').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [
+        "accounting.py T1 raw flag on 'in the absence of' (false positive: procedural condition, not an override edge; Steward disposition noted in docs/rules-blocks.json)"
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-612-1-KNOWLEDGE",
+      "provision": "612(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'unless the accused is charged with publishing the libel knowing it to be false, in which case evidence of the truth may be given to negative the allegation that the accused knew that the libel was false' and FR 'à moins que le prévenu ne soit accusé d’avoir publié le libelle, sachant qu’il était faux. Dans ce cas, la preuve de la vérité peut être faite afin de réfuter l’allégation selon laquelle le prévenu savait que le libelle était faux.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately reflects 'evidence of the truth may be given' ('la preuve de la vérité peut être faite').",
+          "anchor": "evidence of the truth may be given to negative the allegation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the accused relying on evidence of truth' identifies the party adducing the evidence under the passive statutory wording (minor stylistic circularity, not an actor error).",
+          "anchor": "evidence of the truth may be given to negative the allegation that the accused knew that the libel was false."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately states that evidence of truth may be given to negate knowledge of falsity and notes the exception's reach to the absence of a justification plea.",
+          "anchor": "evidence of the truth may be given to negative the allegation that the accused knew that the libel was false."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Condition 2 ('The evidence addresses the allegation that the accused knew the libel was false.') weakens and broadens the statutory requirement: EN specifies 'evidence of the truth may be given to negative the allegation' and FR specifies 'la preuve de la vérité peut être faite afin de réfuter l’allégation'—merely 'addressing' knowledge omits both that the evidence is evidence of truth and the purposive restriction 'to negative' / 'afin de réfuter'.",
+          "anchor": "in which case evidence of the truth may be given to negative the allegation that the accused knew that the libel was false."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 612(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 612(1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge targeting '612(1)' with verbatim words 'unless the accused is charged with publishing the libel knowing it to be false' accurately encodes the exception to the sibling no-justification bar.",
+          "anchor": "unless the accused is charged with publishing the libel knowing it to be false"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-298-1' ('libel') and 'CC-299' ('publishing').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Substantive knowing-falsity libel offence (s. 300)",
+          "where": "Criminal Code s. 300 (outside slice)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-612-2",
+      "provision": "612(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'The accused may, in addition to a plea that is made under section 611, plead not guilty' and FR 'L’accusé peut, en plus d’un plaidoyer fait en vertu de l’article 611, nier sa culpabilité' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately reflects 'may ... plead not guilty' ('peut ... nier sa culpabilité').",
+          "anchor": "The accused may, in addition to a plea that is made under section 611, plead not guilty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the accused' matches 'The accused' ('L’accusé').",
+          "anchor": "The accused"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully states the permission to plead not guilty in addition to a s. 611 plea.",
+          "anchor": "The accused may, in addition to a plea that is made under section 611, plead not guilty"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition captures 'in addition to a plea that is made under section 611'.",
+          "anchor": "in addition to a plea that is made under section 611"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 612(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 612(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 612(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded block definitions are used in s. 612(2).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-612-2-JOINT-HEARING",
+      "provision": "612(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'and the pleas shall be inquired into together.' and FR 'et les plaidoyers sont examinés ensemble.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall be inquired into together' ('sont examinés ensemble').",
+          "anchor": "the pleas shall be inquired into together"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the trier hearing both pleas' appropriately names the adjudicator conducting the inquiry.",
+          "anchor": "the pleas shall be inquired into together"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the joint inquiry requirement when both pleas are made.",
+          "anchor": "the pleas shall be inquired into together."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions accurately reflect the joint-plea predicate ('a plea that is made under section 611' and 'plead not guilty').",
+          "anchor": "in addition to a plea that is made under section 611, plead not guilty"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 612(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 612(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 612(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded block definitions are used in this clause of s. 612(2).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-612-3",
+      "provision": "612(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Where a plea of justification is pleaded and the accused is convicted, the court may, in pronouncing sentence, consider whether the guilt of the accused is aggravated or mitigated by the plea.' and FR 'Lorsqu’un plaidoyer de justification est invoqué et que l’accusé est déclaré coupable, le tribunal peut, en prononçant la sentence, considérer si la culpabilité de l’accusé est aggravée ou atténuée par le plaidoyer.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' accurately reflects judicial sentencing authority ('the court may, in pronouncing sentence, consider').",
+          "anchor": "the court may, in pronouncing sentence, consider whether the guilt of the accused is aggravated or mitigated by the plea."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the sentencing court' matches 'the court ... in pronouncing sentence' ('le tribunal ... en prononçant la sentence').",
+          "anchor": "the court may, in pronouncing sentence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the court's discretionary consideration of aggravation or mitigation from the plea.",
+          "anchor": "may, in pronouncing sentence, consider whether the guilt of the accused is aggravated or mitigated by the plea."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions match the statutory 'Where' clause ('a plea of justification is pleaded' and 'the accused is convicted').",
+          "anchor": "Where a plea of justification is pleaded and the accused is convicted"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 612(3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 612(3); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 612(3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded block definitions are used in s. 612(3).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-613",
+      "provision": "613",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Any ground of defence for which a special plea is not provided by this Act may be relied on under the plea of not guilty.' and FR 'Tout motif de défense pour lequel un plaidoyer spécial n’est pas prévu par la présente loi peut être invoqué en vertu du plaidoyer de non-culpabilité.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately reflects 'may be relied on' ('peut être invoqué').",
+          "anchor": "may be relied on under the plea of not guilty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the accused' accurately identifies the party raising the defence under a not-guilty plea.",
+          "anchor": "Any ground of defence for which a special plea is not provided by this Act may be relied on under the plea of not guilty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully states the statutory permission to rely on any ground of defence lacking a special plea under a plea of not guilty.",
+          "anchor": "Any ground of defence for which a special plea is not provided by this Act may be relied on under the plea of not guilty."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Condition 2 ('The accused relies on the ground under a plea of not guilty.') is tautological with the permitted norm itself ('may be relied on under the plea of not guilty' / 'peut être invoqué en vertu du plaidoyer de non-culpabilité'); the provision states only a single precondition ('for which a special plea is not provided by this Act').",
+          "anchor": "Any ground of defence for which a special plea is not provided by this Act may be relied on under the plea of not guilty."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 613.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 613; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 613.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'this Act' ('la présente loi') refers to the Criminal Code itself rather than s. 2 'Act' ('Loi') concerning other Acts; no encoded block definitions are consumed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Special pleas authorized by Part XX (s. 607(1)) and general plea rule (s. 606(1))",
+          "where": "Criminal Code ss. 606(1), 607(1) (outside slice)",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-620",
+      "provision": "620",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Every organization against which an indictment is filed shall appear and plead by counsel or agent.' and FR 'Toute organisation contre laquelle un acte d’accusation est déposé comparaît et plaide par avocat ou représentant.' agree; note FR 'représentant' / EN 'agent' is distinct from s. 2 defined 'representative' (FR 'agent')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall appear and plead' ('comparaît et plaide').",
+          "anchor": "Every organization against which an indictment is filed shall appear and plead by counsel or agent."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the organization' matches 'Every organization' ('Toute organisation').",
+          "anchor": "Every organization against which an indictment is filed"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the duty of an indicted organization to appear and plead by counsel or agent.",
+          "anchor": "Every organization against which an indictment is filed shall appear and plead by counsel or agent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately reflects 'against which an indictment is filed' ('contre laquelle un acte d’accusation est déposé').",
+          "anchor": "against which an indictment is filed"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 620.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 620; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 620.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-ORGANIZATION', 'CC-2-IND', and 'CC-2-COUNSEL'; correctly omits CC-2-REP because s. 2 defines EN 'representative' (FR 'agent'), whereas s. 620 uses EN 'agent' (FR 'représentant').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Qualifications and authority of an 'agent' / 'représentant' appearing for an organization at trial (distinct from s. 2 'representative' / 'agent')",
+          "where": "Case law / procedural law outside C-46 XML",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-621-1",
+      "provision": "621(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'The clerk of the court or the prosecutor may, where an indictment is filed against an organization, cause a notice of the indictment to be served on the organization.' and FR 'Le greffier du tribunal ou le poursuivant peut faire signifier à l’organisation contre laquelle un acte d’accusation est déposé un avis à cet effet.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' accurately reflects official procedural authority ('The clerk of the court or the prosecutor may ... cause a notice ... to be served').",
+          "anchor": "The clerk of the court or the prosecutor may, where an indictment is filed against an organization, cause a notice of the indictment to be served on the organization."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the clerk of the court or the prosecutor' matches the statutory subject verbatim.",
+          "anchor": "The clerk of the court or the prosecutor"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the power to cause notice of the indictment to be served on the indicted organization.",
+          "anchor": "The clerk of the court or the prosecutor may, where an indictment is filed against an organization, cause a notice of the indictment to be served on the organization."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately reflects 'where an indictment is filed against an organization'.",
+          "anchor": "where an indictment is filed against an organization"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 621(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 621(1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 621(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all four s. 2 defined terms appearing in s. 621(1): 'CC-2-CLERK', 'CC-2-PROSECUTOR', 'CC-2-ORGANIZATION', and 'CC-2-IND'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-621-2",
+      "provision": "621(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'A notice of an indictment referred to in subsection (1) shall set out the nature and purport of the indictment' and FR 'Le cas échéant, l’avis indique la nature et la teneur de l’acte d’accusation' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall set out' ('indique').",
+          "anchor": "shall set out the nature and purport of the indictment"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the authority responsible for the subsection 621(1) notice' maps the inanimate statutory subject ('A notice of an indictment referred to in subsection (1)') to the responsible actor.",
+          "anchor": "A notice of an indictment referred to in subsection (1) shall set out the nature and purport of the indictment"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the mandatory disclosure of the indictment's nature and purport.",
+          "anchor": "shall set out the nature and purport of the indictment"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately reflects 'A notice of an indictment referred to in subsection (1)' ('Le cas échéant, l’avis').",
+          "anchor": "A notice of an indictment referred to in subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in this clause of s. 621(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 621(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in this clause of s. 621(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Pattern 19 surplus definition links: 'defLinks' carries 'CC-2-CLERK' and 'CC-2-PROSECUTOR', neither of which appears in s. 621(2) EN/FR text or in CC-621-2's actor/statement/conditions (only s. 621(1) names them), while also omitting 'CC-2-ORGANIZATION' even though s. 621(2) itself names 'organization' twice and refers to s. 621(1) notice to an organization.",
+          "anchor": "A notice of an indictment referred to in subsection (1) shall set out the nature and purport of the indictment"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-621-2-WARNING",
+      "provision": "621(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'and advise that, unless the organization appears on the date set out in the notice or the date fixed under subsection 548(2.1), and enters a plea, a plea of not guilty will be entered for the accused by the court, and that the trial of the indictment will be proceeded with as though the organization had appeared and pleaded.' and FR 'et fait savoir que, à moins que l’organisation ne comparaisse à la date qui y est spécifiée ou à celle fixée en vertu du paragraphe 548(2.1) et n’inscrive un plaidoyer, le tribunal inscrira pour l’accusée un plaidoyer de non-culpabilité et il sera procédé à l’instruction de l’acte d’accusation comme si l’organisation avait comparu et inscrit un plaidoyer.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall ... advise' ('fait savoir').",
+          "anchor": "shall set out the nature and purport of the indictment and advise that"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the authority responsible for the subsection 621(1) notice' maps the statutory subject ('A notice of an indictment referred to in subsection (1)') to the responsible actor.",
+          "anchor": "A notice of an indictment referred to in subsection (1)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the mandatory warning elements (both appearing on the notice date or s. 548(2.1) date and entering a plea, failing which not guilty will be entered and trial will proceed as if the organization had appeared and pleaded).",
+          "anchor": "advise that, unless the organization appears on the date set out in the notice or the date fixed under subsection 548(2.1), and enters a plea, a plea of not guilty will be entered for the accused by the court, and that the trial of the indictment will be proceeded with as though the organization had appeared and pleaded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately reflects 'A notice of an indictment referred to in subsection (1)'.",
+          "anchor": "A notice of an indictment referred to in subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 621(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 621(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is accurate: 'as though the organization had appeared and pleaded' describes the required content of the notice ('advise that...'), while s. 622 (CC-622-EFFECT) enacts the operative deeming effect.",
+          "anchor": "advise that, unless the organization appears on the date set out in the notice or the date fixed under subsection 548(2.1), and enters a plea"
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Pattern 19 surplus definition links: 'defLinks' carries 'CC-2-CLERK' and 'CC-2-PROSECUTOR', neither of which appears in s. 621(2) EN/FR text or in CC-621-2-WARNING's actor/statement/conditions (only s. 621(1) names them; CC-621-2-WARNING uses only CC-2-ORGANIZATION and CC-2-IND).",
+          "anchor": "unless the organization appears on the date set out in the notice or the date fixed under subsection 548(2.1), and enters a plea, a plea of not guilty will be entered for the accused by the court, and that the trial of the indictment will be proceeded with as though the organization had appeared and pleaded."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Justice's power to fix trial date or appearance date upon committal to stand trial (s. 548(2.1))",
+          "where": "Criminal Code s. 548(2.1) (outside slice)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-622",
+      "provision": "622",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN 'Where an organization does not appear in accordance with the notice referred to in section 621' (narrower; matches both marginal notes 'default of appearance' / 'si l’organisation ne comparaît pas') vs FR 'Lorsqu’une organisation ne se conforme pas à l’avis prévu à l’article 621' (broader non-compliance, which harmonizes with s. 621(2)'s paired warning 'appears ... and enters a plea' / 'comparaisse ... et n’inscrive un plaidoyer')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' accurately reflects discretionary judicial authority ('the presiding judge may ... order').",
+          "anchor": "the presiding judge may, on proof of service of the notice, order the clerk of the court to enter a plea of not guilty on behalf of the organization"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the presiding judge' matches 'the presiding judge' ('le juge qui préside').",
+          "anchor": "the presiding judge"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Statement faithfully records both the EN ('default of appearance in accordance with the notice') and FR ('failure to comply with the notice more generally') readings; escalated for Layer 6 adjudication under R. v. Daoust.",
+          "anchor": "Where an organization does not appear in accordance with the notice referred to in section 621, the presiding judge may, on proof of service of the notice, order the clerk of the court to enter a plea of not guilty on behalf of the organization"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[1] accurately sets out both official-language triggers ('English: the organization does not appear in accordance with the notice. French: it does not comply with the notice.'); escalated for Layer 6 adjudication under R. v. Daoust.",
+          "anchor": "Where an organization does not appear in accordance with the notice referred to in section 621"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 622.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 622; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in this procedural-order limb of s. 622 (the deeming clause sits on CC-622-EFFECT).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-CLERK' and 'CC-2-ORGANIZATION', the exact s. 2 defined terms used in this limb of s. 622.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does s. 622 apply only when an organization fails to appear in accordance with a s. 621 notice, or also when it appears on the notice date without entering a plea?",
+          "readingA": "Non-appearance only (Daoust Step 1 shared meaning): EN states 'Where an organization does not appear in accordance with the notice referred to in section 621', confirmed by both marginal notes ('Procedure on default of appearance' / 'Procédure à suivre si l’organisation ne comparaît pas'), s. 622's deeming clause ('as if the organization had appeared' / 'que si l’organisation avait comparu'), and s. 606(2) governing refusal to plead on appearance.",
+          "readingB": "Non-compliance with either notice prong (broader FR harmonized with ss. 621(2) and 623): FR states 'Lorsqu’une organisation ne se conforme pas à l’avis prévu à l’article 621', aligning with s. 621(2)'s paired warning ('appears ... and enters a plea' / 'comparaisse ... et n’inscrive un plaidoyer') and s. 623 ('appears and pleads ... or a plea of not guilty is entered by order of the court under section 622').",
+          "whatTurnsOnIt": "Whether an organization that appears by counsel or agent and declines to plead is governed by mandatory s. 606(2) ('shall order', no proof of service) or discretionary s. 622 ('may ... order', requiring proof of service of the s. 621 notice)."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-622-EFFECT",
+      "provision": "622",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'and the plea has the same force and effect as if the organization had appeared by its counsel or agent and pleaded that plea.' and FR 'le plaidoyer ayant la même valeur que si l’organisation avait comparu par son avocat ou représentant et présenté ce plaidoyer.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' follows docs/rule-shape.md for deeming rules ('Deeming rules themselves are ordinary rules (usually kind definition) whose overrides carry the deeming edges').",
+          "anchor": "the plea has the same force and effect as if the organization had appeared by its counsel or agent and pleaded that plea."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition/deeming rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the deemed force and effect of the court-ordered not-guilty plea.",
+          "anchor": "the plea has the same force and effect as if the organization had appeared by its counsel or agent and pleaded that plea."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately captures that the plea was entered by court order under s. 622.",
+          "anchor": "order the clerk of the court to enter a plea of not guilty on behalf of the organization, and the plea has the same force and effect"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 622.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 622; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge quotes 'the plea has the same force and effect as if the organization had appeared by its counsel or agent and pleaded that plea' with subject-matter target and targetEncoded=false.",
+          "anchor": "the plea has the same force and effect as if the organization had appeared by its counsel or agent and pleaded that plea"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-ORGANIZATION' and 'CC-2-COUNSEL'; correctly omits CC-2-REP because EN 'agent' / FR 'représentant' is not the s. 2 defined term 'representative' / 'agent'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-623",
+      "provision": "623",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Where an organization appears and pleads to an indictment or a plea of not guilty is entered by order of the court under section 622, the court shall proceed with the trial of the indictment' and FR 'Lorsque l’organisation comparaît et répond à l’acte d’accusation ou qu’un plaidoyer de non-culpabilité est inscrit sur l’ordre du tribunal conformément à l’article 622, le tribunal procède à l’instruction de l’acte d’accusation' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall proceed with the trial' ('procède à l’instruction').",
+          "anchor": "the court shall proceed with the trial of the indictment"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the court' matches 'the court' ('le tribunal').",
+          "anchor": "the court"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the court's duty to proceed with trial under either alternative predicate.",
+          "anchor": "Where an organization appears and pleads to an indictment or a plea of not guilty is entered by order of the court under section 622, the court shall proceed with the trial of the indictment"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately reproduces both disjunctive triggers in s. 623.",
+          "anchor": "Where an organization appears and pleads to an indictment or a plea of not guilty is entered by order of the court under section 622"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 623.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 623; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in this limb of s. 623.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-ORGANIZATION' and 'CC-2-IND'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-623-SENTENCING",
+      "provision": "623",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'and, where the organization is convicted, section 735 applies.' and FR 'et, si l’organisation est déclarée coupable, l’article 735 s’applique.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'applicationGate' accurately classifies 'where the organization is convicted, section 735 applies'.",
+          "anchor": "where the organization is convicted, section 735 applies."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the sentencing court' reasonably identifies the forum applying s. 735 upon conviction (though s. 735 also governs the convicted organization's liability).",
+          "anchor": "where the organization is convicted, section 735 applies."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully states that s. 735 applies if the organization is convicted in the s. 623 proceeding (note: s. 735 is external to this slice).",
+          "anchor": "where the organization is convicted, section 735 applies."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions accurately reflect the s. 623 proceeding context and the conviction trigger.",
+          "anchor": "where the organization is convicted, section 735 applies."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 623.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 623; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Contestable whether an applicationGate targeting an external unencoded provision ('section 735 applies') requires a subjectTo edge (target: '735', targetEncoded: false, per Marked Gaps #1 and Pattern 54) or may keep overrides: [] (since Patterns 36 and 101 specify 'another encoded provision' in the same slice and s. 623 routes to s. 735 without subordinating either rule).",
+          "anchor": "where the organization is convicted, section 735 applies."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-ORGANIZATION' and 'CC-2-IND' (from the s. 623 proceeding context).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Organization sentencing rules (fines in lieu of imprisonment, fine orders, civil default enforcement) in Criminal Code s. 735",
+          "where": "Criminal Code s. 735 (outside slice; cc-sentencing-dispositions-surcharges)",
+          "limits": "statement, overrides"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should CC-623-SENTENCING (an applicationGate whose operative text states 'section 735 applies') carry an external subjectTo edge targeting '735' with targetEncoded=false, or keep overrides: []?",
+          "readingA": "Carry an unencoded subjectTo edge (target: '735', words: 'section 735 applies', targetEncoded: false) under docs/rule-shape.md Marked Gaps #1 and Pattern 54 so the external dependency is visible in the edge graph.",
+          "readingB": "Keep overrides: [] because Patterns 36 and 101 expressly apply where the gated provision is 'encoded in the same slice', and 'section 735 applies' is an affirmative cross-Part routing trigger rather than a priority override (matching CC-578-2 and CC-601-11 in sibling cc-jury blocks).",
+          "whatTurnsOnIt": "Whether external affirmative 'section X applies' applicationGates record unencoded subjectTo edges in overrides."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-624-1",
+      "provision": "624(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'It is sufficient, in making up the record of a conviction or acquittal on an indictment, to copy the indictment and the plea that was pleaded, without a formal caption or heading.' and FR 'En établissant le dossier d’une condamnation ou d’un acquittement sur un acte d’accusation, il suffit de copier l’acte d’accusation et le plaidoyer présenté, sans en-tête ou intitulé formel.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' is appropriate under docs/rule-shape.md ('something may be ... done, or allowed'): copying the indictment and plea suffices without a formal caption or heading (borderline with 'definition' as a sufficiency standard).",
+          "anchor": "It is sufficient, in making up the record of a conviction or acquittal on an indictment, to copy the indictment and the plea that was pleaded, without a formal caption or heading."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the person making up the record' accurately reflects 'in making up the record' ('En établissant le dossier').",
+          "anchor": "in making up the record of a conviction or acquittal on an indictment"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the sufficiency of copying the indictment and plea without a formal caption or heading.",
+          "anchor": "It is sufficient, in making up the record of a conviction or acquittal on an indictment, to copy the indictment and the plea that was pleaded, without a formal caption or heading."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately reflects 'in making up the record of a conviction or acquittal on an indictment'.",
+          "anchor": "the record of a conviction or acquittal on an indictment"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 624(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 624(1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 624(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-IND' ('indictment'). Contrary intention under s. 2 is noted: s. 624(1) distinguishes 'the indictment' from 'the plea' and 'the record' even though s. 2 non-exhaustively includes pleas and records within 'indictment'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-624-2",
+      "provision": "624(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'The court shall keep a record of every arraignment and of proceedings subsequent to arraignment.' and FR 'Le tribunal tient un dossier de chaque interpellation de l’accusé et des procédures subséquentes à l’interpellation.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall keep a record' ('tient un dossier').",
+          "anchor": "The court shall keep a record of every arraignment and of proceedings subsequent to arraignment."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the court' matches 'The court' ('Le tribunal').",
+          "anchor": "The court"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the court's duty to keep a record of every arraignment and subsequent proceedings.",
+          "anchor": "The court shall keep a record of every arraignment and of proceedings subsequent to arraignment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is accurate: s. 624(2) is unconditional.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 624(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 624(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 624(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded block definitions are used in s. 624(2).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-625",
+      "provision": "625",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Where it is necessary to draw up a formal record in proceedings in which the indictment has been amended, the record shall be drawn up in the form in which the indictment remained after the amendment, without reference to the fact that the indictment was amended.' and FR 'Lorsqu’il est nécessaire d’établir un dossier formel dans le cas de procédures où l’acte d’accusation a été modifié, le dossier est préparé en la forme dans laquelle l’acte d’accusation subsistait après la modification, sans mentionner le fait qu’il a été modifié.' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall be drawn up' ('est préparé').",
+          "anchor": "the record shall be drawn up in the form in which the indictment remained after the amendment, without reference to the fact that the indictment was amended."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the authority preparing the formal record' appropriately names the official actor under the passive statutory phrasing.",
+          "anchor": "Where it is necessary to draw up a formal record"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately states both the post-amendment form requirement and the omission of any reference to amendment (imperative phrasing is stylistic only).",
+          "anchor": "the record shall be drawn up in the form in which the indictment remained after the amendment, without reference to the fact that the indictment was amended."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions match the statutory 'Where' clause ('necessary to draw up a formal record' and 'the indictment has been amended').",
+          "anchor": "Where it is necessary to draw up a formal record in proceedings in which the indictment has been amended"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 625.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 625; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 625.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-IND' ('indictment').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-625.1-1",
+      "provision": "625.1(1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Two bilingual differences: (1) participants EN 'between the prosecutor and the accused or counsel for the accused' vs FR 'entre les parties ou leurs avocats' (resolved via R. v. Daoust using s. 2 'prosecutor' including counsel, and recorded in statement); (2) purpose/scope EN 'to consider the matters that, to promote a fair and expeditious hearing, would be better decided before the start of the proceedings, and other similar matters, and to make arrangements for decisions on those matters' vs FR 'peut, en vue de favoriser une audition rapide et équitable, ordonner qu’une conférence préparatoire ... soit tenue afin de discuter des questions qui peuvent être résolues plus efficacement avant le début des procédures et de toute autre question semblable, et des mesures utiles en l’espèce' (unrecorded in statement; escalated)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' accurately reflects discretionary judicial authority ('may order that a conference ... be held').",
+          "anchor": "may order that a conference between the prosecutor and the accused or counsel for the accused, to be presided over by the court, judge, provincial court judge or justice, be held"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor lists all four statutory decision-makers ('the court or a judge of that court, or the judge, provincial court judge or justice before whom proceedings will be held').",
+          "anchor": "the court, or a judge of the court, before which, or the judge, provincial court judge or justice before whom, any proceedings are to be held"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Pattern 76 / Step 7 defect: (1) 'and arranges decisions' misstates EN 'and to make arrangements for decisions on those matters' (making arrangements for decisions to be made, not arranging decisions); (2) statement silently omits FR 'afin de discuter ... et des mesures utiles en l’espèce' (useful measures in the circumstances) and FR's attachment of 'en vue de favoriser une audition rapide et équitable' directly to 'peut ... ordonner', even while recording the participants divergence.",
+          "anchor": "to consider the matters that, to promote a fair and expeditious hearing, would be better decided before the start of the proceedings, and other similar matters, and to make arrangements for decisions on those matters."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions faithfully record both the trigger ('on application by the prosecutor or the accused or on its own motion') and the designated presiding forum.",
+          "anchor": "on application by the prosecutor or the accused or on its own motion, the court, or a judge of the court, before which, or the judge, provincial court judge or justice before whom, any proceedings are to be held"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 625.1(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 625.1(1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge targeting '625.1(2)' with verbatim words 'Subject to subsection (2)' accurately encodes the internal priority edge.",
+          "anchor": "Subject to subsection (2)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17 dropped definition link: 'defLinks' links 'CC-2-PROSECUTOR', 'CC-2-COUNSEL', and 'CC-2-PROVINCIAL-COURT-JUDGE' but omits Criminal Code s. 2 'justice' ('juge de paix'), even though s. 625.1(1) uses 'justice' twice and statement expressly invokes 'justice within the Code section 2 meaning' (unencoded in this slice).",
+          "anchor": "or the judge, provincial court judge or justice before whom, any proceedings are to be held"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Criminal Code s. 2 definition of 'justice' ('juge de paix') (CC-2-JUSTICE, unencoded in this slice or its imported providers at the block's review date)",
+          "where": "Criminal Code s. 2 (C-46.xml)",
+          "limits": "defLinks, actor, statement"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, how does s. 625.1(1)'s closing purpose clause reconcile EN 'to consider ... and to make arrangements for decisions on those matters' with FR 'en vue de favoriser une audition rapide et équitable, ordonner ... afin de discuter ... et des mesures utiles en l’espèce'?",
+          "readingA": "English narrower scope: the conference's second function is strictly 'to make arrangements for decisions on those matters' (matters better decided before the start of the proceedings), and 'to promote a fair and expeditious hearing' qualifies which matters are better decided pre-hearing.",
+          "readingB": "French broader case-management scope and ordering purpose: the court may order the conference 'en vue de favoriser une audition rapide et équitable' to discuss both pre-hearing/similar questions and 'des mesures utiles en l’espèce' (any useful measures in the circumstances of the case).",
+          "whatTurnsOnIt": "Whether a s. 625.1(1) conference extends to discussing general useful case-management measures beyond making arrangements for decisions on pre-hearing issues, and whether fairness/expedition directly governs the decision to order the conference."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-625.1-2",
+      "provision": "625.1(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'between the prosecutor and the accused or counsel for the accused' vs FR 'entre les parties ou leurs avocats'; s. 2 'prosecutor' includes counsel, so shared meaning aligns on the prosecutor and accused or their counsel, and statement explicitly records both formulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately reflects mandatory 'shall, before the trial, order' ('ordonne, avant le procès').",
+          "anchor": "a judge of the court before which the accused is to be tried shall, before the trial, order that a conference"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a judge of the court before which the accused is to be tried' matches the statutory text verbatim.",
+          "anchor": "a judge of the court before which the accused is to be tried"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully encodes the mandatory jury pre-trial conference, ss. 482/482.1 rules-of-court compliance, fairness/expedition purpose, and both EN and FR participant phrasings.",
+          "anchor": "to be presided over by a judge of that court, be held in accordance with the rules of court made under sections 482 and 482.1 to consider any matters that would promote a fair and expeditious trial."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately captures 'In any case to be tried with a jury' ('Lors d’un procès par jury').",
+          "anchor": "In any case to be tried with a jury"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 625.1(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 625.1(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is accurate: the priority edge ('Subject to subsection (2)') sits on s. 625.1(1) (CC-625.1-1) where those words appear.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-PROSECUTOR' and 'CC-2-COUNSEL', the exact s. 2 defined terms used in s. 625.1(2).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Rules of court made under Criminal Code ss. 482 and 482.1 governing mandatory pre-trial jury conferences",
+          "where": "Criminal Code ss. 482, 482.1 (outside slice) and provincial/territorial court rules",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

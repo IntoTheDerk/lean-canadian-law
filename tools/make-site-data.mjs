@@ -26,10 +26,9 @@
 //   events, oldest first, each {judge, pr, date, kind, cleared}.
 //   kind is second-reading or cross-family, from the registry
 //   verification's layer; judge is the GitHub login named in the
-//   verification's who text, else null; pr is the merged
-//   verification pull request for the block merged on the entry's
-//   date (or the block's only verification pull request), else
-//   null; cleared is true only on the earliest cross-family entry
+//   verification's who text, else null; pr is the verification
+//   pull request that added the recorded files, or null if unknown.
+//   cleared is true only on the earliest cross-family entry
 //   of a block that no longer stands in the judgement queue.
 // A block whose status reads "in-review" also carries pr (the
 // open pull request that submitted its work) and prRules (the
@@ -390,6 +389,15 @@ for (const b of blocks) {
     claimant: issue?.author ?? pr.author, issue: issue?.number ?? null, pr: pr?.number ?? null
   };
 }
+// Pin pagination to the same main checkout as the registry. GitHub resolves
+// author identities across email aliases. Never credit the merge operator.
+const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+const commitHistory = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/commits?sha=${revision}&per_page=100`);
+if (!commitHistory.length) throw new Error("Missing commit history for " + revision);
+// Branch tips in this history already have the subject, committer date
+// and GitHub author used below. Resolve other tips individually.
+const commitsBySha = new Map(commitHistory.map(c => [c.sha, c]));
+
 // A pushed branch is a hint only. Never reserve a block, renew a lease
 // or award credit from a branch name. Require the holder's signed-in
 // GitHub identity and an explicit claim in the tip commit subject.
@@ -401,7 +409,7 @@ if (pending.size) {
   const branches = await getAll(`${repo}/branches?per_page=100`);
   for (const { name, commit } of branches) {
     if (!/^(rules|lift)\/[a-z0-9-]+$/.test(name) || open.some(p => p.headSha === commit.sha)) continue;
-    const tip = await get(`${repo}/commits/${commit.sha}`);
+    const tip = commitsBySha.get(commit.sha) ?? await get(`${repo}/commits/${commit.sha}`);
     const subject = tip?.commit?.message?.split("\n")[0];
     if (!subject) continue;
     const c = pending.get(claimFromText(subject, ""));
@@ -448,7 +456,7 @@ const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/$
 // tier merged after the close, the earliest merged of them
 // stands, so the record still names a PR from the claim's own
 // lifetime rather than none.
-const closingPrFor = claim => {
+const closingPrFor = (claim, explicitOnly = false) => {
   const openedMs = Date.parse(claim.openedAt || claim.createdAt || "");
   const closedMs = Date.parse(claim.closedAtFull || claim.closedAt || "");
   const afterOpen = p => !(openedMs >= 0) || Date.parse(p.merged_at) >= openedMs;
@@ -464,7 +472,7 @@ const closingPrFor = claim => {
     new RegExp(`(?:Closes?|Fixes|Resolves?)\\s+#${claim.number}\\b`, "i").test(p.body || "") ||
     claimFromText(p.title, p.body) === claim.number));
   const byReference = pick(explicit);
-  if (byReference) return byReference;
+  if (byReference || explicitOnly) return byReference;
   const byBlockAuthor = mergedPrsForLifts.filter(p => afterOpen(p) && claim.block && claim.author &&
     blockFromText(p.title, p.body) === claim.block && p.user.login === claim.author);
   const byBlock = pick(byBlockAuthor);
@@ -742,7 +750,7 @@ const duplicateRulings = [/closed as (?:the |a )?duplicate/i, /is the duplicate/
 const releaseRulings = [/this claim is released/i, /releasing this claim/i, /claim releases on/i, /release the claims that have no code/i, /released under the 48/i];
 const closedClaimIssues = (closedIssuesForLifts || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
-  return { number: i.number, block: m ? m[1] : null, author: i.user.login, createdAt: torontoDay(i.created_at), closedAt: i.closed_at ? torontoDay(i.closed_at) : null, openedAt: i.created_at, closedAtFull: i.closed_at };
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, createdAt: torontoDay(i.created_at), closedAt: i.closed_at ? torontoDay(i.closed_at) : null, openedAt: i.created_at, closedAtFull: i.closed_at, declined: i.state_reason === "not_planned" };
 }).filter(c => c.block);
 const claimHistory = {};
 for (const b of blocks) claimHistory[b.id] = [];
@@ -764,14 +772,27 @@ for (const c of closedClaimIssues) {
     reason = sentence.trim().slice(0, 200) || null;
     break;
   }
+  // A cap release can precede a real submission (claim #1357).
+  // Retain both events. Only lift attribution uses proximity matching.
+  const capRelease = comments.find(x => x.user?.login === "github-actions[bot]" &&
+    x.body?.includes("This reservation is being released."));
   if (state === "closed") {
-    const closer = closingPrFor(c);
-    if (closer && torontoDay(closer.merged_at) === c.closedAt) {
-      state = "completed"; pr = closer.number;
+    const closer = closingPrFor(c, true);
+    const released = c.declined || capRelease;
+    if (closer && (!released || (closer.user.login === c.author &&
+        blockFromText(closer.title, closer.body) === c.block)) &&
+        torontoDay(closer.merged_at) === c.closedAt) {
+      state = "completed";
+      pr = closer.number;
       if (!home) { const pb = blockFromText(closer.title, closer.body); if (pb && knownBlocks.has(pb)) home = pb; }
+    } else if (capRelease) {
+      state = "released";
     }
   }
-  if (home) claimHistory[home].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: c.closedAt, state, pr, reason });
+  if (home) claimHistory[home].push({
+    claimant: c.author, issue: c.number, opened: c.createdAt, closed: c.closedAt, state, pr, reason,
+    ...(capRelease ? { capReleasedOn: torontoDay(capRelease.created_at) } : {}),
+  });
 }
 for (const b of blocks) claimHistory[b.id].sort((a, b) => (a.opened < b.opened ? -1 : a.opened > b.opened ? 1 : a.issue - b.issue));
 
@@ -784,35 +805,62 @@ for (const b of blocks) claimHistory[b.id].sort((a, b) => (a.opened < b.opened ?
 // cross-family-judge (the registry's other layers are
 // adjudications and pipeline passes, not judgings). judge is the
 // GitHub login the who text names, as "@login" or as the
-// contributed run's runner, else null. pr is the merged
-// verification pull request for the block merged on the entry's
-// date, else the block's only verification pull request, else
-// null. cleared follows the judgement queue's own rule (a block
+// contributed run's runner, else null. Two readings of one block
+// can land on the same day. Trace each artifact to the merge that
+// introduced it on main. cleared follows the queue's rule (a block
 // stands on the queue while no cross-family verification is
 // recorded): the earliest cross-family entry of a block that no
 // longer stands on the queue is the one that cleared it, and no
 // other entry clears.
 const judgementIds = new Set(judgementQueue.map(it => it.id));
+// Trace file additions on main. Ignore the root so a shallow checkout
+// cannot attribute every pre-existing file to its oldest visible commit.
+// A rules PR can carry its own second reading. Only link dedicated
+// verification PRs here. The workflow checks out the full history.
+const verificationBySha = new Map(mergedPrsForLifts
+  .filter(p => p.merge_commit_sha && /^verif(?:y|ication)\b/i.test(p.title))
+  .map(p => [p.merge_commit_sha, p.number]));
+const artifactPr = new Map();
+try {
+  const log = execFileSync("git", ["-C", root, "-c", "log.showRoot=false", "log", "--first-parent", "--no-renames",
+    "--diff-filter=A", "--format=%H", "--name-only", "--", "verifications/"],
+    { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+  let pr = null;
+  for (const line of log.split("\n")) {
+    if (/^[0-9a-f]{40}$/.test(line)) pr = verificationBySha.get(line) ?? null;
+    // A deleted and re-added path has more than one origin.
+    if (line.startsWith("verifications/")) artifactPr.set(line, artifactPr.has(line) ? null : pr);
+  }
+} catch { /* Without git history the links remain null. */ }
+const verificationPr = artifact => {
+  if (typeof artifact !== "string") return null;
+  const files = artifact.match(/verifications\/[\w./-]+\.(?:json|md)\b/g) || [];
+  const origins = new Set(files.map(file => artifactPr.get(file)));
+  return origins.size === 1 ? artifactPr.get(files[0]) ?? null : null;
+};
 const judgingHistory = {};
 for (const b of blocks) {
   const judged = (b.verifications || []).filter(v => v.layer === "second-reading" || v.layer === "cross-family-judge");
-  const firstCross = judged.filter(v => v.layer === "cross-family-judge" && v.date).map(v => v.date).sort()[0] || null;
   const entries = judged.map(v => {
     const kind = v.layer === "cross-family-judge" ? "cross-family" : "second-reading";
     const who = v.who || "";
     const at = who.match(/@([A-Za-z0-9-]+)/);
     const runner = who.match(/contributed run,?\s*(?:by\s+)?@?([A-Za-z0-9-]+)/i);
-    const cands = mergedPrsForLifts.filter(p => blockFromText(p.title, p.body) === b.id && kindOf(p.title) === "verification");
-    const exact = v.date ? cands.filter(p => torontoDay(p.merged_at) === v.date).sort((a, b) => a.number - b.number) : [];
     return {
       judge: at ? at[1] : runner ? runner[1] : null,
-      pr: exact.length ? exact[0].number : cands.length === 1 ? cands[0].number : null,
+      pr: verificationPr(v.artifact),
       date: v.date ?? null,
       kind,
-      cleared: kind === "cross-family" && v.date === firstCross && !judgementIds.has(b.id),
+      cleared: false,
     };
   });
   entries.sort((a, b) => ((a.date || "") < (b.date || "") ? -1 : (a.date || "") > (b.date || "") ? 1 : 0));
+  // The stable date sort preserves registry order for same-day readings.
+  // A block leaves the queue once, even if several runs share that date.
+  if (!judgementIds.has(b.id)) {
+    const first = entries.find(e => e.kind === "cross-family" && e.date);
+    if (first) first.cleared = true;
+  }
   judgingHistory[b.id] = entries;
 }
 
@@ -987,14 +1035,8 @@ for (const b of blocks) {
   if (!w.landed.blocksWritten.includes(b.id)) { w.landed.blocksWritten.push(b.id); w.landed.rulesWritten += b.rules || 0; if (!w.landed.mergedPrs.some(p => p.kind === "rules" && p.block === b.id)) w.landed.registryBlocks = [...(w.landed.registryBlocks || []), { id: b.id, title: b.title, rules: b.rules ?? null }]; }
 }
 
-// Pin pagination to the same main checkout as the registry. GitHub resolves
-// author identities across email aliases. Never credit the merge operator.
-const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
-const commitHistory = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/commits?sha=${revision}&per_page=100`);
-if (!commitHistory.length) throw new Error("Missing commit history for " + revision);
-const logins = new Map(commitHistory.map(c => [c.sha, c.author?.login]));
 for (const day of activity.days) {
-  for (const update of day.updates) update.github = logins.get(update.sha);
+  for (const update of day.updates) update.github = commitsBySha.get(update.sha)?.author?.login;
 }
 for (const { author, parents } of commitHistory) {
   if (parents.length > 1 || !author?.login || author.type === "Bot" || author.login.endsWith("[bot]")) continue;
@@ -1002,9 +1044,9 @@ for (const { author, parents } of commitHistory) {
 }
 const contributors = [...people.values()].sort((a, b) => a.login.localeCompare(b.login));
 
-// --- findings, from the Finding issues: open waits for validation,
-// closed with a merged fix pull request naming the same code is fixed ---
-const closedIssues = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=closed&per_page=100`) || [];
+// Retain the full history and use issue numbers, since rule prefixes collide.
+import { findingStatus } from "./finding-status.mjs";
+const closedIssues = closedIssuesForLifts;
 const sectionOf = (body, name) => { const m = (body || "").split(new RegExp(`^## ${name}\\s*$`, "m")); if (m.length < 2) return ""; return m[1].split(/^## /m)[0].trim(); };
 const bulletsOf = txt => txt.split("\n").filter(l => l.startsWith("- ")).map(l => l.slice(2).trim());
 const JUR_BY_REPO = { "lean-canadian-law": "Federal", "lean-ontario-law": "Ontario", "lean-alberta-law": "Alberta", "lean-british-columbia-law": "British Columbia", "lean-quebec-law": "Quebec", "lean-manitoba-law": "Manitoba", "lean-saskatchewan-law": "Saskatchewan", "lean-nova-scotia-law": "Nova Scotia", "lean-new-brunswick-law": "New Brunswick", "lean-newfoundland-law": "Newfoundland and Labrador", "lean-pei-law": "Prince Edward Island", "lean-yukon-law": "Yukon", "lean-northwest-territories-law": "Northwest Territories", "lean-nunavut-law": "Nunavut" };
@@ -1013,23 +1055,18 @@ for (const i of [...(issues || []), ...closedIssues]) {
   if (i.pull_request) continue;
   if (!/^Finding:\s/.test(i.title || "")) continue;
   const rest = i.title.replace(/^Finding:\s+/, "");
-  const idM = rest.match(/^([A-Z]{2,}-\d+-\d+|\S+\s+D\d+)\b/);
-  const id = idM ? idM[1] : rest.split(" ")[0];
+  const id = `federal-${i.number}`;
   const claimTxt = sectionOf(i.body, "Claim").split("\n")[0].trim() || rest;
-  const locTxt = sectionOf(i.body, "Locations");
-  const repoFull = (locTxt.match(/Repo:\s*(\S+)/) || [])[1] || `${OWNER}/${REPO}`;
-  const repo = repoFull.split("/")[1] || repoFull;
-  const sampleBullets = bulletsOf(sectionOf(i.body, "Sample"));
+  const repoFull = `${OWNER}/${REPO}`, repo = REPO;
+  const sampleText = sectionOf(i.body, "Sample") || sectionOf(i.body, "Validation Pack");
+  const sampleBullets = bulletsOf(sampleText);
+  const sample = sampleBullets.join(" ") || sampleText || i.html_url;
   const sizeM = (sampleBullets[0] || "").match(/Items checked:\s*(\d+)/);
   const methodBullets = bulletsOf(sectionOf(i.body, "Method"));
-  const sourceTxt = (methodBullets[0] || "").replace(/^Official source checked against:\s*/, "");
-  let status = "awaiting-validation", fixedBy = null, fixDate = null, fixUrl = null;
-  if (i.state === "closed") {
-    const fix = allMerged.find(pr => new RegExp(`\\b${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(pr.title || ""));
-    if (fix) { status = "fixed"; fixedBy = fix.user.login; fixDate = torontoDay(fix.merged_at); fixUrl = fix.html_url; }
-    else status = "confirmed";
-  }
-  findings.push({ id, claim: { en: claimTxt, fr: claimTxt }, repo, repoUrl: `https://github.com/${repoFull}`, jurisdiction: JUR_BY_REPO[repo] || "Federal", reporterGithub: i.user.login, sampleSize: sizeM ? Number(sizeM[1]) : null, sample: { en: sampleBullets.join(" "), fr: sampleBullets.join(" ") }, status, filedOn: torontoDay(i.created_at), issueUrl: i.html_url, source: { en: sourceTxt, fr: sourceTxt }, fixedBy, fixDate, fixUrl, determinationBy: null });
+  const sourceTxt = (methodBullets[0] || sectionOf(i.body, "Method") || i.html_url).replace(/^Official source checked against:\s*/, "");
+  const outcome = findingStatus(i, commentsFor(i.number), allMerged);
+  const fixDate = outcome.mergedAt ? torontoDay(outcome.mergedAt) : null;
+  findings.push({ id, claim: { en: claimTxt, fr: claimTxt }, repo, repoUrl: `https://github.com/${repoFull}`, jurisdiction: JUR_BY_REPO[repo] || "Federal", reporterGithub: i.user.login, sampleSize: sizeM ? Number(sizeM[1]) : null, sample: { en: sample, fr: sample }, ...outcome, filedOn: torontoDay(i.created_at), issueUrl: i.html_url, source: { en: sourceTxt, fr: sourceTxt }, fixDate });
 }
 findings.sort((a, b) => a.filedOn < b.filedOn ? -1 : 1);
 
@@ -1104,6 +1141,13 @@ const challenges = {
   },
 };
 const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings, federalPicture, challenges, claimHistory, judgingHistory, blockClaims, meaningClaims };
+if (issues) {
+  const reservations = issues.filter(i => !i.pull_request).map(({number,title,user}) =>
+    ({number,title,user:{id:user.id, login:user.login, avatar_url:user.avatar_url}}));
+  data.regionalGates = JSON.parse(execFileSync("python3", ["tools/regional_feed.py"], {
+    cwd: root, input: JSON.stringify(reservations), encoding: "utf8"
+  }));
+}
 const outPath = process.argv[2] || join(root, "site-data.json");
 writeFileSync(outPath, JSON.stringify(data, null, 2) + "\n");
 console.log(`Wrote ${outPath}: ${open.length} open PRs, ${claims.length} claims, blocks ${blocksSummary.done}/${blocksSummary.total} done, ${activity.total} commits`);

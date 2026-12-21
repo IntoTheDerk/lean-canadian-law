@@ -1,0 +1,14 @@
+# Animal offences and orders author response
+
+Claim #1465. The blind initial generator SHA-256 was `ccfc39594a88b2545d187854bb4c3f9620f53a97520a109d148d6e0d23b2a08f`; its export SHA-256 was `4cda1522399d01601ac94029e00134f3e6b35b75e8fdf78757e4fd0c0fab65f2`. The same-family Steward sealed an independent bilingual source-only packet before seeing the draft. The author cases were released only after the initial blind findings.
+
+- A1. The s. 445.01(1) law enforcement animal statement and condition now require aiding a qualifying law enforcement officer in performing that officer’s duties. Both the animal and officer definitions link.
+- A2. The six-month provision remains the enacted indictable minimum for the specified law enforcement animal killing predicate, with individual constitutional and s. 718.4 application reserved. The pinned bilingual source shows s. 718.4 in force on July 18, 2026 under S.C. 2026 c. 19 s. 63. Its separate shorter-sentence rule has its own conditions. [2026 enactment](https://lois-laws.justice.gc.ca/eng/AnnualStatutes/2026_19/page-7.html) [Criminal Code s. 718.4](https://www.lois.justice.gc.ca/eng/acts/C-46/page-129.html).
+- A3. Paragraph 445.1(1)(a) conditions now name unnecessary pain, suffering or injury to an animal or bird in both the direct and owner-permitted routes.
+- A4. The non-application chapeau in s. 445.2(3) now expressly names a cetacean kept in captivity, with its definition linked.
+
+In the sealed chronology the statement that each of the five 2019 summary amendments supplies both a fine and imprisonment ceiling was too broad. All five dated paragraphs changed, but paragraph 446(2)(b) alone gives a summary classification without an express quantum. The separate general s. 787(1) is named where applicable. The first and final exports both preserve the difference. [2019 amendments, ss. 170–174](https://www.parl.ca/DocumentViewer/en/42-1/bill/C-75/royal-assent).
+
+The local definitions cover the four terms in s. 445.01(4) and cetacean in s. 445.2(1). Exact earlier Code s. 2 links cover person, organization and Attorney General. The precise peace-officer paragraphs, Part XI interpretive effects, designated provincial licensing, federal Fisheries Act exceptions and restitution provisions are named external dependencies. The statutory examples and records use abstract legal predicates.
+
+The raw accounting scan initially raised 11 D1 and three T1 hits. The missing cetacean link in the s. 445.2(3) standalone rule was fixed. The final scan’s 10 D1 hits duplicate neighbouring offence-class, minimum-only or chapeau source text. Each sibling record links the definition it actually uses. The remaining three T1s are the absence-of-contrary-evidence conditions in rebuttable proof rules, using conditions rather than an edge against another rule. Steward independently resolved these dispositions.

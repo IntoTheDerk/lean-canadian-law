@@ -1,0 +1,2342 @@
+{
+  "run": {
+    "role": "lawyer agent, independent verification run (judge only; no fixes, no drafting)",
+    "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is recorded in the block's registry entry (first verifications entry: Anthropic Claude, claude-opus-5-5), but because this runner's family is undeclared, whether it differs from the drafter's cannot be established, so the run is filed as second-reading, not cross-family-judge.",
+    "modelFamily": "unknown (Grok Bot)",
+    "model": "unknown",
+    "date": "2026-12-18",
+    "block": "cc-defamatory-libel",
+    "statementHash": "stmt-fc509f1b (as recorded in the registry entry and claim issue #964; not recomputed)",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "repoCommitJudged": "2e0f51dc17d94e7622d6602346b945d61460c68c",
+    "packets": "Assembled from results/cc-defamatory-libel-rules.json and tools/rules_cc-defamatory-libel.py, against the full English and French text of ss. 296-317 extracted from the pinned XML (eng/acts/C-46.xml, fra/lois/C-46.xml), plus docs/rule-shape.md and docs/error-patterns.md.",
+    "relationToEarlierRuns": "The registry records three earlier readings (the drafter's same-family rounds, summarized only; openai-codex-gpt-6-luna-2026-12-13; google-gemini-4-neon-2026-12-13). Their summaries (.md) and registry entries were read before judging; their raw verdict JSON files were opened only after every verdict in perRule was written and frozen (blind verdicts sha256 071cecb862e5b434e0adfd906db50ac2e8759060da21dbece39a0545e4308004). The lift commit cbbdf9d5 (2026-12-14) changed the generator and Lean, not results/cc-defamatory-libel-rules.json, which is unchanged since the encoding commit 696a7bd7.",
+    "applicability": "s. 296 is repealed (\"[Repealed, 2018, c. 29, s. 30]\" / \"[Abrogé, 2018, ch. 29, art. 30]\") and supplies no rule. ss. 297-317 are in force in the pinned consolidation; historical notes show amendments to ss. 299 (2018, c. 29, s. 31), 300 and 301 (2019, c. 25, s. 118), 302 (2019, c. 25, s. 119) and 316 (R.S., 1985, c. 27 (1st Supp.), s. 203)."
+  },
+  "mechanical": {
+    "tools/rules_cc-defamatory-libel.py": "C-46 cc-defamatory-libel: 35 rules, 21 override edges (18 encoded, 3 unencoded), 39 definition links, rendered DefamatoryLibel.lean; all quote, override-words, section, and defLink checks pass",
+    "tools/check_golden.py --committed-only": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class)",
+    "tools/check_golden.py": "GOLDEN CHECK PASSED: every golden expectation reproduced (0 fault(s) moved to the table class)",
+    "tools/check_counts.py": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "tools/check_design_rules.py": "design-rules: 100 warning(s), 0 error(s); none concerns cc-defamatory-libel",
+    "tools/test_law_history.py": "Ran 4 tests: OK",
+    "tools/comparators.py": "comparator accounting: 0 formula rules, 0 unaccounted items",
+    "tools/accounting.py": "accounting: 35 rules, 0 unaccounted items",
+    "grep sorry|native_decide in CaLaw/": "no matches",
+    "lake build CaLaw": "SKIPPED locally: full-tree lake build not run because of RAM limits (16 GB, shared); left to GitHub Actions CI. This verification PR modifies zero .lean files.",
+    "src-data": "src-data/laws-lois-xml and src-data/cache.json symlinked from /workspace/lean-canadian-law-encode/src-data (src-data/ is gitignored)."
+  },
+  "accounting": {
+    "command": "python3 tools/accounting.py --rules results/cc-defamatory-libel-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "result": "accounting: 35 rules, 0 unaccounted items. Accounting did not flag the unlinked CC-298-1 and CC-299 on CC-316-1."
+  },
+  "totals": {
+    "rulesJudged": 35,
+    "rulesTotal": 35,
+    "fieldsJudged": 280,
+    "ok": 241,
+    "wrong": 34,
+    "contestable": 4,
+    "missing": 1,
+    "byField": {
+      "kind": {
+        "ok": 35
+      },
+      "actor": {
+        "ok": 34,
+        "wrong": 1
+      },
+      "statement": {
+        "wrong": 33,
+        "ok": 1,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 35
+      },
+      "amounts": {
+        "ok": 35
+      },
+      "formula": {
+        "ok": 35
+      },
+      "overrides": {
+        "ok": 35
+      },
+      "defLinks": {
+        "ok": 31,
+        "contestable": 3,
+        "missing": 1
+      }
+    },
+    "rulesRightOnEveryField": 1,
+    "rulesRightOnEveryFieldIds": [
+      "CC-298-2"
+    ]
+  },
+  "defects": [
+    {
+      "id": "D-1",
+      "rules": [
+        "CC-297",
+        "CC-298-1",
+        "CC-299",
+        "CC-300",
+        "CC-301",
+        "CC-302-1",
+        "CC-302-2",
+        "CC-302-3",
+        "CC-303-1",
+        "CC-303-2",
+        "CC-303-3",
+        "CC-304-1",
+        "CC-304-2",
+        "CC-305-a",
+        "CC-305-b",
+        "CC-306-a",
+        "CC-306-b",
+        "CC-306-c",
+        "CC-307-1",
+        "CC-307-2",
+        "CC-308",
+        "CC-309",
+        "CC-310-a",
+        "CC-310-b",
+        "CC-311",
+        "CC-312",
+        "CC-313",
+        "CC-314",
+        "CC-315",
+        "CC-316-1",
+        "CC-316-2",
+        "CC-317-JURY",
+        "CC-317-JUDGE"
+      ],
+      "fields": [
+        "statement"
+      ],
+      "class": "reviewer commentary embedded in the operative statement (error pattern 95)",
+      "summary": "33 statements append the marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text. CC-301 also appends Charter case-law commentary, CC-299 an encoding note on the defences, and CC-317-JURY a cross-reference to CC-317-JUDGE. The operative content of each statement otherwise matches the provision in English and French. Only CC-298-2 and CC-316-3 lack the marker.",
+      "anchor": "Prose conditions marked debt (Design Plan v2)."
+    },
+    {
+      "id": "D-2",
+      "rules": [
+        "CC-302-3"
+      ],
+      "fields": [
+        "actor"
+      ],
+      "class": "penalty rule naming the sentencing court as actor (error pattern 46)",
+      "summary": "actor is \"a court sentencing a person who commits an offence under s. 302\", while s. 302(3) places the liability on the offender: \"Every person who commits an offence under this section is guilty of\".",
+      "anchor": "Every person who commits an offence under this section is guilty of"
+    },
+    {
+      "id": "D-3",
+      "rules": [
+        "CC-316-1"
+      ],
+      "fields": [
+        "defLinks"
+      ],
+      "class": "dropped definition links (error pattern 17)",
+      "summary": "\"An accused who is alleged to have published a defamatory libel\" uses defamatory libel (CC-298-1) and published (CC-299), both encoded in the block; defLinks carries only CC-316-3.",
+      "anchor": "An accused who is alleged to have published a defamatory libel"
+    }
+  ],
+  "contestable": [
+    {
+      "rule": "CC-316-3",
+      "field": "statement",
+      "anchor": "Carried as a definition: an evidentiary rule for s. 316.",
+      "note": "Editorial classification sentence appended to an otherwise faithful statement; it records a convention strain that rule-shape allows under Marked gaps item 3."
+    },
+    {
+      "rule": "CC-303-1",
+      "field": "defLinks",
+      "anchor": "shall be deemed to publish defamatory matter",
+      "note": "Links CC-297 only; whether the deeming use of \"publish\" requires CC-299 is arguable."
+    },
+    {
+      "rule": "CC-304-2",
+      "field": "defLinks",
+      "anchor": "the employer shall be deemed not to publish any defamatory matter",
+      "note": "Links CC-297 only; whether the deeming use of \"publish\" requires CC-299 is arguable."
+    },
+    {
+      "rule": "CC-316-2",
+      "field": "defLinks",
+      "anchor": "proceedings referred to in subsection (1)",
+      "note": "Links CC-316-3; the subsection incorporates subsection (1) (published a defamatory libel) and names \"justice or provincial court judge\" (s. 2, encoded elsewhere), which the statement says are relied on by reference."
+    }
+  ],
+  "gapCalls": [
+    {
+      "id": "G1",
+      "rules": "CC-298-1 and every rule using defamatory libel",
+      "what": "Meanings of lawful justification or excuse, reputation, hatred, contempt or ridicule, and insult.",
+      "where": "case law",
+      "limits": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "id": "G2",
+      "rules": "CC-299, CC-300, CC-301, CC-302-1, CC-302-2",
+      "what": "The intent in s. 299(c), knowledge in s. 300, intent in s. 302(1), the causal link in s. 302(2), and the meanings of extort and appointment or office of profit or trust.",
+      "where": "case law",
+      "limits": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "id": "G3",
+      "rules": "CC-303-1, CC-303-2, CC-304-2",
+      "what": "Meanings of proprietor, negligence, general authority, servant, and defamatory matter.",
+      "where": "case law",
+      "limits": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "id": "G4",
+      "rules": "CC-306-c to CC-315",
+      "what": "Meanings of good faith, ill-will, fair report, fair comment, public meeting, public interest, public benefit, reasonable grounds, and reasonably sufficient in the circumstances.",
+      "where": "case law",
+      "limits": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "id": "G5",
+      "rules": "CC-301",
+      "what": "Charter consistency of s. 301, which courts in some provinces have found inconsistent with the Charter.",
+      "where": "case law",
+      "limits": [
+        "statement"
+      ]
+    },
+    {
+      "id": "G6",
+      "rules": "CC-316-2",
+      "what": "s. 2 meanings of justice and provincial court judge, relied on by reference.",
+      "where": "Criminal Code s. 2 (encoded in other blocks)",
+      "limits": [
+        "defLinks"
+      ]
+    },
+    {
+      "id": "G7",
+      "rules": "CC-300, CC-301, CC-302-3",
+      "what": "The summary conviction penalty under s. 787(1).",
+      "where": "Criminal Code s. 787(1), outside the block",
+      "limits": [
+        "statement",
+        "amounts"
+      ]
+    }
+  ],
+  "escalations": [],
+  "guidanceNotes": [],
+  "bilingualNotes": [
+    {
+      "rule": "CC-298-1",
+      "note": "diverge-shared-meaning. EN \"designed to insult\" vs FR \"destinée à outrager\"; shared meaning covers a design to insult or outrage, which the rule follows."
+    },
+    {
+      "rule": "CC-304-1",
+      "note": "diverge-shared-meaning. EN \"other than a newspaper that contains defamatory matter\" lacks the comma that FR has (\"à l'exclusion d'un journal, qui contient une matière diffamatoire\"); the French ties \"contains defamatory matter\" to the thing sold, and the rule follows that reading."
+    },
+    {
+      "rule": "CC-305-b",
+      "note": "agree in substance. FR \"ministère public\" renders EN \"public department\"; the rule follows the English."
+    },
+    {
+      "rule": "CC-306-a",
+      "note": "agree in substance. FR \"il fait connaître\" (makes known) renders EN \"publishes\"; shared meaning is publication."
+    },
+    {
+      "rule": "CC-306-c",
+      "note": "agree in substance. FR \"il rend public\" renders EN \"publishes\"."
+    },
+    {
+      "rule": "CC-309",
+      "note": "agree in substance. FR \"dont la discussion publique a lieu pour le bien public\" matches EN \"the public discussion of which is for the public benefit\"."
+    },
+    {
+      "rule": "CC-314",
+      "note": "diverge-shared-meaning. EN \"publishes to another person\" vs FR \"révèle à une autre personne\" (reveals/discloses); shared meaning is communicating the matter to the other person."
+    }
+  ],
+  "bilingualPass": {
+    "CC-297": "agree. The French text carries the same operative content as the English.",
+    "CC-298-1": "diverge-shared-meaning. EN \"designed to insult\" vs FR \"destinée à outrager\"; shared meaning covers a design to insult or outrage, which the rule follows.",
+    "CC-298-2": "agree. The French text carries the same operative content as the English.",
+    "CC-299": "agree. The French text carries the same operative content as the English.",
+    "CC-300": "agree. The French text carries the same operative content as the English.",
+    "CC-301": "agree. The French text carries the same operative content as the English.",
+    "CC-302-1": "agree. The French text carries the same operative content as the English.",
+    "CC-302-2": "agree. The French text carries the same operative content as the English.",
+    "CC-302-3": "agree. The French text carries the same operative content as the English.",
+    "CC-303-1": "agree. The French text carries the same operative content as the English.",
+    "CC-303-2": "agree. The French text carries the same operative content as the English.",
+    "CC-303-3": "agree. The French text carries the same operative content as the English.",
+    "CC-304-1": "diverge-shared-meaning. EN \"other than a newspaper that contains defamatory matter\" lacks the comma that FR has (\"à l'exclusion d'un journal, qui contient une matière diffamatoire\"); the French ties \"contains defamatory matter\" to the thing sold, and the rule follows that reading.",
+    "CC-304-2": "agree. The French text carries the same operative content as the English.",
+    "CC-305-a": "agree. The French text carries the same operative content as the English.",
+    "CC-305-b": "agree in substance. FR \"ministère public\" renders EN \"public department\"; the rule follows the English.",
+    "CC-306-a": "agree in substance. FR \"il fait connaître\" (makes known) renders EN \"publishes\"; shared meaning is publication.",
+    "CC-306-b": "agree. The French text carries the same operative content as the English.",
+    "CC-306-c": "agree in substance. FR \"il rend public\" renders EN \"publishes\".",
+    "CC-307-1": "agree. The French text carries the same operative content as the English.",
+    "CC-307-2": "agree. The French text carries the same operative content as the English.",
+    "CC-308": "agree. The French text carries the same operative content as the English.",
+    "CC-309": "agree in substance. FR \"dont la discussion publique a lieu pour le bien public\" matches EN \"the public discussion of which is for the public benefit\".",
+    "CC-310-a": "agree. The French text carries the same operative content as the English.",
+    "CC-310-b": "agree. The French text carries the same operative content as the English.",
+    "CC-311": "agree. The French text carries the same operative content as the English.",
+    "CC-312": "agree. The French text carries the same operative content as the English.",
+    "CC-313": "agree. The French text carries the same operative content as the English.",
+    "CC-314": "diverge-shared-meaning. EN \"publishes to another person\" vs FR \"révèle à une autre personne\" (reveals/discloses); shared meaning is communicating the matter to the other person.",
+    "CC-315": "agree. The French text carries the same operative content as the English.",
+    "CC-316-1": "agree. The French text carries the same operative content as the English.",
+    "CC-316-2": "agree. The French text carries the same operative content as the English.",
+    "CC-316-3": "agree. The French text carries the same operative content as the English.",
+    "CC-317-JURY": "agree. The French text carries the same operative content as the English.",
+    "CC-317-JUDGE": "agree. The French text carries the same operative content as the English."
+  },
+  "perRule": {
+    "CC-297": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Defines \"newspaper\" for ss. 303, 304 and 308: \"In sections 303, 304 and 308, newspaper means\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\" for a definition rule."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 297: scope (\"In sections 303, 304 and 308\"), both branches, and the thirty-one-day interval. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Two conditions carry the first branch (public news content, printed for sale, periodical publication at intervals not exceeding thirty-one days) and the second branch (printed to be dispersed and made public, weekly or more often or within thirty-one days, advertisements exclusively or principally)."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Records the thirty-one-day maximum interval (\"at intervals not exceeding thirty-one days\")."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Defines newspaper; uses no term defined elsewhere in the block."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-298-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Defines \"defamatory libel\": \"A defamatory libel is matter published\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\" for a definition rule."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 298(1): publication without lawful justification or excuse, likelihood of injuring reputation by exposure to hatred, contempt or ridicule, or design to insult. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"without lawful justification or excuse\" and the reputation/insult alternative."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-299'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "diverge-shared-meaning. EN \"designed to insult\" vs FR \"destinée à outrager\"; shared meaning covers a design to insult or outrage, which the rule follows.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-298-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Fixes the modes in which a defamatory libel may be expressed: \"A defamatory libel may be expressed directly or by insinuation or irony\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\" for a definition rule."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches s. 298(2): expressed directly or by insinuation or irony, (a) in words legibly marked on any substance, or (b) by any object signifying a defamatory libel otherwise than by words. No appended commentary."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Empty. s. 298(2) states modes of expression (\"may be expressed directly or by insinuation or irony\"), not prerequisites; the modes are carried in the statement. Leaving conditions empty is acceptable here."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-299": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Defines when a person publishes a libel: \"A person publishes a libel when he\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\" for a definition rule."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 299(a)-(c), including the intent in (c). The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95). It also appends an encoding note on the defences (\"The defences in ss. 303(3), 304(1) and 305 to 315 carve exceptions out of this meaning.\")."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the three modes (a)-(c), with the intent attached to (c)."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Defines publishing a libel; no other in-block defined term is used."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-300": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Creates the offence of publishing a defamatory libel known to be false: \"Every person who publishes a defamatory libel that they know is false is guilty of\". A hybrid offence rule is carried as prohibition, as elsewhere in the Criminal Code blocks."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"every person\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 300: publishing a defamatory libel known to be false, indictable (not more than five years) or summary conviction. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries publication of a defamatory libel and knowledge that it is false."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Empty. The maximum term of imprisonment is part of the penalty and is carried in words in the statement; rule-shape keeps amounts a prose rule uses in the statement or conditions, and the amounts list serves typed thresholds."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1', 'CC-299'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-301": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Creates the offence of publishing a defamatory libel: \"Every person who publishes a defamatory libel is guilty of\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"every person\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 301: publishing a defamatory libel, indictable (not more than two years) or summary conviction. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95). It also appends case-law commentary (\"Courts in some provinces have found this section inconsistent with the Charter; the rule follows the enacted text (case law not encoded)\")."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries publication of a defamatory libel."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Empty. The maximum term of imprisonment is part of the penalty and is carried in words in the statement; rule-shape keeps amounts a prose rule uses in the statement or conditions, and the amounts list serves typed thresholds."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1', 'CC-299'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-302-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Creates the extortion-by-libel offence: \"Every one commits an offence who, with intent\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"every one\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 302(1): intent (a) or (b), and publishing, threatening to publish, offering to abstain from publishing or offering to prevent publication. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the conduct (publish, threaten, offer to abstain, offer to prevent) and the intent in (a) or (b)."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1', 'CC-299'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-302-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Creates the offence of publishing or threatening to publish after a refusal: \"Every one commits an offence who, as the result of the refusal\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"every one\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 302(2): publication or threat of publication as the result of the refusal. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the refusal and the causal \"as the result of\" link."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1', 'CC-299'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-302-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Fixes the liability and its measure for the s. 302 offences: \"is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years\"."
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Pattern 46: the actor is \"a court sentencing a person who commits an offence under s. 302\", but s. 302(3) places the liability on the offender: \"Every person who commits an offence under this section is guilty of\". The parallel hybrid offences CC-300 and CC-301 name \"every person\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 302(3). The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"commits an offence under this section\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "Empty. The maximum term of imprisonment is part of the penalty and is carried in words in the statement; rule-shape keeps amounts a prose rule uses in the statement or conditions, and the amounts list serves typed thresholds."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Refers to \"an offence under this section\"; no defined term of the block is used."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-303-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "A deeming rule (\"shall be deemed to publish\"), carried as definition under the rule-shape convention that deeming rules are usually definitions."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\" for a definition rule."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 303(1), including the proviso \"unless he proves that the defamatory matter was inserted in the newspaper without his knowledge and without negligence on his part\". The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries proprietor of a newspaper, insertion and publication in it, and the failure to prove absence of knowledge and negligence."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "One deeming edge on \"shall be deemed to publish\", target a subject matter, not marked encoded, as deeming edges require."
+      },
+      "defLinks": {
+        "verdict": "contestable",
+        "reason": "Links CC-297 (newspaper). The provision deems a person to publish / not to publish (\"shall be deemed to publish\"); whether that use of \"publish\" requires a link to CC-299 is arguable, since the deeming fixes publication rather than applying the s. 299 modes."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-303-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "A deeming rule (\"be deemed not to be negligence\"), carried as definition under the deeming convention."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\" for a definition rule."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 303(2), including \"unless it is proved that (a) ... or (b)\". The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the general authority, the insertion by that person, and the \"unless it is proved\" alternatives, read as \"not proved that (a) or (b)\", which matches \"sauf si l'on prouve\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "One deeming edge on \"be deemed not to be negligence\", aimed at subsection (1) (\"for the purposes of subsection (1)\"); not marked encoded, as deeming edges require."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links CC-297 (newspaper). The subsection concerns negligence for subsection (1) and does not itself use \"publish\"."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-303-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 303(3), including the \"unless he knows\" exception to the defence. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the sale, the absence of knowledge, and the \"by reason only\" limit."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1', 'CC-297'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-304-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 304(1), read with the French comma (see bilingual note). The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the sale of a thing other than a newspaper containing defamatory matter, absence of knowledge at the time of sale, and the \"by reason only\" limit."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1', 'CC-297'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "diverge-shared-meaning. EN \"other than a newspaper that contains defamatory matter\" lacks the comma that FR has (\"à l'exclusion d'un journal, qui contient une matière diffamatoire\"); the French ties \"contains defamatory matter\" to the thing sold, and the rule follows that reading.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-304-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"an employer whose servant sells a book, magazine, pamphlet or other thing\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 304(2), including \"unless it is proved that the employer authorized the sale knowing that (a) ... or (b)\". The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the servant's sale in the course of employment of a thing other than a newspaper, and the absence of proof of authorization with knowledge."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "One deeming edge on \"the employer shall be deemed not to publish\", target a subject matter, not marked encoded. The deeming kind follows the provision's own words."
+      },
+      "defLinks": {
+        "verdict": "contestable",
+        "reason": "Links CC-297 (newspaper). The provision deems a person to publish / not to publish (\"shall be deemed not to publish\"); whether that use of \"publish\" requires a link to CC-299 is arguable, since the deeming fixes publication rather than applying the s. 299 modes."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-305-a": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-305-b": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree in substance. FR \"ministère public\" renders EN \"public department\"; the rule follows the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-306-a": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree in substance. FR \"il fait connaître\" (makes known) renders EN \"publishes\"; shared meaning is publication.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-306-b": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-306-c": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree in substance. FR \"il rend public\" renders EN \"publishes\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-307-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 307(1) and notes the s. 307(2) carve-out. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the good-faith fair report or fair comment, the s. 307(2) carve-out, and the \"by reason only\" limit."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-307-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Fixes when s. 307 does not apply: \"This section does not apply to\"; an application gate with an exception edge to 307(1)."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\" for an application gate that governs when s. 307 applies."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 307(2). The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the report of evidence on a marriage or divorce petition or bill, and publication without authority or leave or contrary to a rule, order or practice of the House."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"This section does not apply to\" pointing to 307(1), encoded."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Uses no defined term of the block."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-308": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 308(a)-(d). The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries good faith, newspaper, fair report of a public meeting, paragraphs (a)-(d), and the \"by reason only\" limit."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1', 'CC-297'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-309": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree in substance. FR \"dont la discussion publique a lieu pour le bien public\" matches EN \"the public discussion of which is for the public benefit\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-310-a": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-310-b": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-311": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 311, including the burden \"where he proves\". The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the two matters the accused must prove: public benefit of the publication in the manner published, and truth."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-312": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-313": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-314": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "diverge-shared-meaning. EN \"publishes to another person\" vs FR \"révèle à une autre personne\" (reveals/discloses); shared meaning is communicating the matter to the other person.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-315": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Takes the described person or publication out of publishing a defamatory libel (\"No person shall be deemed to publish a defamatory libel\" / \"shall be deemed not to publish\"); exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"a person said to publish a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the provision. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the publication described in the paragraph, any attached provisos, and the \"by reason only\" / \"du seul fait\" limit as an \"only ground\" condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "Exception edge on \"No person shall be deemed to publish a defamatory libel\", pointing to s. 299, the definition of publishing a libel that the defence qualifies. The edge sits on the provision containing the words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-316-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Permits the accused to adduce evidence: \"may, at any stage of the proceedings, adduce evidence\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"an accused who is alleged to have published a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 316(1). The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the only prerequisite: \"An accused who is alleged to have published a defamatory libel\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "missing",
+        "reason": "Pattern 17: \"An accused who is alleged to have published a defamatory libel\" uses \"defamatory libel\" (defined in s. 298(1), CC-298-1) and \"published\" (s. 299, CC-299), both encoded in this block and linked by CC-317-JURY and CC-317-JUDGE for the same phrase. defLinks carries only CC-316-3."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-316-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Imposes a duty on the court: \"he shall direct a verdict of not guilty to be entered and shall discharge the accused\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"the court, judge, justice or provincial court judge in proceedings referred to in s. 316(1)\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 316(2). The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"proceedings referred to in subsection (1)\" and the court's satisfaction."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "contestable",
+        "reason": "Links CC-316-3. The subsection incorporates \"proceedings referred to in subsection (1)\", which concern an accused \"alleged to have published a defamatory libel\", and names \"justice or provincial court judge\", defined in s. 2 and encoded elsewhere (CC-2-JUSTICE, CC-2-PROVINCIAL-COURT-JUDGE); the statement says they are \"relied on by reference\". Whether indirect or by-reference uses need links is not settled."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-316-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "An evidentiary rule (\"is conclusive evidence thereof\"). Carried as definition, and the statement records the strain (\"Carried as a definition: an evidentiary rule for s. 316\"), which rule-shape allows under Marked gaps item 3."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\" for a definition rule."
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "The operative sentence matches s. 316(3). The appended \"Carried as a definition: an evidentiary rule for s. 316.\" is editorial classification text, not enacted text; it records the convention strain that rule-shape allows under Marked gaps item 3, so it is contestable rather than wrong."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Empty. The certificate's features (\"under the hand of the Speaker or clerk\", \"to the effect that\") are the content of the evidentiary rule and are carried in the statement; they are not separate prerequisites of another norm."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Speaks of \"the matter that is alleged to be defamatory\" and a paper \"published by order\"; it does not use the defined term \"defamatory libel\"."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-317-JURY": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Permits the jury to give a general or special verdict: \"the jury that is sworn to try the issue may give a general verdict\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"the jury sworn to try the issue on an indictment for publishing a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the jury limbs of s. 317 (general verdict; special verdict). The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95). It also appends a cross-reference to the sibling rule (\"The limit on the judge's direction is CC-317-JUDGE.\")."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"on the trial of an indictment for publishing a defamatory libel\" and \"a plea of not guilty is pleaded\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1', 'CC-299'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-317-JUDGE": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Prohibits the judge from requiring or directing a guilty verdict on proof of publication alone: \"shall not be required or directed by the judge to find the defendant guilty merely on proof of publication\"."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Actor \"the judge at the trial of an indictment for publishing a defamatory libel\" matches the person or body the provision addresses."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches the judge limbs of s. 317. The statement appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\", which is not enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the same trial and plea conditions, which open s. 317."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the provision."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed; formula is null."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override, exception or deeming words in the provision that call for an edge."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links ['CC-298-1', 'CC-299'], matching the defined terms used (defamatory libel, publishing, newspaper)."
+      },
+      "bilingual": "agree. The French text carries the same operative content as the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    }
+  },
+  "disagreements": [
+    {
+      "rule": "CC-297",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-298-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-298-2",
+      "field": "conditions",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked empty conditions contestable because the alternative modes are not in conditions; this run and Gemini mark ok: s. 298(2) states modes of expression, not prerequisites, and the modes are in the statement."
+    },
+    {
+      "rule": "CC-299",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-300",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-300",
+      "field": "amounts",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "contestable",
+      "note": "Gemini marked the empty amounts contestable because the imprisonment maximum is not listed; this run and Codex mark ok, since rule-shape keeps amounts a prose rule uses in the statement, where the maximum is carried."
+    },
+    {
+      "rule": "CC-301",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-301",
+      "field": "amounts",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "contestable",
+      "note": "Gemini marked the empty amounts contestable because the imprisonment maximum is not listed; this run and Codex mark ok, since rule-shape keeps amounts a prose rule uses in the statement, where the maximum is carried."
+    },
+    {
+      "rule": "CC-302-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-302-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-302-3",
+      "field": "actor",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "This run marks the sentencing-court actor wrong under error pattern 46 (\"Every person who commits an offence under this section is guilty of\"); both prior runs marked ok (Codex: \"sentencing court is correct bearer\")."
+    },
+    {
+      "rule": "CC-302-3",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-302-3",
+      "field": "amounts",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "contestable",
+      "note": "Gemini marked the empty amounts contestable because the imprisonment maximum is not listed; this run and Codex mark ok, since rule-shape keeps amounts a prose rule uses in the statement, where the maximum is carried."
+    },
+    {
+      "rule": "CC-303-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-303-1",
+      "field": "defLinks",
+      "thisRun": "contestable",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "missing",
+      "note": "Gemini marked the missing CC-299 link missing; this run marks it contestable; Codex marked ok."
+    },
+    {
+      "rule": "CC-303-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-303-2",
+      "field": "conditions",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the condition contestable as ambiguous; this run and Gemini mark ok: \"it is not proved that A, or that B\" reads as not proved that (a) or (b), matching \"unless it is proved that (a) ... or (b)\" and FR \"sauf si l'on prouve\"."
+    },
+    {
+      "rule": "CC-303-2",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "missing",
+      "note": "Gemini marked defLinks missing (CC-299 and CC-303-1); this run and Codex mark ok: s. 303(2) concerns negligence for subsection (1) and does not itself use \"publish\"."
+    },
+    {
+      "rule": "CC-303-3",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-303-3",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-304-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-304-1",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-304-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-304-2",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "contestable",
+      "note": "Gemini marked the deeming edge contestable for differing from the exception edges of the other \"deemed not to publish\" defences; this run and Codex mark ok, because the edge kind follows the provision's deeming words."
+    },
+    {
+      "rule": "CC-304-2",
+      "field": "defLinks",
+      "thisRun": "contestable",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "missing",
+      "note": "Gemini marked the missing CC-299 link missing; this run marks it contestable; Codex marked ok."
+    },
+    {
+      "rule": "CC-305-a",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-305-a",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-305-b",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-305-b",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-306-a",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-306-a",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-306-b",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-306-b",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-306-c",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-306-c",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-307-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-307-1",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-307-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-308",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-308",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-309",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-309",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-310-a",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-310-a",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-310-b",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-310-b",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-311",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-311",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-312",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-312",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-313",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-313",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-314",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-314",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-315",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-315",
+      "field": "overrides",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "contestable",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Codex marked the exception edge to 299 contestable because the defence does not cite s. 299 by number; this run and Gemini mark ok: the defence operates on whether a person is deemed to publish, and s. 299 defines when a person publishes a libel."
+    },
+    {
+      "rule": "CC-316-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-316-1",
+      "field": "defLinks",
+      "thisRun": "missing",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "missing",
+      "note": "Gemini and this run find CC-298-1 and CC-299 unlinked; Codex marked ok."
+    },
+    {
+      "rule": "CC-316-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-316-2",
+      "field": "defLinks",
+      "thisRun": "contestable",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "This run marks contestable (indirect use of defamatory libel and publishing through \"proceedings referred to in subsection (1)\", and s. 2 justice / provincial court judge relied on by reference); both prior runs marked ok."
+    },
+    {
+      "rule": "CC-316-3",
+      "field": "statement",
+      "thisRun": "contestable",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "This run marks the appended editorial sentence \"Carried as a definition: an evidentiary rule for s. 316.\" contestable; both prior runs marked ok."
+    },
+    {
+      "rule": "CC-316-3",
+      "field": "conditions",
+      "thisRun": "ok",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "missing",
+      "note": "Gemini marked empty conditions missing; this run and Codex mark ok: the certificate's features are the content of the evidentiary rule and are in the statement."
+    },
+    {
+      "rule": "CC-317-JURY",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    },
+    {
+      "rule": "CC-317-JUDGE",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt-6-luna-2026-12-13": "ok",
+      "google-gemini-4-neon-2026-12-13": "ok",
+      "note": "Prior runs marked the statement ok; this run marks it wrong because it appends the reviewer marker \"Prose conditions marked debt (Design Plan v2).\" (error pattern 95). The operative content is faithful."
+    }
+  ],
+  "notChecked": [
+    "French version: covered; every scoped provision was read in full in English and French.",
+    "case law: outside the packet by design; the meanings in G1-G5 and the Charter status of s. 301 were not judged.",
+    "guidance divergence: no guidance counterpart consulted.",
+    "provisions outside the closure: s. 2 (justice, provincial court judge), s. 787(1) and Part XXIII sentencing, read only for gap calls.",
+    "versions after the pinned date: not checked.",
+    "Statement hash stmt-fc509f1b: not recomputed.",
+    "Lean build: lake build CaLaw and the slice check skipped locally for RAM limits; no .lean file is changed by this run."
+  ]
+}

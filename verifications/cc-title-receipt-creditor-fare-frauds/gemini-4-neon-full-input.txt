@@ -1,0 +1,1303 @@
+Independently review all 42 rules for Criminal Code sections 385–390, 392 and 393. Check each field against the bilingual source, definition providers, temporal boundaries and rule shape. Return JSON verdicts by rule ID and field with source-anchored issues.
+
+Export SHA-256 612b546a5de1dde02539461993b411741f0575b346e57f84a2d18516b7a307b6
+
+## Rule export
+[
+ {
+  "id": "CC-385-1-A",
+  "provision": "385(1)(a)",
+  "section": "385",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "With intent to defraud and to induce acceptance of the offered or produced title, concealing a material settlement, deed, will, other instrument or act, or an encumbrance on title, from the purchaser, mortgagee or hypothecary creditor is an offence.",
+  "quote": "with intent to defraud and for the purpose of inducing the purchaser, mortgagee or hypothecary creditor to accept the title offered or produced to them, conceals from them any settlement, deed, will or other instrument or act material to the title, or any encumbrance on the title",
+  "conditions": [
+   "The person is a vendor, mortgagor or hypothecary debtor of property, a chose in action or an incorporeal right, or the lawyer, notary, agent or mandatary of such a person.",
+   "Before completion of the purchase, mortgage or hypothec, the person is served with a written demand for an abstract of title by or on behalf of the purchaser, mortgagee or hypothecary creditor."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-385-1-B",
+  "provision": "385(1)(b)",
+  "section": "385",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Falsifying a pedigree on which the title depends is an offence for the specified person served with the demand.",
+  "quote": "falsifies any pedigree on which the title depends",
+  "conditions": [
+   "The person is a vendor, mortgagor or hypothecary debtor of property, a chose in action or an incorporeal right, or the lawyer, notary, agent or mandatary of such a person.",
+   "Before completion of the purchase, mortgage or hypothec, the person is served with a written demand for an abstract of title by or on behalf of the purchaser, mortgagee or hypothecary creditor."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-385-1-P-A",
+  "provision": "385(1)",
+  "section": "385",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Indictable offence with imprisonment up to two years.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than two years",
+  "conditions": [
+   "An offence under paragraph 385(1)(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    2,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-385-1-P-B",
+  "provision": "385(1)",
+  "section": "385",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under paragraph 385(1)(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-385-2",
+  "provision": "385(2)",
+  "section": "385",
+  "kind": "applicationGate",
+  "actor": "the prosecutor",
+  "statement": "Proceedings under section 385 cannot be instituted without the Attorney General's consent.",
+  "quote": "No proceedings shall be instituted under this section without the consent of the Attorney General",
+  "conditions": [
+   "The Attorney General consents to institution of proceedings under section 385."
+  ],
+  "defLinks": [
+   "CC-2-AG"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "385",
+    "targetEncoded": false,
+    "words": "without the consent of the Attorney General",
+    "note": ""
+   }
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-386-A",
+  "provision": "386(a)",
+  "section": "386",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Making a material false statement or representation in the specified registration context knowingly and with intent to deceive is an offence.",
+  "quote": "makes a material false statement or representation",
+  "conditions": [
+   "The person acts as principal, agent or mandatary in a proceeding to register title to real or immovable property, or in a transaction relating to real or immovable property that is or is proposed to be registered.",
+   "The person acts knowingly and with intent to deceive."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-386-B",
+  "provision": "386(b)",
+  "section": "386",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Suppressing or concealing a material document, fact, matter or information from a judge, registrar, or person employed by or assisting the registrar in that context is an offence when done knowingly and with intent to deceive.",
+  "quote": "suppresses or conceals from a judge or registrar, or any person employed by or assisting the registrar, any material document, fact, matter or information",
+  "conditions": [
+   "The person acts as principal, agent or mandatary in a proceeding to register title to real or immovable property, or in a transaction relating to real or immovable property that is or is proposed to be registered.",
+   "The person acts knowingly and with intent to deceive."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-386-C",
+  "provision": "386(c)",
+  "section": "386",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Being privy to an act in paragraph (a) or (b) in the specified registration context is an offence when done knowingly and with intent to deceive. French uses ‘contribue à faire’ for the English ‘is privy to’. Outcomes turning on the difference remain reserved.",
+  "quote": "is privy to anything mentioned in paragraph (a) or (b)",
+  "conditions": [
+   "The person acts as principal, agent or mandatary in a proceeding to register title to real or immovable property, or in a transaction relating to real or immovable property that is or is proposed to be registered.",
+   "The person acts knowingly and with intent to deceive."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-386-P-A",
+  "provision": "386",
+  "section": "386",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Indictable offence with imprisonment up to five years.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than five years",
+  "conditions": [
+   "An offence under paragraph 386(a), (b) or (c) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    5,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-386-P-B",
+  "provision": "386",
+  "section": "386",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under paragraph 386(a), (b) or (c) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-387",
+  "provision": "387",
+  "section": "387",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Fraudulently selling all or part of real property while knowing of an unregistered prior sale or existing unregistered grant, mortgage, hypothec, lien or encumbrance of or on it is an offence.",
+  "quote": "knowing of an unregistered prior sale or of an existing unregistered grant, mortgage, hypothec, lien or encumbrance of or on real property, fraudulently sells the property or any part of it",
+  "conditions": [],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-387-P-A",
+  "provision": "387(a)",
+  "section": "387",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Indictable offence with imprisonment up to two years.",
+  "quote": "an indictable offence and liable to imprisonment for a term of not more than two years",
+  "conditions": [
+   "An offence under section 387 is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    2,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-387-P-B",
+  "provision": "387(b)",
+  "section": "387",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under section 387 is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-388-A",
+  "provision": "388(a)",
+  "section": "388",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Knowingly giving a person a writing purporting to be a receipt or acknowledgment of property before it is delivered to or received by the giver, with intent to mislead, injure or defraud any person, known or unknown, is an offence.",
+  "quote": "with intent to mislead, injure or defraud any person, whether or not that person is known to him, gives to a person anything in writing that purports to be a receipt for or an acknowledgment of property that has been delivered to or received by him, before the property referred to in the purported receipt or acknowledgment has been delivered to or received by him",
+  "conditions": [],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-388-B",
+  "provision": "388(b)",
+  "section": "388",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Knowingly accepting, transmitting or using a purported receipt or acknowledgment to which paragraph (a) applies is an offence.",
+  "quote": "accepts, transmits or uses a purported receipt or acknowledgment to which paragraph (a) applies",
+  "conditions": [
+   "The receipt or acknowledgment is one described in paragraph 388(a)."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-388-P-A",
+  "provision": "388",
+  "section": "388",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Indictable offence with imprisonment up to two years.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than two years",
+  "conditions": [
+   "An offence under paragraph 388(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    2,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-388-P-B",
+  "provision": "388",
+  "section": "388",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under paragraph 388(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-389-1-A",
+  "provision": "389(1)(a)",
+  "section": "389",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "After shipping or delivering a thing to a warehouse keeper, factor, agent or carrier, a person commits an offence by disposing of it inconsistently with the agreement with the consignee, intending to deceive, defraud or injure the consignee, where the consignee advanced money or gave valuable security on it.",
+  "quote": "having shipped or delivered to the keeper of a warehouse or to a factor, an agent or a carrier anything on which the consignee thereof has advanced money or has given valuable security, thereafter, with intent to deceive, defraud or injure the consignee, disposes of it in a manner that is different from and inconsistent with any agreement that has been made in that behalf between him and the consignee",
+  "conditions": [],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-VS"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-389-1-B",
+  "provision": "389(1)(b)",
+  "section": "389",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Knowingly and wilfully aiding or assisting a person to make a disposition covered by paragraph (a), for the purpose of deceiving, defrauding or injuring the consignee, is an offence.",
+  "quote": "knowingly and wilfully aids or assists any person to make a disposition of anything to which paragraph (a) applies for the purpose of deceiving, defrauding or injuring the consignee",
+  "conditions": [
+   "The disposition is one to which paragraph 389(1)(a) applies."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-VS"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-389-1-P-A",
+  "provision": "389(1)",
+  "section": "389",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Indictable offence with imprisonment up to two years.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than two years",
+  "conditions": [
+   "An offence under paragraph 389(1)(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    2,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-389-1-P-B",
+  "provision": "389(1)",
+  "section": "389",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under paragraph 389(1)(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-389-2",
+  "provision": "389(2)",
+  "section": "389",
+  "kind": "exemption",
+  "actor": "the person",
+  "statement": "No offence under section 389 occurs where, before the inconsistent disposition, the person pays or tenders to the consignee the full amount of money or valuable security advanced.",
+  "quote": "No person is guilty of an offence under this section where, before disposing of anything in a manner that is different from and inconsistent with any agreement that has been made in that behalf between him and the consignee, he pays or tenders to the consignee the full amount of money or valuable security that the consignee has advanced",
+  "conditions": [
+   "Payment or tender is made before the inconsistent disposition.",
+   "The payment or tender is the full amount of money or valuable security advanced."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-VS"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "389",
+    "targetEncoded": false,
+    "words": "No person is guilty of an offence under this section",
+    "note": ""
+   }
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-390-A",
+  "provision": "390(a)",
+  "section": "390",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Knowingly making a false statement in a receipt, certificate or acknowledgment for a thing usable for a purpose mentioned in the Bank Act is an offence.",
+  "quote": "knowingly makes a false statement in any receipt, certificate or acknowledgment for anything that may be used for a purpose mentioned in the Bank Act",
+  "conditions": [],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-390-B",
+  "provision": "390(b)",
+  "section": "390",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Knowingly alienating or parting with, or failing to deliver to the holder or owner, the property mentioned in the receipt, certificate or acknowledgment is an offence in the specified circumstances. The French text similarly sets out the giving, employee-knowledge and endorsement or assignment routes. Cases turning on the scope of the consent or production qualification remain reserved.",
+  "quote": "without the consent in writing of the holder or endorsee or the production and delivery of the receipt, certificate or acknowledgment, alienates or parts with, or does not deliver to the holder or owner the property mentioned in the receipt, certificate or acknowledgment",
+  "conditions": [
+   "The document is a receipt, certificate or acknowledgment for a thing usable for a purpose mentioned in the Bank Act.",
+   "The person has given it to another, knows a person employed by them has given it to another, or has obtained and endorsed or assigned it to another.",
+   "The person acts knowingly.",
+   "There is no written consent of the holder or endorsee or production and delivery of the document."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-390-P-A",
+  "provision": "390",
+  "section": "390",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Indictable offence with imprisonment up to two years.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than two years",
+  "conditions": [
+   "An offence under paragraph 390(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    2,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-390-P-B",
+  "provision": "390",
+  "section": "390",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under paragraph 390(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-392-A-I",
+  "provision": "392(a)(i)",
+  "section": "392",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "With intent to defraud their creditors, making or causing a gift, conveyance, assignment, sale, transfer or delivery of their property is an offence.",
+  "quote": "makes or causes to be made any gift, conveyance, assignment, sale, transfer or delivery of his property",
+  "conditions": [
+   "The person makes or causes to be made a gift, conveyance, assignment, sale, transfer or delivery of their property."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-392-A-II",
+  "provision": "392(a)(ii)",
+  "section": "392",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Removing, concealing or disposing of their property with intent to defraud their creditors is an offence.",
+  "quote": "removes, conceals or disposes of any of his property",
+  "conditions": [
+   "The person intends to defraud their creditors."
+  ],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-392-B",
+  "provision": "392(b)",
+  "section": "392",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Receiving property by means of or in relation to which an offence under paragraph (a) has been committed, with intent that someone should defraud their creditors, is an offence. The creditor pronoun is retained from the source; any ambiguity about its referent is reserved.",
+  "quote": "with intent that any one should defraud his creditors, receives any property by means of or in relation to which an offence has been committed under paragraph (a)",
+  "conditions": [],
+  "defLinks": [
+   "CC-2-PERSON",
+   "CC-2-PROP"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-392-P-A",
+  "provision": "392",
+  "section": "392",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Indictable offence with imprisonment up to two years.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than two years",
+  "conditions": [
+   "An offence under paragraph 392(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    2,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-392-P-B",
+  "provision": "392",
+  "section": "392",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under paragraph 392(a) or (b) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-393-1-A",
+  "provision": "393(1)(a)",
+  "section": "393",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "A person whose duty is to collect a fare, toll, ticket or admission commits an offence by intentionally failing to collect the fare, toll, ticket or admission.",
+  "quote": "fails to collect it",
+  "conditions": [
+   "The person has the duty to collect the fare, toll, ticket or admission.",
+   "The act is intentional."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-393-1-B",
+  "provision": "393(1)(b)",
+  "section": "393",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "A person whose duty is to collect a fare, toll, ticket or admission commits an offence by intentionally collecting less than the proper amount payable.",
+  "quote": "collects less than the proper amount payable in respect thereof",
+  "conditions": [
+   "The person has the duty to collect the fare, toll, ticket or admission.",
+   "The act is intentional."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-393-1-C",
+  "provision": "393(1)(c)",
+  "section": "393",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "A person whose duty is to collect a fare, toll, ticket or admission commits an offence by intentionally accepting valuable consideration for failing to collect it or collecting less than the proper amount.",
+  "quote": "accepts any valuable consideration for failing to collect it or for collecting less than the proper amount payable in respect thereof",
+  "conditions": [
+   "The person has the duty to collect the fare, toll, ticket or admission.",
+   "The act is intentional."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-393-1-P-A",
+  "provision": "393(1)",
+  "section": "393",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Indictable offence with imprisonment up to two years.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than two years",
+  "conditions": [
+   "An offence under subsection 393(1) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    2,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-393-1-P-B",
+  "provision": "393(1)",
+  "section": "393",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under subsection 393(1) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-393-2-A",
+  "provision": "393(2)(a)",
+  "section": "393",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Giving or offering valuable consideration to a person charged with collecting a fare, toll, ticket or admission fee for failing to collect it is an offence.",
+  "quote": "for failing to collect it",
+  "conditions": [
+   "The recipient is charged with collecting the fare, toll, ticket or admission fee."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-393-2-B",
+  "provision": "393(2)(b)",
+  "section": "393",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Giving or offering valuable consideration to a person charged with collecting a fare, toll, ticket or admission fee for collecting less than the amount payable is an offence.",
+  "quote": "for collecting an amount less than the amount payable in respect thereof",
+  "conditions": [
+   "The recipient is charged with collecting the fare, toll, ticket or admission fee."
+  ],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-393-2-P-A",
+  "provision": "393(2)",
+  "section": "393",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Indictable offence with imprisonment up to two years.",
+  "quote": "guilty of an indictable offence and liable to imprisonment for a term of not more than two years",
+  "conditions": [
+   "An offence under subsection 393(2) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [
+   [
+    "maximumImprisonmentYears",
+    2,
+    1
+   ]
+  ],
+  "formula": null
+ },
+ {
+  "id": "CC-393-2-P-B",
+  "provision": "393(2)",
+  "section": "393",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under subsection 393(2) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-393-3",
+  "provision": "393(3)",
+  "section": "393",
+  "kind": "prohibition",
+  "actor": "the person",
+  "statement": "Unlawfully obtaining transportation by land, water or air by false pretence or fraud is an offence.",
+  "quote": "by any false pretence or fraud, unlawfully obtains transportation by land, water or air",
+  "conditions": [],
+  "defLinks": [
+   "CC-2-PERSON"
+  ],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-393-3-P",
+  "provision": "393(3)",
+  "section": "393",
+  "kind": "penalty",
+  "actor": "the convicted person",
+  "statement": "Offence punishable on summary conviction.",
+  "quote": "is guilty of an offence punishable on summary conviction",
+  "conditions": [
+   "An offence under subsection 393(3) is established."
+  ],
+  "defLinks": [],
+  "overrides": [],
+  "amounts": [],
+  "formula": null
+ }
+]
+
+
+## Rule shape
+# The rule shape: the encoding contract for the rules layer
+
+One page that states what a contributed rule must look like. It is
+derived from the F6 pilot as it stands: the core types in
+CaLaw/Rules.lean, the encodings in tools/rules_pilot.py, rendered
+to Rules/CriminalCode.lean and Rules/IncomeTaxAct.lean. Where the
+pilot is silent, this document says so instead of inventing a
+convention. New machinery (a field, a kind, a checker) starts as a
+one-page proposal under CONTRIBUTING.md, never as a silent
+extension inside a block.
+
+## Where a rule lives
+
+A rule is data, not a formula. The encoding is a record in a
+Python data file under tools/, in the pattern of
+tools/rules_pilot.py: the tool checks the data mechanically and
+renders it to a slice file under Rules/, which the Lean kernel
+then checks. Never edit a rendered Rules/*.lean file by hand; edit
+the data and re-render. The slice file is the unit of publication:
+one block, one slice.
+
+## One block means the whole block
+
+A landing pull request covers the whole registry scope of its
+block ID: every provision in the block's `scope` field in
+docs/rules-blocks.json, closed over the definitions it uses.
+A slice that covers part of a block's scope is work in progress,
+not a landing pull request: keep it as a draft, or split the
+block first. Splitting is a registry act, not a pull request
+shape: the original block is replaced in docs/rules-blocks.json
+by named sub-blocks, each with its own scope, and each sub-block
+is then claimed, encoded, and landed whole, one block, one
+slice. If a block looks too large to land whole, the time to
+say so is at the claim, before drafting, under the sizing rule
+in docs/block-sizing.md. Steward decides splits on the claim
+issue; a contributor never has to guess, and never discovers
+the question at pull request time.
+
+## The record
+
+Each `CaLaw.Rules.Rule` has these core fields. The record also
+has defaulted fields for formulas, amounts, definition links and
+typed conditions.
+
+- **id**: unique in the slice. Form: the Act prefix (`ITA` or
+  `CC`), a hyphen, the provision designation flattened with
+  hyphens, and a suffix letter when one provision yields several
+  rules. Examples: `ITA-2-1`, `ITA-18-1A`, `CC-25-3`, `CC-2-MD`
+  (a suffix may name the defined term).
+- **provision**: the provision designation as cited, for example
+  `"18(1)(a)"` or `"2"`. Must be the section label itself or the
+  section label followed by a parenthesised subdivision; the
+  kernel checks this (`provisionsMatchSections`).
+- **sectionLabel**: the provision's section label in the
+  structural layer, for example `"18"`. The kernel checks the
+  section exists (`sectionsExist`).
+- **kind**: one of the nine rule kinds below.
+- **actor**: who bears the norm, in plain words ("a taxpayer
+  computing income from a business or property", "the Minister").
+  Definition rules carry `"the Act"`.
+- **statement**: the rule in our words, one operative statement.
+  It may, and where true must, record partial coverage in words
+  (see Marked gaps).
+- **conditions**: the conditions the provision attaches, as plain
+  strings, including extent limits ("to the extent that...") and
+  carve-outs written inside the provision's own text.
+- **overrides**: the override edges, below. Empty list when the
+  provision states none.
+- **quote**: the source's words, verbatim from the official XML
+  text layer, whitespace normalised. A quote must be a verbatim
+  substring of the provision's section text; the checker tool
+  verifies this mechanically, and verifies every override edge's
+  `words` the same way. Take quotes from runs of operative text
+  that do not cross a marginal note: marginal notes interleave in
+  the text layer and are not part of the provision.
+
+## The nine rule kinds
+
+[`RuleKind`](../CaLaw/Rules.lean) has the seven pilot kinds and
+two added in stage 1. The rule's kind describes what the
+provision does. Each override edge has its own `OverrideKind`.
+
+- **duty**: someone must do something (pay the tax, s. 2(1); keep
+  records, s. 230(1)).
+- **prohibition**: something must not be done or may not happen
+  (no deduction for capital outlays, s. 18(1)(b); no conviction
+  for a common-law offence, CC s. 9).
+- **permission**: something may be deducted, done, or allowed
+  (the deduction chapeaux of ss. 8(1) and 20(1)).
+- **power**: someone is authorised to act on the world (inspect
+  and enter, s. 231.1(1)).
+- **definition**: the provision fixes what a term or a computed
+  amount means. By the pilot's stated convention this kind also
+  carries computation provisions (the definition of taxable
+  income, s. 2(2); the rate schedule, s. 117(2)), purpose and
+  principle statements, and scope provisions (CC s. 8(1)-(2)).
+- **penalty**: liability to a penalty and its measure (s. 163).
+- **exemption**: a class is taken out of a charge or a duty
+  (s. 241(3), taking proceedings out of the confidentiality
+  prohibitions).
+- **applicationGate**: the provision fixes when another rule
+  applies. For example, `DIV-83-2.2` gates the application of
+  subsection 83(2.1). Its `exception` edge points to that
+  subsection. A gate can also have a `subjectTo` edge, as in
+  the pilot's `ITA-245-4`. Choose the edge from the operative
+  words. The pilot used `definition` for that gate before
+  `applicationGate` existed.
+- **saving**: the provision preserves a right, power, status or
+  liability that another rule would otherwise affect. For
+  example, `BIA-68-16-S` preserves a court power. The rule has
+  kind `saving` and carries an `exception` edge naming the
+  preserved power as its target. Record the saving in the edge
+  note. The pilot's `CC-9` illustrates the edge convention.
+
+See [error patterns 13 and 14](error-patterns.md) for the checks
+against misclassifying a gate as an exemption or treating a
+saving as a condition.
+
+## Override edges
+
+An override is an edge, never a deletion: the overridden rule
+keeps its own record, and the edge names the target and quotes
+the override words. Each edge is an `OverrideEdge`:
+
+- **kind**: one of five. `subjectTo` ("subject to X"),
+  `notwithstanding` ("notwithstanding Y"), `forGreaterCertainty`,
+  `exception` ("except...", "does not apply"), `deeming` (the
+  provision directs that one thing be treated as another).
+- **target**: the provision designation overridden (for example
+  `"18(1)(a)"`), or, when the override aims outside the slice,
+  the words that name the target (for example `"this Part"`,
+  `"any other Act of Parliament or other law"`).
+- **targetEncoded**: whether the target is the provision of
+  another rule in the same slice. The checker computes this flag
+  from the slice; do not hand-tune it. The kernel then proves
+  every edge marked encoded resolves (`overridesResolve`).
+- **words**: the override words, verbatim, substring-checked
+  like the quote. The edge sits on the provision whose text
+  contains the words, never on the provision they describe.
+- **note**: anything the second reader needs about the edge; may
+  be empty. One quoted phrase that carries several edges gets
+  the full note on the first edge and empty notes on the rest.
+
+Deeming edges are the special case: their target is a subject
+matter, not a provision ("a trust, deemed an individual in
+respect of the trust property"), so a deeming edge is never
+marked encoded. Deeming rules themselves are ordinary rules
+(usually kind **definition**) whose overrides carry the deeming
+edges; a provision can deem more than once, and every deeming in
+it needs its own edge. The pilot missed a whole second deeming
+on its first pass (ITA-104-2); read for them.
+
+## Definitions and definition links
+
+- Every defined term a block relies on gets its own rule, kind
+  **definition**, one rule per term (CC s. 2, ITA s. 248(1) are
+  encoded term by term).
+- A definition by cross-reference ("taxable capital gain has the
+  meaning assigned by section 38") records the reference in its
+  **statement**, not as an override edge: nothing is overridden
+  (the pilot's ITA-248-TCG is the worked example).
+- A block's definition closure (every term its provisions use,
+  traced to a definition in the Act or the Regulations) is
+  counted before drafting starts; definitions a block uses but
+  does not encode are named in the block's pull request as gaps.
+
+## Formulas and thresholds
+
+The pilot carries computation in words: a rate schedule inside
+the **statement** (ITA-117-2), a measure inside the
+**conditions** ("the greater of $100 and 50 percent of...",
+ITA-163-2). That is still the form of the pilot slices, and it
+is recorded here as debt: the pilot's 63 rules carry
+prose formulas, and every check in this section applies only
+where a formula is typed. The pilot is not re-encoded to fix
+this; new blocks that compute amounts use the typed form.
+
+The typed form exists since stage 1 of the benefit regimes:
+a rule may carry a **formula**, a `CaLaw.Rules.Expr` over exact
+rational amounts (literals, variables, addition, subtraction,
+multiplication, rates, lesser, greater, and the excess
+operation, which is a subtraction floored at zero), evaluated
+by the kernel against named inputs. The Canada Workers Benefit
+slice (ss. 122.7 to 122.72) is the worked example: 41 rules,
+8 with typed formulas. A contribution must not invent a
+private representation beyond this expression type; where the
+expression type cannot state a computation, the computation
+stays in prose and the statement says so.
+
+Thresholds, day counts, deadlines, and dollar amounts that a
+typed formula uses live in the formula as literals. Amounts a
+prose rule uses still live in **conditions** or the
+**statement** as text.
+
+### What a block with typed formulas must also ship
+
+Three requirements, added 2026-12-09 with the verification
+upgrades recorded in docs/lawyer-agent.md:
+
+1. **Comparator accounting run.** tools/comparators.py over the
+   block's rules, English and French: every amount in the
+   provision text carries its comparator phrase, and the scan
+   checks each phrase against the comparator in the encoded
+   formula, in both directions, plus the statutory floor
+   phrase against the formula's floor. The run is recorded in
+   the block's registry entry, with its flags adjudicated.
+2. **A generated boundary suite, passing.** tools/boundary.py
+   generates Lean checks from the block's encoded thresholds
+   and comparators (threshold, one unit below, one unit above,
+   cap-crossing points), evaluated by `decide` against the
+   slice's own rule formulas. The suite lives under tests/,
+   outside the shipped slices, and must pass in full on the
+   block as published. The generator's discrimination report
+   (which comparator flips and threshold shifts its points can
+   and cannot detect) is part of the block's record; a flip
+   the suite cannot detect is stated, not hidden.
+3. **Properties stated, and proved or limited in writing.**
+   For each combination claim the block makes (phase-outs
+   meeting, a band existing, an exemption's direction, two
+   computations never netting), a property in the sense of
+   CaLaw/Rules/Properties.lean, proved over the full input
+   ranges of the typed formulas. Where a property cannot be
+   proved over the full range with the current machinery, the
+   property file states exactly where the proof stops, and
+   any sampled evidence (a grid) is labelled as sampled. A
+   property that fails on the encoding as written is a
+   finding: it is recorded, and the rule is not quietly
+   changed to make it pass.
+
+## The three checking layers and their registry fields
+
+The three requirements above are the block's checking layers.
+Each layer is recorded per block in the block's registry entry
+in docs/rules-blocks.json, in its own field. The field holds
+the recorded status only; a layer with no run recorded shows
+its starting value, and nothing is inferred from the block's
+other fields.
+
+- **Comparator accounting** (field `comparators`): whether
+  tools/comparators.py has run over the block's typed formulas,
+  in English and in French, and what it found. Values:
+  `not-run`, `run-clean`, `run-with-findings`,
+  `not-applicable` (the block carries no typed formulas).
+- **Boundary suites** (field `boundary`): whether
+  tools/boundary.py has generated a suite from the block's
+  encoded thresholds and comparators, and whether the suite
+  passes in full on the block as published. Values: `no-suite`,
+  `suite-generated`, `suite-passing`, `not-applicable`.
+- **Combination properties** (field `properties`): how far the
+  block's combination claims, stated as properties in the sense
+  of CaLaw/Rules/Properties.lean, have been carried. Values:
+  `no-candidates`, `candidates-listed`, `grid-tested`,
+  `proved`, `limits-recorded`, `not-applicable`. A block may
+  hold `proved` and `limits-recorded` at once only as two lines
+  in its properties note; the field value takes the weaker one,
+  `limits-recorded`.
+
+The closing rule: a block with typed formulas cannot be marked
+done until all three layers are recorded. Comparator accounting
+has run, the boundary suite passes, and every candidate
+property is either proved over the full input range or has its
+limit recorded in the property file. A block whose formulas are
+prose only records all three fields as `not-applicable`, with
+the prose formula debt named in the block's notes, as the
+pilots record it today.
+
+## Marked gaps
+
+Nothing is silently dropped. A gap is marked in one of three
+ways, all visible in the published slice:
+
+1. An override edge with `targetEncoded = false`: the target is
+   outside the slice (another Act, a whole Part, a fact or a
+   subject matter rather than a provision). 16 of the pilot's 29
+   edges are marked this way.
+2. A **statement** that names what is not encoded: "Only the
+   chapeau is encoded; the listed amounts are not" (ITA-8-1,
+   ITA-20-1); "the penalty amount is set by subsection (1.1),
+   which is not encoded" (ITA-163-1).
+3. A provision carried under a convention, with the strain
+   recorded in the statement or the edge note. For example,
+   the pilot carried a gate as a **definition**. New rules use
+   **applicationGate** for that case.
+
+Meaning that lives outside the statute book (a mental element
+fixed by case law, an amount set by ministerial publication) is
+a gap of the second kind: state what the text states, name what
+it does not.
+
+## What the kernel proves about a slice
+
+Every slice file ends with these theorems, all proved by
+`decide`, no `sorry`, no `native_decide` anywhere:
+
+- `ids_unique`: rule ids are distinct.
+- `sections_exist`: every rule's section exists in the Act's
+  structural section list (the slice carries the list as
+  `sectionLabels`).
+- `provisions_match_sections`: every provision designation is
+  its section label or the label plus a subdivision.
+- `quotes_present`: every rule carries a non-empty quote.
+- `overrides_resolve`: every edge marked encoded resolves to an
+  encoded provision.
+- Combination theorems (`combo_N`): `edgeExists` facts for the
+  block's load-bearing interactions, the edges a reader would
+  combine first. These are facts about the encoding, proved over
+  it, not legal conclusions.
+
+The checker tool additionally verifies, outside the kernel, that
+every quote and every edge's words are verbatim substrings of
+the provision's official XML text, and that every section label
+is in the structural layer. Both layers must pass: the tool run
+prints its counts and failures, and `lake env lean` on the slice
+file must exit clean.
+
+## Design Plan v2 additions (Dec 10, 2026)
+
+docs/design-plan.md sets the rules for the upgrade stages. Three of
+its rules extend this contract now, for work opened after it lands:
+
+- New fields arrive optional, with defaults, in the stage 1 pattern.
+  No existing field is removed or renamed outside a named migration
+  stage.
+- When the Cond type lands (stage 4a), conditions are typed Lean
+  predicates over typed domain structures. A string atom is not an
+  encoding. Until a block is lifted, prose conditions remain
+  acceptable and are recorded as marked debt under Marked gaps.
+- A finding that rests on a Lean counterexample names how it was
+  found (decide, M2, or M3). The finding template carries a field
+  for it.
+
+Work opened before Dec 10, 2026 is exempt from these additions.
+
+
+## English section 2 definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="115024" ns0:id="1201711"><Text><DefinedTermEn>Attorney General</DefinedTermEn></Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201712" ns0:id="1201712"><Label>(a)</Label><Text>with respect to proceedings to which this Act applies, means the Attorney General or Solicitor General of the province in which those proceedings are taken and includes his or her lawful deputy or, if those proceedings are referred to in subsection 2.3(1), the Attorney General of Canada or the Attorney General or Solicitor General of the province in which those proceedings are taken and includes the lawful deputy of any of them,</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201713" ns0:id="1201713"><Label>(b)</Label><Text>means the Attorney General of Canada and includes his or her lawful deputy with respect to</Text><Subparagraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201714" ns0:id="1201714"><Label>(i)</Label><Text>Yukon, the Northwest Territories and Nunavut, or</Text></Subparagraph><Subparagraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201715" ns0:id="1201715"><Label>(ii)</Label><Text>proceedings commenced at the instance of the Government of Canada and conducted by or on behalf of that Government in respect of an offence under any Act of Parliament — other than this Act or the <XRefExternal reference-type="act" link="E-2.01">Canada Elections Act</XRefExternal> — or any regulation made under such an Act, and</Text></Subparagraph></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201716" ns0:id="1201716"><Label>(c)</Label><Text>means the Director of Public Prosecutions appointed under subsection 3(1) of the <XRefExternal reference-type="act" link="D-2.5">Director of Public Prosecutions Act</XRefExternal> with respect to proceedings in relation to an offence under the <XRefExternal reference-type="act" link="E-2.01">Canada Elections Act</XRefExternal>; (<DefinedTermFr>procureur général</DefinedTermFr>)</Text></Paragraph></Definition>
+
+## English section 2 definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="115069" ns0:id="115069"><Text><DefinedTermEn>every one</DefinedTermEn>, <DefinedTermEn>person</DefinedTermEn> and <DefinedTermEn>owner</DefinedTermEn>, and similar expressions, include Her Majesty and an organization; (<DefinedTermFr>quiconque</DefinedTermFr>, <DefinedTermFr>individu</DefinedTermFr>, <DefinedTermFr>personne</DefinedTermFr> et <DefinedTermFr>propriétaire</DefinedTermFr>)</Text></Definition>
+
+## English section 2 definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="115158" ns0:id="115158"><Text><DefinedTermEn>property</DefinedTermEn> includes</Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="115159" ns0:id="115159"><Label>(a)</Label><Text>real and personal property of every description and deeds and instruments relating to or evidencing the title or right to property, or giving a right to recover or receive money or goods,</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="115160" ns0:id="115160"><Label>(b)</Label><Text>property originally in the possession or under the control of any person, and any property into or for which it has been converted or exchanged and anything acquired at any time by the conversion or exchange, and</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="115161" ns0:id="115161"><Label>(c)</Label><Text>any postal card, postage stamp or other stamp issued or prepared for issue under the authority of Parliament or the legislature of a province for the payment to the Crown or a corporate body of any fee, rate or duty, whether or not it is in the possession of the Crown or of any person; (<DefinedTermFr>biens</DefinedTermFr> ou <DefinedTermFr>propriété</DefinedTermFr>)</Text></Paragraph></Definition>
+
+## English section 2 definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="115207" ns0:id="115207"><Text><DefinedTermEn>valuable security</DefinedTermEn> includes</Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="115208" ns0:id="115208"><Label>(a)</Label><Text>an order, exchequer acquittance or other security that entitles or evidences the title of any person</Text><Subparagraph ns0:inforce-start-date="2018-12-18" ns0:fid="115209" ns0:id="115209"><Label>(i)</Label><Text>to a share or interest in a public stock or fund or in any fund of a body corporate, company or society, or</Text></Subparagraph><Subparagraph ns0:inforce-start-date="2018-12-18" ns0:fid="115210" ns0:id="115210"><Label>(ii)</Label><Text>to a deposit in a financial institution,</Text></Subparagraph></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="115211" ns0:id="115211"><Label>(b)</Label><Text>any debenture, deed, bond, bill, note, warrant, order or other security for money or for payment of money,</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="115212" ns0:id="115212"><Label>(c)</Label><Text>a document of title to lands or goods wherever situated,</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="115213" ns0:id="115213"><Label>(d)</Label><Text>a stamp or writing that secures or evidences title to or an interest in a chattel personal, or that evidences delivery of a chattel personal, and</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="115214" ns0:id="115214"><Label>(e)</Label><Text>a release, receipt, discharge or other instrument evidencing payment of money; (<DefinedTermFr>valeur</DefinedTermFr> ou <DefinedTermFr>effet appréciable</DefinedTermFr>)</Text></Paragraph></Definition>
+
+## English section 385
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="122521" ns0:id="122521"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122522" ns0:id="122522">Fraudulent concealment of title documents</MarginalNote><Label>385</Label><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="122523" ns0:id="122523"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1168569" ns0:id="1202268">Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who, being a vendor, mortgagor or hypothecary debtor of property or a chose in action or an incorporeal right or being a lawyer or notary for or agent or mandatary of a vendor, mortgagor or hypothecary debtor of property, a chose in action or incorporeal right, is served with a written demand for an abstract of title by or on behalf of the purchaser, mortgagee or hypothecary creditor before the completion of the purchase, mortgage or hypothec, and who</Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122524" ns0:id="1202269"><Label>(a)</Label><Text>with intent to defraud and for the purpose of inducing the purchaser, mortgagee or hypothecary creditor to accept the title offered or produced to them, conceals from them any settlement, deed, will or other instrument or act material to the title, or any encumbrance on the title, or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122525" ns0:id="1202271"><Label>(b)</Label><Text>falsifies any pedigree on which the title depends.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="122527" ns0:id="122527"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122528" ns0:id="122528">Consent required</MarginalNote><Label>(2)</Label><Text>No proceedings shall be instituted under this section without the consent of the Attorney General.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122530" ns0:id="1202272" ns0:enactId="1146878" type="original">R.S., 1985, c. C-46, s. 385</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202273" ns0:id="1202273" ns0:enactId="1146878">2019, c. 25, s. 142</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 386
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="122531" ns0:id="122531"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122532" ns0:id="122532">Fraudulent registration of title</MarginalNote><Label>386</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1168570" ns0:id="1202274">Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction who, as principal, agent or mandatary in a proceeding to register title to real property or immovable property, or in a transaction relating to real property or immovable property that is or is proposed to be registered, knowingly and with intent to deceive,</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="122533" ns0:id="122533"><Label>(a)</Label><Text>makes a material false statement or representation,</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="122534" ns0:id="122534"><Label>(b)</Label><Text>suppresses or conceals from a judge or registrar, or any person employed by or assisting the registrar, any material document, fact, matter or information, or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122535" ns0:id="1202276"><Label>(c)</Label><Text>is privy to anything mentioned in paragraph (a) or (b).</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122538" ns0:id="1202277" ns0:enactId="1146884" type="original">R.S., 1985, c. C-46, s. 386</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202278" ns0:id="1202278" ns0:enactId="1146884">2019, c. 25, s. 143</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 387
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:lastAmendedDate="2019-09-19" ns0:fid="122539" ns0:id="1202279"><MarginalNote ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202280" ns0:id="1202280">Fraudulent sale of real property</MarginalNote><Label>387</Label><Text>Every person who, knowing of an unregistered prior sale or of an existing unregistered grant, mortgage, hypothec, lien or encumbrance of or on real property, fraudulently sells the property or any part of it is guilty of</Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202281" ns0:id="1202281"><Label>(a)</Label><Text>an indictable offence and liable to imprisonment for a term of not more than two years; or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202282" ns0:id="1202282"><Label>(b)</Label><Text>an offence punishable on summary conviction.</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122542" ns0:id="1202283" ns0:enactId="1146888" type="original">R.S., 1985, c. C-46, s. 387</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202284" ns0:id="1202284" ns0:enactId="1146888">2019, c. 25, s. 144</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 388
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="122543" ns0:id="122543"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122544" ns0:id="122544">Misleading receipt</MarginalNote><Label>388</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1168571" ns0:id="1202285">Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who knowingly,</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="122545" ns0:id="122545"><Label>(a)</Label><Text>with intent to mislead, injure or defraud any person, whether or not that person is known to him, gives to a person anything in writing that purports to be a receipt for or an acknowledgment of property that has been delivered to or received by him, before the property referred to in the purported receipt or acknowledgment has been delivered to or received by him, or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122546" ns0:id="1202288"><Label>(b)</Label><Text>accepts, transmits or uses a purported receipt or acknowledgment to which paragraph (a) applies.</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122549" ns0:id="1202286" ns0:enactId="1146890" type="original">R.S., 1985, c. C-46, s. 388</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202287" ns0:id="1202287" ns0:enactId="1146890">2019, c. 25, s. 145</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 389
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="122550" ns0:id="122550"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122551" ns0:id="122551">Fraudulent disposal of goods on which money advanced</MarginalNote><Label>389</Label><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="122552" ns0:id="122552"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1168572" ns0:id="1202290">Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="122553" ns0:id="122553"><Label>(a)</Label><Text>having shipped or delivered to the keeper of a warehouse or to a factor, an agent or a carrier anything on which the consignee thereof has advanced money or has given valuable security, thereafter, with intent to deceive, defraud or injure the consignee, disposes of it in a manner that is different from and inconsistent with any agreement that has been made in that behalf between him and the consignee, or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122554" ns0:id="1202292"><Label>(b)</Label><Text>knowingly and wilfully aids or assists any person to make a disposition of anything to which paragraph (a) applies for the purpose of deceiving, defrauding or injuring the consignee.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="122556" ns0:id="122556"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122557" ns0:id="122557">Saving</MarginalNote><Label>(2)</Label><Text>No person is guilty of an offence under this section where, before disposing of anything in a manner that is different from and inconsistent with any agreement that has been made in that behalf between him and the consignee, he pays or tenders to the consignee the full amount of money or valuable security that the consignee has advanced.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122559" ns0:id="1202293" ns0:enactId="1146894" type="original">R.S., 1985, c. C-46, s. 389</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202294" ns0:id="1202294" ns0:enactId="1146894">2019, c. 25, s. 146</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 390
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:lastAmendedDate="2019-09-19" ns0:fid="122560" ns0:id="1202295"><MarginalNote ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202296" ns0:id="1202296">Fraudulent receipts under <XRefExternal reference-type="act" link="B-1.01">Bank Act</XRefExternal></MarginalNote><Label>390</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who</Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202297" ns0:id="1202297"><Label>(a)</Label><Text>knowingly makes a false statement in any receipt, certificate or acknowledgment for anything that may be used for a purpose mentioned in the <XRefExternal reference-type="act" link="B-1.01">Bank Act</XRefExternal>; or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202298" ns0:id="1202298"><Label>(b)</Label><Text>knowingly, after either giving to another person or after a person employed by them has, to their knowledge, given to another person, or after obtaining and endorsing or assigning to another person, any receipt, certificate or acknowledgment for anything that may be used for a purpose mentioned in the <XRefExternal reference-type="act" link="B-1.01">Bank Act</XRefExternal>, without the consent in writing of the holder or endorsee or the production and delivery of the receipt, certificate or acknowledgment, alienates or parts with, or does not deliver to the holder or owner the property mentioned in the receipt, certificate or acknowledgment.</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122569" ns0:id="1202299" ns0:enactId="1146898" type="original">R.S., 1985, c. C-46, s. 390</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202300" ns0:id="1202300" ns0:enactId="1146898">2019, c. 25, s. 147</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 392
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="122571" ns0:id="122571"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122572" ns0:id="122572">Disposal of property to defraud creditors</MarginalNote><Label>392</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1168949" ns0:id="1202301">Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who,</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="122573" ns0:id="122573"><Label>(a)</Label><Text>with intent to defraud his creditors,</Text><Subparagraph ns0:inforce-start-date="2003-01-01" ns0:fid="122574" ns0:id="122574"><Label>(i)</Label><Text>makes or causes to be made any gift, conveyance, assignment, sale, transfer or delivery of his property, or</Text></Subparagraph><Subparagraph ns0:inforce-start-date="2003-01-01" ns0:fid="122575" ns0:id="122575"><Label>(ii)</Label><Text>removes, conceals or disposes of any of his property, or</Text></Subparagraph></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122576" ns0:id="1202305"><Label>(b)</Label><Text>with intent that any one should defraud his creditors, receives any property by means of or in relation to which an offence has been committed under paragraph (a).</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122579" ns0:id="1202302" ns0:enactId="1146900" type="original">R.S., 1985, c. C-46, s. 392</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202303" ns0:id="1202303" ns0:enactId="1146900">2019, c. 25, s. 148</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## English section 393
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="122580" ns0:id="122580"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122581" ns0:id="122581">Fraud in relation to fares, etc.</MarginalNote><Label>393</Label><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="122582" ns0:id="122582"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1168950" ns0:id="1202306">Every person whose duty it is to collect a fare, toll, ticket or admission and who intentionally does any of the following is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction:</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="122583" ns0:id="122583"><Label>(a)</Label><Text>fails to collect it,</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="122584" ns0:id="122584"><Label>(b)</Label><Text>collects less than the proper amount payable in respect thereof, or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122585" ns0:id="1202308"><Label>(c)</Label><Text>accepts any valuable consideration for failing to collect it or for collecting less than the proper amount payable in respect thereof.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="122587" ns0:id="122587"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122588" ns0:id="122588">Idem</MarginalNote><Label>(2)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1169140" ns0:id="1202309">Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who gives or offers to a person whose duty it is to collect a fare, toll, ticket or admission fee any valuable consideration</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="122589" ns0:id="122589"><Label>(a)</Label><Text>for failing to collect it, or</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122590" ns0:id="1202311"><Label>(b)</Label><Text>for collecting an amount less than the amount payable in respect thereof.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="122592" ns0:id="122592"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="122593" ns0:id="122593">Fraudulently obtaining transportation</MarginalNote><Label>(3)</Label><Text>Every one who, by any false pretence or fraud, unlawfully obtains transportation by land, water or air is guilty of an offence punishable on summary conviction.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="122595" ns0:id="1202312" ns0:enactId="1146904" type="original">R.S., 1985, c. C-46, s. 393</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1202313" ns0:id="1202313" ns0:enactId="1146904">2019, c. 25, s. 149</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 2 definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="111980" ns0:id="111980"><Text><DefinedTermFr>biens</DefinedTermFr> ou <DefinedTermFr>propriété</DefinedTermFr></Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="111981" ns0:id="111981"><Label>a)</Label><Text>Les biens meubles et immeubles de tous genres, ainsi que les actes et instruments concernant ou constatant le titre ou droit à des biens, ou conférant le droit de recouvrer ou de recevoir de l’argent ou des marchandises;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="111982" ns0:id="111982"><Label>b)</Label><Text>des biens originairement en la possession ou sous le contrôle d’une personne, et tous biens en lesquels ou contre lesquels ils ont été convertis ou échangés et tout ce qui a été acquis au moyen de cette conversion ou de cet échange;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="111983" ns0:id="111983"><Label>c)</Label><Text>toute carte postale, tout timbre-poste ou autre timbre émis, ou préparé pour être émis, sous l’autorité du Parlement ou de la législature d’une province en vue du paiement, à la Couronne ou à une personne morale, d’honoraires, de droits ou de taxes, que les susdits soient ou non en la possession de la Couronne ou de quelque personne. (<DefinedTermEn>property</DefinedTermEn>)</Text></Paragraph></Definition>
+
+## French section 2 definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="112112" ns0:id="1188063"><Text><DefinedTermFr>procureur général</DefinedTermFr></Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188064" ns0:id="1188064"><Label>a)</Label><Text>À l’égard des poursuites ou procédures visées par la présente loi, le procureur général ou le solliciteur général de la province où ces poursuites ou procédures sont engagées ou leur substitut légitime ou, lorsque ces poursuites ou procédures sont visées au paragraphe 2.3(1), le procureur général ou le solliciteur général de la province où ces poursuites ou procédures sont engagées ou le procureur général du Canada ou leur substitut légitime;</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188065" ns0:id="1188065"><Label>b)</Label><Text>le procureur général du Canada ou son substitut légitime, à l’égard :</Text><Subparagraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188066" ns0:id="1188066"><Label>(i)</Label><Text>du Yukon, des Territoires du Nord-Ouest et du Nunavut,</Text></Subparagraph><Subparagraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188067" ns0:id="1188067"><Label>(ii)</Label><Text>des poursuites ou procédures engagées à la demande du gouvernement du Canada et menées par ce dernier ou en son nom relativement à une infraction à une loi fédérale — autre que la présente loi ou la <XRefExternal reference-type="act" link="E-2.01">Loi électorale du Canada</XRefExternal> — ou à ses règlements d’application;</Text></Subparagraph></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188068" ns0:id="1188068"><Label>c)</Label><Text>le directeur des poursuites pénales nommé en vertu du paragraphe 3(1) de la <XRefExternal reference-type="act" link="D-2.5">Loi sur le directeur des poursuites pénales</XRefExternal>, à l’égard des poursuites ou procédures relatives à une infraction à la <XRefExternal reference-type="act" link="E-2.01">Loi électorale du Canada</XRefExternal>. (<DefinedTermEn>Attorney General</DefinedTermEn>)</Text></Paragraph></Definition>
+
+## French section 2 definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="112123" ns0:id="112123"><Text><DefinedTermFr>quiconque</DefinedTermFr>, <DefinedTermFr>individu</DefinedTermFr>, <DefinedTermFr>personne</DefinedTermFr> et <DefinedTermFr>propriétaire</DefinedTermFr> Sont notamment visées par ces expressions et autres expressions semblables Sa Majesté et les organisations. (<DefinedTermEn>every one</DefinedTermEn>, <DefinedTermEn>person</DefinedTermEn> and <DefinedTermEn>owner</DefinedTermEn>)</Text></Definition>
+
+## French section 2 definition
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="112131" ns0:id="112131"><Text><DefinedTermFr>valeur</DefinedTermFr> ou <DefinedTermFr>effet appréciable</DefinedTermFr></Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="112132" ns0:id="112132"><Label>a)</Label><Text>Ordre, quittance de l’échiquier ou autre valeur donnant droit, ou constatant le titre de quelque personne :</Text><Subparagraph ns0:inforce-start-date="2018-12-18" ns0:fid="112133" ns0:id="112133"><Label>(i)</Label><Text>soit à une action ou à un intérêt dans un stock ou fonds public ou dans tout fonds d’une personne morale, d’une compagnie ou d’une société,</Text></Subparagraph><Subparagraph ns0:inforce-start-date="2018-12-18" ns0:fid="112134" ns0:id="112134"><Label>(ii)</Label><Text>soit à un dépôt dans une institution financière;</Text></Subparagraph></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="112135" ns0:id="112135"><Label>b)</Label><Text>débenture, titre, obligation, billet, lettre, mandat, ordre ou autre garantie d’argent ou garantie du paiement d’argent;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="112136" ns0:id="112136"><Label>c)</Label><Text>titre de bien-fonds ou de marchandises, où qu’ils se trouvent;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="112137" ns0:id="112137"><Label>d)</Label><Text>timbre ou écrit qui assure ou constate un titre à un bien ou droit mobilier, ou à un intérêt dans ce bien ou droit, ou qui constate la livraison d’un bien ou droit mobilier;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="112138" ns0:id="112138"><Label>e)</Label><Text>décharge, reçu, quittance ou autre instrument constatant le paiement de deniers. (<DefinedTermEn>valuable security</DefinedTermEn>)</Text></Paragraph></Definition>
+
+## French section 385
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="119298" ns0:id="119298"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119299" ns0:id="119299">Cacher frauduleusement des titres</MarginalNote><Label>385</Label><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="119300" ns0:id="119300"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157196" ns0:id="1188551">Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, étant vendeur ou débiteur hypothécaire d’un bien ou d’un droit incorporel ou d’une chose possessoire, un avocat ou notaire ou un mandataire d’un tel vendeur ou débiteur hypothécaire, et ayant reçu formellement une demande écrite de fournir un résumé de titre par l’acquéreur ou par le créancier hypothécaire, ou au nom de l’acquéreur ou du créancier hypothécaire, avant que l’achat ou l’hypothèque soit complété, selon le cas :</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119301" ns0:id="119301"><Label>a)</Label><Text>avec l’intention de frauder l’acquéreur ou le créancier hypothécaire, et afin de l’induire à accepter le titre qui lui est offert ou présenté, lui cache tout contrat de constitution, acte, testament ou autre pièce essentielle au titre, ou toute charge sur le titre;</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119302" ns0:id="119302"><Label>b)</Label><Text>falsifie toute généalogie dont dépend le titre.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="119303" ns0:id="119303"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119304" ns0:id="119304">Consentement requis</MarginalNote><Label>(2)</Label><Text>Il ne peut être engagé de poursuites en vertu du présent article sans le consentement du procureur général.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119306" ns0:id="1188549" ns0:enactId="1133354" type="original">L.R. (1985), ch. C-46, art. 385</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188550" ns0:id="1188550" ns0:enactId="1133354">2019, ch. 25, art. 142</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 386
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="119307" ns0:id="119307"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119308" ns0:id="119308">Enregistrement frauduleux de titre</MarginalNote><Label>386</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157197" ns0:id="1188554">Est coupable d’un acte criminel passible d’un emprisonnement maximal de cinq ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, en qualité de commettant ou de mandataire, dans une procédure pour enregistrer le titre d’un bien immeuble ou réel ou dans une opération relative à un bien immeuble ou réel qui est enregistré ou dont l’enregistrement est projeté, sciemment et avec l’intention de tromper, selon le cas :</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119309" ns0:id="119309"><Label>a)</Label><Text>fait une fausse énonciation ou représentation essentielle;</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119310" ns0:id="119310"><Label>b)</Label><Text>supprime, ou cache à un juge ou registrateur ou à un employé ou assistant du registrateur, tout document, fait, matière ou renseignement essentiel;</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119311" ns0:id="119311"><Label>c)</Label><Text>contribue à faire une chose mentionnée à l’alinéa a) ou b).</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119313" ns0:id="1188552" ns0:enactId="1133360" type="original">L.R. (1985), ch. C-46, art. 386</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188553" ns0:id="1188553" ns0:enactId="1133360">2019, ch. 25, art. 143</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 387
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:lastAmendedDate="2019-09-19" ns0:fid="119314" ns0:id="1188557"><MarginalNote ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188558" ns0:id="1188558">Vente frauduleuse d’un bien immeuble</MarginalNote><Label>387</Label><Text>Quiconque, étant au fait d’une vente antérieure non enregistrée ou de quelque concession, hypothèque, privilège ou charge existants et non enregistrés, concernant un bien immeuble ou réel, frauduleusement vend la totalité ou toute partie de ce bien est coupable :</Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188559" ns0:id="1188559"><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de deux ans;</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188560" ns0:id="1188560"><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119317" ns0:id="1188555" ns0:enactId="1133364" type="original">L.R. (1985), ch. C-46, art. 387</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188556" ns0:id="1188556" ns0:enactId="1133364">2019, ch. 25, art. 144</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 388
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="119318" ns0:id="119318"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119319" ns0:id="119319">Reçu destiné à tromper</MarginalNote><Label>388</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157198" ns0:id="1188563">Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, sciemment, selon le cas :</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119320" ns0:id="119320"><Label>a)</Label><Text>avec l’intention de tromper ou de frauder une personne ou de lui causer un préjudice, que cette personne lui soit connue ou non, donne à quelqu’un un écrit censé un reçu ou un récépissé de biens à lui livrés ou par lui reçus avant que les biens y mentionnés lui aient été livrés ou qu’il les ait reçus;</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119321" ns0:id="119321"><Label>b)</Label><Text>accepte, transmet ou emploie un prétendu reçu ou récépissé auquel s’applique l’alinéa a).</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119323" ns0:id="1188561" ns0:enactId="1133366" type="original">L.R. (1985), ch. C-46, art. 388</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188562" ns0:id="1188562" ns0:enactId="1133366">2019, ch. 25, art. 145</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 389
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="119324" ns0:id="119324"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119325" ns0:id="119325">Aliénation frauduleuse de marchandises sur lesquelles on a avancé de l’argent</MarginalNote><Label>389</Label><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="119326" ns0:id="119326"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157199" ns0:id="1188566">Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119327" ns0:id="119327"><Label>a)</Label><Text>ayant expédié ou livré au gardien d’un entrepôt ou à un facteur, agent ou voiturier, une chose sur laquelle le consignataire a avancé des deniers ou donné une valeur, dispose ensuite de cette chose, avec l’intention de tromper, de frauder ou de léser le consignataire, d’une manière différente d’une convention faite à cet égard entre lui et le consignataire, et incompatible avec cette convention;</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119328" ns0:id="119328"><Label>b)</Label><Text>sciemment et volontairement aide ou assiste une personne à disposer d’une chose que vise l’alinéa a) dans le dessein de tromper, frauder ou léser le consignataire.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="119329" ns0:id="119329"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119330" ns0:id="119330">Réserve</MarginalNote><Label>(2)</Label><Text>Nul n’est coupable d’une infraction aux termes du présent article si, avant de disposer de quelque chose d’une manière différente d’une convention faite à cet égard entre lui et le consignataire, et incompatible avec cette convention, il rembourse ou offre au consignataire le plein montant de la somme d’argent ou de la valeur que ce consignataire a avancée.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119332" ns0:id="1188564" ns0:enactId="1133370" type="original">L.R. (1985), ch. C-46, art. 389</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188565" ns0:id="1188565" ns0:enactId="1133370">2019, ch. 25, art. 146</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 390
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:lastAmendedDate="2019-09-19" ns0:fid="119333" ns0:id="1188569"><MarginalNote ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188570" ns0:id="1188570">Reçus frauduleux sous le régime de la <XRefExternal reference-type="act" link="B-1.01">Loi sur les banques</XRefExternal></MarginalNote><Label>390</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188571" ns0:id="1188571"><Label>a)</Label><Text>sciemment fait un faux énoncé dans un reçu, certificat ou récépissé pour une chose qui peut servir à une fin mentionnée dans la <XRefExternal reference-type="act" link="B-1.01">Loi sur les banques</XRefExternal>;</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188572" ns0:id="1188572"><Label>b)</Label><Text>sciemment, soit après avoir donné à une autre personne, soit après qu’une personne par lui employée a donné, d’après sa connaissance, à une autre personne, soit après avoir obtenu et endossé ou transporté à une autre personne un reçu, certificat ou récépissé pour une chose pouvant servir à une fin mentionnée dans la <XRefExternal reference-type="act" link="B-1.01">Loi sur les banques</XRefExternal>, sans le consentement écrit du détenteur ou endossataire ou la production et la livraison du reçu, certificat ou récépissé, aliène le bien mentionné dans le reçu, certificat ou récépissé, ou s’en dessaisit ou ne le livre pas au détenteur ou propriétaire.</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119342" ns0:id="1188567" ns0:enactId="1133374" type="original">L.R. (1985), ch. C-46, art. 390</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188568" ns0:id="1188568" ns0:enactId="1133374">2019, ch. 25, art. 147</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 392
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="119344" ns0:id="119344"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119345" ns0:id="119345">Aliénation de biens avec l’intention de frauder des créanciers</MarginalNote><Label>392</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157201" ns0:id="1188577">Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119346" ns0:id="119346"><Label>a)</Label><Text>avec l’intention de frauder ses créanciers :</Text><Subparagraph ns0:inforce-start-date="2003-01-01" ns0:fid="119347" ns0:id="119347"><Label>(i)</Label><Text>soit fait ou fait faire quelque don, transport, cession, vente, transfert ou remise de ses biens,</Text></Subparagraph><Subparagraph ns0:inforce-start-date="2003-01-01" ns0:fid="119348" ns0:id="119348"><Label>(ii)</Label><Text>soit enlève ou cache un de ses biens, ou s’en défait;</Text></Subparagraph></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119349" ns0:id="119349"><Label>b)</Label><Text>dans le dessein qu’une personne quelconque fraude ses créanciers, reçoit un bien au moyen ou à l’égard duquel une infraction a été commise aux termes de l’alinéa a).</Text></Paragraph><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119351" ns0:id="1188575" ns0:enactId="1133376" type="original">L.R. (1985), ch. C-46, art. 392</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188576" ns0:id="1188576" ns0:enactId="1133376">2019, ch. 25, art. 148</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## French section 393
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2003-01-01" ns0:lastAmendedDate="2019-09-19" ns0:fid="119352" ns0:id="119352"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119353" ns0:id="119353">Fraude en matière de prix de passage, etc.</MarginalNote><Label>393</Label><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="119354" ns0:id="119354"><Label>(1)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157202" ns0:id="1188580">Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, étant chargé de percevoir un prix de passage, un péage, un billet ou un droit d’entrée, intentionnellement :</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119355" ns0:id="119355"><Label>a)</Label><Text>omet de le percevoir;</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119356" ns0:id="119356"><Label>b)</Label><Text>perçoit moins que le montant régulièrement payable;</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119357" ns0:id="119357"><Label>c)</Label><Text>accepte une contrepartie valable pour omettre de le percevoir ou pour percevoir moins que le montant régulièrement payable.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="119358" ns0:id="119358"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119359" ns0:id="119359">Idem</MarginalNote><Label>(2)</Label><Text ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1157203" ns0:id="1188581">Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque donne ou offre à une personne chargée de percevoir un prix de passage, un péage, un billet ou un droit d’entrée, une contrepartie valable :</Text><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119360" ns0:id="119360"><Label>a)</Label><Text>pour qu’elle omette de le percevoir;</Text></Paragraph><Paragraph ns0:inforce-start-date="2003-01-01" ns0:fid="119361" ns0:id="119361"><Label>b)</Label><Text>pour qu’elle perçoive moins que le montant régulièrement payable.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2003-01-01" ns0:fid="119362" ns0:id="119362"><MarginalNote ns0:inforce-start-date="2003-01-01" ns0:fid="119363" ns0:id="119363">Obtention frauduleuse de transport</MarginalNote><Label>(3)</Label><Text>Est coupable d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, par un faux semblant ou une fraude, obtient illégalement le transport par voie de terre, par eau ou par la voie des airs.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="119365" ns0:id="1188578" ns0:enactId="1133380" type="original">L.R. (1985), ch. C-46, art. 393</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188579" ns0:id="1188579" ns0:enactId="1133380">2019, ch. 25, art. 149</HistoricalNoteSubItem></HistoricalNote></Section>
+
+## Annual statute en 2019 s. 142
+<Section><MarginalNote>Corruptly taking reward for recovery of goods</MarginalNote><Label>142</Label><Text>Every person who corruptly accepts any valuable consideration, directly or indirectly, under pretence or on account of helping any person to recover anything obtained by the commission of an indictable offence is guilty of</Text><Paragraph><Label>(a)</Label><Text>an indictable offence and liable to imprisonment for a term of not more than five years; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>an offence punishable on summary conviction.</Text></Paragraph></Section>
+
+## Annual statute en 2019 s. 144
+<Section><MarginalNote>Prison breach</MarginalNote><Label>144</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction who</Text></Section>
+
+## Annual statute en 2019 s. 145
+<Section><MarginalNote>Escape and being at large without excuse</MarginalNote><Label>145</Label><Subsection><Label>(1)</Label><Text>Every person who escapes from lawful custody or who is, before the expiration of a term of imprisonment to which they were sentenced, at large in or outside Canada without lawful excuse, is guilty of</Text><Paragraph><Label>(a)</Label><Text>an indictable offence and liable to imprisonment for a term of not more than two years; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>an offence punishable on summary conviction.</Text></Paragraph></Subsection><Subsection><MarginalNote>Failure to attend court or surrender</MarginalNote><Label>(2)</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term not exceeding two years or is guilty of an offence punishable on summary conviction who,</Text><Paragraph><Label>(a)</Label><Text>is at large on a release order and who fails, without lawful excuse, to attend court in accordance with the release order;</Text></Paragraph><Paragraph><Label>(b)</Label><Text>having appeared before a court, justice or judge, fails, without lawful excuse, to subsequently attend court as required by the court, justice or judge; or</Text></Paragraph><Paragraph><Label>(c)</Label><Text>fails to surrender themselves in accordance with an order of the court, justice or judge, as the case may be.</Text></Paragraph></Subsection><Subsection><MarginalNote>Failure to comply with appearance notice or summons</MarginalNote><Label>(3)</Label><Text>Every person who is named in an appearance notice that has been confirmed by a justice under section 508 or who is served with a summons and who fails, without lawful excuse, to appear at the time and place stated in the notice or the summons, as the case may be, for the purposes of the <XRefExternal reference-type="act">Identification of Criminals Act</XRefExternal>, or to attend court in accordance with the notice or the summons, as the case may be, is guilty of</Text><Paragraph><Label>(a)</Label><Text>an indictable offence and liable to imprisonment for a term of not more than two years; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>an offence punishable on summary conviction.</Text></Paragraph></Subsection><Subsection><MarginalNote>Failure to comply with undertaking</MarginalNote><Label>(4)</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or an offence punishable on summary conviction who,</Text><Paragraph><Label>(a)</Label><Text>is at large on an undertaking and who fails, without lawful excuse, to comply with a condition of that undertaking; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>is at large on an undertaking that has been confirmed by a justice under section 508 and who fails, without lawful excuse, to appear at the time and place stated in the undertaking for the purposes of the <XRefExternal reference-type="act">Identification of Criminals Act</XRefExternal> or to attend court in accordance with the undertaking.</Text></Paragraph></Subsection><Subsection><MarginalNote>Failure to comply with order</MarginalNote><Label>(5)</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years, or is guilty of an offence punishable on summary conviction, who</Text><Paragraph><Label>(a)</Label><Text>is at large on a release order and who fails, without lawful excuse, to comply with a condition of that release order other than the condition to attend court; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>is bound to comply with an order under subsection 515(12), 516(2) or 522(2.1) and who fails, without lawful excuse, to comply with that order.</Text></Paragraph></Subsection><Subsection><MarginalNote>Not an excuse</MarginalNote><Label>(6)</Label><Text>For the purposes of subsections (3) and (4), it is not a lawful excuse that an appearance notice or undertaking states defectively the substance of the alleged offence.</Text></Subsection></Section>
+
+## Annual statute en 2019 s. 146
+<Section><MarginalNote>Permitting or assisting escape</MarginalNote><Label>146</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who</Text></Section>
+
+## Annual statute en 2019 s. 147
+<Section><MarginalNote>Rescue or permitting escape</MarginalNote><Label>147</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction who</Text></Section>
+
+## Annual statute en 2019 s. 148
+<Section><MarginalNote>Assisting prisoner of war to escape</MarginalNote><Label>148</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction who knowingly</Text></Section>
+
+## Annual statute en 2019 s. 142
+<Section type="amending"><Label>142</Label><Subsection type="amending"><Label>(1)</Label><Text>The portion of subsection 385(1) of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Fraudulent concealment of title documents</MarginalNote><Label>385</Label><Subsection><Label>(1)</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who, being a vendor, mortgagor or hypothecary debtor of property or a chose in action or an incorporeal right or being a lawyer or notary for or agent or mandatary of a vendor, mortgagor or hypothecary debtor of property, a chose in action or incorporeal right, is served with a written demand for an abstract of title by or on behalf of the purchaser, mortgagee or hypothecary creditor before the completion of the purchase, mortgage or hypothec, and who</Text></Subsection></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>Paragraph 385(1)(a) of the English version of the Act is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><SectionPiece><Paragraph><Label>(a)</Label><Text>with intent to defraud and for the purpose of inducing the purchaser, mortgagee or hypothecary creditor to accept the title offered or produced to them, conceals from them any settlement, deed, will or other instrument or act material to the title, or any encumbrance on the title, or</Text></Paragraph></SectionPiece></AmendedText></Subsection><Subsection type="amending"><Label>(3)</Label><Text>The portion of subsection 385(1) of the English version of the Act after paragraph (b) is repealed.</Text></Subsection></Section>
+
+## Annual statute en 2019 s. 143
+<Section type="amending"><Label>143</Label><Subsection type="amending"><Label>(1)</Label><Text>The portion of section 386 of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Fraudulent registration of title</MarginalNote><Label>386</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction who, as principal, agent or mandatary in a proceeding to register title to real property or immovable property, or in a transaction relating to real property or immovable property that is or is proposed to be registered, knowingly and with intent to deceive,</Text></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>The portion of section 386 of the English version of the Act after paragraph (c) is repealed.</Text></Subsection></Section>
+
+## Annual statute en 2019 s. 144
+<Section type="amending"><Label>144</Label><Text>Section 387 of the Act is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Fraudulent sale of real property</MarginalNote><Label>387</Label><Text>Every person who, knowing of an unregistered prior sale or of an existing unregistered grant, mortgage, hypothec, lien or encumbrance of or on real property, fraudulently sells the property or any part of it is guilty of</Text><Paragraph><Label>(a)</Label><Text>an indictable offence and liable to imprisonment for a term of not more than two years; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>an offence punishable on summary conviction.</Text></Paragraph></Section></AmendedText></Section>
+
+## Annual statute en 2019 s. 145
+<Section type="amending"><Label>145</Label><Subsection type="amending"><Label>(1)</Label><Text>The portion of section 388 of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Misleading receipt</MarginalNote><Label>388</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who knowingly,</Text></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>The portion of section 388 of the English version of the Act after paragraph (b) is repealed.</Text></Subsection></Section>
+
+## Annual statute en 2019 s. 146
+<Section type="amending"><Label>146</Label><Subsection type="amending"><Label>(1)</Label><Text>The portion of subsection 389(1) of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Fraudulent disposal of goods on which money advanced</MarginalNote><Label>389</Label><Subsection><Label>(1)</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who</Text></Subsection></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>The portion of subsection 389(1) of the English version of the Act after paragraph (b) is repealed.</Text></Subsection></Section>
+
+## Annual statute en 2019 s. 147
+<Section type="amending"><Label>147</Label><Text>Section 390 of the Act is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Fraudulent receipts under <XRefExternal reference-type="act">Bank Act</XRefExternal></MarginalNote><Label>390</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who</Text><Paragraph><Label>(a)</Label><Text>knowingly makes a false statement in any receipt, certificate or acknowledgment for anything that may be used for a purpose mentioned in the <XRefExternal reference-type="act">Bank Act</XRefExternal>; or</Text></Paragraph><Paragraph><Label>(b)</Label><Text>knowingly, after either giving to another person or after a person employed by them has, to their knowledge, given to another person, or after obtaining and endorsing or assigning to another person, any receipt, certificate or acknowledgment for anything that may be used for a purpose mentioned in the <XRefExternal reference-type="act">Bank Act</XRefExternal>, without the consent in writing of the holder or endorsee or the production and delivery of the receipt, certificate or acknowledgment, alienates or parts with, or does not deliver to the holder or owner the property mentioned in the receipt, certificate or acknowledgment.</Text></Paragraph></Section></AmendedText></Section>
+
+## Annual statute en 2019 s. 148
+<Section type="amending"><Label>148</Label><Subsection type="amending"><Label>(1)</Label><Text>The portion of section 392 of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Disposal of property to defraud creditors</MarginalNote><Label>392</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who,</Text></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>The portion of section 392 of the English version of the Act after paragraph (b) is repealed.</Text></Subsection></Section>
+
+## Annual statute en 2019 s. 149
+<Section type="amending"><Label>149</Label><Subsection type="amending"><Label>(1)</Label><Text>The portion of subsection 393(1) of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Fraud in relation to fares, etc.</MarginalNote><Label>393</Label><Subsection><Label>(1)</Label><Text>Every person whose duty it is to collect a fare, toll, ticket or admission and who intentionally does any of the following is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction:</Text></Subsection></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>The portion of subsection 393(1) of the English version of the Act after paragraph (c) is repealed.</Text></Subsection><Subsection type="amending"><Label>(3)</Label><Text>The portion of subsection 393(2) of the Act before paragraph (a) is replaced by the following:</Text><AmendedText include-in-TableOfProvisions="no"><Subsection><MarginalNote>Idem</MarginalNote><Label>(2)</Label><Text>Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years or is guilty of an offence punishable on summary conviction who gives or offers to a person whose duty it is to collect a fare, toll, ticket or admission fee any valuable consideration</Text></Subsection></AmendedText></Subsection><Subsection type="amending"><Label>(4)</Label><Text>The portion of subsection 393(2) of the English version of the Act after paragraph (b) is repealed.</Text></Subsection></Section>
+
+## Annual statute fr 2019 s. 142
+<Section><MarginalNote>Acceptation vénale d’une récompense pour le recouvrement d’effets</MarginalNote><Label>142</Label><Text>Quiconque, par corruption, accepte une contrepartie valable, directement ou indirectement, sous prétexte d’aider une personne à recouvrer une chose obtenue par la perpétration d’un acte criminel, ou au titre d’une telle aide est coupable :</Text><Paragraph><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de cinq ans;</Text></Paragraph><Paragraph><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Section>
+
+## Annual statute fr 2019 s. 144
+<Section><MarginalNote>Bris de prison</MarginalNote><Label>144</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de dix ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text></Section>
+
+## Annual statute fr 2019 s. 145
+<Section><MarginalNote>Personne qui s’évade ou qui est en liberté sans excuse</MarginalNote><Label>145</Label><Subsection><Label>(1)</Label><Text>Quiconque s’évade d’une garde légale ou, avant l’expiration d’une période d’emprisonnement à laquelle il a été condamné, est en liberté au Canada ou à l’étranger sans excuse légitime est coupable :</Text><Paragraph><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de deux ans;</Text></Paragraph><Paragraph><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Subsection><Subsection><MarginalNote>Omission de comparaître ou de se livrer</MarginalNote><Label>(2)</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text><Paragraph><Label>a)</Label><Text>étant en liberté aux termes d’une ordonnance de mise en liberté, omet, sans excuse légitime, d’être présent au tribunal en conformité avec l’ordonnance;</Text></Paragraph><Paragraph><Label>b)</Label><Text>ayant déjà comparu devant un tribunal, un juge ou un juge de paix, omet, sans excuse légitime, d’être présent au tribunal comme l’exige le tribunal, le juge ou le juge de paix;</Text></Paragraph><Paragraph><Label>c)</Label><Text>omet de se livrer en conformité avec une ordonnance du tribunal, du juge ou du juge de paix.</Text></Paragraph></Subsection><Subsection><MarginalNote>Omission de se conformer à une citation à comparaître ou à une sommation</MarginalNote><Label>(3)</Label><Text>Quiconque est nommément désigné dans une citation à comparaître, laquelle a été confirmée par un juge de paix en vertu de l’article 508 ou reçoit signification d’une sommation et omet, sans excuse légitime, de comparaître aux date, heure et lieu indiqués dans la citation ou la sommation pour l’application de la <XRefExternal reference-type="act">Loi sur l’identification des criminels</XRefExternal>, ou d’être présent au tribunal en conformité avec la citation ou la sommation est coupable :</Text><Paragraph><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de deux ans;</Text></Paragraph><Paragraph><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Subsection><Subsection><MarginalNote>Omission de se conformer à une promesse</MarginalNote><Label>(4)</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text><Paragraph><Label>a)</Label><Text>étant en liberté aux termes d’une promesse, omet, sans excuse légitime, de se conformer à une condition de cette promesse;</Text></Paragraph><Paragraph><Label>b)</Label><Text>étant en liberté aux termes d’une promesse ayant été confirmée par un juge de paix en vertu de l’article 508, omet, sans excuse légitime, de comparaître aux date, heure et lieu indiqués dans la promesse pour l’application de la <XRefExternal reference-type="act">Loi sur l’identification des criminels</XRefExternal> ou d’être présent au tribunal en conformité avec la promesse.</Text></Paragraph></Subsection><Subsection><MarginalNote>Omission de se conformer à une ordonnance</MarginalNote><Label>(5)</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text><Paragraph><Label>a)</Label><Text>étant en liberté aux termes d’une ordonnance de mise en liberté, omet, sans excuse légitime, de se conformer à une condition de cette ordonnance, autre que celle d’être présent au tribunal;</Text></Paragraph><Paragraph><Label>b)</Label><Text>étant tenu de se conformer à une ordonnance rendue en vertu des paragraphes 515(12), 516(2) ou 522(2.1), omet, sans excuse légitime, de se conformer à cette ordonnance.</Text></Paragraph></Subsection><Subsection><MarginalNote>Essentiel indiqué d’une manière imparfaite</MarginalNote><Label>(6)</Label><Text>Pour l’application des paragraphes (3) et (4), le fait que la citation à comparaître ou la promesse indiquent d’une manière imparfaite l’essentiel de la prétendue infraction ne constitue pas une excuse légitime.</Text></Subsection></Section>
+
+## Annual statute fr 2019 s. 146
+<Section><MarginalNote>Permettre ou faciliter une évasion</MarginalNote><Label>146</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text></Section>
+
+## Annual statute fr 2019 s. 147
+<Section><MarginalNote>Délivrance illégale</MarginalNote><Label>147</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de cinq ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text></Section>
+
+## Annual statute fr 2019 s. 148
+<Section><MarginalNote>Fait d’aider un prisonnier de guerre à s’évader</MarginalNote><Label>148</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de cinq ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, sciemment :</Text></Section>
+
+## Annual statute fr 2019 s. 142
+<Section type="amending"><Label>142</Label><Subsection type="amending"><Label>(1)</Label><Text>Le passage du paragraphe 385(1) de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Cacher frauduleusement des titres</MarginalNote><Label>385</Label><Subsection><Label>(1)</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, étant vendeur ou débiteur hypothécaire d’un bien ou d’un droit incorporel ou d’une chose possessoire, un avocat ou notaire ou un mandataire d’un tel vendeur ou débiteur hypothécaire, et ayant reçu formellement une demande écrite de fournir un résumé de titre par l’acquéreur ou par le créancier hypothécaire, ou au nom de l’acquéreur ou du créancier hypothécaire, avant que l’achat ou l’hypothèque soit complété, selon le cas :</Text></Subsection></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>L’alinéa 385(1)a) de la version anglaise de la même loi est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no" xml:lang="en"><SectionPiece><Paragraph><Label>(a)</Label><Text>with intent to defraud and for the purpose of inducing the purchaser, mortgagee or hypothecary creditor to accept the title offered or produced to them, conceals from them any settlement, deed, will or other instrument or act material to the title, or any encumbrance on the title, or</Text></Paragraph></SectionPiece></AmendedText></Subsection><Subsection type="amending"><Label>(3)</Label><Text>Le passage du paragraphe 385(1) de la version anglaise de la même loi suivant l’alinéa b) est abrogé.</Text></Subsection></Section>
+
+## Annual statute fr 2019 s. 143
+<Section type="amending"><Label>143</Label><Subsection type="amending"><Label>(1)</Label><Text>Le passage de l’article 386 de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Enregistrement frauduleux de titre</MarginalNote><Label>386</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de cinq ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, en qualité de commettant ou de mandataire, dans une procédure pour enregistrer le titre d’un bien immeuble ou réel ou dans une opération relative à un bien immeuble ou réel qui est enregistré ou dont l’enregistrement est projeté, sciemment et avec l’intention de tromper, selon le cas :</Text></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>Le passage de l’article 386 de la version anglaise de la même loi suivant l’alinéa c) est abrogé.</Text></Subsection></Section>
+
+## Annual statute fr 2019 s. 144
+<Section type="amending"><Label>144</Label><Text>L’article 387 de la même loi est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Vente frauduleuse d’un bien immeuble</MarginalNote><Label>387</Label><Text>Quiconque, étant au fait d’une vente antérieure non enregistrée ou de quelque concession, hypothèque, privilège ou charge existants et non enregistrés, concernant un bien immeuble ou réel, frauduleusement vend la totalité ou toute partie de ce bien est coupable :</Text><Paragraph><Label>a)</Label><Text>soit d’un acte criminel passible d’un emprisonnement maximal de deux ans;</Text></Paragraph><Paragraph><Label>b)</Label><Text>soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.</Text></Paragraph></Section></AmendedText></Section>
+
+## Annual statute fr 2019 s. 145
+<Section type="amending"><Label>145</Label><Subsection type="amending"><Label>(1)</Label><Text>Le passage de l’article 388 de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Reçu destiné à tromper</MarginalNote><Label>388</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, sciemment, selon le cas :</Text></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>Le passage de l’article 388 de la version anglaise de la même loi suivant l’alinéa b) est abrogé.</Text></Subsection></Section>
+
+## Annual statute fr 2019 s. 146
+<Section type="amending"><Label>146</Label><Subsection type="amending"><Label>(1)</Label><Text>Le passage du paragraphe 389(1) de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Aliénation frauduleuse de marchandises sur lesquelles on a avancé de l’argent</MarginalNote><Label>389</Label><Subsection><Label>(1)</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text></Subsection></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>Le passage du paragraphe 389(1) de la version anglaise de la même loi suivant l’alinéa b) est abrogé.</Text></Subsection></Section>
+
+## Annual statute fr 2019 s. 147
+<Section type="amending"><Label>147</Label><Text>L’article 390 de la même loi est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Reçus frauduleux sous le régime de la <XRefExternal reference-type="act">Loi sur les banques</XRefExternal></MarginalNote><Label>390</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text><Paragraph><Label>a)</Label><Text>sciemment fait un faux énoncé dans un reçu, certificat ou récépissé pour une chose qui peut servir à une fin mentionnée dans la <XRefExternal reference-type="act">Loi sur les banques</XRefExternal>;</Text></Paragraph><Paragraph><Label>b)</Label><Text>sciemment, soit après avoir donné à une autre personne, soit après qu’une personne par lui employée a donné, d’après sa connaissance, à une autre personne, soit après avoir obtenu et endossé ou transporté à une autre personne un reçu, certificat ou récépissé pour une chose pouvant servir à une fin mentionnée dans la <XRefExternal reference-type="act">Loi sur les banques</XRefExternal>, sans le consentement écrit du détenteur ou endossataire ou la production et la livraison du reçu, certificat ou récépissé, aliène le bien mentionné dans le reçu, certificat ou récépissé, ou s’en dessaisit ou ne le livre pas au détenteur ou propriétaire.</Text></Paragraph></Section></AmendedText></Section>
+
+## Annual statute fr 2019 s. 148
+<Section type="amending"><Label>148</Label><Subsection type="amending"><Label>(1)</Label><Text>Le passage de l’article 392 de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Aliénation de biens avec l’intention de frauder des créanciers</MarginalNote><Label>392</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :</Text></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>Le passage de l’article 392 de la version anglaise de la même loi suivant l’alinéa b) est abrogé.</Text></Subsection></Section>
+
+## Annual statute fr 2019 s. 149
+<Section type="amending"><Label>149</Label><Subsection type="amending"><Label>(1)</Label><Text>Le passage du paragraphe 393(1) de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Section><MarginalNote>Fraude en matière de prix de passage, etc.</MarginalNote><Label>393</Label><Subsection><Label>(1)</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, étant chargé de percevoir un prix de passage, un péage, un billet ou un droit d’entrée, intentionnellement :</Text></Subsection></Section></AmendedText></Subsection><Subsection type="amending"><Label>(2)</Label><Text>Le passage du paragraphe 393(1) de la version anglaise de la même loi suivant l’alinéa c) est abrogé.</Text></Subsection><Subsection type="amending"><Label>(3)</Label><Text>Le passage du paragraphe 393(2) de la même loi précédant l’alinéa a) est remplacé par ce qui suit :</Text><AmendedText include-in-TableOfProvisions="no"><Subsection><MarginalNote>Idem</MarginalNote><Label>(2)</Label><Text>Est coupable d’un acte criminel passible d’un emprisonnement maximal de deux ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque donne ou offre à une personne chargée de percevoir un prix de passage, un péage, un billet ou un droit d’entrée, une contrepartie valable :</Text></Subsection></AmendedText></Subsection><Subsection type="amending"><Label>(4)</Label><Text>Le passage du paragraphe 393(2) de la version anglaise de la même loi suivant l’alinéa b) est abrogé.</Text></Subsection></Section>
+
+## Temporal scope
+Pinned Justice Canada C-46 XML revision 855cdfc65207a6906c414e09a77d7f93267c5356, PIT 2026-07-18, current 2026-07-21. Sections 385–390, 392, 393 last amended 2019-09-19, S.C. 2019 c.25 ss.142–149. Section 390 references purposes in the Bank Act generally. Historical versions and case-specific interpretations remain outside the slice.

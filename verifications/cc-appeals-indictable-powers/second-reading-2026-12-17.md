@@ -47,4 +47,47 @@ Other recorded differences, none changing a rule:
 - s. 688(3): the English "case of argument" is a slip the French "cause ou plaidoirie" corrects; the rule says "case or argument".
 - s. 689(1): minor wording.
 
+## After the maintainer review (Steward, 17 Dec 2026)
+
+Steward asked for three changes on PR #1381:
+- the s. 688(2)(b) and (c) rules should not point at s. 688(1), which covers only the hearing of the appeal, and the s. 688(1) edge should reach the s. 688(2)(a) hearing limit;
+- s. 688(4) should be a saving that targets the preserved power;
+- the s. 673 definitions from cc-appeals-indictable-rights should be linked, the dependency named, and each remaining gap given a reason.
+
+All three were made, and fresh readers re-read the changed fields in both languages.
+
+| Round | Scope | Fields | Wrong | Defensible |
+| --- | --- | --- | --- | --- |
+| 4 | the six s. 688 rules, all fields; the defLinks of every other rule | 96 | 1 | 3 |
+| 5 | the six s. 688 rules, all fields | 54 | 0 | 4 |
+| 6 | CC-688-2-LEAVE and CC-688-4, all fields | 18 | 0 | 3 |
+| 7 | CC-688-1, all fields, after Steward's recheck | 9 | 0 | 1 |
+
+The round 4 reader worked from the checklist items in its brief, because the brief did not list the error-patterns file. Rounds 5 and 6 read the file in full.
+
+Wrong, applied: CC-688-2-LEAVE's statement limited the leave power to the proceedings listed in s. 688(2), but no condition said so. It now has that condition.
+
+Defensible, taken up:
+- CC-688-1's edge to "688(2)" says it is the literal target and resolves to the leave power, while the limit itself is the s. 688(2)(a) edge.
+- CC-688-4's edge to s. 686(4)(b)(ii) and its statement note that the subsection speaks of the appellant, while on a s. 686(4) appeal from an acquittal the accused is usually the respondent.
+- CC-688-4's statement says "including" before its list of sentencing powers, so the list does not read as complete.
+- CC-688-2-LEAVE now quotes all of s. 688(2).
+- After round 6, by the drafter: the commentary sentence was dropped from CC-688-4's statement (error pattern 95); each of its edges quotes the overriding words "may exercise its power to impose sentence notwithstanding that the appellant is not present"; and the full note sits on the first edge only.
+
+Defensible, not taken up:
+- CC-688-4 keeps actor "the Act", as the house's other savings do.
+- CC-688-1 has no edges to s. 688(2)(b) and (c). Section 688(1) covers only the hearing of the appeal, as Steward's review says.
+
+Definition links: 101 links on 38 rules. They go to the s. 673 definitions of court of appeal, indictment, sentence and trial court (cc-appeals-indictable-rights); to the s. 2 definitions of prosecutor, provincial court judge, unfit to stand trial and mental disorder (cc-appeals-supreme-court); and to property (cc-foundations-general). The slice imports those modules and proves every link (def_links_resolve), and the tool checks each id against the landed results file.
+
+Gaps, each with its reason:
+- counsel, audioconference and videoconference (s. 2): defined in the Code but not encoded in any landed block, so there is nothing to link;
+- judge for Part XIX (s. 552) and the not-criminally-responsible verdict (s. 672.1): defined in other Parts that no landed block encodes as definitions;
+- special verdict and custody: not defined in the Code;
+- Part XIX trials, s. 553, re-election under ss. 561(5) and 561.1, s. 672.45 and the orders of ss. 164.2, 462.37, 738 and 739: provisions, not definitions, recorded as override edges or conditions;
+- unreasonable verdict, miscarriage of justice, substantial wrong, prejudice, fitness of sentence, sentence fixed by law and what justice requires: no statutory definition, so their content is case law;
+- rules of court: made by each court of appeal, outside the Code.
+
+After Steward's recheck of 3ed5080f, CC-688-1 changed in three ways. Its statement and conditions now carry the s. 688(2)(a) exception: a represented appellant at a hearing on a question of law alone, unless rules of court provide for presence or leave is given. It keeps the edge to s. 688(2)(a). The broader edge to s. 688(2) is removed; the literal citation of subsection (2) stays in the edge words and the note. Round 7 re-read the rule in English and French: no wrong field. One defensible finding was not taken up: the rule links no definition, because its quote uses no linkable term.
+
 The verdict files of this directory hold every finding with its reason.

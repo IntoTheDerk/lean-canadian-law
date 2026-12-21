@@ -2492,6 +2492,18 @@ structure ContributionCase where
   agreementUnderSubsection4_3InForce : Bool := false
   employmentInParagraph6_2_aIndustries : Bool := false
   termsProvideForCashRemuneration : Bool := false
+  employmentOfACasualNature : Bool := false
+  otherwiseThanForEmployersTradeOrBusiness : Bool := false
+  employmentBySpouseOrCommonLawPartner : Bool := false
+  remunerationDeductibleUnderIncomeTaxAct : Bool := false
+  memberOfReligiousOrderWithVowOfPerpetualPoverty : Bool := false
+  remunerationPaidDirectlyOrByMemberToTheOrder : Bool := false
+  noCashRemunerationPaid : Bool := false
+  employedPersonIsChildOfEmployer : Bool := false
+  employedPersonIsMaintainedByEmployer : Bool := false
+  employmentInCanadaByEmployerEmployingPersonsInCanada : Bool := false
+  employerExemptUnderReciprocalAgreement : Bool := false
+  earningsNotIncludedInIncomeUnderIncomeTaxAct : Bool := false
   residentInCanadaForItaDuringYear : Bool := false
   hasContributorySelfEmployedEarnings : Bool := false
   sectExistedInCanadaOn1966Jan1 : Bool := false
@@ -2533,6 +2545,46 @@ inductive ContributionFact where
   /-- s. 6(2)(a), the working-day limb: the employment is on
       terms providing for payment of cash remuneration. -/
   | termsProvideForCashRemuneration
+  /-- s. 6(2)(b): the employment is of a casual nature. -/
+  | employmentOfACasualNature
+  /-- s. 6(2)(b): the employment is otherwise than for the
+      purpose of the employer's trade or business. -/
+  | otherwiseThanForEmployersTradeOrBusiness
+  /-- s. 6(2)(d): the person is employed by their spouse or
+      common-law partner. -/
+  | employmentBySpouseOrCommonLawPartner
+  /-- s. 6(2)(d), the "unless" limb: the remuneration paid to
+      the person may be deducted under the Income Tax Act in
+      computing the income of the spouse or common-law partner.
+      Excepted employment under (d) is that employment when this
+      fact does not hold. -/
+  | remunerationDeductibleUnderIncomeTaxAct
+  /-- s. 6(2)(e): the person is a member of a religious order
+      who has taken a vow of perpetual poverty. -/
+  | memberOfReligiousOrderWithVowOfPerpetualPoverty
+  /-- s. 6(2)(e): the member's remuneration is paid to the
+      order, either directly or by the member. -/
+  | remunerationPaidDirectlyOrByMemberToTheOrder
+  /-- s. 6(2)(f): no cash remuneration is paid for the
+      employment. This is not the s. 6(2)(a) dollar test. -/
+  | noCashRemunerationPaid
+  /-- s. 6(2)(f): the person employed is the child of the
+      employer. -/
+  | employedPersonIsChildOfEmployer
+  /-- s. 6(2)(f): the person employed is maintained by the
+      employer. -/
+  | employedPersonIsMaintainedByEmployer
+  /-- s. 6(2)(h): the employment is in Canada by an employer
+      who employs persons in Canada. -/
+  | employmentInCanadaByEmployerEmployingPersonsInCanada
+  /-- s. 6(2)(h): under a reciprocal agreement between Canada
+      and another country, the employer is exempt from liability
+      to make the contributions this Act imposes on an employer. -/
+  | employerExemptUnderReciprocalAgreement
+  /-- s. 6(2)(j.1): the earnings from the employment are not
+      included in computing income for purposes of the Income
+      Tax Act. -/
+  | earningsNotIncludedInIncomeUnderIncomeTaxAct
   /-- s. 10(1): the individual is resident in Canada for the
       purposes of the Income Tax Act during the year. This is
       not `Cond.residentThroughout`. -/
@@ -2564,8 +2616,9 @@ inductive ContributionFact where
   /-- s. 13(3.1) and (3.2): the person or their representative
       has made an election under subsection 13(3). -/
   | electionMadeUnderSubsection13_3
-  /-- s. 14(c): the person is an Indian as defined in the
-      Indian Act. -/
+  /-- The person is an Indian as defined in the Indian Act.
+      s. 14(c) and s. 6(2)(j.1) both use that status. What
+      counts as an Indian is fixed by the Indian Act. -/
   | isIndianAsDefinedInIndianAct
   /-- s. 14(c): the income is included to the extent the
       regulations provide. The dollar quantum of that extent
@@ -2606,6 +2659,27 @@ def contributionFactHolds (c : ContributionCase) : ContributionFact → Bool
   | .agreementUnderSubsection4_3InForce => c.agreementUnderSubsection4_3InForce
   | .employmentInParagraph6_2_aIndustries => c.employmentInParagraph6_2_aIndustries
   | .termsProvideForCashRemuneration => c.termsProvideForCashRemuneration
+  | .employmentOfACasualNature => c.employmentOfACasualNature
+  | .otherwiseThanForEmployersTradeOrBusiness =>
+      c.otherwiseThanForEmployersTradeOrBusiness
+  | .employmentBySpouseOrCommonLawPartner =>
+      c.employmentBySpouseOrCommonLawPartner
+  | .remunerationDeductibleUnderIncomeTaxAct =>
+      c.remunerationDeductibleUnderIncomeTaxAct
+  | .memberOfReligiousOrderWithVowOfPerpetualPoverty =>
+      c.memberOfReligiousOrderWithVowOfPerpetualPoverty
+  | .remunerationPaidDirectlyOrByMemberToTheOrder =>
+      c.remunerationPaidDirectlyOrByMemberToTheOrder
+  | .noCashRemunerationPaid => c.noCashRemunerationPaid
+  | .employedPersonIsChildOfEmployer => c.employedPersonIsChildOfEmployer
+  | .employedPersonIsMaintainedByEmployer =>
+      c.employedPersonIsMaintainedByEmployer
+  | .employmentInCanadaByEmployerEmployingPersonsInCanada =>
+      c.employmentInCanadaByEmployerEmployingPersonsInCanada
+  | .employerExemptUnderReciprocalAgreement =>
+      c.employerExemptUnderReciprocalAgreement
+  | .earningsNotIncludedInIncomeUnderIncomeTaxAct =>
+      c.earningsNotIncludedInIncomeUnderIncomeTaxAct
   | .residentInCanadaForItaDuringYear => c.residentInCanadaForItaDuringYear
   | .hasContributorySelfEmployedEarnings => c.hasContributorySelfEmployedEarnings
   | .sectExistedInCanadaOn1966Jan1 => c.sectExistedInCanadaOn1966Jan1
@@ -5791,6 +5865,7 @@ inductive ItaDivFact where
   | taxpayerIsNonTrustIndividual
   | shareIsCapitalPropertyNotPartnershipProperty
   | taxpayerIsCorporation
+  | taxpayerIsPartnership
   | taxpayerIsTrust
   | taxpayerIsMutualFundTrust
   | shareIsCapitalPropertyOfTrust
@@ -9025,6 +9100,915 @@ structure EiReviewCase where
   requestDay : Nat
   extendedThrough : Option Nat := none
 
+/-- Routes listed in Criminal Code s. 774. -/
+inductive ExtraordinaryRemedyRoute where
+  | certiorari | habeasCorpus | mandamus | procedendo | prohibition
+  deriving DecidableEq, Repr
+
+/-- Established facts for the same proceeding and, for s. 776, the
+    conviction or order sought to be removed. -/
+structure ExtraordinaryRemedyCase where
+  route : Option ExtraordinaryRemedyRoute := none
+  criminalMatter : Bool := false
+  institutedBeforeCompetentCourt : Bool := false
+  broughtByOrForDetainee : Bool := false
+  /-- Charged with an offence. -/
+  custodyBecauseCharged : Bool := false
+  /-- Convicted of an offence. -/
+  custodyBecauseConvicted : Bool := false
+  seeksReviewOfImprisonment : Bool := false
+  legalityDetermined : Bool := false
+  interimDetentionOrdered : Bool := false
+  /-- A judge, justice or provincial court judge, with or without the warrant. -/
+  recipientIsJudgeOrJustice : Bool := false
+  courtConsidersDirectionFurthersJustice : Bool := false
+  appealTaken : Bool := false
+  defendantAppeared : Bool := false
+  defendantPleaded : Bool := false
+  meritsTried : Bool := false
+  appealAvailable : Bool := false
+  deriving Repr
+
+inductive ExtraordinaryRemedyCond where
+  | partScope | furtherDetention | judicialDirection | priorAppeal | availableAppealNotTaken
+  deriving DecidableEq, Repr
+
+def ExtraordinaryRemedyCond.eval (c : ExtraordinaryRemedyCase)
+    (condition : ExtraordinaryRemedyCond) : Bool :=
+  let partScope := c.criminalMatter && c.route.isSome
+  let furtherDetention := partScope &&
+    c.institutedBeforeCompetentCourt && c.broughtByOrForDetainee &&
+    (c.custodyBecauseCharged || c.custodyBecauseConvicted) &&
+    c.seeksReviewOfImprisonment && !c.legalityDetermined
+  let certiorari := c.criminalMatter && c.route == some .certiorari
+  match condition with
+  | .partScope => partScope
+  | .furtherDetention => furtherDetention
+  | .judicialDirection =>
+      furtherDetention && c.interimDetentionOrdered && c.recipientIsJudgeOrJustice &&
+        c.courtConsidersDirectionFurthersJustice
+  | .priorAppeal => certiorari && c.appealTaken
+  | .availableAppealNotTaken =>
+      certiorari && c.defendantAppeared && c.defendantPleaded &&
+        c.meritsTried && c.appealAvailable && !c.appealTaken
+/-- The Parts expressly incorporated by Criminal Code s. 795. -/
+inductive SummaryConvictionPart where
+  | xvi | xviii | xviiiOne | xx | xxOne | xxiiPoint01
+  deriving DecidableEq, Repr
+
+/-- Established facts about the information or a specific incorporated provision. -/
+structure SummaryConvictionInformationCase where
+  underPartXXVII : Bool := false
+  /-- Whether the information must set out or negate a prescribed matter within s. 794(1). -/
+  concernsOmissionOfPrescribedMatter : Bool := false
+  incorporatedPart : Option SummaryConvictionPart := none
+  concernsCompellingAccusedAppearanceBeforeJustice : Bool := false
+  notInconsistentWithPartXXVII : Bool := false
+  deriving Repr
+
+inductive SummaryConvictionInformationCond where
+  | omission
+  | incorporation (part : SummaryConvictionPart)
+  deriving DecidableEq, Repr
+
+def SummaryConvictionInformationCond.eval (c : SummaryConvictionInformationCase)
+    (condition : SummaryConvictionInformationCond) : Bool :=
+  c.underPartXXVII && match condition with
+  | .omission => c.concernsOmissionOfPrescribedMatter
+  | .incorporation part =>
+      c.incorporatedPart == some part && match part with
+      | .xvi | .xviii => c.concernsCompellingAccusedAppearanceBeforeJustice
+      | .xviiiOne | .xx | .xxOne => c.notInconsistentWithPartXXVII
+      | .xxiiPoint01 => true
+
+/-- Technology and physical location for the specified witness. -/
+inductive RemoteWitnessRoute where
+  | domesticAudio | domesticVideo | foreignAudio | foreignVideo
+  deriving DecidableEq, Repr
+
+inductive RemoteWitnessDecision where
+  | refuseDomesticOrder | refuseForeignVideo | refuseForeignAudio
+  deriving DecidableEq, Repr
+
+inductive RemoteWitnessAssurance where
+  | canadianOathOrAffirmation | localOathOrAffirmation | demonstratesDutyOfTruth
+  deriving DecidableEq, Repr
+
+inductive RemoteWitnessLegalPurpose where
+  | evidence | procedure | perjury | contempt
+  deriving DecidableEq, Repr
+
+inductive RemoteWitnessFactor where
+  | witnessLocationAndCircumstances | inPersonCosts | natureOfEvidence
+  | suitabilityOfPlace | fairAndPublicHearing | natureAndSeriousnessOfOffence
+  | prejudiceFromInabilityToSee
+  deriving DecidableEq, Repr
+
+/-- Facts about the same witness and proceeding under Criminal Code
+    ss. 714–714.8. Assessment inputs record conclusions reached by the court. -/
+structure RemoteWitnessCase where
+  partXXIICommissionerMatter : Bool := false
+  /-- For the procedural item and extent at issue, the equivalent superior
+      court civil practice in the province of the proceedings can be followed. -/
+  civilPracticeCanBeFollowed : Bool := false
+  partXXIIOrCourtRulesProvideOtherwise : Bool := false
+  route : Option RemoteWitnessRoute := none
+  courtFindsMethodAppropriateInAllCircumstances : Bool := false
+  consideredFactors : List RemoteWitnessFactor := []
+  contraryToFundamentalJusticeEstablishedByParty : Bool := false
+  intendsToCallUnder714TwoOne : Bool := false
+  noticeToReceivingCourt : Bool := false
+  noticeToAllOtherParties : Bool := false
+  /-- Signed day difference from notice to scheduled testimony. -/
+  daysFromNoticeToScheduledTestimony : Int := 0
+  refusal : Option RemoteWitnessDecision := none
+  /-- The applicable current or proposed witness route under ss. 714.1–714.3.
+      This fact does not require that the witness has started testifying. -/
+  witnessRouteUnder714OneToThree : Bool := false
+  technologyInUse : Bool := false
+  assurance : Option RemoteWitnessAssurance := none
+  oathOrAffirmationBeforeTestimony : Bool := false
+  oathOrAffirmationThroughTestimonyInstrument : Bool := false
+  legalPurpose : Option RemoteWitnessLegalPurpose := none
+  callingPartyUsesTechnology : Bool := false
+  courtOrdersDifferentCostAllocation : Bool := false
+  partiesConsentToAudioOrVideoEvidence : Bool := false
+  deriving Repr
+
+inductive RemoteWitnessCond where
+  | equivalentCivilProcedure | domesticOrder | receiveForeignVideo | noticeDuty
+  | receiveForeignAudio | reasonsOnRecord | discontinueTechnology
+  | testimonyAssuranceDuty | deemedCanadianTestimony | callingPartyCosts | consentSaving
+  deriving DecidableEq, Repr
+
+/-- Compliance with the notice duty. The intention to call triggers the
+    duty even when the notice was omitted or late. -/
+def RemoteWitnessCase.noticeComplies (c : RemoteWitnessCase) : Bool :=
+  c.noticeToReceivingCourt && c.noticeToAllOtherParties &&
+    decide (10 ≤ c.daysFromNoticeToScheduledTestimony)
+
+/-- Shared-reading compliance with the assurance duty. The two media and
+    timing qualifications attach to the oath or affirmation routes. -/
+def RemoteWitnessCase.assuranceComplies (c : RemoteWitnessCase) : Bool :=
+  match c.assurance with
+  | some .canadianOathOrAffirmation | some .localOathOrAffirmation =>
+      c.oathOrAffirmationBeforeTestimony && c.oathOrAffirmationThroughTestimonyInstrument
+  | some .demonstratesDutyOfTruth => true
+  | none => false
+
+def RemoteWitnessCond.eval (c : RemoteWitnessCase) (condition : RemoteWitnessCond) : Bool :=
+  let domestic := c.route == some .domesticAudio || c.route == some .domesticVideo
+  let foreign := c.route == some .foreignAudio || c.route == some .foreignVideo
+  let audio := c.route == some .domesticAudio || c.route == some .foreignAudio
+  let listedFactors : List RemoteWitnessFactor :=
+    [.witnessLocationAndCircumstances, .inPersonCosts, .natureOfEvidence,
+     .suitabilityOfPlace, .fairAndPublicHearing, .natureAndSeriousnessOfOffence]
+  let appropriate := c.courtFindsMethodAppropriateInAllCircumstances &&
+    listedFactors.all (fun factor => c.consideredFactors.contains factor) &&
+    (!audio || c.consideredFactors.contains .prejudiceFromInabilityToSee)
+  match condition with
+  | .equivalentCivilProcedure =>
+      c.partXXIICommissionerMatter && c.civilPracticeCanBeFollowed &&
+        !c.partXXIIOrCourtRulesProvideOtherwise
+  | .domesticOrder => domestic && appropriate
+  | .receiveForeignVideo =>
+      c.route == some .foreignVideo && !c.contraryToFundamentalJusticeEstablishedByParty
+  | .noticeDuty => c.intendsToCallUnder714TwoOne
+  | .receiveForeignAudio => c.route == some .foreignAudio && appropriate
+  | .reasonsOnRecord => c.refusal.isSome
+  | .discontinueTechnology => c.witnessRouteUnder714OneToThree && c.technologyInUse
+  | .testimonyAssuranceDuty => foreign && c.witnessRouteUnder714OneToThree
+  | .deemedCanadianTestimony => foreign && c.witnessRouteUnder714OneToThree && c.legalPurpose.isSome
+  | .callingPartyCosts =>
+      c.witnessRouteUnder714OneToThree && c.callingPartyUsesTechnology &&
+        !c.courtOrdersDifferentCostAllocation
+  | .consentSaving => c.partiesConsentToAudioOrVideoEvidence
+/-- The paragraph and, for domestic inability, subparagraph of s. 709(1)
+    under which this application was made. -/
+inductive CommissionApplicationGround where
+  | illnessDisability | otherSufficientCause | outsideCanada
+  deriving DecidableEq, Repr
+
+inductive CommissionProceeding where
+  | indictment | summaryConviction
+  deriving DecidableEq, Repr
+
+/-- Established facts about one proceeding, application, witness and taking
+    of evidence under Criminal Code ss. 709–713.1. -/
+structure CommissionEvidenceCase where
+  proceeding : Option CommissionProceeding := none
+  applicantIsParty : Bool := false
+  witnessUnlikelyToAttendTrial : Bool := false
+  /-- Unlikely attendance is due to physical disability arising out of illness. -/
+  unlikelyAttendanceDueToIllnessDisability : Bool := false
+  unlikelyAttendanceDueToOtherSufficientCause : Bool := false
+  witnessOutsideCanada : Bool := false
+  applicationGround : Option CommissionApplicationGround := none
+  registeredMedicalPractitionerEvidence : Bool := false
+  /-- The evidence was taken by a commissioner appointed under s. 710. -/
+  evidenceTakenUnderSection710 : Bool := false
+  /-- The evidence was taken by a commissioner appointed under s. 712. -/
+  evidenceTakenUnderSection712 : Bool := false
+  witnessWithin709DomesticBranch : Bool := false
+  /-- Inability due to death, illness-related physical disability, or other
+      good and sufficient cause has been proved by testimony or affidavit. -/
+  inabilityProvedByOralEvidenceOrAffidavit : Bool := false
+  /-- The transcript is signed by the commissioner by or before whom it purports
+      to have been taken. -/
+  signedByCommissionerNamedInTranscript : Bool := false
+  /-- The court is satisfied that the other party received reasonable notice of
+      the time for taking the evidence. -/
+  reasonableNoticeProvedToCourt : Bool := false
+  /-- The court is satisfied that the relevant accused or prosecutor, or their
+      counsel, had or might have had a full opportunity to cross-examine. -/
+  fullCrossExaminationOpportunityProvedToCourt : Bool := false
+  judgeAppointsCommissioner : Bool := false
+  failureOfPresenceOrRepresentationUnderOrder : Bool := false
+  evidenceOtherwiseConformsToOrder : Bool := false
+  evidenceOtherwiseConformsToPartXXII : Bool := false
+  processConformsToLocalLaw : Bool := false
+  /-- The taking process satisfies the fundamental-justice safeguard in s. 713.1. -/
+  processNotContraryToFundamentalJustice : Bool := false
+  deriving Repr
+
+inductive CommissionEvidenceCond where
+  | mayApply | domesticApplication | grantOnMedicalEvidence | domesticAdmission
+  | foreignApplication | foreignAdmission | provideForPresenceOrCounsel
+  | absenceSaving | foreignProcedureSaving
+  deriving DecidableEq, Repr
+
+def CommissionEvidenceCond.eval (c : CommissionEvidenceCase) :
+    CommissionEvidenceCond → Bool
+  | .mayApply =>
+      c.proceeding.isSome && c.applicantIsParty &&
+        ((c.witnessUnlikelyToAttendTrial &&
+          (c.unlikelyAttendanceDueToIllnessDisability ||
+            c.unlikelyAttendanceDueToOtherSufficientCause)) || c.witnessOutsideCanada)
+  | .domesticApplication =>
+      c.applicationGround == some .illnessDisability ||
+        c.applicationGround == some .otherSufficientCause
+  | .grantOnMedicalEvidence =>
+      c.applicationGround == some .illnessDisability && c.registeredMedicalPractitionerEvidence
+  | .domesticAdmission =>
+      c.witnessWithin709DomesticBranch && c.evidenceTakenUnderSection710 &&
+        c.inabilityProvedByOralEvidenceOrAffidavit &&
+        c.signedByCommissionerNamedInTranscript && c.reasonableNoticeProvedToCourt &&
+        c.fullCrossExaminationOpportunityProvedToCourt
+  | .foreignApplication => c.applicationGround == some .outsideCanada
+  | .foreignAdmission => c.evidenceTakenUnderSection712
+  | .provideForPresenceOrCounsel => c.judgeAppointsCommissioner
+  | .absenceSaving =>
+      c.failureOfPresenceOrRepresentationUnderOrder &&
+        c.evidenceOtherwiseConformsToOrder && c.evidenceOtherwiseConformsToPartXXII
+  | .foreignProcedureSaving =>
+      c.evidenceTakenUnderSection712 && c.processConformsToLocalLaw &&
+        c.processNotContraryToFundamentalJustice
+
+inductive RecordedEvidenceCond where
+  | priorEvidence | originalChargeEvidence | permittedInquiryAbsence | abscondedPrior
+  | evidenceReceivedUnder540 | officerTranscript | officerNotice | officerAttendance
+  | permittedOfficerAbsence | abscondedOfficer | officerEvidenceReceivedUnder540
+  | youthRecording | youthRecordingOrder | disabilityRecording | disabilityRecordingOrder
+  deriving DecidableEq, Repr
+
+/-- Established facts about one witness, record and proceeding. Each condition
+    evaluates its own rule. Resolve the s. 540(7) exclusions and transcript
+    notice and override rules before drawing any admission conclusion. -/
+structure RecordedEvidenceCase where
+  atTrialOfAccused : Bool := false
+  prosecutionForAnotherOffence : Bool := false
+  evidenceFromPriorTrialInvestigationOrInquiryOfSameCharge : Bool := false
+  refusesOathOrTestimony : Bool := false
+  swornFactsSupportStatutoryUnavailability : Bool := false
+  presenceProved : Bool := false
+  accusedProvedLackOfFullCrossExamination : Bool := false
+  evidenceFromInquiryOrInvestigationAgainstSameAccused : Bool := false
+  proofAndAdmissionMatchOriginalCharge : Bool := false
+  absencePermittedUnder537 : Bool := false
+  evidenceTakenAtThatInquiryDuringAbsence : Bool := false
+  absentWhenEvidenceTakenBecauseAbsconded : Bool := false
+  atPriorTrialInquiryOrProceedingRespectingAccused : Bool := false
+  receivedUnder540Seven : Bool := false
+  isSection183PoliceOfficer : Bool := false
+  officerTranscriptAtIssueUnder715Point01 : Bool := false
+  givenInPresenceAtVoirDireOrInquiryForTrial : Bool := false
+  producingPartyGaveReasonableNoticeToOpposingParty : Bool := false
+  producingPartyGaveCopyToOpposingParty : Bool := false
+  inquiryHeldInRelationToTrial : Bool := false
+  atVoirDireOrInquiry : Bool := false
+  proceedingAgainstAccused : Bool := false
+  witnessAgeAtAllegedOffence : Option Nat := none
+  canCommunicateEvidence : Bool := false
+  communicationDifficultBecauseOfMentalOrPhysicalDisability : Bool := false
+  videoMadeWithinReasonableTimeAfterAllegedOffence : Bool := false
+  videoDescribesActsComplainedOf : Bool := false
+  adoptsVideoWhileTestifying : Bool := false
+  presidingJudgeOrJusticeConsidersAdmissionWouldInterfere : Bool := false
+  recordingReferredToIn715OneOne : Bool := false
+  recordingReferredToIn715TwoOne : Bool := false
+  deriving Repr
+
+def RecordedEvidenceCond.eval (c : RecordedEvidenceCase) : RecordedEvidenceCond → Bool
+  | .priorEvidence =>
+      c.atTrialOfAccused && c.evidenceFromPriorTrialInvestigationOrInquiryOfSameCharge &&
+        (c.refusesOathOrTestimony || c.swornFactsSupportStatutoryUnavailability) &&
+        c.presenceProved && !c.accusedProvedLackOfFullCrossExamination
+  | .originalChargeEvidence =>
+      c.prosecutionForAnotherOffence && c.evidenceFromInquiryOrInvestigationAgainstSameAccused &&
+        c.proofAndAdmissionMatchOriginalCharge
+  | .permittedInquiryAbsence => c.absencePermittedUnder537 && c.evidenceTakenAtThatInquiryDuringAbsence
+  | .abscondedPrior =>
+      c.absentWhenEvidenceTakenBecauseAbsconded && c.atPriorTrialInquiryOrProceedingRespectingAccused
+  | .evidenceReceivedUnder540 | .officerEvidenceReceivedUnder540 => c.receivedUnder540Seven
+  | .officerTranscript =>
+      c.atTrialOfAccused && c.isSection183PoliceOfficer && c.givenInPresenceAtVoirDireOrInquiryForTrial
+  | .officerNotice =>
+      c.producingPartyGaveReasonableNoticeToOpposingParty && c.producingPartyGaveCopyToOpposingParty
+  | .officerAttendance => c.isSection183PoliceOfficer && c.officerTranscriptAtIssueUnder715Point01
+  | .permittedOfficerAbsence =>
+      c.isSection183PoliceOfficer && c.absencePermittedUnder537 &&
+        c.evidenceTakenAtThatInquiryDuringAbsence && c.inquiryHeldInRelationToTrial
+  | .abscondedOfficer => c.absentWhenEvidenceTakenBecauseAbsconded && c.atVoirDireOrInquiry
+  | .youthRecording =>
+      c.proceedingAgainstAccused && c.witnessAgeAtAllegedOffence.any (fun age => age < 18) &&
+        c.videoMadeWithinReasonableTimeAfterAllegedOffence && c.videoDescribesActsComplainedOf &&
+        c.adoptsVideoWhileTestifying && !c.presidingJudgeOrJusticeConsidersAdmissionWouldInterfere
+  | .youthRecordingOrder => c.recordingReferredToIn715OneOne
+  | .disabilityRecording =>
+      c.proceedingAgainstAccused && c.canCommunicateEvidence &&
+        c.communicationDifficultBecauseOfMentalOrPhysicalDisability &&
+        c.videoMadeWithinReasonableTimeAfterAllegedOffence && c.videoDescribesActsComplainedOf &&
+        c.adoptsVideoWhileTestifying && !c.presidingJudgeOrJusticeConsidersAdmissionWouldInterfere
+  | .disabilityRecordingOrder => c.recordingReferredToIn715TwoOne
+inductive RemoteAccusedTrialStage where
+  | preliminaryInquiry | summaryConvictionTrial | indictableJudgeTrial
+  /-- Any moment when the jury is not receiving evidence, including a pause. -/
+  | indictableJuryNotReceivingEvidence
+  | indictableJuryReceivingEvidence
+  deriving DecidableEq, Repr
+
+inductive RemoteAccusedFactor where
+  | locationAndPersonalCircumstances | inPersonCosts | suitabilityOfLocation
+  | fairAndPublicHearing | natureAndSeriousnessOfOffence
+  deriving DecidableEq, Repr
+
+inductive RemoteAttendanceDecision where
+  | deniedRemoteRequest | allowedRemoteAppearanceOrParticipation
+  | requiredRemoteAppearanceOrParticipation
+  deriving DecidableEq, Repr
+
+/-- Established facts for individual rules in ss. 715.21–715.233.
+    Stage, custody and consent concern the same accused and proceeding.
+    A local permission is subject to the separately evaluated safeguards. -/
+structure RemoteAccusedCase where
+  appearsParticipatesOrPresides : Bool := false
+  codeProvidesDifferentArrangement : Bool := false
+  partXXIIOneDecision : Option RemoteAttendanceDecision := none
+  decidingAccusedOrOffenderRemoteAppearanceUnder715231To241 : Bool := false
+  courtConsidersMethodAppropriateInAllCircumstances : Bool := false
+  consideredFactors : List RemoteAccusedFactor := []
+  stage : Option RemoteAccusedTrialStage := none
+  accusedInCustody : Option Bool := none
+  accusedConsentsToVideo : Bool := false
+  prosecutorConsentsToVideo : Bool := false
+  deriving Repr
+
+inductive RemoteAccusedCond where
+  | inPersonDefault | reasonsOnDenial | discontinueRemote
+  | appropriateness | preliminaryVideo | summaryVideoOutsideCustody
+  | summaryVideoInCustody | indictableVideo | juryEvidenceVideoBar
+  deriving DecidableEq, Repr
+
+def RemoteAccusedCond.eval (c : RemoteAccusedCase) : RemoteAccusedCond → Bool
+  | .inPersonDefault => c.appearsParticipatesOrPresides && !c.codeProvidesDifferentArrangement
+  | .reasonsOnDenial => c.partXXIIOneDecision == some .deniedRemoteRequest
+  | .discontinueRemote =>
+      c.partXXIIOneDecision == some .allowedRemoteAppearanceOrParticipation ||
+        c.partXXIIOneDecision == some .requiredRemoteAppearanceOrParticipation
+  | .appropriateness =>
+      c.decidingAccusedOrOffenderRemoteAppearanceUnder715231To241 &&
+        c.courtConsidersMethodAppropriateInAllCircumstances &&
+        ([.locationAndPersonalCircumstances, .inPersonCosts, .suitabilityOfLocation,
+          .fairAndPublicHearing, .natureAndSeriousnessOfOffence] : List RemoteAccusedFactor).all
+            (fun factor => c.consideredFactors.contains factor)
+  | .preliminaryVideo =>
+      c.stage == some .preliminaryInquiry && c.accusedConsentsToVideo && c.prosecutorConsentsToVideo
+  | .summaryVideoOutsideCustody =>
+      c.stage == some .summaryConvictionTrial && c.accusedInCustody == some false &&
+        c.accusedConsentsToVideo && c.prosecutorConsentsToVideo
+  | .summaryVideoInCustody =>
+      c.stage == some .summaryConvictionTrial && c.accusedInCustody == some true &&
+        c.accusedConsentsToVideo
+  | .indictableVideo =>
+      (c.stage == some .indictableJudgeTrial || c.stage == some .indictableJuryNotReceivingEvidence) &&
+        c.accusedConsentsToVideo && c.prosecutorConsentsToVideo
+  | .juryEvidenceVideoBar => c.stage == some .indictableJuryReceivingEvidence
+
+inductive RemoteProceedingMethod where
+  | audio | video
+  deriving DecidableEq, Repr
+
+inductive RemoteAppearancePurpose where
+  | accusedMakingPlea | offenderAppearingForSentencing
+  deriving DecidableEq, Repr
+
+inductive RemoteParticipantRole where
+  | accused | offender | witness | juror | judge | justice
+  deriving DecidableEq, Repr
+
+inductive RemoteJuryParticipationOrder where
+  | allow | require
+  deriving DecidableEq, Repr
+
+/-- Established facts for the same person and proceeding. Judicial findings
+    of appropriateness and necessity include all factors the relevant section names. -/
+structure RemoteProceedingCase where
+  method : Option RemoteProceedingMethod := none
+  purpose : Option RemoteAppearancePurpose := none
+  accusedOrOffenderAssessment : RemoteAccusedCase := {}
+  prosecutorConsents : Bool := false
+  accusedOrOffenderConsents : Bool := false
+  videoEstablishedNotReadilyAvailable : Bool := false
+  courtSatisfiedVideoNotReadilyAvailableForPlea : Bool := false
+  courtSatisfiedAudioPermitsGuiltyPleaInquiry : Bool := false
+  codeExpresslyAuthorizesRemoteAppearance : Bool := false
+  codeLimitsOrProhibitsRemoteAppearance : Bool := false
+  accusedInCustody : Bool := false
+  /-- Access to legal advice during the proceeding in the shared bilingual case. -/
+  hasAccessToAdvice : Option Bool := none
+  noWitnessEvidenceBeingTakenOrPresented : Bool := false
+  courtConsideringAllowingAccusedOrOffender : Bool := false
+  courtSatisfiedPersonCanUnderstandProceedings : Bool := false
+  courtSatisfiedDecisionsWillBeVoluntary : Bool := false
+  accusedOrOffenderAppearsRemotely : Bool := false
+  representedByCounsel : Bool := false
+  mayParticipate : Bool := false
+  excludedParticipantRoles : List RemoteParticipantRole := []
+  participantRoleChecked : Bool := false
+  courtFindsParticipantMethodAppropriate : Bool := false
+  partyHasParticipantParticipateRemotely : Bool := false
+  contraryCostOrder : Bool := false
+  contraryCodeProvision : Bool := false
+  judgeOrJusticeConsideringRemotePresiding : Bool := false
+  judgeOrJusticeFindsRemotePresidingNecessary : Bool := false
+  judgeOrJusticeDecidedToPresideRemotely : Bool := false
+  judgeOrJusticePresidingUnder715TwentySixOne : Bool := false
+  /-- Jury selection involving a summoned juror not yet sworn under Part XX. -/
+  prospectiveJurorSelection : Bool := false
+  juryParticipationOrder : Option RemoteJuryParticipationOrder := none
+  courtFindsJuryVideoAppropriate : Bool := false
+  approvedJuryLocationWillBeProvided : Bool := false
+  videoTechnologyAvailableAtApprovedLocation : Bool := false
+  deriving Repr
+
+inductive RemoteProceedingCond where
+  | plea | pleaAudio | sentencing | sentencingAudio | residualAppearance
+  | custodyVideo | adviceSafeguard | privateCounsel | participantDefinition
+  | participantPermission | participantCosts | presidePermission | presideReasons
+  | presideDiscontinue | juryVideo | requireJuryVideo | juryInPersonOption
+  deriving DecidableEq, Repr
+
+def RemoteProceedingCase.adviceSafeguardComplies (c : RemoteProceedingCase) : Bool :=
+  c.courtSatisfiedPersonCanUnderstandProceedings && c.courtSatisfiedDecisionsWillBeVoluntary
+
+def RemoteProceedingCond.eval (c : RemoteProceedingCase) (condition : RemoteProceedingCond) : Bool :=
+  let appropriate := RemoteAccusedCond.eval c.accusedOrOffenderAssessment .appropriateness
+  let consensual := c.prosecutorConsents && c.accusedOrOffenderConsents && appropriate
+  let plea := consensual && c.purpose == some .accusedMakingPlea
+  let sentencing := consensual && c.purpose == some .offenderAppearingForSentencing
+  let audioPlea := c.courtSatisfiedVideoNotReadilyAvailableForPlea &&
+    c.courtSatisfiedAudioPermitsGuiltyPleaInquiry
+  let participant := c.mayParticipate && c.participantRoleChecked && c.excludedParticipantRoles.isEmpty
+  let juryVideo := c.prospectiveJurorSelection && c.method == some .video &&
+    c.prosecutorConsents && c.accusedOrOffenderConsents && c.courtFindsJuryVideoAppropriate
+  let juryLocation := c.approvedJuryLocationWillBeProvided && c.videoTechnologyAvailableAtApprovedLocation
+  match condition with
+  | .plea => plea && (c.method == some .video || (c.method == some .audio && audioPlea))
+  | .pleaAudio => plea && c.method == some .audio && audioPlea
+  | .sentencing =>
+      sentencing && (c.method == some .video ||
+        (c.method == some .audio && c.videoEstablishedNotReadilyAvailable))
+  | .sentencingAudio => sentencing && c.method == some .audio && c.videoEstablishedNotReadilyAvailable
+  | .residualAppearance =>
+      c.method.isSome && appropriate &&
+        !c.codeExpresslyAuthorizesRemoteAppearance && !c.codeLimitsOrProhibitsRemoteAppearance
+  | .custodyVideo =>
+      c.method == some .video && appropriate && c.accusedInCustody &&
+        c.hasAccessToAdvice == some true && c.accusedOrOffenderAssessment.stage.isSome &&
+        c.noWitnessEvidenceBeingTakenOrPresented
+  | .adviceSafeguard =>
+      c.method.isSome && c.courtConsideringAllowingAccusedOrOffender && c.hasAccessToAdvice == some false
+  | .privateCounsel => c.method.isSome && c.accusedOrOffenderAppearsRemotely && c.representedByCounsel
+  | .participantDefinition => participant
+  | .participantPermission =>
+      c.method.isSome && participant && c.courtFindsParticipantMethodAppropriate && !c.contraryCodeProvision
+  | .participantCosts =>
+      c.method.isSome && participant && c.partyHasParticipantParticipateRemotely && !c.contraryCostOrder
+  | .presidePermission =>
+      c.method.isSome && c.judgeOrJusticeConsideringRemotePresiding &&
+        c.judgeOrJusticeFindsRemotePresidingNecessary && !c.contraryCodeProvision
+  | .presideReasons => c.method.isSome && c.judgeOrJusticeDecidedToPresideRemotely
+  | .presideDiscontinue => c.method.isSome && c.judgeOrJusticePresidingUnder715TwentySixOne
+  | .juryVideo =>
+      juryVideo && (c.juryParticipationOrder == some .allow ||
+        (c.juryParticipationOrder == some .require && juryLocation))
+  | .requireJuryVideo => juryVideo && c.juryParticipationOrder == some .require && juryLocation
+  | .juryInPersonOption =>
+      c.method == some .video && c.prospectiveJurorSelection &&
+        c.juryParticipationOrder == some .allow && !c.approvedJuryLocationWillBeProvided
+
+inductive SummaryAdjudicationOutcome where
+  | conviction | orderAgainstDefendant | orderInRelationToDefendant | dismissal
+  deriving DecidableEq, Repr
+
+inductive SummaryCostsPayer where
+  | defendant | informant
+  deriving DecidableEq, Repr
+
+/-- Established facts concerning one defendant and proceeding, with any
+    related dismissal, costs, committal or subsequent proceeding. -/
+structure SummaryAdjudicationCase where
+  heardProsecutorDefendantAndWitnesses : Bool := false
+  consideredMatter : Bool := false
+  outcome : Option SummaryAdjudicationOutcome := none
+  /-- The defendant, prosecutor, or any other person requested the record. -/
+  convictionOrOrderRequested : Bool := false
+  courtClerkSignedForm21 : Bool := false
+  /-- The signing clerk certified a copy of the same Form 21 warrant. -/
+  sameClerkCertifiedCopy : Bool := false
+  joinedInCommittingSameOffence : Bool := false
+  /-- Each person was adjudged to pay the same aggrieved person. -/
+  eachAdjudgedOnConvictionToPayAggrievedPerson : Bool := false
+  residueRemains : Bool := false
+  defendantRequestedDismissalOrder : Bool := false
+  courtDrewUpDismissalOrderUnder808One : Bool := false
+  dismissalOrderCopyCertifiedUnder808One : Bool := false
+  laterProceedingAgainstSameDefendantForSameCause : Bool := false
+  courtConsidersCostsReasonableAndConsistentWith840 : Bool := false
+  courtMadeCostsOrderUnder809One : Bool := false
+  fineOrSumAdjudgedPayableByDefendant : Option Bool := none
+  imprisonmentTermInDefaultImposed : Bool := false
+  defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts : Bool := false
+  costsAwardedAgainst : Option SummaryCostsPayer := none
+  /-- The defendant or informant identified in costsAwardedAgainst defaulted. -/
+  costsPayerDefaulted : Bool := false
+  deriving Repr
+
+inductive SummaryAdjudicationCond where
+  | adjudicate | minute | certifiedConvictionOrOrder | committalWarrant | admitCertifiedForm21
+  | disbursementCap | disbursementResidue | dismissalOrder | deliverDismissalCopy | dismissalBar
+  | defendantCosts | informantCosts | recordCosts | defaultTerm | costsDeeming | costsOnlyDefault
+  deriving DecidableEq, Repr
+
+def SummaryAdjudicationCond.eval (c : SummaryAdjudicationCase)
+    (condition : SummaryAdjudicationCond) : Bool :=
+  let convictedOrOrderAgainst := c.outcome == some .conviction || c.outcome == some .orderAgainstDefendant
+  let convictedOrRelatedOrder := convictedOrOrderAgainst || c.outcome == some .orderInRelationToDefendant
+  let dismissed := c.outcome == some .dismissal
+  let sharedDisbursement := c.joinedInCommittingSameOffence && c.eachAdjudgedOnConvictionToPayAggrievedPerson
+  let adjudgedDefaultTerm := c.fineOrSumAdjudgedPayableByDefendant == some true && c.imprisonmentTermInDefaultImposed
+  match condition with
+  | .adjudicate => c.heardProsecutorDefendantAndWitnesses && c.consideredMatter
+  | .minute => convictedOrRelatedOrder
+  | .certifiedConvictionOrOrder => convictedOrRelatedOrder && c.convictionOrOrderRequested
+  | .committalWarrant => convictedOrOrderAgainst
+  | .admitCertifiedForm21 => c.courtClerkSignedForm21 && c.sameClerkCertifiedCopy
+  | .disbursementCap => sharedDisbursement
+  | .disbursementResidue => sharedDisbursement && c.residueRemains
+  | .dismissalOrder => dismissed && c.defendantRequestedDismissalOrder
+  | .deliverDismissalCopy => c.courtDrewUpDismissalOrderUnder808One
+  | .dismissalBar => c.dismissalOrderCopyCertifiedUnder808One &&
+      c.laterProceedingAgainstSameDefendantForSameCause
+  | .defendantCosts => convictedOrOrderAgainst && c.courtConsidersCostsReasonableAndConsistentWith840
+  | .informantCosts => dismissed && c.courtConsidersCostsReasonableAndConsistentWith840
+  | .recordCosts => c.courtMadeCostsOrderUnder809One
+  | .defaultTerm => adjudgedDefaultTerm && c.defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts
+  | .costsDeeming => adjudgedDefaultTerm && c.costsAwardedAgainst == some .defendant
+  | .costsOnlyDefault =>
+      c.fineOrSumAdjudgedPayableByDefendant == some false && c.costsAwardedAgainst.isSome && c.costsPayerDefaulted
+
+/-- A statutory cause of submission or non-resistance under s. 265(3). -/
+inductive AssaultSubmissionReason where
+  | force | threatOrFearOfForce | fraud | exerciseOfAuthority
+  deriving DecidableEq, Repr
+
+/-- Established findings for one accused and complainant under s. 265.
+    Consent is unknown until a legal finding is supplied, including any effect of
+    subsection (3). A submission reason records a causal finding within the
+    statutory scope of force or threatened force. For paragraph (1)(b), ability,
+    purpose and belief all relate to the same attempted or threatened conduct.
+    For paragraph (1)(c), the qualifying conduct and open wearing or carrying
+    must coincide. The conduct finding is assessed under the bilingual provision.
+    The last field records that the evidence would constitute a legally available
+    defence if the jury believed it. -/
+structure AssaultCase where
+  intentionalApplicationOfForce : Bool := false
+  otherPersonConsented : Option Bool := none
+  attemptedOrThreatenedForceByActOrGesture : Bool := false
+  presentAbility : Bool := false
+  causedReasonableBeliefOfPresentAbility : Bool := false
+  openlyWoreOrCarriedWeaponOrImitation : Bool := false
+  accostedImpededOrBegged : Bool := false
+  complainantSubmittedOrDidNotResist : Bool := false
+  submissionReasons : List AssaultSubmissionReason := []
+  accusedAllegesBeliefInConsentToChargedConduct : Bool := false
+  judgeSatisfiedEvidenceSufficient : Bool := false
+  judgeSatisfiedEvidenceWouldSupportDefenceIfBelieved : Bool := false
+  deriving Repr
+
+inductive AssaultCond where
+  | assault | submissionWithoutConsent | juryInstructionForBeliefInConsent
+  deriving DecidableEq, Repr
+
+def AssaultCond.eval (c : AssaultCase) : AssaultCond → Bool
+  | .assault =>
+      (c.intentionalApplicationOfForce && c.otherPersonConsented == some false) ||
+      (c.attemptedOrThreatenedForceByActOrGesture &&
+        (c.presentAbility || c.causedReasonableBeliefOfPresentAbility)) ||
+      (c.openlyWoreOrCarriedWeaponOrImitation && c.accostedImpededOrBegged)
+  | .submissionWithoutConsent =>
+      c.complainantSubmittedOrDidNotResist && !c.submissionReasons.isEmpty
+  | .juryInstructionForBeliefInConsent =>
+      c.accusedAllegesBeliefInConsentToChargedConduct && c.judgeSatisfiedEvidenceSufficient &&
+        c.judgeSatisfiedEvidenceWouldSupportDefenceIfBelieved
+
+/-- Findings about the same Part XXVII proceeding. Filing comparisons are
+    against the applicable calendar deadline, with no comparison when the
+    deadline or filing date has not been established. -/
+structure SummaryCommencementCase where
+  withinProceedingsDefinition : Bool := false
+  lawOtherwiseProvides : Option Bool := none
+  governedByPartXXVII : Bool := false
+  legacyOffence : Option Bool := none
+  filingAgainstTwelveMonthDeadline : Option Ordering := none
+  filingAgainstSixMonthDeadline : Option Ordering := none
+  prosecutorAgreed : Option Bool := none
+  defendantAgreed : Option Bool := none
+  convictedOfSummaryOffence : Bool := false
+  lawOtherwiseProvidesPunishment : Option Bool := none
+  fineOrPaymentOrderAuthorized : Bool := false
+  imprisonmentProvidedForCorrespondingDefault : Option Bool := none
+  justiceActingBeforeTrial : Bool := false
+  multipleOffencesOrMatters : Bool := false
+  priorConvictionsCanIncreasePunishment : Bool := false
+  justiceReceivedCommencementOrIssuedProcess : Bool := false
+  justicesWithJurisdiction : Nat := 0
+  trialHasTakenPlace : Bool := false
+  deriving Repr
+
+inductive SummaryCommencementCond where
+  | applyPart | generalFilingBar | legacyFilingBar | generalPenalty | defaultImprisonment
+  | partProceeding | preliminaryJustice | separateCounts | omitPriorConvictions | identityOfTrialJustice
+  | jointTrial | singleJusticeAfterTrial
+  deriving DecidableEq, Repr
+
+def SummaryCommencementCond.eval (c : SummaryCommencementCase) :
+    SummaryCommencementCond → Bool
+  | .applyPart => c.withinProceedingsDefinition && c.lawOtherwiseProvides == some false
+  | .generalFilingBar =>
+      c.governedByPartXXVII && c.legacyOffence == some false &&
+        c.filingAgainstTwelveMonthDeadline == some .gt &&
+        (c.prosecutorAgreed == some false || c.defendantAgreed == some false)
+  | .legacyFilingBar =>
+      c.governedByPartXXVII && c.legacyOffence == some true &&
+        c.filingAgainstSixMonthDeadline == some .gt &&
+        (c.prosecutorAgreed == some false || c.defendantAgreed == some false)
+  | .generalPenalty => c.convictedOfSummaryOffence && c.lawOtherwiseProvidesPunishment == some false
+  | .defaultImprisonment =>
+      c.fineOrPaymentOrderAuthorized && c.imprisonmentProvidedForCorrespondingDefault == some false
+  | .partProceeding => c.governedByPartXXVII
+  | .preliminaryJustice => c.governedByPartXXVII && c.justiceActingBeforeTrial
+  | .separateCounts => c.governedByPartXXVII && c.multipleOffencesOrMatters
+  | .omitPriorConvictions => c.governedByPartXXVII && c.priorConvictionsCanIncreasePunishment
+  | .identityOfTrialJustice => c.justiceReceivedCommencementOrIssuedProcess
+  | .jointTrial => c.justicesWithJurisdiction ≥ 2
+  | .singleJusticeAfterTrial => c.justicesWithJurisdiction ≥ 2 && c.trialHasTakenPlace
+/-- The proposed use of a defendant's agent under s. 802.1. -/
+inductive SummaryTrialAgentUse where
+  | appearance | appearanceToRequestAdjournment | examination | crossExamination
+  deriving DecidableEq, Repr
+
+/-- Findings about the same Part XXVII trial or proposed trial. -/
+structure SummaryTrialCase where
+  partApplies : Bool := false
+  /-- Date of the proposed act or adjournment decision, encoded as YYYYMMDD. -/
+  eventDate : Option Nat := none
+  territorialJurisdiction : Bool := false
+  /-- Appearance at the trial. -/
+  defendantAppears : Option Bool := none
+  /-- Appearance at the trial. -/
+  prosecutorAppears : Option Bool := none
+  prosecutorHadDueNotice : Bool := false
+  personalAppearanceWarrantAndAdjournmentAppropriate : Bool := false
+  defendantIsOrganization : Option Bool := none
+  summonsServiceProved : Bool := false
+  summaryOffenceProceeding : Bool := false
+  justiceAuthorizedToOrder : Bool := false
+  guiltyPlea : Option Bool := none
+  sufficientCauseShown : Option Bool := none
+  defendantStatesCause : Bool := false
+  trialWitness : Bool := false
+  /-- The statutory maximum on summary conviction compared with six months. -/
+  summaryMaximumComparedToSixMonths : Option Ordering := none
+  agentUse : Option SummaryTrialAgentUse := none
+  provincialAuthorizationForProposedAct : Option Bool := none
+  beforeOrDuringTrial : Bool := false
+  decidingAdjournmentUnder8031 : Bool := false
+  victimInterestInformationReadilyAvailable : Bool := false
+  notifiedOfTrialTimeAndPlace : Bool := false
+  failedToAppearAtAppointedTrial : Bool := false
+  /-- Default at the resumption of a trial adjourned in accordance with s. 803(1). -/
+  failedToAppearAtResumptionAfter803Adjournment : Bool := false
+  defaultWarrantAndAdjournmentFit : Bool := false
+  trialProceededUnder8032a : Bool := false
+  section145ProceedingForSameFailure : Bool := false
+  attorneyGeneralConsented : Option Bool := none
+  prosecutorAbsentAtAppointedResumption : Bool := false
+  deriving DecidableEq, Repr
+
+inductive SummaryTrialCond where
+  | part | territorialJurisdiction | prosecutorDefault | bothAppear
+  | personalAppearanceWarrant | organizationRepresentation | organizationAbsent
+  | inquiry | offenceInquiry | orderInquiry | guiltyPlea | insufficientCause
+  | disputedTrial | witnessOath | restrictedAgent | organizationException
+  | adjournmentAppearanceException | provincialAuthorizationException
+  | adjournTrial | justiceInterests | victimInterests | defendantDefault
+  | defaultWarrant | section145Bar | resumptionProsecutorDefault
+  deriving DecidableEq, Repr
+
+/-- The local application gate for each trial rule. Legal findings are inputs. -/
+def SummaryTrialCond.eval (c : SummaryTrialCase) (cond : SummaryTrialCond) : Bool :=
+  let agentRestrictionApplies := c.eventDate.any (fun date => 20190919 ≤ date) &&
+    c.summaryMaximumComparedToSixMonths == some .gt
+  let decidingAdjournmentWithInterestsDuty :=
+    c.eventDate.any (fun date => 20260718 ≤ date) && c.decidingAdjournmentUnder8031
+  let organization := c.defendantIsOrganization == some true
+  let adjournmentAppearance := c.agentUse == some .appearanceToRequestAdjournment
+  let authorizedAgent := c.provincialAuthorizationForProposedAct == some true
+  let defendantDefault :=
+    (c.notifiedOfTrialTimeAndPlace && c.failedToAppearAtAppointedTrial) ||
+      c.failedToAppearAtResumptionAfter803Adjournment
+  c.partApplies && (match cond with
+  | .part => true
+  | .territorialJurisdiction => c.territorialJurisdiction
+  | .prosecutorDefault =>
+      c.defendantAppears == some true && c.prosecutorHadDueNotice && c.prosecutorAppears == some false
+  | .bothAppear => c.defendantAppears == some true && c.prosecutorAppears == some true
+  | .personalAppearanceWarrant => c.personalAppearanceWarrantAndAdjournmentAppropriate
+  | .organizationRepresentation => organization
+  | .organizationAbsent => organization && c.defendantAppears == some false && c.summonsServiceProved
+  | .inquiry => c.defendantAppears == some true
+  | .offenceInquiry => c.defendantAppears == some true && c.summaryOffenceProceeding
+  | .orderInquiry => c.defendantAppears == some true && c.justiceAuthorizedToOrder
+  | .guiltyPlea => c.summaryOffenceProceeding && c.guiltyPlea == some true
+  | .insufficientCause => c.justiceAuthorizedToOrder && c.sufficientCauseShown == some false
+  | .disputedTrial =>
+      (c.summaryOffenceProceeding && c.guiltyPlea == some false) ||
+        (c.justiceAuthorizedToOrder && c.defendantStatesCause)
+  | .witnessOath => c.trialWitness
+  | .restrictedAgent =>
+      agentRestrictionApplies && c.agentUse.isSome && c.defendantIsOrganization == some false &&
+        !adjournmentAppearance && c.provincialAuthorizationForProposedAct == some false
+  | .organizationException => agentRestrictionApplies && organization
+  | .adjournmentAppearanceException => agentRestrictionApplies && adjournmentAppearance
+  | .provincialAuthorizationException => agentRestrictionApplies && authorizedAgent
+  | .adjournTrial => c.beforeOrDuringTrial
+  | .justiceInterests => decidingAdjournmentWithInterestsDuty
+  | .victimInterests => decidingAdjournmentWithInterestsDuty && c.victimInterestInformationReadilyAvailable
+  | .defendantDefault => defendantDefault
+  | .defaultWarrant => defendantDefault && c.defaultWarrantAndAdjournmentFit
+  | .section145Bar =>
+      c.trialProceededUnder8032a && c.section145ProceedingForSameFailure &&
+        c.attorneyGeneralConsented == some false
+  | .resumptionProsecutorDefault => c.prosecutorAbsentAtAppointedResumption)
+
+/-- A local trigger for considering transfer under s. 810.22(1). -/
+inductive RecognizanceTransferEvent where
+  | becomesResident | charged | convicted | dischargedUnder730
+  deriving DecidableEq, Repr
+
+/-- Findings about the same recognizance, order, sample or proceeding after
+selecting the pinned statutory version under the applicable transition rules. -/
+structure RecognizanceAdministrationCase where
+  originInOrderList : Bool := false
+  defendantRequiredToAppear : Bool := false
+  prosecutorApplies : Bool := false
+  proceedingUnder81021 : Bool := false
+  boundByOrder : Bool := false
+  eventInOtherDivision : Option RecognizanceTransferEvent := none
+  peaceOfficerOrAttorneyGeneralApplies : Bool := false
+  transferredUnder81022 : Bool := false
+  transferConsideredUnder81022 : Bool := false
+  divisionsInDifferentProvinces : Bool := false
+  informationLaidWithFederalConsent : Bool := false
+  issuingOrReceivingJudgeUnableToAct : Bool := false
+  purposeInSamplingList : Bool := false
+  withinAuthorityProvinceOrTerritory : Bool := false
+  consistentWithApplicableRegulations : Bool := false
+  /-- Only resolved entries qualify. The printed s. 810.03(7)(g) route is unresolved. -/
+  demandDesignationInResolvedList : Bool := false
+  /-- Only resolved entries qualify. The printed s. 810.03(7)(h) route is unresolved. -/
+  intervalDesignationInResolvedList : Bool := false
+  sampleReferredToInSamplingList : Bool := false
+  substanceProvidedUnderListedRecognizance : Bool := false
+  resultsFromListedRecognizanceSample : Bool := false
+  periodicConditionInResolvedNoticeList : Bool := false
+  defendantServedWithPeriodicNotice : Bool := false
+  /-- Whole elapsed hours at the proposed first collection, when established. -/
+  hoursSinceService : Option Nat := none
+  laterCollectionUnderNotice : Bool := false
+  regularInterval : Option Bool := none
+  /-- The elapsed interval compared with the applicable seven-day minimum. -/
+  intervalComparedToSevenDays : Option Ordering := none
+  disclosureToDefendantConcerned : Bool := false
+  investigationOrProceedingUnder811 : Bool := false
+  anonymizedResults : Bool := false
+  statisticalOrOtherResearch : Bool := false
+  publicationOrderUnderListedSubsection : Bool := false
+  publicationOrderBreached : Bool := false
+  boundByRecognizance : Bool := false
+  recognizanceBreached : Bool := false
+  prosecutedOnIndictment : Bool := false
+  prosecutedSummarily : Bool := false
+  listedAbstinenceBreachProsecuted : Bool := false
+  qualifyingAnalystCertificate : Bool := false
+  reasonablePretrialNoticeToOpponent : Bool := false
+  copyGivenToOpponentBeforeTrial : Bool := false
+  certificateAdmitted : Bool := false
+  evidenceToContrary : Option Bool := none
+  termUsedIn8111 : Bool := false
+  intendingToProduceCertificate : Bool := false
+  certificateProducedAgainstParty : Bool := false
+  courtGivesLeave : Bool := false
+  deriving Repr
+
+/-- The timing required for a subsequent collection when the periodic rule applies. -/
+def RecognizanceAdministrationCase.subsequentIntervalComplies
+    (c : RecognizanceAdministrationCase) : Bool :=
+  c.regularInterval == some true &&
+    (c.intervalComparedToSevenDays == some .eq || c.intervalComparedToSevenDays == some .gt)
+
+inductive RecognizanceAdministrationCond where
+  | appearance | appearanceProceeding | transfer | enforcement
+  | transferConsent | provincialConsent | federalConsent | substituteJudge
+  | localSampling | localDesignation | demands | intervals
+  | referredSample | listedSubstance | samplingPurpose
+  | periodicNotice | firstSampleTooEarly | laterSample
+  | analysisResults | disclosureToDefendant | breachInvestigation | research
+  | orderOrigin | publicationBreach | breach | indictableBreach | summaryBreach
+  | admissibleCertificate | certificateProof | analystDefinition | productionNotice | crossExamination
+  deriving DecidableEq, Repr
+
+/-- The gate for each local rule. Consent obligations and disclosure
+exceptions have their own gates. -/
+def RecognizanceAdministrationCond.eval (c : RecognizanceAdministrationCase) :
+    RecognizanceAdministrationCond → Bool :=
+  let localSampling := c.purposeInSamplingList && c.withinAuthorityProvinceOrTerritory
+  let localDesignation := c.withinAuthorityProvinceOrTerritory &&
+    c.consistentWithApplicableRegulations
+  let periodicService := c.periodicConditionInResolvedNoticeList &&
+    c.defendantServedWithPeriodicNotice
+  let breach := c.originInOrderList && c.boundByRecognizance && c.recognizanceBreached
+  let certificate := c.listedAbstinenceBreachProsecuted && c.qualifyingAnalystCertificate
+  fun
+  | .appearance => c.originInOrderList && c.defendantRequiredToAppear && c.prosecutorApplies
+  | .appearanceProceeding => c.proceedingUnder81021
+  | .transfer => c.originInOrderList && c.boundByOrder && c.eventInOtherDivision.isSome &&
+      c.peaceOfficerOrAttorneyGeneralApplies
+  | .enforcement => c.transferredUnder81022
+  | .transferConsent => c.transferConsideredUnder81022
+  | .provincialConsent => c.transferConsideredUnder81022 && c.divisionsInDifferentProvinces
+  | .federalConsent => c.transferConsideredUnder81022 && c.informationLaidWithFederalConsent
+  | .substituteJudge => c.issuingOrReceivingJudgeUnableToAct
+  | .localSampling => localSampling
+  | .localDesignation => c.withinAuthorityProvinceOrTerritory
+  | .demands => localDesignation && c.demandDesignationInResolvedList
+  | .intervals => localDesignation && c.intervalDesignationInResolvedList
+  | .referredSample => c.sampleReferredToInSamplingList
+  | .listedSubstance => c.substanceProvidedUnderListedRecognizance
+  | .samplingPurpose => c.purposeInSamplingList
+  | .periodicNotice => c.periodicConditionInResolvedNoticeList
+  | .firstSampleTooEarly => periodicService && c.hoursSinceService.any (· < 24)
+  | .laterSample => periodicService && c.laterCollectionUnderNotice
+  | .analysisResults => c.resultsFromListedRecognizanceSample
+  | .disclosureToDefendant => c.resultsFromListedRecognizanceSample &&
+      c.disclosureToDefendantConcerned
+  | .breachInvestigation => c.resultsFromListedRecognizanceSample &&
+      c.investigationOrProceedingUnder811
+  | .research => c.resultsFromListedRecognizanceSample && c.anonymizedResults &&
+      c.statisticalOrOtherResearch
+  | .orderOrigin => c.originInOrderList
+  | .publicationBreach => c.originInOrderList && c.publicationOrderUnderListedSubsection &&
+      c.publicationOrderBreached
+  | .breach => breach
+  | .indictableBreach => breach && c.prosecutedOnIndictment
+  | .summaryBreach => breach && c.prosecutedSummarily
+  | .admissibleCertificate => certificate && c.reasonablePretrialNoticeToOpponent && c.copyGivenToOpponentBeforeTrial
+  | .certificateProof => certificate && c.certificateAdmitted && c.evidenceToContrary == some false
+  | .analystDefinition => c.termUsedIn8111
+  | .productionNotice => c.intendingToProduceCertificate
+  | .crossExamination => c.certificateProducedAgainstParty && c.courtGivesLeave
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9101,6 +10085,1086 @@ structure EiReviewCase where
     Part VIII ss. 244 to 248 and 262 to 264 (`cc-bodily-harm-threats`); the prose
     stays in `conditions` either way. -/
 
+structure SummaryAppealProcedureCase where
+  noticeComplies : Bool := false
+  summaryCourtReceivedClerkNotification : Bool := false
+  beforeAppealHearing : Bool := false
+  withinCourtDirectedFurtherTime : Bool := false
+  materialsTransmitted : Bool := false
+  otherPersonNoncompliance : Bool := false
+  swornStenographer : Bool := false
+  soundRecording : Bool := false
+  noContraryCourtOrder : Bool := false
+  noContrarySection815Rule : Bool := false
+  section813Appeal : Bool := false
+  listedDisposition : Bool := false
+  newTrialOrdered : Bool := false
+  authorizedApplicant : Bool := false
+  interestsBetterServed : Bool := false
+  trialDeNovo : Bool := false
+  evidenceFromSummaryCourt : Bool := false
+  authenticated540 : Bool := false
+  appellantConsents : Bool := false
+  respondentConsents : Bool := false
+  attendanceNotReasonablyObtainable : Bool := false
+  noPrejudiceFinding : Bool := false
+  sentenceAppeal : Bool := false
+  sentenceNotFixedByLaw : Bool := false
+  informationOrProcessChallenged : Bool := false
+  defectAlleged : Bool := false
+  varianceAlleged : Bool := false
+  objectionTakenAtTrial : Bool := false
+  adjournmentRefusedDespiteMisleadingVariance : Bool := false
+  convictionOrOrderDefective : Bool := false
+  adjournmentBeingDecided : Bool := false
+  adjournmentDecisionYyyymmdd : Nat := 0
+  victimInformationReadilyAvailable : Bool := false
+  noticeProved : Bool := false
+  releaseOrderBreachProved : Bool := false
+  recognizanceBreachProved : Bool := false
+  nonProsecutionProved : Bool := false
+  abandonmentProved : Bool := false
+  appealDecided : Bool := false
+  appealAbandoned : Bool := false
+  dismissedForWantOfProsecution : Bool := false
+  costsOrderedAgainstParty : Bool := false
+  costsNotPaidInFullByDeadline : Bool := false
+  payerNotBoundByRecognizanceToPay : Bool := false
+  authorizedCostsApplicant : Bool := false
+  clerkFeeSatisfied : Bool := false
+  certificateProduced : Bool := false
+  territorialJurisdiction : Bool := false
+  costsRemainUnpaid : Bool := false
+  committalAndConveyanceCostsOrdered : Bool := false
+  orderedAncillaryCostsRemainUnpaid : Bool := false
+  appealCourtMadeConvictionOrOrder : Bool := false
+  appealDismissed : Bool := false
+  appealedConviction : Bool := false
+  appealedMoneyOrder : Bool := false
+  justiceToEnforce : Bool := false
+  releaseOrEnforcementContext : Bool := false
+
+inductive SummaryAppealProcedureCond where
+  | noticeComplies
+  | transmit
+  | keepRecord
+  | dismissalSaving
+  | transcript
+  | incorporatedAppealPowers
+  | newTrialVenue
+  | newTrialReleaseOrDetention
+  | orderTrialDeNovo
+  | readPriorEvidence
+  | sentenceFitness
+  | sentenceDisposition
+  | informationOrProcessObjection
+  | cureConvictionOrOrder
+  | adjournmentConsiderations
+  | dismissForReleaseNoncompliance
+  | dismissForAbandonment
+  | generalCosts
+  | costsOrderDirections
+  | unpaidCostsCertificate
+  | costsCommittal
+  | summaryCourtEnforcement
+  | appealCourtEnforcement
+  | warrantAfterDismissal
+  | transmitEnforcementRecord
+  | recognizanceDefinition
+  | releaseOrderDefinition
+  deriving Repr, DecidableEq
+
+def SummaryAppealProcedureCond.eval (c : SummaryAppealProcedureCase) :
+    SummaryAppealProcedureCond → Bool
+  | .noticeComplies => c.noticeComplies
+  | .transmit => c.summaryCourtReceivedClerkNotification
+  | .keepRecord => c.materialsTransmitted
+  | .dismissalSaving => c.otherPersonNoncompliance
+  | .transcript => (c.swornStenographer || c.soundRecording) && c.noContraryCourtOrder && c.noContrarySection815Rule
+  | .incorporatedAppealPowers => c.section813Appeal && c.listedDisposition
+  | .newTrialVenue => c.newTrialOrdered
+  | .newTrialReleaseOrDetention => c.newTrialOrdered
+  | .orderTrialDeNovo => c.section813Appeal && c.authorizedApplicant && c.interestsBetterServed
+  | .readPriorEvidence => c.trialDeNovo && c.evidenceFromSummaryCourt && c.authenticated540 &&
+      ((c.appellantConsents && c.respondentConsents) || c.attendanceNotReasonablyObtainable || c.noPrejudiceFinding)
+  | .sentenceFitness => c.trialDeNovo && c.sentenceAppeal && c.sentenceNotFixedByLaw
+  | .sentenceDisposition => c.trialDeNovo && c.sentenceAppeal
+  | .informationOrProcessObjection => c.trialDeNovo && c.informationOrProcessChallenged && (c.defectAlleged || c.varianceAlleged)
+  | .cureConvictionOrOrder => c.trialDeNovo && c.convictionOrOrderDefective
+  | .adjournmentConsiderations =>
+      c.adjournmentBeingDecided && (20260718 ≤ c.adjournmentDecisionYyyymmdd)
+  | .dismissForReleaseNoncompliance => c.noticeProved && (c.releaseOrderBreachProved || c.recognizanceBreachProved)
+  | .dismissForAbandonment => c.noticeProved && (c.nonProsecutionProved || c.abandonmentProved)
+  | .generalCosts => c.appealDecided || c.appealAbandoned || c.dismissedForWantOfProsecution
+  | .costsOrderDirections => c.costsOrderedAgainstParty
+  | .unpaidCostsCertificate => c.costsNotPaidInFullByDeadline && c.payerNotBoundByRecognizanceToPay && c.authorizedCostsApplicant && c.clerkFeeSatisfied
+  | .costsCommittal => c.certificateProduced && c.territorialJurisdiction &&
+      (c.costsRemainUnpaid || (c.committalAndConveyanceCostsOrdered && c.orderedAncillaryCostsRemainUnpaid))
+  | .summaryCourtEnforcement => c.appealCourtMadeConvictionOrOrder
+  | .appealCourtEnforcement => c.appealCourtMadeConvictionOrOrder
+  | .warrantAfterDismissal => c.appealDismissed && (c.appealedConviction || c.appealedMoneyOrder)
+  | .transmitEnforcementRecord => c.appealCourtMadeConvictionOrOrder && c.justiceToEnforce
+  | .recognizanceDefinition => c.releaseOrEnforcementContext
+  | .releaseOrderDefinition => c.releaseOrEnforcementContext
+
+def SummaryAppealProcedureCase.mustConsiderVictimInterests
+    (c : SummaryAppealProcedureCase) : Bool :=
+  SummaryAppealProcedureCond.adjournmentConsiderations.eval c &&
+    c.victimInformationReadilyAvailable
+
+def SummaryAppealProcedureCase.informationObjectionException
+    (c : SummaryAppealProcedureCase) : Bool :=
+  SummaryAppealProcedureCond.informationOrProcessObjection.eval c &&
+    c.objectionTakenAtTrial && c.adjournmentRefusedDespiteMisleadingVariance
+
+def SummaryAppealProcedureCase.transmissionWindowOpen
+    (c : SummaryAppealProcedureCase) : Bool :=
+  SummaryAppealProcedureCond.transmit.eval c &&
+    (c.beforeAppealHearing || c.withinCourtDirectedFurtherTime)
+
+structure SummaryAppealTranscriptCase where
+  provinceInScope : Bool := false
+  definitionUsedInSectionRange : Bool := false
+  nunavutJudgeConstitutedCourt : Bool := false
+  dispositionWithinBothNunavutTexts : Bool := false
+  partXXVIIProceeding : Bool := false
+  eligibleAppellant : Bool := false
+  appealableDisposition : Bool := false
+  errorOfLaw : Bool := false
+  excessOfJurisdiction : Bool := false
+  failedToExerciseJurisdiction : Bool := false
+  appealUnder830 : Bool := false
+  respondentAgreedInWriting : Bool := false
+  jointStatementFiledWithAppealCourt : Bool := false
+  daysAfterNotice : Option Nat := none
+  courtRulesDirectPeriodAndManner : Bool := false
+  noApplicableCourtRules : Bool := false
+  institutedAtFederalInstance : Bool := false
+  conductedForCanada : Bool := false
+  section819CustodianApplied : Bool := false
+  hearingDateRequested : Bool := false
+  prosecutorOpportunityGiven : Bool := false
+  noticeFiledUnder830 : Bool := false
+  defendantAppellant : Bool := false
+  nonDefendantAppellant : Bool := false
+  attorneyGeneralOrCounselAppellant : Bool := false
+  writSeeksAppealCourtOpinionOnSummaryDisposition : Bool := false
+  singleJudgeHasAppealAuthority : Bool := false
+  applicableRulesAllowChambersExercise : Bool := false
+  appealDecisionRendered : Bool := false
+  dispositionAffirmedModifiedOrMade : Bool := false
+  sameDispositionAppealableUnder813 : Bool := false
+  externalLawBarsAppeal : Bool := false
+  periodReferredToIn830831Or832 : Bool := false
+  deriving Repr, DecidableEq
+
+inductive SummaryAppealTranscriptCond where
+  | ordinaryCourt
+  | nunavutCourt
+  | appeal
+  | transcript
+  | agreedFacts
+  | courtRules
+  | statutoryFallback
+  | federalAttorneyGeneral
+  | incorporatedProcedure
+  | expedite
+  | defendantRelease
+  | otherRecognizance
+  | attorneyGeneralExclusion
+  | noWritRequired
+  | appealDisposition
+  | judgeInChambers
+  | originatingEnforcement
+  | abandonSuperiorAppeal
+  | externalAppealBar
+  | extendTime
+  deriving Repr, DecidableEq
+
+def SummaryAppealTranscriptCond.eval (c : SummaryAppealTranscriptCase) :
+    SummaryAppealTranscriptCond → Bool
+  | .ordinaryCourt =>
+      c.provinceInScope && c.definitionUsedInSectionRange
+  | .nunavutCourt =>
+      c.nunavutJudgeConstitutedCourt && c.dispositionWithinBothNunavutTexts
+  | .appeal =>
+      c.partXXVIIProceeding && c.eligibleAppellant && c.appealableDisposition && (c.errorOfLaw || c.excessOfJurisdiction || c.failedToExerciseJurisdiction)
+  | .transcript =>
+      c.appealUnder830
+  | .agreedFacts =>
+      c.appealUnder830 && c.respondentAgreedInWriting && c.jointStatementFiledWithAppealCourt && c.daysAfterNotice.any (· ≤ 15)
+  | .courtRules =>
+      c.appealUnder830 && c.courtRulesDirectPeriodAndManner
+  | .statutoryFallback =>
+      c.appealUnder830 && c.noApplicableCourtRules
+  | .federalAttorneyGeneral =>
+      c.institutedAtFederalInstance && c.conductedForCanada
+  | .incorporatedProcedure =>
+      c.appealUnder830
+  | .expedite =>
+      c.appealUnder830 && c.section819CustodianApplied && c.hearingDateRequested && c.prosecutorOpportunityGiven
+  | .defendantRelease =>
+      c.noticeFiledUnder830 && c.defendantAppellant
+  | .otherRecognizance =>
+      c.noticeFiledUnder830 && c.nonDefendantAppellant
+  | .attorneyGeneralExclusion =>
+      c.attorneyGeneralOrCounselAppellant
+  | .noWritRequired =>
+      c.writSeeksAppealCourtOpinionOnSummaryDisposition
+  | .appealDisposition =>
+      c.noticeFiledUnder830
+  | .judgeInChambers =>
+      c.singleJudgeHasAppealAuthority && c.applicableRulesAllowChambersExercise
+  | .originatingEnforcement =>
+      c.appealDecisionRendered && c.dispositionAffirmedModifiedOrMade
+  | .abandonSuperiorAppeal =>
+      c.appealUnder830 && c.sameDispositionAppealableUnder813
+  | .externalAppealBar =>
+      c.externalLawBarsAppeal
+  | .extendTime =>
+      c.periodReferredToIn830831Or832
+
+/-- The outcomes relevant to the two language versions of s. 812(2) and to s. 813.
+A sentence or order against the defendant refers to the defendant in this proceeding,
+who is the appellant on the defendant route. -/
+inductive SummaryAppealedOutcome where
+  | conviction | orderAgainstDefendant | stayOrDismissalOfInformation | otherOrder
+  | sentence | unfitToStandTrial | notCriminallyResponsible | otherVerdict
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive SummaryAppealParty where
+  | defendant | informant | attorneyGeneral | attorneyGeneralAgent
+  | federalAttorneyGeneral | federalAttorneyGeneralAgent
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive SummaryAppealJurisdiction where
+  | manitoba | alberta | saskatchewan | britishColumbia | yukon | northwestTerritories | nunavut
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Verified proceeding-specific inputs for Criminal Code ss. 812–820. -/
+structure SummaryAppealInitiationCase where
+  construedSection : Option Nat := none
+  underPartXXVII : Bool := false
+  appealsUnder813 : Bool := false
+  noOtherLawProvidesOtherwise : Bool := false
+  appellant : Option SummaryAppealParty := none
+  appealedOutcome : Option SummaryAppealedOutcome := none
+  nunavutSummaryCourtJudge : Bool := false
+  institutedAtFederalInstance : Bool := false
+  conductedForFederalGovernment : Bool := false
+  jurisdiction : Option SummaryAppealJurisdiction := none
+  partyRequestsAnotherPlace : Bool := false
+  proposesAppealToAppealCourt : Bool := false
+  wasDefendantBeforeSummaryCourt : Bool := false
+  inCustody : Bool := false
+  releaseOrderUnder816 : Option Bool := none
+  compliesWithReleaseOrder : Bool := false
+  proceedingUnder816 : Bool := false
+  prosecutorBeforeSummaryCourt : Bool := false
+  notAttorneyGeneralOrActingCounselAppeal : Bool := false
+  noticeFiledUnder815 : Bool := false
+  proofOfServiceFiledUnder815 : Bool := false
+  appearsUnder817 : Bool := false
+  prosecutorAndRespondentGivenReasonableOpportunity : Bool := false
+  recognizanceUnder817 : Bool := false
+  justiceOrderUnder817 : Bool := false
+  reviewApplicantIsAppellantOrRespondent : Bool := false
+  beforeOrDuringAppealHearing : Bool := false
+  reviewHeardUnder818 : Bool := false
+  partiesGivenReasonableOpportunity : Bool := false
+  reviewCauseShown : Option Bool := none
+  convictedBySummaryCourt : Bool := false
+  custodyPendingAppealHearing : Bool := false
+  /-- Completed legal days since notice under s. 815 rules, as of assessment. -/
+  daysSinceNoticeUnder815 : Option Nat := none
+  /-- An established finding that the hearing did or did not start in the first thirty days. -/
+  hearingStartedWithinThirtyDays : Option Bool := none
+  receives819Application : Bool := false
+  prosecutorGivenReasonableOpportunity : Bool := false
+  entitledToAppealUnder813 : Bool := false
+  paidFineImposedOnConviction : Bool := false
+  noIndicationOfAppeal : Bool := false
+  noReservationOfAppealRight : Bool := false
+  deriving Repr, Inhabited
+
+inductive SummaryAppealInitiationCond where
+  | forumDefinition | nunavutForumEnglish
+  | defendantConvictionOrOrder | defendantSentence | defendantVerdict
+  | prosecutionStayOrDismissal | prosecutionSentence | prosecutionVerdict | federalAppealRights
+  | manitobaAlbertaVenue | manitobaAlbertaOtherPlace | saskatchewanVenue | saskatchewanOtherPlace
+  | britishColumbiaVenue | britishColumbiaOtherPlace | territorialVenue
+  | notice | custody | surrenderTerm | immediateRelease | incorporatedReleaseProcedure
+  | appearBeforeJustice | orderRecognizance | recognizanceAppearanceTerm
+  | canSeekReview | dismissReview | allowReview | requestHearingDate | fixHearingDate | paymentSaving
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+namespace SummaryAppealInitiationCase
+
+def forumDefinition (c : SummaryAppealInitiationCase) : Bool :=
+  c.construedSection.any (fun sectionNumber => decide (813 ≤ sectionNumber ∧ sectionNumber ≤ 828))
+
+def nunavutForumFrench (c : SummaryAppealInitiationCase) : Bool :=
+  c.forumDefinition && c.nunavutSummaryCourtJudge && c.appealedOutcome.any (fun
+    | .conviction | .orderAgainstDefendant | .stayOrDismissalOfInformation | .otherOrder | .sentence => true
+    | _ => false)
+
+def listedVerdict (outcome : SummaryAppealedOutcome) : Bool :=
+  outcome == .unfitToStandTrial || outcome == .notCriminallyResponsible
+
+def federalAppealRights (c : SummaryAppealInitiationCase) : Bool :=
+  c.underPartXXVII && c.noOtherLawProvidesOtherwise &&
+    c.institutedAtFederalInstance && c.conductedForFederalGovernment &&
+    (c.appellant == some .federalAttorneyGeneral || c.appellant == some .federalAttorneyGeneralAgent)
+
+def defendantAppeal (c : SummaryAppealInitiationCase) : Bool :=
+  c.underPartXXVII && c.noOtherLawProvidesOtherwise && c.appellant == some .defendant
+
+def prosecutionAppeal (c : SummaryAppealInitiationCase) : Bool :=
+  c.underPartXXVII && c.noOtherLawProvidesOtherwise &&
+    (c.appellant == some .informant || c.appellant == some .attorneyGeneral ||
+      c.appellant == some .attorneyGeneralAgent || c.federalAppealRights)
+
+def manitobaAlbertaVenue (c : SummaryAppealInitiationCase) : Bool :=
+  c.appealsUnder813 && (c.jurisdiction == some .manitoba || c.jurisdiction == some .alberta)
+
+def saskatchewanVenue (c : SummaryAppealInitiationCase) : Bool :=
+  c.appealsUnder813 && c.jurisdiction == some .saskatchewan
+
+def britishColumbiaVenue (c : SummaryAppealInitiationCase) : Bool :=
+  c.appealsUnder813 && c.jurisdiction == some .britishColumbia
+
+def custody (c : SummaryAppealInitiationCase) : Bool :=
+  c.wasDefendantBeforeSummaryCourt && c.appealsUnder813 && c.inCustody
+
+/-- The custody duty is enforceable here only with an established absence of a release order. -/
+def mustRemainInCustody (c : SummaryAppealInitiationCase) : Bool :=
+  c.custody && c.releaseOrderUnder816 == some false
+
+def recognizanceScope (c : SummaryAppealInitiationCase) : Bool :=
+  c.notAttorneyGeneralOrActingCounselAppeal
+
+def reviewApplicationPermitted (c : SummaryAppealInitiationCase) : Bool :=
+  c.justiceOrderUnder817 && c.reviewApplicantIsAppellantOrRespondent && c.beforeOrDuringAppealHearing
+
+def reviewHearing (c : SummaryAppealInitiationCase) : Bool :=
+  c.reviewHeardUnder818 && c.partiesGivenReasonableOpportunity
+
+end SummaryAppealInitiationCase
+
+def SummaryAppealInitiationCond.eval (c : SummaryAppealInitiationCase) :
+    SummaryAppealInitiationCond → Bool
+  | .forumDefinition => c.forumDefinition
+  | .nunavutForumEnglish =>
+      c.nunavutForumFrench || (c.forumDefinition && c.nunavutSummaryCourtJudge &&
+        c.appealedOutcome.any (fun outcome =>
+        SummaryAppealInitiationCase.listedVerdict outcome || outcome == .otherVerdict))
+  | .defendantConvictionOrOrder =>
+      c.defendantAppeal &&
+        (c.appealedOutcome == some .conviction || c.appealedOutcome == some .orderAgainstDefendant)
+  | .defendantSentence => c.defendantAppeal && c.appealedOutcome == some .sentence
+  | .defendantVerdict => c.defendantAppeal && c.appealedOutcome.any SummaryAppealInitiationCase.listedVerdict
+  | .prosecutionStayOrDismissal => c.prosecutionAppeal && c.appealedOutcome == some .stayOrDismissalOfInformation
+  | .prosecutionSentence => c.prosecutionAppeal && c.appealedOutcome == some .sentence
+  | .prosecutionVerdict => c.prosecutionAppeal && c.appealedOutcome.any SummaryAppealInitiationCase.listedVerdict
+  | .federalAppealRights => c.federalAppealRights
+  | .manitobaAlbertaVenue => c.manitobaAlbertaVenue
+  | .manitobaAlbertaOtherPlace => c.manitobaAlbertaVenue && c.partyRequestsAnotherPlace
+  | .saskatchewanVenue => c.saskatchewanVenue
+  | .saskatchewanOtherPlace => c.saskatchewanVenue && c.partyRequestsAnotherPlace
+  | .britishColumbiaVenue => c.britishColumbiaVenue
+  | .britishColumbiaOtherPlace => c.britishColumbiaVenue && c.partyRequestsAnotherPlace
+  | .territorialVenue => c.appealsUnder813 &&
+      (c.jurisdiction == some .yukon || c.jurisdiction == some .northwestTerritories ||
+        c.jurisdiction == some .nunavut)
+  | .notice => c.proposesAppealToAppealCourt
+  | .custody => c.custody
+  | .surrenderTerm => c.releaseOrderUnder816 == some true
+  | .immediateRelease => c.releaseOrderUnder816 == some true && c.compliesWithReleaseOrder
+  | .incorporatedReleaseProcedure => c.proceedingUnder816
+  | .appearBeforeJustice => c.recognizanceScope && c.prosecutorBeforeSummaryCourt && c.appealsUnder813 &&
+      c.noticeFiledUnder815 && c.proofOfServiceFiledUnder815
+  | .orderRecognizance => c.recognizanceScope && c.appearsUnder817 &&
+      c.prosecutorAndRespondentGivenReasonableOpportunity
+  | .recognizanceAppearanceTerm => c.recognizanceScope && c.recognizanceUnder817
+  | .canSeekReview => c.justiceOrderUnder817
+  | .dismissReview => c.reviewHearing && c.reviewCauseShown == some false
+  | .allowReview => c.reviewHearing && c.reviewCauseShown == some true
+  | .requestHearingDate => c.convictedBySummaryCourt && c.custodyPendingAppealHearing &&
+      c.daysSinceNoticeUnder815.any (fun days => decide (30 ≤ days)) &&
+      c.hearingStartedWithinThirtyDays == some false
+  | .fixHearingDate => c.receives819Application && c.prosecutorGivenReasonableOpportunity
+  | .paymentSaving => c.entitledToAppealUnder813 && c.paidFineImposedOnConviction &&
+      c.noIndicationOfAppeal && c.noReservationOfAppealRight
+
+/-- Decisional capacity for an appeal under s. 839 of the Criminal Code.
+The two Nunavut capacities take priority over the ordinary routes. The ordinary
+cases are established only after that priority is resolved. -/
+inductive SummaryLawAppealDecision where
+  | respectingSection822 | appealCourtUnder834 | nunavutJudgeUnder812 | nunavutJudgeUnder829
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive SummaryLawAppealLeave where
+  /-- Leave from the s. 673 court hearing this appeal or one of its judges. -/
+  | receivingCourtOrJudge
+  /-- Leave from the Court of Appeal of Nunavut or one of its judges. -/
+  | nunavutCourtOrJudge
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Findings about the same appeal, or the same fee and provincial instrument
+in force for the Part XXVII proceeding being assessed. -/
+structure SummaryAppealLawFeesCase where
+  decision : Option SummaryLawAppealDecision := none
+  leave : Option SummaryLawAppealLeave := none
+  groundIsLawAlone : Bool := false
+  issuingCourtDistinctFromCourtOfAppeal : Bool := false
+  appealUnder839 : Bool := false
+  costsOrderConsideredProper : Bool := false
+  courtOfAppealDecided839Appeal : Bool := false
+  institutedAtFederalInstance : Bool := false
+  conductedForFederalGovernment : Bool := false
+  underPartXXVII : Bool := false
+  beforeSummaryCourtOrJustice : Bool := false
+  scheduleListsFee : Bool := false
+  scheduleConditionsMet : Bool := false
+  noApplicableProvincialDisallowance : Bool := false
+  proceedingInOrderingProvince : Bool := false
+  provincialExclusionOrdered : Bool := false
+  deriving Repr, Inhabited
+
+inductive SummaryAppealLawFeesCond where
+  | appealFrom822 | appealFrom834 | appealFromNunavutJudge
+  | adaptedAppealProcedure | costs | enforcement | federalAppealRights
+  | scheduledFee | provincialExclusion | provincialSubstitute
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def SummaryAppealLawFeesCase.summaryFeeProceeding (c : SummaryAppealLawFeesCase) : Bool :=
+  c.underPartXXVII && c.beforeSummaryCourtOrJustice
+
+def SummaryAppealLawFeesCond.eval (c : SummaryAppealLawFeesCase) :
+    SummaryAppealLawFeesCond → Bool
+  | .appealFrom822 =>
+      c.groundIsLawAlone && c.leave == some .receivingCourtOrJudge && c.decision == some .respectingSection822
+  | .appealFrom834 =>
+      c.groundIsLawAlone && c.leave == some .receivingCourtOrJudge && c.decision == some .appealCourtUnder834 &&
+        c.issuingCourtDistinctFromCourtOfAppeal
+  | .appealFromNunavutJudge =>
+      c.groundIsLawAlone && c.leave == some .nunavutCourtOrJudge &&
+        (c.decision == some .nunavutJudgeUnder812 || c.decision == some .nunavutJudgeUnder829)
+  | .adaptedAppealProcedure => c.appealUnder839
+  | .costs => c.appealUnder839 && c.costsOrderConsideredProper
+  | .enforcement => c.courtOfAppealDecided839Appeal
+  | .federalAppealRights => c.institutedAtFederalInstance && c.conductedForFederalGovernment
+  | .scheduledFee => c.summaryFeeProceeding && c.scheduleListsFee && c.scheduleConditionsMet &&
+      c.noApplicableProvincialDisallowance
+  | .provincialExclusion => c.summaryFeeProceeding && c.proceedingInOrderingProvince
+  | .provincialSubstitute =>
+      c.summaryFeeProceeding && c.proceedingInOrderingProvince && c.provincialExclusionOrdered
+
+/-- The three offences referred to in Criminal Code subsection 810.02(1). -/
+inductive ForcedMarriageBondOffence where
+  | removalFromCanada | forcedMarriage | marriageUnderSixteen
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive ForcedMarriageBondEntry where
+  | entered | failedToEnter | refusedToEnter
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive ForcedMarriageBondApplicant where
+  | informant | defendant | other
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Established facts for the same s. 810.02 proceeding, defendant and recognizance. -/
+structure ForcedMarriageBondCase where
+  reasonablyFearedOffences : List ForcedMarriageBondOffence := []
+  informationUnder81002Received : Bool := false
+  partiesAppearedForHearing : Bool := false
+  hearingJudgeSatisfiedOfReasonableGrounds : Bool := false
+  /-- An affirmative prior-conviction finding by the same hearing judge. -/
+  priorConvictionFound : Option ForcedMarriageBondOffence := none
+  recognizanceOrdered : Bool := false
+  recognizanceEntry : Option ForcedMarriageBondEntry := none
+  youngPersonSanctionsRouteDoesNotGovern : Bool := false
+  settingRecognizanceConditions : Bool := false
+  proposedConditionReasonable : Bool := false
+  desirableForGoodConduct : Bool := false
+  travelDocumentInPossessionOrControl : Bool := false
+  travelDocumentNamesDefendantOrPersonSpecifiedInRecognizance : Bool := false
+  prohibitionDesirableForSafety : Bool := false
+  possessionProhibitionAddedUnder81002 : Bool := false
+  applicationToVaryFixedCondition : Bool := false
+  variationApplicant : Option ForcedMarriageBondApplicant := none
+  deriving Repr, Inhabited
+
+inductive ForcedMarriageBondCond where
+  | layInformation (offence : ForcedMarriageBondOffence)
+  | causeAppearance | recognizance | extendedRecognizance | committal
+  | optionalCondition | travelDocumentDeposit | considerPossessionProhibition
+  | addPossessionProhibition | specifySurrender | varyCondition
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def ForcedMarriageBondCase.recognizanceGate (c : ForcedMarriageBondCase) : Bool :=
+  c.partiesAppearedForHearing && c.hearingJudgeSatisfiedOfReasonableGrounds
+
+def ForcedMarriageBondCase.optionalConditionGate (c : ForcedMarriageBondCase) : Bool :=
+  c.settingRecognizanceConditions && c.proposedConditionReasonable && c.desirableForGoodConduct
+
+def ForcedMarriageBondCond.eval (c : ForcedMarriageBondCase) : ForcedMarriageBondCond → Bool
+  | .layInformation offence => c.reasonablyFearedOffences.contains offence
+  | .causeAppearance => c.informationUnder81002Received
+  | .recognizance => c.recognizanceGate
+  | .extendedRecognizance => c.recognizanceGate && c.priorConvictionFound.isSome
+  | .committal => c.recognizanceOrdered && c.youngPersonSanctionsRouteDoesNotGovern &&
+      (c.recognizanceEntry == some .failedToEnter || c.recognizanceEntry == some .refusedToEnter)
+  | .optionalCondition => c.optionalConditionGate
+  -- The shared antecedent leaves the naming limb to the language-scope helper.
+  | .travelDocumentDeposit => c.optionalConditionGate && c.travelDocumentInPossessionOrControl
+  | .considerPossessionProhibition => c.settingRecognizanceConditions
+  | .addPossessionProhibition => c.settingRecognizanceConditions && c.prohibitionDesirableForSafety
+  | .specifySurrender => c.possessionProhibitionAddedUnder81002
+  | .varyCondition => c.applicationToVaryFixedCondition &&
+      (c.variationApplicant == some .informant || c.variationApplicant == some .defendant)
+
+/-- Common scope of both language versions for travel-document deposits.
+The possession/control gate alone does not resolve an unnamed third party's document. -/
+def ForcedMarriageBondCase.travelDocumentInCommonScope (c : ForcedMarriageBondCase) : Bool :=
+  ForcedMarriageBondCond.travelDocumentDeposit.eval c &&
+    c.travelDocumentNamesDefendantOrPersonSpecifiedInRecognizance
+
+/-- Maximum supported duration in months. A prior conviction found by the
+hearing judge permits 24 months. The ordinary ceiling is 12 months absent
+that additional determination. -/
+def ForcedMarriageBondCase.recognizanceMaximumMonths (c : ForcedMarriageBondCase) : Option Nat :=
+  if ForcedMarriageBondCond.extendedRecognizance.eval c then some 24
+  else if ForcedMarriageBondCond.recognizance.eval c then some 12
+  else none
+
+/-- The Code committal ceiling applies only when the Code gate is established. -/
+def ForcedMarriageBondCase.committalMaximumMonths (c : ForcedMarriageBondCase) : Option Nat :=
+  if ForcedMarriageBondCond.committal.eval c then some 12 else none
+
+/-- The person against whom the anticipated injury or prior violence is directed. -/
+inductive IntimatePartnerBondProtectedPerson where
+  | intimatePartner | childOfDefendant | childOfIntimatePartner
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive IntimatePartnerBondApplicant where
+  | attorneyGeneral | informant | representedPerson | defendant
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive IntimatePartnerBondEntry where
+  | entered | failedToEnter | refusedToEnter
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Established facts about the same s. 810.03 proceeding and defendant.
+Version selection, qualifying relationships, and youth jurisdiction are supplied separately. -/
+structure IntimatePartnerBondCase where
+  reasonablyFearedInjuryVictim : Option IntimatePartnerBondProtectedPerson := none
+  informationUnder81003Received : Bool := false
+  partiesAppearedForHearing : Bool := false
+  hearingJusticeSatisfiedOfReasonableGrounds : Bool := false
+  /-- The justice finds a prior conviction involving violence used, threatened or attempted. -/
+  priorViolenceConvictionVictimFound : Option IntimatePartnerBondProtectedPerson := none
+  defendantIsIndigenous : Bool := false
+  representedPersonIsIndigenous : Bool := false
+  recognizanceOrdered : Bool := false
+  recognizanceEntry : Option IntimatePartnerBondEntry := none
+  youngPersonSanctionsRouteDoesNotGovern : Bool := false
+  settingRecognizanceConditions : Bool := false
+  proposedConditionReasonable : Bool := false
+  desirableForGoodConduct : Bool := false
+  desirableForSafetyAndSecurityOfProtectedPerson : Bool := false
+  attorneyGeneralConsents : Bool := false
+  recognizanceRequiresAbstention : Bool := false
+  possessionProhibitionDesirableForSafety : Bool := false
+  /-- Unknown, added, or affirmatively omitted from the recognizance. -/
+  possessionProhibitionDisposition : Option Bool := none
+  applicationToVaryFixedCondition : Bool := false
+  variationApplicant : Option IntimatePartnerBondApplicant := none
+  warrantForNonEntryOfSubsection3Recognizance : Bool := false
+  proceedingUnder81003 : Bool := false
+  deriving Repr, Inhabited
+
+inductive IntimatePartnerBondCond where
+  | layInformation | causeAppearance | recognizance | extendedRecognizance
+  | considerIndigenousSupport | committal | optionalCondition | electronicMonitoring
+  | sampleCondition | considerPossessionProhibition | addPossessionProhibition
+  | specifySurrender | recordReasonsForOmission | varyCondition | considerSafetyBeforeVariation
+  | form23Warrant | partApplies
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def IntimatePartnerBondCase.recognizanceGate (c : IntimatePartnerBondCase) : Bool :=
+  c.partiesAppearedForHearing && c.hearingJusticeSatisfiedOfReasonableGrounds
+
+def IntimatePartnerBondCase.optionalConditionGate (c : IntimatePartnerBondCase) : Bool :=
+  c.settingRecognizanceConditions && c.proposedConditionReasonable &&
+    (c.desirableForGoodConduct || c.desirableForSafetyAndSecurityOfProtectedPerson)
+
+def IntimatePartnerBondCond.eval (c : IntimatePartnerBondCase) : IntimatePartnerBondCond → Bool
+  | .layInformation => c.reasonablyFearedInjuryVictim.isSome
+  | .causeAppearance => c.informationUnder81003Received
+  | .recognizance => c.recognizanceGate
+  | .extendedRecognizance => c.recognizanceGate && c.priorViolenceConvictionVictimFound.isSome
+  | .considerIndigenousSupport => c.defendantIsIndigenous || c.representedPersonIsIndigenous
+  | .committal => c.recognizanceOrdered && c.youngPersonSanctionsRouteDoesNotGovern &&
+      (c.recognizanceEntry == some .failedToEnter || c.recognizanceEntry == some .refusedToEnter)
+  | .optionalCondition => c.optionalConditionGate
+  | .electronicMonitoring => c.optionalConditionGate && c.attorneyGeneralConsents
+  | .sampleCondition => c.optionalConditionGate && c.recognizanceRequiresAbstention
+  | .considerPossessionProhibition => c.settingRecognizanceConditions
+  | .addPossessionProhibition =>
+      c.settingRecognizanceConditions && c.possessionProhibitionDesirableForSafety
+  | .specifySurrender => c.possessionProhibitionDisposition == some true
+  | .recordReasonsForOmission => c.possessionProhibitionDisposition == some false
+  | .varyCondition => c.applicationToVaryFixedCondition && c.variationApplicant.isSome
+  | .considerSafetyBeforeVariation =>
+      c.applicationToVaryFixedCondition && c.variationApplicant == some .defendant
+  | .form23Warrant => c.warrantForNonEntryOfSubsection3Recognizance
+  | .partApplies => c.proceedingUnder81003
+
+def IntimatePartnerBondCase.recognizanceMaximumMonths (c : IntimatePartnerBondCase) : Option Nat :=
+  if IntimatePartnerBondCond.extendedRecognizance.eval c then some 24
+  else if IntimatePartnerBondCond.recognizance.eval c then some 12
+  else none
+
+def IntimatePartnerBondCase.committalMaximumMonths (c : IntimatePartnerBondCase) : Option Nat :=
+  if IntimatePartnerBondCond.committal.eval c then some 12 else none
+
+inductive GeneralPeaceBondSection where
+  | general | intimidationOrOrganizedCrime
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive GeneralPeaceBondOffence where
+  | intimidation | criminalOrganization
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive GeneralPeaceBondVariationApplicant where
+  | informant | defendant | attorneyGeneralUnder81001
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Established facts for one proceeding, its defendant and its recognizance. -/
+structure GeneralPeaceBondCase where
+  provisionRoute : GeneralPeaceBondSection
+  reasonableFearOfSpecifiedInjuryOrPropertyDamage : Bool := false
+  reasonableFearOfSection1621Offence : Bool := false
+  reasonablyFearedOffenceUnder81001 : Option GeneralPeaceBondOffence := none
+  attorneyGeneralUnder81001Consents : Bool := false
+  informationReceived : Bool := false
+  partiesAppearedAtHearing : Bool := false
+  adjudicatorSatisfiedOfReasonableGrounds : Bool := false
+  priorConvictionUnder81001Found : Option GeneralPeaceBondOffence := none
+  recognizanceOrdered : Bool := false
+  failedOrRefusedToEnter : Bool := false
+  codeCommittalRouteApplies : Bool := false
+  settingRecognizanceConditions : Bool := false
+  proposedConditionReasonable : Bool := false
+  desirableForGoodConduct : Bool := false
+  desirableToPreventOffenceUnder81001 : Bool := false
+  abstentionConditionApplies : Bool := false
+  authorizedDemanderHasReasonableGroundsOfBreach : Bool := false
+  /-- The authorized person specifies the intervals and serves the prescribed notice. -/
+  lawfulForm51IntervalNoticeServed : Bool := false
+  attorneyGeneralUnder81001RequestsMonitoring : Bool := false
+  framingRecognizanceOrder : Bool := false
+  possessionProhibitionDesirableForSafety : Bool := false
+  /-- Unknown, added, or affirmatively omitted from the recognizance. -/
+  possessionProhibitionDisposition : Option Bool := none
+  consideringLocationConditionUnder810 : Bool := false
+  consideringContactConditionUnder810 : Bool := false
+  warrantForNonEntryOfSubsection810_3Recognizance : Bool := false
+  applicantToVaryFixedCondition : Option GeneralPeaceBondVariationApplicant := none
+  recognizanceMade : Bool := false
+  deriving Repr
+
+inductive GeneralPeaceBondCond where
+  | layInformation | injuryOrDamageFear | section1621Fear | receiveInformation
+  | recognizance | extendedRecognizance | committal | optionalCondition
+  | sampleOnDemand | sampleAtIntervals | electronicMonitoring
+  | considerPossessionProhibition | addPossessionProhibition | specifySurrender
+  | recordReasonsForOmission | considerProtectiveConditions | locationCondition | contactCondition
+  | form23Warrant | varyCondition | proceeding | appliesToRecognizance
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def GeneralPeaceBondCase.recognizanceGate (c : GeneralPeaceBondCase) : Bool :=
+  c.partiesAppearedAtHearing && c.adjudicatorSatisfiedOfReasonableGrounds
+
+def GeneralPeaceBondCase.optionalConditionGate (c : GeneralPeaceBondCase) : Bool :=
+  c.settingRecognizanceConditions && c.proposedConditionReasonable &&
+    match c.provisionRoute with
+    | .general => c.desirableForGoodConduct
+    | .intimidationOrOrganizedCrime => c.desirableToPreventOffenceUnder81001
+
+def GeneralPeaceBondCond.eval
+    (c : GeneralPeaceBondCase) (provisionRoute : GeneralPeaceBondSection) (cond : GeneralPeaceBondCond) : Bool :=
+  c.provisionRoute == provisionRoute &&
+    match cond with
+    | .layInformation =>
+      match provisionRoute with
+      | .general => c.reasonableFearOfSpecifiedInjuryOrPropertyDamage || c.reasonableFearOfSection1621Offence
+      | .intimidationOrOrganizedCrime =>
+        c.reasonablyFearedOffenceUnder81001.isSome && c.attorneyGeneralUnder81001Consents
+    | .injuryOrDamageFear => c.reasonableFearOfSpecifiedInjuryOrPropertyDamage
+    | .section1621Fear => c.reasonableFearOfSection1621Offence
+    | .receiveInformation => c.informationReceived
+    | .recognizance => c.recognizanceGate
+    | .extendedRecognizance => c.recognizanceGate && c.priorConvictionUnder81001Found.isSome
+    | .committal => c.recognizanceOrdered && c.failedOrRefusedToEnter && c.codeCommittalRouteApplies
+    | .optionalCondition => c.optionalConditionGate
+    -- These two gates cover operating the sample conditions.
+    | .sampleOnDemand => c.optionalConditionGate && c.abstentionConditionApplies &&
+        c.authorizedDemanderHasReasonableGroundsOfBreach
+    | .sampleAtIntervals => c.optionalConditionGate && c.abstentionConditionApplies && c.lawfulForm51IntervalNoticeServed
+    | .electronicMonitoring => c.optionalConditionGate && c.attorneyGeneralUnder81001RequestsMonitoring
+    | .considerPossessionProhibition => c.framingRecognizanceOrder
+    | .addPossessionProhibition => c.framingRecognizanceOrder && c.possessionProhibitionDesirableForSafety
+    | .specifySurrender => c.possessionProhibitionDisposition == some true
+    | .recordReasonsForOmission => c.recognizanceMade && c.possessionProhibitionDisposition == some false
+    | .considerProtectiveConditions => c.framingRecognizanceOrder
+    | .locationCondition => c.consideringLocationConditionUnder810
+    | .contactCondition => c.consideringContactConditionUnder810
+    | .form23Warrant => c.warrantForNonEntryOfSubsection810_3Recognizance
+    | .varyCondition =>
+      match c.applicantToVaryFixedCondition with
+      | some .informant | some .defendant => true
+      | some .attorneyGeneralUnder81001 => provisionRoute == .intimidationOrOrganizedCrime
+      | none => false
+    | .proceeding => true
+    | .appliesToRecognizance => c.recognizanceMade
+
+def GeneralPeaceBondCase.recognizanceMaximumMonths (c : GeneralPeaceBondCase) : Option Nat :=
+  if GeneralPeaceBondCond.eval c .intimidationOrOrganizedCrime .extendedRecognizance then some 24
+  else if c.recognizanceGate then some 12
+  else none
+
+def GeneralPeaceBondCase.committalMaximumMonths (c : GeneralPeaceBondCase) : Option Nat :=
+  if GeneralPeaceBondCond.eval c c.provisionRoute .committal then some 12 else none
+
+inductive PersonalInjuryBondRoute where
+  | offenceAgainstMinor | seriousPersonalInjury
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive PersonalInjuryBondApplicant where
+  | informant | defendant | attorneyGeneral
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Established facts from one proceeding and recognizance. The applicable
+statutory version, qualifying offences and youth jurisdiction are external. -/
+structure PersonalInjuryBondCase where
+  route : PersonalInjuryBondRoute
+  reasonableFearOfListedOffenceAgainstMinor : Bool := false
+  reasonableFearOfSection752Offence : Bool := false
+  attorneyGeneralConsentsToInformation : Bool := false
+  informationReceived : Bool := false
+  partiesAppearedAtHearing : Bool := false
+  judgeSatisfiedOfReasonableGrounds : Bool := false
+  priorSexualOffenceAgainstMinorFound : Bool := false
+  priorSection752OffenceFound : Bool := false
+  recognizanceOrdered : Bool := false
+  failedOrRefusedToEnter : Bool := false
+  adultCodeDispositionApplies : Bool := false
+  settingConditions : Bool := false
+  proposedConditionReasonable : Bool := false
+  desirableForGoodConduct : Bool := false
+  attorneyGeneralRequestsMonitoring : Bool := false
+  possessionProhibitionDesirableForSafety : Bool := false
+  possessionProhibitionDisposition : Option Bool := none
+  reportingDesirable : Bool := false
+  recognizanceMade : Bool := false
+  variationApplicant : Option PersonalInjuryBondApplicant := none
+  deriving Repr
+
+inductive PersonalInjuryBondCond where
+  | layInformation | causeAppearance | recognizance | extendedRecognizance
+  | committal | varyCondition | proceduralRoute | form23Warrant
+  | optionalCondition | electronicMonitoring | considerPossessionProhibition
+  | addPossessionProhibition | specifySurrender | considerReporting | addReporting
+  | recordReasonsForOmission
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def PersonalInjuryBondCase.recognizanceGate (c : PersonalInjuryBondCase) : Bool :=
+  c.partiesAppearedAtHearing && c.judgeSatisfiedOfReasonableGrounds
+
+def PersonalInjuryBondCase.optionalConditionGate (c : PersonalInjuryBondCase) : Bool :=
+  c.settingConditions && c.proposedConditionReasonable && c.desirableForGoodConduct
+
+def PersonalInjuryBondCond.eval
+    (c : PersonalInjuryBondCase) (route : PersonalInjuryBondRoute) (cond : PersonalInjuryBondCond) : Bool :=
+  c.route == route &&
+    match cond with
+    | .layInformation =>
+      match route with
+      | .offenceAgainstMinor => c.reasonableFearOfListedOffenceAgainstMinor
+      | .seriousPersonalInjury =>
+        c.reasonableFearOfSection752Offence && c.attorneyGeneralConsentsToInformation
+    | .causeAppearance => c.informationReceived
+    | .recognizance => c.recognizanceGate
+    | .extendedRecognizance => c.recognizanceGate &&
+      match route with
+      | .offenceAgainstMinor => c.priorSexualOffenceAgainstMinorFound
+      | .seriousPersonalInjury => c.priorSection752OffenceFound
+    | .committal | .form23Warrant =>
+      c.recognizanceOrdered && c.failedOrRefusedToEnter && c.adultCodeDispositionApplies
+    | .varyCondition =>
+      match c.variationApplicant with
+      | some .informant | some .defendant => true
+      | some .attorneyGeneral => route == .seriousPersonalInjury
+      | none => false
+    | .proceduralRoute => true
+    | .optionalCondition => c.optionalConditionGate
+    | .electronicMonitoring => c.optionalConditionGate && c.attorneyGeneralRequestsMonitoring
+    | .considerPossessionProhibition | .considerReporting => c.settingConditions
+    | .addPossessionProhibition => c.settingConditions && c.possessionProhibitionDesirableForSafety
+    | .specifySurrender => c.possessionProhibitionDisposition == some true
+    | .addReporting => c.settingConditions && c.reportingDesirable
+    | .recordReasonsForOmission =>
+      route == .seriousPersonalInjury && c.recognizanceMade &&
+        c.possessionProhibitionDisposition == some false
+
+def PersonalInjuryBondCase.recognizanceMaximumMonths (c : PersonalInjuryBondCase) : Option Nat :=
+  if PersonalInjuryBondCond.eval c c.route .extendedRecognizance then some 24
+  else if c.recognizanceGate then some 12
+  else none
+
+def PersonalInjuryBondCase.committalMaximumMonths (c : PersonalInjuryBondCase) : Option Nat :=
+  if PersonalInjuryBondCond.eval c c.route .committal then some 12 else none
+
+inductive MiscarriageReviewFinding where
+  | federalConviction | dangerousOffender | longTermOffender
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive MiscarriageReviewDelegate where
+  | barMemberInGoodStanding | retiredJudge | equivalentInMinistersOpinion
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- The deadline day is computed externally by applying the six-calendar-month
+period to the end of the financial year. Days use the same ordered calendar. -/
+structure MiscarriageReviewReportDates where
+  financialYearEndDay : Nat
+  deadlineDay : Nat
+  submissionDay : Nat
+  deriving Repr
+
+structure MiscarriageReviewCase where
+  qualifyingFinding : Option MiscarriageReviewFinding := none
+  reviewAndAppealRightsExhausted : Bool := false
+  partXXI1ApplicationMade : Bool := false
+  partXXI1ApplicationReceived : Bool := false
+  investigatingPartXXI1Application : Bool := false
+  delegationWritten : Bool := false
+  delegationLimitedToInvestigationPowers : Bool := false
+  qualifiedDelegate : Option MiscarriageReviewDelegate := none
+  dealingWithPartXXI1Application : Bool := false
+  ministerWantsAppealCourtAssistance : Bool := false
+  questionReferredForOpinion : Bool := false
+  reasonableBasisMiscarriageLikely : Bool := false
+  makingDecisionUnder6963_3 : Bool := false
+  decisionMadeUnder6963_3 : Bool := false
+  annualReportDates : Option MiscarriageReviewReportDates := none
+  deriving Repr, Inhabited
+
+inductive MiscarriageReviewCond where
+  | apply | prescribedApplication | review | investigate | delegate
+  | referQuestion | furnishOpinion | directTrialOrHearing | appealReferral
+  | dismiss | finalDecision | considerFactors | annualReportTimely
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def MiscarriageReviewCase.remedyGate (c : MiscarriageReviewCase) : Bool :=
+  c.dealingWithPartXXI1Application && c.reasonableBasisMiscarriageLikely
+
+def MiscarriageReviewCond.eval (c : MiscarriageReviewCase) : MiscarriageReviewCond → Bool
+  | .apply => c.qualifyingFinding.isSome && c.reviewAndAppealRightsExhausted
+  | .prescribedApplication => c.partXXI1ApplicationMade
+  | .review => c.partXXI1ApplicationReceived
+  | .investigate => c.investigatingPartXXI1Application
+  | .delegate => c.delegationWritten && c.delegationLimitedToInvestigationPowers &&
+      c.qualifiedDelegate.isSome
+  | .referQuestion => c.dealingWithPartXXI1Application && c.ministerWantsAppealCourtAssistance
+  | .furnishOpinion => c.questionReferredForOpinion
+  | .directTrialOrHearing | .appealReferral => c.remedyGate
+  | .dismiss => c.dealingWithPartXXI1Application
+  | .finalDecision => c.decisionMadeUnder6963_3
+  | .considerFactors => c.makingDecisionUnder6963_3
+  | .annualReportTimely => c.annualReportDates.isSome &&
+      c.annualReportDates.any (fun dates =>
+        dates.financialYearEndDay < dates.submissionDay && dates.submissionDay ≤ dates.deadlineDay)
+
+def MiscarriageReviewCase.newPartXXIVHearingAvailable (c : MiscarriageReviewCase) : Bool :=
+  c.remedyGate &&
+    (c.qualifyingFinding == some .dangerousOffender || c.qualifyingFinding == some .longTermOffender)
+
+inductive CommissionServicePattern where
+  | fullTime | partTime
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive CommissionChiefAvailability where
+  | available | absent | incapacitated | vacant
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Experience and standing facts at appointment. -/
+structure CommissionAppointmentQualifications where
+  provincialBarMemberInGoodStanding : Bool := false
+  yearsOfCriminalLawPractice : Nat := 0
+  deriving Repr, Inhabited
+
+def CommissionAppointmentQualifications.meetsExperienceClass
+    (q : CommissionAppointmentQualifications) : Bool :=
+  q.provincialBarMemberInGoodStanding && 10 ≤ q.yearsOfCriminalLawPractice
+
+/-- Commencement and appointment facts for the encoded Part XXI.2 version. -/
+structure CommissionEstablishmentCase where
+  miscarriageReviewApplicationMadeToCommission : Bool := false
+  ministerRecommendsAppointment : Bool := false
+  section3SubstitutionInForce : Bool := false
+  partXXI1MiscarriageReviewApplicationAfterCommencement : Bool := false
+  ministerMakingRecommendations : Bool := false
+  appointingOtherCommissioner : Bool := false
+  governorInCouncilFindsRelevantKnowledgeAndExperience : Bool := false
+  chiefQualifications : Option CommissionAppointmentQualifications := none
+  otherQualifications : List CommissionAppointmentQualifications := []
+  outsideClassMinimumPossible : Bool := false
+  chiefAvailability : CommissionChiefAvailability := .available
+  otherCommissionerActingCandidateQualifications : Option CommissionAppointmentQualifications := none
+  actingChiefAuthorized : Bool := false
+  actingPeriodDays : Nat := 0
+  governorInCouncilApprovesExtendedActing : Bool := false
+  appointmentWithTermFixed : Bool := false
+  staggeringPossible : Bool := false
+  removalForCause : Bool := false
+  travelOrLivingExpenseIncurredOnDuty : Bool := false
+  servicePattern : CommissionServicePattern := .fullTime
+  absentFromOrdinaryWorkplace : Bool := false
+  absentFromOrdinaryResidence : Bool := false
+  paymentFollowsTreasuryBoardDirectives : Bool := false
+  expenseReasonable : Bool := false
+  deriving Repr, Inhabited
+
+inductive CommissionEstablishmentCond where
+  | applicant | appoint | reviewMandate | diversityConsideration | otherAppointment
+  | relevantKnowledgeAndExperience | qualifiedRoster | outsideClassTarget
+  | authorizeActing | actingApprovalRequired | termFixed | removeForCause | expensePayment
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def CommissionEstablishmentCase.roster (c : CommissionEstablishmentCase) :
+    List CommissionAppointmentQualifications :=
+  c.chiefQualifications.toList ++ c.otherQualifications
+
+def CommissionEstablishmentCase.qualifiedRoster (c : CommissionEstablishmentCase) : Bool :=
+  c.chiefQualifications.any CommissionAppointmentQualifications.meetsExperienceClass &&
+    c.roster.length ≤ 3 * (c.roster.filter CommissionAppointmentQualifications.meetsExperienceClass).length
+
+def CommissionEstablishmentCase.outsideClassMinimumMet (c : CommissionEstablishmentCase) : Bool :=
+  c.roster.length ≤ 2 * (c.roster.filter (fun q => !q.meetsExperienceClass)).length
+
+def CommissionEstablishmentCase.calendarYearStaggerMet
+    (calendarTermEnds : List Nat) (year : Nat) : Bool :=
+  2 * (calendarTermEnds.filter (· == year)).length ≤ calendarTermEnds.length
+
+def CommissionEstablishmentCond.eval (c : CommissionEstablishmentCase) :
+    CommissionEstablishmentCond → Bool
+  | .applicant => c.miscarriageReviewApplicationMadeToCommission
+  | .appoint => c.ministerRecommendsAppointment
+  | .reviewMandate => c.section3SubstitutionInForce && c.partXXI1MiscarriageReviewApplicationAfterCommencement
+  | .diversityConsideration => c.ministerMakingRecommendations
+  | .otherAppointment => c.appointingOtherCommissioner
+  | .relevantKnowledgeAndExperience => c.governorInCouncilFindsRelevantKnowledgeAndExperience
+  | .qualifiedRoster => c.qualifiedRoster
+  | .outsideClassTarget => c.outsideClassMinimumPossible
+  | .authorizeActing => c.chiefAvailability != .available &&
+      c.otherCommissionerActingCandidateQualifications.any CommissionAppointmentQualifications.meetsExperienceClass
+  | .actingApprovalRequired =>
+      c.actingChiefAuthorized && 90 < c.actingPeriodDays && !c.governorInCouncilApprovesExtendedActing
+  | .termFixed => c.appointmentWithTermFixed
+  | .removeForCause => c.removalForCause
+  | .expensePayment => c.travelOrLivingExpenseIncurredOnDuty && c.paymentFollowsTreasuryBoardDirectives &&
+      c.expenseReasonable &&
+      match c.servicePattern with
+      | .fullTime => c.absentFromOrdinaryWorkplace
+      | .partTime => c.absentFromOrdinaryResidence
+
+def CommissionEstablishmentCase.termMaximumYears (c : CommissionEstablishmentCase) : Option Nat :=
+  if c.appointmentWithTermFixed then some 7 else none
+
+def CommissionEstablishmentCase.staggeringRequired (c : CommissionEstablishmentCase) : Bool :=
+  c.appointmentWithTermFixed && c.staggeringPossible
+
+/-- Deposit occurs at a post office. After delivery the protected stage ends
+when the addressee or someone reasonably considered authorized by the
+addressee to receive mail takes possession. -/
+inductive MailCustodyStage where
+  | unspecified | beforeDeposit | depositedBeforeDelivery
+  | deliveredBeforeReceipt | receivedByAddresseeOrAuthorizedPerson
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Alternative readings of the key-copy qualification in s. 356(1)(a.1). -/
+inductive MailKeyCopyReading where
+  | english | french
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+structure MailPropertyCase where
+  stopsMailConveyance : Bool := false
+  intendsToRobConveyance : Bool := false
+  intendsToSearchConveyance : Bool := false
+  stealsItem : Bool := false
+  itemSentByPost : Bool := false
+  custodyStage : MailCustodyStage := .unspecified
+  isMailConveyingContainerOrCovering : Bool := false
+  /-- Includes a padlock adopted for use by the Canada Post Corporation. -/
+  isKeySuitedToCanadaPostLock : Bool := false
+  isKeySuitedToMailReceptacleOrDevice : Bool := false
+  keyIsCopy : Bool := false
+  makesPossessesOrUsesKey : Bool := false
+  intendsParagraphAOffence : Bool := false
+  possessesItem : Bool := false
+  knowsItemUsedInParagraphAOrA1Offence : Bool := false
+  knowsParagraphAOrA1OffenceCommittedInRespectOfItem : Bool := false
+  fraudulentlyRedirectsItem : Bool := false
+  fraudulentlyCausesRedirectionOfItem : Bool := false
+  proceedingsUnderSection356 : Bool := false
+  deriving Repr, Inhabited
+
+inductive MailPropertyCond where
+  | stopConveyance | section356Offence | stealPostalItem | stealMailContainer | stealCanadaPostKey
+  | keyWithIntent | knowingPossession | fraudulentRedirection | valueNeedNotBeProved
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def MailPropertyCase.stealsPostalItem (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.itemSentByPost &&
+    (c.custodyStage == .depositedBeforeDelivery || c.custodyStage == .deliveredBeforeReceipt)
+
+def MailPropertyCase.stealsMailContainer (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.isMailConveyingContainerOrCovering
+
+def MailPropertyCase.stealsCanadaPostKey (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.isKeySuitedToCanadaPostLock
+
+/-- The English reading admits an original receptacle key. Both readings
+require a copy for the Canada Post lock alternative. -/
+def MailPropertyCase.keyWithIntent (c : MailPropertyCase) (reading : MailKeyCopyReading) : Bool :=
+  c.makesPossessesOrUsesKey && c.intendsParagraphAOffence &&
+    ((c.keyIsCopy && c.isKeySuitedToCanadaPostLock) ||
+      (c.isKeySuitedToMailReceptacleOrDevice && (c.keyIsCopy || reading == .english)))
+
+def MailPropertyCase.knowingPossession (c : MailPropertyCase) : Bool :=
+  c.possessesItem && (c.knowsItemUsedInParagraphAOrA1Offence ||
+    c.knowsParagraphAOrA1OffenceCommittedInRespectOfItem)
+
+def MailPropertyCase.fraudulentRedirection (c : MailPropertyCase) : Bool :=
+  c.itemSentByPost && (c.fraudulentlyRedirectsItem || c.fraudulentlyCausesRedirectionOfItem)
+
+def MailPropertyCond.eval (c : MailPropertyCase) (reading : MailKeyCopyReading) :
+    MailPropertyCond → Bool
+  | .stopConveyance =>
+    c.stopsMailConveyance && (c.intendsToRobConveyance || c.intendsToSearchConveyance)
+  | .section356Offence =>
+    c.stealsPostalItem || c.stealsMailContainer || c.stealsCanadaPostKey ||
+      c.keyWithIntent reading || c.knowingPossession || c.fraudulentRedirection
+  | .stealPostalItem => c.stealsPostalItem
+  | .stealMailContainer => c.stealsMailContainer
+  | .stealCanadaPostKey => c.stealsCanadaPostKey
+  | .keyWithIntent => c.keyWithIntent reading
+  | .knowingPossession => c.knowingPossession
+  | .fraudulentRedirection => c.fraudulentRedirection
+  | .valueNeedNotBeProved => c.proceedingsUnderSection356
+
 structure Rule where
   id : String
   provision : String
@@ -9165,6 +11229,29 @@ structure Rule where
   /-- Alternative sets of jointly required facts for Division IV.1 applicability. -/
   ipiCond : Option (List (List IpiFact)) := none
   eiReviewCond : Option EiReviewCond := none
+  extraordinaryRemedyCond : Option ExtraordinaryRemedyCond := none
+  summaryConvictionInformationCond : Option SummaryConvictionInformationCond := none
+  remoteWitnessCond : Option RemoteWitnessCond := none
+  recordedEvidenceCond : Option RecordedEvidenceCond := none
+  remoteAccusedCond : Option RemoteAccusedCond := none
+  remoteProceedingCond : Option RemoteProceedingCond := none
+  assaultCond : Option AssaultCond := none
+  summaryTrialCond : Option SummaryTrialCond := none
+  summaryAdjudicationCond : Option SummaryAdjudicationCond := none
+  summaryCommencementCond : Option SummaryCommencementCond := none
+  recognizanceAdministrationCond : Option RecognizanceAdministrationCond := none
+  summaryAppealProcedureCond : Option SummaryAppealProcedureCond := none
+  summaryAppealTranscriptCond : Option SummaryAppealTranscriptCond := none
+  summaryAppealLawFeesCond : Option SummaryAppealLawFeesCond := none
+  summaryAppealInitiationCond : Option SummaryAppealInitiationCond := none
+  forcedMarriageBondCond : Option ForcedMarriageBondCond := none
+  intimatePartnerBondCond : Option IntimatePartnerBondCond := none
+  generalPeaceBondCond : Option (GeneralPeaceBondSection × GeneralPeaceBondCond) := none
+  personalInjuryBondCond : Option (PersonalInjuryBondRoute × PersonalInjuryBondCond) := none
+  miscarriageReviewCond : Option MiscarriageReviewCond := none
+  mailPropertyCond : Option MailPropertyCond := none
+  commissionEstablishmentCond : Option CommissionEstablishmentCond := none
+  commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
   importedSupplyCond : Option (List (List ImportedSupplyFact)) := none
